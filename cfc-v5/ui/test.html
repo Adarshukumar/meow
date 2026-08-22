@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>CFC v5 — Test Panel</title>
+<style>
+  :root{--bg:#0f1218;--bg2:#161a23;--surface:#1c2230;--border:#2b3345;--text:#e6edf5;--muted:#7e88a3;--accent:#e8913a;--green:#34d399;--red:#f87171;--radius:12px;--mono:"SF Mono",Consolas,monospace;--font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--text);font:14px/1.6 var(--font);min-height:100vh;padding:30px}
+  h1{font-size:22px;margin-bottom:6px}
+  .sub{color:var(--muted);font-size:13px;margin-bottom:24px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-bottom:24px}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;cursor:pointer;transition:.15s}
+  .card:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .card h3{font-size:14px;margin-bottom:4px}
+  .card p{color:var(--muted);font-size:12px}
+  .card .badge{display:inline-block;margin-top:8px;font-size:11px;padding:3px 10px;border-radius:99px;border:1px solid var(--border);color:var(--muted)}
+  .card.run .badge{color:var(--accent);border-color:var(--accent)}
+  .card.pass .badge{color:var(--green);border-color:var(--green)}
+  .card.fail .badge{color:var(--red);border-color:var(--red)}
+  #log{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:16px;font-family:var(--mono);font-size:12px;white-space:pre-wrap;min-height:200px;max-height:500px;overflow-y:auto}
+  .ok{color:var(--green)}.no{color:var(--red)}.info{color:var(--accent)}
+  .btn{background:var(--accent);border:none;color:#fff;padding:10px 20px;border-radius:10px;cursor:pointer;font-size:14px;font-weight:600;margin-bottom:16px}
+  .btn:hover{filter:brightness(1.1)}
+</style>
+</head>
+<body>
+<h1>CFC v5 — Server Test Panel</h1>
+<div class="sub">Run every test against the running server. Click a card to run one test, or hit "Run All".</div>
+<button class="btn" onclick="run('all')">▶ Run All Tests</button>
+<div class="grid" id="grid"></div>
+<div id="log">// test results appear here...</div>
+
+<script>
+"use strict";
+const TESTS = [
+  {id:"health", name:"Health", desc:"Server status, pool, mode"},
+  {id:"chat", name:"Chat", desc:"End-to-end chat request"},
+  {id:"burst", name:"Burst", desc:"Concurrent provider acquires"},
+  {id:"recovery", name:"Recovery", desc:"Flip health flag"},
+  {id:"models", name:"Models", desc:"Fetch model list"},
+  {id:"pool", name:"Pool", desc:"Pool statistics"},
+];
+const grid = document.getElementById("grid");
+const logEl = document.getElementById("log");
+
+TESTS.forEach(t => {
+  const c = document.createElement("div");
+  c.className = "card";
+  c.id = "card-" + t.id;
+  c.innerHTML = "<h3>" + t.name + "</h3><p>" + t.desc + "</p><span class='badge'>idle</span>";
+  c.onclick = () => run(t.id);
+  grid.appendChild(c);
+});
+
+function log(msg, cls) {
+  logEl.innerHTML += '<span class="' + (cls||"info") + '">' + msg + "</span>\n";
+  logEl.scrollTop = logEl.scrollHeight;
+}
+
+async function run(type) {
+  if (type === "all") {
+    log("▶ Running ALL tests...", "info");
+    for (const t of TESTS) { await run(t.id); }
+    log("▶ All done.\n", "info");
+    return;
+  }
+  const card = document.getElementById("card-" + type);
+  card.classList.add("run");
+  card.querySelector(".badge").textContent = "running...";
+  log("▶ " + type + "...", "info");
+  try {
+    const r = await fetch("/api/test", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({test_type: type, count: 3}),
+    });
+    const d = await r.json();
+    const res = d.results || [];
+    for (const item of res) {
+      const ok = item.status === "ok";
+      const extra = Object.entries(item).filter(([k]) => !["test","status"].includes(k))
+        .map(([k,v]) => k + "=" + (typeof v === "object" ? JSON.stringify(v) : v)).join(" ");
+      log("  " + (ok ? "✓" : "✗") + " " + item.test + " — " + (ok ? "OK" : item.status) + " " + extra, ok ? "ok" : "no");
+    }
+    card.classList.remove("run");
+    card.classList.add("pass");
+    card.querySelector(".badge").textContent = "PASS";
+  } catch (e) {
+    log("  ✗ error: " + e.message, "no");
+    card.classList.remove("run");
+    card.classList.add("fail");
+    card.querySelector(".badge").textContent = "FAIL";
+  }
+}
+</script>
+</body>
+</html>

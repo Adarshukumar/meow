@@ -1,0 +1,852 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CFC — Chat</title>
+<style>
+  :root{
+    --bg:#fff;
+    --panel:#f7f7f8;
+    --panel-2:#f1f1f1;
+    --text:#202123;
+    --muted:#6e6e73;
+    --border:#e5e5e5;
+    --accent:#10a37f;
+    --accent-strong:#0d8b6c;
+    --danger:#d64b4b;
+    --shadow:0 1px 2px rgba(0,0,0,.04);
+    --radius:14px;
+    --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{
+    font:14px/1.6 var(--font);
+    color:var(--text);
+    background:var(--bg);
+    overflow:hidden;
+  }
+  button,input,textarea,select{font:inherit}
+  button{cursor:pointer}
+  .app{height:100%;display:flex}
+  .sidebar{
+    width:276px;flex:0 0 276px;background:var(--panel);
+    border-right:1px solid var(--border);display:flex;flex-direction:column;
+    transition:transform .2s ease,width .2s ease;
+  }
+  .brand{
+    height:58px;padding:0 14px;display:flex;align-items:center;gap:10px;
+    border-bottom:1px solid var(--border)
+  }
+  .brand-mark{
+    width:32px;height:32px;border-radius:10px;background:#111;color:#fff;
+    display:grid;place-items:center;font-weight:700;font-size:13px;
+  }
+  .brand-title{font-weight:650}
+  .brand-sub{font-size:11px;color:var(--muted)}
+  .sidebar-scroll{flex:1;overflow:auto;padding:12px}
+  .new-chat{
+    width:100%;border:1px solid var(--border);background:#fff;border-radius:10px;
+    padding:9px 11px;text-align:left;display:flex;align-items:center;gap:8px;
+    box-shadow:var(--shadow)
+  }
+  .section{margin-top:18px}
+  .section-title{
+    font-size:11px;text-transform:uppercase;letter-spacing:.08em;
+    color:var(--muted);padding:0 6px 8px
+  }
+  .model-search{
+    width:100%;border:1px solid var(--border);background:#fff;border-radius:9px;
+    padding:8px 10px;outline:none
+  }
+  .model-search:focus,.endpoint:focus,.system:focus{border-color:#b9b9b9}
+  .model-list{margin-top:7px;display:grid;gap:2px}
+  .model-item{
+    width:100%;border:0;background:transparent;border-radius:9px;padding:9px 10px;
+    display:flex;align-items:center;gap:8px;text-align:left;color:var(--text)
+  }
+  .model-item:hover{background:#ededed}
+  .model-item.active{background:#e8e8e8;font-weight:600}
+  .model-ctx{margin-left:auto;color:var(--muted);font-size:11px}
+  .settings{
+    display:grid;gap:10px
+  }
+  .setting-label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
+  .range-row{display:flex;align-items:center;gap:8px}
+  .range-row input{width:100%;accent-color:#111}
+  .range-value{min-width:34px;text-align:right;font-variant-numeric:tabular-nums}
+  .system{
+    width:100%;min-height:74px;resize:vertical;border:1px solid var(--border);
+    border-radius:9px;padding:8px;background:#fff;outline:none
+  }
+  .endpoint{
+    width:100%;border:1px solid var(--border);background:#fff;border-radius:9px;
+    padding:8px 10px;outline:none;font-family:var(--mono);font-size:12px
+  }
+  .sidebar-foot{
+    padding:10px 12px;border-top:1px solid var(--border);font-size:11px;color:var(--muted)
+  }
+
+  .main{min-width:0;flex:1;display:flex;flex-direction:column;background:#fff}
+  .topbar{
+    height:58px;flex:0 0 58px;border-bottom:1px solid var(--border);
+    display:flex;align-items:center;gap:10px;padding:0 16px
+  }
+  .mobile-menu{
+    display:none;border:0;background:transparent;font-size:20px;padding:6px
+  }
+  .model-pill{
+    display:flex;align-items:center;gap:7px;border:1px solid var(--border);
+    border-radius:9px;padding:7px 10px;background:#fff
+  }
+  .model-dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+  .top-spacer{flex:1}
+  .status{
+    display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12px
+  }
+  .status-dot{width:7px;height:7px;border-radius:50%;background:#b6b6b6}
+  .status.live .status-dot{background:var(--accent)}
+  .status.error .status-dot{background:var(--danger)}
+  .top-btn{
+    border:1px solid var(--border);background:#fff;border-radius:9px;padding:7px 10px
+  }
+  .top-btn:hover{background:#f5f5f5}
+
+  .messages{
+    flex:1;overflow:auto;scroll-behavior:smooth
+  }
+  .messages-inner{
+    width:min(820px,100%);margin:0 auto;padding:22px 22px 120px
+  }
+  .welcome{padding:74px 12px;text-align:center;color:var(--muted)}
+  .welcome-icon{
+    width:48px;height:48px;border-radius:15px;background:#111;color:#fff;
+    display:grid;place-items:center;margin:0 auto 15px;font-weight:700
+  }
+  .welcome h1{margin:0 0 8px;font-size:28px;letter-spacing:-.02em;color:var(--text)}
+  .welcome p{margin:0 auto;max-width:520px}
+  .message{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;margin:0 0 25px}
+  .avatar{
+    width:30px;height:30px;border-radius:10px;display:grid;place-items:center;
+    font-size:11px;font-weight:700;margin-top:2px
+  }
+  .message.user .avatar{background:#ececec}
+  .message.assistant .avatar{background:#111;color:#fff}
+  .content{min-width:0}
+  .role-line{
+    font-size:12px;color:var(--muted);margin-bottom:4px;font-weight:550
+  }
+  .body{font-size:15px;line-height:1.7;overflow-wrap:anywhere}
+  .body p{margin:0 0 11px}.body p:last-child{margin-bottom:0}
+  .body h1,.body h2,.body h3{margin:16px 0 8px;line-height:1.25}
+  .body h1{font-size:22px}.body h2{font-size:19px}.body h3{font-size:17px}
+  .body ul,.body ol{padding-left:22px;margin:8px 0}
+  .body blockquote{margin:9px 0;padding-left:12px;border-left:3px solid #cfcfcf;color:var(--muted)}
+  .body a{color:#0b7f67;text-decoration:none}.body a:hover{text-decoration:underline}
+  .body code{font-family:var(--mono);font-size:.88em;background:#f1f1f1;border-radius:6px;padding:2px 5px}
+  .code-wrap{margin:12px 0;border:1px solid #dedede;border-radius:10px;overflow:hidden;background:#181818}
+  .code-head{height:34px;display:flex;align-items:center;gap:8px;padding:0 10px;color:#bbb;font-size:11px;background:#232323}
+  .copy{
+    margin-left:auto;border:0;background:transparent;color:#bbb;border-radius:6px;padding:4px 7px
+  }
+  .copy:hover{background:#333;color:#fff}
+  pre{
+    margin:0;padding:13px 14px;overflow:auto;color:#f3f3f3;
+    font:12.5px/1.55 var(--mono);white-space:pre-wrap;word-break:break-word
+  }
+  .thinking{
+    margin:0 0 12px;border:1px solid #e2e2e2;border-radius:10px;background:#fafafa;overflow:hidden
+  }
+  .thinking summary{
+    list-style:none;cursor:pointer;padding:9px 11px;font-size:12px;color:var(--muted);
+    display:flex;align-items:center;gap:7px
+  }
+  .thinking summary::-webkit-details-marker{display:none}
+  .thinking .think-inner{padding:0 11px 10px;color:#777;font-size:12px;white-space:pre-wrap}
+  .streaming-cursor::after{
+    content:"";display:inline-block;width:7px;height:15px;background:#777;
+    margin-left:3px;vertical-align:-2px;animation:blink 1s steps(1) infinite
+  }
+  @keyframes blink{50%{opacity:0}}
+  .error{
+    border:1px solid #efc5c5;background:#fff5f5;color:#9d3030;
+    border-radius:10px;padding:10px 12px;font-size:13px
+  }
+  .retry{
+    display:inline-flex;align-items:center;gap:6px;font-size:11px;color:#8a6a22;
+    background:#fff9e7;border:1px solid #f2e1ab;border-radius:99px;padding:3px 8px;margin-bottom:8px
+  }
+  .message-actions{display:flex;gap:5px;margin-top:7px}
+  .action{
+    border:0;background:transparent;color:#8a8a8a;font-size:11px;padding:3px 5px;border-radius:6px
+  }
+  .action:hover{background:#f3f3f3;color:#444}
+
+  .composer-area{
+    position:relative;padding:12px 16px 18px;background:linear-gradient(to top,#fff 78%,rgba(255,255,255,0))
+  }
+  .composer{
+    width:min(820px,100%);margin:0 auto;border:1px solid #d9d9d9;border-radius:16px;
+    background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.05);display:flex;align-items:flex-end;
+    gap:9px;padding:9px 9px 9px 12px
+  }
+  .composer textarea{
+    min-height:24px;max-height:170px;flex:1;border:0;outline:0;resize:none;
+    line-height:1.55;font-size:15px;padding:6px 3px
+  }
+  .composer textarea::placeholder{color:#8a8a8a}
+  .send{
+    width:36px;height:36px;flex:0 0 36px;border:0;border-radius:10px;
+    background:#111;color:#fff;display:grid;place-items:center;font-size:15px
+  }
+  .send:hover{background:#2a2a2a}
+  .send.stop{background:#efefef;color:#222}
+  .composer-meta{
+    width:min(820px,100%);margin:7px auto 0;display:flex;align-items:center;
+    justify-content:space-between;color:#8a8a8a;font-size:10px;padding:0 3px
+  }
+
+  @media (max-width:900px){
+    .sidebar{width:240px;flex-basis:240px}
+    .messages-inner{padding-left:16px;padding-right:16px}
+  }
+  @media (max-width:720px){
+    .sidebar{
+      position:fixed;z-index:20;left:0;top:0;bottom:0;transform:translateX(-100%);
+      width:290px;box-shadow:12px 0 35px rgba(0,0,0,.12)
+    }
+    .sidebar.open{transform:translateX(0)}
+    .mobile-menu{display:block}
+    .messages-inner{padding-top:16px}
+    .welcome{padding-top:48px}
+    .welcome h1{font-size:24px}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">CF</div>
+      <div>
+        <div class="brand-title">CFC Chat</div>
+        <div class="brand-sub">Streaming playground</div>
+      </div>
+    </div>
+    <div class="sidebar-scroll">
+      <button class="new-chat" id="newChat">＋ <span>New chat</span><span style="margin-left:auto;color:#999">⌘K</span></button>
+
+      <div class="section">
+        <div class="section-title">Model</div>
+        <input id="modelSearch" class="model-search" placeholder="Search models…">
+        <div id="modelList" class="model-list"></div>
+      </div>
+
+      <div class="section settings">
+        <div>
+          <div class="setting-label">Temperature</div>
+          <div class="range-row">
+            <input id="temperature" type="range" min="0" max="2" step="0.1" value="0.7">
+            <span id="temperatureValue" class="range-value">0.7</span>
+          </div>
+        </div>
+        <div>
+          <div class="setting-label">System prompt</div>
+          <textarea id="systemPrompt" class="system">You are a helpful assistant. Answer clearly and concisely.</textarea>
+        </div>
+        <div>
+          <div class="setting-label">Chat endpoint</div>
+          <input id="endpoint" class="endpoint" value="api/chat" spellcheck="false">
+        </div>
+      </div>
+    </div>
+    <div class="sidebar-foot">
+      SSE parser accepts <code>data:{...}</code> and <code>data: {...}</code>.
+      Thinking blocks stay separated from the answer.
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
+      <div class="model-pill"><span class="model-dot"></span><span id="currentModel">Loading…</span></div>
+      <div class="top-spacer"></div>
+      <div class="status" id="status"><span class="status-dot"></span><span id="statusText">Ready</span></div>
+      <button class="top-btn" id="newTop">New</button>
+    </header>
+
+    <section class="messages" id="messagesScroll">
+      <div class="messages-inner" id="messagesInner">
+        <div class="welcome" id="welcome">
+          <div class="welcome-icon">AI</div>
+          <h1>What can I help with?</h1>
+          <p>Clean ChatGPT-style chat UI, resilient SSE streaming, proper event extraction, and separate thinking/output rendering.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="composer-area">
+      <div class="composer">
+        <textarea id="input" rows="1" placeholder="Message CFC…"></textarea>
+        <button id="send" class="send" title="Send">↑</button>
+      </div>
+      <div class="composer-meta">
+        <span id="streamInfo">Ready</span>
+        <span>Enter to send · Shift+Enter for new line</span>
+      </div>
+    </footer>
+  </main>
+</div>
+
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+const state = {
+  streaming: false,
+  abort: null,
+  model: "@cf/moonshotai/kimi-k2.5",
+  messages: [],
+  tokenCount: 0,
+  models: []
+};
+
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+
+function renderInline(text) {
+  let s = escapeHtml(text);
+  s = s.replace(/`([^`\n]+)`/g, "<code>$1</code>");
+  s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  s = s.replace(/__([^_]+)__/g, "<strong>$1</strong>");
+  s = s.replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, "<em>$1</em>");
+  s = s.replace(/(?<!\w)_([^_\n]+)_(?!\w)/g, "<em>$1</em>");
+  s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
+    '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+  return s;
+}
+
+function markdownToHtml(text) {
+  if (!text) return "";
+  const lines = String(text).replace(/\r\n?/g,"\n").split("\n");
+  const out = [];
+  let i = 0;
+
+  while (i < lines.length) {
+    const line = lines[i];
+
+    const fence = line.match(/^```([\w.+-]*)\s*$/);
+    if (fence) {
+      const lang = fence[1] || "";
+      const code = [];
+      i++;
+      while (i < lines.length && !/^```\s*$/.test(lines[i])) {
+        code.push(lines[i]);
+        i++;
+      }
+      if (i < lines.length) i++;
+      const codeText = code.join("\n");
+      out.push(
+        '<div class="code-wrap">' +
+          '<div class="code-head"><span>' + escapeHtml(lang || "code") + '</span>' +
+          '<button class="copy" data-copy="' + escapeHtml(codeText) + '">Copy</button></div>' +
+          '<pre><code>' + escapeHtml(codeText) + '</code></pre>' +
+        '</div>'
+      );
+      continue;
+    }
+
+    if (/^###\s+/.test(line)) { out.push("<h3>"+renderInline(line.slice(4))+"</h3>"); i++; continue; }
+    if (/^##\s+/.test(line)) { out.push("<h2>"+renderInline(line.slice(3))+"</h2>"); i++; continue; }
+    if (/^#\s+/.test(line)) { out.push("<h1>"+renderInline(line.slice(2))+"</h1>"); i++; continue; }
+
+    if (/^>\s?/.test(line)) {
+      const q = [];
+      while (i < lines.length && /^>\s?/.test(lines[i])) {
+        q.push(lines[i].replace(/^>\s?/,""));
+        i++;
+      }
+      out.push("<blockquote>"+q.map(renderInline).join("<br>")+"</blockquote>");
+      continue;
+    }
+
+    if (/^\s*[-*]\s+/.test(line)) {
+      const items = [];
+      while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) {
+        items.push("<li>"+renderInline(lines[i].replace(/^\s*[-*]\s+/,""))+"</li>");
+        i++;
+      }
+      out.push("<ul>"+items.join("")+"</ul>");
+      continue;
+    }
+
+    if (/^\s*\d+\.\s+/.test(line)) {
+      const items = [];
+      while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) {
+        items.push("<li>"+renderInline(lines[i].replace(/^\s*\d+\.\s+/,""))+"</li>");
+        i++;
+      }
+      out.push("<ol>"+items.join("")+"</ol>");
+      continue;
+    }
+
+    if (!line.trim()) { i++; continue; }
+
+    const p = [line];
+    i++;
+    while (i < lines.length &&
+           lines[i].trim() &&
+           !/^```/.test(lines[i]) &&
+           !/^(#{1,3})\s+/.test(lines[i]) &&
+           !/^>\s?/.test(lines[i]) &&
+           !/^\s*[-*]\s+/.test(lines[i]) &&
+           !/^\s*\d+\.\s+/.test(lines[i])) {
+      p.push(lines[i]);
+      i++;
+    }
+    out.push("<p>"+p.map(renderInline).join("<br>")+"</p>");
+  }
+
+  return out.join("");
+}
+
+function splitThinking(raw) {
+  const source = String(raw ?? "").replace(/\r\n?/g,"\n");
+  const open = source.search(/<think>|<analysis>/i);
+  if (open < 0) return {thinking:"", answer:source, active:false};
+
+  const startMatch = source.slice(open).match(/^<(think|analysis)>/i);
+  const tag = startMatch ? startMatch[1] : "think";
+  const start = open + (startMatch ? startMatch[0].length : 0);
+
+  const closeRe = new RegExp("</" + tag + ">","i");
+  const closeMatch = source.slice(start).match(closeRe);
+
+  if (!closeMatch) {
+    return {thinking:source.slice(start), answer:"", active:true};
+  }
+
+  const closeAt = start + closeMatch.index;
+  const thinking = source.slice(start, closeAt);
+  const answer = source.slice(closeAt + closeMatch[0].length);
+  return {thinking, answer, active:false};
+}
+
+function setStatus(kind, text) {
+  const el = $("status");
+  el.className = "status " + (kind || "");
+  $("statusText").textContent = text;
+}
+
+function scrollToBottom(force=false) {
+  const sc = $("messagesScroll");
+  const nearBottom = sc.scrollHeight - sc.scrollTop - sc.clientHeight < 120;
+  if (force || nearBottom) sc.scrollTop = sc.scrollHeight;
+}
+
+function removeWelcome() {
+  const w = $("welcome");
+  if (w) w.remove();
+}
+
+function createMessage(role, text="") {
+  removeWelcome();
+  const wrap = document.createElement("article");
+  wrap.className = "message " + role;
+  const avatar = document.createElement("div");
+  avatar.className = "avatar";
+  avatar.textContent = role === "user" ? "You" : "AI";
+
+  const content = document.createElement("div");
+  content.className = "content";
+
+  const roleLine = document.createElement("div");
+  roleLine.className = "role-line";
+  roleLine.textContent = role === "user" ? "You" : "Assistant";
+
+  const body = document.createElement("div");
+  body.className = "body";
+  body.innerHTML = role === "user" ? escapeHtml(text).replace(/\n/g,"<br>") : markdownToHtml(text);
+
+  content.appendChild(roleLine);
+  content.appendChild(body);
+
+  if (role === "assistant") {
+    const actions = document.createElement("div");
+    actions.className = "message-actions";
+    actions.innerHTML = '<button class="action copy-all">Copy</button>';
+    actions.querySelector(".copy-all").addEventListener("click", async () => {
+      await navigator.clipboard.writeText(body.innerText || "");
+    });
+    content.appendChild(actions);
+  }
+
+  wrap.appendChild(avatar);
+  wrap.appendChild(content);
+  $("messagesInner").appendChild(wrap);
+  scrollToBottom(true);
+  return {wrap, body, content};
+}
+
+function renderAssistant(target, rawText, retryLabel="", streaming=false) {
+  const parts = splitThinking(rawText);
+  let html = "";
+
+  if (retryLabel) html += '<div class="retry">↻ '+escapeHtml(retryLabel)+'</div>';
+
+  if (parts.thinking) {
+    html += '<details class="thinking" '+(parts.active ? "open" : "")+'>';
+    html += '<summary><span>▸</span><span>' + (parts.active ? "Thinking…" : "Thought process") + '</span></summary>';
+    html += '<div class="think-inner">'+escapeHtml(parts.thinking)+'</div></details>';
+  }
+
+  if (parts.answer) html += markdownToHtml(parts.answer);
+  else if (!parts.thinking) html += '<span style="color:#999">…</span>';
+
+  target.innerHTML = html;
+  target.classList.toggle("streaming-cursor", !!streaming && !!parts.answer);
+  wireCopyButtons(target);
+  scrollToBottom();
+}
+
+async function copyText(text, button) {
+  try {
+    await navigator.clipboard.writeText(text);
+    if (button) {
+      const old = button.textContent;
+      button.textContent = "Copied";
+      setTimeout(()=>button.textContent=old, 900);
+    }
+  } catch {}
+}
+
+function wireCopyButtons(root) {
+  root.querySelectorAll(".copy[data-copy]").forEach(btn => {
+    if (btn.dataset.wired) return;
+    btn.dataset.wired = "1";
+    btn.addEventListener("click", () => copyText(btn.getAttribute("data-copy") || "", btn));
+  });
+}
+
+function parseSSEEvent(eventText) {
+  const lines = eventText.replace(/\r\n?/g,"\n").split("\n");
+  const dataLines = [];
+  for (const line of lines) {
+    if (!line || line.startsWith(":")) continue;
+    if (line.startsWith("data:")) {
+      let value = line.slice(5);
+      if (value.startsWith(" ")) value = value.slice(1);
+      dataLines.push(value);
+    }
+  }
+  if (!dataLines.length) return null;
+  const payload = dataLines.join("\n").trim();
+  if (!payload || payload === "[DONE]") return {kind:"done"};
+
+  try {
+    return JSON.parse(payload);
+  } catch {
+    return {kind:"__invalid__", raw:payload};
+  }
+}
+
+function createSSEParser(onEvent) {
+  let buffer = "";
+
+  function feed(chunk) {
+    buffer += chunk;
+    buffer = buffer.replace(/\r\n/g,"\n").replace(/\r/g,"\n");
+
+    let idx;
+    while ((idx = buffer.indexOf("\n\n")) !== -1) {
+      const event = buffer.slice(0, idx);
+      buffer = buffer.slice(idx + 2);
+      const parsed = parseSSEEvent(event);
+      if (parsed) onEvent(parsed);
+    }
+  }
+
+  function flush() {
+    const tail = buffer.trim();
+    buffer = "";
+    if (!tail) return;
+    const parsed = parseSSEEvent(tail);
+    if (parsed) onEvent(parsed);
+  }
+
+  return {feed, flush};
+}
+
+function handleStreamEvent(ev, target, local) {
+  if (!ev) return;
+
+  if (ev.kind === "__invalid__") {
+    local.invalid++;
+    return;
+  }
+
+  if (ev.kind === "completion_id") {
+    local.completionId = ev.id || "";
+    return;
+  }
+
+  if (ev.kind === "model") {
+    if (ev.id || ev.model) {
+      local.modelId = ev.model || ev.id;
+      $("currentModel").textContent = local.modelId;
+    }
+    return;
+  }
+
+  if (ev.kind === "race") {
+    if (ev.phase === "retry") {
+      local.retry = "Retry" + (ev.retries != null ? " " + ev.retries : "");
+      renderAssistant(target, local.raw, local.retry, true);
+    }
+    return;
+  }
+
+  if (ev.kind === "delta") {
+    if (typeof ev.text === "string") {
+      local.raw += ev.text;
+      state.tokenCount++;
+      $("streamInfo").textContent = state.tokenCount + " chunks";
+      renderAssistant(target, local.raw, local.retry, true);
+    }
+    return;
+  }
+
+  if (ev.kind === "error") {
+    local.error = ev.message || "Streaming error";
+    target.innerHTML = '<div class="error">'+escapeHtml(local.error)+'</div>';
+    target.classList.remove("streaming-cursor");
+    return;
+  }
+
+  if (ev.kind === "done") {
+    return;
+  }
+}
+
+async function sendMessage(text) {
+  if (state.streaming || !text.trim()) return;
+
+  state.streaming = true;
+  state.abort = new AbortController();
+  setStatus("", "Streaming…");
+  $("send").classList.add("stop");
+  $("send").textContent = "■";
+  $("streamInfo").textContent = "Connecting…";
+
+  createMessage("user", text.trim());
+  const assistant = createMessage("assistant");
+  const local = {raw:"", retry:"", completionId:"", modelId:"", invalid:0, error:""};
+
+  const endpoint = $("endpoint").value.trim() || "api/chat";
+  const payload = {
+    messages: [{role:"user", content:text.trim()}],
+    model: state.model,
+    temperature: parseFloat($("temperature").value),
+    system: $("systemPrompt").value.trim() || null,
+    stream : true
+  };
+
+  try {
+    const response = await fetch(endpoint, {
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json",
+        "Accept":"text/event-stream"
+      },
+      body:JSON.stringify(payload),
+      signal:state.abort.signal
+    });
+
+    if (!response.ok) {
+      let message = "Request failed (" + response.status + ")";
+      try {
+        const data = await response.json();
+        message = data.detail || data.error || message;
+      } catch {}
+      throw new Error(message);
+    }
+
+    if (!response.body) throw new Error("Streaming response body is unavailable.");
+
+    $("streamInfo").textContent = "Receiving…";
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder("utf-8");
+    const parser = createSSEParser(ev => handleStreamEvent(ev, assistant.body, local));
+
+    while (true) {
+      const {value, done} = await reader.read();
+      if (done) break;
+      parser.feed(decoder.decode(value, {stream:true}));
+    }
+    parser.feed(decoder.decode());
+    parser.flush();
+
+    if (local.invalid) {
+      console.warn("Ignored invalid SSE events:", local.invalid);
+    }
+
+    assistant.body.classList.remove("streaming-cursor");
+    if (!local.raw.trim() && !local.error) {
+      assistant.body.innerHTML = '<span style="color:#999">No content received.</span>';
+    }
+
+    state.messages.push({role:"user", content:text.trim()});
+    if (local.raw) state.messages.push({role:"assistant", content:local.raw});
+    setStatus("live", "Connected");
+    $("streamInfo").textContent = local.completionId ? "Complete · " + local.completionId : "Complete";
+  } catch (err) {
+    assistant.body.classList.remove("streaming-cursor");
+    if (err.name === "AbortError") {
+      setStatus("", "Stopped");
+      $("streamInfo").textContent = "Generation stopped";
+      if (!local.raw.trim()) assistant.body.innerHTML = '<span style="color:#999">Stopped.</span>';
+    } else {
+      setStatus("error", "Connection error");
+      $("streamInfo").textContent = "Request failed";
+      if (!local.error) {
+        assistant.body.innerHTML = '<div class="error">'+escapeHtml(err.message || String(err))+'</div>';
+      }
+    }
+  } finally {
+    state.streaming = false;
+    state.abort = null;
+    $("send").classList.remove("stop");
+    $("send").textContent = "↑";
+  }
+}
+
+function resetChat() {
+  if (state.abort) state.abort.abort();
+  state.messages = [];
+  state.tokenCount = 0;
+  $("messagesInner").innerHTML =
+    '<div class="welcome" id="welcome">' +
+      '<div class="welcome-icon">AI</div>' +
+      '<h1>What can I help with?</h1>' +
+      '<p>Clean ChatGPT-style chat UI, resilient SSE streaming, proper event extraction, and separate thinking/output rendering.</p>' +
+    '</div>';
+  $("streamInfo").textContent = "Ready";
+  setStatus("", "Ready");
+}
+
+function selectModel(name) {
+  state.model = name;
+  document.querySelectorAll(".model-item").forEach(el => {
+    el.classList.toggle("active", el.dataset.model === name);
+  });
+  $("currentModel").textContent = name.split("/").pop() || name;
+}
+
+function renderModels(models) {
+  const list = $("modelList");
+  list.innerHTML = "";
+  if (!models.length) {
+    list.innerHTML = '<div style="color:#999;padding:8px;font-size:12px">No models available</div>';
+    return;
+  }
+  models.forEach((m, i) => {
+    const item = document.createElement("button");
+    item.className = "model-item";
+    item.dataset.model = m.name;
+    item.innerHTML = "<span>"+escapeHtml(m.short || m.name)+"</span>" +
+      '<span class="model-ctx">'+(m.context ? Math.round(m.context/1000)+"k" : "")+'</span>';
+    item.addEventListener("click", () => selectModel(m.name));
+    list.appendChild(item);
+  });
+  if (!models.some(m=>m.name===state.model)) state.model = models[0].name;
+  selectModel(state.model);
+}
+
+async function loadModels() {
+  try {
+    const r = await fetch("/api/models");
+    if (!r.ok) throw new Error();
+    const d = await r.json();
+    const models = Array.isArray(d.data) ? d.data : [];
+    state.models = models;
+    renderModels(models);
+    if (!state.streaming) setStatus("live","Connected");
+  } catch {
+    $("modelList").innerHTML = '<div style="color:#999;padding:8px;font-size:12px">Models endpoint unavailable</div>';
+  }
+}
+
+async function bootHealth() {
+  try {
+    const r = await fetch("/api/health");
+    if (!r.ok) throw new Error();
+    const h = await r.json();
+    setStatus(h.mode === "live" ? "live" : "", h.mode === "live" ? "Live" : "Demo");
+  } catch {
+    setStatus("", "Ready");
+  }
+}
+
+$("temperature").addEventListener("input", e => {
+  $("temperatureValue").textContent = e.target.value;
+});
+
+$("input").addEventListener("input", function() {
+  this.style.height = "auto";
+  this.style.height = Math.min(this.scrollHeight, 170) + "px";
+});
+
+$("input").addEventListener("keydown", e => {
+  if (e.key === "Enter" && !e.shiftKey) {
+    e.preventDefault();
+    const value = $("input").value.trim();
+    if (value) {
+      $("input").value = "";
+      $("input").style.height = "auto";
+      sendMessage(value);
+    }
+  }
+  if (e.key === "Escape" && state.streaming && state.abort) state.abort.abort();
+});
+
+$("send").addEventListener("click", () => {
+  if (state.streaming) {
+    if (state.abort) state.abort.abort();
+    return;
+  }
+  const value = $("input").value.trim();
+  if (!value) return;
+  $("input").value = "";
+  $("input").style.height = "auto";
+  sendMessage(value);
+});
+
+$("newChat").addEventListener("click", () => { resetChat(); $("sidebar").classList.remove("open"); });
+$("newTop").addEventListener("click", resetChat);
+$("menuBtn").addEventListener("click", () => $("sidebar").classList.toggle("open"));
+
+$("modelSearch").addEventListener("input", () => {
+  const q = $("modelSearch").value.toLowerCase().trim();
+  document.querySelectorAll(".model-item").forEach(el => {
+    el.style.display = !q || el.textContent.toLowerCase().includes(q) ? "flex" : "none";
+  });
+});
+
+document.addEventListener("keydown", e => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+    e.preventDefault();
+    resetChat();
+  }
+});
+
+bootHealth();
+loadModels();
+$("input").focus();
+</script>
+</body>
+</html>
