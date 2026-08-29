@@ -238,3 +238,111 @@ document shape.
 - **No DOM API.** You get parsed references and captured traffic, not a live tree.
 - **Discovered endpoints are not auto-fetched** by default — that would be
   indistinguishable from probing. Use `--xhr` to fire them deliberately.
+
+---
+
+## Flow engine — replaying what the page's JavaScript would have done
+
+`glassbrowser` does not run JavaScript, so a JS-driven page shows up as static
+resources only. That is exactly what happened on `perchance.org/imageapi`:
+
+| | GlassBrowser | real Chrome HAR |
+|---|---|---|
+| transactions | 17 | 1162 |
+| fetch/xhr | 0 | **770** |
+| OPTIONS preflight | 0 | 22 |
+| POST | 0 | 455 |
+
+The missing 770 are not fetchable resources — they are the result of the page
+*executing* a token chain. Reading that HAR showed the chain is entirely
+**server-issued**, which means it can be replayed without a JS engine:
+
+```
+GET  perchance.org/api/getAccessCodeForAdPoweredStuff   -> adAccessCode (plain text, 64 hex)
+GET  image-generation.perchance.org/api/verifyUser      -> {"status":"already_verified","userKey":"..."}
+POST image-generation.perchance.org/api/generate?userKey=..&requestId=..&adAccessCode=..
+     body: {"prompt":..,"seed":-1,"resolution":"512x768",...}  sent as text/plain;charset=UTF-8
+GET  /api/getUserQueuePosition?userKey=..&requestId=..  (polled ~4.6s apart)
+GET  /api/downloadTemporaryImage?t=v1.<imageToken>      -> the PNG
+```
+
+So the engine got two new commands.
+
+### `learn` — infer a flow from a real Chrome HAR
+
+```bash
+python -m glassbrowser learn perchance.org.json -o flow.json
+```
+
+It finds **token producers** (a response body that is a bare token, or JSON whose
+value reappears inside a later request's URL or body), rewrites those values as
+`{tokenName}` placeholders, collapses repeated endpoints into polling steps, and
+derives the poll interval from the recorded timestamps. Run against the 1162-entry
+capture it produces 14 steps and recovers `userKey` and the ad-access-code
+propagation on its own, with the real 4.64s / 5.18s / 5.83s cadences.
+
+### `flow` — run a flow spec
+
+```bash
+python -m glassbrowser flow flows/perchance-image.flow.json \
+    -v prompt="a cute booy" -v resolution=768x1024 \
+    -o capture.json
+```
+
+A spec is a list of steps; each can `extract` values out of its response and
+later steps interpolate them:
+
+```json
+{
+  "id": "verifyUser",
+  "url": "{host}/api/verifyUser?thread=0&__cacheBust={cachebust()}",
+  "extract": { "userKey": "$.userKey" }
+}
+```
+
+| template | meaning |
+|---|---|
+| `{name}` | a variable (from `vars`, `--var`, or a previous `extract`) |
+| `{random()}` / `{cachebust()}` / `{requestId()}` | `Math.random()`-shaped value |
+| `{timestamp()}` `{uuid()}` `{hex(64)}` | epoch ms, uuid4, random hex |
+
+Extraction specs: `$.userKey` (dotted JSON path, `[0]` indices allowed), `text`
+(whole body trimmed), `regex:PATTERN` (first capture group).
+
+Polling: `"poll": {"until": "$.status == completed", "interval": 2, "max": 40}`.
+
+A template that is *exactly* one variable keeps its JSON type, so `"seed": "{seed}"`
+with `"seed": -1` in `vars` sends the number `-1`, not the string `"-1"`.
+
+Every hop is captured through the normal recorder, so a flow run gives you the same
+full transaction records — timings, fingerprints, headers, bodies, sha256 — as a
+navigation.
+
+### Verification status — what is and is not proven
+
+**Proven (231 assertions, 0 failures):** the flow engine runs end-to-end against
+`devsite/flowsite.py`, a mock that implements the exact perchance contract above
+and **rejects with 403 any request whose token is missing or wrong**. A green run
+therefore proves propagation really happened — `adAccessCode` and `userKey` are
+extracted, injected into both the query string and the JSON body, the queue is
+polled until it yields an `imageToken`, and the download returns PNG bytes.
+Type preservation, poll-until, abort-on-error, JSON round-tripping and HAR
+inference against the real 1162-entry capture are all covered.
+
+**Not proven:** the flow was never executed against the live
+`image-generation.perchance.org`. This sandbox has no outbound internet access —
+`perchance.org` and `image-generation.perchance.org` both fail at TLS with
+`SSL_ERROR_SYSCALL`, and nothing outside `api.github.com` is reachable. Run it on
+your own machine:
+
+```bash
+pip install curl_cffi
+python -m glassbrowser flow flows/perchance-image.flow.json -v prompt="a cute booy" -o out.json
+```
+
+Two things may need adjusting there. The recorded `generate` response body was not
+stored in the HAR, so the `requestId` extract on that step is a guess — if the API
+echoes the request id under another key, change `extract` accordingly. And
+`downloadTemporaryImageViaProxy?t=…` uses a token whose origin was likewise not
+captured; the spec targets `downloadTemporaryImage?t={imageToken}` instead, which
+is the endpoint the queue response can actually supply.

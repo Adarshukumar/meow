@@ -1,0 +1,65 @@
+{
+  "name": "perchance-image",
+  "description": "Perchance image-generation chain, reconstructed from a real Chrome HAR. Tokens are server-issued and propagated: getAccessCodeForAdPoweredStuff -> adAccessCode, verifyUser -> userKey. generate is POSTed, then the queue is polled until it yields an imageToken, which unlocks the download.",
+  "vars": {
+    "prompt": "a cute booy",
+    "negativePrompt": "",
+    "seed": -1,
+    "resolution": "512x768",
+    "guidanceScale": 7,
+    "channel": "imageapi",
+    "subChannel": "public",
+    "host": "https://image-generation.perchance.org",
+    "apiHost": "https://perchance.org"
+  },
+  "steps": [
+    {
+      "id": "adAccessCode",
+      "method": "GET",
+      "url": "{apiHost}/api/getAccessCodeForAdPoweredStuff?__cacheBust={cachebust()}",
+      "extract": { "adAccessCode": "text" },
+      "note": "plain-text 64-hex token, consumed by generate"
+    },
+    {
+      "id": "verifyUser",
+      "method": "GET",
+      "url": "{host}/api/verifyUser?thread=0&__cacheBust={cachebust()}",
+      "extract": { "userKey": "$.userKey" },
+      "note": "returns {\"status\":\"already_verified\",\"userKey\":\"...\"}"
+    },
+    {
+      "id": "generate",
+      "method": "POST",
+      "url": "{host}/api/generate?userKey={userKey}&requestId={requestId()}&adAccessCode={adAccessCode}&__cacheBust={cachebust()}",
+      "content_type": "text/plain;charset=UTF-8",
+      "body": {
+        "prompt": "{prompt}",
+        "negativePrompt": "{negativePrompt}",
+        "seed": "{seed}",
+        "resolution": "{resolution}",
+        "guidanceScale": "{guidanceScale}",
+        "channel": "{channel}",
+        "subChannel": "{subChannel}",
+        "userKey": "{userKey}",
+        "adAccessCode": "{adAccessCode}",
+        "requestId": "{requestId()}"
+      },
+      "extract": { "requestId": "$.requestId" },
+      "note": "the page sends the JSON body with a text/plain content-type"
+    },
+    {
+      "id": "queue",
+      "method": "GET",
+      "url": "{host}/api/getUserQueuePosition?userKey={userKey}&requestId={requestId}&__cacheBust={cachebust()}",
+      "extract": { "imageToken": "$.imageToken" },
+      "poll": { "until": "$.status == completed", "interval": 2, "max": 40, "jitter": 0.5 },
+      "note": "recorded cadence in the HAR was ~4.6s"
+    },
+    {
+      "id": "download",
+      "method": "GET",
+      "url": "{host}/api/downloadTemporaryImage?t={imageToken}",
+      "note": "returns the generated PNG"
+    }
+  ]
+}

@@ -213,7 +213,109 @@ async def run(args: argparse.Namespace) -> int:
     return exit_code
 
 
+# ─────────────────────────────────────────────────────────────────────────────
+# subcommands: learn (infer a flow from a HAR) and flow (run one)
+# ─────────────────────────────────────────────────────────────────────────────
+
+def cmd_learn(argv) -> int:
+    ap = argparse.ArgumentParser(prog="glassbrowser learn",
+                                 description="Infer an API flow from a real Chrome HAR file.")
+    ap.add_argument("har", help="path to a .har / Chrome network-log JSON export")
+    ap.add_argument("-o", "--out", default="flow.json", help="output flow spec (default flow.json)")
+    ap.add_argument("--max-steps", type=int, default=24)
+    ap.add_argument("--all-paths", action="store_true",
+                    help="do not restrict to /api/ paths (noisier)")
+    ap.add_argument("--include-trackers", action="store_true",
+                    help="keep ad-tech / analytics hosts")
+    a = ap.parse_args(argv)
+
+    from .flows import infer_flow_from_file
+    spec = infer_flow_from_file(
+        a.har, max_steps=a.max_steps,
+        api_only=not a.all_paths, include_trackers=a.include_trackers,
+    )
+    with open(a.out, "w", encoding="utf-8") as f:
+        json.dump(spec.to_dict(), f, indent=2, ensure_ascii=False)
+    print(spec.description)
+    print(f"\n  {len(spec.steps)} steps -> {a.out}")
+    print(f"  variables to supply: {sorted(k for k, v in spec.vars.items() if not v) or '(none)'}")
+    for st in spec.steps:
+        poll = f"  [poll {st.poll.interval}s x{st.poll.max}]" if st.poll else ""
+        print(f"    {st.method:<6} {st.id}{poll}")
+        for k, v in (st.extract or {}).items():
+            print(f"           extracts {k} <- {v}")
+    return 0
+
+
+def cmd_flow(argv) -> int:
+    ap = argparse.ArgumentParser(prog="glassbrowser flow",
+                                 description="Run an API flow spec and capture every step.")
+    ap.add_argument("spec", help="flow JSON file")
+    ap.add_argument("-o", "--out", default=None, help="capture output path")
+    ap.add_argument("-v", "--var", action="append", default=[], metavar="NAME=VALUE",
+                    help="set a flow variable (repeatable)")
+    ap.add_argument("--impersonate", default="chrome")
+    ap.add_argument("--timeout", type=float, default=60.0)
+    ap.add_argument("--insecure", action="store_true")
+    ap.add_argument("-q", "--quiet", action="store_true")
+    ap.add_argument("--no-color", action="store_true")
+    ap.add_argument("--list-vars", action="store_true", help="show required variables and exit")
+    a = ap.parse_args(argv)
+
+    from .flows import load_flow, FlowRunner
+    spec = load_flow(a.spec)
+    overrides = {}
+    for item in a.var:
+        if "=" not in item:
+            print(f"invalid --var {item!r}, expected NAME=VALUE", file=sys.stderr)
+            return 2
+        k, v = item.split("=", 1)
+        overrides[k.strip()] = v
+
+    if a.list_vars:
+        print(f"flow: {spec.name}")
+        for st in spec.steps:
+            print(f"  {st.method:<6} {st.id}")
+        print("\nvariables:")
+        for k, v in (spec.vars or {}).items():
+            print(f"  {k:<28} default={v!r}")
+        return 0
+
+    async def go():
+        rec = Recorder(echo=not a.quiet, color=False if a.no_color else None)
+        browser = GlassBrowser(impersonate=a.impersonate, timeout=a.timeout,
+                               verify=not a.insecure, recorder=rec, depth=0)
+        try:
+            runner = FlowRunner(browser)
+            out = await runner.run(spec, overrides)
+        finally:
+            await browser.close()
+
+        rec.header("FLOW VARIABLES")
+        for k, v in out["vars"].items():
+            shown = v if len(str(v)) <= 60 else str(v)[:32] + "..."
+            rec._print(f"  {rec.c.dim(k.ljust(30))} {shown}")
+
+        path = a.out or f"flow-{spec.name}.json"
+        rec.write_json(path, {"flow": spec.to_dict(), "vars": out["vars"]})
+        rec._print()
+        rec._print(f"  {rec.c.bold('capture written')}  {rec.c.green(path)}  "
+                   f"{rec.c.dim(f'({os.path.getsize(path):,} bytes)')}")
+        return 0
+
+    try:
+        return asyncio.run(go())
+    except KeyboardInterrupt:
+        print("\ninterrupted", file=sys.stderr)
+        return 130
+
+
 def main(argv=None) -> int:
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if argv and argv[0] == "learn":
+        return cmd_learn(argv[1:])
+    if argv and argv[0] == "flow":
+        return cmd_flow(argv[1:])
     args = build_parser().parse_args(argv)
     try:
         return asyncio.run(run(args))
