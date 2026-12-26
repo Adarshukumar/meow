@@ -60,23 +60,32 @@ jobs:
           echo "::add-matcher::$RUNNER_TEMP/kotlin-matcher.json"
 
       - name: Unit tests
-        run: gradle --no-daemon --console=plain testDebugUnitTest
+        run: |
+          set -o pipefail
+          gradle --no-daemon --console=plain testDebugUnitTest 2>&1 | tee "$RUNNER_TEMP/gradle-test.log"
 
       - name: Report unit test failures
         if: always()
         run: |
           python3 - <<'PY'
-          import glob, xml.etree.ElementTree as ET
+          import glob, os, xml.etree.ElementTree as ET
+          def esc(s):
+              return s.replace('%', '%25').replace('\r', '').replace('\n', '%0A')
+          log = os.path.join(os.environ['RUNNER_TEMP'], 'gradle-test.log')
+          if os.path.exists(log):
+              lines = open(log, errors='replace').read().splitlines()
+              hits = [i for i, l in enumerate(lines)
+                      if l.startswith('What went wrong') or l.startswith('e: ') or ' FAILED' in l]
+              seg = lines[max(0, hits[0] - 2):][:120] if hits else lines[-120:]
+              print('\n'.join(seg))
+              print('::error title=Gradle output::' + esc('\n'.join(seg[:100])))
           files = glob.glob('app/build/test-results/testDebugUnitTest/*.xml')
-          print("test report files:", len(files))
-          failed = 0
+          print('test report files:', len(files))
           for f in files:
               for tc in ET.parse(f).getroot().iter('testcase'):
                   for bad in list(tc.findall('failure')) + list(tc.findall('error')):
-                      failed += 1
-                      msg = (bad.get('message') or bad.text or '')[:500].replace('\n', ' ')
-                      print(f"::error title={tc.get('classname')}.{tc.get('name')}::{msg}")
-          print("failed tests:", failed)
+                      msg = (bad.get('message') or bad.text or '')[:500]
+                      print('::error title=' + tc.get('classname', '') + '.' + tc.get('name', '') + '::' + esc(msg))
           PY
 
       - name: Build debug APK
