@@ -1,6 +1,6 @@
 package com.swiftweb.browser.util
 
-import android.net.Uri
+import java.net.URLEncoder
 
 enum class SearchEngine(val key: String, val label: String, val template: String) {
     GOOGLE("google", "Google", "https://www.google.com/search?q=%s"),
@@ -22,6 +22,6 @@ object UrlUtils {
 
         val looksLikeHost = !s.contains(' ') && !s.endsWith('.') &&
             (s.contains('.') || s.startsWith("localhost"))
-        return if (looksLikeHost) "https://$s" else engine.template.replace("%s", Uri.encode(s))
+        return if (looksLikeHost) "https://$s" else engine.template.replace("%s", URLEncoder.encode(s, "UTF-8").replace("+", "%20"))
     }
 }

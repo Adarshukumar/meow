@@ -53,23 +53,31 @@ swiftweb-browser/
     util/FilterSync.kt         background download of filter lists
     util/BookmarkIO.kt         Netscape bookmark HTML read and write
     util/UrlUtils.kt           address-bar input to URL or search
+  app/src/test/              JVM unit tests (URL, ad block, bookmark HTML)
   app/src/main/res/            layouts, menus, strings, theme, adaptive icon
 ```
 
 ## Build
 
-Requirements: JDK 17, Android SDK Platform 34 and Build-Tools 34.
+Requirements: JDK 17, Android SDK Platform 34 and Build-Tools 34, Gradle 8.2.
 
-The Gradle wrapper jar is not committed. Generate it once, then build:
+**Automatic (GitHub Actions):** every push to `arena/cc45375f-meow` that touches this
+folder runs `.github/workflows/build-apk.yml`. It runs the unit tests, builds the debug
+APK, and publishes it on the repository's Releases page as `SwiftWeb-Browser.apk`.
+
+**Locally:**
 
 ```bash
 cd swiftweb-browser
-gradle wrapper --gradle-version 8.2     # needs a local Gradle 8.x install
-./gradlew assembleDebug
-# APK: app/build/outputs/apk/debug/app-debug.apk
+gradle --no-daemon testDebugUnitTest   # unit tests
+gradle --no-daemon assembleDebug       # APK: app/build/outputs/apk/debug/app-debug.apk
 ```
 
 Or open the `swiftweb-browser` folder in Android Studio and run it from there.
+
+**Install on a phone:** copy `SwiftWeb-Browser.apk` to the phone, open it, and allow
+installs from that source when Android asks. The debug build is signed with Android's
+debug key, so it installs directly but is not suitable for Play Store distribution.
 
 ## Known limits
 
@@ -83,9 +91,9 @@ Or open the `swiftweb-browser` folder in Android Studio and run it from there.
   support scriptlet or extended ABP syntax, and the built-in lists are a small starter set.
 - **Chrome stays in the system theme.** Night mode darkens web pages only.
 - **Save page** writes a `.mht` archive, which some viewers cannot open.
-- **Not compiled in this environment.** The sources were written and checked for
-  structure and resource references, but a Gradle build has not been run here.
-  Expect to fix small compile issues on first build.
+- **Testing.** Unit tests cover URL handling, ad-block rules and bookmark HTML.
+  Browser behaviour (rendering, downloads, the element picker) is not covered by
+  automated tests and should be checked by hand on a device.
 
 ## Disclaimer
 

@@ -168,8 +168,10 @@ class MainActivity : AppCompatActivity() {
                     customViewCallback != null -> hideCustomView()
                     wv != null && wv.canGoBack() -> wv.goBack()
                     else -> {
+                        // Let the system finish the activity, then re-arm this callback.
                         isEnabled = false
                         onBackPressedDispatcher.onBackPressed()
+                        isEnabled = true
                     }
                 }
             }

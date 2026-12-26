@@ -1,0 +1,75 @@
+name: Build SwiftWeb APK
+
+# Builds the SwiftWeb Browser app in swiftweb-browser/, runs its unit tests,
+# and publishes the debug APK as a GitHub Release.
+
+on:
+  push:
+    branches: [arena/cc45375f-meow]
+    paths:
+      - "swiftweb-browser/**"
+      - ".github/workflows/build-apk.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: swiftweb-browser
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android platform and build tools
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager "platforms;android-34" "build-tools;34.0.0"
+
+      - name: Set up Gradle 8.2
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.2"
+
+      - name: Unit tests
+        run: gradle --no-daemon testDebugUnitTest
+
+      - name: Build debug APK
+        run: gradle --no-daemon assembleDebug
+
+      - name: Name the APK
+        run: cp app/build/outputs/apk/debug/app-debug.apk SwiftWeb-Browser.apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SwiftWeb-Browser-apk
+          path: swiftweb-browser/SwiftWeb-Browser.apk
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v1.0.${{ github.run_number }}"
+          gh release create "$TAG" SwiftWeb-Browser.apk \
+            --target "${{ github.sha }}" \
+            --title "SwiftWeb Browser $TAG" \
+            --notes "Debug build of SwiftWeb Browser from commit ${{ github.sha }}. Unit tests passed. To install, allow installs from this source on your phone and open SwiftWeb-Browser.apk."
