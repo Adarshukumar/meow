@@ -52,8 +52,32 @@ jobs:
         with:
           gradle-version: "8.2"
 
+      - name: Register Kotlin error matcher
+        run: |
+          cat > "$RUNNER_TEMP/kotlin-matcher.json" <<'JSON'
+          {"problemMatcher":[{"owner":"kotlin-error","severity":"error","pattern":[{"regexp":"^e: file://(.*):(\\d+):(\\d+)\\s+(.*)$","file":1,"line":2,"column":3,"message":4}]}]}
+          JSON
+          echo "::add-matcher::$RUNNER_TEMP/kotlin-matcher.json"
+
       - name: Unit tests
-        run: gradle --no-daemon testDebugUnitTest
+        run: gradle --no-daemon --console=plain testDebugUnitTest
+
+      - name: Report unit test failures
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import glob, xml.etree.ElementTree as ET
+          files = glob.glob('app/build/test-results/testDebugUnitTest/*.xml')
+          print("test report files:", len(files))
+          failed = 0
+          for f in files:
+              for tc in ET.parse(f).getroot().iter('testcase'):
+                  for bad in list(tc.findall('failure')) + list(tc.findall('error')):
+                      failed += 1
+                      msg = (bad.get('message') or bad.text or '')[:500].replace('\n', ' ')
+                      print(f"::error title={tc.get('classname')}.{tc.get('name')}::{msg}")
+          print("failed tests:", failed)
+          PY
 
       - name: Build debug APK
         run: gradle --no-daemon assembleDebug
