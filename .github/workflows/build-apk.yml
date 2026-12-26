@@ -75,7 +75,7 @@ jobs:
           if os.path.exists(log):
               lines = open(log, errors='replace').read().splitlines()
               hits = [i for i, l in enumerate(lines)
-                      if l.startswith('What went wrong') or l.startswith('e: ') or ' FAILED' in l]
+                      if 'What went wrong' in l or l.startswith('e: ') or 'e: file' in l or ' FAILED' in l]
               seg = lines[max(0, hits[0] - 2):][:120] if hits else lines[-120:]
               print('\n'.join(seg))
               print('::error title=Gradle output::' + esc('\n'.join(seg[:100])))
