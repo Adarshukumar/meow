@@ -1,0 +1,109 @@
+healthy: false
+environment_healthy: false
+scope:
+  mode: audit-wide
+  clients: []
+  providers: []
+  skill: false
+  target: null
+informational_checks: []
+providerInspections[4]:
+  - id: ghidra
+    configured: false
+    available: false
+    providerVersion: null
+    registrationEnvironment:
+    checks[1]{name,detail,ok,code,remediation,classification}:
+      configuration,GHIDRA_INSTALL_DIR is not set,false,not_configured,"Ghidra is an open-source reverse-engineering tool that turns compiled programs into readable code; setting it up installs Java and Ghidra. Explain this to the person and ask before installing it. Install a 64-bit JDK 25 or newer and extract a Ghidra 12.x (>=12.2) release, then set GHIDRA_INSTALL_DIR to that release directory.",missing_analysis_engine
+  - id: ida
+    configured: false
+    available: false
+    providerVersion: null
+    registrationEnvironment:
+    checks[1]{name,ok,code,detail,remediation,classification}:
+      registration,false,not_configured,IDA MCP registration is not configured.,IDA is Hex-Rays' reverse-engineering tool that turns compiled programs into readable code; setting it up installs IDA and its MCP server. Explain this to the person and ask before installing it. Set REA_IDA_MCP_CONFIG to your upstream IDA MCP registration JSON; see docs/providers/ida-provider.md.,missing_analysis_engine
+  - id: jadx
+    configured: false
+    available: false
+    providerVersion: null
+    registrationEnvironment:
+    checks[1]{name,ok,code,detail,remediation,classification}:
+      configuration,false,not_configured,REA_JADX_MCP_JAR is not set.,"JADX is an open-source tool that turns Android apps back into readable Java code; setting it up downloads its jadx-headless-mcp JAR and needs a full Java JDK. Explain this to the person and ask before installing it. Download the jadx-headless-mcp 0.8.0 release JAR from https://github.com/1013503897/jadx-headless-mcp/releases/download/v0.8.0/jadx-headless-mcp-0.8.0-all.jar, verify SHA-256 4b9a01c23845c123c217840182d2b5f2c26a7ca20dec3d08810b310fc80a2372, and set REA_JADX_MCP_JAR to its absolute path. REA does not download or install it.",missing_analysis_engine
+  - id: kuna
+    configured: false
+    available: false
+    providerVersion: null
+    registrationEnvironment:
+    checks[1]{name,ok,code,detail,remediation,classification,details{configured}}:
+      installation,false,not_configured,REA_KUNA_COMMAND is not set.,"Kuna is an open-source decompiler, shipped as one kuna executable, that turns compiled programs into readable code; setting it up installs that executable. Explain this to the person and ask before installing it. Set REA_KUNA_COMMAND to the absolute path of a caller-supplied kuna executable (verified with 1.1000). REA does not download, install or update Kuna.",missing_analysis_engine,false
+checks[8]:
+  - name: node
+    ok: true
+    classification: healthy
+    detail: 22.23.4
+    details:
+      runtime: node
+      version: 22.23.4
+  - name: host
+    ok: true
+    classification: healthy
+    detail: debian 12
+  - name: hopper
+    ok: false
+    classification: missing_analysis_engine
+    remediation: "This host reports debian 12, deb packages on x64. Automated Hopper setup requires an x86_64 host running Ubuntu 24.04+, Fedora 41+, Nobara 44+, Arch Linux, CachyOS, or Omarchy; configure an existing supported provider instead."
+  - name: ghidra
+    ok: false
+    classification: missing_analysis_engine
+    detail: GHIDRA_INSTALL_DIR is not set
+    remediation: "Ghidra is an open-source reverse-engineering tool that turns compiled programs into readable code; setting it up installs Java and Ghidra. Explain this to the person and ask before installing it. Install a 64-bit JDK 25 or newer and extract a Ghidra 12.x (>=12.2) release, then set GHIDRA_INSTALL_DIR to that release directory."
+  - name: ida-registration
+    ok: false
+    classification: missing_analysis_engine
+    detail: IDA MCP registration is not configured.
+    remediation: IDA is Hex-Rays' reverse-engineering tool that turns compiled programs into readable code; setting it up installs IDA and its MCP server. Explain this to the person and ask before installing it. Set REA_IDA_MCP_CONFIG to your upstream IDA MCP registration JSON; see docs/providers/ida-provider.md.
+  - name: jadx
+    ok: false
+    classification: missing_analysis_engine
+    detail: REA_JADX_MCP_JAR is not set.
+    remediation: "JADX is an open-source tool that turns Android apps back into readable Java code; setting it up downloads its jadx-headless-mcp JAR and needs a full Java JDK. Explain this to the person and ask before installing it. Download the jadx-headless-mcp 0.8.0 release JAR from https://github.com/1013503897/jadx-headless-mcp/releases/download/v0.8.0/jadx-headless-mcp-0.8.0-all.jar, verify SHA-256 4b9a01c23845c123c217840182d2b5f2c26a7ca20dec3d08810b310fc80a2372, and set REA_JADX_MCP_JAR to its absolute path. REA does not download or install it."
+  - name: kuna-installation
+    ok: false
+    classification: missing_analysis_engine
+    detail: REA_KUNA_COMMAND is not set.
+    remediation: "Kuna is an open-source decompiler, shipped as one kuna executable, that turns compiled programs into readable code; setting it up installs that executable. Explain this to the person and ask before installing it. Set REA_KUNA_COMMAND to the absolute path of a caller-supplied kuna executable (verified with 1.1000). REA does not download, install or update Kuna."
+    details:
+      configured: false
+  - name: "skill:identity"
+    ok: false
+    classification: config_drift
+    detail: Installed REA skill identity is missing.
+    remediation: Run rea setup to update the installed REA skill.
+identity:
+  cli_package_version: 7.2.0
+  expected_skill_version: "64"
+  sdk:
+    server: 2.4.0
+    client_test: 2.4.0
+    core: 2.4.0
+  catalog:
+    counts:
+      cli_commands: 231
+      mcp_tools: 288
+      mcp_prompts: 6
+    digests:
+      tools_sha256: 874ed7bd071851837ced2a47326d4feae70d89a398e7cc1f05a3e6fdab13af45
+      prompts_sha256: 60078bd8ef8bd152b51440e7579fba2059beec18fec5148dd0ec10ef013213fe
+      combined_sha256: a50c4c865b64c20086b3d8fbd7386d051bf2c4946c003bc17ac488365febfc38
+  live_server:
+    state: unknown
+    remediation: "Call binary_session in the active client to inspect the running server identity; a registration whose saved scope omits the session family cannot report it, so include session through rea setup --tool-families and restart first."
+  installations:
+    paths: []
+    state: unknown
+  skill:
+    installed_version: null
+    installed_tool_count: null
+    state: missing
+    remediation: Run rea setup to update the installed REA skill.
+  registrations: []

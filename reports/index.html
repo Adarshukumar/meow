@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soul Browser — App Audit Viewer</title>
+<style>
+  :root{--red:#e4002b;--ink:#14161a;--mut:#5c6470;--line:#e5e8ee;--bg:#f6f7f9;--card:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+  header{background:#fff;border-bottom:1px solid var(--line);padding:22px 20px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  h1{font-size:26px;margin:0 0 4px;display:flex;align-items:center;gap:12px}
+  h1 img{width:44px;height:44px;border-radius:50%;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+  h2{font-size:19px;margin:28px 0 10px}
+  .sub{color:var(--mut)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .card b{display:block;margin-bottom:4px}
+  .card p{margin:0;color:var(--mut);font-size:13.5px}
+  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13.5px}
+  th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{background:#fafbfc}
+  code{background:#eef1f6;border-radius:5px;padding:1px 5px;font-size:12.5px;word-break:break-all}
+  .pill{display:inline-block;border:1px solid var(--line);background:#fff;border-radius:999px;padding:2px 10px;margin:2px;font-size:12.5px}
+  .warn{background:#fff8e6;border:1px solid #f0d48a;border-radius:12px;padding:12px 14px}
+  .ok{background:#eefaf1;border:1px solid #b7e3c3;border-radius:12px;padding:12px 14px}
+  a{color:var(--red);font-weight:600}
+  .icons{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-end}
+  .icons figure{margin:0;text-align:center}
+  .icons img{background:#fff;border:1px solid var(--line);border-radius:14%;max-width:100%}
+  .icons figcaption{color:var(--mut);font-size:12px;margin-top:6px}
+  footer{color:var(--mut);font-size:12.5px;padding:26px 20px 40px}
+  .mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;word-break:break-all}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1><img src="assets/ic_launcher_xxxhdpi.png" alt="Soul Browser icon"> Soul Browser — full app audit</h1>
+  <div class="sub">Package <code>com.mycompany.app.soulbrowser</code> · SoulSoft · static analysis of all 3 APKs in this repo (branch <code>arena/49bb4f64-meow</code>). Full text: <a href="SOUL_BROWSER_AUDIT.md">SOUL_BROWSER_AUDIT.md</a></div>
+</div></header>
+<main class="wrap">
+
+<h2>App branding (extracted from the APK)</h2>
+<div class="icons">
+  <figure><img src="assets/ic_launcher_mdpi.png" width="72" alt="Launcher icon"><figcaption>Launcher icon</figcaption></figure>
+  <figure><img src="assets/ic_launcher_xxxhdpi.png" width="128" alt="Launcher icon xxxhdpi"><figcaption>Launcher icon · xxxhdpi 192px</figcaption></figure>
+  <figure><img src="assets/ic_launcher_foreground.png" width="150" alt="Adaptive icon foreground"><figcaption>Adaptive-icon foreground</figcaption></figure>
+  <figure><img src="assets/ic_splash_foreground.png" width="180" alt="Splash foreground"><figcaption>Splash screen mark</figcaption></figure>
+  <figure><img src="assets/ic_adblock.png" width="72" alt="Adblock toolbar icon"><figcaption>Built-in adblock toolbar icon</figcaption></figure>
+</div>
+<p class="sub">Red angular “S” bolt on white. Night splash variant also ships (<code>ic_splash_night</code>).</p>
+
+<h2>⚠️ Which APK is which — signing verdict</h2>
+<div class="warn"><b>Only 1 of the 3 APKs is provably Play-distributed.</b> 1.4.86 was re-signed by “TRUMods”, 1.6.45 by “GETMODPC” and is additionally packed (360 jiagu: <code>libjiagu/libstub/libyrf</code>) so its real code is hidden at install time. REA + OpenSSL agree on all signers; full fingerprints in <code>data/summary.json</code> and <code>data/rea/*.signature.evidence.json</code>.</div>
+<table>
+<tr><th>Build</th><th>Version</th><th>Size</th><th>min→target SDK</th><th>Classes (Soul top-level)</th><th>Signer</th><th>SHA-256</th></tr>
+<tr><td>APKMirror bundle</td><td>1.4.13 (413)</td><td>37.2 MB</td><td>21 → 34</td><td>35,646 (652)</td><td>Google BNDLTOOL · source-stamp ✅</td><td class="mono">8e44150e…951f</td></tr>
+<tr><td>Soul Browser v1.4.86 (Premium)</td><td>1.4.86 (486)</td><td>30.3 MB</td><td>24 → 37</td><td>41,577 (708)</td><td>CN=TRUMods ⚠️ re-signed</td><td class="mono">c54ed706…0707</td></tr>
+<tr><td>Soul Browser v1.6.45 Modded by Getmodpc.net</td><td>1.6.45 (645)</td><td>34.5 MB</td><td>23 → 36</td><td>39,309 (718)</td><td>O=GETMODPC ⚠️ re-signed + packed</td><td class="mono">014a5252…41b</td></tr>
+</table>
+
+<h2>What the app does (feature map)</h2>
+<div class="grid">
+  <div class="card"><b>🗂️ Tabs &amp; home</b><p>Multi-tab + secret (incognito) tabs, tab groups/colours, thumbnails &amp; session restore, wallpaper home page, dark-mode home, Google News RSS start page.</p></div>
+  <div class="card"><b>🚫 Built-in adblocker</b><p>~35 EasyList-family subscriptions (EasyList, EasyPrivacy, Fanboy, Indian/Korean lists…) + custom per-site element hiding (<code>DbAdsCmd</code>).</p></div>
+  <div class="card"><b>🧩 Userscripts</b><p>Tampermonkey-style scripts: include/exclude/match patterns, @require/@resource, GM storage APIs, built-in editor.</p></div>
+  <div class="card"><b>⬇️ Download manager + video sniffer</b><p>Detects mp4/HLS(m3u8)/DASH(mpd) streams on pages (incl. YouTube/Reddit handling), background foreground-service downloads, resume positions.</p></div>
+  <div class="card"><b>🧲 Torrent streaming</b><p>Opens .torrent files, streams while downloading via libtorrent (<code>libjlibtorrent-1.2.19</code>).</p></div>
+  <div class="card"><b>📺 Chromecast</b><p>Google Cast mini + expanded controls, track chooser, cast guide.</p></div>
+  <div class="card"><b>🔐 Proxy VPN</b><p>Android VpnService TUN → Go tun2socks (<code>libgojni.so</code>) → your own SOCKS5 proxy server. Not a built-in VPN service.</p></div>
+  <div class="card"><b>🔒 App lock + password vault</b><p>Pattern / PIN / password / fingerprint lock, secret tabs, per-site saved logins (<code>DbBookPass</code>), per-site permission memory.</p></div>
+  <div class="card"><b>🌐 Translate · OCR · TTS · QR</b><p>Page translate, ML Kit OCR (Latin/Korean/Japanese/Chinese/Devanagari), text-to-speech reading, barcode/QR scan (1.4.13 &amp; 1.6.45).</p></div>
+  <div class="card"><b>🎬 Media players &amp; library</b><p>Video player with PiP + subtitle sync, music player, image viewer/editor, ZIP-comic &amp; PDF viewers, device album indexing.</p></div>
+  <div class="card"><b>🎛️ 42 settings screens</b><p>Toolbar layout, gestures, swipe, one-hand area, floating button, fonts, per-site rules, image/video tap actions…</p></div>
+  <div class="card"><b>💾 Backup &amp; widgets</b><p>Backup/restore (prefs + 7 DBs), dark/light bookmark &amp; search home-screen widgets, normal/secret launcher shortcuts.</p></div>
+</div>
+
+<h2>UI structure — how screens are built</h2>
+<p>Soul's UI is <b>built in code, not XML</b>: of 111 layout files in 1.4.86, Soul's own are only widgets, the player notification and Cast library layouts. The rest is programmatic views — hence 8,871 own classes (708 top-level) dominated by <code>dialog</code> (2,842), <code>web</code> (1,724), <code>main</code> (1,002) and <code>setting</code> (823).</p>
+<div>
+  <span class="pill"><code>WebViewActivity</code> — LAUNCHER, main browser shell (PiP)</span>
+  <span class="pill"><code>WebLauncher</code> — default browser (VIEW http/https, WEB_SEARCH, SEND)</span>
+  <span class="pill"><code>MainPermission</code> / <code>MainLauncher</code> — start-up gates</span>
+  <span class="pill"><code>MainList*</code> — Agent · Album · Cast · Down · Image · Memo · Search panels</span>
+  <span class="pill"><code>Setting*</code> ×42 — see audit §3</span>
+  <span class="pill"><code>lock.*</code> — Pattern · PIN · Pass · Fingerprint</span>
+  <span class="pill"><code>VideoActivity</code> · <code>EditorActivity</code> · <code>ImageView*</code></span>
+  <span class="pill"><code>widget.*</code> — Book/Search × Light/Dark</span>
+</div>
+
+<h2>Internal data (SQLite, one DB per feature)</h2>
+<table>
+<tr><th>Area</th><th>Tables</th><th>Stores</th></tr>
+<tr><td>Bookmarks &amp; history</td><td><code>DbBookWeb</code> <code>DbBookQuick</code> <code>DbBookHistory</code> <code>DbBookIcon</code></td><td>Bookmark tree, quick tiles, history + counts, favicon BLOBs</td></tr>
+<tr><td>Tabs &amp; session</td><td><code>DbBookTab2/3</code> <code>DbTabState</code> <code>DbTabThumb</code></td><td>Tab groups, scroll/state restore, thumbnails</td></tr>
+<tr><td>Passwords &amp; privacy</td><td><code>DbBookPass</code> <code>DbBookPms</code> <code>DbBookPop</code> <code>DbBookBlock</code></td><td>Saved logins, site permissions, popup policy, image blocker</td></tr>
+<tr><td>Scripts</td><td><code>DbBookScript_table_*</code> (6)</td><td>Userscript patterns, @require/@resource, GM values</td></tr>
+<tr><td>Media</td><td><code>DbAlbum</code> <code>DbCmp</code> <code>DbPdf</code> <code>DbBookSub</code> <code>DbBookVpos</code></td><td>Photo/comic/PDF indexes, subtitles, video resume</td></tr>
+<tr><td>Monetisation</td><td><code>DbBookPay</code></td><td>Premium purchase records (Play Billing 9.1.0)</td></tr>
+</table>
+<p class="sub">⚠️ Android Auto Backup includes <code>DbBookPass.db</code> (passwords), history and tabs. Cleartext HTTP is permitted and user CAs are trusted (<code>network_security_config.xml</code>). FileProvider exposes <code>root-path "."</code>. Details in audit §5–§7.</p>
+
+<h2>Permissions (1.4.86, 25)</h2>
+<p>Location (fine+coarse) · Camera · Microphone · Storage (≤API32) · <code>QUERY_ALL_PACKAGES</code> · <code>REQUEST_INSTALL_PACKAGES</code> · Biometric · Wallpaper · Foreground-service (dataSync) · Notifications · Billing · Ad-ID. The 1.6.45 mod strips BILLING/AD_ID/WAKE_LOCK. Full list: <code>data/summary.json</code>.</p>
+
+<h2>REA cross-check (morluto/rea)</h2>
+<div class="ok">✅ <code>rea-agents@7.2.0 inspect-apk-signature</code> ran on all 3 APKs — Evidence in <code>data/rea/</code> (v1/v2/v3 agree; strongest scheme v3). ⛔ Android class/manifest inspection needs the jadx-headless-mcp JAR + JDK (absent here, REA doctor in <code>data/rea/doctor.txt</code>) — those facts were extracted directly by <code>analysis/analyze_apks.py</code> from the same APK bytes. Run <code>npx rea-agents setup</code> on your PC to finish the decompile-level pass — steps in audit §9.</div>
+
+<h2>Evidence files</h2>
+<div class="card mono" style="white-space:pre-line">data/summary.json — 3-APK comparison
+data/*&lt;version&gt;*.json — manifest, components, classes, URLs, DDL, layouts per APK
+data/*.arsc-strings.txt — every decoded UI string (all locales)
+data/*.dex-strings-soul.txt — Soul class inventory
+data/rea/*.signature.evidence.json — REA signature evidence
+data/rea/doctor.txt — REA environment check
+Reproduce: python3 analysis/analyze_apks.py</div>
+</main>
+<footer><div class="wrap">Static analysis only — no code was executed on a device. Modded/re-signed builds are flagged, not endorsed; prefer the official Play Store release for daily use.</div></footer>
+</body>
+</html>
