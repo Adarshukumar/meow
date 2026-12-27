@@ -30,12 +30,12 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
+      # GitHub runners ship the Android SDK + cmdline-tools at $ANDROID_HOME;
+      # we only add the platform/build-tools this project targets (35).
       - name: Install SDK packages (platform 35)
         run: |
-          sdkmanager "platforms;android-35" "build-tools;35.0.0" "platform-tools"
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager --install "platforms;android-35" "build-tools;35.0.0" "platform-tools"
 
       - name: Set up Gradle 8.9 (with cache)
         uses: gradle/actions/setup-gradle@v4
