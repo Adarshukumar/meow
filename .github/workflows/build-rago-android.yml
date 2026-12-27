@@ -85,14 +85,14 @@ jobs:
         continue-on-error: true
         run: |
           mkdir -p rea-evidence
-          npx -y rea-agents@7.2.0 inspect-apk-signature "rago/android/app/build/outputs/apk/debug/app-debug.apk" > rea-evidence/rago-signature.json 2> rea-evidence/rago-signature.err || true
+          npx -y rea-agents@7.2.0 inspect-apk-signature "app/build/outputs/apk/debug/app-debug.apk" > rea-evidence/rago-signature.json 2> rea-evidence/rago-signature.err || true
           ls -la rea-evidence/ || true
 
       - name: Publish APK (+ REA evidence) to GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          cp rago/android/app/build/outputs/apk/debug/app-debug.apk rago-v1.0.0-android.apk
+          cp app/build/outputs/apk/debug/app-debug.apk rago-v1.0.0-android.apk
           gh release view v1.0.0-android > /dev/null 2>&1 || gh release create v1.0.0-android --title "RAGO Android v1.0.0" --notes "Kotlin Android build of RAGO Browser (debug-signed, installable). Built by GitHub Actions from rago/android on every push; asset is overwritten with the latest build. Full Soul-parity feature set — see rago/android/README.md in the repo."
           gh release upload v1.0.0-android rago-v1.0.0-android.apk --clobber
           if [ -s rea-evidence/rago-signature.json ]; then gh release upload v1.0.0-android rea-evidence/rago-signature.json --clobber; fi
