@@ -30,12 +30,18 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      # GitHub runners ship the Android SDK + cmdline-tools at $ANDROID_HOME;
-      # we only add the platform/build-tools this project targets (35).
+      # GitHub runners ship the Android SDK + cmdline-tools; sdkmanager is
+      # not always on PATH in current images, so resolve it explicitly.
       - name: Install SDK packages (platform 35)
         run: |
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager --install "platforms;android-35" "build-tools;35.0.0" "platform-tools"
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          [ -d "$SDK_ROOT" ] || SDK_ROOT=/opt/android-sdk
+          SDKMANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then SDKMANAGER="$(command -v sdkmanager || true)"; fi
+          echo "SDK root: $SDK_ROOT"; echo "sdkmanager: $SDKMANAGER"
+          export ANDROID_HOME="$SDK_ROOT" ANDROID_SDK_ROOT="$SDK_ROOT"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" --install "platforms;android-35" "build-tools;35.0.0" "platform-tools"
 
       - name: Set up Gradle 8.9 (with cache)
         uses: gradle/actions/setup-gradle@v4
