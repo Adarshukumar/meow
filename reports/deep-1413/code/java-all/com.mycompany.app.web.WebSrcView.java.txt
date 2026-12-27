@@ -1,0 +1,42 @@
+package com.mycompany.app.web;
+public class WebSrcView extends android.webkit.WebView {
+    public com.mycompany.app.web.WebNestView$WebViewListener c;
+
+    public final int computeVerticalScrollExtent()
+    {
+        return super.computeVerticalScrollExtent();
+    }
+
+    public final int computeVerticalScrollOffset()
+    {
+        return super.computeVerticalScrollOffset();
+    }
+
+    public final int computeVerticalScrollRange()
+    {
+        return super.computeVerticalScrollRange();
+    }
+
+    public final void destroy()
+    {
+        super.destroy();
+        this.c = 0;
+        return;
+    }
+
+    public final void onScrollChanged(int p1, int p2, int p3, int p4)
+    {
+        super.onScrollChanged(p1, p2, p3, p4);
+        com.mycompany.app.web.WebNestView$WebViewListener v1_1 = this.c;
+        if (v1_1 != null) {
+            v1_1.d(p2);
+        }
+        return;
+    }
+
+    public void setListener(com.mycompany.app.web.WebNestView$WebViewListener p1)
+    {
+        this.c = p1;
+        return;
+    }
+}

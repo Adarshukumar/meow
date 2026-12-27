@@ -1,0 +1,214 @@
+package com.mycompany.app.dialog;
+public class DialogCapture extends com.mycompany.app.view.MyDialogNormal {
+    public static final synthetic int V;
+    public String A;
+    public android.widget.RelativeLayout B;
+    public com.mycompany.app.crop.CropImageView C;
+    public com.mycompany.app.view.MySizeImage D;
+    public com.mycompany.app.view.MyAreaView E;
+    public com.mycompany.app.zoom.ZoomImageAttacher F;
+    public com.mycompany.app.view.MyButtonImage G;
+    public com.mycompany.app.view.MyButtonImage H;
+    public android.widget.LinearLayout I;
+    public android.widget.TextView J;
+    public com.mycompany.app.view.MyLineText K;
+    public com.mycompany.app.view.MyCoverView L;
+    public boolean M;
+    public boolean N;
+    public com.mycompany.app.dialog.DialogDownEdit O;
+    public com.mycompany.app.view.MyFadeFrame P;
+    public boolean Q;
+    public android.graphics.Bitmap R;
+    public android.graphics.Bitmap S;
+    public long T;
+    public com.mycompany.app.view.MySnackbar U;
+    public com.mycompany.app.main.MainActivity u;
+    public android.content.Context v;
+    public final boolean w;
+    public android.graphics.Bitmap x;
+    public int y;
+    public int z;
+
+    public DialogCapture(com.mycompany.app.main.MainActivity p2, android.graphics.Bitmap p3, boolean p4, String p5)
+    {
+        super(p2, com.mycompany.app.soulbrowser.R$style.DialogBlackTheme);
+        super.u = p2;
+        super.v = super.getContext();
+        super.w = p4;
+        super.A = p5;
+        if (p4) {
+            super.x = p3;
+        }
+        super.R = p3;
+        super.d(com.mycompany.app.soulbrowser.R$layout.main_image_cropper, new com.mycompany.app.dialog.DialogCapture$1(super));
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.v != null) {
+            if (!this.N) {
+                this.h();
+                com.mycompany.app.main.MainActivity v1_11 = this.C;
+                if (v1_11 != null) {
+                    v1_11.y = 0;
+                    v1_11.c = 0;
+                    v1_11.j = 0;
+                    v1_11.k = 0;
+                    v1_11.l = 0;
+                    v1_11.s = 0;
+                    v1_11.t = 0;
+                    v1_11.u = 0;
+                    this.C = 0;
+                }
+                com.mycompany.app.main.MainActivity v1_0 = this.D;
+                if (v1_0 != null) {
+                    v1_0.c = 0;
+                    this.D = 0;
+                }
+                com.mycompany.app.main.MainActivity v1_2 = this.E;
+                if (v1_2 != null) {
+                    v1_2.m = 0;
+                    v1_2.n = 0;
+                    v1_2.o = 0;
+                    v1_2.D = 0;
+                    this.E = 0;
+                }
+                com.mycompany.app.main.MainActivity v1_3 = this.G;
+                if (v1_3 != null) {
+                    v1_3.h();
+                    this.G = 0;
+                }
+                com.mycompany.app.main.MainActivity v1_4 = this.H;
+                if (v1_4 != null) {
+                    v1_4.h();
+                    this.H = 0;
+                }
+                com.mycompany.app.main.MainActivity v1_5 = this.K;
+                if (v1_5 != null) {
+                    v1_5.q();
+                    this.K = 0;
+                }
+                com.mycompany.app.main.MainActivity v1_7 = this.L;
+                if (v1_7 != null) {
+                    v1_7.g();
+                    this.L = 0;
+                }
+                com.mycompany.app.main.MainActivity v1_8 = this.F;
+                if (v1_8 != null) {
+                    v1_8.r();
+                    this.F = 0;
+                }
+                com.mycompany.app.main.MainActivity v1_9 = this.P;
+                if (v1_9 != null) {
+                    v1_9.d();
+                    this.P = 0;
+                }
+                com.mycompany.app.main.MainActivity v1_10 = this.u;
+                if (v1_10 != null) {
+                    v1_10.c0(0, 0);
+                    this.u = 0;
+                }
+                this.v = 0;
+                this.x = 0;
+                this.A = 0;
+                this.B = 0;
+                this.I = 0;
+                this.J = 0;
+                super.dismiss();
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final boolean dispatchTouchEvent(android.view.MotionEvent p3)
+    {
+        if (this.c) {
+            try {
+                return super.dispatchTouchEvent(p3);
+            } catch (Exception v3_2) {
+                v3_2.printStackTrace();
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final boolean g(int p2, int p3, android.content.Intent p4)
+    {
+        com.mycompany.app.dialog.DialogDownEdit v0 = this.O;
+        if ((v0 == null) || (!v0.u(p2, p3, p4))) {
+            return 0;
+        } else {
+            return 1;
+        }
+    }
+
+    public final void h()
+    {
+        int v0_0 = this.O;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.O = 0;
+            this.Q = 0;
+            com.mycompany.app.main.MainUtil.c7(this.u, 0);
+        }
+        return;
+    }
+
+    public final void i(boolean p2)
+    {
+        if (p2) {
+            boolean v2_1 = this.j;
+            if (v2_1) {
+                p2 = v2_1.C0;
+            } else {
+                p2 = com.mycompany.app.main.MainUtil.C5(this.getContext());
+            }
+        }
+        this.j();
+        com.mycompany.app.dialog.DialogDownEdit v0 = this.O;
+        if (v0 != null) {
+            v0.v(p2);
+        }
+        return;
+    }
+
+    public final void j()
+    {
+        if (this.u != null) {
+            android.os.Handler v0_1 = this.m;
+            if (v0_1 != null) {
+                v0_1.post(new com.mycompany.app.dialog.DialogCapture$16(this));
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void onBackPressed()
+    {
+        if (!this.N) {
+            this.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onWindowFocusChanged(boolean p1)
+    {
+        super.onWindowFocusChanged(p1);
+        this.j();
+        return;
+    }
+}

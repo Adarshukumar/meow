@@ -1,0 +1,225 @@
+package com.mycompany.app.setting;
+public class SettingFloat extends com.mycompany.app.setting.SettingActivity {
+    public static final synthetic int G1;
+    public android.widget.PopupMenu D1;
+    public com.mycompany.app.dialog.DialogSetItem E1;
+    public com.mycompany.app.dialog.DialogEditIcon F1;
+
+    public SettingFloat()
+    {
+        return;
+    }
+
+    public static void D0(com.mycompany.app.setting.SettingFloat p3, int p4, int p5)
+    {
+        p3.getClass();
+        if ((p5 >= 0) && (p5 < 73)) {
+            android.content.Context v0_9 = p3.E1;
+            if (v0_9 != null) {
+                v0_9.dismiss();
+                p3.E1 = 0;
+            }
+            if (p4 != 1) {
+                if (p4 != 5) {
+                    if (p4 == 9) {
+                        if (com.mycompany.app.pref.PrefFloat.i != p5) {
+                            com.mycompany.app.pref.PrefFloat.i = p5;
+                            com.mycompany.app.pref.PrefSet.f(p3.N0, 2, p5, "mFlt3Icon");
+                        } else {
+                            return;
+                        }
+                    }
+                } else {
+                    if (com.mycompany.app.pref.PrefFloat.h != p5) {
+                        com.mycompany.app.pref.PrefFloat.h = p5;
+                        com.mycompany.app.pref.PrefSet.f(p3.N0, 2, p5, "mFlt2Icon");
+                    }
+                }
+            } else {
+                if (com.mycompany.app.pref.PrefFloat.g != p5) {
+                    com.mycompany.app.pref.PrefFloat.g = p5;
+                    com.mycompany.app.pref.PrefSet.f(p3.N0, 2, p5, "mFlt1Icon");
+                }
+            }
+            com.mycompany.app.setting.SettingListAdapter v3_1 = p3.t1;
+            if (v3_1 != null) {
+                v3_1.C(p4, com.mycompany.app.main.MainUtil.e2(p5));
+            }
+        }
+        return;
+    }
+
+    public static boolean E0(android.content.Context p7)
+    {
+        if (p7 != null) {
+            int v3_0;
+            boolean v1_6 = com.mycompany.app.main.MainConst.m[5];
+            String v2_1 = com.mycompany.app.main.MainConst.l[5];
+            int v5 = 1;
+            if (com.mycompany.app.pref.PrefFloat.g == 0) {
+                v3_0 = 0;
+            } else {
+                com.mycompany.app.pref.PrefFloat.g = 0;
+                com.mycompany.app.pref.PrefSet.j(p7, 2, "mFlt1Icon");
+                v3_0 = 1;
+            }
+            if (com.mycompany.app.pref.PrefFloat.h != 0) {
+                com.mycompany.app.pref.PrefFloat.h = 0;
+                com.mycompany.app.pref.PrefSet.j(p7, 2, "mFlt2Icon");
+                v3_0 = 1;
+            }
+            if (com.mycompany.app.pref.PrefFloat.i != 0) {
+                com.mycompany.app.pref.PrefFloat.i = 0;
+                com.mycompany.app.pref.PrefSet.j(p7, 2, "mFlt3Icon");
+                v3_0 = 1;
+            }
+            if ((com.mycompany.app.pref.PrefFloat.m != 0) || ((com.mycompany.app.pref.PrefFloat.n != v1_6) || (Float.compare(com.mycompany.app.pref.PrefFloat.o, v2_1) != 0))) {
+                com.mycompany.app.pref.PrefFloat.m = 0;
+                com.mycompany.app.pref.PrefFloat.n = v1_6;
+                com.mycompany.app.pref.PrefFloat.o = v2_1;
+                com.mycompany.app.pref.PrefFloat.p = com.mycompany.app.pref.PrefEditor.q(v1_6, 0);
+                int v3_5 = com.mycompany.app.pref.PrefFloat.q(p7);
+                v3_5.p("mFlt1Alpha");
+                v3_5.p("mFlt1Color");
+                v3_5.p("mFlt1Pos");
+                v3_5.b();
+                v3_0 = 1;
+            }
+            if ((com.mycompany.app.pref.PrefFloat.q != 0) || ((com.mycompany.app.pref.PrefFloat.r != v1_6) || (Float.compare(com.mycompany.app.pref.PrefFloat.s, v2_1) != 0))) {
+                com.mycompany.app.pref.PrefFloat.q = 0;
+                com.mycompany.app.pref.PrefFloat.r = v1_6;
+                com.mycompany.app.pref.PrefFloat.s = v2_1;
+                com.mycompany.app.pref.PrefFloat.t = com.mycompany.app.pref.PrefEditor.q(v1_6, 0);
+                int v3_8 = com.mycompany.app.pref.PrefFloat.q(p7);
+                v3_8.p("mFlt2Alpha");
+                v3_8.p("mFlt2Color");
+                v3_8.p("mFlt2Pos");
+                v3_8.b();
+                v3_0 = 1;
+            }
+            if ((com.mycompany.app.pref.PrefFloat.u != 0) || ((com.mycompany.app.pref.PrefFloat.v != v1_6) || (Float.compare(com.mycompany.app.pref.PrefFloat.w, v2_1) != 0))) {
+                com.mycompany.app.pref.PrefFloat.u = 0;
+                com.mycompany.app.pref.PrefFloat.v = v1_6;
+                com.mycompany.app.pref.PrefFloat.w = v2_1;
+                com.mycompany.app.pref.PrefFloat.x = com.mycompany.app.pref.PrefEditor.q(v1_6, 0);
+                boolean v1_8 = com.mycompany.app.pref.PrefFloat.q(p7);
+                v1_8.p("mFlt3Alpha");
+                v1_8.p("mFlt3Color");
+                v1_8.p("mFlt3Pos");
+                v1_8.b();
+                v3_0 = 1;
+            }
+            if (com.mycompany.app.pref.PrefFloat.j) {
+                com.mycompany.app.pref.PrefFloat.j = 0;
+                com.mycompany.app.pref.PrefSet.j(p7, 2, "mFlt1Show");
+                v3_0 = 1;
+            }
+            if (com.mycompany.app.pref.PrefFloat.k) {
+                com.mycompany.app.pref.PrefFloat.k = 0;
+                com.mycompany.app.pref.PrefSet.j(p7, 2, "mFlt2Show");
+                v3_0 = 1;
+            }
+            if (!com.mycompany.app.pref.PrefFloat.l) {
+                v5 = v3_0;
+            } else {
+                com.mycompany.app.pref.PrefFloat.l = 0;
+                com.mycompany.app.pref.PrefSet.j(p7, 2, "mFlt3Show");
+            }
+            return v5;
+        } else {
+            return 0;
+        }
+    }
+
+    public static String F0(android.content.Context p2, int p3)
+    {
+        if (p2 != null) {
+            StringBuilder v0_1 = new StringBuilder();
+            v0_1.append(p2.getString(com.mycompany.app.soulbrowser.R$string.button_title));
+            v0_1.append(" ");
+            v0_1.append(p3);
+            return v0_1.toString();
+        } else {
+            return 0;
+        }
+    }
+
+    public final void onCreate(android.os.Bundle p5)
+    {
+        super.onCreate(p5);
+        this.A0(com.mycompany.app.soulbrowser.R$layout.setting_list, com.mycompany.app.soulbrowser.R$string.float_button);
+        this.u1 = com.mycompany.app.main.MainApp.x1;
+        this.z0(0, new com.mycompany.app.setting.SettingFloat$1(this));
+        com.mycompany.app.setting.SettingListAdapter v5_3 = new com.mycompany.app.setting.SettingListAdapter(((java.util.ArrayList) this.s0()), 0, this.s1, new com.mycompany.app.setting.SettingFloat$2(this));
+        this.t1 = v5_3;
+        this.r1.setAdapter(v5_3);
+        this.B0();
+        return;
+    }
+
+    public final void onPause()
+    {
+        super.onPause();
+        if (this.isFinishing()) {
+            com.mycompany.app.dialog.DialogEditIcon v0_2 = this.D1;
+            if (v0_2 != null) {
+                v0_2.dismiss();
+                this.D1 = 0;
+            }
+            com.mycompany.app.dialog.DialogEditIcon v0_3 = this.E1;
+            if (v0_3 != null) {
+                v0_3.dismiss();
+                this.E1 = 0;
+            }
+            com.mycompany.app.dialog.DialogEditIcon v0_0 = this.F1;
+            if (v0_0 != null) {
+                v0_0.dismiss();
+                this.F1 = 0;
+            }
+        }
+        return;
+    }
+
+    public final java.util.List s0()
+    {
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v5_1 = com.mycompany.app.setting.SettingFloat.F0(this.N0, 1);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_5 = com.mycompany.app.setting.SettingFloat.F0(this.N0, 2);
+        String v12 = com.mycompany.app.setting.SettingFloat.F0(this.N0, 3);
+        int v9_2 = com.mycompany.app.pref.PrefEditor.q(com.mycompany.app.pref.PrefFloat.n, com.mycompany.app.pref.PrefFloat.m);
+        int v16 = com.mycompany.app.pref.PrefEditor.q(com.mycompany.app.pref.PrefFloat.r, com.mycompany.app.pref.PrefFloat.q);
+        int v20 = com.mycompany.app.pref.PrefEditor.q(com.mycompany.app.pref.PrefFloat.v, com.mycompany.app.pref.PrefFloat.u);
+        int v15_1 = new java.util.ArrayList();
+        v15_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(0, 1));
+        int v2_3 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v2_3(1, v5_1, com.mycompany.app.main.MainUtil.e2(com.mycompany.app.pref.PrefFloat.g), com.mycompany.app.soulbrowser.R$string.long_move_guide, 1);
+        v15_1.add(v2_3);
+        int v2_4 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v2_4(2, com.mycompany.app.soulbrowser.R$string.icon_color, v9_2, 0, 0);
+        v15_1.add(v2_4);
+        int v2_5 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v2_5(3, com.mycompany.app.soulbrowser.R$string.always_visible, 0, 2, com.mycompany.app.pref.PrefFloat.j, 1);
+        v15_1.add(v2_5);
+        v15_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(4, 0));
+        int v2_8 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v2_8(5, v1_5, com.mycompany.app.main.MainUtil.e2(com.mycompany.app.pref.PrefFloat.h), com.mycompany.app.soulbrowser.R$string.long_move_guide, 1);
+        v15_1.add(v2_8);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_4 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        java.util.ArrayList v3_11 = v15_1;
+        v1_4(6, com.mycompany.app.soulbrowser.R$string.icon_color, v16, 0, 0);
+        v3_11.add(v1_4);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_6 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v1_6(7, com.mycompany.app.soulbrowser.R$string.always_visible, 0, 2, com.mycompany.app.pref.PrefFloat.k, 1);
+        v3_11.add(v1_6);
+        v3_11.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(8, 0));
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_9 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v1_9(9, v12, com.mycompany.app.main.MainUtil.e2(com.mycompany.app.pref.PrefFloat.i), com.mycompany.app.soulbrowser.R$string.long_move_guide, 1);
+        v3_11.add(v1_9);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_1 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v1_1(10, com.mycompany.app.soulbrowser.R$string.icon_color, v20, 0, 0);
+        v3_11.add(v1_1);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_2 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v1_2(11, com.mycompany.app.soulbrowser.R$string.always_visible, 0, 2, com.mycompany.app.pref.PrefFloat.l, 1);
+        com.mycompany.app.dialog.a.w(v3_11, v1_2, 12, 0);
+        return v3_11;
+    }
+}

@@ -1,0 +1,425 @@
+package com.mycompany.app.web;
+public class WebTransOcrCtrl extends android.widget.FrameLayout {
+    public int A;
+    public int B;
+    public android.animation.ValueAnimator C;
+    public boolean D;
+    public boolean E;
+    public String F;
+    public boolean c;
+    public android.content.Context j;
+    public com.mycompany.app.web.WebTransOcrCtrl$OcrCtrlListener k;
+    public com.mycompany.app.view.MyRoundFrame l;
+    public android.view.View m;
+    public com.mycompany.app.view.MyLineText n;
+    public com.mycompany.app.view.MyLineText o;
+    public com.mycompany.app.view.MyButtonImage p;
+    public com.mycompany.app.view.MyButtonText q;
+    public com.mycompany.app.view.MyButtonImage r;
+    public com.mycompany.app.view.MyButtonImage s;
+    public com.mycompany.app.view.MyButtonImage t;
+    public com.mycompany.app.view.MyButtonImage u;
+    public com.mycompany.app.view.MyButtonImage v;
+    public com.mycompany.app.view.MyButtonImage w;
+    public boolean x;
+    public int y;
+    public com.mycompany.app.view.MyProgressDrawable z;
+
+    public WebTransOcrCtrl(android.content.Context p1, android.util.AttributeSet p2)
+    {
+        super(p1, p2);
+        super.c = 1;
+        super.j = p1;
+        return;
+    }
+
+    public static String getTransCap()
+    {
+        String v0_0 = com.mycompany.app.pref.PrefAlbum.v;
+        if (v0_0 != 1) {
+            if (v0_0 != 2) {
+                if (v0_0 != 3) {
+                    if (v0_0 != 4) {
+                        return "A";
+                    } else {
+                        return "K";
+                    }
+                } else {
+                    return "J";
+                }
+            } else {
+                return "D";
+            }
+        } else {
+            return "C";
+        }
+    }
+
+    private void setTransLang(String p2)
+    {
+        if ((this.j != null) && (this.o != null)) {
+            if (!com.mycompany.app.main.MainUtil.V4(this.F, p2)) {
+                this.F = p2;
+                if (android.text.TextUtils.isEmpty(p2)) {
+                    p2 = this.j.getString(com.mycompany.app.soulbrowser.R$string.translate);
+                }
+                this.o.setText(p2);
+            } else {
+                return;
+            }
+        }
+        return;
+    }
+
+    private void setTransLoad(boolean p4)
+    {
+        long v0_0 = this.o;
+        if (v0_0 != 0) {
+            if (this.x != p4) {
+                this.x = p4;
+                if (p4 == null) {
+                    v0_0.setVisibility(0);
+                    com.mycompany.app.web.WebTransOcrCtrl$11 v4_9 = this.z;
+                    if (v4_9 != null) {
+                        v4_9.stop();
+                    }
+                    this.invalidate();
+                } else {
+                    if (this.z == null) {
+                        com.mycompany.app.web.WebTransOcrCtrl$11 v4_3 = com.mycompany.app.main.MainUtil.E(this.j, 1073741824);
+                        this.y = Math.round((1091567616 * v4_3));
+                        android.graphics.Paint v1_6 = new com.mycompany.app.view.MyProgressDrawable(v4_3, -328966);
+                        this.z = v1_6;
+                        v1_6.setCallback(this);
+                        this.c(this.getWidth(), this.getHeight());
+                    }
+                    com.mycompany.app.web.WebTransOcrCtrl$11 v4_5 = this.z;
+                    android.graphics.Paint v1_8 = v4_5.m;
+                    if ((v1_8 != null) && (v4_5.r != -328966)) {
+                        v4_5.r = -328966;
+                        v1_8.setColor(-328966);
+                    }
+                    this.postDelayed(new com.mycompany.app.web.WebTransOcrCtrl$11(this), 200);
+                }
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void a()
+    {
+        android.widget.FrameLayout$LayoutParams v0_0 = this.w;
+        if (v0_0 != null) {
+            v0_0.setVisibility(8);
+            android.widget.FrameLayout$LayoutParams v0_4 = com.mycompany.app.main.MainApp.Z0;
+            int v1_7 = ((android.widget.FrameLayout$LayoutParams) this.t.getLayoutParams());
+            if (v1_7 != 0) {
+                v1_7.setMarginEnd((v0_4 * 2));
+                int v1_2 = ((android.widget.FrameLayout$LayoutParams) this.u.getLayoutParams());
+                if (v1_2 != 0) {
+                    v1_2.setMarginEnd(v0_4);
+                    android.widget.FrameLayout$LayoutParams v0_3 = ((android.widget.FrameLayout$LayoutParams) this.v.getLayoutParams());
+                    if (v0_3 != null) {
+                        v0_3.setMarginEnd(0);
+                        return;
+                    } else {
+                        return;
+                    }
+                } else {
+                    return;
+                }
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void b()
+    {
+        this.c = 0;
+        com.mycompany.app.view.MyButtonImage v0_4 = this.z;
+        if (v0_4 != null) {
+            v0_4.stop();
+            this.z = 0;
+        }
+        com.mycompany.app.view.MyButtonImage v0_13 = this.C;
+        if (v0_13 != null) {
+            v0_13.cancel();
+            this.C = 0;
+        }
+        com.mycompany.app.view.MyButtonImage v0_1 = this.l;
+        if (v0_1 != null) {
+            v0_1.a();
+            this.l = 0;
+        }
+        com.mycompany.app.view.MyButtonImage v0_2 = this.n;
+        if (v0_2 != null) {
+            v0_2.q();
+            this.n = 0;
+        }
+        com.mycompany.app.view.MyButtonImage v0_3 = this.o;
+        if (v0_3 != null) {
+            v0_3.q();
+            this.o = 0;
+        }
+        com.mycompany.app.view.MyButtonImage v0_5 = this.p;
+        if (v0_5 != null) {
+            v0_5.h();
+            this.p = 0;
+        }
+        com.mycompany.app.view.MyButtonImage v0_6 = this.q;
+        if (v0_6 != null) {
+            v0_6.s();
+            this.q = 0;
+        }
+        com.mycompany.app.view.MyButtonImage v0_7 = this.r;
+        if (v0_7 != null) {
+            v0_7.h();
+            this.r = 0;
+        }
+        com.mycompany.app.view.MyButtonImage v0_8 = this.s;
+        if (v0_8 != null) {
+            v0_8.h();
+            this.s = 0;
+        }
+        com.mycompany.app.view.MyButtonImage v0_9 = this.t;
+        if (v0_9 != null) {
+            v0_9.h();
+            this.t = 0;
+        }
+        com.mycompany.app.view.MyButtonImage v0_10 = this.u;
+        if (v0_10 != null) {
+            v0_10.h();
+            this.u = 0;
+        }
+        com.mycompany.app.view.MyButtonImage v0_11 = this.v;
+        if (v0_11 != null) {
+            v0_11.h();
+            this.v = 0;
+        }
+        com.mycompany.app.view.MyButtonImage v0_12 = this.w;
+        if (v0_12 != null) {
+            v0_12.h();
+            this.w = 0;
+        }
+        this.j = 0;
+        this.k = 0;
+        this.m = 0;
+        this.F = 0;
+        return;
+    }
+
+    public final void c(int p5, int p6)
+    {
+        com.mycompany.app.view.MyProgressDrawable v0 = this.z;
+        if (v0 != null) {
+            if ((p5 != 0) && (p6 != 0)) {
+                int v1_3 = com.mycompany.app.main.MainApp.Z0;
+                int v5_3 = ((p5 - v1_3) / 2);
+                int v2 = this.y;
+                int v3_0 = (((v5_3 - v2) / 2) + v5_3);
+                int v6_1 = (p6 - ((v1_3 - v2) / 2));
+                v0.setBounds(v3_0, (v6_1 - v2), (v3_0 + v2), v6_1);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void d()
+    {
+        com.mycompany.app.view.MyButtonImage v0_0 = this.n;
+        if (v0_0 != null) {
+            if (!this.E) {
+                v0_0.setTextColor(-328966);
+                this.o.setTextColor(-6184543);
+                this.t.setVisibility(8);
+            } else {
+                v0_0.setTextColor(-6184543);
+                this.o.setTextColor(-328966);
+                this.t.setVisibility(0);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void dispatchDraw(android.graphics.Canvas p2)
+    {
+        if (this.c) {
+            super.dispatchDraw(p2);
+            if (this.x) {
+                com.mycompany.app.view.MyProgressDrawable v0_2 = this.z;
+                if (v0_2 != null) {
+                    v0_2.draw(p2);
+                    this.invalidate();
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void e()
+    {
+        com.mycompany.app.view.MyButtonImage v0_0 = this.q;
+        if (v0_0 != null) {
+            if (com.mycompany.app.pref.PrefAlbum.v != 5) {
+                v0_0.setText(com.mycompany.app.web.WebTransOcrCtrl.getTransCap());
+                this.q.setVisibility(0);
+                this.r.setVisibility(8);
+            } else {
+                this.r.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_search_dark_24);
+                this.r.setVisibility(0);
+                this.q.setVisibility(8);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void f(String p2, boolean p3)
+    {
+        if (this.E != p3) {
+            this.E = p3;
+            this.d();
+        }
+        this.setTransLang(p2);
+        this.setTransLoad(0);
+        return;
+    }
+
+    public final void g(boolean p4)
+    {
+        if (this.C == null) {
+            this.D = (p4 ^ 1);
+            this.setPivotX(((float) this.A));
+            this.setPivotY(((float) this.B));
+            if (p4 == null) {
+                android.animation.ValueAnimator v4_1 = new float[2];
+                v4_1 = {1065353216, 0};
+                android.animation.ValueAnimator v4_2 = android.animation.ValueAnimator.ofFloat(v4_1);
+                this.C = v4_2;
+                if (android.os.Build$VERSION.SDK_INT >= 22) {
+                    com.mycompany.app.dialog.a.s(v4_2);
+                }
+            } else {
+                this.setAlpha(0);
+                this.setScaleX(0);
+                this.setScaleY(0);
+                this.setVisibility(0);
+                android.animation.ValueAnimator v4_4 = new float[2];
+                v4_4 = {0, 1065353216};
+                android.animation.ValueAnimator v4_5 = android.animation.ValueAnimator.ofFloat(v4_4);
+                this.C = v4_5;
+                if (android.os.Build$VERSION.SDK_INT >= 22) {
+                    com.mycompany.app.dialog.a.z(v4_5);
+                }
+            }
+            this.C.setDuration(200);
+            this.C.addUpdateListener(new com.mycompany.app.web.WebTransOcrCtrl$12(this));
+            this.C.addListener(new com.mycompany.app.web.WebTransOcrCtrl$13(this));
+            this.C.start();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void invalidate()
+    {
+        if (this.c) {
+            super.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onDetachedFromWindow()
+    {
+        android.animation.ValueAnimator v0_0 = this.z;
+        if (v0_0 != null) {
+            v0_0.stop();
+            this.z = 0;
+        }
+        android.animation.ValueAnimator v0_1 = this.C;
+        if (v0_1 != null) {
+            v0_1.cancel();
+            this.C = 0;
+        }
+        super.onDetachedFromWindow();
+        return;
+    }
+
+    public final void onFinishInflate()
+    {
+        super.onFinishInflate();
+        this.l = ((com.mycompany.app.view.MyRoundFrame) this.findViewById(com.mycompany.app.soulbrowser.R$id.main_view));
+        this.m = this.findViewById(com.mycompany.app.soulbrowser.R$id.logo_view);
+        this.n = ((com.mycompany.app.view.MyLineText) this.findViewById(com.mycompany.app.soulbrowser.R$id.orig_view));
+        this.o = ((com.mycompany.app.view.MyLineText) this.findViewById(com.mycompany.app.soulbrowser.R$id.trns_view));
+        this.p = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_menu));
+        this.q = ((com.mycompany.app.view.MyButtonText) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_pack));
+        this.r = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_pac2));
+        this.s = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_info));
+        this.t = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_load));
+        this.u = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_back));
+        this.v = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_zoom));
+        this.w = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_set));
+        this.n.setOnClickListener(new com.mycompany.app.web.WebTransOcrCtrl$1(this));
+        this.o.setOnClickListener(new com.mycompany.app.web.WebTransOcrCtrl$2(this));
+        this.p.setOnClickListener(new com.mycompany.app.web.WebTransOcrCtrl$3(this));
+        this.q.setOnClickListener(new com.mycompany.app.web.WebTransOcrCtrl$4(this));
+        this.r.setOnClickListener(new com.mycompany.app.web.WebTransOcrCtrl$5(this));
+        this.s.setOnClickListener(new com.mycompany.app.web.WebTransOcrCtrl$6(this));
+        this.t.setOnClickListener(new com.mycompany.app.web.WebTransOcrCtrl$7(this));
+        this.u.setOnClickListener(new com.mycompany.app.web.WebTransOcrCtrl$8(this));
+        this.v.setOnClickListener(new com.mycompany.app.web.WebTransOcrCtrl$9(this));
+        this.w.setOnClickListener(new com.mycompany.app.web.WebTransOcrCtrl$10(this));
+        if (this.n != null) {
+            this.d();
+            this.e();
+            this.l.c(-16777216, com.mycompany.app.main.MainApp.w1);
+            this.l.setBgOutColor(-1066044043);
+            this.m.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.trans_logo_regular_white);
+            this.n.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal_dark);
+            this.o.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal_dark);
+            this.p.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_language_dark_24);
+            this.s.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_help_dark_4_20);
+            this.t.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_refresh_dark_24);
+            this.u.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_format_color_fill_dark_24);
+            this.v.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_center_focus_strong_dark_24);
+            this.w.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_settings_dark_24);
+            this.p.setBgPreColor(-12632257);
+            this.q.setBgPreColor(-12632257);
+            this.r.setBgPreColor(-12632257);
+            this.q.setTextColor(-328966);
+        }
+        this.l.setElevation(((float) com.mycompany.app.main.MainApp.w1));
+        return;
+    }
+
+    public final void onSizeChanged(int p1, int p2, int p3, int p4)
+    {
+        super.onSizeChanged(p1, p2, p3, p4);
+        this.c(p1, p2);
+        return;
+    }
+
+    public void setListener(com.mycompany.app.web.WebTransOcrCtrl$OcrCtrlListener p1)
+    {
+        this.k = p1;
+        return;
+    }
+}

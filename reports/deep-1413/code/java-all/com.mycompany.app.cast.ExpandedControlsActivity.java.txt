@@ -1,0 +1,37 @@
+package com.mycompany.app.cast;
+public class ExpandedControlsActivity extends com.google.android.gms.cast.framework.media.widget.ExpandedControllerActivity {
+
+    public ExpandedControlsActivity()
+    {
+        return;
+    }
+
+    public final void onCreate(android.os.Bundle p1)
+    {
+        super.onCreate(p1);
+        com.mycompany.app.main.MainUtil.U6(this);
+        return;
+    }
+
+    public final boolean onCreateOptionsMenu(android.view.Menu p5)
+    {
+        super.onCreateOptionsMenu(p5);
+        this.getMenuInflater().inflate(com.mycompany.app.soulbrowser.R$menu.expanded_controller, p5);
+        String v0_3 = com.mycompany.app.soulbrowser.R$id.media_route_menu_item;
+        com.google.android.gms.common.internal.Preconditions.checkMainThread("Must be called from the main thread.");
+        com.google.android.gms.common.internal.Preconditions.checkNotNull(p5);
+        Throwable v5_1 = p5.findItem(v0_3);
+        if (v5_1 == null) {
+            throw new IllegalArgumentException(android.support.v4.media.a.g("menu doesn\'t contain a menu item whose ID is ", v0_3, "."));
+        } else {
+            try {
+                com.google.android.gms.cast.framework.CastButtonFactory.b(this, v5_1);
+            } catch (Throwable v5_7) {
+                throw new IllegalArgumentException(android.support.v4.media.a.g("menu item with ID ", v0_3, " doesn\'t have a MediaRouteActionProvider."), v5_7);
+            }
+            com.google.android.gms.cast.framework.CastButtonFactory.a.add(new ref.WeakReference(v5_1));
+            com.google.android.gms.internal.cast.zzo.a(com.google.android.gms.internal.cast.zzml.Q);
+            return 1;
+        }
+    }
+}

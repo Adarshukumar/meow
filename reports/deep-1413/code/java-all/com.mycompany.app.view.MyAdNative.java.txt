@@ -1,0 +1,500 @@
+package com.mycompany.app.view;
+public class MyAdNative extends android.widget.FrameLayout {
+    public boolean A;
+    public boolean B;
+    public boolean C;
+    public int D;
+    public java.util.concurrent.ExecutorService E;
+    public final Runnable F;
+    public com.google.android.gms.ads.nativead.NativeAd$Image G;
+    public boolean c;
+    public boolean j;
+    public final android.content.Context k;
+    public android.os.Handler l;
+    public com.mycompany.app.view.MyAdNative$AdNativeListener m;
+    public com.google.android.gms.ads.nativead.NativeAd n;
+    public com.google.android.gms.ads.nativead.NativeAdView o;
+    public android.view.View p;
+    public com.google.android.gms.ads.nativead.MediaView q;
+    public android.widget.ImageView r;
+    public android.widget.TextView s;
+    public android.widget.RelativeLayout t;
+    public android.widget.TextView u;
+    public android.widget.TextView v;
+    public com.google.android.gms.ads.AdLoader w;
+    public int x;
+    public long y;
+    public boolean z;
+
+    public MyAdNative(com.mycompany.app.main.MainActivity p2)
+    {
+        super(p2);
+        super.F = new com.mycompany.app.view.MyAdNative$2(super);
+        super.c = 1;
+        super.k = p2;
+        super.l = new android.os.Handler(android.os.Looper.getMainLooper());
+        return;
+    }
+
+    public static synthetic void a(com.mycompany.app.view.MyAdNative p0, android.view.View p1)
+    {
+        p0.setInflated(p1);
+        return;
+    }
+
+    public static void b(com.mycompany.app.view.MyAdNative p4)
+    {
+        if ((p4.c) && (p4.n != null)) {
+            int v0_17 = p4.o;
+            if (v0_17 != 0) {
+                p4.p = v0_17.findViewById(com.mycompany.app.soulbrowser.R$id.noti_view);
+                p4.r = ((android.widget.ImageView) p4.o.findViewById(com.mycompany.app.soulbrowser.R$id.icon_view));
+                p4.s = ((android.widget.TextView) p4.o.findViewById(com.mycompany.app.soulbrowser.R$id.action_view));
+                p4.t = ((android.widget.RelativeLayout) p4.o.findViewById(com.mycompany.app.soulbrowser.R$id.text_frame));
+                p4.u = ((android.widget.TextView) p4.o.findViewById(com.mycompany.app.soulbrowser.R$id.head_view));
+                p4.v = ((android.widget.TextView) p4.o.findViewById(com.mycompany.app.soulbrowser.R$id.body_view));
+                p4.q = ((com.google.android.gms.ads.nativead.MediaView) p4.o.findViewById(com.mycompany.app.soulbrowser.R$id.media_view));
+                int v0_22 = p4.n.getIcon();
+                if (v0_22 == 0) {
+                    com.google.android.gms.ads.nativead.NativeAdView v2_2 = ((android.widget.FrameLayout$LayoutParams) p4.t.getLayoutParams());
+                    if (v2_2 != null) {
+                        v2_2.leftMargin = 0;
+                    }
+                }
+                p4.p.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.ads_noti);
+                com.mycompany.app.main.MainUtil.H6(p4.r);
+                p4.setDarkMode(0);
+                p4.setPadding(com.mycompany.app.main.MainApp.w1, com.mycompany.app.main.MainApp.w1, com.mycompany.app.main.MainApp.w1, com.mycompany.app.main.MainApp.x1);
+                com.mycompany.app.main.MainUtil.r6(p4.o);
+                com.mycompany.app.view.MyAdNative$9 v1_11 = new android.widget.FrameLayout$LayoutParams(-1, -2);
+                v1_11.gravity = 16;
+                p4.addView(p4.o, v1_11);
+                p4.G = v0_22;
+                int v0_23 = p4.l;
+                if (v0_23 != 0) {
+                    v0_23.post(new com.mycompany.app.view.MyAdNative$9(p4));
+                } else {
+                }
+            }
+        }
+        return;
+    }
+
+    public static void c(com.mycompany.app.view.MyAdNative p7)
+    {
+        android.os.Handler v0_0 = p7.G;
+        p7.G = 0;
+        if (p7.c) {
+            com.mycompany.app.view.MyAdNative$10 v2_5 = p7.n;
+            if ((v2_5 != null) && (p7.o != null)) {
+                if (v0_0 == null) {
+                    v0_0 = v2_5.getIcon();
+                }
+                com.mycompany.app.view.MyAdNative$10 v2_1 = p7.n.getCallToAction();
+                String v3_1 = p7.n.getHeadline();
+                String v4_1 = p7.n.getBody();
+                if (v0_0 == null) {
+                    p7.r.setVisibility(8);
+                } else {
+                    p7.r.setImageDrawable(v0_0.getDrawable());
+                    p7.o.setIconView(p7.r);
+                }
+                if (v2_1 == null) {
+                    p7.s.setVisibility(8);
+                } else {
+                    p7.s.setText(v2_1);
+                    p7.o.setCallToActionView(p7.s);
+                }
+                if (v3_1 == null) {
+                    p7.u.setVisibility(8);
+                } else {
+                    p7.u.setText(v3_1);
+                    p7.o.setHeadlineView(p7.u);
+                }
+                if (v4_1 == null) {
+                    p7.v.setVisibility(8);
+                } else {
+                    p7.v.setText(v4_1);
+                    p7.o.setBodyView(p7.v);
+                }
+                android.os.Handler v0_13 = p7.q;
+                if (v0_13 != null) {
+                    p7.o.setMediaView(v0_13);
+                }
+                android.os.Handler v0_14 = p7.l;
+                if (v0_14 != null) {
+                    v0_14.post(new com.mycompany.app.view.MyAdNative$10(p7));
+                } else {
+                }
+            }
+        }
+        return;
+    }
+
+    public static void d(com.mycompany.app.view.MyAdNative p4)
+    {
+        if ((p4.c) && ((p4.n != null) && (p4.o != null))) {
+            int v0_13 = p4.m;
+            if (v0_13 != 0) {
+                if ((p4.j) && (!v0_13.a())) {
+                    p4.A = 0;
+                    p4.m.e(1);
+                    if (p4.c) {
+                        int v0_5 = p4.n;
+                        if (v0_5 != 0) {
+                            com.mycompany.app.view.MyAdNative$13 v1_0 = p4.o;
+                            if (v1_0 != null) {
+                                try {
+                                    v1_0.setNativeAd(v0_5);
+                                } catch (int v0_6) {
+                                    v0_6.printStackTrace();
+                                    p4 = p4.setAdFailed(0);
+                                }
+                            }
+                        }
+                    }
+                    int v0_8 = p4.l;
+                    if (v0_8 != 0) {
+                        v0_8.post(new com.mycompany.app.view.MyAdNative$13(p4));
+                    }
+                } else {
+                    p4.A = 1;
+                    p4.m.e(0);
+                    if (p4.j) {
+                        int v0_11 = p4.l;
+                        if (v0_11 != 0) {
+                            v0_11.postDelayed(new com.mycompany.app.view.MyAdNative$12(p4), 1000);
+                        }
+                    }
+                }
+            }
+        }
+        return;
+    }
+
+    public static synthetic void e(com.mycompany.app.view.MyAdNative p0, com.google.android.gms.ads.LoadAdError p1)
+    {
+        p0.setAdFailed(p1);
+        return;
+    }
+
+    public static synthetic void f(com.mycompany.app.view.MyAdNative p0, com.google.android.gms.ads.nativead.NativeAd p1)
+    {
+        p0.setAdLoaded(p1);
+        return;
+    }
+
+    public static void g(com.mycompany.app.view.MyAdNative p3)
+    {
+        if (p3.w != null) {
+            Runnable v3_3 = p3.setAdState(0);
+            if (v3_3.c) {
+                android.os.Handler v0_4 = v3_3.w;
+                if (v0_4 != null) {
+                    try {
+                        v0_4.loadAd(new com.google.android.gms.ads.AdRequest$Builder().build());
+                        android.os.Handler v0_1 = v3_3.l;
+                    } catch (Runnable v3_2) {
+                        v3_2.printStackTrace();
+                    }
+                    if (v0_1 != null) {
+                        v0_1.postDelayed(v3_3.F, 5000);
+                    } else {
+                    }
+                }
+            }
+        }
+        return;
+    }
+
+    public static void h(com.mycompany.app.view.MyAdNative p4)
+    {
+        if ((p4.c) && (p4.n != null)) {
+            int v0_8 = p4.m;
+            if (v0_8 != 0) {
+                if (!v0_8.a()) {
+                    p4.z = 0;
+                    p4.m.e(1);
+                    if ((p4.c) && (p4.n != null)) {
+                        new androidx.asynclayoutinflater.view.AsyncLayoutInflater(p4.k).a(com.mycompany.app.soulbrowser.R$layout.ad_native_media, p4, new com.mycompany.app.view.MyAdNative$7(p4));
+                    }
+                } else {
+                    p4.z = 1;
+                    p4.m.e(0);
+                    int v0_7 = p4.l;
+                    if (v0_7 != 0) {
+                        v0_7.postDelayed(new com.mycompany.app.view.MyAdNative$6(p4), 1000);
+                    }
+                }
+            }
+        }
+        return;
+    }
+
+    private void setAdFailed(com.google.android.gms.ads.LoadAdError p2)
+    {
+        if (this.c) {
+            com.mycompany.app.view.MyAdNative$4 v0_3;
+            if (p2 == null) {
+                v0_3 = 2;
+            } else {
+                v0_3 = 3;
+                if (p2.getCode() != 3) {
+                }
+            }
+            this.setAdState(v0_3);
+            android.os.Handler v2_2 = this.l;
+            if (v2_2 != null) {
+                v2_2.post(new com.mycompany.app.view.MyAdNative$4(this));
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    private void setAdLoaded(com.google.android.gms.ads.nativead.NativeAd p4)
+    {
+        this.j();
+        this.k(1);
+        this.n = p4;
+        if (this.c) {
+            this.setAdState(1);
+            if (!com.mycompany.app.pref.PrefMain.h) {
+                com.mycompany.app.pref.PrefMain.h = 1;
+                com.mycompany.app.pref.PrefSet.d(5, this.k, "mAdsSuccess", 1);
+            }
+            android.os.Handler v4_2 = this.l;
+            if (v4_2 != null) {
+                v4_2.post(new com.mycompany.app.view.MyAdNative$3(this));
+                return;
+            } else {
+                return;
+            }
+        } else {
+            this.j();
+            this.k(1);
+            return;
+        }
+    }
+
+    private void setAdState(int p3)
+    {
+        if (p3 != null) {
+            this.y = System.currentTimeMillis();
+        } else {
+            this.y = 0;
+        }
+        this.x = p3;
+        this.z = 0;
+        this.A = 0;
+        this.B = 0;
+        android.os.Handler v3_1 = this.l;
+        if (v3_1 != null) {
+            v3_1.removeCallbacks(this.F);
+        }
+        return;
+    }
+
+    private void setInflated(android.view.View p2)
+    {
+        if (p2 != null) {
+            this.k(1);
+            this.o = ((com.google.android.gms.ads.nativead.NativeAdView) p2);
+            if (this.c) {
+                android.os.Handler v2_3 = this.l;
+                if (v2_3 != null) {
+                    v2_3.post(new com.mycompany.app.view.MyAdNative$8(this));
+                    return;
+                } else {
+                    return;
+                }
+            } else {
+                this.j();
+                this.k(1);
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void dispatchDraw(android.graphics.Canvas p2)
+    {
+        if ((this.c) && (this.j)) {
+            super.dispatchDraw(p2);
+        }
+        return;
+    }
+
+    public final void draw(android.graphics.Canvas p2)
+    {
+        if ((this.c) && (this.j)) {
+            super.draw(p2);
+        }
+        return;
+    }
+
+    public int getNewsPos()
+    {
+        return this.D;
+    }
+
+    public int getNewsSize()
+    {
+        int v0_0 = this.getHeight();
+        if (v0_0 <= 0) {
+            return 0;
+        } else {
+            return v0_0;
+        }
+    }
+
+    public final void i(com.mycompany.app.view.MyAdNative$AdNativeListener p2)
+    {
+        this.m = p2;
+        if (this.c) {
+            Exception v2_4 = new com.mycompany.app.view.MyAdNative$1(this);
+            java.util.concurrent.ExecutorService v0_0 = this.E;
+            if (v0_0 == null) {
+                v0_0 = com.mycompany.app.main.MainApp.j(this.getContext());
+                if (v0_0 != null) {
+                    this.E = v0_0;
+                } else {
+                    return;
+                }
+            }
+            try {
+                v0_0.execute(v2_4);
+            } catch (Exception v2_2) {
+                v2_2.printStackTrace();
+            }
+        }
+        return;
+    }
+
+    public final void j()
+    {
+        Exception v0_0 = this.n;
+        this.n = 0;
+        if (v0_0 != null) {
+            try {
+                v0_0.destroy();
+            } catch (Exception v0_1) {
+                v0_1.printStackTrace();
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void k(boolean p3)
+    {
+        com.google.android.gms.ads.nativead.NativeAdView v0 = this.o;
+        this.o = 0;
+        if (v0 != null) {
+            if (p3 != null) {
+                com.mycompany.app.main.MainUtil.r6(v0);
+            }
+            try {
+                v0.destroy();
+            } catch (Exception v3_1) {
+                v3_1.printStackTrace();
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final boolean l()
+    {
+        if (this.x == 1) {
+            return com.mycompany.app.main.MainApp.B(this.k);
+        } else {
+            return 0;
+        }
+    }
+
+    public final void onAttachedToWindow()
+    {
+        this.j = 1;
+        super.onAttachedToWindow();
+        if (this.A) {
+            android.os.Handler v0_2 = this.l;
+            if (v0_2 != null) {
+                v0_2.postDelayed(new com.mycompany.app.view.MyAdNative$11(this), 200);
+            }
+        }
+        return;
+    }
+
+    public final void onDetachedFromWindow()
+    {
+        this.j = 0;
+        super.onDetachedFromWindow();
+        return;
+    }
+
+    public final void onDraw(android.graphics.Canvas p2)
+    {
+        if ((this.c) && (this.j)) {
+            super.onDraw(p2);
+        }
+        return;
+    }
+
+    public void setAdAttached(boolean p1)
+    {
+        this.j = p1;
+        return;
+    }
+
+    public void setDarkMode(boolean p3)
+    {
+        int v0_0 = this.u;
+        if (v0_0 != 0) {
+            if ((p3 == null) || (this.C != com.mycompany.app.main.MainApp.B1)) {
+                android.widget.TextView v3_5 = com.mycompany.app.main.MainApp.B1;
+                this.C = v3_5;
+                if (v3_5 == null) {
+                    v0_0.setTextColor(-16777216);
+                    this.v.setTextColor(-12303292);
+                } else {
+                    v0_0.setTextColor(-328966);
+                    this.v.setTextColor(-5197648);
+                }
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public void setNewsPos(int p1)
+    {
+        this.D = p1;
+        return;
+    }
+
+    public void setVisibility(int p2)
+    {
+        super.setVisibility(p2);
+        int v0_0 = this.o;
+        if (v0_0 != 0) {
+            v0_0.setVisibility(p2);
+        }
+        if (p2 != null) {
+            com.mycompany.app.view.MyAdNative$AdNativeListener v2_1 = this.m;
+            if (v2_1 != null) {
+                v2_1.e(0);
+            }
+        }
+        return;
+    }
+}

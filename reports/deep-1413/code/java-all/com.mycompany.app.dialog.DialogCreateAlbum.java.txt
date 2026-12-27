@@ -1,0 +1,544 @@
+package com.mycompany.app.dialog;
+public class DialogCreateAlbum extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int p1;
+    public android.widget.TextView A0;
+    public com.mycompany.app.view.MyLineText B0;
+    public String C0;
+    public String D0;
+    public String E0;
+    public String F0;
+    public boolean G0;
+    public String H0;
+    public java.util.List I0;
+    public boolean J0;
+    public java.util.ArrayList K0;
+    public int L0;
+    public int M0;
+    public int N0;
+    public boolean O0;
+    public com.mycompany.app.dialog.DialogCreateAlbum$ZipTask P0;
+    public java.util.List Q0;
+    public boolean R0;
+    public com.mycompany.app.main.MainActivity S;
+    public int S0;
+    public android.content.Context T;
+    public int T0;
+    public com.mycompany.app.dialog.DialogSetFull$DialogApplyListener U;
+    public int U0;
+    public String V;
+    public net.lingala.zip4j.progress.ProgressMonitor V0;
+    public com.mycompany.app.view.MyDialogLinear W;
+    public android.widget.PopupMenu W0;
+    public com.mycompany.app.view.MyLineFrame X;
+    public java.util.List X0;
+    public com.mycompany.app.view.MyRoundImage Y;
+    public String Y0;
+    public com.mycompany.app.view.MyLineView Z;
+    public android.widget.PopupMenu Z0;
+    public android.view.View a0;
+    public android.net.Uri a1;
+    public android.widget.TextView b0;
+    public String b1;
+    public androidx.core.widget.NestedScrollView c0;
+    public String c1;
+    public android.widget.TextView d0;
+    public String d1;
+    public android.widget.TextView e0;
+    public String e1;
+    public android.widget.TextView f0;
+    public String f1;
+    public com.mycompany.app.view.MyEditText g0;
+    public String g1;
+    public android.widget.FrameLayout h0;
+    public boolean h1;
+    public android.widget.TextView i0;
+    public boolean i1;
+    public android.widget.TextView j0;
+    public com.bumptech.glide.RequestManager j1;
+    public androidx.core.widget.NestedScrollView k0;
+    public String k1;
+    public android.view.View l0;
+    public final com.bumptech.glide.request.RequestListener l1;
+    public android.widget.TextView m0;
+    public String m1;
+    public android.widget.TextView n0;
+    public final com.bumptech.glide.request.RequestListener n1;
+    public android.widget.TextView o0;
+    public final com.mycompany.app.compress.CompressUtil$CompressListener o1;
+    public com.mycompany.app.view.MyLineText p0;
+    public android.view.View q0;
+    public android.widget.TextView r0;
+    public android.widget.TextView s0;
+    public android.widget.TextView t0;
+    public android.widget.TextView u0;
+    public android.view.View v0;
+    public android.widget.TextView w0;
+    public android.widget.TextView x0;
+    public com.mycompany.app.view.MyProgressBar y0;
+    public android.widget.TextView z0;
+
+    public DialogCreateAlbum(com.mycompany.app.main.MainActivity p2, String p3, java.util.List p4, String p5, com.mycompany.app.dialog.DialogSetFull$DialogApplyListener p6)
+    {
+        super(p2);
+        super.l1 = new com.mycompany.app.dialog.DialogCreateAlbum$11(super);
+        super.n1 = new com.mycompany.app.dialog.DialogCreateAlbum$13(super);
+        super.o1 = new com.mycompany.app.dialog.DialogCreateAlbum$23(super);
+        super.S = p2;
+        super.T = super.getContext();
+        super.U = p6;
+        super.V = p5;
+        super.H0 = p3;
+        super.I0 = p4;
+        super.k(new com.mycompany.app.dialog.DialogCreateAlbum$1(super));
+        return;
+    }
+
+    public static void t(com.mycompany.app.dialog.DialogCreateAlbum p11, java.util.List p12, boolean p13)
+    {
+        p11.getClass();
+        if ((p12 != null) && (!p12.isEmpty())) {
+            int v2;
+            int v0_3 = p12.size();
+            if (p13 == 0) {
+                v2 = 10;
+            } else {
+                v2 = 1;
+            }
+            if (v2 > v0_3) {
+                v2 = v0_3;
+            }
+            com.mycompany.app.dialog.DialogCreateAlbum$21 v3_0 = (v0_3 / v2);
+            if ((v0_3 % v2) != 0) {
+                v3_0++;
+            }
+            int v0_1 = v3_0;
+            com.mycompany.app.dialog.DialogCreateAlbum$20 v10_1 = new com.mycompany.app.dialog.DialogCreateAlbum$20(p11);
+            if (p13 != 0) {
+                int v13_1 = p12.iterator();
+                while (v13_1.hasNext()) {
+                    com.mycompany.app.dialog.DialogCreateAlbum$21 v3_4 = ((com.mycompany.app.main.MainItem$ChildItem) v13_1.next());
+                    if (p11.J0) {
+                        if ((v3_4 != null) && (v3_4.d != 3)) {
+                            v3_4.d = 1;
+                        }
+                    } else {
+                        return;
+                    }
+                }
+            }
+            int v13_2 = 0;
+            while ((v13_2 < v2) && (p11.J0)) {
+                com.mycompany.app.dialog.DialogCreateAlbum$21 v1_1 = new com.mycompany.app.dialog.DialogCreateAlbum$21;
+                v1_1(p11, p12, v0_1, v13_2, v2, v10_1);
+                p11.k(v1_1);
+                v13_2++;
+            }
+        }
+        return;
+    }
+
+    public final void A(String p5)
+    {
+        if (this.g0 != null) {
+            if (!android.text.TextUtils.isEmpty(p5)) {
+                this.C0 = p5;
+            }
+            String v5_2;
+            if (!this.G0) {
+                v5_2 = this.C0;
+            } else {
+                v5_2 = com.mycompany.app.main.MainUtil.N0(this.g0, 1);
+            }
+            String v5_3 = com.mycompany.app.main.MainUtil.d3(v5_2);
+            if (!android.text.TextUtils.isEmpty(com.mycompany.app.pref.PrefPath.o)) {
+                int v3_2;
+                this.j0.setText(this.Y0);
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    v3_2 = -16777216;
+                } else {
+                    v3_2 = -328966;
+                }
+                this.j0.setTextColor(v3_2);
+                if (!android.text.TextUtils.isEmpty(v5_3)) {
+                    String v5_4 = com.mycompany.app.main.MainUtil.I3(v5_3, ".album");
+                    this.X.setDrawLine(1);
+                    this.d0.setVisibility(8);
+                    String v5_5 = com.mycompany.app.main.MainUtil.h1(v5_4);
+                    this.F0 = v5_5;
+                    this.g0.setText(v5_5);
+                    return;
+                } else {
+                    this.F0 = v5_3;
+                    this.g0.setText(v5_3);
+                    this.X.setDrawLine(1);
+                    this.d0.setVisibility(8);
+                    return;
+                }
+            } else {
+                this.F0 = v5_3;
+                this.g0.setText(v5_3);
+                this.j0.setText(com.mycompany.app.soulbrowser.R$string.not_selected);
+                this.j0.setTextColor(-769226);
+                this.X.setDrawLine(1);
+                this.d0.setVisibility(8);
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void B()
+    {
+        if ((this.T != null) && (this.g0 != null)) {
+            if (!android.text.TextUtils.isEmpty(com.mycompany.app.pref.PrefPath.o)) {
+                com.mycompany.app.dialog.DialogSetFull$DialogApplyListener v0_1 = com.mycompany.app.main.MainUtil.N0(this.g0, 1);
+                if (!android.text.TextUtils.isEmpty(v0_1)) {
+                    com.mycompany.app.dialog.DialogCreateAlbum$19 v1_1 = v0_1.getBytes();
+                    if ((v1_1 == null) || (v1_1.length <= 200)) {
+                        com.mycompany.app.dialog.DialogSetFull$DialogApplyListener v0_3 = com.mycompany.app.main.MainUtil.I3(v0_1, ".album");
+                        if (!android.text.TextUtils.isEmpty(v0_3)) {
+                            com.mycompany.app.dialog.DialogSetFull$DialogApplyListener v0_4 = com.mycompany.app.main.MainUtil.d3(v0_3);
+                            com.mycompany.app.main.MainUtil.C4(this.T, this.g0);
+                            this.D0 = com.mycompany.app.main.MainUtil.h1(v0_4);
+                            com.mycompany.app.dialog.DialogSetFull$DialogApplyListener v0_6 = this.A0;
+                            if (v0_6 != null) {
+                                v0_6.post(new com.mycompany.app.dialog.DialogCreateAlbum$19(this, 0));
+                            }
+                            com.mycompany.app.dialog.DialogSetFull$DialogApplyListener v0_8 = this.U;
+                            if (v0_8 != null) {
+                                v0_8.a();
+                            }
+                        } else {
+                            com.mycompany.app.main.MainUtil.x7(this.T, com.mycompany.app.soulbrowser.R$string.input_name);
+                            return;
+                        }
+                    } else {
+                        com.mycompany.app.main.MainUtil.x7(this.T, com.mycompany.app.soulbrowser.R$string.long_name);
+                        return;
+                    }
+                } else {
+                    com.mycompany.app.main.MainUtil.x7(this.T, com.mycompany.app.soulbrowser.R$string.input_name);
+                    return;
+                }
+            } else {
+                com.mycompany.app.main.MainUtil.x7(this.T, com.mycompany.app.soulbrowser.R$string.select_dir);
+                return;
+            }
+        }
+        return;
+    }
+
+    public final void cancel()
+    {
+        this.y();
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.T != null) {
+            this.J0 = 0;
+            this.u();
+            com.mycompany.app.view.MyLineText v0_12 = this.W0;
+            if (v0_12 != null) {
+                v0_12.dismiss();
+                this.W0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_1 = this.Z0;
+            if (v0_1 != null) {
+                v0_1.dismiss();
+                this.Z0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_2 = this.f1;
+            this.f1 = 0;
+            if (!android.text.TextUtils.isEmpty(v0_2)) {
+                this.k(new com.mycompany.app.dialog.DialogCreateAlbum$9(v0_2));
+            }
+            if (this.j1 != null) {
+                this.j1 = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_4 = this.W;
+            if (v0_4 != null) {
+                v0_4.b();
+                this.W = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_5 = this.X;
+            if (v0_5 != null) {
+                v0_5.a();
+                this.X = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_6 = this.Y;
+            if (v0_6 != null) {
+                v0_6.l();
+                this.Y = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_7 = this.Z;
+            if (v0_7 != null) {
+                v0_7.a();
+                this.Z = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_8 = this.g0;
+            if (v0_8 != null) {
+                v0_8.c();
+                this.g0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_9 = this.p0;
+            if (v0_9 != null) {
+                v0_9.q();
+                this.p0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_10 = this.y0;
+            if (v0_10 != null) {
+                v0_10.d();
+                this.y0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_11 = this.B0;
+            if (v0_11 != null) {
+                v0_11.q();
+                this.B0 = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.U = 0;
+            this.V = 0;
+            this.a0 = 0;
+            this.b0 = 0;
+            this.c0 = 0;
+            this.d0 = 0;
+            this.e0 = 0;
+            this.f0 = 0;
+            this.h0 = 0;
+            this.i0 = 0;
+            this.j0 = 0;
+            this.k0 = 0;
+            this.l0 = 0;
+            this.m0 = 0;
+            this.n0 = 0;
+            this.o0 = 0;
+            this.q0 = 0;
+            this.r0 = 0;
+            this.s0 = 0;
+            this.t0 = 0;
+            this.u0 = 0;
+            this.v0 = 0;
+            this.w0 = 0;
+            this.x0 = 0;
+            this.z0 = 0;
+            this.A0 = 0;
+            this.C0 = 0;
+            this.D0 = 0;
+            this.E0 = 0;
+            this.F0 = 0;
+            this.H0 = 0;
+            this.I0 = 0;
+            this.K0 = 0;
+            this.Q0 = 0;
+            this.V0 = 0;
+            this.X0 = 0;
+            this.Y0 = 0;
+            this.a1 = 0;
+            this.b1 = 0;
+            this.c1 = 0;
+            this.d1 = 0;
+            this.e1 = 0;
+            this.g1 = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void u()
+    {
+        int v0_0 = this.V0;
+        if (v0_0 != 0) {
+            v0_0.e = 1;
+        }
+        int v0_1 = this.P0;
+        if (v0_1 != 0) {
+            v0_1.c = 1;
+        }
+        this.P0 = 0;
+        return;
+    }
+
+    public final boolean v(int p6, int p7, android.content.Intent p8)
+    {
+        if (p6 != 20) {
+            android.net.Uri v4 = 0;
+            if (p6 != 9) {
+                if (p6 != 12) {
+                    return 0;
+                } else {
+                    com.mycompany.app.main.MainActivity v6_1 = this.b1;
+                    this.b1 = 0;
+                    if (p7 == -1) {
+                        if ((!android.text.TextUtils.isEmpty(v6_1)) && (new java.io.File(v6_1).exists())) {
+                            this.z(v6_1, 0);
+                            return 1;
+                        } else {
+                            com.mycompany.app.main.MainUtil.x7(this.T, com.mycompany.app.soulbrowser.R$string.invalid_path);
+                            return 1;
+                        }
+                    } else {
+                        return 1;
+                    }
+                }
+            } else {
+                com.mycompany.app.main.MainActivity v6_3 = this.a1;
+                this.a1 = 0;
+                if (p7 == -1) {
+                    if (p8 != null) {
+                        v4 = p8.getData();
+                    }
+                    if (v4 != null) {
+                        v6_3 = v4;
+                    }
+                    com.mycompany.app.main.MainUtil.R6(this.T, v6_3);
+                    if (this.S != null) {
+                        if (v6_3 != null) {
+                            android.content.Intent v7_9 = com.mycompany.app.main.MainUtil.l0(this.T);
+                            this.b1 = v7_9;
+                            if (!android.text.TextUtils.isEmpty(v7_9)) {
+                                android.content.Intent v7_12 = new android.content.Intent(this.T, com.mycompany.app.main.image.MainImageCropper);
+                                v7_12.setData(v6_3);
+                                v7_12.putExtra("EXTRA_DST", this.b1);
+                                v7_12.putExtra("EXTRA_ICON", 1);
+                                this.S.i0(12, v7_12);
+                            } else {
+                                com.mycompany.app.main.MainUtil.x7(this.T, com.mycompany.app.soulbrowser.R$string.invalid_path);
+                            }
+                        } else {
+                            com.mycompany.app.main.MainUtil.x7(this.T, com.mycompany.app.soulbrowser.R$string.invalid_path);
+                        }
+                    }
+                    return 1;
+                } else {
+                    return 1;
+                }
+            }
+        } else {
+            if ((p7 == -1) && (p8 != null)) {
+                com.mycompany.app.main.MainActivity v6_9 = p8.getData();
+                if (v6_9 != null) {
+                    android.content.Intent v7_15 = com.mycompany.app.main.MainUri.a(v6_9);
+                    if (!android.text.TextUtils.isEmpty(v7_15)) {
+                        if ((!android.text.TextUtils.isEmpty(v7_15)) && (!v7_15.equals(com.mycompany.app.pref.PrefPath.o))) {
+                            com.mycompany.app.pref.PrefPath.o = v7_15;
+                            this.k(new com.mycompany.app.dialog.DialogCreateAlbum$14(this));
+                        }
+                        com.mycompany.app.main.MainUtil.R6(this.T, v6_9);
+                    } else {
+                        com.mycompany.app.main.MainUtil.x7(this.T, com.mycompany.app.soulbrowser.R$string.invalid_path);
+                        return 1;
+                    }
+                } else {
+                    com.mycompany.app.main.MainUtil.x7(this.T, com.mycompany.app.soulbrowser.R$string.invalid_path);
+                    return 1;
+                }
+            }
+            return 1;
+        }
+    }
+
+    public final boolean w(int p3, int[] p4)
+    {
+        if (p3 != 31) {
+            return 0;
+        } else {
+            if ((p4 != 0) && ((p4.length > 0) && (p4[0] == 0))) {
+                this.a1 = com.mycompany.app.main.MainUtil.i4(this.S, 0, 9);
+            }
+            return 1;
+        }
+    }
+
+    public final void x()
+    {
+        if (this.X != null) {
+            this.setCanceledOnTouchOutside(1);
+            int v1_12 = this.a0;
+            if (v1_12 != 0) {
+                v1_12.setVisibility(8);
+                this.a0 = 0;
+            }
+            int v1_11;
+            this.X.setDrawLine(0);
+            this.Z.setVisibility(8);
+            this.c0.setVisibility(8);
+            this.k0.setVisibility(8);
+            this.l0.setVisibility(8);
+            this.q0.setVisibility(8);
+            this.v0.setVisibility(8);
+            this.B0.setVisibility(8);
+            this.A0.setActivated(1);
+            this.A0.setText(com.mycompany.app.soulbrowser.R$string.cancel);
+            if (!com.mycompany.app.main.MainApp.B1) {
+                v1_11 = -16777216;
+            } else {
+                v1_11 = -328966;
+            }
+            this.A0.setTextColor(v1_11);
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void y()
+    {
+        android.widget.TextView v0_0 = this.W;
+        if (v0_0 != null) {
+            this.J0 = 0;
+            if (this.P0 == null) {
+                this.dismiss();
+                return;
+            } else {
+                int v1_3;
+                v0_0.e(0, 0, 1, 0);
+                this.A0.setEnabled(0);
+                this.A0.setActivated(1);
+                this.A0.setText(com.mycompany.app.soulbrowser.R$string.canceling);
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    v1_3 = -2434342;
+                } else {
+                    v1_3 = -8355712;
+                }
+                this.A0.setTextColor(v1_3);
+                this.u();
+                return;
+            }
+        } else {
+            this.dismiss();
+            return;
+        }
+    }
+
+    public final void z(String p4, boolean p5)
+    {
+        com.mycompany.app.view.MyRoundImage v0 = this.Y;
+        if (v0 != null) {
+            if (!p5) {
+                this.d1 = p4;
+            } else {
+                this.c1 = p4;
+                this.d1 = 0;
+            }
+            v0.o(-460552, com.mycompany.app.soulbrowser.R$drawable.outline_image_black_24);
+            if (!com.mycompany.app.compress.Compress.I(com.mycompany.app.main.MainUtil.Z3(p4, 0, 0))) {
+                this.k1 = p4;
+                this.k(new com.mycompany.app.dialog.DialogCreateAlbum$10(this));
+                return;
+            } else {
+                this.m1 = p4;
+                this.k(new com.mycompany.app.dialog.DialogCreateAlbum$12(this));
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+}

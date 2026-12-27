@@ -1,0 +1,341 @@
+package com.mycompany.app.setting;
+public class SettingActivity extends com.mycompany.app.setting.CastActivity {
+    public static final synthetic int C1;
+    public int A1;
+    public com.mycompany.app.dialog.DialogSetReset B1;
+    public com.mycompany.app.dialog.DialogSetReset$DialogResetListener j1;
+    public android.view.View$OnClickListener k1;
+    public com.mycompany.app.view.MyStatusRelative l1;
+    public com.mycompany.app.view.MyHeaderView m1;
+    public com.mycompany.app.view.MyButtonImage n1;
+    public android.widget.TextView o1;
+    public com.mycompany.app.view.MyButtonImage p1;
+    public com.mycompany.app.view.MyButtonImage q1;
+    public com.mycompany.app.view.MyRecyclerView r1;
+    public com.mycompany.app.view.MyManagerLinear s1;
+    public com.mycompany.app.setting.SettingListAdapter t1;
+    public int u1;
+    public boolean v1;
+    public boolean w1;
+    public boolean x1;
+    public int y1;
+    public boolean z1;
+
+    public final void A0(int p2, int p3)
+    {
+        this.setContentView(p2);
+        this.l1 = ((com.mycompany.app.view.MyStatusRelative) this.findViewById(com.mycompany.app.soulbrowser.R$id.main_layout));
+        this.m1 = ((com.mycompany.app.view.MyHeaderView) this.findViewById(com.mycompany.app.soulbrowser.R$id.header_view));
+        this.n1 = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.title_icon));
+        this.o1 = ((android.widget.TextView) this.findViewById(com.mycompany.app.soulbrowser.R$id.title_text));
+        this.r1 = ((com.mycompany.app.view.MyRecyclerView) this.findViewById(com.mycompany.app.soulbrowser.R$id.list_view));
+        this.l1.setWindow(this.getWindow());
+        this.initMainScreenOn(this.l1);
+        if (!com.mycompany.app.main.MainApp.B1) {
+            this.n1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_chevron_left_black_24);
+            this.o1.setTextColor(-16777216);
+        } else {
+            this.n1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_chevron_left_dark_24);
+            this.o1.setTextColor(-328966);
+        }
+        if (p3 > null) {
+            this.o1.setText(p3);
+        }
+        this.n1.setOnClickListener(new com.mycompany.app.setting.SettingActivity$1(this));
+        if (this.r1 != null) {
+            com.mycompany.app.view.MyRecyclerView v2_24 = new com.mycompany.app.view.MyManagerLinear(1);
+            this.s1 = v2_24;
+            this.r1.setLayoutManager(v2_24);
+            this.r1.h(new com.mycompany.app.setting.SettingActivity$2(this));
+        }
+        return;
+    }
+
+    public final boolean B0()
+    {
+        int v1 = -1;
+        if (this.r1 != null) {
+            boolean v0_2 = this.getIntent();
+            if ((v0_2) && (v0_2.getBooleanExtra("EXTRA_NOTI", 0))) {
+                v1 = v0_2.getIntExtra("EXTRA_INDEX", -1);
+            }
+        }
+        return this.C0(v1);
+    }
+
+    public final boolean C0(int p5)
+    {
+        if (p5 >= 0) {
+            com.mycompany.app.view.MyRecyclerView v0 = this.r1;
+            if (v0 != null) {
+                v0.postDelayed(new com.mycompany.app.setting.SettingActivity$3(this, p5), 200);
+                return 1;
+            }
+        }
+        return 0;
+    }
+
+    public void onConfigurationChanged(android.content.res.Configuration p4)
+    {
+        super.onConfigurationChanged(p4);
+        if (!this.w1) {
+            com.mycompany.app.main.MainApp.B1 = com.mycompany.app.main.MainUtil.L4(1, p4);
+            com.mycompany.app.main.MainApp.C1 = com.mycompany.app.main.MainUtil.L4(0, p4);
+            if (com.mycompany.app.main.MainApp.B1 != com.mycompany.app.main.MainApp.B1) {
+                this.v0();
+                com.mycompany.app.setting.SettingListAdapter v4_3 = this.t1;
+                if (v4_3 != null) {
+                    v4_3.B(this.s0());
+                }
+            }
+        } else {
+            com.mycompany.app.main.MainApp.B1 = com.mycompany.app.main.MainUtil.L4(1, p4);
+            com.mycompany.app.main.MainApp.C1 = com.mycompany.app.main.MainUtil.L4(0, p4);
+        }
+        return;
+    }
+
+    public void onCreate(android.os.Bundle p1)
+    {
+        super.onCreate(p1);
+        this.x1 = com.mycompany.app.main.MainApp.B1;
+        this.y1 = com.mycompany.app.main.MainUtil.i1();
+        this.z1 = 0;
+        com.mycompany.app.main.MainUtil.N6(this);
+        return;
+    }
+
+    public void onDestroy()
+    {
+        super.onDestroy();
+        com.mycompany.app.setting.SettingListAdapter v0_0 = this.n1;
+        if (v0_0 != null) {
+            v0_0.h();
+            this.n1 = 0;
+        }
+        com.mycompany.app.setting.SettingListAdapter v0_4 = this.p1;
+        if (v0_4 != null) {
+            v0_4.h();
+            this.p1 = 0;
+        }
+        com.mycompany.app.setting.SettingListAdapter v0_1 = this.q1;
+        if (v0_1 != null) {
+            v0_1.h();
+            this.q1 = 0;
+        }
+        com.mycompany.app.setting.SettingListAdapter v0_2 = this.r1;
+        if (v0_2 != null) {
+            v0_2.m0();
+            this.r1 = 0;
+        }
+        com.mycompany.app.setting.SettingListAdapter v0_3 = this.t1;
+        if (v0_3 != null) {
+            v0_3.w();
+            this.t1 = 0;
+        }
+        this.j1 = 0;
+        this.k1 = 0;
+        this.l1 = 0;
+        this.m1 = 0;
+        this.o1 = 0;
+        this.s1 = 0;
+        return;
+    }
+
+    public void onPause()
+    {
+        super.onPause();
+        this.w1 = 1;
+        if (!this.isFinishing()) {
+            this.x1 = com.mycompany.app.main.MainApp.B1;
+            this.y1 = com.mycompany.app.main.MainUtil.i1();
+        } else {
+            this.t0();
+        }
+        return;
+    }
+
+    public void onResume()
+    {
+        super.onResume();
+        this.w1 = 0;
+        boolean v2 = com.mycompany.app.main.MainApp.B1;
+        if (this.x1 == v2) {
+            if (!this.z1) {
+                this.w0(com.mycompany.app.main.MainUtil.i1(), 0);
+            }
+        } else {
+            this.x1 = v2;
+            this.y1 = com.mycompany.app.main.MainUtil.i1();
+            this.v0();
+            com.mycompany.app.setting.SettingListAdapter v0_2 = this.t1;
+            if (v0_2 != null) {
+                v0_2.B(this.s0());
+            }
+        }
+        return;
+    }
+
+    public java.util.List s0()
+    {
+        return 0;
+    }
+
+    public final void t0()
+    {
+        int v0_0 = this.B1;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.B1 = 0;
+        }
+        return;
+    }
+
+    public final boolean u0()
+    {
+        boolean v0_0 = this.B1;
+        if (v0_0) {
+            return v0_0.q0;
+        } else {
+            return 0;
+        }
+    }
+
+    public final void v0()
+    {
+        com.mycompany.app.view.MyButtonImage v0_0 = this.l1;
+        if (v0_0 != null) {
+            int v2_3;
+            int v1_1 = this.getWindow();
+            if (!com.mycompany.app.main.MainApp.B1) {
+                v2_3 = -460552;
+            } else {
+                v2_3 = -16777216;
+            }
+            v0_0.b(v1_1, v2_3);
+            this.m1.invalidate();
+            if (!com.mycompany.app.main.MainApp.B1) {
+                this.n1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_chevron_left_black_24);
+                this.n1.setBgPreColor(553648128);
+                this.o1.setTextColor(-16777216);
+                com.mycompany.app.view.MyButtonImage v0_6 = this.r1;
+                if (v0_6 != null) {
+                    v0_6.setBackgroundColor(-460552);
+                }
+            } else {
+                this.n1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_chevron_left_dark_24);
+                this.n1.setBgPreColor(-12632257);
+                this.o1.setTextColor(-328966);
+                com.mycompany.app.view.MyButtonImage v0_10 = this.r1;
+                if (v0_10 != null) {
+                    v0_10.setBackgroundColor(-16777216);
+                }
+            }
+            com.mycompany.app.view.MyButtonImage v0_11 = this.p1;
+            if (v0_11 != null) {
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    v0_11.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_replay_black_4_20);
+                    this.p1.setBgPreColor(553648128);
+                } else {
+                    v0_11.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_replay_dark_4_20);
+                    this.p1.setBgPreColor(-12632257);
+                }
+            }
+            this.x0();
+            this.p0();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void w0(int p4, boolean p5)
+    {
+        com.mycompany.app.view.MyStatusRelative v0 = this.l1;
+        if (v0 != null) {
+            if ((this.y1 != p4) || (this.z1 != p5)) {
+                int v2_1;
+                this.y1 = p4;
+                this.z1 = p5;
+                android.view.Window v1_2 = this.getWindow();
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    v2_1 = -460552;
+                } else {
+                    v2_1 = -16777216;
+                }
+                v0.n = p4;
+                v0.o = p5;
+                v0.b(v1_2, v2_1);
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void x0()
+    {
+        com.mycompany.app.view.MyButtonImage v0_0 = this.q1;
+        if (v0_0 != null) {
+            if (!com.mycompany.app.main.MainApp.B1) {
+                if (!this.v1) {
+                    v0_0.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_help_black_4_20);
+                } else {
+                    v0_0.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_favorite_black_4_20);
+                }
+                this.q1.setBgPreColor(553648128);
+            } else {
+                if (!this.v1) {
+                    v0_0.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_help_dark_4_20);
+                } else {
+                    v0_0.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_favorite_dark_4_20);
+                }
+                this.q1.setBgPreColor(-12632257);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void y0(boolean p2, android.view.View$OnClickListener p3)
+    {
+        com.mycompany.app.view.MyStatusRelative v0 = this.l1;
+        if (v0 != null) {
+            this.v1 = p2;
+            this.k1 = p3;
+            this.q1 = ((com.mycompany.app.view.MyButtonImage) v0.findViewById(com.mycompany.app.soulbrowser.R$id.icon_help));
+            this.x0();
+            this.q1.setVisibility(0);
+            this.q1.setOnClickListener(new com.mycompany.app.setting.SettingActivity$7(this));
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void z0(int p2, com.mycompany.app.dialog.DialogSetReset$DialogResetListener p3)
+    {
+        com.mycompany.app.view.MyStatusRelative v0 = this.l1;
+        if (v0 != null) {
+            this.A1 = p2;
+            this.j1 = p3;
+            com.mycompany.app.view.MyButtonImage v2_7 = ((com.mycompany.app.view.MyButtonImage) v0.findViewById(com.mycompany.app.soulbrowser.R$id.icon_reset));
+            this.p1 = v2_7;
+            if (!com.mycompany.app.main.MainApp.B1) {
+                v2_7.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_replay_black_4_20);
+                this.p1.setBgPreColor(553648128);
+            } else {
+                v2_7.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_replay_dark_4_20);
+                this.p1.setBgPreColor(-12632257);
+            }
+            this.p1.setVisibility(0);
+            this.p1.setOnClickListener(new com.mycompany.app.setting.SettingActivity$4(this));
+            return;
+        } else {
+            return;
+        }
+    }
+}

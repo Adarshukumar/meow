@@ -1,0 +1,140 @@
+package com.mycompany.app.web;
+public class WebEmgLoad extends com.mycompany.app.web.WebLoadWrap {
+    public android.content.Context a;
+    public com.mycompany.app.web.WebLoadWrap$EmgLoadListener b;
+    public android.view.ViewGroup c;
+    public com.mycompany.app.web.WebNestView d;
+    public String e;
+    public final boolean f;
+    public int g;
+    public int h;
+    public boolean i;
+    public com.mycompany.app.web.WebEmgTask j;
+    public boolean k;
+
+    public WebEmgLoad(com.mycompany.app.main.MainActivity p2, android.view.ViewGroup p3, String p4, boolean p5, com.mycompany.app.web.WebLoadWrap$EmgLoadListener p6)
+    {
+        if ((p2 != null) && (p3 != null)) {
+            this.a = p2.getApplicationContext();
+            this.b = p6;
+            this.c = p3;
+            this.e = p4;
+            this.f = p5;
+            this.g = -1234;
+            this.i = 1;
+            com.mycompany.app.web.WebEmgLoad$2 v3_4 = new com.mycompany.app.web.WebNestView(p2);
+            this.d = v3_4;
+            v3_4.setVisibility(4);
+            this.c.addView(this.d, 0, new android.view.ViewGroup$LayoutParams(-1, -1));
+            this.j = new com.mycompany.app.web.WebEmgTask(this.d, new com.mycompany.app.web.WebEmgLoad$6(this));
+            this.c.post(new com.mycompany.app.web.WebEmgLoad$2(this));
+        }
+        return;
+    }
+
+    public static void d(com.mycompany.app.web.WebEmgLoad p1, String p2)
+    {
+        if (p1.d != null) {
+            if (!com.mycompany.app.main.MainUtil.h5(p2)) {
+                if (!p1.k) {
+                    p1.k = 1;
+                    com.mycompany.app.web.WebNestView v2_7 = p1.d;
+                    if (v2_7 != null) {
+                        v2_7.post(new com.mycompany.app.web.WebEmgLoad$4(p1));
+                    }
+                }
+            } else {
+                if (p1.k) {
+                    p1.k = 0;
+                    com.mycompany.app.web.WebNestView v2_3 = p1.d;
+                    if (v2_3 != null) {
+                        v2_3.post(new com.mycompany.app.web.WebEmgLoad$3(p1));
+                    }
+                }
+            }
+        }
+        return;
+    }
+
+    public final void b()
+    {
+        com.mycompany.app.web.WebNestView v0_0 = this.j;
+        if (v0_0 != null) {
+            v0_0.e();
+            this.j = 0;
+        }
+        this.a = 0;
+        this.b = 0;
+        this.e = 0;
+        com.mycompany.app.web.WebNestView v0_1 = this.d;
+        if (v0_1 != null) {
+            com.mycompany.app.main.MainUtil.l6(v0_1);
+            this.d = 0;
+        }
+        this.c = 0;
+        return;
+    }
+
+    public final void c(int p5)
+    {
+        if ((!this.i) && ((this.j != null) && (this.d != null))) {
+            this.g = p5;
+            com.mycompany.app.web.WebEmgLoad$9 v0_1 = com.mycompany.app.data.DataUrl.b(this.a).a;
+            if ((v0_1 != null) && (!v0_1.isEmpty())) {
+                long v1_3 = com.mycompany.app.data.DataUrl.b(this.a).b;
+                if ((v1_3 != 0) && (!v1_3.isEmpty())) {
+                    String v2_1 = v1_3.size();
+                    if (v2_1 == v0_1.size()) {
+                        if ((p5 >= null) && (p5 < v2_1)) {
+                            String v2_3 = new StringBuilder();
+                            v2_3.append(p5);
+                            v2_3.append(".jpg");
+                            v0_1.set(p5, v2_3.toString());
+                            com.mycompany.app.web.WebNestView v5_2 = ((String) v1_3.get(p5));
+                            if (com.mycompany.app.main.MainUtil.T4(v5_2)) {
+                                this.e = v5_2;
+                                com.mycompany.app.web.WebNestView v5_3 = this.d;
+                                if (v5_3 != null) {
+                                    v5_3.postDelayed(new com.mycompany.app.web.WebEmgLoad$9(this), 200);
+                                    return;
+                                } else {
+                                    return;
+                                }
+                            } else {
+                                com.mycompany.app.web.WebNestView v5_4 = this.b;
+                                if (v5_4 != null) {
+                                    v5_4.a();
+                                }
+                                return;
+                            }
+                        } else {
+                            com.mycompany.app.web.WebNestView v5_5 = this.b;
+                            if (v5_5 != null) {
+                                v5_5.a();
+                            }
+                            return;
+                        }
+                    } else {
+                        com.mycompany.app.web.WebNestView v5_6 = this.b;
+                        if (v5_6 != null) {
+                            v5_6.a();
+                        }
+                        return;
+                    }
+                } else {
+                    com.mycompany.app.web.WebNestView v5_7 = this.b;
+                    if (v5_7 != null) {
+                        v5_7.a();
+                    }
+                    return;
+                }
+            } else {
+                com.mycompany.app.web.WebNestView v5_8 = this.b;
+                if (v5_8 != null) {
+                    v5_8.a();
+                }
+            }
+        }
+        return;
+    }
+}

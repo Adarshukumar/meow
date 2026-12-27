@@ -1,0 +1,91 @@
+package com.mycompany.app.list;
+public class ListTaskCast extends com.mycompany.app.list.ListTask {
+    public android.content.Context a;
+    public boolean b;
+    public com.mycompany.app.list.ListTask$ListTaskListener c;
+    public com.mycompany.app.list.ListTaskCast$ListTask d;
+    public boolean e;
+    public boolean f;
+    public String g;
+
+    public static void p(com.mycompany.app.main.MainItem$ChildItem p3)
+    {
+        if (p3 != null) {
+            if (!android.text.TextUtils.isEmpty(p3.h)) {
+                int v0_5 = p3.h.toLowerCase(java.util.Locale.US);
+                int v1_0 = v0_5.lastIndexOf(".");
+                if (v1_0 == -1) {
+                    p3.l = v0_5;
+                    p3.m = 0;
+                } else {
+                    p3.l = v0_5.substring(0, v1_0);
+                    p3.m = v0_5.substring((v1_0 + 1));
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void a()
+    {
+        int v0_0 = this.d;
+        if (v0_0 != 0) {
+            v0_0.c = 1;
+        }
+        this.d = 0;
+        return;
+    }
+
+    public final void h(boolean p8, java.util.ArrayList p9)
+    {
+        this.a();
+        com.mycompany.app.list.ListTaskCast$ListTask v6 = new com.mycompany.app.list.ListTaskCast$ListTask;
+        v6(this, 0, p8, 0, p9);
+        this.d = v6;
+        v6.b(this.a);
+        return;
+    }
+
+    public final void i(boolean p7, boolean p8, boolean p9)
+    {
+        this.e = p9;
+        this.a();
+        p7 = new com.mycompany.app.list.ListTaskCast$ListTask;
+        p7(this, 1, 0, 0, 0);
+        this.d = p7;
+        p7.b(this.a);
+        return;
+    }
+
+    public final void j(String p8)
+    {
+        this.a();
+        this.e = 1;
+        this.f = 1;
+        this.g = p8;
+        com.mycompany.app.list.ListTaskCast$ListTask v8_1 = new com.mycompany.app.list.ListTaskCast$ListTask;
+        v8_1(this, 0, 0, 0, 0);
+        this.d = v8_1;
+        v8_1.b(this.a);
+        return;
+    }
+
+    public final void l(String p7, boolean p8, boolean p9)
+    {
+        this.a();
+        p9 = new com.mycompany.app.list.ListTaskCast$ListTask;
+        p9(this, p8, 0, p7, 0);
+        this.d = p9;
+        p9.b(this.a);
+        return;
+    }
+
+    public final void n()
+    {
+        this.f = 0;
+        this.g = 0;
+        return;
+    }
+}

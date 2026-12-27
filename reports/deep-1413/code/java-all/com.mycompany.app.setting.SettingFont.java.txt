@@ -1,0 +1,894 @@
+package com.mycompany.app.setting;
+public class SettingFont extends com.mycompany.app.setting.CastActivity {
+    public static final synthetic int p2;
+    public com.mycompany.app.view.MyRecyclerView A1;
+    public android.widget.ImageView B1;
+    public com.mycompany.app.view.MyCoverView C1;
+    public com.mycompany.app.view.MyManagerLinear D1;
+    public com.mycompany.app.setting.SettingFontAdapter E1;
+    public com.mycompany.app.setting.SettingFont$BaseTask F1;
+    public com.mycompany.app.setting.SettingFont$AppTask G1;
+    public boolean H1;
+    public boolean I1;
+    public java.util.List J1;
+    public java.util.List K1;
+    public java.util.List L1;
+    public int M1;
+    public boolean N1;
+    public android.view.View O1;
+    public com.mycompany.app.view.MyRecyclerView P1;
+    public android.widget.ImageView Q1;
+    public com.mycompany.app.view.MyButtonImage R1;
+    public com.mycompany.app.view.MyCoverView S1;
+    public com.mycompany.app.view.MyManagerLinear T1;
+    public com.mycompany.app.setting.SettingFontAdapter U1;
+    public com.mycompany.app.setting.SettingFont$UserTask V1;
+    public com.mycompany.app.view.MyDialogBottom W1;
+    public com.mycompany.app.dialog.DialogSaveConfirm X1;
+    public boolean Y1;
+    public boolean Z1;
+    public boolean a2;
+    public String b2;
+    public boolean c2;
+    public String d2;
+    public String e2;
+    public String f2;
+    public String g2;
+    public android.view.View h2;
+    public android.view.View i2;
+    public com.mycompany.app.view.MyStatusRelative j1;
+    public String j2;
+    public com.mycompany.app.view.MyButtonImage k1;
+    public long k2;
+    public android.widget.TextView l1;
+    public boolean l2;
+    public com.mycompany.app.view.MyButtonImage m1;
+    public boolean m2;
+    public com.mycompany.app.view.MyButtonImage n1;
+    public boolean n2;
+    public com.mycompany.app.view.MyRoundRelative o1;
+    public boolean o2;
+    public com.mycompany.app.web.WebNestView p1;
+    public com.mycompany.app.view.MyRoundItem q1;
+    public android.widget.TextView r1;
+    public com.mycompany.app.view.MyRoundItem s1;
+    public com.mycompany.app.view.MySwitchView t1;
+    public android.widget.TextView u1;
+    public com.mycompany.app.view.MyLineText v1;
+    public android.widget.TextView w1;
+    public com.google.android.material.tabs.TabLayout x1;
+    public com.mycompany.app.view.MyViewPager y1;
+    public android.view.View z1;
+
+    public SettingFont()
+    {
+        return;
+    }
+
+    public static void A0(com.mycompany.app.setting.SettingFont p8)
+    {
+        java.io.OutputStream v0_0 = p8.f2;
+        if ((android.text.TextUtils.isEmpty(v0_0)) || (!v0_0.startsWith("app://"))) {
+            com.mycompany.app.main.MainUtil.q(p8.N0, v0_0, p8.e2);
+        } else {
+            if ((v0_0 != null) && (v0_0.length() > 6)) {
+                java.io.OutputStream v0_1 = v0_0.substring(6);
+                if (!android.text.TextUtils.isEmpty(v0_1)) {
+                    java.io.OutputStream v0_2 = v0_1.split(",");
+                    if ((v0_2 != null) && (v0_2.length == 3)) {
+                        int v3_2 = v0_2[0];
+                        int v4_1 = v0_2[1];
+                        java.io.OutputStream v0_3 = v0_2[2];
+                        if ((!android.text.TextUtils.isEmpty(v3_2)) && ((!android.text.TextUtils.isEmpty(v4_1)) && (!android.text.TextUtils.isEmpty(v0_3)))) {
+                            int v5_4 = 0;
+                            try {
+                                int v3_3 = p8.createPackageContext(v3_2, 0);
+                            } catch (int v3_5) {
+                                v3_5.printStackTrace();
+                                int v3_4 = 0;
+                                if (v3_4 != 0) {
+                                    if (v4_1.equals("/")) {
+                                        java.io.OutputStream v0_4 = v3_4.open(v0_3);
+                                        try {
+                                            int v5_5 = com.mycompany.app.main.MainUtil.a1(p8.e2, 0);
+                                            byte[] v1_3 = new byte[8192];
+                                        } catch (Exception v8_1) {
+                                            v5_4 = v0_4;
+                                            java.io.OutputStream v0_5 = v5_5;
+                                            v8_1.printStackTrace();
+                                            v5_5 = v0_5;
+                                            v0_4 = v5_4;
+                                        }
+                                        while(true) {
+                                            int v3_6 = v0_4.read(v1_3, 0, 8192);
+                                            if (v3_6 == -1) {
+                                                break;
+                                            }
+                                            v5_5.write(v1_3, 0, v3_6);
+                                        }
+                                    } else {
+                                        StringBuilder v6_2 = new StringBuilder();
+                                        v6_2.append(v4_1);
+                                        v6_2.append("/");
+                                        v6_2.append(v0_3);
+                                        v0_3 = v6_2.toString();
+                                    }
+                                    if (v5_5 != 0) {
+                                        try {
+                                            v5_5.close();
+                                        } catch (Exception v8_4) {
+                                            v8_4.printStackTrace();
+                                        }
+                                    }
+                                    if (v0_4 != null) {
+                                        try {
+                                            v0_4.close();
+                                        } catch (Exception v8_5) {
+                                            v8_5.printStackTrace();
+                                        }
+                                    }
+                                }
+                            }
+                            if (v3_3 != 0) {
+                                v3_4 = v3_3.getAssets();
+                            } else {
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return;
+    }
+
+    public static void s0(com.mycompany.app.setting.SettingFont p3)
+    {
+        if ((p3.t1 != null) && (!p3.C0())) {
+            p3.m2 = 1;
+            int v1_1 = (p3.c2 ^ 1);
+            p3.c2 = v1_1;
+            p3.t1.b(v1_1, 1);
+            p3.b0(new com.mycompany.app.setting.SettingFont$18(p3));
+        }
+        return;
+    }
+
+    public static void t0(com.mycompany.app.setting.SettingFont p2, String p3, String p4)
+    {
+        if (p2.p1 != null) {
+            if (!android.text.TextUtils.isEmpty(p4)) {
+                java.util.Locale v0_5 = p4.lastIndexOf(".");
+                if ((v0_5 != -1) && (com.mycompany.app.compress.Compress.B(p4.substring((v0_5 + 1)).toLowerCase(java.util.Locale.US)))) {
+                    if (!p2.C0()) {
+                        p2.n2 = 1;
+                        p2.b0(new com.mycompany.app.setting.SettingFont$21(p2, p3));
+                        return;
+                    }
+                }
+            }
+            com.mycompany.app.main.MainUtil.x7(p2, com.mycompany.app.soulbrowser.R$string.invalid_file);
+        }
+        return;
+    }
+
+    public static String u0(com.mycompany.app.setting.SettingFont p4)
+    {
+        int v0_2;
+        p4.getClass();
+        if (!com.mycompany.app.main.MainApp.B1) {
+            v0_2 = "black;}";
+        } else {
+            v0_2 = "white;}";
+        }
+        StringBuilder v1_1 = new StringBuilder("<!DOCTYPE html><html><head><meta charset=\"utf-8\"/><meta name=\'viewport\' content=\'width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no\'/><style>@font-face{font-family:soul_user_font;src:url(\"soul_user_font.ttf\")}body,body *:not([class*=\"icon\"]):not([class^=\"fa\"]):not(ion-icon){font-family:soul_user_font !important;");
+        if (p4.c2) {
+            v1_1.append("font-weight:bold !important;");
+        }
+        android.support.v4.media.a.z(v1_1, "}body{margin:0;}p{margin:0;width:100%;line-height:1.8;word-wrap:break-word;font-size:18px;text-align:center;color:", v0_2, "</style></head><body><div style=\'position:absolute;top:50%;transform:translate(0,-50%);margin:0;width:100%;user-select:none;\'><p>ABCDEabcde</p><p>1234567890</p><p>");
+        v1_1.append(p4.getString(com.mycompany.app.soulbrowser.R$string.font_preview));
+        v1_1.append("</p></div></body></html>");
+        return v1_1.toString();
+    }
+
+    public static void v0(com.mycompany.app.setting.SettingFont p2)
+    {
+        if ((p2.S1 != null) && ((!p2.C0()) && (!p2.Y1))) {
+            p2.Y1 = 1;
+            p2.o2 = 1;
+            p2.C1.k(1);
+            p2.S1.k(1);
+            p2.b0(new com.mycompany.app.setting.SettingFont$28(p2));
+        }
+        return;
+    }
+
+    public static void w0(com.mycompany.app.setting.SettingFont p8, boolean p9, int p10)
+    {
+        if ((p8.H1) && (p8.I1)) {
+            int v5_1;
+            int v0_2 = 0;
+            p8.H1 = 0;
+            p8.I1 = 0;
+            com.mycompany.app.setting.SettingFont$FontItem v1 = p8.J1;
+            int v2_1 = p8.K1;
+            p8.J1 = 0;
+            p8.K1 = 0;
+            if ((v1 == null) || (v1.isEmpty())) {
+                v5_1 = 0;
+            } else {
+                v5_1 = 1;
+            }
+            if ((v2_1 == 0) || (v2_1.isEmpty())) {
+                int v6_1 = 0;
+            } else {
+                v6_1 = 1;
+            }
+            if ((v5_1 == 0) || (v6_1 == 0)) {
+                if (v5_1 == 0) {
+                    if (v6_1 == 0) {
+                        v1 = 0;
+                    } else {
+                        v1 = v2_1;
+                    }
+                }
+            } else {
+                boolean v3_3 = ((com.mycompany.app.setting.SettingFont$FontItem) v2_1.get((v2_1.size() - 1)));
+                if (v3_3) {
+                    v3_3.a = 2;
+                }
+                boolean v3_5 = ((com.mycompany.app.setting.SettingFont$FontItem) v1.get(0));
+                if (v3_5) {
+                    v3_5.a = 1;
+                }
+                boolean v3_7 = new com.mycompany.app.setting.SettingFont$FontItem();
+                v3_7.a = 3;
+                v2_1.add(v3_7);
+                v2_1.addAll(v1);
+            }
+            if ((p9 != null) && ((v1 != null) && (!v1.isEmpty()))) {
+                java.util.Iterator v9_2 = v1.iterator();
+                int v2_0 = 0;
+                while (v9_2.hasNext()) {
+                    boolean v3_10 = ((com.mycompany.app.setting.SettingFont$FontItem) v9_2.next());
+                    if ((!v3_10) || ((android.text.TextUtils.isEmpty(v3_10.b)) || (!v3_10.b.equals(p8.b2)))) {
+                        v2_0++;
+                    } else {
+                        p10 = v2_0;
+                        break;
+                    }
+                }
+            }
+            p8.L1 = v1;
+            p8.M1 = p10;
+            if ((v5_1 != 0) && (v6_1 != 0)) {
+                v0_2 = 1;
+            }
+            p8.N1 = v0_2;
+        }
+        return;
+    }
+
+    public static void x0(com.mycompany.app.setting.SettingFont p4)
+    {
+        if ((p4.F1 == null) && (p4.G1 == null)) {
+            com.mycompany.app.view.MyRecyclerView v0_9 = p4.L1;
+            com.mycompany.app.setting.SettingFont$19 v1_2 = p4.M1;
+            p4.L1 = 0;
+            int v2_4 = p4.E1;
+            if (v2_4 != 0) {
+                v2_4.c = v0_9;
+                v2_4.e();
+            }
+            int v2_0 = p4.C1;
+            if (v2_0 != 0) {
+                v2_0.d(1);
+                if ((v0_9 != null) && (!v0_9.isEmpty())) {
+                    p4.B1.setVisibility(8);
+                } else {
+                    p4.B1.setVisibility(0);
+                }
+                if (v1_2 != -1) {
+                    p4.D1.x0(v1_2);
+                }
+                if (p4.N1) {
+                    p4.A1.post(new com.mycompany.app.setting.SettingFont$19(p4));
+                }
+            }
+        }
+        return;
+    }
+
+    public static java.util.ArrayList y0(com.mycompany.app.setting.SettingFont p10, android.content.res.AssetManager p11, String p12, String p13)
+    {
+        java.util.ArrayList v1 = 0;
+        try {
+            String[] v2 = p11.list(p13);
+        } catch (Exception v10_1) {
+            v10_1.printStackTrace();
+            return v1;
+        }
+        if (v2 == null) {
+            return v1;
+        } else {
+            if (v2.length != 0) {
+                java.util.ArrayList v3_2 = new java.util.ArrayList();
+                try {
+                    int v4 = v2.length;
+                    int v5 = 0;
+                } catch (Exception v10_1) {
+                    v1 = v3_2;
+                }
+                while (v5 < v4) {
+                    android.graphics.Typeface v6_0 = v2[v5];
+                    java.util.Locale v7_0 = p10.G1;
+                    if (v7_0 == null) {
+                        return v1;
+                    } else {
+                        if (!v7_0.c) {
+                            if (!android.text.TextUtils.isEmpty(v6_0)) {
+                                if (v6_0.endsWith(".ttf")) {
+                                    java.util.Locale v7_6 = new StringBuilder();
+                                    v7_6.append("app://");
+                                    v7_6.append(p12);
+                                    v7_6.append(",");
+                                    v7_6.append(p13);
+                                    v7_6.append(",");
+                                    v7_6.append(v6_0);
+                                    StringBuilder v8_2 = new StringBuilder();
+                                    v8_2.append(p13);
+                                    v8_2.append("/");
+                                    v8_2.append(v6_0);
+                                    com.mycompany.app.setting.SettingFont$FontItem v9_2 = new com.mycompany.app.setting.SettingFont$FontItem();
+                                    v9_2.b = v7_6.toString();
+                                    v9_2.c = v6_0;
+                                    v9_2.d = v6_0.toLowerCase(java.util.Locale.US);
+                                    v9_2.e = android.graphics.Typeface.createFromAsset(p11, v8_2.toString());
+                                    v3_2.add(v9_2);
+                                } else {
+                                }
+                            } else {
+                            }
+                            v5++;
+                        } else {
+                            return v1;
+                        }
+                    }
+                }
+                v1 = v3_2;
+                return v1;
+            } else {
+                return v1;
+            }
+        }
+    }
+
+    public static void z0(com.mycompany.app.setting.SettingFont p2)
+    {
+        if (com.mycompany.app.main.MainUtil.K5(p2.N0, p2.e2)) {
+            com.mycompany.app.view.MyStatusRelative v0_3 = p2.j1;
+            if (v0_3 != null) {
+                v0_3.post(new com.mycompany.app.setting.SettingFont$23(p2));
+            }
+        } else {
+            com.mycompany.app.view.MyStatusRelative v0_1 = p2.j1;
+            if (v0_1 != null) {
+                v0_1.post(new com.mycompany.app.setting.SettingFont$22(p2));
+            }
+        }
+        return;
+    }
+
+    public final void B0()
+    {
+        int v0_0 = this.W1;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.W1 = 0;
+        }
+        return;
+    }
+
+    public final boolean C0()
+    {
+        if ((!this.l2) && ((!this.m2) && ((!this.n2) && (!this.o2)))) {
+            int v0_4 = 0;
+        } else {
+            v0_4 = 1;
+        }
+        return v0_4;
+    }
+
+    public final boolean D0()
+    {
+        if (!this.Z1) {
+            if (this.c2 != com.mycompany.app.pref.PrefZone.j) {
+                return 1;
+            }
+        } else {
+            if (this.c2 != com.mycompany.app.pref.PrefRead.m) {
+                return 1;
+            }
+        }
+        if ((!android.text.TextUtils.isEmpty(this.b2)) || (!android.text.TextUtils.isEmpty(this.d2))) {
+            return (com.mycompany.app.main.MainUtil.V4(this.b2, this.d2) ^ 1);
+        } else {
+            return 0;
+        }
+    }
+
+    public final void E0()
+    {
+        com.mycompany.app.view.MyRecyclerView v0_0 = this.k1;
+        if (v0_0 != null) {
+            int v2 = -1;
+            int v4 = -16777216;
+            if (!com.mycompany.app.main.MainApp.B1) {
+                v0_0.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_chevron_left_black_24);
+                this.l1.setTextColor(-16777216);
+                this.m1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_done_black_4_20);
+                this.n1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_help_black_4_20);
+                this.q1.setBackgroundColor(-1);
+                this.r1.setTextColor(-16777216);
+                this.r1.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal);
+                this.s1.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_list_back);
+                this.u1.setTextColor(-16777216);
+                this.v1.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal_gray);
+                this.w1.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal_gray);
+                this.x1.setSelectedTabIndicatorColor(-5854742);
+                com.mycompany.app.view.MyRecyclerView v0_11 = this.P1;
+                if (v0_11 != null) {
+                    v0_11.setBackgroundColor(-1);
+                }
+            } else {
+                v0_0.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_chevron_left_dark_24);
+                this.l1.setTextColor(-328966);
+                this.m1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_done_dark_4_20);
+                this.n1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_help_dark_4_20);
+                this.q1.setBackgroundColor(-14606047);
+                this.r1.setTextColor(-328966);
+                this.r1.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal_dark);
+                this.s1.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_list_back_dark);
+                this.u1.setTextColor(-328966);
+                this.v1.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal_dark);
+                this.w1.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal_dark);
+                this.x1.setSelectedTabIndicatorColor(-5197648);
+                com.mycompany.app.view.MyRecyclerView v0_23 = this.P1;
+                if (v0_23 != null) {
+                    v0_23.setBackgroundColor(-14606047);
+                }
+            }
+            com.mycompany.app.view.MyRecyclerView v0_24 = this.A1;
+            if (v0_24 != null) {
+                if (!this.N1) {
+                    if (com.mycompany.app.main.MainApp.B1) {
+                        v2 = -14606047;
+                    }
+                    v0_24.setBackgroundColor(v2);
+                } else {
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        v4 = -460552;
+                    }
+                    v0_24.setBackgroundColor(v4);
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void F0(int p6)
+    {
+        com.mycompany.app.view.MyLineText v0 = this.v1;
+        if (v0 != null) {
+            if (p6 != null) {
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    v0.setTextColor(-10395295);
+                    this.w1.setTextColor(-14784824);
+                } else {
+                    v0.setTextColor(-6184543);
+                    this.w1.setTextColor(-328966);
+                }
+            } else {
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    v0.setTextColor(-14784824);
+                    this.w1.setTextColor(-10395295);
+                } else {
+                    v0.setTextColor(-328966);
+                    this.w1.setTextColor(-6184543);
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void G0()
+    {
+        if (this.W1 == null) {
+            com.mycompany.app.dialog.DialogSaveConfirm v0_2 = this.X1;
+            if (v0_2 == null) {
+                if (v0_2 != null) {
+                    v0_2.dismiss();
+                    this.X1 = 0;
+                }
+                com.mycompany.app.dialog.DialogSaveConfirm v0_1 = new com.mycompany.app.dialog.DialogSaveConfirm(this, new com.mycompany.app.setting.SettingFont$26(this));
+                this.X1 = v0_1;
+                v0_1.setOnDismissListener(new com.mycompany.app.setting.SettingFont$27(this));
+                return;
+            }
+        }
+        return;
+    }
+
+    public final void a0(int p3, int p4, android.content.Intent p5)
+    {
+        if ((p3 == 20) && ((p4 == -1) && (p5 != 0))) {
+            com.mycompany.app.setting.SettingFont$UserTask v3_10 = p5.getData();
+            if (v3_10 != null) {
+                android.content.Context v4_4 = com.mycompany.app.main.MainUri.a(v3_10);
+                if (!android.text.TextUtils.isEmpty(v4_4)) {
+                    if (!v4_4.equals(com.mycompany.app.pref.PrefPath.s)) {
+                        com.mycompany.app.pref.PrefPath.s = v4_4;
+                        com.mycompany.app.pref.PrefSet.c(6, this.N0, "mScanFont", v4_4);
+                    }
+                    com.mycompany.app.main.MainUtil.R6(this.N0, v3_10);
+                    com.mycompany.app.main.MainUtil.x7(this, com.mycompany.app.soulbrowser.R$string.dir_scanning);
+                    com.mycompany.app.setting.SettingFont$UserTask v3_3 = this.S1;
+                    if (v3_3 != null) {
+                        v3_3.k(1);
+                        com.mycompany.app.setting.SettingFont$UserTask v3_4 = this.V1;
+                        if (v3_4 != null) {
+                            v3_4.c = 1;
+                        }
+                        this.V1 = 0;
+                        com.mycompany.app.setting.SettingFont$UserTask v3_7 = new com.mycompany.app.setting.SettingFont$UserTask(this, 0, 1);
+                        this.V1 = v3_7;
+                        v3_7.b(this.N0);
+                    }
+                } else {
+                    com.mycompany.app.main.MainUtil.x7(this, com.mycompany.app.soulbrowser.R$string.invalid_path);
+                }
+            } else {
+                com.mycompany.app.main.MainUtil.x7(this, com.mycompany.app.soulbrowser.R$string.invalid_path);
+            }
+        }
+        return;
+    }
+
+    public final boolean dispatchTouchEvent(android.view.MotionEvent p8)
+    {
+        if (!this.C0()) {
+            this.k2 = 0;
+            return super.dispatchTouchEvent(p8);
+        } else {
+            if (p8 != 0) {
+                int v8_1 = p8.getActionMasked();
+                if (v8_1 != 0) {
+                    if (((v8_1 == 1) || (v8_1 == 3)) && ((System.currentTimeMillis() - this.k2) > 500)) {
+                        this.k2 = 0;
+                        this.l2 = 0;
+                        this.m2 = 0;
+                        this.n2 = 0;
+                        this.o2 = 0;
+                    }
+                } else {
+                    if (this.k2 == 0) {
+                        this.k2 = System.currentTimeMillis();
+                    }
+                }
+            }
+            return 1;
+        }
+    }
+
+    public final void onBackPressed()
+    {
+        if (!this.C0()) {
+            this.k2 = 0;
+            if (!this.Y1) {
+                if (!this.D0()) {
+                    super.onBackPressed();
+                    return;
+                } else {
+                    this.G0();
+                    return;
+                }
+            } else {
+                return;
+            }
+        } else {
+            if (this.k2 != 0) {
+                if ((System.currentTimeMillis() - this.k2) > 500) {
+                    this.k2 = 0;
+                    this.l2 = 0;
+                    this.m2 = 0;
+                    this.n2 = 0;
+                    this.o2 = 0;
+                }
+            } else {
+                this.k2 = System.currentTimeMillis();
+            }
+            return;
+        }
+    }
+
+    public final void onConfigurationChanged(android.content.res.Configuration p3)
+    {
+        super.onConfigurationChanged(p3);
+        com.mycompany.app.main.MainApp.B1 = com.mycompany.app.main.MainUtil.L4(1, p3);
+        com.mycompany.app.main.MainApp.C1 = com.mycompany.app.main.MainUtil.L4(0, p3);
+        android.view.Window v0_1 = com.mycompany.app.main.MainApp.B1;
+        if (this.a2 != v0_1) {
+            this.a2 = v0_1;
+            com.mycompany.app.setting.SettingFontAdapter v3_1 = this.j1;
+            if (v3_1 != null) {
+                int v1_1;
+                android.view.Window v0_2 = this.getWindow();
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    v1_1 = -460552;
+                } else {
+                    v1_1 = -16777216;
+                }
+                v3_1.b(v0_2, v1_1);
+                this.E0();
+                this.o1.a();
+                com.mycompany.app.setting.SettingFontAdapter v3_3 = this.y1;
+                if (v3_3 != null) {
+                    this.F0(v3_3.getCurrentItem());
+                    com.mycompany.app.setting.SettingFontAdapter v3_5 = this.E1;
+                    if (v3_5 != null) {
+                        v3_5.e();
+                    }
+                    com.mycompany.app.setting.SettingFontAdapter v3_6 = this.U1;
+                    if (v3_6 != null) {
+                        v3_6.e();
+                    }
+                    this.p0();
+                    return;
+                } else {
+                    return;
+                }
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void onCreate(android.os.Bundle p6)
+    {
+        super.onCreate(p6);
+        androidx.asynclayoutinflater.view.AsyncLayoutInflater v6_55 = this.getIntent().getBooleanExtra("EXTRA_PAGE", 0);
+        this.Z1 = v6_55;
+        this.a2 = com.mycompany.app.main.MainApp.B1;
+        if (v6_55 == null) {
+            this.b2 = com.mycompany.app.pref.PrefZone.i;
+            this.c2 = com.mycompany.app.pref.PrefZone.j;
+        } else {
+            this.b2 = com.mycompany.app.pref.PrefRead.l;
+            this.c2 = com.mycompany.app.pref.PrefRead.m;
+        }
+        this.d0(20, 0);
+        this.setContentView(com.mycompany.app.soulbrowser.R$layout.setting_font);
+        this.j1 = ((com.mycompany.app.view.MyStatusRelative) this.findViewById(com.mycompany.app.soulbrowser.R$id.main_layout));
+        this.k1 = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.title_icon));
+        this.l1 = ((android.widget.TextView) this.findViewById(com.mycompany.app.soulbrowser.R$id.title_text));
+        this.m1 = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_apply));
+        this.n1 = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_help));
+        this.o1 = ((com.mycompany.app.view.MyRoundRelative) this.findViewById(com.mycompany.app.soulbrowser.R$id.web_frame));
+        this.q1 = ((com.mycompany.app.view.MyRoundItem) this.findViewById(com.mycompany.app.soulbrowser.R$id.default_frame));
+        this.r1 = ((android.widget.TextView) this.findViewById(com.mycompany.app.soulbrowser.R$id.default_view));
+        this.s1 = ((com.mycompany.app.view.MyRoundItem) this.findViewById(com.mycompany.app.soulbrowser.R$id.bold_frame));
+        this.t1 = ((com.mycompany.app.view.MySwitchView) this.findViewById(com.mycompany.app.soulbrowser.R$id.bold_switch));
+        this.u1 = ((android.widget.TextView) this.findViewById(com.mycompany.app.soulbrowser.R$id.bold_title));
+        this.v1 = ((com.mycompany.app.view.MyLineText) this.findViewById(com.mycompany.app.soulbrowser.R$id.select_base));
+        this.w1 = ((android.widget.TextView) this.findViewById(com.mycompany.app.soulbrowser.R$id.select_user));
+        this.x1 = ((com.google.android.material.tabs.TabLayout) this.findViewById(com.mycompany.app.soulbrowser.R$id.tab_view));
+        this.y1 = ((com.mycompany.app.view.MyViewPager) this.findViewById(com.mycompany.app.soulbrowser.R$id.page_view));
+        if (this.o1 != null) {
+            androidx.asynclayoutinflater.view.AsyncLayoutInflater v6_2 = new com.mycompany.app.web.WebNestView(this);
+            this.p1 = v6_2;
+            v6_2.setVisibility(8);
+            this.p1.setOnLongClickListener(new com.mycompany.app.setting.SettingFont$16());
+            androidx.asynclayoutinflater.view.AsyncLayoutInflater v6_5 = this.p1;
+            if (v6_5 != null) {
+                com.mycompany.app.web.WebNestView v3_3 = v6_5.getSettings();
+                v3_3.setSupportZoom(1);
+                v3_3.setBuiltInZoomControls(1);
+                v3_3.setDisplayZoomControls(0);
+                v3_3.setUseWideViewPort(1);
+                v3_3.setLoadWithOverviewMode(1);
+                v3_3.setJavaScriptCanOpenWindowsAutomatically(0);
+                v3_3.setSupportMultipleWindows(0);
+                v3_3.setMediaPlaybackRequiresUserGesture(0);
+                v3_3.setJavaScriptEnabled(1);
+                v6_5.setVerticalScrollBarEnabled(0);
+                v6_5.setHorizontalScrollBarEnabled(0);
+                v6_5.setOverScrollMode(2);
+                v6_5.setWebViewClient(new com.mycompany.app.setting.SettingFont$LocalWebViewClient(this));
+            }
+            this.o1.addView(this.p1, -1, -1);
+            this.b0(new com.mycompany.app.setting.SettingFont$17(this));
+        }
+        this.j1.setWindow(this.getWindow());
+        this.initMainScreenOn(this.j1);
+        this.q1.c(1, 0);
+        this.s1.c(0, 1);
+        androidx.asynclayoutinflater.view.AsyncLayoutInflater v6_15 = new StringBuilder();
+        v6_15.append(this.getString(com.mycompany.app.soulbrowser.R$string.font));
+        v6_15.append(" (");
+        if (!this.Z1) {
+            v6_15.append(this.getString(com.mycompany.app.soulbrowser.R$string.web_page));
+        } else {
+            v6_15.append(this.getString(com.mycompany.app.soulbrowser.R$string.reader_mode));
+        }
+        v6_15.append(")");
+        this.l1.setText(v6_15.toString());
+        this.F0(0);
+        this.E0();
+        this.k1.setOnClickListener(new com.mycompany.app.setting.SettingFont$1(this));
+        this.m1.setOnClickListener(new com.mycompany.app.setting.SettingFont$2(this));
+        this.n1.setOnClickListener(new com.mycompany.app.setting.SettingFont$3(this));
+        this.r1.setOnClickListener(new com.mycompany.app.setting.SettingFont$4(this));
+        this.s1.setOnClickListener(new com.mycompany.app.setting.SettingFont$5(this));
+        this.t1.b(this.c2, 0);
+        this.t1.setOnClickListener(new com.mycompany.app.setting.SettingFont$6(this));
+        this.v1.setOnClickListener(new com.mycompany.app.setting.SettingFont$7(this));
+        this.w1.setOnClickListener(new com.mycompany.app.setting.SettingFont$8(this));
+        new androidx.asynclayoutinflater.view.AsyncLayoutInflater(this).a(com.mycompany.app.soulbrowser.R$layout.quick_add_list, 0, new com.mycompany.app.setting.SettingFont$9(this));
+        return;
+    }
+
+    public final void onDestroy()
+    {
+        super.onDestroy();
+        com.mycompany.app.setting.SettingFontAdapter v0_0 = this.m1;
+        if (v0_0 != null) {
+            v0_0.h();
+            this.m1 = 0;
+        }
+        com.mycompany.app.setting.SettingFontAdapter v0_12 = this.n1;
+        if (v0_12 != null) {
+            v0_12.h();
+            this.n1 = 0;
+        }
+        com.mycompany.app.setting.SettingFontAdapter v0_1 = this.o1;
+        if (v0_1 != null) {
+            v0_1.j = 0;
+            v0_1.k = 0;
+            this.o1 = 0;
+        }
+        com.mycompany.app.setting.SettingFontAdapter v0_2 = this.p1;
+        if (v0_2 != null) {
+            com.mycompany.app.main.MainUtil.l6(v0_2);
+            this.p1 = 0;
+        }
+        com.mycompany.app.setting.SettingFontAdapter v0_3 = this.q1;
+        if (v0_3 != null) {
+            v0_3.a();
+            this.q1 = 0;
+        }
+        com.mycompany.app.setting.SettingFontAdapter v0_4 = this.s1;
+        if (v0_4 != null) {
+            v0_4.a();
+            this.s1 = 0;
+        }
+        com.mycompany.app.setting.SettingFontAdapter v0_5 = this.t1;
+        if (v0_5 != null) {
+            v0_5.a();
+            this.t1 = 0;
+        }
+        com.mycompany.app.setting.SettingFontAdapter v0_6 = this.v1;
+        if (v0_6 != null) {
+            v0_6.q();
+            this.v1 = 0;
+        }
+        com.mycompany.app.setting.SettingFontAdapter v0_7 = this.A1;
+        if (v0_7 != null) {
+            v0_7.m0();
+            this.A1 = 0;
+        }
+        com.mycompany.app.setting.SettingFontAdapter v0_8 = this.C1;
+        if (v0_8 != null) {
+            v0_8.g();
+            this.C1 = 0;
+        }
+        com.mycompany.app.setting.SettingFontAdapter v0_9 = this.E1;
+        if (v0_9 != null) {
+            v0_9.f = v0_9.b();
+            v0_9.c = 0;
+            v0_9.d = 0;
+            v0_9.e = 0;
+            this.E1 = 0;
+        }
+        com.mycompany.app.setting.SettingFontAdapter v0_10 = this.P1;
+        if (v0_10 != null) {
+            v0_10.m0();
+            this.P1 = 0;
+        }
+        com.mycompany.app.setting.SettingFontAdapter v0_11 = this.R1;
+        if (v0_11 != null) {
+            v0_11.h();
+            this.R1 = 0;
+        }
+        com.mycompany.app.setting.SettingFontAdapter v0_13 = this.S1;
+        if (v0_13 != null) {
+            v0_13.g();
+            this.S1 = 0;
+        }
+        com.mycompany.app.setting.SettingFontAdapter v0_14 = this.U1;
+        if (v0_14 != null) {
+            v0_14.f = v0_14.b();
+            v0_14.c = 0;
+            v0_14.d = 0;
+            v0_14.e = 0;
+            this.U1 = 0;
+        }
+        this.r1 = 0;
+        this.u1 = 0;
+        this.w1 = 0;
+        this.x1 = 0;
+        this.y1 = 0;
+        this.z1 = 0;
+        this.B1 = 0;
+        this.D1 = 0;
+        this.O1 = 0;
+        this.Q1 = 0;
+        this.T1 = 0;
+        this.b2 = 0;
+        this.d2 = 0;
+        this.g2 = 0;
+        return;
+    }
+
+    public final void onPause()
+    {
+        super.onPause();
+        if (this.isFinishing()) {
+            this.B0();
+            com.mycompany.app.setting.SettingFont$30 v0_14 = this.X1;
+            if (v0_14 != null) {
+                v0_14.dismiss();
+                this.X1 = 0;
+            }
+            com.mycompany.app.setting.SettingFont$30 v0_0 = this.F1;
+            if (v0_0 != null) {
+                v0_0.c = 1;
+            }
+            this.F1 = 0;
+            com.mycompany.app.setting.SettingFont$30 v0_1 = this.G1;
+            if (v0_1 != null) {
+                v0_1.c = 1;
+            }
+            this.G1 = 0;
+            com.mycompany.app.setting.SettingFont$30 v0_2 = this.V1;
+            if (v0_2 != null) {
+                v0_2.c = 1;
+            }
+            this.V1 = 0;
+            if (!this.Y1) {
+                if (!this.Z1) {
+                    if (com.mycompany.app.pref.PrefZone.h) {
+                        com.mycompany.app.setting.SettingFont$30 v0_7 = com.mycompany.app.pref.PrefZone.i;
+                        if (!com.mycompany.app.main.MainUtil.V4(this.f2, v0_7)) {
+                            this.f2 = v0_7;
+                            this.b0(new com.mycompany.app.setting.SettingFont$30(this));
+                        }
+                    }
+                } else {
+                    if (com.mycompany.app.pref.PrefRead.k) {
+                        com.mycompany.app.setting.SettingFont$30 v0_11 = com.mycompany.app.pref.PrefRead.l;
+                        if (!com.mycompany.app.main.MainUtil.V4(this.f2, v0_11)) {
+                            this.f2 = v0_11;
+                            this.b0(new com.mycompany.app.setting.SettingFont$29(this));
+                        }
+                    }
+                }
+            }
+        }
+        return;
+    }
+}

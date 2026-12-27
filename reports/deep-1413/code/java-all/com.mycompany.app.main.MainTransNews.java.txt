@@ -1,0 +1,98 @@
+package com.mycompany.app.main;
+public class MainTransNews {
+    public com.mycompany.app.main.MainActivity a;
+    public android.content.Context b;
+    public com.mycompany.app.dialog.DialogSetDesk$SetDeskListener c;
+    public android.view.ViewGroup d;
+    public java.util.List e;
+    public android.webkit.WebView f;
+    public boolean g;
+    public boolean h;
+    public String i;
+    public int j;
+    public boolean k;
+    public String l;
+    public String m;
+    public boolean n;
+    public int o;
+    public java.util.concurrent.ExecutorService p;
+    public String q;
+    public String r;
+
+    public MainTransNews(com.mycompany.app.main.MainActivity p1, android.content.Context p2, android.view.ViewGroup p3, java.util.List p4, com.mycompany.app.dialog.DialogSetDesk$SetDeskListener p5)
+    {
+        if ((p2 != null) && (p3 != null)) {
+            this.a = p1;
+            this.b = p2;
+            this.c = p5;
+            this.d = p3;
+            this.e = p4;
+            this.j = 1;
+            this.l = com.mycompany.app.pref.PrefZtwo.K;
+            p3.post(new com.mycompany.app.main.MainTransNews$1(this));
+        }
+        return;
+    }
+
+    public static void a(com.mycompany.app.main.MainTransNews p1, String p2)
+    {
+        if (p1.f != null) {
+            if (!com.mycompany.app.main.MainUtil.h5(p2)) {
+                if (!p1.h) {
+                    p1.h = 1;
+                    android.webkit.WebView v2_7 = p1.f;
+                    if (v2_7 != null) {
+                        v2_7.post(new com.mycompany.app.main.MainTransNews$5(p1));
+                    }
+                }
+            } else {
+                if (p1.h) {
+                    p1.h = 0;
+                    android.webkit.WebView v2_3 = p1.f;
+                    if (v2_3 != null) {
+                        v2_3.post(new com.mycompany.app.main.MainTransNews$4(p1));
+                    }
+                }
+            }
+        }
+        return;
+    }
+
+    public final void b()
+    {
+        android.webkit.WebView v0 = this.f;
+        if (v0 != null) {
+            com.mycompany.app.main.MainUtil.l6(v0);
+            this.f = 0;
+        }
+        this.a = 0;
+        this.b = 0;
+        this.c = 0;
+        this.d = 0;
+        this.e = 0;
+        this.i = 0;
+        this.l = 0;
+        this.m = 0;
+        this.p = 0;
+        return;
+    }
+
+    public final void c(Runnable p2)
+    {
+        java.util.concurrent.ExecutorService v0_0 = this.p;
+        if (v0_0 == null) {
+            v0_0 = com.mycompany.app.main.MainApp.j(this.b);
+            if (v0_0 != null) {
+                this.p = v0_0;
+            } else {
+                return;
+            }
+        }
+        try {
+            v0_0.execute(p2);
+        } catch (Exception v2_1) {
+            v2_1.printStackTrace();
+        }
+        return;
+    }
+}

@@ -1,0 +1,425 @@
+package com.mycompany.app.dialog;
+public class DialogDownZip extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int g1;
+    public String A0;
+    public String B0;
+    public String C0;
+    public String D0;
+    public boolean E0;
+    public String F0;
+    public java.util.List G0;
+    public boolean H0;
+    public java.util.ArrayList I0;
+    public int J0;
+    public int K0;
+    public int L0;
+    public boolean M0;
+    public com.mycompany.app.dialog.DialogDownZip$ZipTask N0;
+    public java.util.List O0;
+    public int P0;
+    public int Q0;
+    public int R0;
+    public com.mycompany.app.main.MainActivity S;
+    public net.lingala.zip4j.progress.ProgressMonitor S0;
+    public android.content.Context T;
+    public java.util.List T0;
+    public com.mycompany.app.dialog.DialogSetFull$DialogApplyListener U;
+    public String U0;
+    public String V;
+    public android.widget.PopupMenu V0;
+    public com.mycompany.app.view.MyDialogLinear W;
+    public String W0;
+    public com.mycompany.app.view.MyLineFrame X;
+    public String X0;
+    public com.mycompany.app.view.MyRoundImage Y;
+    public boolean Y0;
+    public android.widget.TextView Z;
+    public boolean Z0;
+    public androidx.core.widget.NestedScrollView a0;
+    public com.bumptech.glide.RequestManager a1;
+    public android.widget.TextView b0;
+    public String b1;
+    public android.widget.TextView c0;
+    public final com.bumptech.glide.request.RequestListener c1;
+    public android.widget.TextView d0;
+    public String d1;
+    public com.mycompany.app.view.MyEditText e0;
+    public final com.bumptech.glide.request.RequestListener e1;
+    public android.widget.FrameLayout f0;
+    public final com.mycompany.app.compress.CompressUtil$CompressListener f1;
+    public android.widget.TextView g0;
+    public android.widget.TextView h0;
+    public androidx.core.widget.NestedScrollView i0;
+    public android.view.View j0;
+    public android.widget.TextView k0;
+    public android.widget.TextView l0;
+    public android.widget.TextView m0;
+    public com.mycompany.app.view.MyLineText n0;
+    public android.view.View o0;
+    public android.widget.TextView p0;
+    public android.widget.TextView q0;
+    public android.widget.TextView r0;
+    public android.widget.TextView s0;
+    public android.view.View t0;
+    public android.widget.TextView u0;
+    public android.widget.TextView v0;
+    public com.mycompany.app.view.MyProgressBar w0;
+    public android.widget.TextView x0;
+    public android.widget.TextView y0;
+    public com.mycompany.app.view.MyLineText z0;
+
+    public DialogDownZip(com.mycompany.app.main.MainActivity p2, String p3, java.util.List p4, String p5, com.mycompany.app.dialog.DialogSetFull$DialogApplyListener p6)
+    {
+        super(p2);
+        super.c1 = new com.mycompany.app.dialog.DialogDownZip$10(super);
+        super.e1 = new com.mycompany.app.dialog.DialogDownZip$12(super);
+        super.f1 = new com.mycompany.app.dialog.DialogDownZip$19(super);
+        super.S = p2;
+        super.T = super.getContext();
+        super.U = p6;
+        super.V = p5;
+        super.F0 = p3;
+        super.G0 = p4;
+        super.k(new com.mycompany.app.dialog.DialogDownZip$1(super));
+        return;
+    }
+
+    public static void t(com.mycompany.app.dialog.DialogDownZip p11, java.util.List p12, boolean p13)
+    {
+        p11.getClass();
+        if ((p12 != null) && (!p12.isEmpty())) {
+            int v2;
+            int v0_3 = p12.size();
+            if (p13 == 0) {
+                v2 = 10;
+            } else {
+                v2 = 1;
+            }
+            if (v2 > v0_3) {
+                v2 = v0_3;
+            }
+            com.mycompany.app.dialog.DialogDownZip$17 v3_0 = (v0_3 / v2);
+            if ((v0_3 % v2) != 0) {
+                v3_0++;
+            }
+            int v0_1 = v3_0;
+            com.mycompany.app.dialog.DialogDownZip$16 v10_1 = new com.mycompany.app.dialog.DialogDownZip$16(p11);
+            if (p13 != 0) {
+                int v13_1 = p12.iterator();
+                while (v13_1.hasNext()) {
+                    com.mycompany.app.dialog.DialogDownZip$17 v3_4 = ((com.mycompany.app.main.MainItem$ChildItem) v13_1.next());
+                    if (p11.H0) {
+                        if ((v3_4 != null) && (v3_4.d != 3)) {
+                            v3_4.d = 1;
+                        }
+                    } else {
+                        return;
+                    }
+                }
+            }
+            int v13_2 = 0;
+            while ((v13_2 < v2) && (p11.H0)) {
+                com.mycompany.app.dialog.DialogDownZip$17 v1_1 = new com.mycompany.app.dialog.DialogDownZip$17;
+                v1_1(p11, p12, v0_1, v13_2, v2, v10_1);
+                p11.k(v1_1);
+                v13_2++;
+            }
+        }
+        return;
+    }
+
+    public final void cancel()
+    {
+        this.x();
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.T != null) {
+            this.H0 = 0;
+            this.u();
+            com.mycompany.app.view.MyLineText v0_10 = this.V0;
+            if (v0_10 != null) {
+                v0_10.dismiss();
+                this.V0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_1 = this.W0;
+            this.W0 = 0;
+            if (!android.text.TextUtils.isEmpty(v0_1)) {
+                this.k(new com.mycompany.app.dialog.DialogDownZip$8(v0_1));
+            }
+            if (this.a1 != null) {
+                this.a1 = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_3 = this.W;
+            if (v0_3 != null) {
+                v0_3.b();
+                this.W = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_4 = this.X;
+            if (v0_4 != null) {
+                v0_4.a();
+                this.X = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_5 = this.Y;
+            if (v0_5 != null) {
+                v0_5.l();
+                this.Y = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_6 = this.e0;
+            if (v0_6 != null) {
+                v0_6.c();
+                this.e0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_7 = this.n0;
+            if (v0_7 != null) {
+                v0_7.q();
+                this.n0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_8 = this.w0;
+            if (v0_8 != null) {
+                v0_8.d();
+                this.w0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_9 = this.z0;
+            if (v0_9 != null) {
+                v0_9.q();
+                this.z0 = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.U = 0;
+            this.V = 0;
+            this.Z = 0;
+            this.a0 = 0;
+            this.b0 = 0;
+            this.c0 = 0;
+            this.d0 = 0;
+            this.f0 = 0;
+            this.g0 = 0;
+            this.h0 = 0;
+            this.i0 = 0;
+            this.j0 = 0;
+            this.k0 = 0;
+            this.l0 = 0;
+            this.m0 = 0;
+            this.o0 = 0;
+            this.p0 = 0;
+            this.q0 = 0;
+            this.r0 = 0;
+            this.s0 = 0;
+            this.t0 = 0;
+            this.u0 = 0;
+            this.v0 = 0;
+            this.x0 = 0;
+            this.y0 = 0;
+            this.A0 = 0;
+            this.B0 = 0;
+            this.C0 = 0;
+            this.D0 = 0;
+            this.F0 = 0;
+            this.G0 = 0;
+            this.I0 = 0;
+            this.O0 = 0;
+            this.S0 = 0;
+            this.T0 = 0;
+            this.U0 = 0;
+            this.X0 = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void u()
+    {
+        int v0_0 = this.S0;
+        if (v0_0 != 0) {
+            v0_0.e = 1;
+        }
+        int v0_1 = this.N0;
+        if (v0_1 != 0) {
+            v0_1.c = 1;
+        }
+        this.N0 = 0;
+        return;
+    }
+
+    public final boolean v(int p2, int p3, android.content.Intent p4)
+    {
+        if (p2 != 20) {
+            return 0;
+        } else {
+            if ((p3 == -1) && (p4)) {
+                android.content.Context v2_5 = p4.getData();
+                if (v2_5 != null) {
+                    com.mycompany.app.dialog.DialogDownZip$13 v3_1 = com.mycompany.app.main.MainUri.a(v2_5);
+                    if (!android.text.TextUtils.isEmpty(v3_1)) {
+                        if ((!android.text.TextUtils.isEmpty(v3_1)) && (!v3_1.equals(com.mycompany.app.pref.PrefPath.o))) {
+                            com.mycompany.app.pref.PrefPath.o = v3_1;
+                            this.k(new com.mycompany.app.dialog.DialogDownZip$13(this));
+                        }
+                        com.mycompany.app.main.MainUtil.R6(this.T, v2_5);
+                    } else {
+                        com.mycompany.app.main.MainUtil.x7(this.T, com.mycompany.app.soulbrowser.R$string.invalid_path);
+                        return 1;
+                    }
+                } else {
+                    com.mycompany.app.main.MainUtil.x7(this.T, com.mycompany.app.soulbrowser.R$string.invalid_path);
+                    return 1;
+                }
+            }
+            return 1;
+        }
+    }
+
+    public final void w()
+    {
+        if (this.X != null) {
+            int v1_8;
+            this.setCanceledOnTouchOutside(1);
+            this.X.setDrawLine(0);
+            this.a0.setVisibility(8);
+            this.i0.setVisibility(8);
+            this.j0.setVisibility(8);
+            this.o0.setVisibility(8);
+            this.t0.setVisibility(8);
+            this.z0.setVisibility(8);
+            this.y0.setActivated(1);
+            this.y0.setText(com.mycompany.app.soulbrowser.R$string.cancel);
+            if (!com.mycompany.app.main.MainApp.B1) {
+                v1_8 = -16777216;
+            } else {
+                v1_8 = -328966;
+            }
+            this.y0.setTextColor(v1_8);
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void x()
+    {
+        android.widget.TextView v0_0 = this.W;
+        if (v0_0 != null) {
+            this.H0 = 0;
+            if (this.N0 == null) {
+                this.dismiss();
+                return;
+            } else {
+                int v1_3;
+                v0_0.e(0, 0, 1, 0);
+                this.y0.setEnabled(0);
+                this.y0.setActivated(1);
+                this.y0.setText(com.mycompany.app.soulbrowser.R$string.canceling);
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    v1_3 = -2434342;
+                } else {
+                    v1_3 = -8355712;
+                }
+                this.y0.setTextColor(v1_3);
+                this.u();
+                return;
+            }
+        } else {
+            this.dismiss();
+            return;
+        }
+    }
+
+    public final void y(String p5)
+    {
+        if (this.e0 != null) {
+            if (!android.text.TextUtils.isEmpty(p5)) {
+                this.A0 = p5;
+            }
+            String v5_2;
+            if (!this.E0) {
+                v5_2 = this.A0;
+            } else {
+                v5_2 = com.mycompany.app.main.MainUtil.N0(this.e0, 1);
+            }
+            String v5_3 = com.mycompany.app.main.MainUtil.d3(v5_2);
+            if (!android.text.TextUtils.isEmpty(com.mycompany.app.pref.PrefPath.o)) {
+                int v3_2;
+                this.h0.setText(this.U0);
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    v3_2 = -16777216;
+                } else {
+                    v3_2 = -328966;
+                }
+                this.h0.setTextColor(v3_2);
+                if (!android.text.TextUtils.isEmpty(v5_3)) {
+                    String v5_4 = com.mycompany.app.main.MainUtil.I3(v5_3, ".zip");
+                    this.X.setDrawLine(1);
+                    this.b0.setVisibility(8);
+                    String v5_5 = com.mycompany.app.main.MainUtil.h1(v5_4);
+                    this.D0 = v5_5;
+                    this.e0.setText(v5_5);
+                    return;
+                } else {
+                    this.D0 = v5_3;
+                    this.e0.setText(v5_3);
+                    this.X.setDrawLine(1);
+                    this.b0.setVisibility(8);
+                    return;
+                }
+            } else {
+                this.D0 = v5_3;
+                this.e0.setText(v5_3);
+                this.h0.setText(com.mycompany.app.soulbrowser.R$string.not_selected);
+                this.h0.setTextColor(-769226);
+                this.X.setDrawLine(1);
+                this.b0.setVisibility(8);
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void z()
+    {
+        if ((this.T != null) && (this.e0 != null)) {
+            if (!android.text.TextUtils.isEmpty(com.mycompany.app.pref.PrefPath.o)) {
+                com.mycompany.app.dialog.DialogSetFull$DialogApplyListener v0_1 = com.mycompany.app.main.MainUtil.N0(this.e0, 1);
+                if (!android.text.TextUtils.isEmpty(v0_1)) {
+                    com.mycompany.app.dialog.DialogDownZip$15 v1_1 = v0_1.getBytes();
+                    if ((v1_1 == null) || (v1_1.length <= 200)) {
+                        com.mycompany.app.dialog.DialogSetFull$DialogApplyListener v0_3 = com.mycompany.app.main.MainUtil.I3(v0_1, ".zip");
+                        if (!android.text.TextUtils.isEmpty(v0_3)) {
+                            com.mycompany.app.dialog.DialogSetFull$DialogApplyListener v0_4 = com.mycompany.app.main.MainUtil.d3(v0_3);
+                            com.mycompany.app.main.MainUtil.C4(this.T, this.e0);
+                            this.B0 = com.mycompany.app.main.MainUtil.h1(v0_4);
+                            com.mycompany.app.dialog.DialogSetFull$DialogApplyListener v0_6 = this.y0;
+                            if (v0_6 != null) {
+                                v0_6.post(new com.mycompany.app.dialog.DialogDownZip$15(this, 0));
+                            }
+                            com.mycompany.app.dialog.DialogSetFull$DialogApplyListener v0_8 = this.U;
+                            if (v0_8 != null) {
+                                v0_8.a();
+                            }
+                        } else {
+                            com.mycompany.app.main.MainUtil.x7(this.T, com.mycompany.app.soulbrowser.R$string.input_name);
+                            return;
+                        }
+                    } else {
+                        com.mycompany.app.main.MainUtil.x7(this.T, com.mycompany.app.soulbrowser.R$string.long_name);
+                        return;
+                    }
+                } else {
+                    com.mycompany.app.main.MainUtil.x7(this.T, com.mycompany.app.soulbrowser.R$string.input_name);
+                    return;
+                }
+            } else {
+                com.mycompany.app.main.MainUtil.x7(this.T, com.mycompany.app.soulbrowser.R$string.select_dir);
+                return;
+            }
+        }
+        return;
+    }
+}

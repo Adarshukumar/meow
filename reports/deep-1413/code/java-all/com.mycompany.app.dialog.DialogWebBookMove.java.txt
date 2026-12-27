@@ -1,0 +1,263 @@
+package com.mycompany.app.dialog;
+public class DialogWebBookMove extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int k0;
+    public android.content.Context S;
+    public com.mycompany.app.dialog.DialogWebBookMove$BookMoveListener T;
+    public String U;
+    public com.mycompany.app.view.MyDialogLinear V;
+    public com.mycompany.app.view.MyRoundImage W;
+    public android.widget.TextView X;
+    public com.mycompany.app.view.MyEditText Y;
+    public android.widget.LinearLayout Z;
+    public android.widget.TextView a0;
+    public com.mycompany.app.view.MyProgressBar b0;
+    public com.mycompany.app.view.MyLineText c0;
+    public com.mycompany.app.dialog.DialogWebBookMove$DialogTask d0;
+    public com.mycompany.app.main.MainListLoader e0;
+    public boolean f0;
+    public String g0;
+    public java.util.List h0;
+    public String i0;
+    public final int j0;
+
+    public DialogWebBookMove(com.mycompany.app.main.MainActivity p1, java.util.List p2, String p3, int p4, com.mycompany.app.dialog.DialogWebBookMove$BookMoveListener p5)
+    {
+        super(p1);
+        super.S = super.getContext();
+        super.T = p5;
+        super.U = p3;
+        super.h0 = p2;
+        super.i0 = p3;
+        super.j0 = p4;
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_web_book_move, new com.mycompany.app.dialog.DialogWebBookMove$1(super));
+        return;
+    }
+
+    public final void cancel()
+    {
+        this.u();
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.S != null) {
+            int v0_2 = this.d0;
+            if (v0_2 != 0) {
+                v0_2.c = 1;
+            }
+            this.d0 = 0;
+            com.mycompany.app.view.MyLineText v1_0 = this.e0;
+            if (v1_0 != null) {
+                v1_0.e();
+                this.e0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_1 = this.V;
+            if (v1_1 != null) {
+                v1_1.b();
+                this.V = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_2 = this.W;
+            if (v1_2 != null) {
+                v1_2.l();
+                this.W = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_3 = this.Y;
+            if (v1_3 != null) {
+                v1_3.c();
+                this.Y = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_4 = this.b0;
+            if (v1_4 != null) {
+                v1_4.d();
+                this.b0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_5 = this.c0;
+            if (v1_5 != null) {
+                v1_5.q();
+                this.c0 = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.U = 0;
+            this.X = 0;
+            this.Z = 0;
+            this.a0 = 0;
+            this.g0 = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void t(int p11, String p12, String p13, java.util.List p14)
+    {
+        if ((p14 != null) && ((!p14.isEmpty()) && (this.Y != null))) {
+            int v0_2 = this.T;
+            if (v0_2 != 0) {
+                v0_2.a();
+            }
+            String v12_1;
+            com.mycompany.app.dialog.DialogWebBookMove$DialogTask v8;
+            String v13_12;
+            String v7;
+            if (p11 != 3) {
+                if (p11 != 4) {
+                    this.c0.setDrawLine(1);
+                    v8 = p12;
+                    v7 = 0;
+                } else {
+                    String v12_10 = com.mycompany.app.main.MainUtil.N0(this.Y, 1);
+                    if (!android.text.TextUtils.isEmpty(v12_10)) {
+                        if (!v12_10.equals(p13)) {
+                            String v12_11 = v12_10.replaceAll("/", "");
+                            if (!android.text.TextUtils.isEmpty(v12_11)) {
+                                String v13_11 = ((com.mycompany.app.main.MainItem$ChildItem) p14.get(0)).g;
+                                String v2_5 = ((com.mycompany.app.main.MainItem$ChildItem) p14.get(0)).e;
+                                if ((!android.text.TextUtils.isEmpty(v13_11)) && (!v13_11.equals("/"))) {
+                                    v13_12 = v13_11.concat("/");
+                                } else {
+                                    v13_12 = "/";
+                                }
+                                if ((!android.text.TextUtils.isEmpty(v2_5)) && (!v2_5.equals("/"))) {
+                                    StringBuilder v5_6 = new StringBuilder();
+                                    v5_6.append(v2_5);
+                                    v5_6.append("/");
+                                    v5_6.append(v12_11);
+                                    v5_6.append("/");
+                                    v12_1 = v5_6.toString();
+                                    v8 = v12_1;
+                                    v7 = v13_12;
+                                } else {
+                                    v12_1 = android.support.v4.media.a.l("/", v12_11, "/");
+                                }
+                            } else {
+                                com.mycompany.app.main.MainUtil.x7(this.S, com.mycompany.app.soulbrowser.R$string.input_name);
+                                return;
+                            }
+                        } else {
+                            com.mycompany.app.main.MainUtil.x7(this.S, com.mycompany.app.soulbrowser.R$string.same_name);
+                            return;
+                        }
+                    } else {
+                        com.mycompany.app.main.MainUtil.x7(this.S, com.mycompany.app.soulbrowser.R$string.input_name);
+                        return;
+                    }
+                }
+            } else {
+                String v13_15 = ((com.mycompany.app.main.MainItem$ChildItem) p14.get(0)).e;
+                if ((!android.text.TextUtils.isEmpty(v13_15)) && (!v13_15.equals("/"))) {
+                    v13_12 = v13_15.concat("/");
+                } else {
+                    v13_12 = "/";
+                }
+                if ((!android.text.TextUtils.isEmpty(p12)) && (!p12.equals("/"))) {
+                    v12_1 = p12.concat("/");
+                } else {
+                    v7 = v13_12;
+                    v8 = "/";
+                }
+            }
+            String v13_4;
+            this.setCanceledOnTouchOutside(0);
+            this.Y.setVisibility(8);
+            this.Z.setVisibility(0);
+            this.c0.setActivated(1);
+            this.c0.setText(com.mycompany.app.soulbrowser.R$string.cancel);
+            if (!com.mycompany.app.main.MainApp.B1) {
+                v13_4 = -16777216;
+            } else {
+                v13_4 = -328966;
+            }
+            this.c0.setTextColor(v13_4);
+            String v12_7 = this.d0;
+            if (v12_7 != null) {
+                v12_7.c = 1;
+            }
+            this.d0 = 0;
+            String v12_8 = new com.mycompany.app.dialog.DialogWebBookMove$DialogTask;
+            v12_8(p11, this, v7, v8, p14);
+            this.d0 = v12_8;
+            v12_8.b(this.S);
+        }
+        return;
+    }
+
+    public final void u()
+    {
+        int v0_0 = this.V;
+        if ((v0_0 != 0) && (this.d0 != null)) {
+            int v1_2;
+            v0_0.e(0, 0, 1, 0);
+            this.c0.setEnabled(0);
+            this.c0.setActivated(1);
+            this.c0.setText(com.mycompany.app.soulbrowser.R$string.canceling);
+            if (!com.mycompany.app.main.MainApp.B1) {
+                v1_2 = -2434342;
+            } else {
+                v1_2 = -8355712;
+            }
+            this.c0.setTextColor(v1_2);
+            int v0_3 = this.d0;
+            if (v0_3 != 0) {
+                v0_3.c = 1;
+            }
+            this.d0 = 0;
+            return;
+        } else {
+            this.dismiss();
+            return;
+        }
+    }
+
+    public final void v(java.util.List p7)
+    {
+        if ((this.W != null) && (!p7.isEmpty())) {
+            if (p7.size() == 1) {
+                com.mycompany.app.main.MainListLoader v7_2 = ((com.mycompany.app.main.MainItem$ChildItem) p7.get(0));
+                if (v7_2 != null) {
+                    com.mycompany.app.dialog.DialogWebBookMove$5 v2_0 = v7_2.c;
+                    if (v2_0 == 11) {
+                        com.mycompany.app.main.MainItem$ChildItem v3_2 = new com.mycompany.app.main.MainItem$ChildItem();
+                        v3_2.a = 17;
+                        v3_2.c = v2_0;
+                        com.mycompany.app.dialog.DialogWebBookMove$5 v2_1 = v7_2.x;
+                        v3_2.g = v2_1;
+                        v3_2.x = v2_1;
+                        v3_2.w = v7_2.w;
+                        v3_2.H = v7_2.H;
+                        v3_2.t = v7_2.t;
+                        v3_2.u = v7_2.u;
+                        v3_2.h = v7_2.h;
+                        if (!android.text.TextUtils.isEmpty(v2_1)) {
+                            com.mycompany.app.main.MainListLoader v7_3 = com.mycompany.app.main.MainListLoader.b(v3_2);
+                            if (!com.mycompany.app.main.MainUtil.I5(v7_3)) {
+                                this.e0 = new com.mycompany.app.main.MainListLoader(this.S, 0, new com.mycompany.app.dialog.DialogWebBookMove$5(this));
+                                this.W.setTag(Integer.valueOf(v3_2.H));
+                                this.e0.d(this.W, v3_2);
+                            } else {
+                                this.W.setIconSmall(1);
+                                this.W.setImageBitmap(v7_3);
+                                return;
+                            }
+                        } else {
+                            this.W.p(v7_2.t, v7_2.u, v7_2.h);
+                            return;
+                        }
+                    } else {
+                        this.W.o(v7_2.t, v7_2.u);
+                        return;
+                    }
+                } else {
+                    return;
+                }
+            } else {
+                this.W.o(-460552, com.mycompany.app.soulbrowser.R$drawable.outline_public_black_24);
+                return;
+            }
+        }
+        return;
+    }
+}

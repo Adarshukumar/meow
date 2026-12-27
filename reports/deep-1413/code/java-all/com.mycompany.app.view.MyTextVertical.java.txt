@@ -1,0 +1,48 @@
+package com.mycompany.app.view;
+public class MyTextVertical extends androidx.appcompat.widget.AppCompatTextView {
+    public int p;
+
+    public MyTextVertical(android.content.Context p1, android.util.AttributeSet p2)
+    {
+        super(p1, p2);
+        super.p = 1234;
+        return;
+    }
+
+    public final void onDraw(android.graphics.Canvas p3)
+    {
+        android.text.Layout v0_0 = this.getPaint();
+        if (v0_0 != null) {
+            v0_0.setColor(this.getCurrentTextColor());
+            v0_0.drawableState = this.getDrawableState();
+            p3.save();
+            p3.translate(0, ((float) this.getHeight()));
+            p3.rotate(-1028390912);
+            p3.translate(((float) this.getCompoundPaddingLeft()), ((float) this.getExtendedPaddingTop()));
+            this.getLayout().draw(p3);
+            p3.restore();
+            return;
+        } else {
+            super.onDraw(p3);
+            return;
+        }
+    }
+
+    public final void onMeasure(int p1, int p2)
+    {
+        super.onMeasure(p2, p1);
+        this.setMeasuredDimension(this.getMeasuredHeight(), this.getMeasuredWidth());
+        return;
+    }
+
+    public void setTextColor(int p2)
+    {
+        if (this.p != p2) {
+            this.p = p2;
+            super.setTextColor(p2);
+            return;
+        } else {
+            return;
+        }
+    }
+}

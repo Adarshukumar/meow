@@ -1,0 +1,713 @@
+package com.mycompany.app.wview;
+public class WebTtsView extends android.view.View {
+    public boolean A;
+    public int B;
+    public com.mycompany.app.view.MyProgressDrawable C;
+    public android.graphics.RectF D;
+    public android.graphics.Paint E;
+    public android.animation.ValueAnimator F;
+    public android.animation.ValueAnimator G;
+    public boolean H;
+    public boolean I;
+    public int J;
+    public int K;
+    public int L;
+    public int M;
+    public final int N;
+    public final int O;
+    public int P;
+    public int Q;
+    public boolean R;
+    public boolean S;
+    public boolean c;
+    public android.content.Context j;
+    public com.mycompany.app.wview.WebTtsView$TtsListener k;
+    public final int l;
+    public int m;
+    public int n;
+    public android.graphics.Paint o;
+    public final int p;
+    public int q;
+    public int r;
+    public android.graphics.Paint s;
+    public android.animation.ValueAnimator t;
+    public android.animation.ValueAnimator u;
+    public float v;
+    public int w;
+    public android.graphics.Paint x;
+    public final float y;
+    public final float z;
+
+    public WebTtsView(android.content.Context p2)
+    {
+        super(p2);
+        super.c = 1;
+        super.j = p2;
+        com.mycompany.app.wview.WebTtsView$2 v2_6 = com.mycompany.app.main.MainApp.Z0;
+        super.N = v2_6;
+        super.O = v2_6;
+        com.mycompany.app.wview.WebTtsView$2 v2_7 = (v2_6 / 2);
+        super.l = com.mycompany.app.main.MainApp.c1;
+        super.p = com.mycompany.app.main.MainApp.d1;
+        com.mycompany.app.wview.WebTtsView$2 v2_1 = ((float) v2_7);
+        super.y = v2_1;
+        super.z = v2_1;
+        super.setOnClickListener(new com.mycompany.app.wview.WebTtsView$1());
+        super.setOnLongClickListener(new com.mycompany.app.wview.WebTtsView$2(super));
+        return;
+    }
+
+    public static synthetic void a(com.mycompany.app.wview.WebTtsView p0, int p1)
+    {
+        p0.setOnlyVisibility(p1);
+        return;
+    }
+
+    private void setLoad(boolean p5)
+    {
+        this.A = p5;
+        if (p5 == 0) {
+            if (this.D == null) {
+                int v5_17 = com.mycompany.app.main.MainApp.w1;
+                com.mycompany.app.view.MyProgressDrawable v1_8 = ((com.mycompany.app.main.MainApp.Z0 - v5_17) / 2);
+                this.D = new android.graphics.RectF(((float) v1_8), ((float) v1_8), ((float) (v5_17 + v1_8)), ((float) (v5_17 + v1_8)));
+            }
+            if (this.E == null) {
+                int v5_4 = new android.graphics.Paint();
+                this.E = v5_4;
+                v5_4.setAntiAlias(1);
+                this.E.setStyle(android.graphics.Paint$Style.FILL);
+                this.E.setColor(-1);
+            }
+            int v5_7 = this.C;
+            if (v5_7 != 0) {
+                v5_7.stop();
+            }
+        } else {
+            if (this.C == null) {
+                int v5_11 = new com.mycompany.app.view.MyProgressDrawable(com.mycompany.app.main.MainUtil.E(this.j, 1073741824), -1);
+                this.C = v5_11;
+                v5_11.setCallback(this);
+                if ((((double) com.mycompany.app.pref.PrefEditor.m) <= 4606281698874543309) || (!com.mycompany.app.main.MainApp.C1)) {
+                    this.B = 255;
+                } else {
+                    this.B = 176;
+                    this.C.setAlpha(176);
+                }
+                int v5_18 = this.p;
+                int v0_5 = ((com.mycompany.app.main.MainApp.Z0 - v5_18) / 2);
+                this.C.setBounds(v0_5, v0_5, (v5_18 + v0_5), (v5_18 + v0_5));
+            }
+            this.C.start();
+        }
+        this.invalidate();
+        return;
+    }
+
+    private void setOnlyVisibility(int p1)
+    {
+        super.setVisibility(p1);
+        return;
+    }
+
+    public final void b()
+    {
+        android.animation.ValueAnimator v0_0 = this.t;
+        if (v0_0 != null) {
+            v0_0.cancel();
+            this.t = 0;
+        }
+        android.animation.ValueAnimator v0_3 = this.u;
+        if (v0_3 != null) {
+            v0_3.cancel();
+            this.u = 0;
+        }
+        android.animation.ValueAnimator v0_4 = this.C;
+        if (v0_4 != null) {
+            v0_4.stop();
+            this.C = 0;
+        }
+        android.animation.ValueAnimator v0_1 = this.F;
+        if (v0_1 != null) {
+            v0_1.cancel();
+            this.F = 0;
+        }
+        android.animation.ValueAnimator v0_2 = this.G;
+        if (v0_2 != null) {
+            v0_2.cancel();
+            this.G = 0;
+        }
+        return;
+    }
+
+    public final void c()
+    {
+        boolean v0_1;
+        int v1 = 1;
+        if ((!this.I) && ((!this.R) && (!this.S))) {
+            v0_1 = 0;
+        } else {
+            this.I = 0;
+            this.R = 0;
+            this.S = 0;
+            v0_1 = 1;
+        }
+        android.animation.ValueAnimator v3 = this.t;
+        if (v3 == null) {
+            v1 = v0_1;
+        } else {
+            v3.cancel();
+            this.t = 0;
+        }
+        boolean v0_2 = this.u;
+        if (!v0_2) {
+            if (v1 != 0) {
+                this.invalidate();
+            }
+        } else {
+            v0_2.cancel();
+            this.u = 0;
+        }
+        if (this.H) {
+            this.H = 0;
+            this.d();
+        }
+        return;
+    }
+
+    public final void d()
+    {
+        if (this.G == null) {
+            if (this.getVisibility() == 0) {
+                if ((!this.I) && ((!this.R) && (!this.S))) {
+                    com.mycompany.app.wview.WebTtsView$10 v1_2 = this.F;
+                    if (v1_2 != null) {
+                        v1_2.cancel();
+                        this.F = 0;
+                    }
+                    com.mycompany.app.wview.WebTtsView$10 v1_4 = this.getAlpha();
+                    if (v1_4 > 0) {
+                        float[] v3_2 = new float[2];
+                        v3_2[0] = v1_4;
+                        v3_2[1] = 0;
+                        android.animation.ValueAnimator v0_1 = android.animation.ValueAnimator.ofFloat(v3_2);
+                        this.G = v0_1;
+                        v0_1.setDuration(((long) (v1_4 * 1137180672)));
+                        this.G.addUpdateListener(new com.mycompany.app.wview.WebTtsView$9(this));
+                        this.G.addListener(new com.mycompany.app.wview.WebTtsView$10(this));
+                        this.G.start();
+                        return;
+                    } else {
+                        this.setOnlyVisibility(8);
+                        return;
+                    }
+                } else {
+                    this.H = 1;
+                    return;
+                }
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void e()
+    {
+        int v1_6;
+        com.mycompany.app.view.MyProgressDrawable v0_0 = com.mycompany.app.pref.PrefEditor.n;
+        int v5 = 1;
+        int v6 = 0;
+        if (((double) com.mycompany.app.pref.PrefEditor.m) <= 4606281698874543309) {
+            v1_6 = 0;
+        } else {
+            v1_6 = 1;
+        }
+        if ((v1_6 == 0) || (!com.mycompany.app.main.MainApp.C1)) {
+            int v2_1 = 0;
+        } else {
+            v2_1 = 1;
+        }
+        int v3_1;
+        if (this.m == v0_0) {
+            v3_1 = 0;
+        } else {
+            this.m = v0_0;
+            if (v0_0 == null) {
+                this.o = 0;
+            } else {
+                int v3_3 = new android.graphics.Paint();
+                this.o = v3_3;
+                v3_3.setAntiAlias(1);
+                this.o.setStyle(android.graphics.Paint$Style.FILL);
+                this.o.setColor(this.m);
+                this.n = this.o.getAlpha();
+            }
+            v3_1 = 1;
+        }
+        if (this.q != v0_0) {
+            this.q = v0_0;
+            if (v0_0 == null) {
+                this.s = 0;
+            } else {
+                com.mycompany.app.view.MyProgressDrawable v0_2 = new android.graphics.Paint();
+                this.s = v0_2;
+                v0_2.setAntiAlias(1);
+                this.s.setStyle(android.graphics.Paint$Style.FILL);
+                this.s.setColor(this.q);
+                this.r = this.s.getAlpha();
+            }
+            v3_1 = 1;
+        }
+        if (v1_6 != 0) {
+            v6 = -1066044043;
+        }
+        if (this.w == v6) {
+            v5 = v3_1;
+        } else {
+            this.w = v6;
+            if (v6 == 0) {
+                this.x = 0;
+            } else {
+                com.mycompany.app.view.MyProgressDrawable v0_9 = new android.graphics.Paint();
+                this.x = v0_9;
+                v0_9.setAntiAlias(1);
+                this.x.setStyle(android.graphics.Paint$Style.STROKE);
+                this.x.setStrokeWidth(((float) com.mycompany.app.main.MainApp.g1));
+                this.x.setColor(this.w);
+            }
+        }
+        com.mycompany.app.view.MyProgressDrawable v0_13 = this.C;
+        if (v0_13 == null) {
+            if (v5 != 0) {
+                this.invalidate();
+            }
+        } else {
+            int v1_7;
+            if (v2_1 == 0) {
+                v1_7 = 255;
+            } else {
+                v1_7 = 176;
+            }
+            if (this.B == v1_7) {
+            } else {
+                this.B = v1_7;
+                v0_13.setAlpha(v1_7);
+            }
+        }
+        return;
+    }
+
+    public final void f(int p6, int p7)
+    {
+        if (this.c) {
+            int v0_1 = this.N;
+            int v2_1 = this.P;
+            if ((p6 + v0_1) > v2_1) {
+                p6 = (v2_1 - v0_1);
+            }
+            int v1_1 = this.O;
+            int v4_1 = this.Q;
+            if ((p7 + v1_1) > v4_1) {
+                p7 = (v4_1 - v1_1);
+            }
+            if (p6 < 0) {
+                p6 = 0;
+            }
+            if (p7 < 0) {
+                p7 = 0;
+            }
+            com.mycompany.app.pref.PrefTts.l = ((float) p6);
+            com.mycompany.app.pref.PrefTts.m = ((float) (v2_1 - (p6 + v0_1)));
+            com.mycompany.app.pref.PrefTts.n = ((float) p7);
+            com.mycompany.app.pref.PrefTts.o = ((float) (v4_1 - (p7 + v1_1)));
+            this.setX(((float) p6));
+            this.setY(((float) p7));
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void g()
+    {
+        if (this.c) {
+            int v0_2 = this.getParent();
+            if ((v0_2 != 0) && ((v0_2 instanceof android.view.View))) {
+                int v0_17 = ((android.view.View) v0_2);
+                float v1_4 = v0_17.getWidth();
+                int v0_1 = v0_17.getHeight();
+                if ((v1_4 != this.P) || (v0_1 != this.Q)) {
+                    int v6_2;
+                    int v7_4;
+                    this.P = v1_4;
+                    this.Q = v0_1;
+                    float v2_2 = com.mycompany.app.pref.PrefTts.l;
+                    float v3 = com.mycompany.app.pref.PrefTts.m;
+                    float v4 = com.mycompany.app.pref.PrefTts.n;
+                    float v5 = com.mycompany.app.pref.PrefTts.o;
+                    if ((v2_2 >= 0) || ((v3 >= 0) || ((v4 >= 0) || (v5 >= 0)))) {
+                        v6_2 = com.mycompany.app.dialog.a.a(v2_2, v3, ((float) (v1_4 - this.N)), v2_2);
+                        v7_4 = com.mycompany.app.dialog.a.a(com.mycompany.app.pref.PrefTts.n, com.mycompany.app.pref.PrefTts.o, ((float) (this.Q - this.O)), com.mycompany.app.pref.PrefTts.n);
+                    } else {
+                        v6_2 = ((v1_4 - this.N) / 2);
+                        v7_4 = ((v0_1 - this.O) / 2);
+                        if (v1_4 < v0_1) {
+                            v7_4 += com.mycompany.app.main.MainApp.b1;
+                        }
+                    }
+                    this.f(v6_2, v7_4);
+                    if ((Float.compare(v2_2, com.mycompany.app.pref.PrefTts.l) != 0) || ((Float.compare(v3, com.mycompany.app.pref.PrefTts.m) != 0) || ((Float.compare(v4, com.mycompany.app.pref.PrefTts.n) != 0) || (Float.compare(v5, com.mycompany.app.pref.PrefTts.o) != 0)))) {
+                        com.mycompany.app.pref.PrefTts.s(this.j);
+                    }
+                } else {
+                    return;
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void h(boolean p4)
+    {
+        this.H = 0;
+        this.setLoad(p4);
+        if (this.F == null) {
+            if ((this.getVisibility() != 0) || (this.G != null)) {
+                android.animation.ValueAnimator v4_1 = this.G;
+                if (v4_1 != null) {
+                    v4_1.cancel();
+                    this.G = 0;
+                }
+                android.animation.ValueAnimator v4_4;
+                if (this.getVisibility() != 0) {
+                    v4_4 = 0;
+                } else {
+                    v4_4 = this.getAlpha();
+                }
+                this.setOnlyVisibility(0);
+                if (v4_4 < 1065353216) {
+                    float[] v2_2 = new float[2];
+                    v2_2[0] = v4_4;
+                    v2_2[1] = 1065353216;
+                    com.mycompany.app.wview.WebTtsView$8 v0_2 = android.animation.ValueAnimator.ofFloat(v2_2);
+                    this.F = v0_2;
+                    v0_2.setDuration(((long) ((1065353216 - v4_4) * 1137180672)));
+                    this.F.addUpdateListener(new com.mycompany.app.wview.WebTtsView$7(this));
+                    this.F.addListener(new com.mycompany.app.wview.WebTtsView$8(this));
+                    this.F.start();
+                    return;
+                } else {
+                    return;
+                }
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void i()
+    {
+        if (this.s != null) {
+            if (this.u == null) {
+                android.animation.ValueAnimator v0_10 = this.v;
+                if (v0_10 > 1061997773) {
+                    float[] v2_2 = new float[2];
+                    v2_2[0] = v0_10;
+                    v2_2[1] = 1061997773;
+                    android.animation.ValueAnimator v0_2 = android.animation.ValueAnimator.ofFloat(v2_2);
+                    this.u = v0_2;
+                    v0_2.setDuration(200);
+                    if (android.os.Build$VERSION.SDK_INT >= 22) {
+                        com.mycompany.app.dialog.a.s(this.u);
+                    }
+                    this.u.addUpdateListener(new com.mycompany.app.wview.WebTtsView$5(this));
+                    this.u.addListener(new com.mycompany.app.wview.WebTtsView$6(this));
+                    android.animation.ValueAnimator v0_8 = this.t;
+                    if (v0_8 != null) {
+                        v0_8.cancel();
+                    }
+                    this.u.start();
+                    return;
+                } else {
+                    return;
+                }
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void invalidate()
+    {
+        if (this.c) {
+            super.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void layout(int p1, int p2, int p3, int p4)
+    {
+        super.layout(p1, p2, p3, p4);
+        this.g();
+        return;
+    }
+
+    public final void onConfigurationChanged(android.content.res.Configuration p1)
+    {
+        super.onConfigurationChanged(p1);
+        this.g();
+        return;
+    }
+
+    public final void onDetachedFromWindow()
+    {
+        this.b();
+        super.onDetachedFromWindow();
+        return;
+    }
+
+    public final void onDraw(android.graphics.Canvas p9)
+    {
+        if (this.c) {
+            android.graphics.RectF v0_1;
+            android.graphics.Paint v1_0 = 1;
+            if ((!this.I) && ((this.t == null) && (this.u == null))) {
+                v0_1 = 0;
+            } else {
+                v0_1 = 1;
+            }
+            float v3_0 = this.o;
+            if (v3_0 != 0) {
+                if (v0_1 == null) {
+                    v3_0.setAlpha(this.n);
+                } else {
+                    float v3_3 = Math.round((((1065353216 - this.v) * ((float) this.n)) * 1084227584));
+                    float v5_5 = this.n;
+                    if (v3_3 > v5_5) {
+                        v3_3 = v5_5;
+                    }
+                    this.o.setAlpha(v3_3);
+                }
+                p9.drawCircle(this.y, this.z, ((float) this.l), this.o);
+            }
+            if (v0_1 == null) {
+                v1_0 = 0;
+            } else {
+                android.graphics.RectF v0_3 = this.s;
+                if (v0_3 == null) {
+                } else {
+                    v0_3.setAlpha(Math.round((((this.v - 1061997773) * ((float) this.r)) * 1084227584)));
+                    p9.save();
+                    p9.scale(this.v, this.v, this.y, this.z);
+                    p9.drawCircle(this.y, this.z, ((float) this.p), this.s);
+                }
+            }
+            android.graphics.RectF v0_7 = this.x;
+            if (v0_7 != null) {
+                float v5_9;
+                if (v1_0 == null) {
+                    v5_9 = this.l;
+                } else {
+                    v5_9 = this.p;
+                }
+                p9.drawCircle(this.y, this.z, (((float) v5_9) - (((float) com.mycompany.app.main.MainApp.g1) / 1073741824)), v0_7);
+            }
+            if (v1_0 != null) {
+                p9.restore();
+            }
+            if (!this.A) {
+                android.graphics.RectF v0_10 = this.D;
+                if (v0_10 != null) {
+                    android.graphics.Paint v1_1 = this.E;
+                    if (v1_1 != null) {
+                        p9.drawRect(v0_10, v1_1);
+                    }
+                }
+            } else {
+                android.graphics.RectF v0_11 = this.C;
+                if (v0_11 != null) {
+                    v0_11.draw(p9);
+                    this.invalidate();
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onLayout(boolean p1, int p2, int p3, int p4, int p5)
+    {
+        super.onLayout(p1, p2, p3, p4, p5).g();
+        return;
+    }
+
+    public final void onSizeChanged(int p1, int p2, int p3, int p4)
+    {
+        super.onSizeChanged(p1, p2, p3, p4);
+        this.g();
+        return;
+    }
+
+    public final boolean onTouchEvent(android.view.MotionEvent p6)
+    {
+        if (this.c) {
+            int v1_11 = p6.getActionMasked();
+            if (v1_11 == 0) {
+                int v1_22 = p6.getRawX();
+                int v4_0 = p6.getRawY();
+                this.H = 0;
+                this.I = 1;
+                this.R = 1;
+                this.S = 0;
+                this.J = Math.round(v1_22);
+                this.K = Math.round(v4_0);
+                int v1_9 = com.mycompany.app.dialog.a.a(com.mycompany.app.pref.PrefTts.l, com.mycompany.app.pref.PrefTts.m, ((float) (this.P - this.N)), com.mycompany.app.pref.PrefTts.l);
+                int v2_11 = com.mycompany.app.dialog.a.a(com.mycompany.app.pref.PrefTts.n, com.mycompany.app.pref.PrefTts.o, ((float) (this.Q - this.O)), com.mycompany.app.pref.PrefTts.n);
+                this.L = (v1_9 - this.J);
+                this.M = (v2_11 - this.K);
+                if ((this.s != null) && (this.t == null)) {
+                    this.v = 1061997773;
+                    boolean v0_14 = new float[2];
+                    v0_14 = {1061997773, 1065353216};
+                    boolean v0_15 = android.animation.ValueAnimator.ofFloat(v0_14);
+                    this.t = v0_15;
+                    v0_15.setDuration(200);
+                    if (android.os.Build$VERSION.SDK_INT >= 22) {
+                        com.mycompany.app.dialog.a.z(this.t);
+                    }
+                    this.t.addUpdateListener(new com.mycompany.app.wview.WebTtsView$3(this));
+                    this.t.addListener(new com.mycompany.app.wview.WebTtsView$4(this));
+                    boolean v0_20 = this.u;
+                    if (v0_20) {
+                        v0_20.cancel();
+                    }
+                    this.t.start();
+                }
+            } else {
+                if (v1_11 == 1) {
+                    if ((this.R) && (this.k != null)) {
+                        this.post(new com.mycompany.app.wview.WebTtsView$11(this));
+                    }
+                } else {
+                    if (v1_11 == 2) {
+                        if (this.I) {
+                            if (!this.S) {
+                                if ((!this.R) || (com.mycompany.app.main.MainUtil.o5(this, ((int) p6.getRawX()), ((int) p6.getRawY()), com.mycompany.app.main.MainApp.v1))) {
+                                    return super.onTouchEvent(p6);
+                                } else {
+                                    this.I = 0;
+                                    this.R = 0;
+                                    this.i();
+                                    return super.onTouchEvent(p6);
+                                }
+                            } else {
+                                boolean v0_1 = p6.getRawX();
+                                int v1_1 = p6.getRawY();
+                                if (com.mycompany.app.main.MainUtil.F0(((float) this.J), v0_1, ((float) this.K), v1_1) >= (((float) com.mycompany.app.main.MainApp.y1) / 1073741824)) {
+                                    this.J = Math.round(v0_1);
+                                    boolean v0_3 = Math.round(v1_1);
+                                    this.K = v0_3;
+                                    this.f((this.J + this.L), (v0_3 + this.M));
+                                    return super.onTouchEvent(p6);
+                                }
+                            }
+                        } else {
+                            if (this.R) {
+                                this.R = 0;
+                                this.i();
+                            }
+                            this.S = 0;
+                            return super.onTouchEvent(p6);
+                        }
+                    } else {
+                        if (v1_11 != 3) {
+                            return super.onTouchEvent(p6);
+                        }
+                    }
+                }
+                if (this.I) {
+                    if (this.S) {
+                        com.mycompany.app.pref.PrefTts.s(this.j);
+                    }
+                    this.I = 0;
+                    if (this.R) {
+                        this.R = 0;
+                        this.i();
+                    }
+                    this.S = 0;
+                    this.invalidate();
+                    if (this.H) {
+                        this.H = 0;
+                        this.d();
+                    }
+                } else {
+                    if (this.R) {
+                        this.R = 0;
+                        this.i();
+                    }
+                    this.S = 0;
+                    if (this.H) {
+                        this.H = 0;
+                        this.d();
+                    }
+                }
+            }
+            return super.onTouchEvent(p6);
+        } else {
+            return super.onTouchEvent(p6);
+        }
+    }
+
+    public void setEnabled(boolean p1)
+    {
+        super.setEnabled(p1);
+        if (!p1) {
+            this.c();
+        }
+        return;
+    }
+
+    public void setTtsListener(com.mycompany.app.wview.WebTtsView$TtsListener p1)
+    {
+        this.k = p1;
+        return;
+    }
+
+    public void setVisibility(int p3)
+    {
+        if (this.A) {
+            this.A = 0;
+            int v0_4 = this.C;
+            if (v0_4 != 0) {
+                v0_4.stop();
+            }
+        }
+        int v0_5 = this.F;
+        if (v0_5 != 0) {
+            v0_5.cancel();
+            this.F = 0;
+        }
+        int v0_1 = this.G;
+        if (v0_1 != 0) {
+            v0_1.cancel();
+            this.G = 0;
+        }
+        this.setAlpha(1065353216);
+        super.setVisibility(p3);
+        if (p3 != 0) {
+            this.c();
+        }
+        return;
+    }
+}

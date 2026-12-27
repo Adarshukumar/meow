@@ -1,0 +1,116 @@
+package com.mycompany.app.main;
+public class MainTorrentLauncher extends com.mycompany.app.main.MainActivity {
+    public static final synthetic int U0;
+    public android.content.Context N0;
+    public com.mycompany.app.dialog.DialogDownUrl O0;
+    public com.mycompany.app.dialog.DialogSetDown P0;
+    public String Q0;
+    public String R0;
+    public String S0;
+    public String T0;
+
+    public MainTorrentLauncher()
+    {
+        return;
+    }
+
+    public final void j0(android.content.Intent p21)
+    {
+        if (p21 != null) {
+            this.N0 = this.getApplicationContext();
+            boolean v0_10 = p21.getData();
+            if (v0_10) {
+                com.mycompany.app.main.MainTorrentLauncher$2 v2_2 = v0_10.toString();
+                if ((this.O0 == null) && (this.P0 == null)) {
+                    boolean v14;
+                    this.k0();
+                    if (com.mycompany.app.main.MainApp.B(this.N0)) {
+                        boolean v0_4 = this.N0;
+                        if (v0_4) {
+                            v14 = com.mycompany.app.main.MainApp.A(v0_4);
+                        } else {
+                            v14 = 0;
+                        }
+                    }
+                    int v13_0 = new com.mycompany.app.dialog.DialogDownUrl;
+                    com.mycompany.app.dialog.DialogDownUrl v19 = v13_0;
+                    v13_0(this, v2_2, 0, 0, 0, "application/x-bittorrent", 0, 0, 0, 0, 0, 0, v14, new com.mycompany.app.main.MainTorrentLauncher$1(this));
+                    com.mycompany.app.dialog.DialogDownUrl v1_1 = v19;
+                    this.O0 = v1_1;
+                    v1_1.setOnDismissListener(new com.mycompany.app.main.MainTorrentLauncher$2(this));
+                }
+                return;
+            } else {
+                com.mycompany.app.main.MainUtil.x7(this, com.mycompany.app.soulbrowser.R$string.invalid_path);
+                this.finish();
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void k0()
+    {
+        int v0_0 = this.O0;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.O0 = 0;
+        }
+        return;
+    }
+
+    public final void l0()
+    {
+        com.mycompany.app.dialog.DialogSetDown v0 = this.P0;
+        if (v0 != null) {
+            v0.dismiss();
+            this.P0 = 0;
+        }
+        this.Q0 = 0;
+        this.R0 = 0;
+        this.S0 = 0;
+        this.T0 = 0;
+        return;
+    }
+
+    public final void onCreate(android.os.Bundle p1)
+    {
+        super.onCreate(p1);
+        this.j0(this.getIntent());
+        return;
+    }
+
+    public final void onDestroy()
+    {
+        super.onDestroy();
+        this.k0();
+        this.l0();
+        this.N0 = 0;
+        return;
+    }
+
+    public final void onNewIntent(android.content.Intent p1)
+    {
+        super.onNewIntent(p1);
+        this.j0(p1);
+        return;
+    }
+
+    public final void onPause()
+    {
+        super.onPause();
+        if (this.isFinishing()) {
+            this.k0();
+            this.l0();
+            com.mycompany.app.main.MainApp.K1 = 0;
+        }
+        return;
+    }
+
+    public final void onResume()
+    {
+        super.onResume();
+        return;
+    }
+}

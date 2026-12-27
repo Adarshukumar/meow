@@ -1,0 +1,486 @@
+package com.mycompany.app.main.list;
+public class MainListDown extends com.mycompany.app.setting.CastActivity {
+    public static String B1;
+    public com.mycompany.app.main.MainDownSvc$DownItem A1;
+    public boolean j1;
+    public boolean k1;
+    public long l1;
+    public com.mycompany.app.view.MyStatusRelative m1;
+    public com.mycompany.app.main.MainListView n1;
+    public com.mycompany.app.dialog.DialogOpenType o1;
+    public com.mycompany.app.dialog.DialogDownUrl p1;
+    public com.mycompany.app.dialog.DialogSetDown q1;
+    public com.mycompany.app.dialog.DialogDownFile r1;
+    public com.mycompany.app.dialog.DialogPreview s1;
+    public boolean t1;
+    public boolean u1;
+    public boolean v1;
+    public String w1;
+    public String x1;
+    public String y1;
+    public String z1;
+
+    public MainListDown()
+    {
+        return;
+    }
+
+    public static void s0(com.mycompany.app.main.list.MainListDown p9, String p10, String p11, String p12, String p13)
+    {
+        if (!p9.B0()) {
+            p9.A0();
+            p9.w1 = p10;
+            p9.x1 = p11;
+            p9.y1 = p12;
+            p9.z1 = p13;
+            com.mycompany.app.dialog.DialogSetDown v11_1 = new com.mycompany.app.dialog.DialogSetDown;
+            v11_1(p9, p10, p13, p9.Z(), 0, 0, new com.mycompany.app.main.list.MainListDown$8(p9));
+            p9.q1 = v11_1;
+            v11_1.setOnDismissListener(new com.mycompany.app.main.list.MainListDown$9(p9));
+        }
+        return;
+    }
+
+    public static void t0(com.mycompany.app.main.list.MainListDown p8, String p9, String p10, String p11, String p12)
+    {
+        if (p8.s1 == null) {
+            p8.z0();
+            if (!android.text.TextUtils.isEmpty(p9)) {
+                com.mycompany.app.dialog.DialogPreview v7 = new com.mycompany.app.dialog.DialogPreview;
+                v7(p8, p9, p10, 0, p12, new com.mycompany.app.main.list.MainListDown$12(p8, p10, p11, p12));
+                p8.s1 = v7;
+                v7.setOnDismissListener(new com.mycompany.app.main.list.MainListDown$13(p8));
+            } else {
+                com.mycompany.app.main.MainUtil.x7(p8, com.mycompany.app.soulbrowser.R$string.invalid_url);
+            }
+        }
+        return;
+    }
+
+    public static void u0(com.mycompany.app.main.list.MainListDown p29, String p30, String p31, String p32, int p33)
+    {
+        com.mycompany.app.cast.CastLocal v0_0 = p30;
+        if (p29.W0 != null) {
+            long v7_1 = com.mycompany.app.main.MainUtil.B1(p30, 1);
+            Boolean v3_2 = p29.N0;
+            com.google.android.gms.cast.framework.media.RemoteMediaClient v12 = p29.W0.j();
+            if (p33 != 4) {
+                if (com.mycompany.app.cast.CastUtil.c(v3_2, v7_1, p30, 0, p31, 0, 0, p32, v12)) {
+                    p29.y0();
+                    p29.startActivity(new android.content.Intent(p29.N0, com.mycompany.app.cast.ExpandedControlsActivity));
+                    return;
+                }
+            } else {
+                if (v12 != null) {
+                    boolean v5_1;
+                    int v11_1;
+                    com.google.android.gms.cast.MediaInfo v10;
+                    if (android.webkit.URLUtil.isNetworkUrl(p30)) {
+                        v11_1 = p32;
+                        if (!android.text.TextUtils.isEmpty(p32)) {
+                            v5_1 = p30;
+                            v10 = v11_1;
+                        } else {
+                            org.json.JSONObject v2_6 = com.mycompany.app.main.MainUtil.n2(p30);
+                            if (!android.text.TextUtils.isEmpty(v2_6)) {
+                                v5_1 = p30;
+                                v10 = v2_6;
+                            } else {
+                                v5_1 = p30;
+                                v10 = "image/*";
+                            }
+                        }
+                    } else {
+                        com.mycompany.app.cast.CastLocal.a().b(v3_2);
+                        org.json.JSONObject v2_10 = com.mycompany.app.cast.CastLocal.a().a;
+                        v5_1 = 0;
+                        if ((v2_10 != null) && (!android.text.TextUtils.isEmpty(p30))) {
+                            v11_1 = p32;
+                            v5_1 = v2_10.i(v0_0, p32, new com.nostra13.universalimageloader.cache.disc.naming.Md5FileNameGenerator().a(v0_0));
+                        } else {
+                            v11_1 = p32;
+                        }
+                        if (!android.text.TextUtils.isEmpty(p32)) {
+                        } else {
+                            com.mycompany.app.cast.CastLocal v0_9 = com.mycompany.app.main.MainUtil.m2(p31);
+                            if (!android.text.TextUtils.isEmpty(v0_9)) {
+                                v10 = v0_9;
+                            }
+                        }
+                    }
+                    com.mycompany.app.cast.CastLocal v0_10 = com.mycompany.app.cast.CastUtil.a(v3_2, v5_1, v5_1, p31, v7_1, 0, v10, 0);
+                    if (v0_10 != null) {
+                        try {
+                            org.json.JSONObject v2_14 = new com.google.android.gms.cast.MediaLoadRequestData$Builder();
+                            v2_14.a = v0_10;
+                            com.mycompany.app.cast.CastLocal v0_11 = new com.google.android.gms.cast.MediaLoadRequestData;
+                            v0_11(v2_14.a, v2_14.b, v2_14.c, v2_14.d, v2_14.e, v2_14.f, v2_14.g, 0, 0, 0, 0, 0);
+                            v12.q(v0_11);
+                        } catch (com.mycompany.app.cast.CastLocal v0_1) {
+                            v0_1.printStackTrace();
+                            com.mycompany.app.cast.CastLocal.a().c();
+                        }
+                    } else {
+                        com.mycompany.app.cast.CastLocal.a().c();
+                    }
+                }
+            }
+            com.mycompany.app.main.MainUtil.x7(p29, com.mycompany.app.soulbrowser.R$string.play_error);
+        }
+        return;
+    }
+
+    public static void v0(com.mycompany.app.main.list.MainListDown p7, String p8, String p9, boolean p10)
+    {
+        p7.getClass();
+        int v0 = 0;
+        if (!com.mycompany.app.main.MainUtil.d(p7, p8, p9, 0, p10)) {
+            if (!p7.B0()) {
+                com.mycompany.app.dialog.DialogOpenType v9_7 = p7.o1;
+                if (v9_7 != null) {
+                    v9_7.dismiss();
+                    p7.o1 = 0;
+                }
+                if (!p7.Z()) {
+                    v0 = com.mycompany.app.soulbrowser.R$style.DialogExpandTheme;
+                }
+                com.mycompany.app.dialog.DialogOpenType v9_4 = new com.mycompany.app.dialog.DialogOpenType(p7, v0, p8, p10);
+                p7.o1 = v9_4;
+                v9_4.setOnDismissListener(new com.mycompany.app.main.list.MainListDown$4(p7));
+                if (v0 != 0) {
+                    p7.o1.q(0, 0, 0, 0, 1);
+                }
+            }
+        } else {
+            com.mycompany.app.main.MainListView v7_1 = p7.n1;
+            if (v7_1 != null) {
+                v7_1.o0();
+            }
+        }
+        return;
+    }
+
+    public final void A0()
+    {
+        com.mycompany.app.dialog.DialogSetDown v0 = this.q1;
+        if (v0 != null) {
+            v0.dismiss();
+            this.q1 = 0;
+        }
+        this.w1 = 0;
+        this.x1 = 0;
+        this.y1 = 0;
+        this.z1 = 0;
+        return;
+    }
+
+    public final boolean B0()
+    {
+        if (this.o1 == null) {
+            if (this.p1 == null) {
+                if (this.q1 == null) {
+                    if (this.r1 == null) {
+                        if (this.s1 == null) {
+                            return 0;
+                        } else {
+                            return 1;
+                        }
+                    } else {
+                        return 1;
+                    }
+                } else {
+                    return 1;
+                }
+            } else {
+                return 1;
+            }
+        } else {
+            return 1;
+        }
+    }
+
+    public final void a0(int p3, int p4, android.content.Intent p5)
+    {
+        com.mycompany.app.dialog.DialogDownFile v0_0 = this.p1;
+        if ((v0_0 == null) || (!v0_0.E(p3, p4, p5))) {
+            com.mycompany.app.dialog.DialogDownFile v0_2 = this.r1;
+            if ((v0_2 != null) && ((p3 == 20) && ((p4 == -1) && (p5)))) {
+                android.content.Context v3_1 = p5.getData();
+                if (v3_1 != null) {
+                    android.content.Context v4_1 = com.mycompany.app.main.MainUri.a(v3_1);
+                    if (!android.text.TextUtils.isEmpty(v4_1)) {
+                        v0_2.A(v4_1);
+                        com.mycompany.app.main.MainUtil.R6(v0_2.T, v3_1);
+                    } else {
+                        com.mycompany.app.main.MainUtil.x7(v0_2.T, com.mycompany.app.soulbrowser.R$string.invalid_path);
+                    }
+                } else {
+                    com.mycompany.app.main.MainUtil.x7(v0_2.T, com.mycompany.app.soulbrowser.R$string.invalid_path);
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final boolean dispatchTouchEvent(android.view.MotionEvent p2)
+    {
+        com.mycompany.app.main.MainListView v0 = this.n1;
+        if (v0 != null) {
+            v0.m(p2);
+            return super.dispatchTouchEvent(p2);
+        } else {
+            return 0;
+        }
+    }
+
+    public final void onBackPressed()
+    {
+        boolean v0_0 = this.n1;
+        if ((!v0_0) || (!v0_0.G())) {
+            super.onBackPressed();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onConfigurationChanged(android.content.res.Configuration p3)
+    {
+        super.onConfigurationChanged(p3);
+        com.mycompany.app.dialog.DialogPreview v0_0 = this.o1;
+        if (v0_0 != null) {
+            v0_0.dismiss();
+            this.o1 = 0;
+        }
+        com.mycompany.app.dialog.DialogPreview v0_6 = this.n1;
+        if (v0_6 != null) {
+            if (v0_6.T(p3)) {
+                boolean v3_1 = this.m1;
+                if (v3_1) {
+                    int v1_1;
+                    com.mycompany.app.dialog.DialogPreview v0_1 = this.getWindow();
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        v1_1 = -460552;
+                    } else {
+                        v1_1 = -16777216;
+                    }
+                    v3_1.b(v0_1, v1_1);
+                }
+            }
+            boolean v3_2 = this.Z();
+            com.mycompany.app.dialog.DialogPreview v0_2 = this.p1;
+            if (v0_2 == null) {
+                com.mycompany.app.dialog.DialogPreview v0_3 = this.r1;
+                if (v0_3 != null) {
+                    v0_3.w(v3_2);
+                }
+            } else {
+                v0_2.I(v3_2);
+            }
+            com.mycompany.app.dialog.DialogPreview v0_4 = this.s1;
+            if (v0_4 != null) {
+                v0_4.u(v3_2);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onCreate(android.os.Bundle p7)
+    {
+        super.onCreate(p7);
+        this.j1 = 1;
+        com.mycompany.app.main.MainUtil.N6(this);
+        com.mycompany.app.main.list.MainListDown$2 v0_17 = this.getIntent().getLongExtra("EXTRA_ID", -1);
+        this.l1 = v0_17;
+        if (v0_17 != -1) {
+            com.mycompany.app.main.list.MainListDown.B1 = 0;
+        } else {
+            com.mycompany.app.main.list.MainListDown.B1 = this.getIntent().getStringExtra("EXTRA_PATH");
+        }
+        this.setContentView(com.mycompany.app.soulbrowser.R$layout.main_list_down);
+        com.mycompany.app.main.list.MainListDown$2 v0_6 = ((com.mycompany.app.view.MyStatusRelative) this.findViewById(com.mycompany.app.soulbrowser.R$id.main_layout));
+        this.m1 = v0_6;
+        v0_6.setWindow(this.getWindow());
+        this.initMainScreenOn(this.m1);
+        long v2_0 = 0;
+        com.mycompany.app.main.list.MainListDown$1 v3_0 = 0;
+        while (v2_0 < com.mycompany.app.main.MainConst.e0.length) {
+            if (com.mycompany.app.main.MainConst.e0[v2_0] == com.mycompany.app.pref.PrefList.P0) {
+                v3_0 = com.mycompany.app.main.MainConst.f0[v2_0];
+            }
+            v2_0++;
+        }
+        if (v3_0 <= null) {
+            com.mycompany.app.pref.PrefList.P0 = 0;
+            com.mycompany.app.pref.PrefSet.f(this.N0, 4, 0, "mBookDownType");
+            v3_0 = com.mycompany.app.main.MainConst.f0[0];
+        }
+        com.mycompany.app.main.list.MainListDown$2 v0_13 = new com.mycompany.app.main.MainListView$ListViewConfig();
+        v0_13.a = 31;
+        v0_13.b = 1;
+        v0_13.e = this.m1;
+        v0_13.f = v3_0;
+        v0_13.g = com.mycompany.app.main.MainApp.V0;
+        v0_13.h = 1;
+        v0_13.j = 1;
+        v0_13.k = 1;
+        boolean v1_8 = new com.mycompany.app.main.MainListView(this, this.N0, v0_13, new com.mycompany.app.main.list.MainListDown$1(this));
+        this.n1 = v1_8;
+        v1_8.D(this.l1, 1);
+        this.v1 = 1;
+        com.mycompany.app.main.MainDownSvc v7_3 = com.mycompany.app.main.MainApp.q(this.getApplicationContext());
+        if (v7_3 != null) {
+            com.mycompany.app.main.list.MainListDown$2 v0_16 = new com.mycompany.app.main.list.MainListDown$2(this);
+            v7_3.H = v0_16;
+            if (v7_3.x) {
+                com.mycompany.app.main.MainDownSvc v7_4 = v7_3.y;
+                if (v7_4 != null) {
+                    v7_4.k = v0_16;
+                    v0_16.onConnected();
+                }
+            }
+        }
+        return;
+    }
+
+    public final void onDestroy()
+    {
+        super.onDestroy();
+        this.u1 = 0;
+        com.mycompany.app.main.MainDownSvc v0_4 = com.mycompany.app.main.MainApp.q(this.getApplicationContext());
+        if (v0_4 != null) {
+            v0_4.H = 0;
+            if (v0_4.x) {
+                com.mycompany.app.main.MainDownSvc v0_1 = v0_4.y;
+                if (v0_1 != null) {
+                    v0_1.k = 0;
+                }
+            }
+        }
+        com.mycompany.app.main.MainDownSvc v0_2 = this.n1;
+        if (v0_2 != null) {
+            v0_2.H();
+            this.n1 = 0;
+        }
+        com.mycompany.app.main.list.MainListDown.B1 = 0;
+        this.m1 = 0;
+        return;
+    }
+
+    public final void onNewIntent(android.content.Intent p6)
+    {
+        super.onNewIntent(p6);
+        if (this.n1 != null) {
+            long v3 = p6.getLongExtra("EXTRA_ID", -1);
+            if (v3 != -1) {
+                this.k1 = 1;
+                this.n1.D(v3, 0);
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void onPause()
+    {
+        super.onPause();
+        com.mycompany.app.main.MainDownSvc v0_4 = this.isFinishing();
+        int v1_1 = this.n1;
+        if (v1_1 != 0) {
+            v1_1.J(v0_4);
+        }
+        int v1_2 = this.s1;
+        if (v1_2 != 0) {
+            v1_2.v();
+        }
+        if (v0_4 == null) {
+            this.v1 = 1;
+        } else {
+            this.u1 = 0;
+            com.mycompany.app.main.MainDownSvc v0_3 = com.mycompany.app.main.MainApp.q(this.getApplicationContext());
+            if (v0_3 != null) {
+                v0_3.H = 0;
+                if (v0_3.x) {
+                    com.mycompany.app.main.MainDownSvc v0_5 = v0_3.y;
+                    if (v0_5 != null) {
+                        v0_5.k = 0;
+                    }
+                }
+            }
+            this.w0();
+        }
+        return;
+    }
+
+    public final void onResume()
+    {
+        super.onResume();
+        int v1 = 1;
+        com.mycompany.app.dialog.DialogPreview v0_2 = (this.j1 ^ 1);
+        if ((v0_2 == null) || (this.k1)) {
+            v1 = 0;
+        }
+        this.j1 = 0;
+        this.k1 = 0;
+        com.mycompany.app.main.MainListView v2_0 = this.n1;
+        if (v2_0 != null) {
+            v2_0.K(v0_2, v1);
+        }
+        com.mycompany.app.dialog.DialogPreview v0_1 = this.s1;
+        if (v0_1 != null) {
+            v0_1.x();
+        }
+        return;
+    }
+
+    public final void w0()
+    {
+        int v0_0 = this.o1;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.o1 = 0;
+        }
+        this.y0();
+        this.A0();
+        this.x0();
+        this.z0();
+        return;
+    }
+
+    public final void x0()
+    {
+        int v0_0 = this.r1;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.r1 = 0;
+        }
+        return;
+    }
+
+    public final void y0()
+    {
+        int v0_0 = this.p1;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.p1 = 0;
+        }
+        return;
+    }
+
+    public final void z0()
+    {
+        int v0_0 = this.s1;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.s1 = 0;
+        }
+        return;
+    }
+}

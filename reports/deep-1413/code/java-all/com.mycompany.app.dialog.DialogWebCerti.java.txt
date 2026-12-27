@@ -1,0 +1,104 @@
+package com.mycompany.app.dialog;
+public class DialogWebCerti extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int d0;
+    public android.content.Context S;
+    public android.webkit.WebView T;
+    public com.mycompany.app.view.MyRecyclerView U;
+    public com.mycompany.app.view.MyLineText V;
+    public com.mycompany.app.dialog.DialogWebCerti$CertiAdapter W;
+    public com.mycompany.app.dialog.DialogWebCerti$LoadTask X;
+    public boolean Y;
+    public int Z;
+    public int a0;
+    public android.view.GestureDetector b0;
+    public android.view.ScaleGestureDetector c0;
+
+    public DialogWebCerti(com.mycompany.app.main.MainActivity p1, com.mycompany.app.web.WebNestView p2)
+    {
+        super(p1);
+        super.S = super.getContext();
+        super.T = p2;
+        super.Z = 100;
+        super.a0 = 100;
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_set_option, new com.mycompany.app.dialog.DialogWebCerti$1(super));
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.S != null) {
+            int v0_2 = this.X;
+            if (v0_2 != 0) {
+                v0_2.c = 1;
+            }
+            this.X = 0;
+            com.mycompany.app.dialog.DialogWebCerti$CertiAdapter v1_0 = this.U;
+            if (v1_0 != null) {
+                v1_0.m0();
+                this.U = 0;
+            }
+            com.mycompany.app.dialog.DialogWebCerti$CertiAdapter v1_1 = this.V;
+            if (v1_1 != null) {
+                v1_1.q();
+                this.V = 0;
+            }
+            com.mycompany.app.dialog.DialogWebCerti$CertiAdapter v1_2 = this.W;
+            if (v1_2 != null) {
+                v1_2.d = v1_2.b();
+                v1_2.c = 0;
+                this.W = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.b0 = 0;
+            this.c0 = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final boolean dispatchTouchEvent(android.view.MotionEvent p2)
+    {
+        if (p2) {
+            android.view.ScaleGestureDetector v0_0 = this.b0;
+            if (v0_0 != null) {
+                v0_0.onTouchEvent(p2);
+            }
+            android.view.ScaleGestureDetector v0_1 = this.c0;
+            if (v0_1 != null) {
+                v0_1.onTouchEvent(p2);
+            }
+            return super.dispatchTouchEvent(p2);
+        } else {
+            return 0;
+        }
+    }
+
+    public final void t(int p2)
+    {
+        if (!this.Y) {
+            this.Z = p2;
+            if (p2 >= 100) {
+                if (p2 > 500) {
+                    this.Z = 500;
+                }
+            } else {
+                this.Z = 100;
+            }
+            int v0_1 = this.Z;
+            if (this.a0 != v0_1) {
+                this.a0 = v0_1;
+                com.mycompany.app.dialog.DialogWebCerti$CertiAdapter v2_1 = this.W;
+                if (v2_1 != null) {
+                    v2_1.e();
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+}

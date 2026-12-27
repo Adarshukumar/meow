@@ -1,0 +1,147 @@
+package com.mycompany.app.web;
+public class WebSslView extends android.widget.RelativeLayout {
+    public com.mycompany.app.web.WebSslView$SslViewListener c;
+    public android.widget.TextView j;
+    public android.widget.TextView k;
+    public android.widget.TextView l;
+    public android.widget.TextView m;
+    public com.mycompany.app.view.MyButtonImage n;
+    public com.mycompany.app.view.MyButtonText o;
+    public com.mycompany.app.view.MyButtonText p;
+    public android.webkit.SslErrorHandler q;
+    public android.net.http.SslError r;
+
+    public WebSslView(android.content.Context p1, android.util.AttributeSet p2)
+    {
+        super(p1, p2);
+        return;
+    }
+
+    public final void a()
+    {
+        if (this.o != null) {
+            if (!com.mycompany.app.main.MainApp.B1) {
+                this.setBackgroundColor(-1);
+                this.j.setTextColor(-16777216);
+                this.k.setTextColor(-16777216);
+                this.l.setTextColor(-10395295);
+                this.m.setTextColor(-16777216);
+                this.o.setTextColor(-16777216);
+                this.o.t(-460552, 553648128);
+                this.n.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_settings_black_20);
+                this.n.setBgPreColor(-2039584);
+            } else {
+                this.setBackgroundColor(-16777216);
+                this.j.setTextColor(-328966);
+                this.k.setTextColor(-328966);
+                this.l.setTextColor(-6184543);
+                this.m.setTextColor(-328966);
+                this.o.setTextColor(-328966);
+                this.o.t(-15198184, -12632257);
+                this.n.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_settings_dark_20);
+                this.n.setBgPreColor(-12632257);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void b()
+    {
+        if (this.k != null) {
+            android.widget.TextView v0_2 = this.r;
+            if (v0_2 != null) {
+                android.widget.TextView v0_1;
+                android.widget.TextView v0_14 = v0_2.getCertificate();
+                int v2_3 = this.r.getUrl();
+                if (v0_14 == null) {
+                    v0_1 = 0;
+                } else {
+                    v0_1 = v0_14.toString();
+                }
+                int v3_1 = new StringBuilder();
+                if (!android.text.TextUtils.isEmpty(v0_1)) {
+                    v3_1.append(v0_1);
+                }
+                if (!android.text.TextUtils.isEmpty(v2_3)) {
+                    if ((!android.text.TextUtils.isEmpty(v0_1)) && (!v0_1.endsWith("\n"))) {
+                        v3_1.append("\n");
+                    }
+                    v3_1.append("URL: ");
+                    v3_1.append(v2_3);
+                }
+                this.l.setText(v3_1.toString());
+                android.widget.TextView v0_7 = this.r.getPrimaryError();
+                if (v0_7 == null) {
+                    this.k.setText("ERR: SSL_NOTYETVALID");
+                    this.m.setText("The certificate is not yet valid.");
+                    this.k.setVisibility(0);
+                } else {
+                    if (v0_7 == 1) {
+                        this.k.setText("ERR: SSL_EXPIRED");
+                        this.m.setText("The certificate has expired.");
+                        this.k.setVisibility(0);
+                    } else {
+                        if (v0_7 == 2) {
+                            this.k.setText("ERR: SSL_IDMISMATCH");
+                            this.m.setText("The certificate Hostname mismatch.");
+                            this.k.setVisibility(0);
+                        } else {
+                            if (v0_7 == 3) {
+                                this.k.setText("ERR: SSL_UNTRUSTED");
+                                this.m.setText("The certificate authority is not trusted.");
+                                this.k.setVisibility(0);
+                            } else {
+                                this.m.setText("SSL Certificate error.");
+                            }
+                        }
+                    }
+                }
+                return;
+            } else {
+                this.m.setText("SSL Certificate error.");
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void c()
+    {
+        int v0 = com.mycompany.app.main.MainApp.x1;
+        if (!com.mycompany.app.pref.PrefWeb.r) {
+            v0 += com.mycompany.app.main.MainUtil.t3();
+        }
+        if (!com.mycompany.app.pref.PrefWeb.s) {
+            v0 += com.mycompany.app.main.MainUtil.i0();
+        }
+        if (this.getPaddingBottom() != v0) {
+            this.setPadding(0, 0, 0, v0);
+        }
+        return;
+    }
+
+    public void setListener(com.mycompany.app.web.WebSslView$SslViewListener p3)
+    {
+        this.c = p3;
+        this.j = ((android.widget.TextView) this.findViewById(com.mycompany.app.soulbrowser.R$id.name_view));
+        this.k = ((android.widget.TextView) this.findViewById(com.mycompany.app.soulbrowser.R$id.text_view_1));
+        this.l = ((android.widget.TextView) this.findViewById(com.mycompany.app.soulbrowser.R$id.text_view_2));
+        this.m = ((android.widget.TextView) this.findViewById(com.mycompany.app.soulbrowser.R$id.text_view_3));
+        this.n = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_setting));
+        this.o = ((com.mycompany.app.view.MyButtonText) this.findViewById(com.mycompany.app.soulbrowser.R$id.apply_view));
+        com.mycompany.app.view.MyButtonText v3_17 = ((com.mycompany.app.view.MyButtonText) this.findViewById(com.mycompany.app.soulbrowser.R$id.cancel_view));
+        this.p = v3_17;
+        v3_17.setTextColor(-1);
+        this.p.t(-13022805, -10720320);
+        this.a();
+        this.b();
+        this.setOnClickListener(new com.mycompany.app.web.WebSslView$1());
+        this.n.setOnClickListener(new com.mycompany.app.web.WebSslView$2(this));
+        this.o.setOnClickListener(new com.mycompany.app.web.WebSslView$3(this));
+        this.p.setOnClickListener(new com.mycompany.app.web.WebSslView$4(this));
+        return;
+    }
+}

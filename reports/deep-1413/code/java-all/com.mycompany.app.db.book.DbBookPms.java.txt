@@ -1,0 +1,88 @@
+package com.mycompany.app.db.book;
+public class DbBookPms extends android.database.sqlite.SQLiteOpenHelper {
+    public static com.mycompany.app.db.book.DbBookPms c;
+
+    public static String a(android.content.Context p5, int p6)
+    {
+        StringBuilder v0_2;
+        if ((p6 & 2) != 2) {
+            v0_2 = 0;
+        } else {
+            v0_2 = new StringBuilder();
+            v0_2.append(p5.getString(com.mycompany.app.soulbrowser.R$string.camera));
+        }
+        if ((p6 & 4) == 4) {
+            if (v0_2 != null) {
+                v0_2.append(", ");
+            } else {
+                v0_2 = new StringBuilder();
+            }
+            v0_2.append(p5.getString(com.mycompany.app.soulbrowser.R$string.audio));
+        }
+        if ((p6 & 8) == 8) {
+            if (v0_2 != null) {
+                v0_2.append(", ");
+            } else {
+                v0_2 = new StringBuilder();
+            }
+            v0_2.append(p5.getString(com.mycompany.app.soulbrowser.R$string.location));
+        }
+        if (v0_2 != null) {
+            return v0_2.toString();
+        } else {
+            return 0;
+        }
+    }
+
+    public static com.mycompany.app.db.book.DbBookPms b(android.content.Context p5)
+    {
+        if (com.mycompany.app.db.book.DbBookPms.c == null) {
+            if (com.mycompany.app.db.book.DbBookPms.c == null) {
+                com.mycompany.app.db.book.DbBookPms.c = new com.mycompany.app.db.book.DbBookPms(com.mycompany.app.main.MainUtil.Q(p5), "DbBookPms.db", 0, 1);
+            }
+        }
+        return com.mycompany.app.db.book.DbBookPms.c;
+    }
+
+    public static void d(android.content.Context p3, long p4)
+    {
+        if ((p3 != null) && (p4 > 0)) {
+            com.mycompany.app.db.DbUtil.b(com.mycompany.app.db.book.DbBookPms.b(p3).getWritableDatabase(), "DbBookPms_table", p4);
+        }
+        return;
+    }
+
+    public static void e(android.content.Context p6, int p7, int p8, String p9)
+    {
+        if ((p6 != null) && (!android.text.TextUtils.isEmpty(p9))) {
+            String[] v0_1 = new String[] {p9});
+            android.database.sqlite.SQLiteDatabase v6_2 = com.mycompany.app.db.book.DbBookPms.b(p6).getWritableDatabase();
+            int v2_1 = com.mycompany.app.db.DbUtil.d(v6_2, "DbBookPms_table", 0, "_path=?", v0_1);
+            if (v2_1 != 0) {
+                android.content.ContentValues v9_1 = android.support.v4.media.a.c("_path", p9);
+                v9_1.put("_time", Long.valueOf(System.currentTimeMillis()));
+                v9_1.put("_allow", Integer.valueOf(p7));
+                v9_1.put("_block", Integer.valueOf(p8));
+                if (v2_1 != 1) {
+                    com.mycompany.app.db.DbUtil.e(v6_2, "DbBookPms_table", v9_1);
+                } else {
+                    com.mycompany.app.db.DbUtil.h(v6_2, "DbBookPms_table", v9_1, "_path=?", v0_1);
+                }
+            }
+        }
+        return;
+    }
+
+    public final void onCreate(android.database.sqlite.SQLiteDatabase p2)
+    {
+        p2.execSQL("CREATE TABLE DbBookPms_table (_id INTEGER PRIMARY KEY, _path TEXT, _title TEXT, _icon BLOB, _time INTEGER, _allow INTEGER, _block INTEGER, _rsv1 TEXT, _rsv2 TEXT, _rsv3 TEXT, _rsv4 INTEGER, _rsv5 INTEGER, _rsv6 INTEGER);");
+        return;
+    }
+
+    public final void onUpgrade(android.database.sqlite.SQLiteDatabase p1, int p2, int p3)
+    {
+        p1.execSQL("DROP TABLE IF EXISTS DbBookPms_table");
+        p1.execSQL("CREATE TABLE DbBookPms_table (_id INTEGER PRIMARY KEY, _path TEXT, _title TEXT, _icon BLOB, _time INTEGER, _allow INTEGER, _block INTEGER, _rsv1 TEXT, _rsv2 TEXT, _rsv3 TEXT, _rsv4 INTEGER, _rsv5 INTEGER, _rsv6 INTEGER);");
+        return;
+    }
+}

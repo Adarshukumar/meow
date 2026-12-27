@@ -1,0 +1,38 @@
+package com.mycompany.app.crop;
+ class CenterHandleHelper extends com.mycompany.app.crop.HandleHelper {
+
+    public final void a(float p1, float p2, float p3, float p4, android.graphics.RectF p5)
+    {
+        this.b(p1, p2, p4, p5);
+        return;
+    }
+
+    public final void b(float p9, float p10, float p11, android.graphics.RectF p12)
+    {
+        com.mycompany.app.crop.Edge v0 = com.mycompany.app.crop.Edge.j;
+        com.mycompany.app.crop.Edge v2 = com.mycompany.app.crop.Edge.k;
+        com.mycompany.app.crop.Edge v4 = com.mycompany.app.crop.Edge.l;
+        com.mycompany.app.crop.Edge v6 = com.mycompany.app.crop.Edge.m;
+        float v9_1 = (p9 - ((v0.c + v4.c) / 1073741824));
+        float v10_1 = (p10 - ((v2.c + v6.c) / 1073741824));
+        v0.f(v9_1);
+        v2.f(v10_1);
+        v4.f(v9_1);
+        v6.f(v10_1);
+        if (!v0.e(p12, p11)) {
+            if (v4.e(p12, p11)) {
+                v0.f(v4.g(p12));
+            }
+        } else {
+            v4.f(v0.g(p12));
+        }
+        if (!v2.e(p12, p11)) {
+            if (v6.e(p12, p11)) {
+                v2.f(v6.g(p12));
+            }
+        } else {
+            v6.f(v2.g(p12));
+        }
+        return;
+    }
+}

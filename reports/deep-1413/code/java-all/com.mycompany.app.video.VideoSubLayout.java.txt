@@ -1,0 +1,387 @@
+package com.mycompany.app.video;
+public class VideoSubLayout extends android.widget.FrameLayout {
+    public android.content.Context c;
+    public com.mycompany.app.main.MainActivity j;
+    public android.view.View k;
+    public android.widget.TextView l;
+    public com.mycompany.app.view.MyTextSub m;
+    public android.widget.TextView n;
+    public android.animation.ValueAnimator o;
+    public android.widget.FrameLayout$LayoutParams p;
+    public boolean q;
+    public int r;
+    public int s;
+    public boolean t;
+    public boolean u;
+
+    public VideoSubLayout(android.content.Context p1, android.util.AttributeSet p2)
+    {
+        super(p1, p2);
+        super.c = p1;
+        return;
+    }
+
+    public static synthetic void a(com.mycompany.app.video.VideoSubLayout p0, int p1)
+    {
+        p0.setSubLayout(p1);
+        return;
+    }
+
+    public static synthetic int b(com.mycompany.app.video.VideoSubLayout p0)
+    {
+        return p0.getPrefPos();
+    }
+
+    private int getPrefPos()
+    {
+        if (!this.u) {
+            int v0_4;
+            int v0_3 = this.j;
+            if (v0_3 != 0) {
+                v0_4 = v0_3.Z();
+            } else {
+                v0_4 = com.mycompany.app.main.MainUtil.s5(this.c);
+            }
+            int v0_1;
+            if (v0_4 == 0) {
+                v0_1 = com.mycompany.app.pref.PrefSub.i;
+            } else {
+                v0_1 = com.mycompany.app.pref.PrefSub.j;
+            }
+            return v0_1;
+        } else {
+            return 0;
+        }
+    }
+
+    private void setSubLayout(int p3)
+    {
+        if (this.p == null) {
+            this.p = ((android.widget.FrameLayout$LayoutParams) this.getLayoutParams());
+        }
+        android.widget.FrameLayout$LayoutParams v0_3 = this.p;
+        if (v0_3 != null) {
+            if (v0_3.bottomMargin != p3) {
+                v0_3.setMargins(0, 0, 0, p3);
+                this.setLayoutParams(this.p);
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void c(boolean p3)
+    {
+        if (this.getVisibility() == 0) {
+            android.widget.TextView v0_2 = this.n;
+            if ((v0_2 != null) && (this.k != null)) {
+                v0_2.invalidate();
+                this.n.measure(0, 0);
+                this.n.post(new com.mycompany.app.video.VideoSubLayout$3(this, p3));
+            }
+        }
+        return;
+    }
+
+    public final void d(String p5, boolean p6)
+    {
+        if (this.l != null) {
+            if (!android.text.TextUtils.isEmpty(p5)) {
+                if (p6 == 0) {
+                    float v6_9 = new android.text.SpannableString(p5);
+                    v6_9.setSpan(new android.text.style.BackgroundColorSpan(com.mycompany.app.pref.PrefSub.s), 0, p5.length(), 33);
+                    this.l.setText(v6_9);
+                    this.l.setAlpha((((float) (100 - com.mycompany.app.pref.PrefSub.r)) / 1120403456));
+                } else {
+                    float v6_6 = new android.text.SpannableString(p5);
+                    v6_6.setSpan(new android.text.style.BackgroundColorSpan(1694498815), 0, p5.length(), 33);
+                    this.l.setText(v6_6);
+                    this.l.setAlpha(1065353216);
+                }
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void e()
+    {
+        if (this.getVisibility() == 0) {
+            int v0_4 = this.n;
+            if (v0_4 != 0) {
+                if (!android.text.TextUtils.isEmpty(v0_4.getText())) {
+                    this.c(1);
+                    return;
+                } else {
+                    this.setSubLayout(this.getPrefPos());
+                    return;
+                }
+            }
+        }
+        this.setSubLayout(this.getPrefPos());
+        return;
+    }
+
+    public final int f(int p6)
+    {
+        int v1 = -1;
+        if (this.t) {
+            int v0_2 = this.p;
+            if (v0_2 != 0) {
+                int v2_3 = this.n;
+                if ((v2_3 != 0) && (this.k != null)) {
+                    int v0_1 = (v0_2.bottomMargin - p6);
+                    int v6_1 = 0;
+                    if (v0_1 >= 0) {
+                        v2_3.measure(0, 0);
+                        int v2_1 = new android.graphics.Rect();
+                        int v3_0 = this.n;
+                        v3_0.getLineBounds((v3_0.getLineCount() - 1), v2_1);
+                        int v3_3 = (this.k.getHeight() - v2_1.bottom);
+                        if (v0_1 > v3_3) {
+                            v0_1 = v3_3;
+                        }
+                        if (v0_1 >= 0) {
+                            v6_1 = v0_1;
+                        }
+                    }
+                    if (v6_1 != this.p.bottomMargin) {
+                        this.setSubLayout(v6_1);
+                        v1 = this.getSubBottom();
+                    }
+                }
+            }
+            return v1;
+        } else {
+            return -1;
+        }
+    }
+
+    public final void g(float p2, int p3, int p4)
+    {
+        if (this.n != null) {
+            this.l.setTextSize(p2);
+            this.m.setTextSize(p2);
+            this.n.setTextSize(p2);
+            if ((p3 > 0) && (this.m.getVisibility() != 0)) {
+                String v2_3 = this.n.getText();
+                if (!android.text.TextUtils.isEmpty(v2_3)) {
+                    this.m.setText(v2_3.toString());
+                } else {
+                    this.m.setText(0);
+                }
+            }
+            int v3_1;
+            this.m.q(p3, p4);
+            if (p3 <= 0) {
+                v3_1 = 8;
+            } else {
+                v3_1 = 0;
+            }
+            this.m.setVisibility(v3_1);
+            this.e();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public int getSubBottom()
+    {
+        if (this.p == null) {
+            this.p = ((android.widget.FrameLayout$LayoutParams) this.getLayoutParams());
+        }
+        int v0_4 = this.p;
+        if (v0_4 != 0) {
+            return v0_4.bottomMargin;
+        } else {
+            return this.getPrefPos();
+        }
+    }
+
+    public final void h(CharSequence p3, boolean p4)
+    {
+        boolean v0_0 = this.l;
+        if (v0_0) {
+            int v1 = 0;
+            if (!p4) {
+                android.widget.TextView v3_5 = v0_0.getText();
+                if (!android.text.TextUtils.isEmpty(v3_5)) {
+                    this.d(v3_5.toString(), p4);
+                    if (!com.mycompany.app.pref.PrefSub.q) {
+                        v1 = 8;
+                    }
+                    this.l.setVisibility(v1);
+                } else {
+                    return;
+                }
+            } else {
+                if (!android.text.TextUtils.isEmpty(p3)) {
+                    this.d(p3.toString(), p4);
+                    this.l.setVisibility(0);
+                } else {
+                    return;
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onDetachedFromWindow()
+    {
+        super.onDetachedFromWindow();
+        int v0_0 = this.o;
+        if (v0_0 != 0) {
+            v0_0.cancel();
+            this.o = 0;
+        }
+        return;
+    }
+
+    public final void onFinishInflate()
+    {
+        super.onFinishInflate();
+        this.addView(com.mycompany.app.main.MainApp.o(this.c).inflate(com.mycompany.app.soulbrowser.R$layout.video_subtitle_layout, this, 0));
+        this.l = ((android.widget.TextView) this.findViewById(com.mycompany.app.soulbrowser.R$id.subtitle_back));
+        this.m = ((com.mycompany.app.view.MyTextSub) this.findViewById(com.mycompany.app.soulbrowser.R$id.subtitle_line));
+        this.n = ((android.widget.TextView) this.findViewById(com.mycompany.app.soulbrowser.R$id.subtitle_text));
+        this.m.setOutlineType(2);
+        return;
+    }
+
+    public void setText(String p5)
+    {
+        if (!this.t) {
+            if (this.n != null) {
+                int v1;
+                android.animation.ValueAnimator v5_6 = com.mycompany.app.main.MainUtil.K(p5);
+                if (v5_6 == null) {
+                    v1 = 0;
+                } else {
+                    v1 = v5_6.toString();
+                }
+                if (!android.text.TextUtils.isEmpty(v1)) {
+                    if (com.mycompany.app.pref.PrefSub.h) {
+                        this.setVisibility(0);
+                    }
+                    if (!com.mycompany.app.pref.PrefSub.q) {
+                        this.l.setVisibility(8);
+                    } else {
+                        this.d(v1, 0);
+                        this.l.setVisibility(0);
+                    }
+                    if (com.mycompany.app.pref.PrefSub.l <= 0) {
+                        this.m.setVisibility(8);
+                    } else {
+                        this.m.setText(v1);
+                        this.m.setVisibility(0);
+                    }
+                    this.n.setText(v5_6);
+                    this.e();
+                    return;
+                } else {
+                    if (this.getVisibility() != 8) {
+                        if ((this.o == null) && (this.getVisibility() == 0)) {
+                            android.animation.ValueAnimator v5_5 = new float[2];
+                            v5_5 = {1065353216, 0};
+                            android.animation.ValueAnimator v5_7 = android.animation.ValueAnimator.ofFloat(v5_5);
+                            this.o = v5_7;
+                            v5_7.setDuration(400);
+                            this.o.addUpdateListener(new com.mycompany.app.video.VideoSubLayout$1(this));
+                            this.o.addListener(new com.mycompany.app.video.VideoSubLayout$2(this));
+                            this.o.start();
+                        }
+                    } else {
+                        this.l.setText(0);
+                        this.m.setText(0);
+                        this.n.setText(0);
+                    }
+                    return;
+                }
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public void setTextLine(int p3)
+    {
+        String v0_0 = this.m;
+        if (v0_0 != null) {
+            if ((p3 > 0) && (v0_0.getVisibility() != 0)) {
+                String v0_7 = this.n.getText();
+                if (!android.text.TextUtils.isEmpty(v0_7)) {
+                    this.m.setText(v0_7.toString());
+                } else {
+                    this.m.setText(0);
+                }
+            }
+            int v3_1;
+            this.m.setOutlineWidth(p3);
+            if (p3 <= 0) {
+                v3_1 = 8;
+            } else {
+                v3_1 = 0;
+            }
+            this.m.setVisibility(v3_1);
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public void setTextSize(float p2)
+    {
+        if (this.n != null) {
+            this.l.setTextSize(p2);
+            this.m.setTextSize(p2);
+            this.n.setTextSize(p2);
+            this.e();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public void setVisibility(int p3)
+    {
+        int v0_0 = this.o;
+        if (v0_0 != 0) {
+            v0_0.cancel();
+            this.o = 0;
+            if (this.n != null) {
+                this.l.setText(0);
+                this.m.setText(0);
+                this.n.setText(0);
+            }
+        }
+        this.setAlpha(1065353216);
+        super.setVisibility(p3);
+        if (this.n != null) {
+            if (p3 == 8) {
+                this.l.setText(0);
+                this.m.setText(0);
+                this.n.setText(0);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public void setWindow(boolean p1)
+    {
+        this.u = p1;
+        return;
+    }
+}

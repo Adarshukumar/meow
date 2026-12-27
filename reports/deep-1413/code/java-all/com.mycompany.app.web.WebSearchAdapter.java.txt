@@ -1,0 +1,510 @@
+package com.mycompany.app.web;
+public class WebSearchAdapter extends android.widget.ArrayAdapter {
+    public static final synthetic int E;
+    public android.os.Handler A;
+    public java.util.concurrent.ExecutorService B;
+    public int C;
+    public final android.widget.Filter D;
+    public android.content.Context c;
+    public com.mycompany.app.web.WebSearchAdapter$WebSearchListener j;
+    public final boolean k;
+    public java.util.List l;
+    public java.util.List m;
+    public java.util.List n;
+    public java.util.List o;
+    public final boolean p;
+    public String q;
+    public String r;
+    public java.util.ArrayList s;
+    public com.mycompany.app.main.MainListLoader t;
+    public java.net.HttpURLConnection u;
+    public final boolean v;
+    public boolean w;
+    public int x;
+    public boolean y;
+    public boolean z;
+
+    public WebSearchAdapter(android.content.Context p1, int p2, java.util.ArrayList p3, java.util.ArrayList p4, java.util.ArrayList p5, java.util.ArrayList p6, boolean p7, boolean p8, boolean p9, com.mycompany.app.web.WebSearchAdapter$WebSearchListener p10)
+    {
+        super(p1, p2, p4);
+        super.D = new com.mycompany.app.web.WebSearchAdapter$7(super);
+        super.c = p1;
+        super.j = p10;
+        super.k = p9;
+        super.l = p3;
+        super.m = p4;
+        super.n = p5;
+        super.o = p6;
+        super.v = p7;
+        super.w = p8;
+        super.x = -1;
+        super.p = com.mycompany.app.main.MainUtil.r5();
+        super.s = new java.util.ArrayList();
+        if (com.mycompany.app.pref.PrefWeb.O != 1) {
+            com.mycompany.app.main.MainListLoader v1_7 = new StringBuilder("https://suggestqueries.google.com/complete/search?client=chrome&hl=");
+            v1_7.append(com.mycompany.app.main.MainUtil.X1());
+            v1_7.append("&q=");
+            super.q = v1_7.toString();
+        } else {
+            super.q = "https://duckduckgo.com/ac/?q=";
+        }
+        super.t = new com.mycompany.app.main.MainListLoader(super.c, 0, new com.mycompany.app.web.WebSearchAdapter$1());
+        return;
+    }
+
+    public static void a(com.mycompany.app.web.WebSearchAdapter p7, java.util.List p8, java.util.ArrayList p9, String p10, int p11)
+    {
+        p7.getClass();
+        java.util.ArrayList v0_1 = new java.util.ArrayList();
+        com.mycompany.app.web.WebSearchAdapter$SearchItem v8_1 = p8.iterator();
+        int v2 = 0;
+        while (v8_1.hasNext()) {
+            int v3_1 = ((com.mycompany.app.web.WebSearchAdapter$SearchItem) v8_1.next());
+            if (!android.text.TextUtils.isEmpty(v3_1.e)) {
+                if (!android.text.TextUtils.isEmpty(v3_1.f)) {
+                    int v5_0 = java.util.Locale.US;
+                    v3_1.h = v3_1.f.toLowerCase(v5_0);
+                    int v4_7 = v3_1.e.toLowerCase(v5_0);
+                    int v5_2 = v3_1.h.indexOf(p10);
+                    int v4_8 = v4_7.indexOf(p10, v3_1.j);
+                    if (v4_8 != -1) {
+                        if (v5_2 != -1) {
+                            v3_1.c = Math.min(v5_2, v4_8);
+                        } else {
+                            v3_1.c = v4_8;
+                        }
+                    } else {
+                        v3_1.c = v5_2;
+                    }
+                    if (v3_1.c != -1) {
+                        v0_1.add(v3_1);
+                        v2++;
+                        if (v2 > 9) {
+                            break;
+                        }
+                    }
+                } else {
+                }
+            }
+        }
+        if (!v0_1.isEmpty()) {
+            com.mycompany.app.main.MainUtil.m(v0_1, new com.mycompany.app.web.WebSearchAdapter$SortSearch(p7.w));
+            com.mycompany.app.web.WebSearchAdapter$SearchItem v8_6 = new com.mycompany.app.web.WebSearchAdapter$SearchItem();
+            v8_6.b = 1;
+            v8_6.f = p7.c.getString(p11);
+            if (!p7.w) {
+                v0_1.add(0, v8_6);
+            } else {
+                v0_1.add(v8_6);
+            }
+            if (!p7.w) {
+                p9.addAll(v0_1);
+                return;
+            } else {
+                p9.addAll(0, v0_1);
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final com.mycompany.app.web.WebSearchAdapter$SearchItem b(int p2)
+    {
+        java.util.ArrayList v0_0 = this.s;
+        if ((v0_0 != null) && ((p2 >= null) && (p2 < v0_0.size()))) {
+            return ((com.mycompany.app.web.WebSearchAdapter$SearchItem) this.s.get(p2));
+        } else {
+            return 0;
+        }
+    }
+
+    public final void d()
+    {
+        this.C = this.getCount();
+        this.f(0);
+        android.os.Handler v0_3 = this.t;
+        if (v0_3 != null) {
+            v0_3.e();
+            this.t = 0;
+        }
+        this.c = 0;
+        this.j = 0;
+        this.l = 0;
+        this.m = 0;
+        this.n = 0;
+        this.o = 0;
+        this.q = 0;
+        this.r = 0;
+        this.s = 0;
+        com.mycompany.app.main.MainUtil.n6(this.A);
+        this.A = 0;
+        this.B = 0;
+        return;
+    }
+
+    public final void e(android.view.View p5, int p6)
+    {
+        int v0_1;
+        int v6_2;
+        if (!this.w) {
+            int v6_1;
+            if (p6 != ((this.getCount() - 1) - this.x)) {
+                v6_1 = 0;
+            } else {
+                v6_1 = 1;
+            }
+            v0_1 = v6_1;
+            v6_2 = 0;
+        } else {
+            if (p6 != this.x) {
+                v6_2 = 0;
+            } else {
+                v6_2 = 1;
+            }
+            v0_1 = 0;
+        }
+        if ((v6_2 != 0) || (v0_1 != 0)) {
+            p5.setOutlineProvider(new com.mycompany.app.web.WebSearchAdapter$6(v6_2, v0_1));
+            p5.setClipToOutline(1);
+            return;
+        } else {
+            p5.setClipToOutline(0);
+            return;
+        }
+    }
+
+    public final void f(boolean p2)
+    {
+        if (p2 == null) {
+            Exception v2_4 = this.u;
+            this.u = 0;
+            if (v2_4 != null) {
+                com.mycompany.app.web.WebSearchAdapter$8 v0_2 = new com.mycompany.app.web.WebSearchAdapter$8(v2_4);
+                Exception v2_1 = this.B;
+                if (v2_1 != null) {
+                    try {
+                        v2_1.execute(v0_2);
+                    } catch (Exception v2_2) {
+                        v2_2.printStackTrace();
+                    }
+                } else {
+                    v2_1 = com.mycompany.app.main.MainApp.j(this.c);
+                    if (v2_1 != null) {
+                        this.B = v2_1;
+                    }
+                }
+                return;
+            } else {
+                return;
+            }
+        } else {
+            Exception v2_3 = this.u;
+            if (v2_3 != null) {
+                v2_3.disconnect();
+                this.u = 0;
+            }
+            return;
+        }
+    }
+
+    public final int getCount()
+    {
+        int v0_0 = this.C;
+        if (v0_0 == 0) {
+            int v0_1 = this.s;
+            if (v0_1 != 0) {
+                return v0_1.size();
+            } else {
+                return 0;
+            }
+        } else {
+            return v0_0;
+        }
+    }
+
+    public final android.widget.Filter getFilter()
+    {
+        return this.D;
+    }
+
+    public final bridge synthetic Object getItem(int p1)
+    {
+        return this.b(p1);
+    }
+
+    public final long getItemId(int p3)
+    {
+        return 0;
+    }
+
+    public final android.view.View getView(int p17, android.view.View p18, android.view.ViewGroup p19)
+    {
+        android.view.View v8_1;
+        int v9_1;
+        com.mycompany.app.main.MainListLoader v3_7 = this.v;
+        if (p18 != null) {
+            v9_1 = ((com.mycompany.app.web.WebSearchAdapter$SearchHolder) p18.getTag());
+            v8_1 = p18;
+        } else {
+            v8_1 = com.mycompany.app.main.MainApp.o(this.c).inflate(com.mycompany.app.soulbrowser.R$layout.web_search_item, p19, 0);
+            v9_1 = new com.mycompany.app.web.WebSearchAdapter$SearchHolder();
+            v9_1.a = ((com.mycompany.app.view.MyRoundImage) v8_1.findViewById(com.mycompany.app.soulbrowser.R$id.item_icon));
+            v9_1.b = ((android.widget.LinearLayout) v8_1.findViewById(com.mycompany.app.soulbrowser.R$id.text_frame));
+            v9_1.c = ((android.widget.TextView) v8_1.findViewById(com.mycompany.app.soulbrowser.R$id.item_name));
+            v9_1.d = ((android.widget.TextView) v8_1.findViewById(com.mycompany.app.soulbrowser.R$id.item_info));
+            v9_1.e = ((android.widget.FrameLayout) v8_1.findViewById(com.mycompany.app.soulbrowser.R$id.item_frame));
+            v9_1.f = ((com.mycompany.app.view.MyButtonImage) v8_1.findViewById(com.mycompany.app.soulbrowser.R$id.item_delete));
+            v9_1.g = ((com.mycompany.app.view.MyButtonImage) v8_1.findViewById(com.mycompany.app.soulbrowser.R$id.item_copy));
+            v9_1.h = ((com.mycompany.app.view.MyButtonImage) v8_1.findViewById(com.mycompany.app.soulbrowser.R$id.item_edit));
+            v9_1.i = ((com.mycompany.app.view.MyRoundBack) v8_1.findViewById(com.mycompany.app.soulbrowser.R$id.title_back));
+            v9_1.j = ((android.widget.TextView) v8_1.findViewById(com.mycompany.app.soulbrowser.R$id.title_text));
+            if (!com.mycompany.app.main.MainUtil.N4(v3_7)) {
+                v9_1.c.setTextColor(-16777216);
+                v9_1.d.setTextColor(-10395295);
+            } else {
+                v9_1.c.setTextColor(-6184543);
+                v9_1.d.setTextColor(-6184543);
+            }
+            v8_1.setTag(v9_1);
+        }
+        if (v9_1 != 0) {
+            v9_1.k = p17;
+            com.mycompany.app.web.WebSearchAdapter$SearchItem v10_35 = this.b(p17);
+            if (v10_35 != null) {
+                boolean v12 = this.k;
+                if (v10_35.b != 3) {
+                    boolean v11_1 = com.mycompany.app.main.MainUtil.N4(v3_7);
+                    if (v10_35.b != 1) {
+                        com.mycompany.app.view.MyRoundImage v5_0 = -1;
+                        v9_1.a.setDarkColor(v11_1);
+                        v9_1.a.setVisibility(0);
+                        v9_1.b.setVisibility(0);
+                        v9_1.i.setVisibility(8);
+                        v9_1.j.setVisibility(8);
+                        if (v10_35.b != 2) {
+                            int v14_0;
+                            v9_1.e.setVisibility(0);
+                            String v6_9 = (android.text.TextUtils.isEmpty(this.r) ^ 1);
+                            if (v6_9 == null) {
+                                v9_1.c.setText(v10_35.f);
+                                v5_0 = 0;
+                                v14_0 = 0;
+                            } else {
+                                long v13_3;
+                                if (android.text.TextUtils.isEmpty(v10_35.i)) {
+                                    v13_3 = this.r;
+                                } else {
+                                    v13_3 = v10_35.i;
+                                }
+                                v14_0 = v13_3;
+                                if (!v11_1) {
+                                    v5_0 = -14784824;
+                                }
+                                v9_1.c.setText(com.mycompany.app.main.MainUtil.T5(v10_35.f, v5_0, 0, v14_0), android.widget.TextView$BufferType.SPANNABLE);
+                            }
+                            com.mycompany.app.main.MainItem$ChildItem v7_4 = (android.text.TextUtils.isEmpty(v10_35.e) ^ 1);
+                            if (v7_4 == null) {
+                                v9_1.d.setVisibility(8);
+                            } else {
+                                if (v6_9 == null) {
+                                    v9_1.d.setText(v10_35.e);
+                                } else {
+                                    v9_1.d.setText(com.mycompany.app.main.MainUtil.T5(v10_35.e, v5_0, v10_35.j, v14_0), android.widget.TextView$BufferType.SPANNABLE);
+                                }
+                                v9_1.d.setVisibility(0);
+                            }
+                            if (v10_35.a != 37) {
+                                v9_1.f.setVisibility(8);
+                            } else {
+                                if (!v11_1) {
+                                    v9_1.f.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_close_black_18);
+                                    v9_1.f.setBgPreColor(-2039584);
+                                } else {
+                                    v9_1.f.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_close_dark_18);
+                                    v9_1.f.setBgPreColor(-12632257);
+                                }
+                                v9_1.f.setVisibility(0);
+                                v9_1.f.setOnClickListener(new com.mycompany.app.web.WebSearchAdapter$3(this, v10_35));
+                            }
+                            if (!v11_1) {
+                                if (v7_4 == null) {
+                                    v9_1.g.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_content_copy_black_20);
+                                } else {
+                                    v9_1.g.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_link_black_20);
+                                }
+                                v9_1.g.setBgPreColor(-2039584);
+                            } else {
+                                if (v7_4 == null) {
+                                    v9_1.g.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_content_copy_dark_20);
+                                } else {
+                                    v9_1.g.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_link_dark_20);
+                                }
+                                v9_1.g.setBgPreColor(-12632257);
+                            }
+                            v9_1.g.setOnClickListener(new com.mycompany.app.web.WebSearchAdapter$4(this, v10_35));
+                            if (!this.w) {
+                                if (!v11_1) {
+                                    v9_1.h.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_north_west_black_20);
+                                    v9_1.h.setBgPreColor(-2039584);
+                                } else {
+                                    v9_1.h.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_north_west_dark_20);
+                                    v9_1.h.setBgPreColor(-12632257);
+                                }
+                            } else {
+                                if (!v11_1) {
+                                    v9_1.h.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_south_west_black_20);
+                                    v9_1.h.setBgPreColor(-2039584);
+                                } else {
+                                    v9_1.h.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_south_west_dark_20);
+                                    v9_1.h.setBgPreColor(-12632257);
+                                }
+                            }
+                            v9_1.h.setOnClickListener(new com.mycompany.app.web.WebSearchAdapter$5(this, v10_35));
+                            com.mycompany.app.view.MyRoundImage v5_31 = v9_1.a;
+                            if ((v5_31 != null) && (this.t != null)) {
+                                com.mycompany.app.main.MainListLoader v3_0 = com.mycompany.app.main.MainUtil.N4(v3_7);
+                                com.mycompany.app.main.MainItem$ChildItem v7_18 = v10_35.a;
+                                if (v7_18 != 37) {
+                                    if (v7_18 != null) {
+                                        if (!android.text.TextUtils.isEmpty(v10_35.e)) {
+                                            String v6_17 = v10_35.a;
+                                            if (v6_17 == 32) {
+                                                com.mycompany.app.main.MainItem$ChildItem v7_20 = v10_35.g;
+                                                if ((v7_20 != null) && (v7_20 != -460552)) {
+                                                    if (v3_0 == null) {
+                                                        v5_31.A(v7_20, com.mycompany.app.soulbrowser.R$drawable.outline_public_black_24, v10_35.f);
+                                                    } else {
+                                                        v5_31.A(v7_20, com.mycompany.app.soulbrowser.R$drawable.outline_public_dark_24, v10_35.f);
+                                                    }
+                                                    if ((android.os.Build$VERSION.SDK_INT >= 29) && (p19 != null)) {
+                                                        if (!v11_1) {
+                                                            if (this.y) {
+                                                                this.y = 0;
+                                                                com.google.android.gms.internal.ads.f.r(p19);
+                                                            }
+                                                        } else {
+                                                            if (!this.y) {
+                                                                this.y = 1;
+                                                                com.google.android.gms.internal.ads.f.s(p19, new android.graphics.drawable.ColorDrawable(-9474193));
+                                                            }
+                                                        }
+                                                    }
+                                                    if (!v11_1) {
+                                                        v8_1.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_list_back);
+                                                    } else {
+                                                        v8_1.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_list_back_dark);
+                                                    }
+                                                    if (!v12) {
+                                                        ((com.mycompany.app.view.MyBrightRelative) v8_1).setFilterColor(com.mycompany.app.main.MainUtil.i1());
+                                                        this.e(v8_1, p17);
+                                                    }
+                                                    return v8_1;
+                                                }
+                                            }
+                                            com.mycompany.app.main.MainItem$ChildItem v7_22 = new com.mycompany.app.main.MainItem$ChildItem();
+                                            v7_22.a = v6_17;
+                                            v7_22.c = 11;
+                                            String v6_19 = v10_35.e;
+                                            v7_22.g = v6_19;
+                                            v7_22.h = v10_35.f;
+                                            v7_22.x = v6_19;
+                                            v7_22.w = v10_35.d;
+                                            v7_22.H = p17;
+                                            String v6_20 = com.mycompany.app.main.MainListLoader.b(v7_22);
+                                            if (!com.mycompany.app.main.MainUtil.I5(v6_20)) {
+                                                if (v3_0 == null) {
+                                                    v5_31.A(0, com.mycompany.app.soulbrowser.R$drawable.outline_public_black_24, v10_35.f);
+                                                } else {
+                                                    v5_31.A(0, com.mycompany.app.soulbrowser.R$drawable.outline_public_dark_24, v10_35.f);
+                                                }
+                                                this.t.d(v8_1, v7_22);
+                                            } else {
+                                                v5_31.setImageBitmap(v6_20);
+                                            }
+                                        } else {
+                                            if (v3_0 == null) {
+                                                v5_31.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_public_black_24);
+                                            } else {
+                                                v5_31.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_public_dark_24);
+                                            }
+                                        }
+                                    } else {
+                                        if (v3_0 == null) {
+                                            v5_31.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_search_black_24);
+                                        } else {
+                                            v5_31.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_search_dark_24);
+                                        }
+                                    }
+                                } else {
+                                    if (v3_0 == null) {
+                                        v5_31.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_history_black_24);
+                                    } else {
+                                        v5_31.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_history_dark_24);
+                                    }
+                                }
+                            }
+                        } else {
+                            v9_1.e.setVisibility(8);
+                            if (!v11_1) {
+                                v9_1.a.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_find_in_page_black_24);
+                            } else {
+                                v9_1.a.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_find_in_page_dark_24);
+                            }
+                            v9_1.c.setText(com.mycompany.app.soulbrowser.R$string.find_word);
+                            v9_1.d.setVisibility(8);
+                        }
+                    } else {
+                        v9_1.a.setVisibility(8);
+                        v9_1.b.setVisibility(8);
+                        v9_1.e.setVisibility(8);
+                        v9_1.i.setVisibility(0);
+                        v9_1.j.setVisibility(0);
+                        v9_1.i.setOnClickListener(new com.mycompany.app.web.WebSearchAdapter$2());
+                        com.mycompany.app.view.MyBrightRelative v2_13 = ((com.mycompany.app.main.MainApp.x1 * 3) + com.mycompany.app.main.MainApp.y1);
+                        if (!this.w) {
+                            if (v9_1.j.getPaddingTop() != v2_13) {
+                                v9_1.j.setPadding(0, v2_13, 0, 0);
+                            }
+                        } else {
+                            if (v9_1.j.getPaddingBottom() != v2_13) {
+                                v9_1.j.setPadding(0, 0, 0, v2_13);
+                            }
+                        }
+                        v9_1.j.setText(v10_35.f);
+                        if (!v11_1) {
+                            v9_1.i.a(-1, this.w);
+                            v9_1.j.setTextColor(-10395295);
+                            v8_1.setBackgroundColor(-460552);
+                        } else {
+                            v9_1.i.a(-14606047, this.w);
+                            v9_1.j.setTextColor(-6184543);
+                            v8_1.setBackgroundColor(-16777216);
+                        }
+                        if (!v12) {
+                            ((com.mycompany.app.view.MyBrightRelative) v8_1).setFilterColor(com.mycompany.app.main.MainUtil.i1());
+                            this.e(v8_1, p17);
+                        }
+                        return v8_1;
+                    }
+                } else {
+                    v9_1.a.setVisibility(8);
+                    v9_1.b.setVisibility(8);
+                    v9_1.e.setVisibility(8);
+                    v9_1.i.setVisibility(8);
+                    v9_1.j.setVisibility(8);
+                    v8_1.setBackground(0);
+                    if (!v12) {
+                        ((com.mycompany.app.view.MyBrightRelative) v8_1).setFilterColor(0);
+                        this.e(v8_1, p17);
+                    }
+                    return v8_1;
+                }
+            } else {
+                return v8_1;
+            }
+        } else {
+            return v8_1;
+        }
+    }
+}

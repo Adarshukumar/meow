@@ -1,0 +1,312 @@
+package com.mycompany.app.main;
+public class MainDownAdapter extends androidx.recyclerview.widget.RecyclerView$Adapter {
+    public com.mycompany.app.main.MainActivity c;
+    public java.util.List d;
+    public final int e;
+    public String f;
+    public com.mycompany.app.main.MainDownAdapter$MainDownListener g;
+    public com.bumptech.glide.RequestManager h;
+    public android.os.Handler i;
+    public int j;
+
+    public MainDownAdapter(com.mycompany.app.main.MainActivity p1, java.util.List p2, int p3, String p4, com.mycompany.app.main.MainDownAdapter$MainDownListener p5)
+    {
+        this.c = p1;
+        this.d = p2;
+        this.e = p3;
+        this.f = p4;
+        this.g = p5;
+        return;
+    }
+
+    public static int s(com.mycompany.app.main.MainDownAdapter p2, android.view.View p3)
+    {
+        p2.getClass();
+        int v0_0 = 0;
+        if (p3 != 0) {
+            int v3_2 = p3.getTag();
+            if ((v3_2 != 0) && ((v3_2 instanceof com.mycompany.app.main.MainDownAdapter$DownHolder))) {
+                v0_0 = ((com.mycompany.app.main.MainDownAdapter$DownHolder) v3_2);
+            }
+        }
+        int v0_1;
+        int v3_1 = -1;
+        if ((v0_0 != 0) && (v0_0.a != null)) {
+            v0_1 = v0_0.c();
+        } else {
+            v0_1 = -1;
+        }
+        com.mycompany.app.main.MainDownAdapter$DownListItem v2_1 = p2.t(v0_1);
+        if (v2_1 != null) {
+            v3_1 = v2_1.a;
+        }
+        return v3_1;
+    }
+
+    public final int b()
+    {
+        int v0_0 = this.j;
+        if (v0_0 == 0) {
+            int v0_1 = this.d;
+            if (v0_1 != 0) {
+                return v0_1.size();
+            } else {
+                return 0;
+            }
+        } else {
+            return v0_0;
+        }
+    }
+
+    public final long c(int p3)
+    {
+        int v3_1 = this.t(p3);
+        if (v3_1 != 0) {
+            return ((long) v3_1.a);
+        } else {
+            return -1;
+        }
+    }
+
+    public final int d(int p1)
+    {
+        int v1_1 = this.t(p1);
+        if (v1_1 != 0) {
+            return v1_1.l;
+        } else {
+            return 0;
+        }
+    }
+
+    public final void l(androidx.recyclerview.widget.RecyclerView$ViewHolder p18, int p19)
+    {
+        if (((com.mycompany.app.main.MainDownAdapter$DownHolder) p18).a != null) {
+            com.mycompany.app.main.MainDownAdapter$DownListItem v3_1 = this.t(p19);
+            if (v3_1 != null) {
+                if ((p19 == 0) || (v3_1.l == 1)) {
+                    StringBuilder v6_2 = 0;
+                } else {
+                    v6_2 = 1;
+                }
+                com.mycompany.app.view.MyLineRelative v7 = ((com.mycompany.app.main.MainDownAdapter$DownHolder) p18).t;
+                v7.setDrawLine(v6_2);
+                v7.setTag(((com.mycompany.app.main.MainDownAdapter$DownHolder) p18));
+                v7.setOnClickListener(new com.mycompany.app.main.MainDownAdapter$1(this));
+                StringBuilder v6_5 = ((com.mycompany.app.main.MainDownAdapter$DownHolder) p18).u;
+                v6_5.setTag(((com.mycompany.app.main.MainDownAdapter$DownHolder) p18));
+                android.widget.TextView v9_2 = ((com.mycompany.app.main.MainDownAdapter$DownHolder) p18).w;
+                android.widget.ImageView v10_1 = ((com.mycompany.app.main.MainDownAdapter$DownHolder) p18).v;
+                if (android.text.TextUtils.isEmpty(v3_1.g)) {
+                    String v8_13 = v3_1.f;
+                    if (v8_13 != 1) {
+                        if (v8_13 != 2) {
+                            StringBuilder v6_7;
+                            v6_5.o(-460552, 0);
+                            if (!com.mycompany.app.main.MainApp.B1) {
+                                v6_7 = -16777216;
+                            } else {
+                                v6_7 = -328966;
+                            }
+                            v9_2.setTextColor(v6_7);
+                            StringBuilder v6_9 = new StringBuilder("");
+                            v6_9.append((p19 + 1));
+                            v9_2.setText(v6_9.toString());
+                            v9_2.setVisibility(0);
+                        } else {
+                            v6_5.setCircleRadius(((float) (com.mycompany.app.main.MainApp.y1 * 3)));
+                            v6_5.o(-6381922, com.mycompany.app.soulbrowser.R$drawable.outline_priority_high_white_20);
+                            v9_2.setVisibility(8);
+                        }
+                    } else {
+                        v6_5.setCircleRadius(((float) (com.mycompany.app.main.MainApp.y1 * 3)));
+                        v6_5.o(-6381922, com.mycompany.app.soulbrowser.R$drawable.outline_done_white_20);
+                        v9_2.setVisibility(8);
+                    }
+                    v10_1.setVisibility(8);
+                } else {
+                    v6_5.o(-460552, com.mycompany.app.soulbrowser.R$drawable.outline_image_black_24);
+                    int v1_34 = v3_1.g;
+                    String v8_15 = this.h;
+                    if (v8_15 == null) {
+                        String v8_16 = this.c;
+                        if (v8_16 != null) {
+                            v8_16.b0(new com.mycompany.app.main.MainDownAdapter$4(this, v1_34, v6_5));
+                        }
+                    } else {
+                        ((com.bumptech.glide.RequestBuilder) v8_15.t(com.mycompany.app.main.MainUtil.t1(this.c, v1_34, this.f)).e(com.bumptech.glide.load.engine.DiskCacheStrategy.a)).H(v6_5);
+                    }
+                    int v1_39 = v3_1.f;
+                    if (v1_39 != 1) {
+                        if (v1_39 != 2) {
+                            v10_1.setVisibility(8);
+                        } else {
+                            v10_1.t(com.mycompany.app.soulbrowser.R$drawable.outline_priority_high_white_20);
+                            v10_1.setVisibility(0);
+                        }
+                    } else {
+                        v10_1.t(com.mycompany.app.soulbrowser.R$drawable.outline_done_white_20);
+                        v10_1.setVisibility(0);
+                    }
+                    v9_2.setVisibility(8);
+                }
+                StringBuilder v6_0 = ((com.mycompany.app.main.MainDownAdapter$DownHolder) p18).x;
+                v6_0.setText(v3_1.c);
+                int v1_2 = v3_1.d;
+                String v8_1 = "HDSD".equals(v1_2);
+                android.widget.ImageView v10_0 = ((com.mycompany.app.main.MainDownAdapter$DownHolder) p18).y;
+                if (!v3_1.i) {
+                    v10_0.setVisibility(8);
+                } else {
+                    v10_0.setVisibility(0);
+                }
+                android.widget.TextView v9_1 = ((com.mycompany.app.main.MainDownAdapter$DownHolder) p18).z;
+                if (v8_1 == null) {
+                    String v11_0 = v3_1.e;
+                    if (android.text.TextUtils.isEmpty(v11_0)) {
+                        if (android.text.TextUtils.isEmpty(v1_2)) {
+                            v9_1.setVisibility(8);
+                        } else {
+                            if (!v1_2.endsWith("M3U8")) {
+                                v9_1.setText(v1_2);
+                            } else {
+                                v9_1.setText("MP4");
+                            }
+                            v9_1.setVisibility(0);
+                        }
+                    } else {
+                        v9_1.setText(v11_0);
+                        v9_1.setVisibility(0);
+                    }
+                } else {
+                    v9_1.setVisibility(8);
+                }
+                int v13_1;
+                String v11_5 = ((com.mycompany.app.main.MainDownAdapter$DownHolder) p18).A;
+                if (v8_1 == null) {
+                    v11_5.setVisibility(0);
+                    v13_1 = 1;
+                } else {
+                    v11_5.setVisibility(8);
+                    v13_1 = 0;
+                }
+                int v16;
+                com.mycompany.app.view.MyButtonImage v4_0 = ((com.mycompany.app.main.MainDownAdapter$DownHolder) p18).B;
+                if (v8_1 == null) {
+                    if ((!v3_1.h) && (this.e != 2)) {
+                        if (!android.text.TextUtils.isEmpty(v1_2)) {
+                            int v1_3 = com.mycompany.app.main.MainUtil.l2(v1_2);
+                            if (!android.text.TextUtils.isEmpty(v1_3)) {
+                                if ((!v1_3.startsWith("image")) && ((!v1_3.startsWith("video")) && (!v1_3.startsWith("audio")))) {
+                                    v4_0.setVisibility(8);
+                                    v16 = 0;
+                                    if (v13_1 != 0) {
+                                        v11_5.setTag(((com.mycompany.app.main.MainDownAdapter$DownHolder) p18));
+                                        v11_5.setOnClickListener(new com.mycompany.app.main.MainDownAdapter$2(this));
+                                    }
+                                    if (v16 != 0) {
+                                        v4_0.setTag(((com.mycompany.app.main.MainDownAdapter$DownHolder) p18));
+                                        v4_0.setOnClickListener(new com.mycompany.app.main.MainDownAdapter$3(this));
+                                    }
+                                    if (!com.mycompany.app.main.MainApp.B1) {
+                                        v7.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_list_back);
+                                        v6_0.setTextColor(-16777216);
+                                        v9_1.setTextColor(-10395295);
+                                        if (v3_1.i) {
+                                            v10_0.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_volume_mute_2_black_24);
+                                        }
+                                        if (v13_1 != 0) {
+                                            v11_5.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_info_black_24);
+                                        }
+                                        if (v16 != 0) {
+                                            v4_0.setImageResource(com.mycompany.app.soulbrowser.R$drawable.baseline_play_arrow_black_24);
+                                        }
+                                    } else {
+                                        v7.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_list_back_dark);
+                                        v6_0.setTextColor(-328966);
+                                        v9_1.setTextColor(-6184543);
+                                        if (v3_1.i) {
+                                            v10_0.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_volume_mute_2_dark_24);
+                                        }
+                                        if (v13_1 != 0) {
+                                            v11_5.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_info_dark_24);
+                                        }
+                                        if (v16 != 0) {
+                                            v4_0.setImageResource(com.mycompany.app.soulbrowser.R$drawable.baseline_play_arrow_dark_24);
+                                        }
+                                    }
+                                    return;
+                                } else {
+                                    v4_0.setVisibility(0);
+                                }
+                            } else {
+                                v4_0.setVisibility(8);
+                            }
+                        } else {
+                            v4_0.setVisibility(8);
+                        }
+                    } else {
+                        v4_0.setVisibility(0);
+                    }
+                    v16 = 1;
+                } else {
+                    v4_0.setVisibility(8);
+                }
+            }
+        }
+        return;
+    }
+
+    public final androidx.recyclerview.widget.RecyclerView$ViewHolder m(androidx.recyclerview.widget.RecyclerView p6, int p7)
+    {
+        com.mycompany.app.main.MainDownAdapter$6 v6_5 = com.mycompany.app.main.MainApp.o(p6.getContext()).inflate(com.mycompany.app.soulbrowser.R$layout.down_list_item, p6, 0);
+        com.mycompany.app.main.MainDownAdapter$DownHolder v0_3 = new com.mycompany.app.main.MainDownAdapter$DownHolder(v6_5);
+        com.mycompany.app.view.MyLineRelative v1_2 = ((com.mycompany.app.view.MyLineRelative) v6_5.findViewById(com.mycompany.app.soulbrowser.R$id.body_frame));
+        v0_3.t = v1_2;
+        v0_3.u = ((com.mycompany.app.view.MyRoundImage) v6_5.findViewById(com.mycompany.app.soulbrowser.R$id.item_icon));
+        v0_3.v = ((com.mycompany.app.view.MyRoundImage) v6_5.findViewById(com.mycompany.app.soulbrowser.R$id.item_mark));
+        v0_3.w = ((android.widget.TextView) v6_5.findViewById(com.mycompany.app.soulbrowser.R$id.item_number));
+        v0_3.x = ((android.widget.TextView) v6_5.findViewById(com.mycompany.app.soulbrowser.R$id.item_name));
+        v0_3.y = ((android.widget.ImageView) v6_5.findViewById(com.mycompany.app.soulbrowser.R$id.item_mute));
+        v0_3.z = ((android.widget.TextView) v6_5.findViewById(com.mycompany.app.soulbrowser.R$id.item_info));
+        v0_3.A = ((com.mycompany.app.view.MyButtonImage) v6_5.findViewById(com.mycompany.app.soulbrowser.R$id.item_copy));
+        v0_3.B = ((com.mycompany.app.view.MyButtonImage) v6_5.findViewById(com.mycompany.app.soulbrowser.R$id.item_play));
+        if (p7 != 1) {
+            if (p7 == 2) {
+                v6_5.setPadding(0, 0, 0, com.mycompany.app.main.MainApp.w1);
+                if (v1_2 != null) {
+                    v1_2.setOutlineProvider(new com.mycompany.app.main.MainDownAdapter$6());
+                    v1_2.setClipToOutline(1);
+                }
+            }
+        } else {
+            if (v1_2 != null) {
+                v1_2.setOutlineProvider(new com.mycompany.app.main.MainDownAdapter$5());
+                v1_2.setClipToOutline(1);
+            }
+        }
+        return v0_3;
+    }
+
+    public final com.mycompany.app.main.MainDownAdapter$DownListItem t(int p2)
+    {
+        java.util.List v0_0 = this.d;
+        if ((v0_0 != null) && ((p2 >= null) && (p2 < v0_0.size()))) {
+            return ((com.mycompany.app.main.MainDownAdapter$DownListItem) this.d.get(p2));
+        } else {
+            return 0;
+        }
+    }
+
+    public final void u()
+    {
+        this.j = this.b();
+        this.c = 0;
+        this.d = 0;
+        this.f = 0;
+        this.g = 0;
+        this.h = 0;
+        com.mycompany.app.main.MainUtil.n6(this.i);
+        this.i = 0;
+        return;
+    }
+}

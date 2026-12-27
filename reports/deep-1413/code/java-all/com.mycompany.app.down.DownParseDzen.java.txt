@@ -1,0 +1,382 @@
+package com.mycompany.app.down;
+public class DownParseDzen {
+
+    public static java.util.ArrayList a(String p18)
+    {
+        java.util.Iterator v0_0 = com.mycompany.app.main.MainUtil.J0(p18);
+        String v2_6 = 0;
+        if (!android.text.TextUtils.isEmpty(v0_0)) {
+            try {
+                java.util.Iterator v0_2 = org.jsoup.Jsoup.connect(v0_0).parser(org.jsoup.parser.Parser.xmlParser()).get();
+            } catch (java.util.Iterator v0_5) {
+                v0_5.printStackTrace();
+                v0_2 = 0;
+            } catch (java.util.Iterator v0_4) {
+                v0_4.printStackTrace();
+            } catch (java.util.Iterator v0_3) {
+                v0_3.printStackTrace();
+            }
+            if (v0_2 != null) {
+                try {
+                    String v1_5;
+                    String v1_3 = v0_2.getElementsByTag("BaseURL");
+                } catch (java.util.Iterator v0_6) {
+                    String v1_4 = 0;
+                    v0_6.printStackTrace();
+                    return v1_4;
+                }
+                if ((v1_3 != null) && (v1_3.size() != 0)) {
+                    String v1_8 = ((org.jsoup.nodes.Element) v1_3.get(0));
+                    if (v1_8 != null) {
+                        String v1_9 = v1_8.text();
+                        if (!android.text.TextUtils.isEmpty(v1_9)) {
+                            int v3_12 = v0_2.select("[mimeType*=\'video\']");
+                            if ((v3_12 != 0) && (v3_12.size() != 0)) {
+                                java.util.ArrayList v4_2 = new java.util.ArrayList();
+                                int v3_5 = v3_12.iterator();
+                                while (v3_5.hasNext()) {
+                                    String v5_6 = ((org.jsoup.nodes.Element) v3_5.next());
+                                    if (v5_6 != null) {
+                                        String v5_7 = v5_6.children();
+                                        if (v5_7 != null) {
+                                            if (v5_7.size() != 0) {
+                                                String v5_8 = v5_7.iterator();
+                                                while (v5_8.hasNext()) {
+                                                    int v10_5 = ((org.jsoup.nodes.Element) v5_8.next());
+                                                    if (v10_5 != 0) {
+                                                        String v11_7 = v10_5.children();
+                                                        if (v11_7 != null) {
+                                                            if (v11_7.size() != 0) {
+                                                                String v12_3 = v10_5.attr("id");
+                                                                if (!android.text.TextUtils.isEmpty(v12_3)) {
+                                                                    boolean v13_6 = v10_5.attr("width");
+                                                                    if (!android.text.TextUtils.isEmpty(v13_6)) {
+                                                                        int v10_6 = v10_5.attr("height");
+                                                                        if (!android.text.TextUtils.isEmpty(v10_6)) {
+                                                                            String v11_8 = v11_7.iterator();
+                                                                            int v14_3 = v2_6;
+                                                                            String v15 = v14_3;
+                                                                            while (v11_8.hasNext()) {
+                                                                                com.mycompany.app.main.MainDownSvc$M3u8Item v16_3;
+                                                                                String v2_8 = ((org.jsoup.nodes.Element) v11_8.next());
+                                                                                if (v2_8 != null) {
+                                                                                    v16_3 = v3_5;
+                                                                                    int v3_6 = v2_8.attr("initialization");
+                                                                                    if (!android.text.TextUtils.isEmpty(v3_6)) {
+                                                                                        int v3_7 = v3_6.replace("$RepresentationID$", v12_3);
+                                                                                        if (!android.text.TextUtils.isEmpty(v3_7)) {
+                                                                                            String v2_9 = v2_8.attr("media");
+                                                                                            if (!android.text.TextUtils.isEmpty(v2_9)) {
+                                                                                                String v2_10 = v2_9.replace("$RepresentationID$", v12_3);
+                                                                                                if (!android.text.TextUtils.isEmpty(v2_10)) {
+                                                                                                    v15 = v2_10;
+                                                                                                    v14_3 = v3_7;
+                                                                                                }
+                                                                                            } else {
+                                                                                            }
+                                                                                        } else {
+                                                                                        }
+                                                                                    } else {
+                                                                                    }
+                                                                                } else {
+                                                                                    v16_3 = v3_5;
+                                                                                }
+                                                                                v3_5 = v16_3;
+                                                                            }
+                                                                            com.mycompany.app.main.MainDownSvc$M3u8Item v16_1 = v3_5;
+                                                                            if ((!android.text.TextUtils.isEmpty(v14_3)) && (!android.text.TextUtils.isEmpty(v15))) {
+                                                                                String v2_4 = new StringBuilder();
+                                                                                v2_4.append(v13_6);
+                                                                                v2_4.append("x");
+                                                                                v2_4.append(v10_6);
+                                                                                int v3_3 = com.mycompany.app.main.MainUtil.c6(v13_6);
+                                                                                int v10_7 = com.mycompany.app.main.MainUtil.c6(v10_6);
+                                                                                String v11_10 = new com.mycompany.app.main.MainDownSvc$M3u8Item();
+                                                                                v11_10.a = v1_9;
+                                                                                v11_10.g = v14_3;
+                                                                                v11_10.b = v15;
+                                                                                v11_10.d = v2_4.toString();
+                                                                                v11_10.e = (v3_3 * v10_7);
+                                                                                v4_2.add(v11_10);
+                                                                            }
+                                                                            v3_5 = v16_1;
+                                                                            v2_6 = 0;
+                                                                        } else {
+                                                                        }
+                                                                    } else {
+                                                                    }
+                                                                } else {
+                                                                }
+                                                            } else {
+                                                            }
+                                                        }
+                                                    } else {
+                                                    }
+                                                }
+                                            } else {
+                                            }
+                                        }
+                                    } else {
+                                    }
+                                }
+                                if (!v4_2.isEmpty()) {
+                                    com.mycompany.app.main.MainUtil.m(v4_2, new com.mycompany.app.down.DownParseList$SortM3u8());
+                                    java.util.Iterator v0_7 = v0_2.select("[mimeType*=\'audio\']");
+                                    if (v0_7 != null) {
+                                        if (v0_7.size() != 0) {
+                                            java.util.Iterator v0_9 = v0_7.iterator();
+                                            String v1_0 = 0;
+                                            String v2_0 = 0;
+                                            while (v0_9.hasNext()) {
+                                                int v3_18 = ((org.jsoup.nodes.Element) v0_9.next());
+                                                if (v3_18 != 0) {
+                                                    int v3_0 = v3_18.children();
+                                                    if (v3_0 != 0) {
+                                                        if (v3_0.size() != 0) {
+                                                            int v3_1 = v3_0.iterator();
+                                                            while (v3_1.hasNext()) {
+                                                                String v5_3 = ((org.jsoup.nodes.Element) v3_1.next());
+                                                                if (v5_3 != null) {
+                                                                    int v10_0 = v5_3.children();
+                                                                    if (v10_0 != 0) {
+                                                                        if (v10_0.size() != 0) {
+                                                                            String v5_4 = v5_3.attr("id");
+                                                                            if (!android.text.TextUtils.isEmpty(v5_4)) {
+                                                                                int v10_1 = v10_0.iterator();
+                                                                                while (v10_1.hasNext()) {
+                                                                                    String v11_4 = ((org.jsoup.nodes.Element) v10_1.next());
+                                                                                    if (v11_4 != null) {
+                                                                                        String v12_0 = v11_4.attr("initialization");
+                                                                                        if (!android.text.TextUtils.isEmpty(v12_0)) {
+                                                                                            String v12_1 = v12_0.replace("$RepresentationID$", v5_4);
+                                                                                            if (!android.text.TextUtils.isEmpty(v12_1)) {
+                                                                                                String v11_5 = v11_4.attr("media");
+                                                                                                if (!android.text.TextUtils.isEmpty(v11_5)) {
+                                                                                                    String v11_6 = v11_5.replace("$RepresentationID$", v5_4);
+                                                                                                    if (!android.text.TextUtils.isEmpty(v11_6)) {
+                                                                                                        v2_0 = v11_6;
+                                                                                                        v1_0 = v12_1;
+                                                                                                    } else {
+                                                                                                    }
+                                                                                                } else {
+                                                                                                }
+                                                                                            } else {
+                                                                                            }
+                                                                                        } else {
+                                                                                        }
+                                                                                    } else {
+                                                                                    }
+                                                                                }
+                                                                            } else {
+                                                                            }
+                                                                        } else {
+                                                                        }
+                                                                    }
+                                                                } else {
+                                                                }
+                                                            }
+                                                        } else {
+                                                        }
+                                                    }
+                                                } else {
+                                                }
+                                            }
+                                            if (!android.text.TextUtils.isEmpty(v1_0)) {
+                                                if (!android.text.TextUtils.isEmpty(v2_0)) {
+                                                    java.util.Iterator v0_12 = v4_2.iterator();
+                                                    while (v0_12.hasNext()) {
+                                                        int v3_16 = ((com.mycompany.app.main.MainDownSvc$M3u8Item) v0_12.next());
+                                                        if (v3_16 != 0) {
+                                                            v3_16.h = v1_0;
+                                                            v3_16.c = v2_0;
+                                                        } else {
+                                                        }
+                                                    }
+                                                } else {
+                                                }
+                                            }
+                                        } else {
+                                        }
+                                    }
+                                    return v4_2;
+                                } else {
+                                    return 0;
+                                }
+                            } else {
+                                v1_5 = 0;
+                            }
+                        } else {
+                            return 0;
+                        }
+                    } else {
+                        return 0;
+                    }
+                } else {
+                    v1_5 = 0;
+                }
+                return v1_5;
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public static com.mycompany.app.main.MainDownSvc$M3u8Item b(String p7)
+    {
+        com.mycompany.app.main.MainDownSvc$M3u8Item v7_1 = com.mycompany.app.main.MainUtil.J0(p7);
+        String v1 = 0;
+        if (!android.text.TextUtils.isEmpty(v7_1)) {
+            com.mycompany.app.main.MainDownSvc$M3u8Item v7_5 = v7_1.split("<,>");
+            if ((v7_5 != null) && (v7_5.length == 5)) {
+                String v0_2 = v7_5[0];
+                if (v0_2 != null) {
+                    String v2_2 = v7_5[1];
+                    if (v2_2 != null) {
+                        String v3_1 = v7_5[2];
+                        if (v3_1 != null) {
+                            int v4_1 = v7_5[3];
+                            com.mycompany.app.main.MainDownSvc$M3u8Item v7_2 = v7_5[4];
+                            if ("isNull".equals(v4_1)) {
+                                v4_1 = 0;
+                            }
+                            if (!"isNull".equals(v7_2)) {
+                                v1 = v7_2;
+                            }
+                            com.mycompany.app.main.MainDownSvc$M3u8Item v7_4 = new com.mycompany.app.main.MainDownSvc$M3u8Item();
+                            v7_4.a = v0_2;
+                            v7_4.g = v2_2;
+                            v7_4.b = v3_1;
+                            v7_4.h = v4_1;
+                            v7_4.c = v1;
+                            return v7_4;
+                        } else {
+                            return 0;
+                        }
+                    } else {
+                        return 0;
+                    }
+                } else {
+                    return 0;
+                }
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public static java.util.ArrayList c(android.content.Context p17, String p18, String p19, String p20, String p21, com.mycompany.app.main.MainDownSvc$DownItem p22, com.mycompany.app.main.MainUtil$LoopCancelListener p23)
+    {
+        if ((p22 != null) || (p23 != null)) {
+            if ((!android.text.TextUtils.isEmpty(p18)) && ((!android.text.TextUtils.isEmpty(p20)) && (!android.text.TextUtils.isEmpty(p21)))) {
+                int v0_4 = 0;
+                while ((v0_4 < 10) && (!com.mycompany.app.down.DownParseDzen.e(p22, p23))) {
+                    if (!com.mycompany.app.down.DownParseDzen.f(p17, v0_4, p18, p21, p19)) {
+                        v0_4++;
+                    } else {
+                        int v15 = v0_4;
+                    }
+                    if (v15 != -1) {
+                        boolean v1_1;
+                        int v0_5 = p22.w;
+                        if (v0_5 <= 1) {
+                            v1_1 = -1;
+                        } else {
+                            v1_1 = (v0_5 - 1);
+                            if ((com.mycompany.app.down.DownParseDzen.e(p22, p23)) || ((!com.mycompany.app.down.DownParseDzen.f(p17, v1_1, p18, p21, p19)) || ((com.mycompany.app.down.DownParseDzen.e(p22, p23)) || (com.mycompany.app.down.DownParseDzen.f(p17, v0_5, p18, p21, p19))))) {
+                            }
+                        }
+                        if (v1_1 == -1) {
+                            int v0_9;
+                            if (!com.mycompany.app.down.DownParseDzen.e(p22, p23)) {
+                                if (!com.mycompany.app.down.DownParseDzen.f(p17, 100, p18, p21, p19)) {
+                                    v0_9 = 50;
+                                    while ((v0_9 > -1) && (!com.mycompany.app.down.DownParseDzen.e(p22, p23))) {
+                                        if (!com.mycompany.app.down.DownParseDzen.f(p17, v0_9, p18, p21, p19)) {
+                                            v0_9 -= 50;
+                                        }
+                                    }
+                                    v0_9 = -1;
+                                } else {
+                                    v0_9 = com.mycompany.app.down.DownParseDzen.d(p17, 100, 50, p18, p21, p19, p22, p23);
+                                }
+                            } else {
+                                v0_9 = -1;
+                            }
+                            boolean v1_9;
+                            if (v0_9 != -1) {
+                                v1_9 = v0_9;
+                            } else {
+                                v1_9 = v15;
+                            }
+                            v1_1 = com.mycompany.app.down.DownParseDzen.d(p17, com.mycompany.app.down.DownParseDzen.d(p17, com.mycompany.app.down.DownParseDzen.d(p17, com.mycompany.app.down.DownParseDzen.d(p17, com.mycompany.app.down.DownParseDzen.d(p17, v1_9, 20, p18, p21, p19, p22, p23), 10, p18, p21, p19, p22, p23), 5, p18, p21, p19, p22, p23), 2, p18, p21, p19, p22, p23), 1, p18, p21, p19, p22, p23);
+                        }
+                        int v0_1 = new java.util.ArrayList();
+                        String v2_2 = new StringBuilder();
+                        v2_2.append(p18);
+                        v2_2.append(p20);
+                        v0_1.add(v2_2.toString());
+                        boolean v1_2 = (v1_1 + 1);
+                        while (v15 < v1_2) {
+                            if (!com.mycompany.app.down.DownParseDzen.e(p22, p23)) {
+                                String v2_5 = android.support.v4.media.a.q(p18);
+                                v2_5.append(p21.replace("$Number$", Integer.toString(v15)));
+                                v0_1.add(v2_5.toString());
+                                v15++;
+                            } else {
+                                return 0;
+                            }
+                        }
+                        return v0_1;
+                    } else {
+                        return 0;
+                    }
+                }
+                v15 = -1;
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public static int d(android.content.Context p3, int p4, int p5, String p6, String p7, String p8, com.mycompany.app.main.MainDownSvc$DownItem p9, com.mycompany.app.main.MainUtil$LoopCancelListener p10)
+    {
+        do {
+            p4 += p5;
+            if (p4 >= 100000) {
+                break;
+            }
+            if (!com.mycompany.app.down.DownParseDzen.e(p9, p10)) {
+            } else {
+                return -1;
+            }
+        } while(!com.mycompany.app.down.DownParseDzen.f(p3, p4, p6, p7, p8));
+        return p4;
+    }
+
+    public static boolean e(com.mycompany.app.main.MainDownSvc$DownItem p1, com.mycompany.app.main.MainUtil$LoopCancelListener p2)
+    {
+        if (!p1) {
+            if ((p2 != 0) && (p2.isCancelled())) {
+                return 1;
+            }
+        } else {
+            if (p1.c == 6) {
+                return 1;
+            }
+        }
+        return 0;
+    }
+
+    public static boolean f(android.content.Context p1, int p2, String p3, String p4, String p5)
+    {
+        StringBuilder v3_1 = android.support.v4.media.a.q(p3);
+        v3_1.append(p4.replace("$Number$", Integer.toString(p2)));
+        return com.mycompany.app.main.MainUtil.J5(p1, v3_1.toString(), p5);
+    }
+}

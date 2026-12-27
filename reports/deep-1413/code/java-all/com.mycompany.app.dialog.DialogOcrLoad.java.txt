@@ -1,0 +1,128 @@
+package com.mycompany.app.dialog;
+public class DialogOcrLoad extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int c0;
+    public android.content.Context S;
+    public com.mycompany.app.dialog.DialogOcrLoad$OcrLoadListener T;
+    public com.mycompany.app.view.MyDialogLinear U;
+    public android.widget.TextView V;
+    public com.mycompany.app.view.MyProgressBar W;
+    public com.mycompany.app.view.MyLineText X;
+    public int Y;
+    public final int Z;
+    public boolean a0;
+    public boolean b0;
+
+    public DialogOcrLoad(com.mycompany.app.main.MainActivity p1, int p2, int p3, com.mycompany.app.dialog.DialogOcrLoad$OcrLoadListener p4)
+    {
+        super(p1);
+        super.S = super.getContext();
+        super.T = p4;
+        super.Y = p2;
+        super.Z = p3;
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_load_ocr, new com.mycompany.app.dialog.DialogOcrLoad$1(super));
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.S != null) {
+            this.S = 0;
+            com.mycompany.app.view.MyLineText v1_3 = this.T;
+            this.T = 0;
+            if (v1_3 != null) {
+                v1_3.a();
+            }
+            com.mycompany.app.view.MyLineText v1_0 = this.U;
+            if (v1_0 != null) {
+                v1_0.b();
+                this.U = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_1 = this.W;
+            if (v1_1 != null) {
+                v1_1.d();
+                this.W = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_2 = this.X;
+            if (v1_2 != null) {
+                v1_2.q();
+                this.X = 0;
+            }
+            this.V = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void t(boolean p6)
+    {
+        int v0_0 = this.U;
+        if (v0_0 != 0) {
+            v0_0.e(0, com.mycompany.app.main.MainApp.Z0, p6, 1);
+            if (p6 != null) {
+                com.mycompany.app.view.MyProgressBar v6_4 = this.Z;
+                if (v6_4 != null) {
+                    if (this.W == null) {
+                        int v0_3 = ((com.mycompany.app.view.MyProgressBar) this.U.findViewById(com.mycompany.app.soulbrowser.R$id.progress_bar));
+                        this.W = v0_3;
+                        android.graphics.Paint v1_1 = v0_3.q;
+                        if ((v1_1 != null) && (v0_3.r != null)) {
+                            v0_3.n = -328966;
+                            v0_3.o = -12632257;
+                            v1_1.setColor(-328966);
+                            v0_3.q.setAlpha(200);
+                            v0_3.r.setColor(v0_3.o);
+                        }
+                        this.W.setMax(v6_4);
+                    }
+                    this.W.setProgress(((float) this.Y));
+                    this.W.setVisibility(0);
+                    return;
+                } else {
+                    return;
+                }
+            } else {
+                com.mycompany.app.view.MyProgressBar v6_3 = this.W;
+                if (v6_3 != null) {
+                    v6_3.setVisibility(8);
+                }
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void u()
+    {
+        if (!this.a0) {
+            this.a0 = 1;
+            android.os.Handler v0_2 = this.m;
+            if (v0_2 != null) {
+                v0_2.post(new com.mycompany.app.dialog.DialogOcrLoad$4(this));
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void v()
+    {
+        if (!this.a0) {
+            android.os.Handler v0_1 = this.m;
+            if (v0_1 != null) {
+                v0_1.postDelayed(new com.mycompany.app.dialog.DialogOcrLoad$3(this), 1000);
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+}

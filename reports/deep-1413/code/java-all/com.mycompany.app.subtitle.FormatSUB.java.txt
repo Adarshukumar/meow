@@ -1,0 +1,135 @@
+package com.mycompany.app.subtitle;
+public class FormatSUB {
+
+    public static void a(com.mycompany.app.subtitle.Caption p6, java.util.ArrayList p7)
+    {
+        if (p7.size() != 0) {
+            java.util.List v7_2 = ((java.util.List) p7.get(0));
+            if (v7_2 != null) {
+                if (p6.a.a < p6.b.a) {
+                    com.mycompany.app.subtitle.SubtitleItem v0_1 = v7_2.size();
+                    if (v0_1 > null) {
+                        com.mycompany.app.subtitle.SubtitleItem v0_4 = ((com.mycompany.app.subtitle.SubtitleItem) v7_2.get((v0_1 - 1)));
+                        if ((v0_4 != null) && (v0_4.a == ((long) p6.a.a))) {
+                            v0_4.b = p6.c;
+                            v7_2.add(new com.mycompany.app.subtitle.SubtitleItem(((long) p6.b.a), 0));
+                            return;
+                        }
+                    }
+                    v7_2.add(new com.mycompany.app.subtitle.SubtitleItem(((long) p6.a.a), p6.c));
+                }
+                v7_2.add(new com.mycompany.app.subtitle.SubtitleItem(((long) p6.b.a), 0));
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public static com.mycompany.app.subtitle.Caption b(String p7)
+    {
+        if (!android.text.TextUtils.isEmpty(p7)) {
+            if (p7.charAt(0) == 123) {
+                com.mycompany.app.subtitle.Time v3_0 = p7.indexOf("}");
+                if (v3_0 != -1) {
+                    if (p7.length() > (v3_0 + 2)) {
+                        com.mycompany.app.subtitle.Time v5_1 = (v3_0 + 1);
+                        if (p7.charAt(v5_1) == 123) {
+                            com.mycompany.app.subtitle.Time v3_1 = p7.substring(1, v3_0);
+                            String v7_1 = p7.substring(v5_1, p7.length());
+                            String v0_1 = v7_1.indexOf("}");
+                            if (v0_1 != -1) {
+                                String v1_1 = v7_1.substring(1, v0_1);
+                                com.mycompany.app.subtitle.Caption v4_2 = new com.mycompany.app.subtitle.Caption();
+                                v4_2.a = new com.mycompany.app.subtitle.Time(6, v3_1);
+                                v4_2.b = new com.mycompany.app.subtitle.Time(6, v1_1);
+                                String v0_3 = (v0_1 + 1);
+                                if (v7_1.length() > v0_3) {
+                                    v4_2.c = v7_1.substring(v0_3, v7_1.length()).replace("|", "<br />");
+                                }
+                                return v4_2;
+                            } else {
+                                return 0;
+                            }
+                        } else {
+                            return 0;
+                        }
+                    } else {
+                        return 0;
+                    }
+                } else {
+                    return 0;
+                }
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public static java.util.ArrayList c(java.io.InputStream p4, String p5, com.mycompany.app.subtitle.Subtitle$SubtitleListener p6)
+    {
+        if (p4 != null) {
+            try {
+                int v1_0 = new java.io.BufferedReader(new java.io.InputStreamReader(p4, p5));
+                Exception v4_3 = 0;
+            } catch (Exception v4_5) {
+                v4_5.printStackTrace();
+                v4_3 = 1;
+                v1_0 = 0;
+            }
+            if (v4_3 == null) {
+                Exception v4_2 = new java.util.ArrayList();
+                v4_2.add(new java.util.ArrayList());
+                Exception v5_4 = new java.util.ArrayList();
+                Exception v0_2 = v1_0.readLine().replace("\ufeff", "");
+                while (v0_2 != null) {
+                    if (!p6.a()) {
+                        Exception v0_3 = v0_2.trim();
+                        if (!v0_3.isEmpty()) {
+                            try {
+                                Exception v0_4 = com.mycompany.app.subtitle.FormatSUB.b(v0_3);
+                            } catch (Exception v0_5) {
+                                v0_5.printStackTrace();
+                            }
+                            if (v0_4 != null) {
+                                Integer v2_5 = v0_4.a.a;
+                                while (v5_4.contains(Integer.valueOf(v2_5))) {
+                                    v2_5++;
+                                }
+                                v0_4.a.a = v2_5;
+                                v5_4.add(Integer.valueOf(v2_5));
+                                com.mycompany.app.subtitle.FormatSUB.a(v0_4, v4_2);
+                            }
+                        }
+                        v0_2 = v1_0.readLine();
+                    } else {
+                        break;
+                    }
+                }
+                if (v1_0 != 0) {
+                    try {
+                        v1_0.close();
+                    } catch (Exception v5_6) {
+                        v5_6.printStackTrace();
+                    }
+                }
+                return v4_2;
+            } else {
+                if (v1_0 != 0) {
+                    try {
+                        v1_0.close();
+                    } catch (Exception v4_4) {
+                        v4_4.printStackTrace();
+                    }
+                }
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+}

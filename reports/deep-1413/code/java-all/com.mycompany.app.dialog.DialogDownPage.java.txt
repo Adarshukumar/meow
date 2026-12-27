@@ -1,0 +1,192 @@
+package com.mycompany.app.dialog;
+public class DialogDownPage extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int o0;
+    public com.mycompany.app.main.MainActivity S;
+    public android.content.Context T;
+    public com.mycompany.app.view.MyRoundImage U;
+    public android.widget.TextView V;
+    public com.mycompany.app.view.MyLineLinear W;
+    public android.widget.TextView X;
+    public com.mycompany.app.view.MyEditText Y;
+    public com.mycompany.app.view.MyLineRelative Z;
+    public android.widget.TextView a0;
+    public android.widget.TextView b0;
+    public String c0;
+    public android.graphics.Bitmap d0;
+    public String e0;
+    public com.mycompany.app.dialog.DialogDownPage$DownPageListener f0;
+    public String g0;
+    public String h0;
+    public boolean i0;
+    public boolean j0;
+    public java.util.List k0;
+    public String l0;
+    public android.widget.PopupMenu m0;
+    public com.mycompany.app.main.MainListLoader n0;
+
+    public DialogDownPage(com.mycompany.app.web.WebViewActivity p1, String p2, String p3, android.graphics.Bitmap p4, com.mycompany.app.dialog.DialogDownPage$DownPageListener p5)
+    {
+        super(p1);
+        super.S = p1;
+        super.T = super.getContext();
+        super.c0 = p2;
+        super.d0 = p4;
+        super.e0 = p3;
+        super.f0 = p5;
+        super.k(new com.mycompany.app.dialog.DialogDownPage$1(super));
+        return;
+    }
+
+    public static void t(com.mycompany.app.dialog.DialogDownPage p4)
+    {
+        if ((p4.T != null) && (p4.Y != null)) {
+            if (!android.text.TextUtils.isEmpty(com.mycompany.app.pref.PrefPath.o)) {
+                String v0_1 = com.mycompany.app.main.MainUtil.N0(p4.Y, 1);
+                if (!android.text.TextUtils.isEmpty(v0_1)) {
+                    com.mycompany.app.dialog.DialogDownPage$DownPageListener v1_1 = v0_1.getBytes();
+                    if ((v1_1 == null) || (v1_1.length <= 200)) {
+                        String v0_3 = com.mycompany.app.main.MainUtil.I3(v0_1, ".mht");
+                        if (!android.text.TextUtils.isEmpty(v0_3)) {
+                            String v0_4 = com.mycompany.app.main.MainUtil.d3(v0_3);
+                            com.mycompany.app.main.MainUtil.C4(p4.T, p4.Y);
+                            com.mycompany.app.dialog.DialogDownPage$DownPageListener v1_6 = p4.f0;
+                            if (v1_6 != null) {
+                                v1_6.a(p4.c0, v0_4, p4.d0);
+                            }
+                            p4.dismiss();
+                        } else {
+                            com.mycompany.app.main.MainUtil.x7(p4.T, com.mycompany.app.soulbrowser.R$string.input_name);
+                        }
+                    } else {
+                        com.mycompany.app.main.MainUtil.x7(p4.T, com.mycompany.app.soulbrowser.R$string.long_name);
+                    }
+                } else {
+                    com.mycompany.app.main.MainUtil.x7(p4.T, com.mycompany.app.soulbrowser.R$string.input_name);
+                }
+            } else {
+                com.mycompany.app.main.MainUtil.x7(p4.T, com.mycompany.app.soulbrowser.R$string.select_dir);
+            }
+        }
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.T != null) {
+            com.mycompany.app.view.MyLineRelative v0_6 = this.m0;
+            if (v0_6 != null) {
+                v0_6.dismiss();
+                this.m0 = 0;
+            }
+            com.mycompany.app.view.MyLineRelative v0_7 = this.n0;
+            if (v0_7 != null) {
+                v0_7.e();
+                this.n0 = 0;
+            }
+            com.mycompany.app.view.MyLineRelative v0_1 = this.U;
+            if (v0_1 != null) {
+                v0_1.l();
+                this.U = 0;
+            }
+            com.mycompany.app.view.MyLineRelative v0_2 = this.W;
+            if (v0_2 != null) {
+                v0_2.a();
+                this.W = 0;
+            }
+            com.mycompany.app.view.MyLineRelative v0_4 = this.Y;
+            if (v0_4 != null) {
+                v0_4.c();
+                this.Y = 0;
+            }
+            com.mycompany.app.view.MyLineRelative v0_5 = this.Z;
+            if (v0_5 != null) {
+                v0_5.a();
+                this.Z = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.V = 0;
+            this.X = 0;
+            this.a0 = 0;
+            this.b0 = 0;
+            this.c0 = 0;
+            this.d0 = 0;
+            this.e0 = 0;
+            this.f0 = 0;
+            this.g0 = 0;
+            this.h0 = 0;
+            this.k0 = 0;
+            this.l0 = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void u(String p5)
+    {
+        if (this.Y != null) {
+            if (!android.text.TextUtils.isEmpty(p5)) {
+                this.g0 = p5;
+            }
+            String v5_2;
+            if (!this.i0) {
+                v5_2 = this.g0;
+            } else {
+                v5_2 = com.mycompany.app.main.MainUtil.N0(this.Y, 1);
+            }
+            String v5_3 = com.mycompany.app.main.MainUtil.d3(v5_2);
+            if (!android.text.TextUtils.isEmpty(com.mycompany.app.pref.PrefPath.o)) {
+                int v3_2;
+                this.a0.setText(this.l0);
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    v3_2 = -16777216;
+                } else {
+                    v3_2 = -328966;
+                }
+                this.a0.setTextColor(v3_2);
+                if (!android.text.TextUtils.isEmpty(v5_3)) {
+                    String v5_4 = com.mycompany.app.main.MainUtil.I3(v5_3, ".mht");
+                    this.W.setDrawLine(1);
+                    this.X.setVisibility(8);
+                    this.h0 = v5_4;
+                    this.Y.setText(v5_4);
+                    return;
+                } else {
+                    this.h0 = v5_3;
+                    this.Y.setText(v5_3);
+                    this.W.setDrawLine(1);
+                    this.X.setVisibility(8);
+                    return;
+                }
+            } else {
+                this.h0 = v5_3;
+                this.Y.setText(v5_3);
+                this.a0.setText(com.mycompany.app.soulbrowser.R$string.not_selected);
+                this.a0.setTextColor(-769226);
+                this.W.setDrawLine(1);
+                this.X.setVisibility(8);
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void v(String p2)
+    {
+        if (!android.text.TextUtils.isEmpty(p2)) {
+            if (!p2.equals(com.mycompany.app.pref.PrefPath.o)) {
+                com.mycompany.app.pref.PrefPath.o = p2;
+                this.k(new com.mycompany.app.dialog.DialogDownPage$7(this));
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+}

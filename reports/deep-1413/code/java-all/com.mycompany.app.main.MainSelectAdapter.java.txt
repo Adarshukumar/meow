@@ -1,0 +1,360 @@
+package com.mycompany.app.main;
+public class MainSelectAdapter extends androidx.recyclerview.widget.RecyclerView$Adapter {
+    public java.util.List c;
+    public int d;
+    public int e;
+    public final boolean f;
+    public boolean g;
+    public com.mycompany.app.main.MainSelectAdapter$MainSelectListener h;
+    public com.mycompany.app.main.MainDragAdapter$MainDragListener i;
+    public boolean j;
+    public int k;
+
+    public MainSelectAdapter(java.util.ArrayList p1, com.mycompany.app.main.MainSelectAdapter$MainSelectListener p2)
+    {
+        this.c = p1;
+        this.f = 1;
+        this.h = p2;
+        return;
+    }
+
+    public MainSelectAdapter(java.util.List p1, int p2, int p3, boolean p4, com.mycompany.app.main.MainSelectAdapter$MainSelectListener p5)
+    {
+        this.c = p1;
+        this.d = p3;
+        this.e = p2;
+        this.f = p4;
+        this.h = p5;
+        return;
+    }
+
+    public final int b()
+    {
+        int v0_0 = this.k;
+        if (v0_0 == 0) {
+            int v0_1 = this.c;
+            if (v0_1 != 0) {
+                return v0_1.size();
+            } else {
+                return 0;
+            }
+        } else {
+            return v0_0;
+        }
+    }
+
+    public final long c(int p3)
+    {
+        long v0_0 = this.c;
+        if ((v0_0 != 0) && ((p3 >= 0) && (p3 < v0_0.size()))) {
+            return ((long) ((com.mycompany.app.main.MainSelectAdapter$MainSelectItem) this.c.get(p3)).a);
+        } else {
+            return -1;
+        }
+    }
+
+    public final int d(int p1)
+    {
+        return 0;
+    }
+
+    public final void l(androidx.recyclerview.widget.RecyclerView$ViewHolder p11, int p12)
+    {
+        if (((com.mycompany.app.main.MainSelectAdapter$ViewHolder) p11).a != null) {
+            int v0_2 = ((com.mycompany.app.main.MainSelectAdapter$ViewHolder) p11).t;
+            if (v0_2 != 0) {
+                boolean v1_4 = this.s(p12);
+                if (v1_4) {
+                    v0_2.setTag(((com.mycompany.app.main.MainSelectAdapter$ViewHolder) p11));
+                    v0_2.setOnClickListener(new com.mycompany.app.main.MainSelectAdapter$1(this));
+                    int v3_0 = 1;
+                    if (this.f) {
+                        com.mycompany.app.view.MyCircleView v12_1;
+                        if (p12 == (this.c.size() - 1)) {
+                            v12_1 = 0;
+                        } else {
+                            v12_1 = 1;
+                        }
+                        v0_2.setDrawLine(v12_1);
+                    }
+                    if (this.g) {
+                        if (v1_4.a != this.e) {
+                            com.mycompany.app.view.MyCircleView v12_4 = ((com.mycompany.app.main.MainSelectAdapter$ViewHolder) p11).C;
+                            if (v12_4 != null) {
+                                v12_4.setVisibility(8);
+                            }
+                        } else {
+                            if (((com.mycompany.app.main.MainSelectAdapter$ViewHolder) p11).C == null) {
+                                com.mycompany.app.view.MyCircleView v12_7 = new com.mycompany.app.view.MyCircleView(v0_2.getContext());
+                                ((com.mycompany.app.main.MainSelectAdapter$ViewHolder) p11).C = v12_7;
+                                v12_7.setColor(-769226);
+                                com.mycompany.app.view.MyCircleView v12_9 = new android.widget.RelativeLayout$LayoutParams(com.mycompany.app.main.MainApp.x1, com.mycompany.app.main.MainApp.x1);
+                                v12_9.setMarginStart((com.mycompany.app.main.MainApp.y1 * 12));
+                                v12_9.topMargin = (com.mycompany.app.main.MainApp.y1 * 3);
+                                v0_2.addView(((com.mycompany.app.main.MainSelectAdapter$ViewHolder) p11).C, v12_9);
+                            }
+                            ((com.mycompany.app.main.MainSelectAdapter$ViewHolder) p11).C.setVisibility(0);
+                        }
+                    }
+                    com.mycompany.app.view.MyCircleView v12_11 = ((com.mycompany.app.main.MainSelectAdapter$ViewHolder) p11).v;
+                    if (v12_11 != null) {
+                        android.text.SpannableString v6_10 = v1_4.b;
+                        if (v6_10 == null) {
+                            android.text.SpannableString v6_11 = v1_4.c;
+                            if (v6_11 <= null) {
+                                v12_11.setVisibility(8);
+                            } else {
+                                int v7_13 = this.d;
+                                if (v7_13 != 1) {
+                                    if (v7_13 != 5) {
+                                        v12_11.o(0, v6_11);
+                                    } else {
+                                        v12_11.setBackgroundResource(v6_11);
+                                        v12_11.setAlpha(1065353216);
+                                    }
+                                } else {
+                                    v12_11.setBackgroundResource(v6_11);
+                                }
+                                v12_11.setVisibility(0);
+                            }
+                        } else {
+                            v12_11.p(v6_10, v1_4.c, v1_4.g);
+                            v12_11.setVisibility(0);
+                        }
+                    }
+                    com.mycompany.app.view.MyCircleView v12_12 = ((com.mycompany.app.main.MainSelectAdapter$ViewHolder) p11).w;
+                    android.text.SpannableString v6_13 = v1_4.d;
+                    if (v6_13 <= null) {
+                        if (android.text.TextUtils.isEmpty(v1_4.e)) {
+                            v12_12.setVisibility(8);
+                        } else {
+                            if ((!this.j) || (android.text.TextUtils.isEmpty(v1_4.h))) {
+                                v12_12.setText(v1_4.e);
+                            } else {
+                                android.text.SpannableString v6_21;
+                                if (!com.mycompany.app.main.MainApp.B1) {
+                                    v6_21 = -769226;
+                                } else {
+                                    v6_21 = -1;
+                                }
+                                v12_12.setText(com.mycompany.app.main.MainUtil.T5(v1_4.e, v6_21, 0, v1_4.h), android.widget.TextView$BufferType.SPANNABLE);
+                            }
+                            v12_12.setVisibility(0);
+                        }
+                    } else {
+                        v12_12.setText(v6_13);
+                        v12_12.setVisibility(0);
+                    }
+                    android.text.SpannableString v6_0 = ((com.mycompany.app.main.MainSelectAdapter$ViewHolder) p11).x;
+                    if (v6_0 != null) {
+                        int v7_1 = v1_4.f;
+                        if (android.text.TextUtils.isEmpty(v7_1)) {
+                            v6_0.setVisibility(8);
+                        } else {
+                            int v7_3;
+                            v6_0.setText(v7_1);
+                            if (!com.mycompany.app.main.MainApp.B1) {
+                                v7_3 = -12627531;
+                            } else {
+                                v7_3 = -8416779;
+                            }
+                            v6_0.setTextColor(v7_3);
+                            v6_0.setVisibility(0);
+                        }
+                    }
+                    android.text.SpannableString v6_1 = ((com.mycompany.app.main.MainSelectAdapter$ViewHolder) p11).u;
+                    if (v6_1 == null) {
+                        int v7_4 = ((com.mycompany.app.main.MainSelectAdapter$ViewHolder) p11).y;
+                        if (v7_4 != 0) {
+                            if (v1_4.a != this.e) {
+                                v3_0 = 0;
+                            }
+                            v7_4.l(v3_0, v1_4.i);
+                            v1_4.i = 0;
+                        }
+                    } else {
+                        int v7_5 = this.e;
+                        if (v1_4.a != v7_5) {
+                            v6_1.setVisibility(8);
+                        } else {
+                            if (!v1_4.i) {
+                                v6_1.setVisibility(8);
+                            } else {
+                                v6_1.c(v7_5);
+                            }
+                        }
+                        v1_4.i = 0;
+                    }
+                    int v3_3 = ((com.mycompany.app.main.MainSelectAdapter$ViewHolder) p11).B;
+                    if (v3_3 != 0) {
+                        if ((v1_4.a != this.e) || (!v1_4.i)) {
+                            int v7_8 = v0_2.x;
+                            if (v7_8 != 0) {
+                                v7_8.cancel();
+                                v0_2.x = 0;
+                            }
+                        } else {
+                            v0_2.b();
+                        }
+                        v1_4.i = 0;
+                        if (v1_4.a != this.e) {
+                            v3_3.setVisibility(8);
+                        } else {
+                            if (!com.mycompany.app.main.MainApp.B1) {
+                                v3_3.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.outline_done_black_24);
+                            } else {
+                                v3_3.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.outline_done_dark_24);
+                            }
+                            v3_3.setVisibility(0);
+                        }
+                    }
+                    int v5_3 = ((com.mycompany.app.main.MainSelectAdapter$ViewHolder) p11).z;
+                    if (v5_3 != 0) {
+                        v5_3.setOnClickListener(new com.mycompany.app.main.MainSelectAdapter$2());
+                    }
+                    int v5_4 = ((com.mycompany.app.main.MainSelectAdapter$ViewHolder) p11).A;
+                    if (v5_4 != 0) {
+                        v5_4.setTag(((com.mycompany.app.main.MainSelectAdapter$ViewHolder) p11));
+                        v5_4.b(v1_4.j, 0);
+                        v5_4.setOnClickListener(new com.mycompany.app.main.MainSelectAdapter$3(this));
+                    }
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        v0_2.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_list_back);
+                    } else {
+                        v0_2.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_list_back_dark);
+                    }
+                    int v11_8 = -328966;
+                    int v0_1 = -16777216;
+                    if ((v3_3 == 0) && (v6_1 == null)) {
+                        if (!com.mycompany.app.main.MainApp.B1) {
+                            v11_8 = -16777216;
+                        }
+                        v12_12.setTextColor(v11_8);
+                    } else {
+                        if (v1_4.a != this.e) {
+                            if (!v1_4.k) {
+                                if ((!this.j) || (android.text.TextUtils.isEmpty(v1_4.h))) {
+                                    if (!com.mycompany.app.main.MainApp.B1) {
+                                        v11_8 = -16777216;
+                                    }
+                                    v12_12.setTextColor(v11_8);
+                                } else {
+                                    if (com.mycompany.app.main.MainApp.B1) {
+                                        v0_1 = -6184543;
+                                    }
+                                    v12_12.setTextColor(v0_1);
+                                }
+                            } else {
+                                int v11_11;
+                                if (!com.mycompany.app.main.MainApp.B1) {
+                                    v11_11 = -2434342;
+                                } else {
+                                    v11_11 = -8355712;
+                                }
+                                v12_12.setTextColor(v11_11);
+                            }
+                        } else {
+                            v12_12.setTextColor(-769226);
+                        }
+                    }
+                }
+            }
+        }
+        return;
+    }
+
+    public final androidx.recyclerview.widget.RecyclerView$ViewHolder m(androidx.recyclerview.widget.RecyclerView p9, int p10)
+    {
+        com.mycompany.app.view.MyRoundImage v9_6;
+        int v10_0 = this.d;
+        if (v10_0 != 1) {
+            if (v10_0 != 2) {
+                if (v10_0 != 3) {
+                    if (v10_0 != 4) {
+                        if (v10_0 != 5) {
+                            v9_6 = com.mycompany.app.main.MainApp.o(p9.getContext()).inflate(com.mycompany.app.soulbrowser.R$layout.main_list_item_simple, p9, 0);
+                        } else {
+                            v9_6 = com.mycompany.app.main.MainApp.o(p9.getContext()).inflate(com.mycompany.app.soulbrowser.R$layout.main_list_item_menu, p9, 0);
+                        }
+                    } else {
+                        v9_6 = com.mycompany.app.main.MainApp.o(p9.getContext()).inflate(com.mycompany.app.soulbrowser.R$layout.main_list_item_switch, p9, 0);
+                    }
+                } else {
+                    v9_6 = com.mycompany.app.main.MainApp.o(p9.getContext()).inflate(com.mycompany.app.soulbrowser.R$layout.main_list_item_check, p9, 0);
+                }
+            } else {
+                v9_6 = com.mycompany.app.main.MainApp.o(p9.getContext()).inflate(com.mycompany.app.soulbrowser.R$layout.main_list_item_select, p9, 0);
+            }
+        } else {
+            v9_6 = com.mycompany.app.main.MainApp.o(p9.getContext()).inflate(com.mycompany.app.soulbrowser.R$layout.main_list_item_icon, p9, 0);
+        }
+        com.mycompany.app.main.MainSelectAdapter$ViewHolder v4_2 = new com.mycompany.app.main.MainSelectAdapter$ViewHolder(v9_6);
+        v4_2.t = ((com.mycompany.app.view.MyLineRelative) v9_6);
+        v4_2.w = ((android.widget.TextView) v9_6.findViewById(com.mycompany.app.soulbrowser.R$id.item_name));
+        if (v10_0 != 1) {
+            if (v10_0 != 2) {
+                if (v10_0 != 3) {
+                    if (v10_0 != 4) {
+                        if (v10_0 == 5) {
+                            v4_2.v = ((com.mycompany.app.view.MyRoundImage) v9_6.findViewById(com.mycompany.app.soulbrowser.R$id.item_icon));
+                        }
+                    } else {
+                        v4_2.u = ((com.mycompany.app.view.MySelectView) v9_6.findViewById(com.mycompany.app.soulbrowser.R$id.item_select));
+                        v4_2.v = ((com.mycompany.app.view.MyRoundImage) v9_6.findViewById(com.mycompany.app.soulbrowser.R$id.item_icon));
+                        v4_2.z = v9_6.findViewById(com.mycompany.app.soulbrowser.R$id.back_view);
+                        v4_2.A = ((com.mycompany.app.view.MySwitchView) v9_6.findViewById(com.mycompany.app.soulbrowser.R$id.switch_view));
+                    }
+                } else {
+                    v4_2.x = ((android.widget.TextView) v9_6.findViewById(com.mycompany.app.soulbrowser.R$id.item_value));
+                    v4_2.y = ((com.mycompany.app.view.MyButtonCheck) v9_6.findViewById(com.mycompany.app.soulbrowser.R$id.item_check));
+                }
+            } else {
+                v4_2.u = ((com.mycompany.app.view.MySelectView) v9_6.findViewById(com.mycompany.app.soulbrowser.R$id.item_select));
+                v4_2.v = ((com.mycompany.app.view.MyRoundImage) v9_6.findViewById(com.mycompany.app.soulbrowser.R$id.item_icon));
+            }
+        } else {
+            v4_2.v = ((com.mycompany.app.view.MyRoundImage) v9_6.findViewById(com.mycompany.app.soulbrowser.R$id.item_icon));
+            v4_2.B = v9_6.findViewById(com.mycompany.app.soulbrowser.R$id.item_pick);
+        }
+        return v4_2;
+    }
+
+    public final com.mycompany.app.main.MainSelectAdapter$MainSelectItem s(int p2)
+    {
+        java.util.List v0_0 = this.c;
+        if ((v0_0 != null) && ((p2 >= null) && (p2 < v0_0.size()))) {
+            return ((com.mycompany.app.main.MainSelectAdapter$MainSelectItem) this.c.get(p2));
+        } else {
+            return 0;
+        }
+    }
+
+    public final void t()
+    {
+        this.k = this.b();
+        this.c = 0;
+        this.h = 0;
+        this.i = 0;
+        return;
+    }
+
+    public final void u(int p3)
+    {
+        if (this.e != p3) {
+            com.mycompany.app.main.MainSelectAdapter$MainSelectItem v0_3 = this.c;
+            if (v0_3 != null) {
+                this.e = p3;
+                java.util.Iterator v3_1 = v0_3.iterator();
+                while (v3_1.hasNext()) {
+                    ((com.mycompany.app.main.MainSelectAdapter$MainSelectItem) v3_1.next()).i = 1;
+                }
+                this.e();
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+}

@@ -1,0 +1,45 @@
+package com.mycompany.app.dialog;
+public class DialogLockReset extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int Z;
+    public android.content.Context S;
+    public com.mycompany.app.dialog.DialogSetFull$DialogApplyListener T;
+    public final int U;
+    public com.mycompany.app.view.MyDialogLinear V;
+    public android.widget.TextView W;
+    public com.mycompany.app.view.MyLineText X;
+    public boolean Y;
+
+    public DialogLockReset(android.app.Activity p1, int p2, com.mycompany.app.dialog.DialogSetFull$DialogApplyListener p3)
+    {
+        super(p1);
+        super.S = super.getContext();
+        super.T = p3;
+        super.U = p2;
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_message, new com.mycompany.app.dialog.DialogLockReset$1(super));
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.S != null) {
+            com.mycompany.app.view.MyLineText v0_2 = this.V;
+            if (v0_2 != null) {
+                v0_2.b();
+                this.V = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_3 = this.X;
+            if (v0_3 != null) {
+                v0_3.q();
+                this.X = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.W = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+}

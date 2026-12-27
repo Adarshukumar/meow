@@ -1,0 +1,111 @@
+package com.mycompany.app.subtitle;
+public class Time {
+    public int a;
+
+    public Time(int p11, String p12)
+    {
+        if ((p11 != 0) && (!android.text.TextUtils.isEmpty(p12))) {
+            if (p11 != 1) {
+                int v7_1 = ".";
+                if (p11 != 2) {
+                    if ((p11 != 3) && (p11 != 4)) {
+                        if (p11 != 5) {
+                            if (p11 == 6) {
+                                this.a = (Integer.parseInt(p12) * 40);
+                            }
+                            return;
+                        } else {
+                            int v11_19 = p12.lastIndexOf("/");
+                            if (v11_19 != -1) {
+                                int v7_3 = (v11_19 + 1);
+                                if (v7_3 < p12.length()) {
+                                    int v11_20 = p12.substring(0, v11_19);
+                                    float v12_9 = p12.substring(v7_3);
+                                    int v11_21 = v11_20.split(":");
+                                    if (v11_21.length == 4) {
+                                        this.a = (((Integer.parseInt(v11_21[2]) * 1000) + ((Integer.parseInt(v11_21[1]) * 60000) + (Integer.parseInt(v11_21[0]) * 3600000))) + ((int) (((float) (Integer.parseInt(v11_21[3]) * 1000)) / Float.parseFloat(v12_9))));
+                                    } else {
+                                        return;
+                                    }
+                                }
+                            }
+                            return;
+                        }
+                    } else {
+                        if (p11 == 3) {
+                            v7_1 = ",";
+                        }
+                        int v11_28 = p12.lastIndexOf(v7_1);
+                        if (v11_28 != -1) {
+                            int v7_4 = (v11_28 + 1);
+                            if (v7_4 < p12.length()) {
+                                int v11_29 = p12.substring(0, v11_28);
+                                float v12_11 = p12.substring(v7_4);
+                                int v11_30 = v11_29.split(":");
+                                if (v11_30.length == 3) {
+                                    this.a = (((Integer.parseInt(v11_30[2]) * 1000) + ((Integer.parseInt(v11_30[1]) * 60000) + (Integer.parseInt(v11_30[0]) * 3600000))) + Integer.parseInt(v12_11));
+                                } else {
+                                    return;
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    int v11_4 = p12.lastIndexOf(".");
+                    if (v11_4 != -1) {
+                        int v7_0 = (v11_4 + 1);
+                        if (v7_0 < p12.length()) {
+                            int v11_5 = p12.substring(0, v11_4);
+                            float v12_1 = p12.substring(v7_0);
+                            int v11_6 = v11_5.split(":");
+                            if (v11_6.length == 3) {
+                                this.a = ((Integer.parseInt(v12_1) * 10) + ((Integer.parseInt(v11_6[2]) * 1000) + ((Integer.parseInt(v11_6[1]) * 60000) + (Integer.parseInt(v11_6[0]) * 3600000))));
+                            } else {
+                                return;
+                            }
+                        }
+                    }
+                    return;
+                }
+            } else {
+                int v11_11 = p12.split(":");
+                if (v11_11.length == 3) {
+                    this.a = ((Integer.parseInt(v11_11[2]) * 1000) + ((Integer.parseInt(v11_11[1]) * 60000) + (Integer.parseInt(v11_11[0]) * 3600000)));
+                    return;
+                } else {
+                    return;
+                }
+            }
+        }
+        return;
+    }
+
+    public final String toString()
+    {
+        String v0_1 = new StringBuilder();
+        String v1_12 = String.valueOf((this.a / 3600000));
+        if (v1_12.length() == 1) {
+            v0_1.append(48);
+        }
+        v0_1.append(v1_12);
+        v0_1.append(58);
+        int v2_3 = String.valueOf(((this.a / 60000) % 60));
+        if (v2_3.length() == 1) {
+            v0_1.append(48);
+        }
+        v0_1.append(v2_3);
+        v0_1.append(58);
+        String v1_5 = String.valueOf(((this.a / 1000) % 60));
+        if (v1_5.length() == 1) {
+            v0_1.append(48);
+        }
+        v0_1.append(v1_5);
+        v0_1.append(46);
+        String v1_11 = String.valueOf(((this.a / 10) % 100));
+        if (v1_11.length() == 1) {
+            v0_1.append(48);
+        }
+        v0_1.append(v1_11);
+        return v0_1.toString();
+    }
+}

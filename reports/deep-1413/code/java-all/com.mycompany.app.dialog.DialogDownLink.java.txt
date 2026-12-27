@@ -1,0 +1,99 @@
+package com.mycompany.app.dialog;
+public class DialogDownLink extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int h0;
+    public com.mycompany.app.main.MainActivity S;
+    public android.content.Context T;
+    public com.mycompany.app.dialog.DialogPreview$PreviewListener U;
+    public String V;
+    public String W;
+    public long X;
+    public android.widget.TextView Y;
+    public com.mycompany.app.view.MyButtonImage Z;
+    public com.mycompany.app.view.MyButtonImage a0;
+    public com.mycompany.app.view.MyButtonImage b0;
+    public com.mycompany.app.view.MyButtonImage c0;
+    public android.widget.TextView d0;
+    public com.mycompany.app.view.MyLineText e0;
+    public com.mycompany.app.dialog.DialogDownSize f0;
+    public String g0;
+
+    public DialogDownLink(com.mycompany.app.main.MainActivity p1, String p2, String p3, long p4, com.mycompany.app.dialog.DialogPreview$PreviewListener p6)
+    {
+        super(p1);
+        super.S = p1;
+        super.T = super.getContext();
+        super.U = p6;
+        super.V = p2;
+        super.W = p3;
+        super.X = p4;
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_down_link, new com.mycompany.app.dialog.DialogDownLink$1(super));
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.T != null) {
+            com.mycompany.app.view.MyLineText v0_6 = this.f0;
+            if (v0_6 != null) {
+                v0_6.dismiss();
+                this.f0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_7 = this.Z;
+            if (v0_7 != null) {
+                v0_7.h();
+                this.Z = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_1 = this.a0;
+            if (v0_1 != null) {
+                v0_1.h();
+                this.a0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_2 = this.b0;
+            if (v0_2 != null) {
+                v0_2.h();
+                this.b0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_4 = this.c0;
+            if (v0_4 != null) {
+                v0_4.h();
+                this.c0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_5 = this.e0;
+            if (v0_5 != null) {
+                v0_5.q();
+                this.e0 = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.U = 0;
+            this.V = 0;
+            this.W = 0;
+            this.Y = 0;
+            this.d0 = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void t()
+    {
+        com.mycompany.app.view.MyButtonImage v0_0 = this.Y;
+        if (v0_0 != null) {
+            String v1_1 = this.X;
+            if (v1_1 <= 0) {
+                v0_0.setVisibility(8);
+                this.Z.setVisibility(0);
+            } else {
+                v0_0.setText(com.mycompany.app.main.MainUtil.e1(v1_1));
+                this.Y.setVisibility(0);
+                this.Z.setVisibility(8);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+}

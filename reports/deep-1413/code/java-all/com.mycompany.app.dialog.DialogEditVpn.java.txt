@@ -1,0 +1,319 @@
+package com.mycompany.app.dialog;
+public class DialogEditVpn extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int l0;
+    public android.app.Activity S;
+    public android.content.Context T;
+    public com.mycompany.app.dialog.DialogSetFull$DialogApplyListener U;
+    public com.mycompany.app.view.MyDialogLinear V;
+    public android.widget.TextView W;
+    public com.mycompany.app.view.MyButtonImage X;
+    public android.widget.TextView Y;
+    public android.widget.TextView Z;
+    public android.widget.TextView a0;
+    public android.widget.TextView b0;
+    public com.mycompany.app.view.MyEditText[] c0;
+    public com.mycompany.app.view.MyLineText d0;
+    public com.mycompany.app.dialog.DialogEditVpn$DialogTask e0;
+    public java.net.HttpURLConnection f0;
+    public boolean g0;
+    public com.mycompany.app.view.MyDialogBottom h0;
+    public boolean i0;
+    public String j0;
+    public String k0;
+
+    public DialogEditVpn(com.mycompany.app.main.MainActivity p1, com.mycompany.app.dialog.DialogSetFull$DialogApplyListener p2)
+    {
+        super(p1);
+        super.S = p1;
+        super.T = super.getContext();
+        super.U = p2;
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_edit_vpn, new com.mycompany.app.dialog.DialogEditVpn$1(super));
+        return;
+    }
+
+    public static java.util.ArrayList t(com.mycompany.app.dialog.DialogEditVpn p9, String p10, boolean p11)
+    {
+        int v1 = 0;
+        if ((p9.T != null) && (!android.text.TextUtils.isEmpty(p10))) {
+            p9.y(1);
+            java.util.ArrayList v2_0 = new StringBuilder("https://dns.google/resolve?name=");
+            v2_0.append(p10);
+            if (p11 == 0) {
+                v2_0.append("&type=A");
+            } else {
+                v2_0.append("&type=AAAA");
+            }
+            int v10_3 = com.mycompany.app.main.MainUtil.E3(0, 0, p9.T, v2_0.toString(), 0, 0);
+            p9.f0 = v10_3;
+            if (v10_3 != 0) {
+                try {
+                    if (p9.T != null) {
+                        int v10_4 = v10_3.getInputStream();
+                        try {
+                            int v11_4 = new java.io.BufferedReader(new java.io.InputStreamReader(v10_4, "UTF-8"));
+                        } catch (java.util.ArrayList v2_5) {
+                            v11_4 = 0;
+                            v2_5.printStackTrace();
+                            java.util.ArrayList v2_8 = 0;
+                        } catch (java.util.ArrayList v2_4) {
+                            v11_4 = 0;
+                            v2_4.printStackTrace();
+                            p9.g0 = 1;
+                        }
+                        java.util.ArrayList v2_7 = new StringBuilder();
+                        while(true) {
+                            int v3_5 = v11_4.readLine();
+                            if (v3_5 != 0) {
+                                if (p9.T == null) {
+                                    break;
+                                }
+                                if (!android.text.TextUtils.isEmpty(v3_5)) {
+                                    v2_7.append(v3_5);
+                                } else {
+                                }
+                            }
+                            v2_8 = v2_7.toString();
+                        }
+                    } else {
+                        return v1;
+                    }
+                } catch (java.util.ArrayList v2_5) {
+                    v10_4 = 0;
+                    v11_4 = 0;
+                } catch (java.util.ArrayList v2_4) {
+                    v10_4 = 0;
+                    v11_4 = 0;
+                }
+                if (v11_4 != 0) {
+                    try {
+                        v11_4.close();
+                    } catch (int v11_5) {
+                        v11_5.printStackTrace();
+                    }
+                }
+                if (v10_4 != 0) {
+                    try {
+                        v10_4.close();
+                    } catch (int v10_5) {
+                        v10_5.printStackTrace();
+                    }
+                }
+                p9.y(1);
+                if ((p9.T != null) && (!android.text.TextUtils.isEmpty(v2_8))) {
+                    Exception v9_5 = com.mycompany.app.main.MainUtil.z0(com.mycompany.app.main.MainUtil.C7(v2_8));
+                    if (v9_5 != null) {
+                        try {
+                            Exception v9_6 = v9_5.getJSONArray("Answer");
+                        } catch (Exception v9_7) {
+                            v9_7.printStackTrace();
+                            v9_6 = 0;
+                        } catch (Exception v9_1) {
+                            v9_1.printStackTrace();
+                        }
+                        if (v9_6 != null) {
+                            int v10_7 = v9_6.length();
+                            int v11_1 = 0;
+                            java.util.ArrayList v2_1 = 0;
+                            while (v11_1 < v10_7) {
+                                try {
+                                    int v3_0 = v9_6.getJSONObject(v11_1).getString("data");
+                                } catch (int v3_1) {
+                                    v3_1.printStackTrace();
+                                    v3_0 = 0;
+                                }
+                                if (!android.text.TextUtils.isEmpty(v3_0)) {
+                                    if (v2_1 == null) {
+                                        v2_1 = new java.util.ArrayList();
+                                    }
+                                    v2_1.add(v3_0);
+                                    if (v2_1.size() > 1) {
+                                        break;
+                                    }
+                                } else {
+                                }
+                                v11_1++;
+                            }
+                            v1 = v2_1;
+                        } else {
+                        }
+                    }
+                }
+            }
+        }
+        return v1;
+    }
+
+    public final void dismiss()
+    {
+        int v0_0 = 0;
+        this.c = 0;
+        if (this.T != null) {
+            this.v();
+            this.y(0);
+            int v1_2 = this.e0;
+            if (v1_2 != 0) {
+                v1_2.c = 1;
+            }
+            this.e0 = 0;
+            com.mycompany.app.view.MyEditText[] v2_0 = this.V;
+            if (v2_0 != null) {
+                v2_0.b();
+                this.V = 0;
+            }
+            com.mycompany.app.view.MyEditText[] v2_1 = this.c0;
+            if (v2_1 != null) {
+                int v3 = v2_1.length;
+                while (v0_0 < v3) {
+                    com.mycompany.app.view.MyEditText v4 = v2_1[v0_0];
+                    if (v4 != null) {
+                        v4.c();
+                    }
+                    v0_0++;
+                }
+                this.c0 = 0;
+            }
+            int v0_1 = this.X;
+            if (v0_1 != 0) {
+                v0_1.h();
+                this.X = 0;
+            }
+            int v0_2 = this.d0;
+            if (v0_2 != 0) {
+                v0_2.q();
+                this.d0 = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.U = 0;
+            this.W = 0;
+            this.Y = 0;
+            this.Z = 0;
+            this.a0 = 0;
+            this.b0 = 0;
+            this.j0 = 0;
+            this.k0 = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final String u()
+    {
+        android.content.Context v0_0 = this.c0;
+        if ((v0_0 != null) && (v0_0.length == 5)) {
+            android.content.Context v0_4 = v0_0[0];
+            if (v0_4 != null) {
+                int v2_1 = com.mycompany.app.main.MainUtil.o6(com.mycompany.app.main.MainUtil.N0(v0_4, 1));
+                if (!android.text.TextUtils.isEmpty(v2_1)) {
+                    if ((v2_1.startsWith("https://")) && (v2_1.length() != 8)) {
+                        if (v2_1.indexOf("/", 8) > 8) {
+                            return v2_1;
+                        } else {
+                            com.mycompany.app.main.MainUtil.w6(v0_4);
+                            com.mycompany.app.main.MainUtil.x7(this.T, com.mycompany.app.soulbrowser.R$string.invalid_url);
+                            return 0;
+                        }
+                    } else {
+                        com.mycompany.app.main.MainUtil.w6(v0_4);
+                        com.mycompany.app.main.MainUtil.x7(this.T, com.mycompany.app.soulbrowser.R$string.invalid_url);
+                    }
+                } else {
+                    com.mycompany.app.main.MainUtil.w6(v0_4);
+                    com.mycompany.app.main.MainUtil.x7(this.T, com.mycompany.app.soulbrowser.R$string.input_url);
+                    return 0;
+                }
+            } else {
+                return 0;
+            }
+        }
+        return 0;
+    }
+
+    public final void v()
+    {
+        int v0_0 = this.h0;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.h0 = 0;
+        }
+        return;
+    }
+
+    public final void w(String p6, boolean p7)
+    {
+        com.mycompany.app.dialog.DialogEditVpn$6 v0_0 = this.c0;
+        if ((v0_0 != null) && (v0_0.length == 5)) {
+            if (!android.text.TextUtils.isEmpty(p6)) {
+                com.mycompany.app.view.MyDialogBottom v6_1 = p6.split(",");
+                if ((v6_1 != null) && (v6_1.length == 4)) {
+                    com.mycompany.app.dialog.DialogEditVpn$6 v0_2 = 0;
+                    while (v0_2 < 4) {
+                        com.mycompany.app.view.MyEditText v2_0 = v6_1[v0_2];
+                        if ((!android.text.TextUtils.isEmpty(v2_0)) && (!"x".equals(v2_0))) {
+                            this.c0[(v0_2 + 1)].setText(v2_0);
+                        } else {
+                            this.c0[(v0_2 + 1)].setText(0);
+                        }
+                        v0_2++;
+                    }
+                    if ((com.mycompany.app.pref.PrefTts.z) && ((p7 != null) && ((this.S != null) && (this.h0 == null)))) {
+                        this.v();
+                        com.mycompany.app.view.MyDialogBottom v6_6 = new com.mycompany.app.view.MyDialogBottom(this.S);
+                        this.h0 = v6_6;
+                        v6_6.d(com.mycompany.app.soulbrowser.R$layout.dialog_confirm, new com.mycompany.app.dialog.DialogEditVpn$6(this));
+                        this.h0.setOnDismissListener(new com.mycompany.app.dialog.DialogEditVpn$7(this));
+                    }
+                }
+            } else {
+                return;
+            }
+        }
+        return;
+    }
+
+    public final void x(android.view.View p6)
+    {
+        if (p6 != null) {
+            com.mycompany.app.view.MyEditText[] v0 = this.c0;
+            if (v0 != null) {
+                int v1 = v0.length;
+                int v2 = 0;
+                while (v2 < v1) {
+                    int v4_0;
+                    com.mycompany.app.view.MyEditText v3 = v0[v2];
+                    if (!v3.equals(p6)) {
+                        v4_0 = -2434342;
+                    } else {
+                        v4_0 = -14784824;
+                    }
+                    v3.setElineColor(v4_0);
+                    v2++;
+                }
+            }
+        }
+        return;
+    }
+
+    public final void y(boolean p2)
+    {
+        if (p2 == null) {
+            java.net.HttpURLConnection v2_2 = this.f0;
+            this.f0 = 0;
+            if (v2_2 != null) {
+                this.k(new com.mycompany.app.dialog.DialogEditVpn$5(v2_2));
+                return;
+            } else {
+                return;
+            }
+        } else {
+            java.net.HttpURLConnection v2_1 = this.f0;
+            if (v2_1 != null) {
+                v2_1.disconnect();
+                this.f0 = 0;
+            }
+            return;
+        }
+    }
+}

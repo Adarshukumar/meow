@@ -1,0 +1,168 @@
+package com.mycompany.app.expand;
+public abstract class ExpandListAdapter extends android.widget.BaseExpandableListAdapter {
+    public android.util.SparseArray a;
+    public boolean b;
+
+    public static int a(int p1)
+    {
+        if (com.mycompany.app.main.MainApp.X0 != 0) {
+            int v1_2 = Math.round((((((float) Math.abs(p1)) / ((float) com.mycompany.app.main.MainApp.X0)) * 1109393408) + 1128792064));
+            if (v1_2 <= 400) {
+                return v1_2;
+            } else {
+                return 400;
+            }
+        } else {
+            return 300;
+        }
+    }
+
+    public final com.mycompany.app.expand.ExpandListAdapter$GroupInfo b(int p4)
+    {
+        android.util.SparseArray v0 = this.a;
+        com.mycompany.app.expand.ExpandListAdapter$GroupInfo v1_1 = ((com.mycompany.app.expand.ExpandListAdapter$GroupInfo) v0.get(p4));
+        if (v1_1 == null) {
+            v1_1 = new com.mycompany.app.expand.ExpandListAdapter$GroupInfo();
+            v1_1.a = 0;
+            v1_1.b = 0;
+            v1_1.e = -1;
+            v0.put(p4, v1_1);
+        }
+        return v1_1;
+    }
+
+    public abstract android.view.View c(int p0, int p1, android.view.View p2, android.view.ViewGroup p3);
+
+    public abstract int d(int p0);
+
+    public final boolean e(int p1)
+    {
+        return this.b(p1).a;
+    }
+
+    public final int getChildType(int p1, int p2)
+    {
+        if (!this.b(p1).a) {
+            return 1;
+        } else {
+            return 0;
+        }
+    }
+
+    public final int getChildTypeCount()
+    {
+        return 2;
+    }
+
+    public final android.view.View getChildView(int p18, int p19, boolean p20, android.view.View p21, android.view.ViewGroup p22)
+    {
+        com.mycompany.app.expand.ExpandListAdapter v1_6 = p21;
+        int v2_3 = p22;
+        com.mycompany.app.expand.ExpandListAdapter$GroupInfo v8 = this.b(p18);
+        if (v8.a) {
+            com.mycompany.app.expand.ExpandListAdapter$GroupInfo v4_0 = -1;
+            com.mycompany.app.expand.ExpandListAdapter$DummyView v5_0 = 0;
+            if (!(p21 instanceof com.mycompany.app.expand.ExpandListAdapter$DummyView)) {
+                v1_6 = new com.mycompany.app.expand.ExpandListAdapter$DummyView(p22.getContext());
+                v1_6.c = new java.util.ArrayList();
+                v1_6.setLayoutParams(new android.widget.AbsListView$LayoutParams(-1, 0));
+            }
+            com.mycompany.app.expand.ExpandListAdapter$DummyView v9 = v1_6;
+            if (p19 >= v8.c) {
+                com.mycompany.app.expand.ExpandListAdapter$DummyView v11_1 = ((com.mycompany.app.expand.ExpandListAdapter$DummyView) v9);
+                v11_1.c.clear();
+                Integer v0_25 = ((android.widget.ExpandableListView) p22).getDivider();
+                com.mycompany.app.expand.ExpandListAdapter v1_8 = p22.getMeasuredWidth();
+                com.mycompany.app.expand.ExpandListAdapter$ExpandAnimation v3_9 = ((android.widget.ExpandableListView) p22).getDividerHeight();
+                if (v0_25 != null) {
+                    v11_1.j = v0_25;
+                    v11_1.k = v1_8;
+                    v11_1.l = v3_9;
+                    v0_25.setBounds(0, 0, v1_8, v3_9);
+                }
+                Integer v0_27 = android.view.View$MeasureSpec.makeMeasureSpec(p22.getWidth(), 1073741824);
+                com.mycompany.app.expand.ExpandListAdapter$ExpandAnimation v3_10 = android.view.View$MeasureSpec.makeMeasureSpec(0, 0);
+                int v12_2 = p22.getHeight();
+                com.mycompany.app.expand.ExpandListAdapter$ExpandAnimation v13_3 = Math.min(v8.d, this.d(p18));
+                com.mycompany.app.expand.ExpandListAdapter$2 v14_2 = v8.c;
+                int v19_1 = v3_10;
+                int v15 = 0;
+                while (v14_2 < v13_3) {
+                    com.mycompany.app.expand.ExpandListAdapter v1_10;
+                    com.mycompany.app.expand.ExpandListAdapter$ExpandAnimation v3_12 = this.c(p18, v14_2, 0, v2_3);
+                    android.view.ViewGroup$LayoutParams v16 = v3_12.getLayoutParams();
+                    if (v16 != null) {
+                        v1_10 = v16;
+                    } else {
+                        v1_10 = new android.widget.AbsListView$LayoutParams(v4_0, -2, 0);
+                        v3_12.setLayoutParams(v1_10);
+                    }
+                    com.mycompany.app.expand.ExpandListAdapter v1_13;
+                    v3_12.layout(0, 0, v11_1.getWidth(), v3_12.getMeasuredHeight());
+                    v11_1.c.add(v3_12);
+                    com.mycompany.app.expand.ExpandListAdapter v1_12 = v1_10.height;
+                    if (v1_12 <= null) {
+                        v1_13 = v19_1;
+                    } else {
+                        v1_13 = android.view.View$MeasureSpec.makeMeasureSpec(v1_12, 1073741824);
+                    }
+                    v3_12.measure(v0_27, v1_13);
+                    v15 += v3_12.getMeasuredHeight();
+                    if (v15 < v12_2) {
+                        v14_2++;
+                        v2_3 = p22;
+                        v4_0 = -1;
+                    } else {
+                        v15 += (((v13_3 - v14_2) - 1) * (v15 / (v14_2 + 1)));
+                        break;
+                    }
+                }
+                Integer v0_0 = v11_1.getTag();
+                if (v0_0 != null) {
+                    v5_0 = ((Integer) v0_0).intValue();
+                }
+                Integer v0_2 = v8.b;
+                if ((v0_2 == null) || (v5_0 == 1)) {
+                    if ((v0_2 == null) && (v5_0 != 2)) {
+                        if (v8.e == -1) {
+                            v8.e = v15;
+                        }
+                        com.mycompany.app.expand.ExpandListAdapter$ExpandAnimation v13_1 = new com.mycompany.app.expand.ExpandListAdapter$ExpandAnimation;
+                        v13_1(this, v11_1, v8.e, v8.f, v8);
+                        v13_1.setDuration(((long) com.mycompany.app.expand.ExpandListAdapter.a((v8.f - v8.e))));
+                        v13_1.setInterpolator(new android.view.animation.DecelerateInterpolator());
+                        com.mycompany.app.expand.ExpandListAdapter$2 v14_0 = new com.mycompany.app.expand.ExpandListAdapter$2;
+                        v14_0(this, p18, ((android.widget.ExpandableListView) p22), v8, v11_1);
+                        v13_1.setAnimationListener(v14_0);
+                        v11_1.startAnimation(v13_1);
+                        v11_1.setTag(Integer.valueOf(2));
+                    }
+                } else {
+                    com.mycompany.app.expand.ExpandListAdapter$ExpandAnimation v10_0 = new com.mycompany.app.expand.ExpandListAdapter$ExpandAnimation;
+                    v10_0(this, v11_1, 0, v15, v8);
+                    v10_0.setDuration(((long) com.mycompany.app.expand.ExpandListAdapter.a(v15)));
+                    v10_0.setInterpolator(new android.view.animation.AccelerateInterpolator());
+                    v10_0.setAnimationListener(new com.mycompany.app.expand.ExpandListAdapter$1(this, p18, v8, v11_1));
+                    v11_1.startAnimation(v10_0);
+                    v11_1.setTag(Integer.valueOf(1));
+                }
+                return v9;
+            } else {
+                v9.getLayoutParams().height = 0;
+                return v9;
+            }
+        } else {
+            return this.c(p18, p19, p21, p22);
+        }
+    }
+
+    public final int getChildrenCount(int p3)
+    {
+        com.mycompany.app.expand.ExpandListAdapter$GroupInfo v0 = this.b(p3);
+        if (!v0.a) {
+            return this.d(p3);
+        } else {
+            return (v0.c + 1);
+        }
+    }
+}

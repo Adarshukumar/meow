@@ -1,0 +1,412 @@
+package com.mycompany.app.setting;
+public class SettingNews extends com.mycompany.app.setting.SettingActivity {
+    public static final int[] T1;
+    public static final int[] U1;
+    public String[] D1;
+    public String[] E1;
+    public android.widget.PopupMenu F1;
+    public android.widget.PopupMenu G1;
+    public com.mycompany.app.dialog.DialogSeekSimple H1;
+    public android.widget.PopupMenu I1;
+    public android.widget.PopupMenu J1;
+    public com.mycompany.app.dialog.DialogEditText K1;
+    public com.mycompany.app.dialog.DialogEditIcon L1;
+    public com.mycompany.app.dialog.DialogNewsLocale M1;
+    public com.mycompany.app.dialog.DialogTransLang N1;
+    public boolean O1;
+    public String P1;
+    public int Q1;
+    public boolean R1;
+    public int S1;
+
+    static SettingNews()
+    {
+        int v2 = com.mycompany.app.soulbrowser.R$string.open_url;
+        int v4 = com.mycompany.app.soulbrowser.R$string.group_url;
+        com.mycompany.app.setting.SettingNews.T1 = new int[] {com.mycompany.app.soulbrowser.R$string.reader_mode, com.mycompany.app.soulbrowser.R$string.secret_tab});
+        int[] v0_2 = new int[7];
+        v0_2 = {0, 1, 2, 3, 4, 5, 6};
+        com.mycompany.app.setting.SettingNews.U1 = v0_2;
+        return;
+    }
+
+    public SettingNews()
+    {
+        return;
+    }
+
+    public static void D0(com.mycompany.app.setting.SettingNews p4, int p5)
+    {
+        if (!p4.R1) {
+            if (com.mycompany.app.pref.PrefZtwo.W != p5) {
+                com.mycompany.app.pref.PrefZtwo.W = p5;
+                com.mycompany.app.pref.PrefSet.f(p4.N0, 16, p5, "mRecentLocal");
+                int v0_1 = p4.t1;
+                if (v0_1 != 0) {
+                    v0_1.D(6, p4.F0(p5));
+                }
+                com.mycompany.app.setting.SettingNews$12 v5_2 = com.mycompany.app.pref.PrefZtwo.W;
+                if ((v5_2 != -1) && (v5_2 < p4.S1)) {
+                    p4.b0(new com.mycompany.app.setting.SettingNews$12(p4));
+                }
+            }
+        } else {
+            if (com.mycompany.app.pref.PrefZtwo.X != p5) {
+                com.mycompany.app.pref.PrefZtwo.X = p5;
+                com.mycompany.app.pref.PrefSet.f(p4.N0, 16, p5, "mRecentTitle");
+                int v0_5 = p4.t1;
+                if (v0_5 != 0) {
+                    v0_5.D(9, p4.F0(p5));
+                }
+                com.mycompany.app.setting.SettingNews$12 v5_4 = com.mycompany.app.pref.PrefZtwo.X;
+                if ((v5_4 != -1) && (v5_4 < p4.S1)) {
+                }
+            }
+        }
+        return;
+    }
+
+    public static boolean E0(android.content.Context p8)
+    {
+        if (p8 != null) {
+            int v4_0;
+            int v1_1 = com.mycompany.app.main.MainConst.m[5];
+            float v3_1 = com.mycompany.app.main.MainConst.l[5];
+            int v6 = 1;
+            if (com.mycompany.app.pref.PrefZtwo.F) {
+                v4_0 = 0;
+            } else {
+                com.mycompany.app.pref.PrefZtwo.F = 1;
+                com.mycompany.app.pref.PrefSet.j(p8, 16, "mNewsUse");
+                v4_0 = 1;
+            }
+            if (!android.text.TextUtils.isEmpty(com.mycompany.app.pref.PrefZtwo.G)) {
+                com.mycompany.app.pref.PrefZtwo.G = "";
+                com.mycompany.app.pref.PrefSet.j(p8, 16, "mNewsUrl");
+                v4_0 = 1;
+            }
+            if (com.mycompany.app.pref.PrefZtwo.W != 5) {
+                com.mycompany.app.pref.PrefZtwo.W = 5;
+                com.mycompany.app.pref.PrefSet.j(p8, 16, "mRecentLocal");
+                v4_0 = 1;
+            }
+            if (com.mycompany.app.pref.PrefZtwo.X != 5) {
+                com.mycompany.app.pref.PrefZtwo.X = 5;
+                com.mycompany.app.pref.PrefSet.j(p8, 16, "mRecentTitle");
+                v4_0 = 1;
+            }
+            if (!com.mycompany.app.pref.PrefZtwo.J) {
+                com.mycompany.app.pref.PrefZtwo.J = 1;
+                com.mycompany.app.pref.PrefSet.j(p8, 16, "mNewsTitle");
+                v4_0 = 1;
+            }
+            if (com.mycompany.app.pref.PrefZtwo.H != 0) {
+                com.mycompany.app.pref.PrefZtwo.H = 0;
+                com.mycompany.app.pref.PrefSet.j(p8, 16, "mNewsOpen");
+                v4_0 = 1;
+            }
+            if (!com.mycompany.app.pref.PrefZtri.w) {
+                com.mycompany.app.pref.PrefZtri.w = 1;
+                com.mycompany.app.pref.PrefSet.j(p8, 17, "mNewsIcon");
+                v4_0 = 1;
+            }
+            if ((com.mycompany.app.pref.PrefEditor.L == 0) && ((com.mycompany.app.pref.PrefEditor.M == v1_1) && (Float.compare(com.mycompany.app.pref.PrefEditor.N, v3_1) == 0))) {
+                v6 = v4_0;
+            } else {
+                com.mycompany.app.pref.PrefEditor.L = 0;
+                com.mycompany.app.pref.PrefEditor.M = v1_1;
+                com.mycompany.app.pref.PrefEditor.N = v3_1;
+                com.mycompany.app.pref.PrefEditor.O = com.mycompany.app.pref.PrefEditor.q(v1_1, 0);
+                com.mycompany.app.pref.PrefEditor v8_1 = com.mycompany.app.pref.PrefEditor.r(p8);
+                v8_1.p("mNewsAlpha");
+                v8_1.p("mNewsColor");
+                v8_1.p("mNewsPos");
+                v8_1.b();
+            }
+            return v6;
+        } else {
+            return 0;
+        }
+    }
+
+    public final String F0(int p2)
+    {
+        if (p2 >= null) {
+            if (p2 != null) {
+                return android.support.v4.media.a.f("", p2);
+            } else {
+                return this.getString(com.mycompany.app.soulbrowser.R$string.history_zero);
+            }
+        } else {
+            return this.getString(com.mycompany.app.soulbrowser.R$string.history_none);
+        }
+    }
+
+    public final String G0()
+    {
+        String v0_0 = this.D1;
+        if (v0_0 != null) {
+            int v2 = com.mycompany.app.pref.PrefZtwo.I;
+            if ((v2 < 0) || (v2 >= v0_0.length)) {
+                return 0;
+            } else {
+                return v0_0[v2];
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final String H0()
+    {
+        if (!com.mycompany.app.pref.PrefZtwo.J) {
+            return this.getString(com.mycompany.app.soulbrowser.R$string.not_used);
+        } else {
+            return com.mycompany.app.pref.PrefZtwo.K;
+        }
+    }
+
+    public final void I0()
+    {
+        int v0_0 = this.K1;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.K1 = 0;
+        }
+        return;
+    }
+
+    public final void J0()
+    {
+        int v0_0 = this.M1;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.M1 = 0;
+        }
+        return;
+    }
+
+    public final void K0()
+    {
+        int v0_0 = this.N1;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.N1 = 0;
+        }
+        return;
+    }
+
+    public final boolean L0()
+    {
+        if (this.H1 == null) {
+            if (this.K1 == null) {
+                if (this.L1 == null) {
+                    if (this.M1 == null) {
+                        if (this.N1 == null) {
+                            return 0;
+                        } else {
+                            return 1;
+                        }
+                    } else {
+                        return 1;
+                    }
+                } else {
+                    return 1;
+                }
+            } else {
+                return 1;
+            }
+        } else {
+            return 1;
+        }
+    }
+
+    public final void M0(com.mycompany.app.setting.SettingListAdapter$ViewHolder p3, boolean p4)
+    {
+        int v0_0 = this.G1;
+        if (v0_0 == 0) {
+            if (v0_0 != 0) {
+                v0_0.dismiss();
+                this.G1 = 0;
+            }
+            if (p3 != null) {
+                com.mycompany.app.view.MyStatusRelative v3_6 = p3.C;
+                if (v3_6 != null) {
+                    this.R1 = p4;
+                    if (p4 == null) {
+                        this.S1 = com.mycompany.app.pref.PrefZtwo.W;
+                    } else {
+                        this.S1 = com.mycompany.app.pref.PrefZtwo.X;
+                    }
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        this.G1 = new android.widget.PopupMenu(this, v3_6);
+                    } else {
+                        this.G1 = new android.widget.PopupMenu(new android.view.ContextThemeWrapper(this, com.mycompany.app.soulbrowser.R$style.MenuThemeDark), v3_6);
+                    }
+                    com.mycompany.app.view.MyStatusRelative v3_2 = this.G1.getMenu();
+                    v3_2.add(0, 0, 0, com.mycompany.app.soulbrowser.R$string.history_zero);
+                    v3_2.add(0, 1, 0, com.mycompany.app.soulbrowser.R$string.history_none);
+                    v3_2.add(0, 2, 0, com.mycompany.app.soulbrowser.R$string.setting);
+                    this.G1.setOnMenuItemClickListener(new com.mycompany.app.setting.SettingNews$7(this));
+                    this.G1.setOnDismissListener(new com.mycompany.app.setting.SettingNews$8(this));
+                    com.mycompany.app.view.MyStatusRelative v3_5 = this.l1;
+                    if (v3_5 != null) {
+                        v3_5.post(new com.mycompany.app.setting.SettingNews$9(this));
+                    } else {
+                        return;
+                    }
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onCreate(android.os.Bundle p5)
+    {
+        super.onCreate(p5);
+        this.D1 = this.getResources().getStringArray(com.mycompany.app.soulbrowser.R$array.news_lang);
+        this.E1 = this.getResources().getStringArray(com.mycompany.app.soulbrowser.R$array.news_code);
+        this.O1 = com.mycompany.app.pref.PrefZtwo.F;
+        this.P1 = com.mycompany.app.pref.PrefZtwo.G;
+        this.Q1 = com.mycompany.app.pref.PrefZtwo.I;
+        this.A0(com.mycompany.app.soulbrowser.R$layout.setting_list, com.mycompany.app.soulbrowser.R$string.news_title);
+        this.u1 = com.mycompany.app.main.MainApp.x1;
+        this.z0(2, new com.mycompany.app.setting.SettingNews$1(this));
+        com.mycompany.app.setting.SettingNews$3 v5_11 = new com.mycompany.app.setting.SettingListAdapter(((java.util.ArrayList) this.s0()), 0, this.s1, new com.mycompany.app.setting.SettingNews$2(this));
+        this.t1 = v5_11;
+        this.r1.setAdapter(v5_11);
+        com.mycompany.app.setting.SettingNews$3 v5_12 = this.D1;
+        if (v5_12 != null) {
+            int v0_6 = com.mycompany.app.pref.PrefZtwo.I;
+            if ((v0_6 < 0) || (v0_6 >= v5_12.length)) {
+                this.b0(new com.mycompany.app.setting.SettingNews$3(this));
+            }
+        }
+        this.B0();
+        return;
+    }
+
+    public final void onDestroy()
+    {
+        super.onDestroy();
+        this.D1 = 0;
+        this.E1 = 0;
+        this.P1 = 0;
+        return;
+    }
+
+    public final void onPause()
+    {
+        super.onPause();
+        if (this.isFinishing()) {
+            com.mycompany.app.data.DataNews v0_9 = this.H1;
+            if (v0_9 != null) {
+                v0_9.dismiss();
+                this.H1 = 0;
+            }
+            this.I0();
+            com.mycompany.app.data.DataNews v0_0 = this.L1;
+            if (v0_0 != null) {
+                v0_0.dismiss();
+                this.L1 = 0;
+            }
+            this.J0();
+            this.K0();
+            com.mycompany.app.data.DataNews v0_1 = this.F1;
+            if (v0_1 != null) {
+                v0_1.dismiss();
+                this.F1 = 0;
+            }
+            com.mycompany.app.data.DataNews v0_3 = this.G1;
+            if (v0_3 != null) {
+                v0_3.dismiss();
+                this.G1 = 0;
+            }
+            com.mycompany.app.data.DataNews v0_4 = this.I1;
+            if (v0_4 != null) {
+                v0_4.dismiss();
+                this.I1 = 0;
+            }
+            com.mycompany.app.data.DataNews v0_5 = this.J1;
+            if (v0_5 != null) {
+                v0_5.dismiss();
+                this.J1 = 0;
+            }
+            if ((this.O1 != com.mycompany.app.pref.PrefZtwo.F) || ((this.Q1 != com.mycompany.app.pref.PrefZtwo.I) || (!com.mycompany.app.main.MainUtil.V4(this.P1, com.mycompany.app.pref.PrefZtwo.G)))) {
+                if (com.mycompany.app.pref.PrefZtwo.L == 9) {
+                    com.mycompany.app.pref.PrefZtwo.L = 0;
+                    com.mycompany.app.pref.PrefZtwo.M = "";
+                    String v2_5 = this.N0;
+                    if (v2_5 != null) {
+                        com.mycompany.app.data.DataNews v0_13 = com.mycompany.app.pref.PrefZtwo.q(v2_5, 0);
+                        if (v0_13 != null) {
+                            v0_13.m(com.mycompany.app.pref.PrefZtwo.L, "mNewsTopic");
+                            v0_13.o("mNewsSearch", com.mycompany.app.pref.PrefZtwo.M);
+                            v0_13.a();
+                        }
+                    }
+                }
+                if (!com.mycompany.app.pref.PrefZtwo.F) {
+                    com.mycompany.app.data.DataNews.a(this.N0).c(0);
+                }
+            }
+        }
+        return;
+    }
+
+    public final java.util.List s0()
+    {
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v2_1 = com.mycompany.app.setting.SettingNews.T1;
+        if (!com.mycompany.app.quick.QuickView.o()) {
+            int v10_0 = com.mycompany.app.pref.PrefEditor.q(com.mycompany.app.pref.PrefEditor.M, com.mycompany.app.pref.PrefEditor.L);
+            java.util.ArrayList v1_3 = new java.util.ArrayList();
+            v1_3.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(0, 1));
+            com.mycompany.app.setting.SettingListAdapter$SettingItem v4_3 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+            v4_3(1, com.mycompany.app.soulbrowser.R$string.news_show, com.mycompany.app.soulbrowser.R$string.not_support_locale, 1, com.mycompany.app.pref.PrefZtwo.F, 1);
+            v1_3.add(v4_3);
+            com.mycompany.app.setting.SettingListAdapter$SettingItem v4_4 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+            v4_4(2, com.mycompany.app.soulbrowser.R$string.news_info_1, com.mycompany.app.soulbrowser.R$string.news_info_2, "https://news.google.com/rss", 0);
+            v1_3.add(v4_4);
+            com.mycompany.app.setting.SettingListAdapter$SettingItem v4_5 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+            v4_5(3, com.mycompany.app.soulbrowser.R$string.open_with, v2_1[com.mycompany.app.pref.PrefZtwo.H], 0, 2);
+            v1_3.add(v4_5);
+            v1_3.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(4, 0));
+            com.mycompany.app.setting.SettingListAdapter$SettingItem v2_4 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+            v2_4(5, com.mycompany.app.soulbrowser.R$string.news_locale, this.G0(), 0, 1);
+            v1_3.add(v2_4);
+            com.mycompany.app.setting.SettingListAdapter$SettingItem v2_5 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+            v2_5(6, com.mycompany.app.soulbrowser.R$string.recent_lang, this.F0(com.mycompany.app.pref.PrefZtwo.W), 0, 2);
+            v1_3.add(v2_5);
+            v1_3.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(7, 0));
+            com.mycompany.app.setting.SettingListAdapter$SettingItem v2_8 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+            v2_8(8, com.mycompany.app.soulbrowser.R$string.news_trans, this.H0(), 0, 1);
+            v1_3.add(v2_8);
+            com.mycompany.app.setting.SettingListAdapter$SettingItem v2_9 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+            v2_9(9, com.mycompany.app.soulbrowser.R$string.recent_lang, this.F0(com.mycompany.app.pref.PrefZtwo.X), 0, 2);
+            v1_3.add(v2_9);
+            v1_3.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(10, 0));
+            com.mycompany.app.setting.SettingListAdapter$SettingItem v2_12 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+            v2_12(11, com.mycompany.app.soulbrowser.R$string.search_icon, com.mycompany.app.soulbrowser.R$string.long_move_guide, 1, com.mycompany.app.pref.PrefZtri.w, 1);
+            v1_3.add(v2_12);
+            com.mycompany.app.setting.SettingListAdapter$SettingItem v2_0 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+            v2_0(12, com.mycompany.app.soulbrowser.R$string.icon_color, v10_0, 2, 0);
+            com.mycompany.app.dialog.a.w(v1_3, v2_0, 13, 0);
+            return v1_3;
+        } else {
+            java.util.ArrayList v1_1 = new java.util.ArrayList();
+            v1_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(0, 1));
+            com.mycompany.app.setting.SettingListAdapter$SettingItem v4_0 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+            v4_0(1, com.mycompany.app.soulbrowser.R$string.news_show, com.mycompany.app.soulbrowser.R$string.not_support_locale, 1, com.mycompany.app.pref.PrefZtwo.F, 1);
+            v1_1.add(v4_0);
+            com.mycompany.app.setting.SettingListAdapter$SettingItem v4_1 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+            v4_1(2, com.mycompany.app.soulbrowser.R$string.news_info_1, com.mycompany.app.pref.PrefZtwo.G, 0, 0);
+            v1_1.add(v4_1);
+            com.mycompany.app.setting.SettingListAdapter$SettingItem v4_2 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+            v4_2(3, com.mycompany.app.soulbrowser.R$string.open_with, v2_1[com.mycompany.app.pref.PrefZtwo.H], 0, 2);
+            com.mycompany.app.dialog.a.w(v1_1, v4_2, 4, 0);
+            return v1_1;
+        }
+    }
+}

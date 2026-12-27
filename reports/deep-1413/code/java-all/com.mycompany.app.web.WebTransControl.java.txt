@@ -1,0 +1,407 @@
+package com.mycompany.app.web;
+public class WebTransControl extends android.widget.FrameLayout {
+    public boolean A;
+    public String B;
+    public boolean c;
+    public android.content.Context j;
+    public com.mycompany.app.web.WebTransControl$TransCtrlListener k;
+    public int l;
+    public android.view.View m;
+    public com.mycompany.app.view.MyLineText n;
+    public com.mycompany.app.view.MyLineText o;
+    public com.mycompany.app.view.MyButtonImage p;
+    public int q;
+    public android.graphics.Paint r;
+    public android.graphics.RectF s;
+    public boolean t;
+    public int u;
+    public com.mycompany.app.view.MyProgressDrawable v;
+    public int w;
+    public int x;
+    public android.animation.ValueAnimator y;
+    public boolean z;
+
+    public WebTransControl(android.content.Context p1, android.util.AttributeSet p2)
+    {
+        super(p1, p2);
+        super.c = 1;
+        super.j = p1;
+        return;
+    }
+
+    private void setTransLang(String p2)
+    {
+        if ((this.j != null) && (this.o != null)) {
+            if (!com.mycompany.app.main.MainUtil.V4(this.B, p2)) {
+                this.B = p2;
+                if (android.text.TextUtils.isEmpty(p2)) {
+                    p2 = this.j.getString(com.mycompany.app.soulbrowser.R$string.translate);
+                }
+                this.o.setText(p2);
+            } else {
+                return;
+            }
+        }
+        return;
+    }
+
+    private void setTransLoad(boolean p4)
+    {
+        long v0_0 = this.o;
+        if (v0_0 != 0) {
+            if (this.t != p4) {
+                this.t = p4;
+                if (p4 == null) {
+                    v0_0.setVisibility(0);
+                    com.mycompany.app.web.WebTransControl$5 v4_6 = this.v;
+                    if (v4_6 != null) {
+                        v4_6.stop();
+                    }
+                    this.invalidate();
+                } else {
+                    com.mycompany.app.web.WebTransControl$5 v4_2;
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        v4_2 = -13022805;
+                    } else {
+                        v4_2 = -328966;
+                    }
+                    if (this.v == null) {
+                        long v0_3 = com.mycompany.app.main.MainUtil.E(this.j, 1073741824);
+                        this.u = Math.round((1091567616 * v0_3));
+                        android.graphics.Paint v1_6 = new com.mycompany.app.view.MyProgressDrawable(v0_3, v4_2);
+                        this.v = v1_6;
+                        v1_6.setCallback(this);
+                        this.c(this.getWidth(), this.getHeight());
+                    }
+                    long v0_5 = this.v;
+                    android.graphics.Paint v1_8 = v0_5.m;
+                    if ((v1_8 != null) && (v0_5.r != v4_2)) {
+                        v0_5.r = v4_2;
+                        v1_8.setColor(v4_2);
+                    }
+                    this.postDelayed(new com.mycompany.app.web.WebTransControl$5(this), 200);
+                }
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void a()
+    {
+        if (this.n != null) {
+            this.d();
+            if (this.l != 0) {
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    this.p.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_language_black_24);
+                } else {
+                    this.p.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_language_dark_24);
+                }
+            } else {
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    this.p.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_more_vert_black_24);
+                } else {
+                    this.p.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_more_vert_dark_24);
+                }
+            }
+            if (!com.mycompany.app.main.MainApp.B1) {
+                this.n.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal);
+                this.o.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal);
+                this.p.setBgPreColor(-2039584);
+            } else {
+                this.n.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal_dark);
+                this.o.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal_dark);
+                this.p.setBgPreColor(-12632257);
+            }
+            android.graphics.Paint v0_17 = this.l;
+            if ((v0_17 != 2) && (v0_17 != 3)) {
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    this.setBackgroundColor(-1);
+                    this.m.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.trans_logo_regular_color);
+                } else {
+                    this.setBackgroundColor(-16777216);
+                    this.m.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.trans_logo_regular_white);
+                }
+                android.graphics.Paint v0_25;
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    v0_25 = -2139785867;
+                } else {
+                    v0_25 = -1066044043;
+                }
+                if (this.q != v0_25) {
+                    this.q = v0_25;
+                    if (v0_25 == null) {
+                        this.r = 0;
+                    } else {
+                        if (this.r == null) {
+                            android.graphics.Paint v0_29 = new android.graphics.Paint();
+                            this.r = v0_29;
+                            v0_29.setAntiAlias(1);
+                            this.r.setStyle(android.graphics.Paint$Style.STROKE);
+                            this.r.setStrokeWidth(((float) com.mycompany.app.main.MainApp.g1));
+                        }
+                        this.r.setColor(this.q);
+                    }
+                    this.invalidate();
+                }
+                return;
+            } else {
+                this.p.setMaxAlpha(1065353216);
+                if (this.l != 3) {
+                    android.graphics.Paint v0_38 = ((android.widget.FrameLayout$LayoutParams) this.findViewById(com.mycompany.app.soulbrowser.R$id.button_frame).getLayoutParams());
+                    if (v0_38 != null) {
+                        v0_38.setMargins(0, 0, 0, 0);
+                    }
+                    this.setBackground(0);
+                    this.m.setVisibility(8);
+                } else {
+                    this.setBackground(0);
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        this.m.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.trans_logo_regular_color);
+                    } else {
+                        this.m.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.trans_logo_regular_white);
+                    }
+                }
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void b()
+    {
+        this.c = 0;
+        com.mycompany.app.view.MyButtonImage v0_4 = this.v;
+        if (v0_4 != null) {
+            v0_4.stop();
+            this.v = 0;
+        }
+        com.mycompany.app.view.MyButtonImage v0_5 = this.y;
+        if (v0_5 != null) {
+            v0_5.cancel();
+            this.y = 0;
+        }
+        com.mycompany.app.view.MyButtonImage v0_1 = this.n;
+        if (v0_1 != null) {
+            v0_1.q();
+            this.n = 0;
+        }
+        com.mycompany.app.view.MyButtonImage v0_2 = this.o;
+        if (v0_2 != null) {
+            v0_2.q();
+            this.o = 0;
+        }
+        com.mycompany.app.view.MyButtonImage v0_3 = this.p;
+        if (v0_3 != null) {
+            v0_3.h();
+            this.p = 0;
+        }
+        this.j = 0;
+        this.k = 0;
+        this.m = 0;
+        this.s = 0;
+        this.r = 0;
+        this.B = 0;
+        return;
+    }
+
+    public final void c(int p5, int p6)
+    {
+        com.mycompany.app.view.MyProgressDrawable v0 = this.v;
+        if (v0 != null) {
+            if ((p5 != 0) && (p6 != 0)) {
+                int v1_3 = com.mycompany.app.main.MainApp.Z0;
+                int v5_3 = ((p5 - v1_3) / 2);
+                int v2 = this.u;
+                int v3_0 = (((v5_3 - v2) / 2) + v5_3);
+                int v6_1 = (p6 - ((v1_3 - v2) / 2));
+                v0.setBounds(v3_0, (v6_1 - v2), (v3_0 + v2), v6_1);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void d()
+    {
+        com.mycompany.app.view.MyLineText v0_0 = this.n;
+        if (v0_0 != null) {
+            if (!this.A) {
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    v0_0.setTextColor(-14784824);
+                    this.o.setTextColor(-10395295);
+                } else {
+                    v0_0.setTextColor(-328966);
+                    this.o.setTextColor(-6184543);
+                }
+            } else {
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    v0_0.setTextColor(-10395295);
+                    this.o.setTextColor(-14784824);
+                } else {
+                    v0_0.setTextColor(-6184543);
+                    this.o.setTextColor(-328966);
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void dispatchDraw(android.graphics.Canvas p5)
+    {
+        if (this.c) {
+            super.dispatchDraw(p5);
+            com.mycompany.app.view.MyProgressDrawable v0_3 = this.r;
+            if (v0_3 != null) {
+                android.graphics.RectF v1 = this.s;
+                if (v1 != null) {
+                    float v2_0 = com.mycompany.app.main.MainApp.w1;
+                    p5.drawRoundRect(v1, ((float) v2_0), ((float) v2_0), v0_3);
+                }
+            }
+            if (this.t) {
+                com.mycompany.app.view.MyProgressDrawable v0_2 = this.v;
+                if (v0_2 != null) {
+                    v0_2.draw(p5);
+                    this.invalidate();
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void e(String p2, int p3, boolean p4)
+    {
+        if (this.A != p4) {
+            this.A = p4;
+            this.d();
+        }
+        this.setTransLang(p2);
+        int v2_1 = 1;
+        if (p3 != 1) {
+            v2_1 = 0;
+        }
+        this.setTransLoad(v2_1);
+        return;
+    }
+
+    public final void f(boolean p4)
+    {
+        if (this.y == null) {
+            this.z = (p4 ^ 1);
+            this.setPivotX(((float) this.w));
+            this.setPivotY(((float) this.x));
+            if (p4 == null) {
+                android.animation.ValueAnimator v4_1 = new float[2];
+                v4_1 = {1065353216, 0};
+                android.animation.ValueAnimator v4_2 = android.animation.ValueAnimator.ofFloat(v4_1);
+                this.y = v4_2;
+                if (android.os.Build$VERSION.SDK_INT >= 22) {
+                    com.mycompany.app.dialog.a.s(v4_2);
+                }
+            } else {
+                this.setAlpha(0);
+                this.setScaleX(0);
+                this.setScaleY(0);
+                this.setVisibility(0);
+                android.animation.ValueAnimator v4_4 = new float[2];
+                v4_4 = {0, 1065353216};
+                android.animation.ValueAnimator v4_5 = android.animation.ValueAnimator.ofFloat(v4_4);
+                this.y = v4_5;
+                if (android.os.Build$VERSION.SDK_INT >= 22) {
+                    com.mycompany.app.dialog.a.z(v4_5);
+                }
+            }
+            this.y.setDuration(200);
+            this.y.addUpdateListener(new com.mycompany.app.web.WebTransControl$6(this));
+            this.y.addListener(new com.mycompany.app.web.WebTransControl$7(this));
+            this.y.start();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void invalidate()
+    {
+        if (this.c) {
+            super.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onDetachedFromWindow()
+    {
+        android.animation.ValueAnimator v0_0 = this.v;
+        if (v0_0 != null) {
+            v0_0.stop();
+            this.v = 0;
+        }
+        android.animation.ValueAnimator v0_1 = this.y;
+        if (v0_1 != null) {
+            v0_1.cancel();
+            this.y = 0;
+        }
+        super.onDetachedFromWindow();
+        return;
+    }
+
+    public final void onFinishInflate()
+    {
+        super.onFinishInflate();
+        this.m = this.findViewById(com.mycompany.app.soulbrowser.R$id.logo_view);
+        this.n = ((com.mycompany.app.view.MyLineText) this.findViewById(com.mycompany.app.soulbrowser.R$id.orig_view));
+        this.o = ((com.mycompany.app.view.MyLineText) this.findViewById(com.mycompany.app.soulbrowser.R$id.trns_view));
+        this.p = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.menu_view));
+        this.n.setOnClickListener(new com.mycompany.app.web.WebTransControl$1(this));
+        this.o.setOnClickListener(new com.mycompany.app.web.WebTransControl$2(this));
+        this.p.setOnClickListener(new com.mycompany.app.web.WebTransControl$3(this));
+        this.a();
+        return;
+    }
+
+    public final void onSizeChanged(int p3, int p4, int p5, int p6)
+    {
+        super.onSizeChanged(p3, p4, p5, p6);
+        android.graphics.RectF v5_1 = this.s;
+        if (v5_1 != null) {
+            float v6_3 = (((float) com.mycompany.app.main.MainApp.g1) / 1073741824);
+            v5_1.set(v6_3, v6_3, (((float) p3) - v6_3), (((float) p4) - v6_3));
+        }
+        this.c(p3, p4);
+        return;
+    }
+
+    public void setListener(com.mycompany.app.web.WebTransControl$TransCtrlListener p1)
+    {
+        this.k = p1;
+        return;
+    }
+
+    public void setViewMode(int p2)
+    {
+        if (this.l != p2) {
+            this.l = p2;
+            this.a();
+        }
+        com.mycompany.app.web.WebTransControl$4 v2_5 = this.l;
+        if ((v2_5 == null) || (v2_5 == 1)) {
+            this.s = new android.graphics.RectF();
+            this.setElevation(((float) com.mycompany.app.main.MainApp.w1));
+            this.setOutlineProvider(new com.mycompany.app.web.WebTransControl$4());
+            this.setClipToOutline(1);
+        }
+        return;
+    }
+}

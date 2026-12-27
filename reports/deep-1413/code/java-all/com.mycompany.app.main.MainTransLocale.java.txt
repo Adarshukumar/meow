@@ -1,0 +1,104 @@
+package com.mycompany.app.main;
+public class MainTransLocale {
+    public com.mycompany.app.main.MainActivity a;
+    public android.content.Context b;
+    public com.mycompany.app.main.MainTransLocale$TransLocaleListener c;
+    public android.view.ViewGroup d;
+    public java.util.List e;
+    public java.util.List f;
+    public java.util.ArrayList g;
+    public android.webkit.WebView h;
+    public boolean i;
+    public boolean j;
+    public String k;
+    public int l;
+    public boolean m;
+    public String n;
+    public String o;
+    public boolean p;
+    public boolean q;
+    public int r;
+    public java.util.concurrent.ExecutorService s;
+    public String t;
+    public String u;
+
+    public MainTransLocale(com.mycompany.app.main.MainActivity p1, android.content.Context p2, com.mycompany.app.view.MyDialogRelative p3, java.util.List p4, java.util.List p5, String p6, com.mycompany.app.main.MainTransLocale$TransLocaleListener p7)
+    {
+        if ((p2 != null) && (p3 != null)) {
+            this.a = p1;
+            this.b = p2;
+            this.c = p7;
+            this.d = p3;
+            this.e = p4;
+            this.f = p5;
+            this.n = p6;
+            this.l = 1;
+            p3.post(new com.mycompany.app.main.MainTransLocale$1(this));
+        }
+        return;
+    }
+
+    public static void a(com.mycompany.app.main.MainTransLocale p1, String p2)
+    {
+        if (p1.h != null) {
+            if (!com.mycompany.app.main.MainUtil.h5(p2)) {
+                if (!p1.j) {
+                    p1.j = 1;
+                    android.webkit.WebView v2_7 = p1.h;
+                    if (v2_7 != null) {
+                        v2_7.post(new com.mycompany.app.main.MainTransLocale$5(p1));
+                    }
+                }
+            } else {
+                if (p1.j) {
+                    p1.j = 0;
+                    android.webkit.WebView v2_3 = p1.h;
+                    if (v2_3 != null) {
+                        v2_3.post(new com.mycompany.app.main.MainTransLocale$4(p1));
+                    }
+                }
+            }
+        }
+        return;
+    }
+
+    public final void b()
+    {
+        android.webkit.WebView v0 = this.h;
+        if (v0 != null) {
+            com.mycompany.app.main.MainUtil.l6(v0);
+            this.h = 0;
+        }
+        this.a = 0;
+        this.b = 0;
+        this.c = 0;
+        this.d = 0;
+        this.e = 0;
+        this.f = 0;
+        this.g = 0;
+        this.k = 0;
+        this.n = 0;
+        this.o = 0;
+        this.s = 0;
+        return;
+    }
+
+    public final void c(Runnable p2)
+    {
+        java.util.concurrent.ExecutorService v0_0 = this.s;
+        if (v0_0 == null) {
+            v0_0 = com.mycompany.app.main.MainApp.j(this.b);
+            if (v0_0 != null) {
+                this.s = v0_0;
+            } else {
+                return;
+            }
+        }
+        try {
+            v0_0.execute(p2);
+        } catch (Exception v2_1) {
+            v2_1.printStackTrace();
+        }
+        return;
+    }
+}

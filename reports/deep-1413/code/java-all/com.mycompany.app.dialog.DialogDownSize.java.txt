@@ -1,0 +1,85 @@
+package com.mycompany.app.dialog;
+public class DialogDownSize extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int e0;
+    public android.content.Context S;
+    public com.mycompany.app.dialog.DialogDownSize$DownSizeListener T;
+    public String U;
+    public String V;
+    public android.widget.TextView W;
+    public com.mycompany.app.view.MyCoverView X;
+    public android.widget.TextView Y;
+    public android.widget.TextView Z;
+    public com.mycompany.app.view.MyLineText a0;
+    public long b0;
+    public com.mycompany.app.main.MainDownSize c0;
+    public boolean d0;
+
+    public DialogDownSize(com.mycompany.app.main.MainActivity p1, String p2, String p3, long p4, com.mycompany.app.dialog.DialogDownSize$DownSizeListener p6)
+    {
+        super(p1);
+        super.S = super.getContext();
+        super.T = p6;
+        super.U = p2;
+        super.V = p3;
+        super.b0 = p4;
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_down_size, new com.mycompany.app.dialog.DialogDownSize$1(super));
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.S != null) {
+            com.mycompany.app.view.MyLineText v0_4 = this.c0;
+            if (v0_4 != null) {
+                try {
+                    v0_4.f();
+                } catch (com.mycompany.app.view.MyLineText v0_5) {
+                    v0_5.printStackTrace();
+                }
+                this.c0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_1 = this.X;
+            if (v0_1 != null) {
+                v0_1.g();
+                this.X = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_2 = this.a0;
+            if (v0_2 != null) {
+                v0_2.q();
+                this.a0 = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.U = 0;
+            this.V = 0;
+            this.W = 0;
+            this.Y = 0;
+            this.Z = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void t()
+    {
+        com.mycompany.app.dialog.DialogDownSize$3 v0_0 = this.X;
+        if (v0_0 != null) {
+            if (!this.d0) {
+                this.d0 = 1;
+                v0_0.setVisibility(0);
+                this.Y.setVisibility(8);
+                this.a0.setText(com.mycompany.app.soulbrowser.R$string.cancel);
+                this.c0 = new com.mycompany.app.main.MainDownSize();
+                this.k(new com.mycompany.app.dialog.DialogDownSize$3(this));
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+}

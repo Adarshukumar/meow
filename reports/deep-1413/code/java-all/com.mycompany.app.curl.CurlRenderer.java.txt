@@ -1,0 +1,314 @@
+package com.mycompany.app.curl;
+public class CurlRenderer implements android.opengl.GLSurfaceView$Renderer {
+    public boolean c;
+    public final com.mycompany.app.curl.CurlRenderer$RendererListener j;
+    public final java.util.ArrayList k;
+    public final com.mycompany.app.curl.CurlMesh[] l;
+    public int m;
+    public boolean n;
+    public boolean o;
+
+    public CurlRenderer(boolean p5, com.mycompany.app.curl.CurlRenderer$RendererListener p6)
+    {
+        this.c = p5;
+        this.j = p6;
+        this.k = new java.util.ArrayList();
+        int v6_1 = new com.mycompany.app.curl.CurlMesh[3];
+        this.l = v6_1;
+        int v0 = 0;
+        while (v0 < 3) {
+            this.l[v0] = new com.mycompany.app.curl.CurlMesh();
+            java.util.ArrayList v1_2 = this.l[v0];
+            try {
+                v1_2.o = 0;
+                v1_2.g(0, 1065353216);
+                this.k.add(this.l[v0]);
+                v0++;
+            } catch (Throwable v5_1) {
+                throw v5_1;
+            }
+        }
+        return;
+    }
+
+    public static void c(com.mycompany.app.curl.CurlMesh p9, android.graphics.RectF p10)
+    {
+        if (p9 != null) {
+            p9.f(0, 0);
+            try {
+                p9.o = 0;
+                p9.g(0, 1065353216);
+                com.mycompany.app.curl.CurlMesh$Vertex[] v2_1 = p9.q;
+                com.mycompany.app.curl.CurlMesh$Vertex v1_5 = v2_1[0];
+                double v3_1 = ((double) p10.left);
+                v1_5.e = v3_1;
+                double v5_1 = ((double) p10.top);
+                v1_5.f = v5_1;
+                com.mycompany.app.curl.CurlMesh$Vertex v1_1 = v2_1[1];
+                v1_1.e = v3_1;
+                double v3_3 = ((double) p10.bottom);
+                v1_1.f = v3_3;
+                com.mycompany.app.curl.CurlMesh$Vertex v1_3 = v2_1[2];
+                double v7 = ((double) p10.right);
+                v1_3.e = v7;
+                v1_3.f = v5_1;
+                Throwable v10_3 = v2_1[3];
+                v10_3.e = v7;
+                v10_3.f = v3_3;
+                p9.e();
+                p9.D = 0;
+                return;
+            } catch (Throwable v10_4) {
+                throw v10_4;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final boolean a(javax.microedition.khronos.opengles.GL10 p17, int p18, boolean p19)
+    {
+        com.mycompany.app.curl.CurlMesh v2_2 = this.k;
+        if ((v2_2 != null) && (v2_2.size() >= 3)) {
+            com.mycompany.app.curl.CurlMesh v2_1 = ((com.mycompany.app.curl.CurlMesh) this.k.get(p18));
+            if (v2_1 != null) {
+                if (v2_1.s == null) {
+                    int v5_4 = new int[1];
+                    v2_1.s = v5_4;
+                    p17.glGenTextures(1, v5_4, 0);
+                    p17.glBindTexture(3553, v2_1.s[0]);
+                    p17.glTexParameterf(3553, 10241, 1175977984);
+                    p17.glTexParameterf(3553, 10240, 1175977984);
+                    p17.glTexParameterf(3553, 10242, 1191259904);
+                    p17.glTexParameterf(3553, 10243, 1191259904);
+                }
+                if (v2_1.v) {
+                    p17.glBindTexture(3553, v2_1.s[0]);
+                    int v5_14 = v2_1.u;
+                    if ((v5_14 == 0) || (v5_14.isRecycled())) {
+                        int v5_17 = android.graphics.Bitmap.createBitmap(1, 1, android.graphics.Bitmap$Config.ARGB_8888);
+                        v5_17.setPixel(0, 0, com.mycompany.app.pref.PrefImage.z);
+                        android.opengl.GLUtils.texImage2D(3553, 0, v5_17, 0);
+                        v5_17.recycle();
+                    } else {
+                        android.opengl.GLUtils.texImage2D(3553, 0, v2_1.u, 0);
+                        v2_1.B = p19;
+                        v2_1.C = 1065353216;
+                    }
+                    int v5_21 = v2_1.u;
+                    if (v5_21 != 0) {
+                        v5_21.recycle();
+                    }
+                    v2_1.u = 0;
+                    v2_1.v = 0;
+                }
+                if (v2_1.y) {
+                    v2_1.y = 0;
+                    v2_1.e();
+                }
+                p17.glEnableClientState(32884);
+                p17.glEnable(3042);
+                p17.glBlendFunc(770, 771);
+                p17.glEnableClientState(32886);
+                p17.glColorPointer(4, 5126, 0, v2_1.j);
+                p17.glVertexPointer(3, 5126, 0, v2_1.k);
+                p17.glDrawArrays(5, 0, v2_1.n);
+                p17.glDisableClientState(32886);
+                p17.glDisable(3042);
+                p17.glEnableClientState(32888);
+                p17.glTexCoordPointer(2, 5126, 0, v2_1.l);
+                p17.glVertexPointer(3, 5126, 0, v2_1.m);
+                p17.glEnableClientState(32886);
+                p17.glColorPointer(4, 5126, 0, v2_1.i);
+                p17.glDrawArrays(5, 0, v2_1.x);
+                p17.glEnable(3042);
+                p17.glEnable(3553);
+                p17.glBindTexture(3553, v2_1.s[0]);
+                p17.glBlendFunc(770, 771);
+                p17.glDrawArrays(5, 0, v2_1.x);
+                p17.glDisable(3553);
+                p17.glDisable(3042);
+                int v5_1 = Math.max(0, (v2_1.x - 2));
+                int v15_8 = ((v2_1.x + v2_1.w) - v5_1);
+                p17.glDrawArrays(5, v5_1, v15_8);
+                p17.glEnable(3042);
+                p17.glEnable(3553);
+                p17.glBindTexture(3553, v2_1.s[0]);
+                p17.glBlendFunc(770, 771);
+                p17.glDrawArrays(5, v5_1, v15_8);
+                p17.glDisable(3553);
+                p17.glDisable(3042);
+                p17.glDisableClientState(32886);
+                p17.glDisableClientState(32888);
+                p17.glEnable(3042);
+                p17.glBlendFunc(770, 771);
+                p17.glEnableClientState(32886);
+                p17.glColorPointer(4, 5126, 0, v2_1.j);
+                p17.glVertexPointer(3, 5126, 0, v2_1.k);
+                p17.glDrawArrays(5, v2_1.n, v2_1.r);
+                p17.glDisableClientState(32886);
+                p17.glDisable(3042);
+                p17.glDisableClientState(32884);
+                return v2_1.c(p17);
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final com.mycompany.app.curl.CurlMesh b(int p4)
+    {
+        java.util.ArrayList v0 = this.k;
+        if ((v0 != null) && ((v0.size() >= 3) && ((p4 >= null) && (p4 < 3)))) {
+            return ((com.mycompany.app.curl.CurlMesh) v0.get(p4));
+        } else {
+            return 0;
+        }
+    }
+
+    public final declared_synchronized void d(android.graphics.RectF p3)
+    {
+        try {
+            com.mycompany.app.curl.CurlMesh v0_0 = this.k;
+        } catch (java.util.ArrayList v3_3) {
+            throw v3_3;
+        }
+        if (v0_0 != null) {
+            if (v0_0.size() >= 3) {
+                com.mycompany.app.curl.CurlMesh v0_1 = ((com.mycompany.app.curl.CurlMesh) this.k.get(0));
+                com.mycompany.app.curl.CurlRenderer.c(v0_1, p3);
+                this.k.remove(0);
+                this.k.add(v0_1);
+                return;
+            } else {
+            }
+        }
+        return;
+    }
+
+    public final declared_synchronized void e(android.graphics.RectF p3)
+    {
+        try {
+            com.mycompany.app.curl.CurlMesh v0_0 = this.k;
+        } catch (java.util.ArrayList v3_3) {
+            throw v3_3;
+        }
+        if (v0_0 != null) {
+            if (v0_0.size() >= 3) {
+                com.mycompany.app.curl.CurlMesh v0_1 = ((com.mycompany.app.curl.CurlMesh) this.k.get(2));
+                com.mycompany.app.curl.CurlRenderer.c(v0_1, p3);
+                this.k.remove(2);
+                this.k.add(0, v0_1);
+                return;
+            } else {
+            }
+        }
+        return;
+    }
+
+    public final declared_synchronized void onDrawFrame(javax.microedition.khronos.opengles.GL10 p5)
+    {
+        boolean v0_0 = this.j;
+        if (v0_0) {
+            if (p5 != null) {
+                boolean v0_4;
+                v0_0.b();
+                p5.glClearColor(0, 0, 0, 0);
+                p5.glClear(16384);
+                p5.glLoadIdentity();
+                boolean v0_11 = this.m;
+                if (v0_11 != 1) {
+                    if (v0_11 != 2) {
+                        this.o = 0;
+                        if (!this.c) {
+                            this.a(p5, 0, 0);
+                            this.a(p5, 2, 0);
+                            this.a(p5, 1, 0);
+                        } else {
+                            this.a(p5, 2, 0);
+                            this.a(p5, 0, 0);
+                            this.a(p5, 1, 0);
+                        }
+                    } else {
+                        if (!this.c) {
+                            v0_4 = this.a(p5, 2, this.o);
+                            this.a(p5, 1, 0);
+                            if (v0_4) {
+                                this.j.c();
+                            }
+                        } else {
+                            v0_4 = this.a(p5, 1, this.o);
+                            this.a(p5, 2, 0);
+                        }
+                    }
+                } else {
+                    if (!this.c) {
+                        v0_4 = this.a(p5, 1, this.o);
+                        this.a(p5, 0, 0);
+                    } else {
+                        v0_4 = this.a(p5, 0, this.o);
+                        this.a(p5, 1, 0);
+                    }
+                }
+                if ((this.n) && (this.m != 0)) {
+                    this.n = 0;
+                    this.o = 1;
+                    this.j.d();
+                }
+                return;
+            } else {
+            }
+        }
+        return;
+    }
+
+    public final void onSurfaceChanged(javax.microedition.khronos.opengles.GL10 p3, int p4, int p5)
+    {
+        if (p3 != null) {
+            p3.glViewport(0, 0, p4, p5);
+            p3.glMatrixMode(5889);
+            p3.glLoadIdentity();
+            int v4_3 = (((float) p4) / ((float) p5));
+            android.opengl.GLU.gluOrtho2D(p3, (- v4_3), v4_3, -1082130432, 1065353216);
+            p3.glMatrixMode(5888);
+            p3.glLoadIdentity();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onSurfaceCreated(javax.microedition.khronos.opengles.GL10 p3, javax.microedition.khronos.egl.EGLConfig p4)
+    {
+        if ((this.j != null) && (p3 != null)) {
+            p3.glClearColor(0, 0, 0, 0);
+            p3.glShadeModel(7425);
+            p3.glHint(3152, 4354);
+            p3.glHint(3154, 4354);
+            p3.glHint(3155, 4354);
+            p3.glEnable(2848);
+            p3.glDisable(2929);
+            p3.glEnable(2884);
+            p3.glCullFace(1029);
+            Throwable v3_1 = this.k;
+            if ((v3_1 != null) && (v3_1.size() >= 3)) {
+                Throwable v3_3 = 0;
+                while (v3_3 < 3) {
+                    com.mycompany.app.curl.CurlMesh v0_2 = ((com.mycompany.app.curl.CurlMesh) this.k.get(v3_3));
+                    if (v0_2 != null) {
+                        try {
+                            v0_2.s = 0;
+                        } catch (Throwable v3_5) {
+                            throw v3_5;
+                        }
+                    }
+                    v3_3++;
+                }
+                this.j.a();
+            }
+        }
+        return;
+    }
+}

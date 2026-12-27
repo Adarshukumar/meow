@@ -1,0 +1,141 @@
+package com.mycompany.app.dialog;
+public class DialogTabEdit extends com.mycompany.app.view.MyDialogBottom {
+    public static final int[] j0;
+    public android.app.Activity S;
+    public android.content.Context T;
+    public com.mycompany.app.dialog.DialogSetFull$DialogApplyListener U;
+    public java.util.List V;
+    public java.util.List W;
+    public String X;
+    public int Y;
+    public final int Z;
+    public com.mycompany.app.view.MyDialogLinear a0;
+    public com.mycompany.app.view.MyRoundImage b0;
+    public com.mycompany.app.view.MyLineView c0;
+    public android.view.View d0;
+    public com.mycompany.app.view.MyEditText e0;
+    public com.mycompany.app.view.MyLineText f0;
+    public com.mycompany.app.dialog.DialogTabEdit$DialogTask g0;
+    public boolean h0;
+    public com.mycompany.app.view.MyDialogBottom i0;
+
+    static DialogTabEdit()
+    {
+        int v2 = com.mycompany.app.soulbrowser.R$id.item_02;
+        int v4 = com.mycompany.app.soulbrowser.R$id.item_04;
+        int v6 = com.mycompany.app.soulbrowser.R$id.item_06;
+        int v8 = com.mycompany.app.soulbrowser.R$id.item_08;
+        int v10 = com.mycompany.app.soulbrowser.R$id.item_10;
+        int v12 = com.mycompany.app.soulbrowser.R$id.item_12;
+        int v14 = com.mycompany.app.soulbrowser.R$id.item_14;
+        com.mycompany.app.dialog.DialogTabEdit.j0 = new int[] {com.mycompany.app.soulbrowser.R$id.item_00, com.mycompany.app.soulbrowser.R$id.item_15});
+        return;
+    }
+
+    public DialogTabEdit(com.mycompany.app.main.MainActivity p1, java.util.List p2, java.util.List p3, String p4, int p5, com.mycompany.app.dialog.DialogSetFull$DialogApplyListener p6)
+    {
+        super(p1);
+        super.S = p1;
+        super.T = super.getContext();
+        super.U = p6;
+        super.V = p2;
+        super.W = p3;
+        super.X = p4;
+        super.Y = p5;
+        super.Z = p5;
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_edit_url, new com.mycompany.app.dialog.DialogTabEdit$1(super));
+        return;
+    }
+
+    public final void cancel()
+    {
+        this.u();
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.T != null) {
+            int v0_2 = this.g0;
+            if (v0_2 != 0) {
+                v0_2.c = 1;
+            }
+            this.g0 = 0;
+            this.t();
+            com.mycompany.app.view.MyLineText v1_0 = this.a0;
+            if (v1_0 != null) {
+                v1_0.b();
+                this.a0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_1 = this.b0;
+            if (v1_1 != null) {
+                v1_1.l();
+                this.b0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_2 = this.c0;
+            if (v1_2 != null) {
+                v1_2.a();
+                this.c0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_3 = this.e0;
+            if (v1_3 != null) {
+                v1_3.c();
+                this.e0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_4 = this.f0;
+            if (v1_4 != null) {
+                v1_4.q();
+                this.f0 = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.U = 0;
+            this.V = 0;
+            this.W = 0;
+            this.X = 0;
+            this.d0 = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void t()
+    {
+        int v0_0 = this.i0;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.i0 = 0;
+        }
+        return;
+    }
+
+    public final void u()
+    {
+        int v0_0 = this.a0;
+        if ((v0_0 != 0) && (this.g0 != null)) {
+            int v1_2;
+            v0_0.e(0, 0, 1, 0);
+            this.f0.setEnabled(0);
+            this.f0.setActivated(1);
+            this.f0.setText(com.mycompany.app.soulbrowser.R$string.canceling);
+            if (!com.mycompany.app.main.MainApp.B1) {
+                v1_2 = -2434342;
+            } else {
+                v1_2 = -8355712;
+            }
+            this.f0.setTextColor(v1_2);
+            int v0_3 = this.g0;
+            if (v0_3 != 0) {
+                v0_3.c = 1;
+            }
+            this.g0 = 0;
+            return;
+        } else {
+            this.dismiss();
+            return;
+        }
+    }
+}

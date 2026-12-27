@@ -1,0 +1,3206 @@
+package com.mycompany.app.video;
+public class VideoActivity extends com.mycompany.app.setting.CastActivity implements com.mycompany.app.video.VideoControl$ControlListener, com.mycompany.app.zoom.ZoomVideoAttacher$VideoAttacherListener {
+    public static final synthetic int F3;
+    public boolean A1;
+    public com.mycompany.app.view.MyDialogBottom A2;
+    public final Runnable A3;
+    public float B1;
+    public com.mycompany.app.dialog.DialogOpenType B2;
+    public android.view.MotionEvent B3;
+    public float C1;
+    public android.widget.PopupMenu C2;
+    public final Runnable C3;
+    public int D1;
+    public android.widget.PopupMenu D2;
+    public int D3;
+    public boolean E1;
+    public android.widget.PopupMenu E2;
+    public boolean E3;
+    public boolean F1;
+    public float F2;
+    public android.app.PictureInPictureParams$Builder G1;
+    public boolean G2;
+    public com.mycompany.app.video.VideoActivity$EventReceiver H1;
+    public boolean H2;
+    public android.net.Uri I1;
+    public long I2;
+    public String J1;
+    public boolean J2;
+    public boolean K1;
+    public com.mycompany.app.video.VideoAudio K2;
+    public String L1;
+    public android.widget.PopupMenu L2;
+    public String M1;
+    public android.webkit.WebView M2;
+    public boolean N1;
+    public boolean N2;
+    public boolean O1;
+    public boolean O2;
+    public boolean P1;
+    public String P2;
+    public boolean Q1;
+    public boolean Q2;
+    public String R1;
+    public boolean R2;
+    public String S1;
+    public boolean S2;
+    public String T1;
+    public int T2;
+    public String U1;
+    public boolean U2;
+    public android.view.Surface V1;
+    public int V2;
+    public android.media.MediaPlayer W1;
+    public int W2;
+    public com.mycompany.app.video.VideoActivity$PlayTask X1;
+    public boolean X2;
+    public boolean Y1;
+    public boolean Y2;
+    public boolean Z1;
+    public boolean Z2;
+    public boolean a2;
+    public com.mycompany.app.video.VideoSubLayout a3;
+    public boolean b2;
+    public com.mycompany.app.web.WebVideoProgress b3;
+    public boolean c2;
+    public com.mycompany.app.view.MyTextView c3;
+    public boolean d2;
+    public String d3;
+    public int e2;
+    public int e3;
+    public int f2;
+    public int f3;
+    public int g2;
+    public com.mycompany.app.video.VideoActivity$SubTask g3;
+    public boolean h2;
+    public java.util.List h3;
+    public String i2;
+    public int i3;
+    public boolean j1;
+    public int j2;
+    public int j3;
+    public boolean k1;
+    public int k2;
+    public com.mycompany.app.video.VideoActivity$EventHandler k3;
+    public boolean l1;
+    public int l2;
+    public android.widget.PopupMenu l3;
+    public boolean m1;
+    public int m2;
+    public android.widget.PopupMenu m3;
+    public android.view.View n1;
+    public int n2;
+    public com.mycompany.app.dialog.DialogSeekSub n3;
+    public com.mycompany.app.video.VideoActivity$SystemRunnable o1;
+    public int o2;
+    public boolean o3;
+    public com.mycompany.app.view.MySizeFrame p1;
+    public int p2;
+    public long p3;
+    public android.view.TextureView q1;
+    public int q2;
+    public android.media.MediaPlayer q3;
+    public com.mycompany.app.video.VideoControl r1;
+    public boolean r2;
+    public String r3;
+    public com.mycompany.app.web.WebVideoProgress s1;
+    public boolean s2;
+    public int s3;
+    public com.mycompany.app.web.WebVideoProgress t1;
+    public com.mycompany.app.video.VideoActivity$CropTask t2;
+    public boolean t3;
+    public com.mycompany.app.web.WebVideoProgress u1;
+    public com.mycompany.app.dialog.DialogCapture u2;
+    public final Runnable u3;
+    public com.mycompany.app.view.MyCoverView v1;
+    public com.mycompany.app.dialog.DialogSeekBright v2;
+    public String v3;
+    public com.mycompany.app.view.MyFadeFrame w1;
+    public com.mycompany.app.dialog.DialogSeekAudio w2;
+    public String w3;
+    public com.mycompany.app.view.MyFadeFrame x1;
+    public com.mycompany.app.view.MyDialogBottom x2;
+    public String x3;
+    public com.mycompany.app.zoom.ZoomVideoAttacher y1;
+    public com.mycompany.app.dialog.DialogDownUrl y2;
+    public android.view.View y3;
+    public android.view.GestureDetector z1;
+    public com.mycompany.app.dialog.DialogSetDown z2;
+    public boolean z3;
+
+    public VideoActivity()
+    {
+        this.u3 = new com.mycompany.app.video.VideoActivity$39(this);
+        this.A3 = new com.mycompany.app.video.VideoActivity$82(this);
+        this.C3 = new com.mycompany.app.video.VideoActivity$83(this);
+        return;
+    }
+
+    public static void A0(com.mycompany.app.video.VideoActivity p11, boolean p12)
+    {
+        if ((p11.p1 != null) && (p11.y1 != null)) {
+            boolean v0_18 = p11.W1;
+            int v1 = 0;
+            if (!v0_18) {
+                p11.p2 = 0;
+                p11.q2 = 0;
+            } else {
+                p11.p2 = v0_18.getVideoWidth();
+                p11.q2 = p11.W1.getVideoHeight();
+            }
+            boolean v3_1 = p11.p1.getWidth();
+            int v4 = p11.p1.getHeight();
+            if ((p11.n2 != v3_1) || ((p11.o2 != v4) || (p11.j2 != com.mycompany.app.pref.PrefVideo.t))) {
+                p11.n2 = v3_1;
+                p11.o2 = v4;
+                p11.j2 = com.mycompany.app.pref.PrefVideo.t;
+                p11.s2 = 0;
+            }
+            if (!p11.s2) {
+                if (p11.W1 != null) {
+                    boolean v0_17 = p11.p2;
+                    if (v0_17) {
+                        com.mycompany.app.view.MyAreaView v2_6 = p11.q2;
+                        if (v2_6 != null) {
+                            int v6_5;
+                            p11.s2 = 1;
+                            if (((p11.m2 % 180) == 0) || ((p11.k2 != v0_17) || (p11.l2 != v2_6))) {
+                                v6_5 = 0;
+                            } else {
+                                v6_5 = 1;
+                            }
+                            boolean v0_5;
+                            com.mycompany.app.view.MyAreaView v10;
+                            p11.r2 = v6_5;
+                            int v7_1 = com.mycompany.app.pref.PrefVideo.t;
+                            if (v7_1 != 1) {
+                                if (v7_1 != 2) {
+                                    com.mycompany.app.view.MyAreaView v2_8 = (((float) v2_6) / ((float) v0_17));
+                                    if (v6_5 == 0) {
+                                        boolean v0_22 = Math.round((((float) v3_1) * v2_8));
+                                        if (v0_22 <= v4) {
+                                            v10 = v0_22;
+                                        } else {
+                                            v0_5 = Math.round((((float) v4) / v2_8));
+                                            v10 = v4;
+                                            com.mycompany.app.view.MyAreaView v2_1 = p11.r1;
+                                            if (v2_1 != null) {
+                                                int v5_0 = v2_1.N;
+                                                if (v5_0 != 0) {
+                                                    v5_0.c(v3_1, v4, v0_5, v10, v2_1.R, v2_1.c0.getTop(), 0);
+                                                }
+                                            }
+                                            if (p11.r2) {
+                                                v1 = p11.m2;
+                                            }
+                                            p11.y1.k(v0_5, v10, v1, p12);
+                                            return;
+                                        }
+                                    } else {
+                                        v0_5 = Math.round((((float) v4) * v2_8));
+                                        if (v0_5 <= v3_1) {
+                                        } else {
+                                            v10 = Math.round((((float) v3_1) / v2_8));
+                                        }
+                                    }
+                                    v0_5 = v3_1;
+                                } else {
+                                    boolean v0_4;
+                                    com.mycompany.app.view.MyAreaView v2_0;
+                                    com.mycompany.app.view.MyAreaView v2_11 = (((float) v2_6) / ((float) v0_17));
+                                    if (v6_5 == 0) {
+                                        v0_4 = Math.round((((float) v3_1) * v2_11));
+                                        if (v0_4 >= v4) {
+                                            v2_0 = v0_4;
+                                            v0_5 = v3_1;
+                                        } else {
+                                            v0_5 = Math.round((((float) v4) / v2_11));
+                                            v2_0 = v4;
+                                        }
+                                    } else {
+                                        v0_5 = Math.round((((float) v4) * v2_11));
+                                        if (v0_5 >= v3_1) {
+                                        } else {
+                                            v0_4 = Math.round((((float) v3_1) / v2_11));
+                                        }
+                                    }
+                                    v10 = v2_0;
+                                }
+                            } else {
+                                v0_5 = v3_1;
+                            }
+                        }
+                    }
+                }
+                p11.s2 = 0;
+                p11.y1.k(0, 0, 0, p12);
+            } else {
+                p11.y1.d();
+            }
+        }
+        return;
+    }
+
+    public static void B0(com.mycompany.app.video.VideoActivity p4)
+    {
+        if ((p4.Q2) && ((p4.T2 == 0) && (p4.M2 != null))) {
+            com.mycompany.app.view.MySizeFrame v0_3 = p4.p1;
+            if (v0_3 != null) {
+                v0_3.postDelayed(new com.mycompany.app.video.VideoActivity$30(p4), 300);
+            }
+        }
+        return;
+    }
+
+    public static void C0(com.mycompany.app.video.VideoActivity p1, String p2)
+    {
+        if (p1.M2 != null) {
+            if (!com.mycompany.app.main.MainUtil.h5(p2)) {
+                if (!p1.O2) {
+                    p1.O2 = 1;
+                    android.webkit.WebView v2_7 = p1.M2;
+                    if (v2_7 != null) {
+                        v2_7.post(new com.mycompany.app.video.VideoActivity$34(p1));
+                    }
+                }
+            } else {
+                if (p1.O2) {
+                    p1.O2 = 0;
+                    android.webkit.WebView v2_3 = p1.M2;
+                    if (v2_3 != null) {
+                        v2_3.post(new com.mycompany.app.video.VideoActivity$33(p1));
+                    }
+                }
+            }
+        }
+        return;
+    }
+
+    public static void D0(com.mycompany.app.video.VideoActivity p1, String p2)
+    {
+        if ((p1.Q2) && ((p1.M2 != null) && ((android.text.TextUtils.isEmpty(p1.J1)) || (!p1.J1.equals(p2))))) {
+            p1.J1 = p2;
+            p1.f1();
+            com.mycompany.app.view.MySizeFrame v2_1 = p1.p1;
+            if (v2_1 != null) {
+                v2_1.post(new com.mycompany.app.video.VideoActivity$29(p1));
+            }
+        }
+        return;
+    }
+
+    public static void s0(com.mycompany.app.video.VideoActivity p4, boolean p5)
+    {
+        if (!p4.i1()) {
+            p4.V0();
+            int v0_2 = p4.r1;
+            if (v0_2 != 0) {
+                v0_2.l(1);
+            }
+            int v0_1;
+            com.mycompany.app.video.VideoActivity$79 v5_1;
+            p4.X2 = 1;
+            com.mycompany.app.main.MainUtil.c7(p4, 1);
+            p4.z3 = p5;
+            if (p5 == null) {
+                v0_1 = com.mycompany.app.soulbrowser.R$string.sub_sync;
+                v5_1 = p4.e3;
+            } else {
+                com.mycompany.app.video.VideoActivity$79 v5_2 = p4.K2;
+                if (v5_2 != null) {
+                    v0_1 = com.mycompany.app.soulbrowser.R$string.audio_sync;
+                    v5_1 = v5_2.h;
+                } else {
+                    return;
+                }
+            }
+            com.mycompany.app.dialog.DialogSeekSub v2_1 = new com.mycompany.app.dialog.DialogSeekSub(p4, v0_1, v5_1, new com.mycompany.app.video.VideoActivity$78(p4));
+            p4.n3 = v2_1;
+            v2_1.setOnDismissListener(new com.mycompany.app.video.VideoActivity$79(p4));
+            p4.n3.F = 1;
+        }
+        return;
+    }
+
+    public static void t0(com.mycompany.app.video.VideoActivity p3)
+    {
+        if ((p3.p1 != null) && (!p3.t3)) {
+            long v1_2 = com.mycompany.app.pref.PrefVideo.s;
+            if (p3.s3 != v1_2) {
+                p3.t3 = 1;
+                p3.s3 = v1_2;
+                com.mycompany.app.main.MainUtil.B6(p3.getWindow(), com.mycompany.app.pref.PrefVideo.s, com.mycompany.app.pref.PrefVideo.r);
+                p3.p1.postDelayed(p3.u3, 100);
+            }
+        }
+        return;
+    }
+
+    public static void u0(com.mycompany.app.video.VideoActivity p8)
+    {
+        float v0_0 = p8.B3;
+        if ((!p8.Y2) && (v0_0 != 0)) {
+            float v1_13 = p8.r1;
+            if ((v1_13 != 0) && ((p8.A1) && (!p8.E1))) {
+                if ((!v1_13.k0) && (!v1_13.n())) {
+                    float v1_2 = p8.D1;
+                    if (v1_2 != 0) {
+                        if (v1_2 != 1) {
+                            if (v1_2 != 2) {
+                                if (v1_2 != 3) {
+                                    if (v1_2 == 4) {
+                                        float v0_41 = ((int) (v0_0.getY() - p8.C1));
+                                        if (v0_41 != 0) {
+                                            float v1_11 = p8.a3;
+                                            if (v1_11 != 0) {
+                                                float v1_12 = v1_11.f(v0_41);
+                                                if (v1_12 != -1) {
+                                                    com.mycompany.app.view.MyTextView v2_6 = p8.c3;
+                                                    if (v2_6 != null) {
+                                                        v2_6.setText(Integer.toString(v1_12));
+                                                        p8.b3.setVisibility(0);
+                                                    }
+                                                    p8.C1 = (p8.C1 + ((float) v0_41));
+                                                }
+                                            }
+                                        }
+                                    }
+                                } else {
+                                    float v1_19 = (v0_0.getX() - p8.B1);
+                                    com.mycompany.app.view.MyTextView v2_8 = com.mycompany.app.pref.PrefVideo.q;
+                                    if ((v2_8 > null) && (v2_8 != 100)) {
+                                        v1_19 *= (((float) v2_8) / 1120403456);
+                                    }
+                                    if (Float.compare(p8.u1.h(v0_0, v1_19), -1082130432) == 0) {
+                                        p8.B1 = v0_0.getX();
+                                    }
+                                }
+                            } else {
+                                if (Float.compare(p8.t1.h(v0_0, (v0_0.getY() - p8.C1)), -1082130432) == 0) {
+                                    p8.C1 = v0_0.getY();
+                                }
+                            }
+                        } else {
+                            if (Float.compare(p8.s1.h(v0_0, (v0_0.getY() - p8.C1)), -1082130432) == 0) {
+                                p8.C1 = v0_0.getY();
+                            }
+                        }
+                    } else {
+                        float v1_28 = v0_0.getX();
+                        android.graphics.Matrix v6_1 = Math.abs((v1_28 - p8.B1));
+                        float v0_3 = Math.abs((v0_0.getY() - p8.C1));
+                        if (v6_1 <= v0_3) {
+                            if ((!p8.F1) && (v0_3 > ((float) com.mycompany.app.main.MainApp.k1))) {
+                                float v0_5 = p8.y1;
+                                if (v0_5 != 0) {
+                                    float v5_3 = v0_5.i();
+                                    if (v5_3 != 0) {
+                                        v0_5.e();
+                                        float v0_6 = v0_5.g(v0_5.f());
+                                        if ((v0_6 != 0) && (v0_6.height() > ((float) v5_3.getHeight()))) {
+                                            p8.E1 = 1;
+                                            return;
+                                        }
+                                    }
+                                }
+                                float v0_9 = p8.p1;
+                                if (v0_9 != 0) {
+                                    if (v1_28 >= (((float) v0_9.getWidth()) / 1073741824)) {
+                                        if (com.mycompany.app.pref.PrefVideo.n) {
+                                            p8.D1 = 2;
+                                            float v0_15 = p8.r1;
+                                            if (v0_15 != 0) {
+                                                v0_15.l(1);
+                                            }
+                                            p8.s1.b(0);
+                                            p8.u1.b(0);
+                                            p8.t1.i();
+                                            p8.v1.setSkipDraw(0);
+                                        }
+                                    } else {
+                                        if (com.mycompany.app.pref.PrefVideo.o) {
+                                            p8.D1 = 1;
+                                            float v0_20 = p8.r1;
+                                            if (v0_20 != 0) {
+                                                v0_20.l(1);
+                                            }
+                                            p8.t1.b(0);
+                                            p8.u1.b(0);
+                                            p8.s1.i();
+                                            p8.v1.setSkipDraw(0);
+                                        }
+                                    }
+                                }
+                            }
+                        } else {
+                            if (v6_1 > ((float) com.mycompany.app.main.MainApp.k1)) {
+                                float v0_27 = p8.y1;
+                                if (v0_27 != 0) {
+                                    float v1_3 = v0_27.i();
+                                    if (v1_3 != 0) {
+                                        v0_27.e();
+                                        float v0_28 = v0_27.g(v0_27.f());
+                                        if ((v0_28 != 0) && (v0_28.width() > ((float) v1_3.getWidth()))) {
+                                            p8.E1 = 1;
+                                            return;
+                                        }
+                                    }
+                                }
+                                if (com.mycompany.app.pref.PrefVideo.p) {
+                                    float v0_32 = p8.v();
+                                    if (v0_32 <= 0) {
+                                        p8.F1 = 1;
+                                        float v0_33 = p8.r1;
+                                        if (v0_33 != 0) {
+                                            v0_33.l(1);
+                                        }
+                                        p8.s1.b(0);
+                                        p8.t1.b(0);
+                                    } else {
+                                        p8.F1 = 0;
+                                        p8.D1 = 3;
+                                        float v1_6 = p8.r1;
+                                        if (v1_6 != 0) {
+                                            v1_6.l(1);
+                                        }
+                                        p8.s1.b(0);
+                                        p8.t1.b(0);
+                                        p8.u1.j(((long) v0_32), ((long) p8.t()));
+                                        p8.v1.setSkipDraw(1);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    p8.A1 = 0;
+                    p8.D1 = 0;
+                    p8.E1 = 0;
+                    p8.F1 = 0;
+                    p8.s1.b(1);
+                    p8.t1.b(1);
+                    p8.u1.b(1);
+                    p8.v1.setSkipDraw(0);
+                }
+            }
+        }
+        return;
+    }
+
+    public static void v0(com.mycompany.app.video.VideoActivity p2)
+    {
+        String v0_0 = p2.Q2;
+        if (v0_0 == null) {
+            if (p2.v() > 0) {
+                String v0_5 = (p2.t() + -10000);
+                if (v0_5 < null) {
+                    v0_5 = 0;
+                }
+                p2.c(v0_5);
+            }
+        } else {
+            if ((v0_0 != null) && (p2.T2 != 0)) {
+                android.webkit.WebView v2_1 = p2.M2;
+                if (v2_1 != null) {
+                    com.mycompany.app.main.MainUtil.H(v2_1, "(async function(){var ele=document.querySelector(\"iframe[id=\'ytplayer\']\");if(ele){ele=ele.contentDocument.querySelector(\'video\');}if(ele){var pos=ele.currentTime;if(pos>10){ele.currentTime=pos-10;}else{ele.currentTime=0;}}})();", 1);
+                }
+            }
+        }
+        return;
+    }
+
+    public static void w0(com.mycompany.app.video.VideoActivity p2)
+    {
+        String v0_0 = p2.Q2;
+        if (v0_0 == null) {
+            String v0_3 = p2.v();
+            if (v0_3 > null) {
+                int v1_2 = (p2.t() + 10000);
+                if (v1_2 <= v0_3) {
+                    v0_3 = v1_2;
+                }
+                p2.c(v0_3);
+            }
+        } else {
+            if ((v0_0 != null) && (p2.T2 != 0)) {
+                android.webkit.WebView v2_1 = p2.M2;
+                if (v2_1 != null) {
+                    com.mycompany.app.main.MainUtil.H(v2_1, "(async function(){var ele=document.querySelector(\"iframe[id=\'ytplayer\']\");if(ele){ele=ele.contentDocument.querySelector(\'video\');}if(ele){var pos=ele.currentTime;if(pos+10<ele.duration){ele.currentTime=pos+10;}else{ele.currentTime=ele.duration;}}})();", 1);
+                }
+            }
+        }
+        return;
+    }
+
+    public static void x0(com.mycompany.app.video.VideoActivity p2, float p3)
+    {
+        if (android.os.Build$VERSION.SDK_INT >= 23) {
+            android.media.MediaPlayer v0_1 = p2.W1;
+            if (v0_1 != null) {
+                if (p2.Y1) {
+                    p2.Z1 = 0;
+                    try {
+                        com.mycompany.app.video.a.e(v0_1, com.google.android.gms.internal.ads.g.i(com.google.android.gms.internal.ads.g.h(v0_1), p3));
+                    } catch (Exception v2_3) {
+                        v2_3.printStackTrace();
+                    }
+                } else {
+                    p2.Z1 = 1;
+                }
+            }
+        } else {
+            p2.getClass();
+        }
+        return;
+    }
+
+    public static void y0(com.mycompany.app.video.VideoActivity p2)
+    {
+        IllegalStateException v0_0 = p2.K2;
+        if (v0_0 != null) {
+            v0_0.c();
+        }
+        if (p2.W1 != null) {
+            p2.a2 = 1;
+            p2.q1(0);
+            p2.o1(1);
+            p2.Y0(0);
+            com.mycompany.app.main.MainUtil.x7(p2, com.mycompany.app.soulbrowser.R$string.play_error);
+            try {
+                p2.W1.reset();
+            } catch (IllegalStateException v0_3) {
+                v0_3.printStackTrace();
+            }
+            p2.y1();
+        }
+        return;
+    }
+
+    public static void z0(com.mycompany.app.video.VideoActivity p3)
+    {
+        if (p3.M2 != null) {
+            if (!p3.Q2) {
+                p3.o1(1);
+                p3.Y0(0);
+                String v0_4 = p3.J1;
+                if (p3.M2 != null) {
+                    java.util.HashMap v1_0 = com.mycompany.app.main.MainUtil.u0(p3.N0, v0_4, p3.R1);
+                    if (v1_0 == null) {
+                        p3.M2.loadUrl(v0_4);
+                    } else {
+                        p3.M2.loadUrl(v0_4, v1_0);
+                    }
+                }
+            } else {
+                p3.k1();
+            }
+        }
+        return;
+    }
+
+    public final void A()
+    {
+        if (this.r1 != null) {
+            com.mycompany.app.view.MySizeFrame v0_9 = (com.mycompany.app.pref.PrefVideo.m ^ 1);
+            com.mycompany.app.pref.PrefVideo.m = v0_9;
+            com.mycompany.app.pref.PrefSet.d(13, this.N0, "mLoop", v0_9);
+            this.r1.r();
+            if (!com.mycompany.app.pref.PrefVideo.m) {
+                com.mycompany.app.main.MainUtil.x7(this.N0, com.mycompany.app.soulbrowser.R$string.repeat_off);
+            } else {
+                com.mycompany.app.main.MainUtil.x7(this.N0, com.mycompany.app.soulbrowser.R$string.repeat_on);
+            }
+            if (this.M2 != null) {
+                if (!this.Z2) {
+                    this.Z2 = 1;
+                    com.mycompany.app.view.MySizeFrame v0_8 = this.p1;
+                    if (v0_8 != null) {
+                        v0_8.postDelayed(new com.mycompany.app.video.VideoActivity$59(this), 100);
+                        return;
+                    } else {
+                        return;
+                    }
+                } else {
+                    return;
+                }
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void B()
+    {
+        android.webkit.WebView v0_0 = this.Q2;
+        int v1 = 1;
+        if (v0_0 == null) {
+            this.d2 = 0;
+            if (this.G1 == null) {
+                String v2_4 = this.X();
+                if ((v2_4 == null) || (!v2_4.hasWindowFocus())) {
+                    v1 = 0;
+                }
+            }
+            this.v1(v1);
+            return;
+        } else {
+            if (v0_0 != null) {
+                android.webkit.WebView v0_1 = this.T2;
+                if ((v0_1 != null) && (v0_1 != 2)) {
+                    android.webkit.WebView v0_2 = this.M2;
+                    if (v0_2 != null) {
+                        com.mycompany.app.main.MainUtil.H(v0_2, "(async function(){var ele=document.querySelector(\"iframe[id=\'ytplayer\']\");if(ele){ele=ele.contentDocument.querySelector(\'video\');}if(ele){ele.play();}})();", 1);
+                    }
+                }
+            }
+            return;
+        }
+    }
+
+    public final void D()
+    {
+        if (this.m1()) {
+            this.b0(new com.mycompany.app.video.VideoActivity$67(this));
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void E(boolean p4)
+    {
+        if (p4 == null) {
+            if (!this.i1()) {
+                this.T0();
+                this.X2 = 1;
+                com.mycompany.app.main.MainUtil.c7(this, 1);
+                com.mycompany.app.dialog.DialogSeekAudio v4_1 = new com.mycompany.app.dialog.DialogSeekAudio(this, new com.mycompany.app.video.VideoActivity$40(this));
+                this.w2 = v4_1;
+                v4_1.setOnDismissListener(new com.mycompany.app.video.VideoActivity$41(this));
+                this.w2.F = 1;
+            }
+        } else {
+            if (!this.i1()) {
+                this.U0();
+                this.X2 = 1;
+                com.mycompany.app.main.MainUtil.c7(this, 1);
+                com.mycompany.app.dialog.DialogSeekAudio v4_5 = new com.mycompany.app.dialog.DialogSeekBright(this, this.getWindow(), 1, new com.mycompany.app.video.VideoActivity$37(this));
+                this.v2 = v4_5;
+                v4_5.setOnDismissListener(new com.mycompany.app.video.VideoActivity$38(this));
+                this.v2.F = 1;
+            }
+        }
+        return;
+    }
+
+    public final boolean E0()
+    {
+        if (this.W1 != null) {
+            if (!this.a2) {
+                return this.Y1;
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final boolean F()
+    {
+        return this.a2;
+    }
+
+    public final void F0()
+    {
+        if ((!this.Q2) && ((!this.N2) && ((this.M2 == null) && ((this.I1 != null) && ((this.W1 == null) && (this.V1 != null)))))) {
+            this.Y1 = 0;
+            this.a2 = 0;
+            this.d2 = 0;
+            this.f2 = -1;
+            this.r2 = 0;
+            if (android.os.Build$VERSION.SDK_INT >= 23) {
+                if (Float.compare(this.F2, 1065353216) == 0) {
+                    this.Z1 = 0;
+                } else {
+                    this.Z1 = 1;
+                }
+            }
+            int v1_6;
+            if (com.mycompany.app.main.MainUtil.V4(this.J1, this.i2)) {
+                v1_6 = 0;
+            } else {
+                this.s2 = 0;
+                this.b2 = (android.text.TextUtils.isEmpty(this.i2) ^ 1);
+                this.d1();
+                int v1_10 = this.K2;
+                if (v1_10 != 0) {
+                    v1_10.g = 0;
+                    v1_10.h = 0;
+                }
+                v1_6 = 1;
+            }
+            this.i2 = this.J1;
+            if (!this.s2) {
+                com.mycompany.app.video.VideoActivity$18 v4_3 = this.r1.N;
+                if (v4_3 != null) {
+                    v4_3.setSkipDraw(1);
+                }
+            }
+            this.q1(1);
+            this.o1(0);
+            if (this.P1) {
+                this.Q1 = 1;
+                com.mycompany.app.video.VideoActivity$18 v4_5 = this.v1;
+                if (v4_5 != null) {
+                    v4_5.setBackgroundColor(-16777216);
+                }
+                this.u1(0);
+            }
+            com.mycompany.app.video.VideoActivity$80 v0_9 = new android.media.MediaPlayer();
+            this.W1 = v0_9;
+            v0_9.setSurface(this.V1);
+            this.W1.setOnPreparedListener(new com.mycompany.app.video.VideoActivity$14(this));
+            this.W1.setOnSeekCompleteListener(new com.mycompany.app.video.VideoActivity$15(this));
+            this.W1.setOnVideoSizeChangedListener(new com.mycompany.app.video.VideoActivity$16(this));
+            this.W1.setOnCompletionListener(new com.mycompany.app.video.VideoActivity$17(this));
+            this.W1.setOnErrorListener(new com.mycompany.app.video.VideoActivity$18(this));
+            com.mycompany.app.video.VideoActivity$80 v0_16 = this.X1;
+            if (v0_16 != null) {
+                v0_16.c = 1;
+            }
+            this.X1 = 0;
+            com.mycompany.app.video.VideoActivity$80 v0_18 = new com.mycompany.app.video.VideoActivity$PlayTask(this);
+            this.X1 = v0_18;
+            v0_18.b(this.N0);
+            if (v1_6 != 0) {
+                this.b0(new com.mycompany.app.video.VideoActivity$80(this));
+            }
+        }
+        return;
+    }
+
+    public final void G()
+    {
+        this.H2 = 1;
+        android.content.Intent v0_2 = com.mycompany.app.main.MainUtil.Z1(this.N0, com.mycompany.app.pref.PrefSecret.A);
+        v0_2.putExtra("EXTRA_PASS", 3);
+        v0_2.putExtra("EXTRA_TYPE", 3);
+        this.d0(2, v0_2);
+        return;
+    }
+
+    public final void G0(boolean p4)
+    {
+        if ((p4 != null) || ((com.mycompany.app.pref.PrefVideo.j) || (this.Q2))) {
+            if (!this.H2) {
+                if ((!this.l1) && (this.u2 == null)) {
+                    com.mycompany.app.video.VideoActivity$81 v0_1 = this.N0;
+                    if (v0_1 != null) {
+                        if (android.os.Build$VERSION.SDK_INT >= 26) {
+                            if (!com.mycompany.app.main.MainUtil.x5(v0_1, 6)) {
+                                android.os.Handler v4_1 = this.r1;
+                                com.mycompany.app.video.VideoActivity$81 v0_3 = 0;
+                                if (v4_1 != null) {
+                                    v4_1.l(0);
+                                }
+                                this.O0();
+                                this.Q0 = 1;
+                                com.mycompany.app.video.VideoActivity$EventReceiver v2_1 = this.J1;
+                                android.app.PictureInPictureParams$Builder v1_3 = com.mycompany.app.main.MainApp.q(this.N0);
+                                if (v1_3 != null) {
+                                    v1_3.m = v2_1;
+                                }
+                                if (this.H1 == null) {
+                                    this.H1 = new com.mycompany.app.video.VideoActivity$EventReceiver(this);
+                                    android.app.PictureInPictureParams$Builder v1_8 = new android.content.IntentFilter();
+                                    v1_8.addAction("com.mycompany.app.soulbrowser.ACTION_VIDEO_FRWD");
+                                    v1_8.addAction("com.mycompany.app.soulbrowser.ACTION_VIDEO_PLAY");
+                                    v1_8.addAction("com.mycompany.app.soulbrowser.ACTION_VIDEO_FFWD");
+                                    v1_8.addAction("com.mycompany.app.soulbrowser.ACTION_MUSIC_PAUSE");
+                                    androidx.core.content.ContextCompat.j(this, this.H1, v1_8);
+                                }
+                                if (this.G1 == null) {
+                                    v0_3 = 1;
+                                }
+                                this.p1(v0_3);
+                                android.os.Handler v4_3 = this.E0;
+                                if (v4_3 != null) {
+                                    v4_3.post(new com.mycompany.app.video.VideoActivity$81(this));
+                                } else {
+                                    return;
+                                }
+                            } else {
+                                if (p4 != null) {
+                                    com.mycompany.app.main.MainUtil.t4(this, 6);
+                                }
+                                return;
+                            }
+                        } else {
+                            if (p4 != null) {
+                                com.mycompany.app.main.MainUtil.x7(this, com.mycompany.app.soulbrowser.R$string.pip_info);
+                            }
+                            return;
+                        }
+                    } else {
+                        return;
+                    }
+                }
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void H0()
+    {
+        this.Q0 = this.N1;
+        this.G1 = 0;
+        com.mycompany.app.video.VideoActivity$EventReceiver v1_1 = com.mycompany.app.main.MainApp.q(this.N0);
+        if (v1_1 != null) {
+            v1_1.m = 0;
+        }
+        com.mycompany.app.video.VideoActivity$EventReceiver v1_2 = this.H1;
+        if (v1_2 != null) {
+            this.unregisterReceiver(v1_2);
+            this.H1 = 0;
+        }
+        return;
+    }
+
+    public final void I0(android.content.Intent p6)
+    {
+        if (p6 != null) {
+            boolean v0_0 = 0;
+            this.g2 = 0;
+            this.h2 = 0;
+            if ((!this.Q2) || (!com.mycompany.app.pref.PrefZtwo.Q)) {
+                this.F2 = 1065353216;
+            } else {
+                this.F2 = com.mycompany.app.pref.PrefZtwo.R;
+            }
+            String v1_2 = p6.getBooleanExtra("EXTRA_POPUP", 0);
+            this.P1 = v1_2;
+            if (v1_2 == null) {
+                com.mycompany.app.video.VideoControl v6_2 = android.webkit.URLUtil.isNetworkUrl(this.J1);
+                this.P1 = v6_2;
+                if (v6_2 == null) {
+                    this.J2 = 0;
+                } else {
+                    this.U1 = com.mycompany.app.main.MainUtil.Z3(this.J1, 0, "video/*");
+                    this.J2 = (com.mycompany.app.main.MainUtil.O5(this.J1) ^ 1);
+                }
+            } else {
+                this.R1 = p6.getStringExtra("EXTRA_URL");
+                this.S1 = p6.getStringExtra("EXTRA_HOST");
+                this.T1 = p6.getStringExtra("EXTRA_THUMB");
+                this.g2 = p6.getIntExtra("EXTRA_INDEX", 0);
+                this.U1 = com.mycompany.app.main.MainUtil.Z3(this.J1, 0, "video/*");
+                if ((!android.text.TextUtils.isEmpty(this.S1)) && (!this.S1.contains("youtube"))) {
+                    v0_0 = 1;
+                }
+                this.J2 = v0_0;
+            }
+            com.mycompany.app.video.VideoControl v6_15 = this.r1;
+            if (v6_15 != null) {
+                v6_15.setIconDown(this.J2);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void J()
+    {
+        this.H2 = 1;
+        this.startActivity(new android.content.Intent(this.N0, com.mycompany.app.setting.SettingVideo));
+        return;
+    }
+
+    public final int J0(int p10, long p11)
+    {
+        java.util.List v1 = this.L0();
+        if (v1 != null) {
+            if (!v1.isEmpty()) {
+                long v11_1 = (p11 + ((long) this.e3));
+                int v2_0 = v1.size();
+                if (((com.mycompany.app.subtitle.SubtitleItem) v1.get((v2_0 - 1))).a >= v11_1) {
+                    if ((p10 >= 0) && (p10 < v2_0)) {
+                        int v3_4 = (p10 + 5);
+                        while (p10 < v3_4) {
+                            if (p10 < v2_0) {
+                                int v4_0 = (p10 + 1);
+                                if (v4_0 >= v2_0) {
+                                    if (((com.mycompany.app.subtitle.SubtitleItem) v1.get(p10)).a <= v11_1) {
+                                        return p10;
+                                    }
+                                } else {
+                                    if ((((com.mycompany.app.subtitle.SubtitleItem) v1.get(p10)).a <= v11_1) && (v11_1 < ((com.mycompany.app.subtitle.SubtitleItem) v1.get(v4_0)).a)) {
+                                        return p10;
+                                    }
+                                }
+                                p10 = v4_0;
+                            } else {
+                                break;
+                            }
+                        }
+                    }
+                    long v10_1 = 0;
+                    int v3_5 = v2_0;
+                    while (v10_1 <= v3_5) {
+                        int v4_2 = ((v10_1 + v3_5) / 2);
+                        if (v4_2 < v2_0) {
+                            long v5_10 = (v4_2 + 1);
+                            if (v5_10 >= v2_0) {
+                                if (((com.mycompany.app.subtitle.SubtitleItem) v1.get(v4_2)).a <= v11_1) {
+                                    return v4_2;
+                                }
+                            } else {
+                                if ((((com.mycompany.app.subtitle.SubtitleItem) v1.get(v4_2)).a > v11_1) || (v11_1 >= ((com.mycompany.app.subtitle.SubtitleItem) v1.get(v5_10)).a)) {
+                                    if (((com.mycompany.app.subtitle.SubtitleItem) v1.get(v5_10)).a < v11_1) {
+                                        v10_1 = v5_10;
+                                    }
+                                } else {
+                                    return v4_2;
+                                }
+                            }
+                            v3_5 = (v4_2 - 1);
+                        } else {
+                            return -1;
+                        }
+                    }
+                    return -1;
+                } else {
+                    return -1;
+                }
+            } else {
+            }
+        }
+        return -1;
+    }
+
+    public final void K(android.graphics.RectF p10)
+    {
+        com.mycompany.app.video.VideoControl v0 = this.r1;
+        if (v0 != null) {
+            com.mycompany.app.video.VideoControl$24 v1_1 = v0.N;
+            if (v1_1 != null) {
+                int v6 = v0.R;
+                int v7 = v0.c0.getTop();
+                v1_1.D = p10;
+                v1_1.c(v1_1.p, v1_1.q, v1_1.r, v1_1.s, v6, v7, v1_1.x);
+                com.mycompany.app.video.VideoControl$24 v1_0 = 4;
+                if (!v0.m()) {
+                    com.mycompany.app.view.MyAreaView v10_2 = v0.N;
+                    if (v10_2.a()) {
+                        v1_0 = 0;
+                    }
+                    v10_2.setVisibility(v1_0);
+                } else {
+                    v0.N.setVisibility(4);
+                }
+                com.mycompany.app.view.MyAreaView v10_4 = v0.N;
+                if (v10_4.E) {
+                    v10_4.postDelayed(new com.mycompany.app.video.VideoControl$24(v0), 100);
+                }
+            }
+        }
+        return;
+    }
+
+    public final com.mycompany.app.subtitle.SubtitleItem K0(int p4)
+    {
+        try {
+            java.util.List v1 = this.L0();
+        } catch (com.mycompany.app.subtitle.SubtitleItem v4_3) {
+            v4_3.printStackTrace();
+            return 0;
+        }
+        if (v1 != null) {
+            if (!v1.isEmpty()) {
+                if ((p4 < null) || (p4 >= v1.size())) {
+                    return 0;
+                } else {
+                    return ((com.mycompany.app.subtitle.SubtitleItem) v1.get(p4));
+                }
+            } else {
+            }
+        }
+        return 0;
+    }
+
+    public final java.util.List L0()
+    {
+        java.util.List v1_0 = this.h3;
+        if (v1_0 != null) {
+            if (!v1_0.isEmpty()) {
+                int v2_3 = this.f3;
+                if ((v2_3 < 0) || (v2_3 >= v1_0.size())) {
+                    return ((java.util.List) v1_0.get(0));
+                } else {
+                    return ((java.util.List) v1_0.get(this.f3));
+                }
+            } else {
+            }
+        }
+        return 0;
+    }
+
+    public final String M()
+    {
+        if (this.r1 != null) {
+            return this.U1;
+        } else {
+            return 0;
+        }
+    }
+
+    public final boolean M0()
+    {
+        int v0 = 0;
+        try {
+            boolean v1_0 = this.L0();
+        } catch (boolean v1_1) {
+            v1_1.printStackTrace();
+            return 0;
+        }
+        if ((v1_0) && (!v1_0.isEmpty())) {
+            v0 = 1;
+        }
+        return v0;
+    }
+
+    public final void N()
+    {
+        if (!this.Z2) {
+            this.Z2 = 1;
+            com.mycompany.app.view.MySizeFrame v0_2 = this.p1;
+            if (v0_2 != null) {
+                v0_2.post(new com.mycompany.app.video.VideoActivity$64(this));
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void N0()
+    {
+        com.mycompany.app.video.VideoControl v0_0 = this.L2;
+        if (v0_0 != null) {
+            v0_0.dismiss();
+            this.L2 = 0;
+        }
+        com.mycompany.app.video.VideoControl v0_2 = this.r1;
+        if (v0_2 != null) {
+            v0_2.setAutoHide(1);
+        }
+        return;
+    }
+
+    public final void O0()
+    {
+        int v0_0 = this.u2;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.u2 = 0;
+        }
+        this.U0();
+        this.T0();
+        this.Q0();
+        this.P0();
+        this.W0();
+        this.R0();
+        this.S0();
+        this.V0();
+        return;
+    }
+
+    public final void P0()
+    {
+        int v0_0 = this.y2;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.y2 = 0;
+            this.X2 = 0;
+            com.mycompany.app.main.MainUtil.c7(this, 0);
+        }
+        return;
+    }
+
+    public final void Q0()
+    {
+        int v0_0 = this.x2;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.x2 = 0;
+            this.X2 = 0;
+            com.mycompany.app.main.MainUtil.c7(this, 0);
+        }
+        return;
+    }
+
+    public final void R0()
+    {
+        int v0_0 = this.A2;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.A2 = 0;
+            this.X2 = 0;
+            com.mycompany.app.main.MainUtil.c7(this, 0);
+        }
+        return;
+    }
+
+    public final void S0()
+    {
+        int v0_0 = this.B2;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.B2 = 0;
+            this.X2 = 0;
+            com.mycompany.app.main.MainUtil.c7(this, 0);
+        }
+        return;
+    }
+
+    public final void T0()
+    {
+        int v0_0 = this.w2;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.w2 = 0;
+            this.X2 = 0;
+            com.mycompany.app.main.MainUtil.c7(this, 0);
+        }
+        return;
+    }
+
+    public final void U0()
+    {
+        int v0_0 = this.v2;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.v2 = 0;
+            this.X2 = 0;
+            com.mycompany.app.main.MainUtil.c7(this, 0);
+        }
+        return;
+    }
+
+    public final void V0()
+    {
+        int v0_0 = this.n3;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.n3 = 0;
+            this.X2 = 0;
+            com.mycompany.app.main.MainUtil.c7(this, 0);
+        }
+        return;
+    }
+
+    public final void W0()
+    {
+        int v0_0 = this.z2;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.z2 = 0;
+            this.X2 = 0;
+            com.mycompany.app.main.MainUtil.c7(this, 0);
+        }
+        this.v3 = 0;
+        this.w3 = 0;
+        this.x3 = 0;
+        return;
+    }
+
+    public final void X0()
+    {
+        com.mycompany.app.video.VideoControl v0_0 = this.m3;
+        if (v0_0 != null) {
+            v0_0.dismiss();
+            this.m3 = 0;
+        }
+        com.mycompany.app.video.VideoControl v0_2 = this.r1;
+        if (v0_2 != null) {
+            v0_2.setAutoHide(1);
+        }
+        return;
+    }
+
+    public final void Y0(boolean p6)
+    {
+        int v0_0 = this.v1;
+        if (v0_0 != 0) {
+            if (p6 == null) {
+                this.I2 = 0;
+                if ((this.P1) && (!v0_0.j)) {
+                    if (this.Q1) {
+                        this.Q1 = 0;
+                        v0_0.setBackground(0);
+                    }
+                    this.v1.d(1);
+                }
+            } else {
+                if (v0_0.j) {
+                    v0_0.setBlockTouch(0);
+                    if (this.Q1) {
+                        this.Q1 = 0;
+                        this.v1.setBackground(0);
+                    }
+                    this.v1.d(0);
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void Z0()
+    {
+        com.mycompany.app.video.VideoControl v0_0 = this.E2;
+        if (v0_0 != null) {
+            v0_0.dismiss();
+            this.E2 = 0;
+        }
+        com.mycompany.app.video.VideoControl v0_2 = this.r1;
+        if (v0_2 != null) {
+            v0_2.setAutoHide(1);
+        }
+        return;
+    }
+
+    public final void a(boolean p3)
+    {
+        if (!this.Q0) {
+            if (this.p1 != null) {
+                com.mycompany.app.dialog.DialogCapture v0_3 = this.r1;
+                if ((v0_3 == null) || (!v0_3.o(0))) {
+                    com.mycompany.app.dialog.DialogCapture v0_1 = this.u2;
+                    if (v0_1 == null) {
+                        if (!p3) {
+                            if (!this.i1()) {
+                                this.g0();
+                            }
+                        } else {
+                            if (this.g1()) {
+                                this.g0();
+                            }
+                        }
+                    } else {
+                        v0_1.j();
+                    }
+                } else {
+                    this.g0();
+                }
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void a0(int p5, int p6, android.content.Intent p7)
+    {
+        int v0_0 = this.u2;
+        if ((v0_0 == 0) || (!v0_0.g(p5, p6, p7))) {
+            int v0_5 = this.y2;
+            if ((v0_5 == 0) || (!v0_5.E(p5, p6, p7))) {
+                if (p5 != 2) {
+                    if (p5 != 9) {
+                        if (p5 != 18) {
+                            if (p5 == 1) {
+                                this.r1();
+                            }
+                            return;
+                        } else {
+                            if ((p6 == -1) && (p7 != null)) {
+                                com.mycompany.app.video.VideoActivity$SubTask v5_1 = p7.getData();
+                                if (v5_1 != null) {
+                                    android.content.Context v6_1 = v5_1.toString();
+                                    if (!android.text.TextUtils.isEmpty(v6_1)) {
+                                        com.mycompany.app.main.MainUtil.R6(this.N0, v5_1);
+                                        this.n1(v6_1, 0, 1);
+                                    } else {
+                                        com.mycompany.app.main.MainUtil.x7(this, com.mycompany.app.soulbrowser.R$string.invalid_file);
+                                        return;
+                                    }
+                                } else {
+                                    com.mycompany.app.main.MainUtil.x7(this, com.mycompany.app.soulbrowser.R$string.invalid_file);
+                                    return;
+                                }
+                            }
+                            return;
+                        }
+                    } else {
+                        if ((p6 == -1) && (p7 != null)) {
+                            com.mycompany.app.video.VideoActivity$SubTask v5_4 = p7.getData();
+                            if (v5_4 != null) {
+                                android.content.Context v6_2 = v5_4.toString();
+                                if (!android.text.TextUtils.isEmpty(v6_2)) {
+                                    if (!v6_2.equals(this.d3)) {
+                                        if (com.mycompany.app.compress.Compress.H(com.mycompany.app.main.MainUtil.U0(com.mycompany.app.main.MainUri.k(this.N0, v6_2)))) {
+                                            com.mycompany.app.main.MainUtil.R6(this.N0, v5_4);
+                                            this.d1();
+                                            this.d3 = v6_2;
+                                            com.mycompany.app.video.VideoActivity$SubTask v5_5 = this.g3;
+                                            if (v5_5 != null) {
+                                                v5_5.c = 1;
+                                            }
+                                            this.g3 = 0;
+                                            com.mycompany.app.video.VideoActivity$SubTask v5_8 = new com.mycompany.app.video.VideoActivity$SubTask(this, 1);
+                                            this.g3 = v5_8;
+                                            v5_8.b(this.N0);
+                                        } else {
+                                            com.mycompany.app.main.MainUtil.x7(this, com.mycompany.app.soulbrowser.R$string.invalid_file);
+                                            return;
+                                        }
+                                    } else {
+                                        com.mycompany.app.main.MainUtil.R6(this.N0, v5_4);
+                                        return;
+                                    }
+                                } else {
+                                    com.mycompany.app.main.MainUtil.x7(this, com.mycompany.app.soulbrowser.R$string.invalid_file);
+                                    return;
+                                }
+                            } else {
+                                com.mycompany.app.main.MainUtil.x7(this, com.mycompany.app.soulbrowser.R$string.invalid_file);
+                                return;
+                            }
+                        }
+                        return;
+                    }
+                } else {
+                    if (p6 == -1) {
+                        com.mycompany.app.video.VideoActivity$SubTask v5_12 = this.r1;
+                        if (v5_12 != null) {
+                            v5_12.setTouchLock(0);
+                        }
+                    }
+                    return;
+                }
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void a1()
+    {
+        com.mycompany.app.video.VideoControl v0_0 = this.C2;
+        if (v0_0 != null) {
+            v0_0.dismiss();
+            this.C2 = 0;
+        }
+        com.mycompany.app.video.VideoControl v0_2 = this.r1;
+        if (v0_2 != null) {
+            v0_2.setAutoHide(1);
+        }
+        return;
+    }
+
+    public final void b1()
+    {
+        com.mycompany.app.video.VideoControl v0_0 = this.D2;
+        if (v0_0 != null) {
+            v0_0.dismiss();
+            this.D2 = 0;
+        }
+        com.mycompany.app.video.VideoControl v0_2 = this.r1;
+        if (v0_2 != null) {
+            v0_2.setAutoHide(1);
+        }
+        return;
+    }
+
+    public final void c(int p2)
+    {
+        if (this.E0()) {
+            if (this.v() > 0) {
+                this.f2 = p2;
+                com.mycompany.app.video.VideoAudio v0_3 = this.W1;
+                if (v0_3 != null) {
+                    v0_3.seekTo(p2);
+                }
+                com.mycompany.app.video.VideoAudio v0_1 = this.K2;
+                if (v0_1 != null) {
+                    v0_1.b(p2);
+                }
+            }
+            if (this.P1) {
+                this.u1(0);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void c1()
+    {
+        com.mycompany.app.video.VideoControl v0_0 = this.l3;
+        if (v0_0 != null) {
+            v0_0.dismiss();
+            this.l3 = 0;
+        }
+        if (this.m3 == null) {
+            com.mycompany.app.video.VideoControl v0_3 = this.r1;
+            if (v0_3 != null) {
+                v0_3.setAutoHide(1);
+            }
+        }
+        return;
+    }
+
+    public void controlAudio(android.view.View p5)
+    {
+        if (this.r1 != null) {
+            if (this.L2 == null) {
+                this.N0();
+                if (p5 != null) {
+                    com.mycompany.app.video.VideoActivity$70 v0_15 = this.r1;
+                    if (v0_15 != null) {
+                        v0_15.setAutoHide(0);
+                    }
+                    com.mycompany.app.video.VideoActivity$70 v0_8;
+                    com.mycompany.app.video.VideoActivity$70 v0_2 = new android.widget.PopupMenu(new android.view.ContextThemeWrapper(this, com.mycompany.app.soulbrowser.R$style.MenuThemeDark), p5);
+                    this.L2 = v0_2;
+                    com.mycompany.app.view.MySizeFrame v5_1 = v0_2.getMenu();
+                    com.mycompany.app.video.VideoActivity$70 v0_3 = this.K2;
+                    if ((v0_3 == null) || ((android.text.TextUtils.isEmpty(v0_3.g) ^ 1) == 0)) {
+                        v0_8 = 0;
+                    } else {
+                        v0_8 = 1;
+                    }
+                    int v3_3;
+                    v5_1.add(0, 0, 0, com.mycompany.app.soulbrowser.R$string.audio_file);
+                    if (!com.mycompany.app.pref.PrefSub.u) {
+                        v3_3 = com.mycompany.app.soulbrowser.R$string.audio_on;
+                    } else {
+                        v3_3 = com.mycompany.app.soulbrowser.R$string.audio_off;
+                    }
+                    v5_1.add(0, 1, 0, v3_3).setEnabled(v0_8);
+                    v5_1.add(0, 2, 0, com.mycompany.app.soulbrowser.R$string.audio_sync).setEnabled(v0_8);
+                    this.L2.setOnMenuItemClickListener(new com.mycompany.app.video.VideoActivity$68(this));
+                    this.L2.setOnDismissListener(new com.mycompany.app.video.VideoActivity$69(this));
+                    com.mycompany.app.view.MySizeFrame v5_5 = this.p1;
+                    if (v5_5 != null) {
+                        v5_5.post(new com.mycompany.app.video.VideoActivity$70(this));
+                    }
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public void controlRate(android.view.View p2)
+    {
+        if (this.r1 != null) {
+            if ((this.Q2) || (this.M2 == null)) {
+                if (!this.Z2) {
+                    this.y3 = p2;
+                    com.mycompany.app.view.MySizeFrame v2_2 = this.p1;
+                    if (v2_2 != null) {
+                        v2_2.post(new com.mycompany.app.video.VideoActivity$60(this));
+                        return;
+                    } else {
+                        return;
+                    }
+                } else {
+                    return;
+                }
+            } else {
+                com.mycompany.app.main.MainUtil.x7(this, com.mycompany.app.soulbrowser.R$string.not_support_video);
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public void controlRotate(android.view.View p5)
+    {
+        if (this.r1 != null) {
+            if (this.C2 == null) {
+                this.a1();
+                if (p5 != null) {
+                    com.mycompany.app.video.VideoActivity$55 v0_17 = this.r1;
+                    int v1 = 0;
+                    if (v0_17 != null) {
+                        v0_17.setAutoHide(0);
+                    }
+                    int v3_2;
+                    com.mycompany.app.video.VideoActivity$55 v0_2 = new android.widget.PopupMenu(new android.view.ContextThemeWrapper(this, com.mycompany.app.soulbrowser.R$style.MenuThemeDark), p5);
+                    this.C2 = v0_2;
+                    com.mycompany.app.view.MySizeFrame v5_1 = v0_2.getMenu();
+                    android.view.MenuItem vtmp3 = v5_1.add(0, 0, 0, com.mycompany.app.soulbrowser.R$string.rotation).setCheckable(1);
+                    if (com.mycompany.app.pref.PrefVideo.l != 0) {
+                        v3_2 = 0;
+                    } else {
+                        v3_2 = 1;
+                    }
+                    int v3_4;
+                    vtmp3.setChecked(v3_2);
+                    android.view.MenuItem vtmp6 = v5_1.add(0, 1, 0, com.mycompany.app.soulbrowser.R$string.view_port).setCheckable(1);
+                    if (com.mycompany.app.pref.PrefVideo.l != 1) {
+                        v3_4 = 0;
+                    } else {
+                        v3_4 = 1;
+                    }
+                    vtmp6.setChecked(v3_4);
+                    android.view.MenuItem vtmp9 = v5_1.add(0, 2, 0, com.mycompany.app.soulbrowser.R$string.view_land).setCheckable(1);
+                    if (com.mycompany.app.pref.PrefVideo.l == 2) {
+                        v1 = 1;
+                    }
+                    vtmp9.setChecked(v1);
+                    this.C2.setOnMenuItemClickListener(new com.mycompany.app.video.VideoActivity$53(this));
+                    this.C2.setOnDismissListener(new com.mycompany.app.video.VideoActivity$54(this));
+                    com.mycompany.app.view.MySizeFrame v5_6 = this.p1;
+                    if (v5_6 != null) {
+                        v5_6.post(new com.mycompany.app.video.VideoActivity$55(this));
+                    }
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public void controlSize(android.view.View p7)
+    {
+        if (this.r1 != null) {
+            if (this.M2 == null) {
+                if (this.D2 == null) {
+                    this.b1();
+                    if (p7 != null) {
+                        com.mycompany.app.video.VideoActivity$58 v0_13 = this.r1;
+                        if (v0_13 != null) {
+                            v0_13.setAutoHide(0);
+                        }
+                        com.mycompany.app.video.VideoActivity$58 v0_2 = new android.widget.PopupMenu(new android.view.ContextThemeWrapper(this, com.mycompany.app.soulbrowser.R$style.MenuThemeDark), p7);
+                        this.D2 = v0_2;
+                        com.mycompany.app.view.MySizeFrame v7_1 = v0_2.getMenu();
+                        int v2_2 = 0;
+                        while (v2_2 < com.mycompany.app.main.MainConst.K.length) {
+                            int v4 = 1;
+                            android.view.MenuItem vtmp3 = v7_1.add(0, v2_2, 0, com.mycompany.app.main.MainConst.K[v2_2]).setCheckable(1);
+                            if (v2_2 != com.mycompany.app.pref.PrefVideo.t) {
+                                v4 = 0;
+                            }
+                            vtmp3.setChecked(v4);
+                            v2_2++;
+                        }
+                        this.D2.setOnMenuItemClickListener(new com.mycompany.app.video.VideoActivity$56(this));
+                        this.D2.setOnDismissListener(new com.mycompany.app.video.VideoActivity$57(this));
+                        com.mycompany.app.view.MySizeFrame v7_4 = this.p1;
+                        if (v7_4 != null) {
+                            v7_4.post(new com.mycompany.app.video.VideoActivity$58(this));
+                        }
+                    }
+                }
+                return;
+            } else {
+                com.mycompany.app.main.MainUtil.x7(this, com.mycompany.app.soulbrowser.R$string.not_support_video);
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public void controlSubIcon(android.view.View p8)
+    {
+        if (this.r1 != null) {
+            if (this.l3 == null) {
+                this.c1();
+                if (p8 != null) {
+                    com.mycompany.app.video.VideoActivity$74 v0_5 = this.r1;
+                    com.mycompany.app.video.VideoActivity$72 v1_0 = 0;
+                    if (v0_5 != null) {
+                        v0_5.setAutoHide(0);
+                    }
+                    com.mycompany.app.video.VideoActivity$74 v0_2 = new android.widget.PopupMenu(new android.view.ContextThemeWrapper(this, com.mycompany.app.soulbrowser.R$style.MenuThemeDark), p8);
+                    this.l3 = v0_2;
+                    com.mycompany.app.video.VideoActivity$74 v0_3 = v0_2.getMenu();
+                    try {
+                        int v2_3;
+                        int v2_2 = this.h3;
+                    } catch (int v2_4) {
+                        v2_4.printStackTrace();
+                        v2_3 = 0;
+                        String v3_2 = new StringBuilder();
+                        v3_2.append(this.getString(com.mycompany.app.soulbrowser.R$string.locale));
+                        if (v2_3 > 1) {
+                            int v5_0 = this.f3;
+                            if (v5_0 >= v2_3) {
+                                v5_0 = 0;
+                            }
+                            v3_2.append(" ");
+                            v3_2.append((v5_0 + 1));
+                        }
+                        int v5_5;
+                        v0_3.add(0, 0, 0, com.mycompany.app.soulbrowser.R$string.sub_file);
+                        v0_3.add(0, 1, 0, com.mycompany.app.soulbrowser.R$string.sub_setting);
+                        if (!com.mycompany.app.pref.PrefSub.h) {
+                            v5_5 = com.mycompany.app.soulbrowser.R$string.sub_on;
+                        } else {
+                            v5_5 = com.mycompany.app.soulbrowser.R$string.sub_off;
+                        }
+                        int v6_2;
+                        android.view.MenuItem vtmp9 = v0_3.add(0, 2, 0, v5_5);
+                        if (v2_3 <= 0) {
+                            v6_2 = 0;
+                        } else {
+                            v6_2 = 1;
+                        }
+                        int v6_4;
+                        vtmp9.setEnabled(v6_2);
+                        android.view.MenuItem vtmp11 = v0_3.add(0, 3, 0, com.mycompany.app.soulbrowser.R$string.sub_sync);
+                        if (v2_3 <= 0) {
+                            v6_4 = 0;
+                        } else {
+                            v6_4 = 1;
+                        }
+                        vtmp11.setEnabled(v6_4);
+                        com.mycompany.app.video.VideoActivity$74 v0_6 = v0_3.add(0, 4, 0, v3_2.toString());
+                        if (v2_3 > 1) {
+                            v1_0 = 1;
+                        }
+                        v0_6.setEnabled(v1_0);
+                        this.l3.setOnMenuItemClickListener(new com.mycompany.app.video.VideoActivity$72(this, p8));
+                        this.l3.setOnDismissListener(new com.mycompany.app.video.VideoActivity$73(this));
+                        com.mycompany.app.view.MySizeFrame v8_2 = this.p1;
+                        if (v8_2 != null) {
+                            v8_2.post(new com.mycompany.app.video.VideoActivity$74(this));
+                        }
+                    }
+                    if (v2_2 != 0) {
+                        v2_3 = v2_2.size();
+                    } else {
+                    }
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void d()
+    {
+        int v0_0 = com.mycompany.app.pref.PrefRead.n;
+        if (v0_0 == 0) {
+            this.s1();
+            return;
+        } else {
+            if ((v0_0 != 0) && (!this.i1())) {
+                this.Q0();
+                this.X2 = 1;
+                com.mycompany.app.main.MainUtil.c7(this, 1);
+                com.mycompany.app.view.MyDialogBottom v1_1 = new com.mycompany.app.view.MyDialogBottom(this);
+                this.x2 = v1_1;
+                v1_1.d(com.mycompany.app.soulbrowser.R$layout.dialog_confirm, new com.mycompany.app.video.VideoActivity$42(this));
+                this.x2.setOnDismissListener(new com.mycompany.app.video.VideoActivity$43(this));
+                this.x2.F = 1;
+            }
+            return;
+        }
+    }
+
+    public final void d1()
+    {
+        this.d3 = 0;
+        this.e3 = 0;
+        this.f3 = 0;
+        this.h3 = 0;
+        this.i3 = 0;
+        this.j3 = -1;
+        com.mycompany.app.video.VideoSubLayout v0_3 = this.k3;
+        if (v0_3 != null) {
+            v0_3.removeMessages(0);
+        }
+        com.mycompany.app.video.VideoSubLayout v0_1 = this.a3;
+        if (v0_1 != null) {
+            v0_1.setVisibility(8);
+        }
+        return;
+    }
+
+    public final boolean dispatchTouchEvent(android.view.MotionEvent p5)
+    {
+        if ((!this.k1) && ((this.w1 == null) && ((this.x1 == null) && (p5)))) {
+            android.view.GestureDetector v0_9 = this.r1;
+            if (v0_9 != null) {
+                if (!this.Y2) {
+                    if (!v0_9.o(p5)) {
+                        android.view.GestureDetector v0_2 = p5.getActionMasked();
+                        if ((v0_2 == 1) || (v0_2 == 3)) {
+                            this.r1.f();
+                        }
+                        if (this.M2 != null) {
+                            this.u(p5);
+                        }
+                        android.view.GestureDetector v0_6 = this.z1;
+                        if (v0_6 != null) {
+                            v0_6.onTouchEvent(p5);
+                        }
+                        return super.dispatchTouchEvent(p5);
+                    } else {
+                        this.A1 = 0;
+                        this.D1 = 0;
+                        this.E1 = 0;
+                        this.F1 = 0;
+                        android.view.GestureDetector v0_7 = this.z1;
+                        if (v0_7 != null) {
+                            v0_7.onTouchEvent(p5);
+                        }
+                        return 1;
+                    }
+                } else {
+                    this.A1 = 0;
+                    this.D1 = 0;
+                    this.E1 = 0;
+                    this.F1 = 0;
+                    return 1;
+                }
+            }
+        }
+        return super.dispatchTouchEvent(p5);
+    }
+
+    public final boolean e()
+    {
+        if (this.r1 != null) {
+            if (!this.k1) {
+                if (this.D1 == 0) {
+                    boolean v0_4 = this.y1;
+                    if ((!v0_4) || (!v0_4.r)) {
+                        return 0;
+                    } else {
+                        return 1;
+                    }
+                } else {
+                    return 1;
+                }
+            } else {
+                return 1;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final void e1()
+    {
+        if (this.p1 != null) {
+            if (!android.text.TextUtils.isEmpty(this.J1)) {
+                if (this.Q2) {
+                    this.Y1 = 0;
+                    this.a2 = 0;
+                    this.d2 = 0;
+                    this.f2 = -1;
+                    this.r2 = 0;
+                    this.Z1 = 0;
+                }
+                if (!this.N2) {
+                    this.N2 = 1;
+                    if (this.M2 == null) {
+                        com.mycompany.app.video.VideoAudio v2_1 = this.K2;
+                        if (v2_1 != null) {
+                            com.mycompany.app.video.VideoAudio$4 v6_0 = v2_1.d;
+                            if (v6_0 != null) {
+                                v6_0.c = 1;
+                            }
+                            v2_1.d = 0;
+                            v2_1.e = 0;
+                            v2_1.f = 0;
+                            com.mycompany.app.video.VideoActivity$25 v1_0 = v2_1.c;
+                            v2_1.i = v1_0;
+                            v2_1.c = 0;
+                            if (v1_0 != null) {
+                                com.mycompany.app.main.MainApp.H(v2_1.a, new com.mycompany.app.video.VideoAudio$4(v2_1));
+                            }
+                            v2_1.a = 0;
+                            v2_1.b = 0;
+                            v2_1.g = 0;
+                            this.K2 = 0;
+                        }
+                        this.l1();
+                        com.mycompany.app.video.VideoActivity$25 v1_2 = this.t2;
+                        if (v1_2 != null) {
+                            v1_2.c = 1;
+                        }
+                        this.t2 = 0;
+                        com.mycompany.app.video.VideoActivity$25 v1_3 = this.g3;
+                        if (v1_3 != null) {
+                            v1_3.c = 1;
+                        }
+                        this.g3 = 0;
+                        com.mycompany.app.view.MySizeFrame v0_6 = this.p1;
+                        if (v0_6 != null) {
+                            v0_6.postDelayed(new com.mycompany.app.video.VideoActivity$25(this), 400);
+                            return;
+                        } else {
+                            return;
+                        }
+                    } else {
+                        com.mycompany.app.view.MySizeFrame v0_8 = this.p1;
+                        if (v0_8 != null) {
+                            v0_8.postDelayed(new com.mycompany.app.video.VideoActivity$24(this), 400);
+                            return;
+                        } else {
+                            return;
+                        }
+                    }
+                } else {
+                    return;
+                }
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final boolean f()
+    {
+        return 0;
+    }
+
+    public final void f1()
+    {
+        int v0_1 = com.mycompany.app.main.MainUtil.d4(this.J1);
+        this.P2 = v0_1;
+        int v0_3 = (android.text.TextUtils.isEmpty(v0_1) ^ 1);
+        this.Q2 = v0_3;
+        this.R2 = v0_3;
+        this.T2 = 0;
+        if (v0_3 == 0) {
+            this.V2 = 0;
+            this.W2 = 0;
+        }
+        return;
+    }
+
+    public final void finish()
+    {
+        this.l1 = 1;
+        this.setResult(-1);
+        super.finish();
+        return;
+    }
+
+    public final void g()
+    {
+        if (this.M2 == null) {
+            if (!this.a2) {
+                if (this.Y1) {
+                    com.mycompany.app.video.VideoActivity$CropTask v0_9 = this.t2;
+                    if (v0_9 != null) {
+                        v0_9.c = 1;
+                    }
+                    this.t2 = 0;
+                    com.mycompany.app.video.VideoActivity$CropTask v0_3 = new com.mycompany.app.video.VideoActivity$CropTask(this);
+                    this.t2 = v0_3;
+                    v0_3.b(this.N0);
+                    return;
+                } else {
+                    com.mycompany.app.main.MainUtil.x7(this, com.mycompany.app.soulbrowser.R$string.wait_retry);
+                    return;
+                }
+            } else {
+                com.mycompany.app.main.MainUtil.x7(this, com.mycompany.app.soulbrowser.R$string.save_fail);
+                return;
+            }
+        } else {
+            com.mycompany.app.main.MainUtil.x7(this, com.mycompany.app.soulbrowser.R$string.not_support_video);
+            return;
+        }
+    }
+
+    public final boolean g1()
+    {
+        boolean v0_0 = this.r1;
+        if (v0_0) {
+            return v0_0.d();
+        } else {
+            return 0;
+        }
+    }
+
+    public final boolean h()
+    {
+        if (this.D1 == 0) {
+            return 0;
+        } else {
+            return 1;
+        }
+    }
+
+    public final boolean h1()
+    {
+        boolean v0_0 = this.r1;
+        int v1 = 1;
+        if (v0_0) {
+            if ((v0_0.isEnabled()) && (!this.r1.k0)) {
+                v1 = 0;
+            }
+            return v1;
+        } else {
+            return 1;
+        }
+    }
+
+    public final boolean i1()
+    {
+        if (this.u2 == null) {
+            if (this.v2 == null) {
+                if (this.w2 == null) {
+                    if (this.x2 == null) {
+                        if (this.y2 == null) {
+                            if (this.z2 == null) {
+                                if (this.A2 == null) {
+                                    if (this.B2 == null) {
+                                        if (this.n3 == null) {
+                                            return 0;
+                                        } else {
+                                            return 1;
+                                        }
+                                    } else {
+                                        return 1;
+                                    }
+                                } else {
+                                    return 1;
+                                }
+                            } else {
+                                return 1;
+                            }
+                        } else {
+                            return 1;
+                        }
+                    } else {
+                        return 1;
+                    }
+                } else {
+                    return 1;
+                }
+            } else {
+                return 1;
+            }
+        } else {
+            return 1;
+        }
+    }
+
+    public final boolean j1()
+    {
+        if (!this.Q0) {
+            if (this.w1 == null) {
+                if (this.x1 == null) {
+                    if (this.p1 != null) {
+                        return 0;
+                    } else {
+                        return 1;
+                    }
+                } else {
+                    return 1;
+                }
+            } else {
+                return 1;
+            }
+        } else {
+            return 1;
+        }
+    }
+
+    public final void k1()
+    {
+        this.S2 = 1;
+        this.T2 = 0;
+        this.o1(0);
+        this.Q1 = 1;
+        com.mycompany.app.video.VideoActivity$28 v0_3 = this.v1;
+        if (v0_3 != null) {
+            v0_3.setBackgroundColor(-16777216);
+        }
+        this.u1(0);
+        this.b0(new com.mycompany.app.video.VideoActivity$28(this));
+        return;
+    }
+
+    public final void l1()
+    {
+        if (this.M2 == null) {
+            com.mycompany.app.video.VideoActivity$22 v0_4 = this.K2;
+            if (v0_4 != null) {
+                v0_4.c();
+            }
+            com.mycompany.app.video.VideoActivity$22 v0_5 = this.X1;
+            if (v0_5 != null) {
+                v0_5.c = 1;
+            }
+            this.X1 = 0;
+            android.media.MediaPlayer v1_0 = this.W1;
+            this.q3 = v1_0;
+            this.W1 = 0;
+            if (v1_0 != null) {
+                this.b0(new com.mycompany.app.video.VideoActivity$22(this));
+                return;
+            } else {
+                this.c2 = 0;
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void m()
+    {
+        this.x1();
+        return;
+    }
+
+    public final boolean m1()
+    {
+        int v0_0 = this.K2;
+        if (v0_0 != 0) {
+            v0_0.c();
+        }
+        if (this.I1 != null) {
+            if (this.W1 != null) {
+                this.Y1 = 0;
+                this.a2 = 0;
+                this.d2 = 0;
+                this.f2 = -1;
+                if (android.os.Build$VERSION.SDK_INT >= 23) {
+                    if (Float.compare(this.F2, 1065353216) == 0) {
+                        this.Z1 = 0;
+                    } else {
+                        this.Z1 = 1;
+                    }
+                }
+                if (!this.s2) {
+                    int v0_7 = this.r1.N;
+                    if (v0_7 != 0) {
+                        v0_7.setSkipDraw(1);
+                    }
+                }
+                this.q1(1);
+                this.o1(0);
+                if ((this.P1) && (this.v() > 300000)) {
+                    this.u1(0);
+                }
+                return 1;
+            } else {
+                this.o1(1);
+                this.Y0(0);
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final void n()
+    {
+        android.webkit.WebView v0_0 = this.Q2;
+        if (v0_0 == null) {
+            this.d2 = 1;
+            this.v1(0);
+            this.Y0(0);
+            return;
+        } else {
+            if (v0_0 != null) {
+                android.webkit.WebView v0_3 = this.T2;
+                if ((v0_3 != null) && (v0_3 != 3)) {
+                    android.webkit.WebView v0_1 = this.M2;
+                    if (v0_1 != null) {
+                        com.mycompany.app.main.MainUtil.H(v0_1, "(async function(){var ele=document.querySelector(\"iframe[id=\'ytplayer\']\");if(ele){ele=ele.contentDocument.querySelector(\'video\');}if(ele){ele.pause();}})();", 1);
+                    }
+                }
+            }
+            return;
+        }
+    }
+
+    public final void n1(String p4, int p5, boolean p6)
+    {
+        if (this.K2 == null) {
+            String v1_1 = this.N0;
+            com.mycompany.app.video.VideoActivity$71 v2_1 = new com.mycompany.app.video.VideoActivity$71(this);
+            com.mycompany.app.video.VideoAudio v0_3 = new com.mycompany.app.video.VideoAudio();
+            v0_3.a = v1_1;
+            v0_3.b = v2_1;
+            this.K2 = v0_3;
+        }
+        this.K2.d(this.i2, p5, p4, p6);
+        return;
+    }
+
+    public final int o()
+    {
+        int v0_0 = this.t1;
+        if (v0_0 != 0) {
+            return v0_0.getProgress();
+        } else {
+            return 0;
+        }
+    }
+
+    public final void o1(boolean p2)
+    {
+        com.mycompany.app.video.VideoControl v0 = this.r1;
+        if (v0 != null) {
+            v0.setEnabled(p2);
+        }
+        return;
+    }
+
+    public final void onConfigurationChanged(android.content.res.Configuration p2)
+    {
+        super.onConfigurationChanged(p2);
+        if (!this.Q0) {
+            com.mycompany.app.view.MySizeFrame v2_2 = this.p1;
+            if (v2_2 != null) {
+                v2_2.post(new com.mycompany.app.video.VideoActivity$85(this));
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void onCreate(android.os.Bundle p8)
+    {
+        this.P0 = 1;
+        super.onCreate(p8);
+        androidx.asynclayoutinflater.view.AsyncLayoutInflater v8_26 = this.getIntent().getData();
+        this.I1 = v8_26;
+        if (v8_26 != null) {
+            com.mycompany.app.view.MySizeFrame v2_7;
+            com.mycompany.app.main.MainUtil.A7(this.N0);
+            this.j1 = com.mycompany.app.main.MainUtil.t5(this.N0);
+            this.j2 = -1;
+            this.J1 = this.I1.toString();
+            this.f1();
+            androidx.asynclayoutinflater.view.AsyncLayoutInflater v8_17 = this.getIntent();
+            if ((v8_17 != null) && (android.os.Build$VERSION.SDK_INT >= 26)) {
+                v2_7 = v8_17.getBooleanExtra("EXTRA_PIP", 0);
+            } else {
+                v2_7 = 0;
+            }
+            this.N1 = v2_7;
+            this.Q0 = v2_7;
+            this.I0(v8_17);
+            this.L0 = new com.mycompany.app.video.VideoActivity$86(this);
+            if (!this.N1) {
+                com.mycompany.app.main.MainUtil.k7(this);
+                this.g0();
+            }
+            if (android.os.Build$VERSION.SDK_INT < 30) {
+                androidx.asynclayoutinflater.view.AsyncLayoutInflater v8_23 = this.X();
+                if (v8_23 != null) {
+                    v8_23.setOnSystemUiVisibilityChangeListener(new com.mycompany.app.video.VideoActivity$1(this));
+                }
+            }
+            this.d0(20, 0);
+            this.d0(2, 0);
+            this.d0(9, 0);
+            this.d0(18, 0);
+            this.d0(1, 0);
+            this.setContentView(com.mycompany.app.soulbrowser.R$layout.video_view_layout);
+            this.p1 = ((com.mycompany.app.view.MySizeFrame) this.findViewById(com.mycompany.app.soulbrowser.R$id.main_layout));
+            this.q1 = ((android.view.TextureView) this.findViewById(com.mycompany.app.soulbrowser.R$id.video_view));
+            this.r1 = ((com.mycompany.app.video.VideoControl) this.findViewById(com.mycompany.app.soulbrowser.R$id.control_view));
+            this.s1 = ((com.mycompany.app.web.WebVideoProgress) this.findViewById(com.mycompany.app.soulbrowser.R$id.bright_view));
+            this.t1 = ((com.mycompany.app.web.WebVideoProgress) this.findViewById(com.mycompany.app.soulbrowser.R$id.volume_view));
+            this.u1 = ((com.mycompany.app.web.WebVideoProgress) this.findViewById(com.mycompany.app.soulbrowser.R$id.seek_view));
+            this.v1 = ((com.mycompany.app.view.MyCoverView) this.findViewById(com.mycompany.app.soulbrowser.R$id.load_view));
+            com.mycompany.app.video.VideoActivity$8 v3_36 = this.r1;
+            com.mycompany.app.video.VideoActivity$4 v4_0 = this.getWindow();
+            boolean v5 = this.j1;
+            boolean v6 = this.Q2;
+            v3_36.w = this;
+            v3_36.x = v4_0;
+            v3_36.y = this;
+            v3_36.z = v5;
+            v3_36.o0 = v6;
+            v3_36.q();
+            v3_36.v();
+            v3_36.setListener(new com.mycompany.app.video.VideoControl$1(v3_36));
+            this.r1.setIconDown(this.J2);
+            this.v1.setForeSize(com.mycompany.app.main.MainApp.s1);
+            this.p1.setListener(new com.mycompany.app.video.VideoActivity$2(this));
+            com.mycompany.app.video.VideoActivity$8 v3_4 = new com.mycompany.app.zoom.ZoomVideoAttacher(this.q1, this);
+            this.y1 = v3_4;
+            v3_4.q = 1;
+            this.q1.setSurfaceTextureListener(new com.mycompany.app.video.VideoActivity$3(this));
+            this.s1.f(1, new com.mycompany.app.video.VideoActivity$4(this));
+            this.t1.f(2, 0);
+            this.u1.f(3, new com.mycompany.app.video.VideoActivity$5(this));
+            this.z1 = new android.view.GestureDetector(this, new com.mycompany.app.video.VideoActivity$6(this));
+            androidx.asynclayoutinflater.view.AsyncLayoutInflater v8_6 = com.mycompany.app.pref.PrefVideo.g;
+            if (v8_6 == null) {
+                if (com.mycompany.app.pref.PrefZone.V) {
+                    this.t1(0);
+                }
+            } else {
+                if ((v8_6 != null) && (!this.j1())) {
+                    new androidx.asynclayoutinflater.view.AsyncLayoutInflater(this).a(com.mycompany.app.soulbrowser.R$layout.video_player_guide, this.p1, new com.mycompany.app.video.VideoActivity$8(this));
+                }
+            }
+            this.m1 = (this.N1 ^ 1);
+            return;
+        } else {
+            com.mycompany.app.main.MainUtil.x7(this, com.mycompany.app.soulbrowser.R$string.invalid_path);
+            this.finish();
+            return;
+        }
+    }
+
+    public final void onDestroy()
+    {
+        super.onDestroy();
+        this.H0();
+        android.webkit.WebView v0_3 = this.n1;
+        if (v0_3 != null) {
+            android.animation.ValueAnimator v2_1 = this.o1;
+            if (v2_1 != null) {
+                v0_3.removeCallbacks(v2_1);
+            }
+            this.n1 = 0;
+        }
+        this.o1 = 0;
+        android.webkit.WebView v0_0 = this.p1;
+        if (v0_0 != null) {
+            v0_0.c = 0;
+            this.p1 = 0;
+        }
+        android.webkit.WebView v0_1 = this.r1;
+        if (v0_1 != null) {
+            v0_1.e();
+            this.r1 = 0;
+        }
+        android.webkit.WebView v0_2 = this.s1;
+        if (v0_2 != null) {
+            v0_2.c();
+            this.s1 = 0;
+        }
+        android.webkit.WebView v0_4 = this.t1;
+        if (v0_4 != null) {
+            v0_4.c();
+            this.t1 = 0;
+        }
+        android.webkit.WebView v0_5 = this.u1;
+        if (v0_5 != null) {
+            v0_5.c();
+            this.u1 = 0;
+        }
+        android.webkit.WebView v0_6 = this.v1;
+        if (v0_6 != null) {
+            v0_6.g();
+            this.v1 = 0;
+        }
+        android.webkit.WebView v0_7 = this.w1;
+        if (v0_7 != null) {
+            v0_7.d();
+            this.w1 = 0;
+        }
+        android.webkit.WebView v0_8 = this.x1;
+        if (v0_8 != null) {
+            v0_8.d();
+            this.x1 = 0;
+        }
+        android.webkit.WebView v0_9 = this.y1;
+        if (v0_9 != null) {
+            v0_9.j();
+            this.y1 = 0;
+        }
+        android.webkit.WebView v0_10 = this.k3;
+        if (v0_10 != null) {
+            v0_10.removeMessages(0);
+            this.k3 = 0;
+        }
+        android.webkit.WebView v0_11 = this.a3;
+        if (v0_11 != null) {
+            android.animation.ValueAnimator v2_2 = v0_11.o;
+            if (v2_2 != null) {
+                v2_2.cancel();
+                v0_11.o = 0;
+            }
+            v0_11.c = 0;
+            v0_11.j = 0;
+            v0_11.k = 0;
+            v0_11.l = 0;
+            v0_11.m = 0;
+            v0_11.n = 0;
+            v0_11.p = 0;
+            this.a3 = 0;
+        }
+        android.webkit.WebView v0_12 = this.b3;
+        if (v0_12 != null) {
+            v0_12.c();
+            this.b3 = 0;
+        }
+        android.webkit.WebView v0_13 = this.M2;
+        if (v0_13 != null) {
+            com.mycompany.app.main.MainUtil.l6(v0_13);
+            this.M2 = 0;
+        }
+        this.q1 = 0;
+        this.z1 = 0;
+        this.I1 = 0;
+        this.J1 = 0;
+        this.R1 = 0;
+        this.S1 = 0;
+        this.T1 = 0;
+        this.U1 = 0;
+        this.i2 = 0;
+        this.P2 = 0;
+        this.c3 = 0;
+        this.d3 = 0;
+        this.h3 = 0;
+        return;
+    }
+
+    public final boolean onKeyDown(int p3, android.view.KeyEvent p4)
+    {
+        if ((p3 == 79) || (p3 == 85)) {
+            if (!this.h1()) {
+                this.w1();
+                this.x1();
+                return 1;
+            } else {
+                return 1;
+            }
+        } else {
+            if (p3 != 86) {
+                if (p3 == 126) {
+                    if (!this.h1()) {
+                        if (!this.a2) {
+                            if (!this.x()) {
+                                this.B();
+                                this.x1();
+                            }
+                            return 1;
+                        } else {
+                            this.D();
+                            this.x1();
+                            return 1;
+                        }
+                    } else {
+                        return 1;
+                    }
+                } else {
+                    if (p3 != 127) {
+                        return super.onKeyDown(p3, p4);
+                    }
+                }
+            }
+            if (!this.h1()) {
+                if (this.x()) {
+                    this.n();
+                    this.x1();
+                }
+                return 1;
+            } else {
+                return 1;
+            }
+        }
+    }
+
+    public final void onNewIntent(android.content.Intent p7)
+    {
+        super.onNewIntent(p7);
+        this.N0 = this.getApplicationContext();
+        this.m1 = 0;
+        this.K1 = 0;
+        this.L1 = 0;
+        this.M1 = 0;
+        if ((this.Q0) && (p7 != null)) {
+            boolean v2_2 = p7.getStringExtra("EXTRA_NOTI");
+            if (!android.text.TextUtils.isEmpty(v2_2)) {
+                com.mycompany.app.video.VideoControl v7_1 = p7.getStringExtra("EXTRA_TYPE");
+                this.K1 = 1;
+                this.L1 = v2_2;
+                this.M1 = v7_1;
+                return;
+            }
+        }
+        boolean v2_3 = p7.getData();
+        if (v2_3) {
+            int v4_2 = com.mycompany.app.main.MainUtil.t5(this.N0);
+            this.j1 = v4_2;
+            int v5_0 = this.r1;
+            if (v5_0 != 0) {
+                v5_0.setRtl(v4_2);
+            }
+            int v4_7;
+            this.I1 = v2_3;
+            boolean v2_4 = v2_3.toString();
+            if ((android.text.TextUtils.isEmpty(this.J1)) || (!this.J1.equals(v2_4))) {
+                v4_7 = 0;
+            } else {
+                v4_7 = 1;
+            }
+            boolean v2_7;
+            this.J1 = v2_4;
+            this.f1();
+            if (android.os.Build$VERSION.SDK_INT >= 26) {
+                v2_7 = p7.getBooleanExtra("EXTRA_PIP", 0);
+            } else {
+                v2_7 = 0;
+            }
+            this.N1 = v2_7;
+            this.Q0 = v2_7;
+            if (v4_7 == 0) {
+                this.I0(p7);
+                if (!this.Q2) {
+                    com.mycompany.app.video.VideoControl v7_3 = this.M2;
+                    if (v7_3 != null) {
+                        com.mycompany.app.main.MainUtil.l6(v7_3);
+                        this.M2 = 0;
+                        this.N2 = 0;
+                        com.mycompany.app.video.VideoControl v7_4 = this.r1;
+                        if (v7_4 != null) {
+                            v7_4.u();
+                        }
+                    }
+                }
+                this.l1();
+            }
+            this.O0();
+            this.m1 = (this.N1 ^ 1);
+            return;
+        } else {
+            com.mycompany.app.main.MainUtil.x7(this, com.mycompany.app.soulbrowser.R$string.invalid_path);
+            this.finish();
+            return;
+        }
+    }
+
+    public final void onPause()
+    {
+        super.onPause();
+        if (!this.X2) {
+            android.webkit.WebView v0_9 = this.u2;
+            if ((v0_9 != null) && (v0_9.Q)) {
+                com.mycompany.app.main.MainUtil.c7(this, 0);
+            }
+        } else {
+            com.mycompany.app.main.MainUtil.c7(this, 0);
+        }
+        if (!this.isFinishing()) {
+            if (this.G1 == null) {
+                if (this.Y1) {
+                    this.g2 = this.t();
+                    this.h2 = (this.H2 ^ 1);
+                }
+                this.l1();
+                android.webkit.WebView v0_7 = this.M2;
+                if (v0_7 != null) {
+                    v0_7.onPause();
+                }
+            }
+        } else {
+            android.webkit.WebView v0_8 = this.K2;
+            if (v0_8 != null) {
+                com.mycompany.app.video.VideoAudio$4 v4_0 = v0_8.d;
+                if (v4_0 != null) {
+                    v4_0.c = 1;
+                }
+                v0_8.d = 0;
+                v0_8.e = 0;
+                v0_8.f = 0;
+                android.content.Context v1_1 = v0_8.c;
+                v0_8.i = v1_1;
+                v0_8.c = 0;
+                if (v1_1 != null) {
+                    com.mycompany.app.main.MainApp.H(v0_8.a, new com.mycompany.app.video.VideoAudio$4(v0_8));
+                }
+                v0_8.a = 0;
+                v0_8.b = 0;
+                v0_8.g = 0;
+                this.K2 = 0;
+            }
+            this.l1();
+            android.webkit.WebView v0_10 = this.t2;
+            if (v0_10 != null) {
+                v0_10.c = 1;
+            }
+            this.t2 = 0;
+            android.webkit.WebView v0_11 = this.g3;
+            if (v0_11 != null) {
+                v0_11.c = 1;
+            }
+            this.g3 = 0;
+            this.O0();
+            this.a1();
+            this.b1();
+            this.Z0();
+            this.N0();
+            this.c1();
+            this.X0();
+        }
+        this.k1 = 1;
+        return;
+    }
+
+    public final void onResume()
+    {
+        super.onResume();
+        this.k1 = 0;
+        this.Z2 = 0;
+        this.H2 = 0;
+        this.O1 = this.Q0;
+        this.H0();
+        this.Y0(1);
+        if (!this.R2) {
+            this.F0();
+        } else {
+            this.R2 = 0;
+            this.e1();
+        }
+        String v2_1 = this.M2;
+        if (v2_1 != null) {
+            v2_1.onResume();
+        }
+        if (!this.X2) {
+            String v2_3 = this.u2;
+            if ((v2_3 != null) && (v2_3.Q)) {
+                com.mycompany.app.main.MainUtil.c7(this, 1);
+            }
+        } else {
+            com.mycompany.app.main.MainUtil.c7(this, 1);
+        }
+        if (this.m1) {
+            this.k0(this.r1, new com.mycompany.app.video.VideoActivity$VideoCastListener(this));
+        }
+        if (!this.K1) {
+            com.mycompany.app.dialog.DialogOpenType v0_1 = this.N1;
+            if ((v0_1 != null) || (this.O1)) {
+                if ((v0_1 == null) && (this.O1)) {
+                    com.mycompany.app.main.MainUtil.k7(this);
+                }
+                com.mycompany.app.dialog.DialogOpenType v0_3 = this.p1;
+                if (v0_3 != null) {
+                    v0_3.post(new com.mycompany.app.video.VideoActivity$7(this));
+                    return;
+                } else {
+                    return;
+                }
+            } else {
+                return;
+            }
+        } else {
+            String v2_8 = this.L1;
+            int v3_2 = this.M1;
+            this.K1 = 0;
+            this.L1 = 0;
+            this.M1 = 0;
+            if (!com.mycompany.app.main.MainUtil.d(this, v2_8, v3_2, 0, 0)) {
+                if (!this.i1()) {
+                    this.S0();
+                    this.X2 = 1;
+                    com.mycompany.app.main.MainUtil.c7(this, 1);
+                    int v3_5 = com.mycompany.app.soulbrowser.R$style.DialogExpandTheme;
+                    if (this.Z()) {
+                        v3_5 = 0;
+                    }
+                    com.mycompany.app.dialog.DialogOpenType v4_3 = new com.mycompany.app.dialog.DialogOpenType(this, v3_5, v2_8, 0);
+                    this.B2 = v4_3;
+                    v4_3.setOnDismissListener(new com.mycompany.app.video.VideoActivity$50(this));
+                    if (v3_5 != 0) {
+                        this.B2.q(0, 0, 0, 0, 1);
+                    }
+                    this.B2.F = 1;
+                }
+                return;
+            } else {
+                return;
+            }
+        }
+    }
+
+    public final void onStop()
+    {
+        super.onStop();
+        if (this.G1 != null) {
+            this.l1();
+            this.finish();
+        }
+        this.H0();
+        return;
+    }
+
+    public final void onUserLeaveHint()
+    {
+        super.onUserLeaveHint();
+        this.G0(0);
+        return;
+    }
+
+    public final void onWindowFocusChanged(boolean p2)
+    {
+        super.onWindowFocusChanged(p2);
+        if (!this.Q0) {
+            com.mycompany.app.view.MySizeFrame v2_2 = this.p1;
+            if (v2_2 != null) {
+                v2_2.post(new com.mycompany.app.video.VideoActivity$84(this));
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void p1(boolean p9)
+    {
+        if (this.N0 != null) {
+            int v0_5;
+            android.app.PictureInPictureParams$Builder v4_6;
+            int v0_6 = (this.x() ^ 1);
+            int v2_7 = this.getPackageName();
+            int v3_0 = new android.content.Intent("com.mycompany.app.soulbrowser.ACTION_VIDEO_FRWD");
+            v3_0.setPackage(v2_7);
+            int v3_3 = android.app.PendingIntent.getBroadcast(this.N0, 0, v3_0, com.mycompany.app.main.MainUtil.P2());
+            android.app.PictureInPictureParams$Builder v4_2 = new android.content.Intent("com.mycompany.app.soulbrowser.ACTION_VIDEO_PLAY");
+            v4_2.setPackage(v2_7);
+            android.util.Rational v1_4 = android.app.PendingIntent.getBroadcast(this.N0, 1, v4_2, com.mycompany.app.main.MainUtil.P2());
+            android.app.PictureInPictureParams$Builder v4_4 = new android.content.Intent("com.mycompany.app.soulbrowser.ACTION_VIDEO_FFWD");
+            v4_4.setPackage(v2_7);
+            int v2_6 = android.app.PendingIntent.getBroadcast(this.N0, 2, v4_4, com.mycompany.app.main.MainUtil.P2());
+            if (!this.a2) {
+                if (v0_6 == 0) {
+                    v0_5 = com.mycompany.app.soulbrowser.R$drawable.baseline_pause_white_24;
+                    v4_6 = "pause";
+                } else {
+                    v0_5 = com.mycompany.app.soulbrowser.R$drawable.baseline_play_arrow_white_24;
+                    v4_6 = "play";
+                }
+            } else {
+                v0_5 = com.mycompany.app.soulbrowser.R$drawable.outline_error_noti_white_24;
+                v4_6 = "error";
+            }
+            android.graphics.drawable.Icon v6_3;
+            float v5_7;
+            if (!this.j1) {
+                v5_7 = com.mycompany.app.soulbrowser.R$drawable.baseline_fast_rewind_white_24;
+                v6_3 = com.mycompany.app.soulbrowser.R$drawable.baseline_fast_forward_white_24;
+            } else {
+                v5_7 = com.mycompany.app.soulbrowser.R$drawable.baseline_fast_forward_white_24;
+                v6_3 = com.mycompany.app.soulbrowser.R$drawable.baseline_fast_rewind_white_24;
+            }
+            int v0_12;
+            int v3_6;
+            float v5_8 = com.google.android.gms.internal.ads.g.b(this.N0, v5_7);
+            int v0_7 = com.google.android.gms.internal.ads.g.b(this.N0, v0_5);
+            android.graphics.drawable.Icon v6_4 = com.google.android.gms.internal.ads.g.b(this.N0, v6_3);
+            java.util.ArrayList v7_4 = new java.util.ArrayList();
+            v7_4.add(com.mycompany.app.main.a.A(v5_8, v3_3));
+            v7_4.add(com.mycompany.app.main.a.i(v0_7, v4_6, v4_6, v1_4));
+            v7_4.add(com.mycompany.app.main.a.h(v6_4, v2_6));
+            int v0_10 = com.mycompany.app.main.a.f();
+            this.G1 = v0_10;
+            com.mycompany.app.main.a.u(v0_10, v7_4);
+            if (!this.Q2) {
+                v0_12 = this.p2;
+                if (v0_12 <= 0) {
+                    v0_12 = 1280;
+                    v3_6 = 720;
+                } else {
+                    v3_6 = this.q2;
+                    if (v3_6 <= 0) {
+                    }
+                }
+            } else {
+                v0_12 = this.V2;
+                if (v0_12 > 0) {
+                    v3_6 = this.W2;
+                    if (v3_6 > 0) {
+                        android.util.Rational v1_1;
+                        android.app.PictureInPictureParams$Builder v4_8 = this.G1;
+                        if ((v0_12 != 1280) || (v3_6 != 720)) {
+                            v1_1 = new android.util.Rational(v0_12, v3_6);
+                            int v2_9 = v1_1.floatValue();
+                            if (v2_9 >= 1054226902) {
+                                if (v2_9 > 1075377603) {
+                                    v1_1 = new android.util.Rational(v0_12, Math.round((((float) v0_12) / 1075335660)));
+                                }
+                            } else {
+                                v1_1 = new android.util.Rational(Math.round((((float) v3_6) * 1054280253)), v3_6);
+                            }
+                        } else {
+                            v1_1 = new android.util.Rational(v0_12, v3_6);
+                        }
+                        com.mycompany.app.main.a.t(v4_8, v1_1);
+                        if (p9 == null) {
+                            com.mycompany.app.main.a.C(this, com.mycompany.app.main.a.g(this.G1));
+                        } else {
+                            com.mycompany.app.main.a.w(this, com.mycompany.app.main.a.g(this.G1));
+                        }
+                        return;
+                    }
+                }
+                this.V2 = 1280;
+                this.W2 = 720;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void q1(boolean p2)
+    {
+        android.view.TextureView v0_0 = this.q1;
+        if (v0_0 != null) {
+            if (v0_0.getKeepScreenOn() != p2) {
+                this.q1.setKeepScreenOn(p2);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void r1()
+    {
+        if (this.a3 != null) {
+            com.mycompany.app.video.VideoActivity$EventHandler v0_2;
+            int v1_0 = 8;
+            String v2_0 = 1;
+            if ((!com.mycompany.app.pref.PrefSub.h) || (!this.M0())) {
+                this.a3.setVisibility(8);
+                v0_2 = 0;
+            } else {
+                this.a3.setVisibility(0);
+                v0_2 = 1;
+            }
+            int v4_0 = this.a3;
+            int v5_0 = com.mycompany.app.pref.PrefSub.q;
+            int v6_0 = v4_0.l;
+            if (v6_0 != 0) {
+                if (v6_0.getVisibility() != 0) {
+                    v2_0 = 0;
+                }
+                if (v5_0 != v2_0) {
+                    if (v2_0 == null) {
+                        String v2_2 = v4_0.n.getText();
+                        if (!android.text.TextUtils.isEmpty(v2_2)) {
+                            v4_0.d(v2_2.toString(), 0);
+                        } else {
+                            v4_0.l.setText(0);
+                        }
+                    }
+                    if (v5_0 != 0) {
+                        v1_0 = 0;
+                    }
+                    v4_0.l.setVisibility(v1_0);
+                }
+            }
+            this.a3.g(((float) com.mycompany.app.pref.PrefSub.k), com.mycompany.app.pref.PrefSub.l, com.mycompany.app.pref.PrefSub.n);
+            this.j3 = -1;
+            this.k3.removeMessages(0);
+            if (v0_2 != null) {
+                this.k3.sendEmptyMessage(0);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void s1()
+    {
+        if (!this.i1()) {
+            this.P0();
+            if (!android.text.TextUtils.isEmpty(this.J1)) {
+                if ((android.text.TextUtils.isEmpty(com.mycompany.app.pref.PrefAlbum.C)) || (android.text.TextUtils.isEmpty(com.mycompany.app.pref.PrefAlbum.D))) {
+                    this.X2 = 1;
+                    com.mycompany.app.main.MainUtil.c7(this, 1);
+                    int v13_0 = new com.mycompany.app.dialog.DialogDownUrl;
+                    com.mycompany.app.dialog.DialogDownUrl v20 = v13_0;
+                    v13_0(this, this.J1, this.R1, this.U1, 0, "video/*", 0, 5, 0, 0, 0, 0, 0, new com.mycompany.app.video.VideoActivity$44(this));
+                    String v1_1 = v20;
+                    this.y2 = v1_1;
+                    v1_1.setOnDismissListener(new com.mycompany.app.video.VideoActivity$45(this));
+                    this.y2.F = 1;
+                    return;
+                } else {
+                    boolean v0_8 = com.mycompany.app.main.MainUtil.m4(this, com.mycompany.app.pref.PrefAlbum.C, com.mycompany.app.pref.PrefAlbum.D, this.J1, this.R1, this.U1, "video/*");
+                    this.H2 = v0_8;
+                    if (v0_8) {
+                        this.u1(1);
+                    }
+                    return;
+                }
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final int t()
+    {
+        if (this.E0()) {
+            int v0_2 = this.f2;
+            if (v0_2 == -1) {
+                int v0_3 = this.W1;
+                if (v0_3 != 0) {
+                    int v0_1 = v0_3.getCurrentPosition();
+                    if (v0_1 >= 0) {
+                        return v0_1;
+                    } else {
+                        return 0;
+                    }
+                } else {
+                    return 0;
+                }
+            } else {
+                return v0_2;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final void t1(boolean p4)
+    {
+        if (com.mycompany.app.pref.PrefZone.V) {
+            if (!this.j1()) {
+                this.o3 = p4;
+                new androidx.asynclayoutinflater.view.AsyncLayoutInflater(this).a(com.mycompany.app.soulbrowser.R$layout.guide_image_pinch, this.p1, new com.mycompany.app.video.VideoActivity$11(this));
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void u(android.view.MotionEvent p10)
+    {
+        float v0_0 = p10.getActionMasked();
+        if (v0_0 == 0) {
+            this.r1.setIconClicked(0);
+            this.A1 = 0;
+            this.D1 = 0;
+            this.E1 = 0;
+            this.F1 = 0;
+            this.B1 = p10.getX();
+            this.C1 = p10.getY();
+            float v0_9 = this.r1;
+            if ((!v0_9.k0) && (!v0_9.n())) {
+                float v0_11 = this.a3;
+                if (v0_11 != 0) {
+                    if ((v0_11.getVisibility() == 0) && (v0_11.n != null)) {
+                        android.widget.TextView v3_5 = ((int) p10.getRawX());
+                        int v10_11 = ((int) p10.getRawY());
+                        int v5_0 = v0_11.n;
+                        if (v5_0 != 0) {
+                            int v5_1 = v5_0.getLeft();
+                            int v6_2 = (v0_11.n.getWidth() + v5_1);
+                            int v7 = v0_11.getTop();
+                            int v8_1 = (v0_11.getHeight() + v7);
+                            if ((v5_1 >= v6_2) || ((v7 >= v8_1) || ((v3_5 < v5_1) || ((v3_5 >= v6_2) || ((v10_11 < v7) || (v10_11 >= v8_1)))))) {
+                                int v10_14 = -1;
+                            } else {
+                                int v10_13 = v0_11.n.getText();
+                                if (!android.text.TextUtils.isEmpty(v10_13)) {
+                                    v0_11.n.invalidate();
+                                    v0_11.t = 1;
+                                    v0_11.h(v10_13, 1);
+                                    v10_14 = v0_11.getSubBottom();
+                                }
+                            }
+                        }
+                    }
+                    if (v10_14 != -1) {
+                        float v0_13 = this.r1;
+                        if (v0_13 != 0) {
+                            v0_13.l(0);
+                        }
+                        float v0_14 = this.c3;
+                        if (v0_14 != 0) {
+                            v0_14.setText(Integer.toString(v10_14));
+                            this.b3.setVisibility(0);
+                        }
+                        this.D1 = 4;
+                        this.A1 = 1;
+                        return;
+                    }
+                }
+                int v10_18 = this.B1;
+                float v0_16 = ((float) com.mycompany.app.main.MainApp.m1);
+                if ((v10_18 >= v0_16) && (this.C1 >= v0_16)) {
+                    float v0_18 = this.p1;
+                    if ((v0_18 != 0) && ((v10_18 <= ((float) (v0_18.getWidth() - com.mycompany.app.main.MainApp.m1))) && (this.C1 <= ((float) (this.p1.getHeight() - com.mycompany.app.main.MainApp.m1))))) {
+                        this.A1 = 1;
+                    }
+                }
+            }
+        } else {
+            if (v0_0 != 1) {
+                if (v0_0 == 2) {
+                    this.B3 = p10;
+                    int v10_3 = this.p1;
+                    if (v10_3 != 0) {
+                        v10_3.post(this.A3);
+                        return;
+                    }
+                } else {
+                    if (v0_0 != 3) {
+                        return;
+                    }
+                }
+            }
+            this.B3 = 0;
+            if (!this.Y2) {
+                this.Y2 = 1;
+                this.D3 = this.D1;
+                this.E3 = this.E1;
+                int v10_9 = this.p1;
+                if (v10_9 != 0) {
+                    v10_9.post(this.C3);
+                }
+            }
+            this.A1 = 0;
+            this.D1 = 0;
+            this.E1 = 0;
+            this.F1 = 0;
+        }
+        return;
+    }
+
+    public final void u1(boolean p5)
+    {
+        com.mycompany.app.video.VideoActivity$52 v0_0 = this.v1;
+        if (v0_0 != null) {
+            if (p5 == null) {
+                this.I2 = System.currentTimeMillis();
+                this.v1.setBlockTouch(0);
+                this.v1.k(1);
+                this.v1.postDelayed(new com.mycompany.app.video.VideoActivity$52(this), 5000);
+            } else {
+                v0_0.setBlockTouch(1);
+                this.v1.j();
+                this.v1.postDelayed(new com.mycompany.app.video.VideoActivity$51(this), 1500);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final int v()
+    {
+        if (this.E0()) {
+            int v0_3 = this.W1;
+            if (v0_3 != 0) {
+                int v0_4 = v0_3.getDuration();
+                if (v0_4 < 0) {
+                    v0_4 = 0;
+                }
+                return v0_4;
+            } else {
+                return this.e2;
+            }
+        } else {
+            return this.e2;
+        }
+    }
+
+    public final void v1(boolean p4)
+    {
+        int v0_0 = this.W1;
+        if ((v0_0 != 0) && (this.Y1)) {
+            if ((this.G1 != null) || (!this.k1)) {
+                if (p4 == null) {
+                    if (v0_0.isPlaying()) {
+                        this.W1.pause();
+                        this.q1(0);
+                    }
+                    com.mycompany.app.video.VideoActivity$EventHandler v4_3 = this.k3;
+                    if (v4_3 != null) {
+                        v4_3.removeMessages(0);
+                    }
+                    com.mycompany.app.video.VideoActivity$EventHandler v4_4 = this.K2;
+                    if (v4_4 != null) {
+                        v4_4.a(0);
+                    }
+                } else {
+                    if (!this.d2) {
+                        this.f2 = -1;
+                        this.G2 = 1;
+                        int v0_2 = new android.content.Intent("com.mycompany.app.soulbrowser.ACTION_MUSIC_PAUSE");
+                        v0_2.setPackage(this.getPackageName());
+                        this.sendBroadcast(v0_2);
+                        if (!this.W1.isPlaying()) {
+                            this.W1.start();
+                            this.q1(1);
+                            com.mycompany.app.video.VideoActivity$EventHandler v4_8 = this.a3;
+                            if ((v4_8 != null) && (v4_8.getVisibility() != 8)) {
+                                this.k3.removeMessages(0);
+                                this.k3.sendEmptyMessage(0);
+                            }
+                        }
+                    }
+                    com.mycompany.app.video.VideoActivity$EventHandler v4_12 = this.K2;
+                    if (v4_12 != null) {
+                        v4_12.b(this.t());
+                    }
+                }
+                this.y1();
+            } else {
+                return;
+            }
+        }
+        return;
+    }
+
+    public final void w1()
+    {
+        if (!this.a2) {
+            if (!this.x()) {
+                this.B();
+            } else {
+                this.n();
+            }
+        } else {
+            this.D();
+        }
+        return;
+    }
+
+    public final boolean x()
+    {
+        int v1 = 1;
+        if (!this.Q2) {
+            if (this.E0()) {
+                boolean v0_7 = this.W1;
+                if (v0_7) {
+                    return v0_7.isPlaying();
+                } else {
+                    return (this.d2 ^ 1);
+                }
+            } else {
+                return (this.d2 ^ 1);
+            }
+        } else {
+            if (this.T2 != 2) {
+                v1 = 0;
+            }
+            return v1;
+        }
+    }
+
+    public final void x1()
+    {
+        com.mycompany.app.video.VideoControl v0 = this.r1;
+        if ((v0 != null) && (v0.d())) {
+            v0.x(1);
+        }
+        return;
+    }
+
+    public final void y(boolean p3)
+    {
+        if (!this.Q0) {
+            if (this.p1 != null) {
+                this.g0();
+                if (android.os.Build$VERSION.SDK_INT < 30) {
+                    if (p3 == null) {
+                        android.view.View v3_1 = this.X();
+                        if (v3_1 != null) {
+                            v3_1.setOnSystemUiVisibilityChangeListener(new com.mycompany.app.video.VideoActivity$66(this));
+                        }
+                    } else {
+                        android.view.View v3_2 = this.X();
+                        this.n1 = v3_2;
+                        if (v3_2 != null) {
+                            this.o1 = new com.mycompany.app.video.VideoActivity$SystemRunnable(this);
+                            v3_2.setOnSystemUiVisibilityChangeListener(new com.mycompany.app.video.VideoActivity$65(this));
+                        }
+                    }
+                    return;
+                } else {
+                    return;
+                }
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void y1()
+    {
+        int v0_0 = this.r1;
+        if (v0_0 != 0) {
+            v0_0.z(1);
+        }
+        if (this.G1 != null) {
+            this.p1(0);
+        }
+        return;
+    }
+
+    public final void z(int p5)
+    {
+        com.mycompany.app.video.VideoSubLayout v0_0 = this.a3;
+        if ((v0_0 != null) && (this.W1 != null)) {
+            if (v0_0.getVisibility() != 8) {
+                if (this.M0()) {
+                    String v1_0 = 0;
+                    if (this.q1.getVisibility() == 0) {
+                        int v5_1 = this.J0(this.i3, ((long) p5));
+                        this.i3 = v5_1;
+                        if (v5_1 != this.j3) {
+                            int v5_2 = this.K0(v5_1);
+                            if (v5_2 != 0) {
+                                v1_0 = v5_2.b;
+                            }
+                            this.a3.setText(v1_0);
+                        }
+                        this.j3 = this.i3;
+                    } else {
+                        this.a3.setText(0);
+                        return;
+                    }
+                } else {
+                    return;
+                }
+            } else {
+                return;
+            }
+        }
+        return;
+    }
+}

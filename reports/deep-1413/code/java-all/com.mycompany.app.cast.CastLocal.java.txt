@@ -1,0 +1,74 @@
+package com.mycompany.app.cast;
+public class CastLocal {
+    public static com.mycompany.app.cast.CastLocal b;
+    public com.mycompany.app.cast.CastServer a;
+
+    public static com.mycompany.app.cast.CastLocal a()
+    {
+        if (com.mycompany.app.cast.CastLocal.b == null) {
+            if (com.mycompany.app.cast.CastLocal.b == null) {
+                com.mycompany.app.cast.CastLocal.b = new com.mycompany.app.cast.CastLocal();
+            }
+        }
+        return com.mycompany.app.cast.CastLocal.b;
+    }
+
+    public final boolean b(android.content.Context p7)
+    {
+        if (this.a == null) {
+            com.mycompany.app.cast.CastServer v0_2 = new com.mycompany.app.cast.CastServer();
+            try {
+                v0_2.k();
+                v0_2.f();
+                try {
+                    String v2_1;
+                    String v2_3 = java.net.NetworkInterface.getNetworkInterfaces();
+                } catch (String v2_0) {
+                    v2_0.printStackTrace();
+                    v2_1 = 0;
+                    if (android.text.TextUtils.isEmpty(v2_1)) {
+                        v0_2.k();
+                        return 0;
+                    } else {
+                        StringBuilder v3_6 = new StringBuilder();
+                        v3_6.append("http://");
+                        v3_6.append(v2_1);
+                        v3_6.append(":8080/");
+                        v0_2.l = p7.getApplicationContext();
+                        v0_2.m = v3_6.toString();
+                        v0_2.n = new java.util.HashMap();
+                        v0_2.o = new java.util.HashMap();
+                        v0_2.p = new java.util.HashMap();
+                        this.a = v0_2;
+                        return 1;
+                    }
+                }
+                while (v2_3.hasMoreElements()) {
+                    StringBuilder v3_3 = ((java.net.NetworkInterface) v2_3.nextElement()).getInetAddresses();
+                    while (v3_3.hasMoreElements()) {
+                        String v4_2 = ((java.net.InetAddress) v3_3.nextElement());
+                        if (v4_2.isSiteLocalAddress()) {
+                            v2_1 = v4_2.getHostAddress();
+                        }
+                    }
+                }
+            } catch (java.util.HashMap v7_1) {
+                v7_1.printStackTrace();
+                v0_2.k();
+                return 0;
+            }
+        } else {
+            return 1;
+        }
+    }
+
+    public final void c()
+    {
+        int v0_0 = this.a;
+        if (v0_0 != 0) {
+            v0_0.k();
+            this.a = 0;
+        }
+        return;
+    }
+}

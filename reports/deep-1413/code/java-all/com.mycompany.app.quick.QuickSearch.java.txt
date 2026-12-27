@@ -1,0 +1,363 @@
+package com.mycompany.app.quick;
+public class QuickSearch extends android.widget.FrameLayout {
+    public static final synthetic int A;
+    public com.mycompany.app.main.MainActivity c;
+    public android.content.Context j;
+    public boolean k;
+    public boolean l;
+    public boolean m;
+    public boolean n;
+    public boolean o;
+    public com.mycompany.app.quick.QuickSearch$QuickSearchListener p;
+    public com.mycompany.app.view.MyRecyclerView q;
+    public com.mycompany.app.quick.QuickAdapter r;
+    public com.mycompany.app.view.MyManagerGrid s;
+    public boolean t;
+    public int u;
+    public int v;
+    public boolean w;
+    public boolean x;
+    public boolean y;
+    public boolean z;
+
+    public QuickSearch(android.content.Context p1, android.util.AttributeSet p2)
+    {
+        super(p1, p2);
+        super.j = p1;
+        return;
+    }
+
+    public final void a()
+    {
+        if (this.q == null) {
+            com.mycompany.app.view.MyRecyclerView v0_12 = ((com.mycompany.app.view.MyRecyclerView) this.findViewById(com.mycompany.app.soulbrowser.R$id.grid_view));
+            this.q = v0_12;
+            int v2_0 = 5;
+            if (com.mycompany.app.pref.PrefZtri.b0 == 0) {
+                com.mycompany.app.pref.PrefZtri.b0 = 5;
+            }
+            if (com.mycompany.app.pref.PrefZtri.c0 == 0) {
+                com.mycompany.app.pref.PrefZtri.c0 = 5;
+            }
+            com.mycompany.app.view.MyRecyclerView v0_6;
+            this.t = com.mycompany.app.pref.PrefZtri.Z;
+            this.u = com.mycompany.app.pref.PrefZtri.b0;
+            this.v = com.mycompany.app.pref.PrefZtri.c0;
+            this.w = com.mycompany.app.pref.PrefPdf.B;
+            this.x = com.mycompany.app.pref.PrefZtri.a0;
+            v0_12.setRoundSize(com.mycompany.app.main.MainApp.u1);
+            this.c(this.k, 0);
+            this.setOnClickListener(new com.mycompany.app.quick.QuickSearch$1(this));
+            com.mycompany.app.view.MyRecyclerView v0_5 = this.c;
+            if (v0_5 != null) {
+                v0_6 = v0_5.Z();
+            } else {
+                v0_6 = com.mycompany.app.main.MainUtil.s5(this.j);
+            }
+            com.mycompany.app.view.MyRecyclerView v0_9;
+            if (v0_6 == null) {
+                v0_9 = this.u;
+            } else {
+                v0_9 = this.v;
+            }
+            if (v0_9 != null) {
+                v2_0 = v0_9;
+            }
+            com.mycompany.app.view.MyRecyclerView v0_11 = new com.mycompany.app.view.MyManagerGrid(v2_0);
+            this.s = v0_11;
+            v0_11.K = new com.mycompany.app.quick.QuickSearch$2(this);
+            com.mycompany.app.view.MyRecyclerView v0_13 = new com.mycompany.app.quick.QuickAdapter;
+            v0_13(this.c, this.j, 2, this.k, this.y, 0, this.s, new com.mycompany.app.quick.QuickSearch$3(this));
+            this.r = v0_13;
+            this.d();
+            this.r.O(this.q.getHeight(), this.y);
+            this.q.setSizeListener(new com.mycompany.app.quick.QuickSearch$4(this));
+            this.q.setLayoutManager(this.s);
+            this.q.setAdapter(this.r);
+            this.b();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void b()
+    {
+        android.content.Context v0_0 = this.r;
+        if (v0_0 != null) {
+            if ((this.y) && ((v0_0 != null) && (this.t != com.mycompany.app.pref.PrefZtri.Z))) {
+                v0_0.O(this.q.getHeight(), 1);
+            }
+            android.content.Context v0_1 = com.mycompany.app.pref.PrefZtri.Z;
+            this.t = v0_1;
+            if (v0_1 != null) {
+                if (!this.z) {
+                    this.z = 1;
+                    com.mycompany.app.main.MainApp.H(this.j, new com.mycompany.app.quick.QuickSearch$6(this));
+                    return;
+                } else {
+                    return;
+                }
+            } else {
+                this.z = 0;
+                com.mycompany.app.quick.QuickSearch$6 v1_4 = this.r;
+                if (v1_4 != null) {
+                    v1_4.S(0, 0);
+                }
+                this.c(this.k, 0);
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void c(boolean p8, boolean p9)
+    {
+        if (this.q != null) {
+            this.k = p8;
+            this.m = com.mycompany.app.pref.PrefWeb.M;
+            this.n = com.mycompany.app.pref.PrefWeb.N;
+            this.o = com.mycompany.app.main.MainApp.B1;
+            com.mycompany.app.quick.QuickAdapter v8_1 = com.mycompany.app.main.MainUtil.g5(p8);
+            com.mycompany.app.quick.QuickSearch$QuickSearchListener v0_1 = 0;
+            if (v8_1 == null) {
+                if (!this.y) {
+                    this.setPadding(0, 0, 0, com.mycompany.app.main.MainApp.w1);
+                    this.q.setPadding(com.mycompany.app.main.MainApp.x1, 0, com.mycompany.app.main.MainApp.x1, 0);
+                    this.q.p0(0, 1);
+                } else {
+                    this.setPadding(0, 0, 0, 0);
+                    this.q.setPadding(0, 0, 0, 0);
+                    this.q.p0(1, 0);
+                }
+            } else {
+                if (!this.y) {
+                    this.setPadding(com.mycompany.app.main.MainApp.y1, 0, com.mycompany.app.main.MainApp.y1, com.mycompany.app.main.MainApp.w1);
+                    this.q.setPadding(com.mycompany.app.main.MainApp.y1, 0, com.mycompany.app.main.MainApp.y1, 0);
+                    this.q.p0((this.l ^ 1), 1);
+                } else {
+                    this.setPadding(com.mycompany.app.main.MainApp.y1, 0, com.mycompany.app.main.MainApp.y1, 0);
+                    this.q.setPadding(0, 0, 0, 0);
+                    this.q.p0(1, (this.l ^ 1));
+                }
+            }
+            if ((!com.mycompany.app.main.MainApp.B1) && (!this.k)) {
+                this.setBackgroundColor(553648128);
+            } else {
+                this.setBackgroundColor(-2130706432);
+            }
+            boolean v2_18 = com.mycompany.app.main.MainUtil.N4(this.k);
+            int v4 = -1;
+            if (!this.y) {
+                this.q.n0(0, 0);
+                if (v2_18) {
+                    v4 = -14606047;
+                }
+                this.q.setBackgroundColor(v4);
+            } else {
+                this.q.setBackground(0);
+                if (v2_18) {
+                    v4 = -14606047;
+                }
+                if ((v8_1 == null) || (this.l)) {
+                    com.mycompany.app.quick.QuickAdapter v8_6 = 0;
+                } else {
+                    v8_6 = 1;
+                }
+                this.q.n0(v4, v8_6);
+            }
+            com.mycompany.app.quick.QuickAdapter v8_11;
+            if (com.mycompany.app.pref.PrefZtri.Z) {
+                if (!com.mycompany.app.pref.PrefZtri.a0) {
+                    com.mycompany.app.quick.QuickAdapter v8_9 = this.r;
+                    if ((v8_9 == null) || (v8_9.z() == 0)) {
+                        v8_11 = 1;
+                        com.mycompany.app.quick.QuickAdapter v8_12 = (v8_11 ^ 1);
+                        if (v8_12 == null) {
+                            v0_1 = 8;
+                        }
+                        this.q.setVisibility(v0_1);
+                        com.mycompany.app.quick.QuickSearch$QuickSearchListener v0_5 = this.p;
+                        if (v0_5 != null) {
+                            v0_5.c(v8_12);
+                        }
+                        if (p9) {
+                            com.mycompany.app.quick.QuickAdapter v8_2 = this.r;
+                            if (v8_2 != null) {
+                                v8_2.h = this.k;
+                                v8_2.e();
+                            }
+                        }
+                        return;
+                    }
+                }
+                v8_11 = 0;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void d()
+    {
+        com.mycompany.app.view.MyRecyclerView v0_0 = this.r;
+        if (v0_0 != null) {
+            int v1_2 = this.y;
+            v0_0.i = v1_2;
+            if (v1_2 == 0) {
+                v0_0.o = 0;
+            } else {
+                v0_0.o = new com.mycompany.app.quick.QuickSearch$5(this);
+            }
+        }
+        com.mycompany.app.view.MyRecyclerView v0_1 = this.q;
+        if (v0_1 != null) {
+            com.mycompany.app.view.MyRecyclerView v0_3 = ((android.widget.FrameLayout$LayoutParams) v0_1.getLayoutParams());
+            if (v0_3 != null) {
+                int v1_1;
+                int v2;
+                if (!this.y) {
+                    v1_1 = -2;
+                    v2 = 48;
+                } else {
+                    v1_1 = -1;
+                    v2 = 80;
+                }
+                if ((v0_3.height != v1_1) || (v0_3.gravity != v2)) {
+                    v0_3.height = v1_1;
+                    v0_3.gravity = v2;
+                    this.q.requestLayout();
+                    return;
+                } else {
+                    return;
+                }
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void e(boolean p2, boolean p3)
+    {
+        if (this.q != null) {
+            this.setHasClip(p3);
+            if (p2 == null) {
+                if (this.q.getVisibility() == 4) {
+                    this.q.setVisibility(0);
+                }
+            } else {
+                if (this.q.getVisibility() == 0) {
+                    this.q.setVisibility(4);
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void f(boolean p3, boolean p4, boolean p5, boolean p6)
+    {
+        if (this.q != null) {
+            this.e(0, p6);
+            if (p3) {
+                if ((this.k != p4) || ((this.l != p6) || ((this.m != com.mycompany.app.pref.PrefWeb.M) || ((this.n != com.mycompany.app.pref.PrefWeb.N) || ((this.o != com.mycompany.app.main.MainApp.B1) || ((this.u != com.mycompany.app.pref.PrefZtri.b0) || ((this.v != com.mycompany.app.pref.PrefZtri.c0) || ((this.w != com.mycompany.app.pref.PrefPdf.B) || ((this.x != com.mycompany.app.pref.PrefZtri.a0) || (this.y != p5)))))))))) {
+                    if (com.mycompany.app.pref.PrefZtri.b0 == 0) {
+                        com.mycompany.app.pref.PrefZtri.b0 = 5;
+                    }
+                    if (com.mycompany.app.pref.PrefZtri.c0 == 0) {
+                        com.mycompany.app.pref.PrefZtri.c0 = 5;
+                    }
+                    if (this.y != p5) {
+                        this.y = p5;
+                        this.d();
+                    }
+                    boolean v3_20;
+                    this.k = p4;
+                    this.l = p6;
+                    this.m = com.mycompany.app.pref.PrefWeb.M;
+                    this.n = com.mycompany.app.pref.PrefWeb.N;
+                    this.o = com.mycompany.app.main.MainApp.B1;
+                    this.u = com.mycompany.app.pref.PrefZtri.b0;
+                    this.v = com.mycompany.app.pref.PrefZtri.c0;
+                    this.w = com.mycompany.app.pref.PrefPdf.B;
+                    this.x = com.mycompany.app.pref.PrefZtri.a0;
+                    this.c(p4, 0);
+                    boolean v3_19 = this.c;
+                    if (v3_19) {
+                        v3_20 = v3_19.Z();
+                    } else {
+                        v3_20 = com.mycompany.app.main.MainUtil.s5(this.j);
+                    }
+                    boolean v4_1 = this.s;
+                    if (v4_1) {
+                        boolean v3_23;
+                        if (!v3_20) {
+                            v3_23 = this.u;
+                        } else {
+                            v3_23 = this.v;
+                        }
+                        if ((v3_23) && (v4_1.F != v3_23)) {
+                            v4_1.x1(v3_23);
+                        }
+                    }
+                    boolean v3_24 = this.r;
+                    if (v3_24) {
+                        v3_24.h = this.k;
+                        v3_24.O(this.q.getHeight(), this.y);
+                        this.r.P();
+                        this.r.e();
+                    }
+                }
+                if (this.t != com.mycompany.app.pref.PrefZtri.Z) {
+                    this.b();
+                }
+                this.setVisibility(0);
+                return;
+            } else {
+                this.setVisibility(8);
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public void setHasClip(boolean p4)
+    {
+        if (this.q != null) {
+            if (this.l != p4) {
+                this.l = p4;
+                boolean v4_3 = com.mycompany.app.main.MainUtil.g5(this.k);
+                int v0_2 = 1;
+                if (v4_3) {
+                    if (!this.y) {
+                        this.q.p0((this.l ^ 1), 1);
+                    } else {
+                        this.q.p0(1, (this.l ^ 1));
+                    }
+                }
+                if (this.y) {
+                    int v1_6;
+                    if (!com.mycompany.app.main.MainUtil.N4(this.k)) {
+                        v1_6 = -1;
+                    } else {
+                        v1_6 = -14606047;
+                    }
+                    if ((!v4_3) || (this.l)) {
+                        v0_2 = 0;
+                    }
+                    this.q.n0(v1_6, v0_2);
+                }
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+}

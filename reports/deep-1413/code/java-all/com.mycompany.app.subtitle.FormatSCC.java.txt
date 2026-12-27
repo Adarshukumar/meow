@@ -1,0 +1,69 @@
+package com.mycompany.app.subtitle;
+public class FormatSCC {
+
+    public static void a(com.mycompany.app.subtitle.Caption p6, java.util.ArrayList p7)
+    {
+        if (p7.size() != 0) {
+            java.util.List v7_2 = ((java.util.List) p7.get(0));
+            if (v7_2 != null) {
+                if (p6.a.a < p6.b.a) {
+                    com.mycompany.app.subtitle.SubtitleItem v0_1 = v7_2.size();
+                    if (v0_1 > null) {
+                        com.mycompany.app.subtitle.SubtitleItem v0_4 = ((com.mycompany.app.subtitle.SubtitleItem) v7_2.get((v0_1 - 1)));
+                        if ((v0_4 != null) && (v0_4.a == ((long) p6.a.a))) {
+                            v0_4.b = p6.c;
+                            v7_2.add(new com.mycompany.app.subtitle.SubtitleItem(((long) p6.b.a), 0));
+                            return;
+                        }
+                    }
+                    v7_2.add(new com.mycompany.app.subtitle.SubtitleItem(((long) p6.a.a), p6.c));
+                }
+                v7_2.add(new com.mycompany.app.subtitle.SubtitleItem(((long) p6.b.a), 0));
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public static String b(byte p2)
+    {
+        if (p2 == null) {
+            return "";
+        } else {
+            if (p2 == 42) {
+                return "\ufffd";
+            } else {
+                if (p2 == 92) {
+                    return "\u00e9";
+                } else {
+                    switch (p2) {
+                        case 94:
+                            return "\u00ed";
+                        case 95:
+                            return "\u00f3";
+                        case 96:
+                            return "\u00fa";
+                        default:
+                            switch (p2) {
+                                case 123:
+                                    return "\u00e7";
+                                case 124:
+                                    return "\ufffd";
+                                case 125:
+                                    return "\u00d1";
+                                case 126:
+                                    return "\u00f1";
+                                case 127:
+                                    return "|";
+                                default:
+                                    return Character.toString(((char) p2));
+                            }
+                    }
+                }
+            }
+        }
+    }
+}

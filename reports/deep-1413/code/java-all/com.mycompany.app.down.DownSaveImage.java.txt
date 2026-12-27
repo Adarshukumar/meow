@@ -1,0 +1,343 @@
+package com.mycompany.app.down;
+public class DownSaveImage {
+
+    public static void a(int p23, int p24, int p25, long p26, android.content.Context p28, com.mycompany.app.main.MainDownSvc$DownImageListener p29, String p30, java.util.List p31, boolean p32)
+    {
+        if ((p31 != null) && ((p29 != null) && ((p23 >= 0) && (p23 < p31.size())))) {
+            com.mycompany.app.main.MainDownSvc$ImageItem v14_1 = ((com.mycompany.app.main.MainDownSvc$ImageItem) p31.get(p23));
+            if (v14_1 != null) {
+                if ((!android.text.TextUtils.isEmpty(v14_1.a)) && (!android.text.TextUtils.isEmpty(v14_1.e))) {
+                    v14_1.g = 1;
+                    android.content.Context v5_6 = com.mycompany.app.main.MainUtil.E3(0, 0, p28, v14_1.a, v14_1.b, 0);
+                    int v15_0 = 0;
+                    if (v5_6 != null) {
+                        try {
+                            String v6_0;
+                            com.mycompany.app.main.MainUri$UriItem v0_33 = new StringBuilder();
+                            try {
+                                v0_33.append(p30);
+                                v0_33.append("/");
+                                v0_33.append(v14_1.e);
+                                v0_33.append(p23);
+                                com.mycompany.app.main.MainUri$UriItem v8_7 = v0_33.toString();
+                                try {
+                                    com.mycompany.app.main.MainUri$UriItem v0_6;
+                                    int v16_0;
+                                    int v18;
+                                    int v11_1;
+                                    boolean v9_0;
+                                    v5_6.setDoInput(1);
+                                    v5_6.connect();
+                                    com.mycompany.app.main.MainUri$UriItem v0_36 = com.mycompany.app.main.MainUtil.g3(v5_6.getResponseCode());
+                                } catch (com.mycompany.app.main.MainUri$UriItem v0_37) {
+                                    v16_0 = p25;
+                                    int v11_0 = v0_37;
+                                    String v6_1 = 0;
+                                    boolean v9_4 = 0;
+                                    v18 = 0;
+                                    com.mycompany.app.main.MainUri$UriItem v0_2 = p24;
+                                    v11_0.printStackTrace();
+                                    int v15_1 = v0_2;
+                                    v11_1 = v9_4;
+                                    int v17 = 0;
+                                    v9_0 = v6_1;
+                                    v6_0 = 0;
+                                    if (v9_0) {
+                                        try {
+                                            v9_0.close();
+                                        } catch (com.mycompany.app.main.MainUri$UriItem v0_11) {
+                                            v0_11.printStackTrace();
+                                        }
+                                    }
+                                    if (v11_1 != 0) {
+                                        try {
+                                            v11_1.close();
+                                        } catch (com.mycompany.app.main.MainUri$UriItem v0_12) {
+                                            v0_12.printStackTrace();
+                                        }
+                                    }
+                                    v5_6.disconnect();
+                                    if (v6_0 != null) {
+                                        com.mycompany.app.main.MainUri$UriItem v0_17;
+                                        android.content.Context v5_0 = new java.io.File(v8_7).length();
+                                        if (v5_0 <= 0) {
+                                            v0_17 = 0;
+                                        } else {
+                                            v0_17 = 1;
+                                        }
+                                        com.mycompany.app.main.MainUri$UriItem v8_0;
+                                        if (v0_17 == null) {
+                                            v8_0 = 0;
+                                        } else {
+                                            com.mycompany.app.main.MainUri$UriItem v0_19 = com.mycompany.app.main.MainUri.c(p28, v14_1.c, v14_1.d, v14_1.e);
+                                            if (v0_19 == null) {
+                                                v8_0 = v0_19;
+                                                v0_17 = 0;
+                                            } else {
+                                                v8_0 = v0_19;
+                                                v0_17 = com.mycompany.app.main.MainUtil.W5(p28, v8_7, v0_19.e);
+                                            }
+                                        }
+                                        int v24_1;
+                                        if (v0_17 == null) {
+                                            v24_1 = v0_17;
+                                        } else {
+                                            com.mycompany.app.main.MainUri$UriItem v0_25;
+                                            if (!v14_1.f) {
+                                                v24_1 = v0_17;
+                                                v0_25 = 0;
+                                            } else {
+                                                com.mycompany.app.main.MainUri$UriItem v0_24;
+                                                int v11_3 = v8_0.f;
+                                                if ((com.mycompany.app.main.MainUtil.k5(p28, v8_0.e)) && (!android.text.TextUtils.isEmpty(v11_3))) {
+                                                    boolean v9_14 = v11_3.lastIndexOf(".");
+                                                    v24_1 = v0_17;
+                                                    if ((v9_14) && (v9_14 < v11_3.length())) {
+                                                        v11_3 = v11_3.substring(0, v9_14);
+                                                    }
+                                                    v0_24 = android.support.v4.media.a.k(v11_3, ".gif");
+                                                } else {
+                                                    v24_1 = v0_17;
+                                                    v0_24 = 0;
+                                                }
+                                                if (android.text.TextUtils.isEmpty(v0_24)) {
+                                                } else {
+                                                    v0_25 = com.mycompany.app.main.MainUri.c(p28, v14_1.c, v14_1.d, v0_24);
+                                                    if ((v0_25 != null) && (!com.mycompany.app.main.MainUri.s(p28, v8_0.e, v0_25.e, 1, 1))) {
+                                                    }
+                                                }
+                                            }
+                                            String v7_8;
+                                            String v3_0;
+                                            if (!com.mycompany.app.main.MainUri.q(v14_1.c)) {
+                                                String v7_7 = new StringBuilder();
+                                                v7_7.append(v14_1.c);
+                                                v7_7.append("/");
+                                                v7_7.append(android.os.Environment.DIRECTORY_DOWNLOADS);
+                                                if (android.text.TextUtils.isEmpty(v14_1.d)) {
+                                                    v3_0 = v7_7.toString();
+                                                    v7_8 = android.os.Environment.DIRECTORY_DOWNLOADS;
+                                                } else {
+                                                    v7_7.append("/");
+                                                    v7_7.append(v14_1.d);
+                                                    v3_0 = v7_7.toString();
+                                                    v7_8 = v14_1.d;
+                                                }
+                                            } else {
+                                                v3_0 = v14_1.c;
+                                                v7_8 = v14_1.d;
+                                            }
+                                            if (v0_25 == null) {
+                                                v8_0.c = v3_0;
+                                                v8_0.d = v7_8;
+                                                v8_0.h = v5_0;
+                                                com.mycompany.app.db.book.DbBookDown.i(p28, v14_1.a, v14_1.b, v8_0, p32, p26);
+                                            } else {
+                                                v0_25.c = v3_0;
+                                                v0_25.d = v7_8;
+                                                v0_25.h = v5_0;
+                                                com.mycompany.app.db.book.DbBookDown.i(p28, v14_1.a, v14_1.b, v0_25, p32, p26);
+                                            }
+                                        }
+                                        v6_0 = v24_1;
+                                    }
+                                    if (p29.isRunning()) {
+                                        if (v6_0 == null) {
+                                            com.mycompany.app.down.DownSaveImage.b(p28, p31, p30, p23, p32, p26, v15_1, v16_0, v14_1, v17, v18, p29);
+                                            return;
+                                        } else {
+                                            v14_1.g = 3;
+                                            p29.b(p31, p32);
+                                            return;
+                                        }
+                                    } else {
+                                        return;
+                                    }
+                                }
+                                if (v0_36 != 1) {
+                                    if (v0_36 != 2) {
+                                        v9_4 = v5_6.getInputStream();
+                                        try {
+                                            v6_1 = com.mycompany.app.main.MainUtil.a1(v8_7, 0);
+                                            com.mycompany.app.main.MainUri$UriItem v0_38 = 1024;
+                                            try {
+                                                int v15_2 = new byte[1024];
+                                                v16_0 = p25;
+                                                v18 = 0;
+                                                try {
+                                                    while (p29.isRunning()) {
+                                                        int v11_8 = v9_4.read(v15_2, 0, v0_38);
+                                                        if (v11_8 == -1) {
+                                                            break;
+                                                        }
+                                                        try {
+                                                            v6_1.write(v15_2, 0, v11_8);
+                                                            v0_38 = 1024;
+                                                            v16_0 = 0;
+                                                            v18 = 1;
+                                                        } catch (com.mycompany.app.main.MainUri$UriItem v0_3) {
+                                                            v16_0 = 0;
+                                                            v18 = 1;
+                                                            v0_3.printStackTrace();
+                                                            break;
+                                                        } catch (com.mycompany.app.main.MainUri$UriItem v0_1) {
+                                                            v11_0 = v0_1;
+                                                            v0_2 = 0;
+                                                            v16_0 = 0;
+                                                            v18 = 1;
+                                                        }
+                                                    }
+                                                } catch (com.mycompany.app.main.MainUri$UriItem v0_3) {
+                                                } catch (com.mycompany.app.main.MainUri$UriItem v0_4) {
+                                                    v11_0 = v0_4;
+                                                    v0_2 = 0;
+                                                }
+                                                v11_1 = v9_4;
+                                                v15_0 = 0;
+                                                v9_0 = v6_1;
+                                                v6_0 = p29.isRunning();
+                                                v0_6 = 0;
+                                                v17 = v15_0;
+                                                v15_1 = v0_6;
+                                            } catch (com.mycompany.app.main.MainUri$UriItem v0_40) {
+                                                v16_0 = p25;
+                                                v11_0 = v0_40;
+                                                v0_2 = 0;
+                                            }
+                                        } catch (com.mycompany.app.main.MainUri$UriItem v0_39) {
+                                            v16_0 = p25;
+                                            v11_0 = v0_39;
+                                            v0_2 = 0;
+                                            v6_1 = 0;
+                                        }
+                                    } else {
+                                        com.mycompany.app.main.MainUri$UriItem v0_8 = v5_6.getHeaderField("Location");
+                                        if ((android.webkit.URLUtil.isNetworkUrl(v0_8)) && (!v0_8.equals(v14_1.a))) {
+                                            v15_0 = v0_8;
+                                        }
+                                        v16_0 = p25;
+                                        v0_6 = 0;
+                                        v6_0 = 0;
+                                        v9_0 = 0;
+                                        v11_1 = 0;
+                                        v18 = 0;
+                                    }
+                                    v18 = 0;
+                                } else {
+                                    v0_6 = (p24 + 1);
+                                    v16_0 = p25;
+                                }
+                            } catch (com.mycompany.app.main.MainUri$UriItem v0_34) {
+                                v16_0 = p25;
+                                v11_0 = v0_34;
+                                v6_1 = 0;
+                                v8_7 = 0;
+                            }
+                        } catch (com.mycompany.app.main.MainUri$UriItem v0_34) {
+                        }
+                    } else {
+                        if (p29.isRunning()) {
+                            com.mycompany.app.down.DownSaveImage.b(p28, p31, p30, p23, p32, p26, 0, p25, v14_1, 0, 0, p29);
+                            return;
+                        } else {
+                            return;
+                        }
+                    }
+                } else {
+                    if (p29.isRunning()) {
+                        v14_1.g = 4;
+                        p29.b(p31, p32);
+                    } else {
+                        return;
+                    }
+                }
+            } else {
+                return;
+            }
+        }
+        return;
+    }
+
+    public static void b(android.content.Context p17, java.util.List p18, String p19, int p20, boolean p21, long p22, int p24, int p25, com.mycompany.app.main.MainDownSvc$ImageItem p26, String p27, boolean p28, com.mycompany.app.main.MainDownSvc$DownImageListener p29)
+    {
+        com.mycompany.app.main.MainDownSvc$ImageItem v1_1 = p25;
+        if (p29 != null) {
+            int v9_0;
+            int v16;
+            boolean v4_5;
+            if (p24 <= 0) {
+                if (android.text.TextUtils.isEmpty(p27)) {
+                    if ((p28) || (android.text.TextUtils.isEmpty(p26.b))) {
+                        if (p25 >= com.mycompany.app.pref.PrefZone.e0) {
+                            p26.g = 4;
+                            p29.b(p18, p21);
+                            return;
+                        } else {
+                            v1_1 = (p25 + 1);
+                            v4_5 = 2000;
+                            v16 = v1_1;
+                            v9_0 = v4_5;
+                            if (v9_0 != 0) {
+                                long v7_0 = p29.a();
+                                if (v7_0 != 0) {
+                                    try {
+                                        com.mycompany.app.down.DownSaveImage$1 v8_0 = new com.mycompany.app.down.DownSaveImage$1;
+                                        OutOfMemoryError v0_1 = v7_0;
+                                        com.mycompany.app.down.DownSaveImage$1 v13_1 = v8_0;
+                                        int v14_1 = v9_0;
+                                        v8_0(p17, p18, p19, p20, p21, p22, p24, v16, p26, p29);
+                                        v0_1.postDelayed(v13_1, v14_1);
+                                    } catch (OutOfMemoryError v0_2) {
+                                        v0_2.printStackTrace();
+                                        p26.g = 4;
+                                        p29.b(p18, p21);
+                                    }
+                                    return;
+                                } else {
+                                    p26.g = 4;
+                                    p29.b(p18, p21);
+                                    return;
+                                }
+                            } else {
+                                com.mycompany.app.down.DownSaveImage.c(p17, p18, p19, p20, p21, p22, p24, v16, p26, p29);
+                                return;
+                            }
+                        }
+                    } else {
+                        p26.b = 0;
+                    }
+                } else {
+                    p26.a = p27;
+                }
+                v16 = p25;
+                v9_0 = 0;
+            } else {
+                if (p24 >= 360) {
+                    p26.g = 4;
+                    p29.b(p18, p21);
+                    return;
+                } else {
+                    v4_5 = 10000;
+                }
+            }
+        } else {
+            return;
+        }
+    }
+
+    public static void c(android.content.Context p14, java.util.List p15, String p16, int p17, boolean p18, long p19, int p21, int p22, com.mycompany.app.main.MainDownSvc$ImageItem p23, com.mycompany.app.main.MainDownSvc$DownImageListener p24)
+    {
+        if ((p23 != null) && (p24 != null)) {
+            try {
+                int v0_2 = new com.mycompany.app.down.DownSaveImage$2;
+                v0_2(p17, p21, p22, p19, p14, p24, p16, p15, p18);
+                com.mycompany.app.main.MainApp.H(p14, v0_2);
+            } catch (int v0_0) {
+                v0_0.printStackTrace();
+                p23.g = 4;
+                p24.b(p15, p18);
+            }
+        }
+        return;
+    }
+}

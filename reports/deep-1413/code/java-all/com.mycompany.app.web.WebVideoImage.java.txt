@@ -1,0 +1,177 @@
+package com.mycompany.app.web;
+public class WebVideoImage extends com.mycompany.app.web.WebVideoFrame {
+    public com.mycompany.app.main.MainActivity c;
+    public final android.content.Context j;
+    public android.view.ViewGroup k;
+    public com.mycompany.app.web.WebNestView l;
+    public android.view.View m;
+    public android.webkit.WebChromeClient$CustomViewCallback n;
+    public com.mycompany.app.web.WebVideoFrame$VideoFrameListener o;
+    public android.widget.FrameLayout p;
+    public com.mycompany.app.view.MyButtonImage q;
+    public int r;
+    public int s;
+    public long t;
+    public long u;
+    public boolean v;
+    public boolean w;
+    public boolean x;
+    public boolean y;
+
+    public WebVideoImage(com.mycompany.app.main.MainActivity p1)
+    {
+        super(p1);
+        super.j = p1;
+        return;
+    }
+
+    public static void w(com.mycompany.app.web.WebVideoImage p4, boolean p5)
+    {
+        if (p4.k != null) {
+            if (p5 == null) {
+                if ((System.currentTimeMillis() - p4.u) > 1000) {
+                    return;
+                }
+            } else {
+                p4.u = System.currentTimeMillis();
+            }
+            p4.k.post(new com.mycompany.app.web.WebVideoImage$12(p4));
+        }
+        return;
+    }
+
+    public final void a(String p1, int p2, boolean p3, com.mycompany.app.web.WebVideoFrame$VideoFrameListener p4)
+    {
+        this.r = p2;
+        this.o = p4;
+        this.setVideoDown(p3);
+        p1 = this.k;
+        if (p1 != null) {
+            p1.post(new com.mycompany.app.web.WebVideoImage$3(this));
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void b(com.mycompany.app.main.MainActivity p1, android.view.ViewGroup p2, com.mycompany.app.web.WebNestView p3, String p4, android.view.View p5, android.webkit.WebChromeClient$CustomViewCallback p6)
+    {
+        if ((p1 != 0) && ((p2 != null) && ((p3 != null) && (p5 != null)))) {
+            this.x = 1;
+            this.c = p1;
+            this.k = p2;
+            this.l = p3;
+            this.m = p5;
+            this.n = p6;
+            p2.addView(this, -1, -1);
+            this.addView(this.m, -1, -1);
+        }
+        return;
+    }
+
+    public final boolean dispatchTouchEvent(android.view.MotionEvent p4)
+    {
+        int v0 = p4.getActionMasked();
+        if ((v0 != 1) && (v0 != 3)) {
+            this.v = 1;
+        } else {
+            this.x(1);
+        }
+        return super.dispatchTouchEvent(p4);
+    }
+
+    public final void g()
+    {
+        this.x = 0;
+        return;
+    }
+
+    public int getVideoOrient()
+    {
+        return this.s;
+    }
+
+    public int getVideoType()
+    {
+        return this.r;
+    }
+
+    public final boolean j()
+    {
+        return this.x;
+    }
+
+    public final void r()
+    {
+        android.view.ViewGroup v0_0 = this.c;
+        if (v0_0 != null) {
+            v0_0.h0(this, 0);
+            this.c = 0;
+        }
+        android.view.ViewGroup v0_2 = this.q;
+        if (v0_2 != null) {
+            v0_2.h();
+            this.q = 0;
+        }
+        this.l = 0;
+        this.o = 0;
+        android.view.ViewGroup v0_1 = this.k;
+        if (v0_1 != null) {
+            v0_1.removeView(this);
+            this.k = 0;
+        }
+        return;
+    }
+
+    public final void s()
+    {
+        android.view.View v0_0 = this.n;
+        if (v0_0 != null) {
+            v0_0.onCustomViewHidden();
+            this.n = 0;
+        }
+        android.view.View v0_1 = this.m;
+        if (v0_1 != null) {
+            this.removeView(v0_1);
+            this.m = 0;
+        }
+        return;
+    }
+
+    public void setVideoDown(boolean p2)
+    {
+        this.w = p2;
+        com.mycompany.app.view.MyButtonImage v0 = this.q;
+        if (v0 != null) {
+            int v2_1;
+            if (p2 == 0) {
+                v2_1 = 8;
+            } else {
+                v2_1 = 0;
+            }
+            v0.setVisibility(v2_1);
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void x(boolean p5)
+    {
+        if (this.k != null) {
+            if (p5 == null) {
+                if ((System.currentTimeMillis() - this.t) > 1000) {
+                    return;
+                }
+            } else {
+                this.v = 0;
+                this.t = System.currentTimeMillis();
+                this.k.postDelayed(new com.mycompany.app.web.WebVideoImage$10(this), 3000);
+            }
+            this.k.post(new com.mycompany.app.web.WebVideoImage$11(this));
+            return;
+        } else {
+            return;
+        }
+    }
+}

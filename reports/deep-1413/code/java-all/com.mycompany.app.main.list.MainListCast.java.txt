@@ -1,0 +1,284 @@
+package com.mycompany.app.main.list;
+public class MainListCast extends com.mycompany.app.setting.CastActivity {
+    public static final synthetic int t1;
+    public boolean j1;
+    public boolean k1;
+    public boolean l1;
+    public boolean m1;
+    public com.mycompany.app.view.MyStatusRelative n1;
+    public com.mycompany.app.main.MainListView o1;
+    public com.mycompany.app.view.MyButtonText p1;
+    public com.mycompany.app.view.MyDialogBottom q1;
+    public boolean r1;
+    public com.mycompany.app.main.list.MainListCast$CastTask s1;
+
+    public MainListCast()
+    {
+        return;
+    }
+
+    public static void s0(com.mycompany.app.main.list.MainListCast p4, boolean p5)
+    {
+        if (p4.N0 != null) {
+            p4.l1 = 1;
+            android.content.Intent v1_1 = new android.content.Intent(p4.N0, com.mycompany.app.setting.SettingCast);
+            if (p5 != null) {
+                v1_1.putExtra("EXTRA_NOTI", 1);
+                v1_1.putExtra("EXTRA_INDEX", 1);
+            }
+            p4.startActivity(v1_1);
+        }
+        return;
+    }
+
+    public final void a0(int p3, int p4, android.content.Intent p5)
+    {
+        if ((p3 == 20) && ((p4 == -1) && (p5 != null))) {
+            int v3_4 = p5.getData();
+            if (v3_4 != 0) {
+                android.content.Context v4_2 = com.mycompany.app.main.MainUri.a(v3_4);
+                if (!android.text.TextUtils.isEmpty(v4_2)) {
+                    android.content.Context v5_2 = com.mycompany.app.pref.PrefList.o;
+                    if (v5_2 != 4) {
+                        if (v5_2 != 6) {
+                            if (!v4_2.equals(com.mycompany.app.pref.PrefPath.u)) {
+                                com.mycompany.app.data.DataCast.m(this.N0).j();
+                                com.mycompany.app.pref.PrefPath.u = v4_2;
+                                com.mycompany.app.pref.PrefSet.c(6, this.N0, "mScanVideo", v4_2);
+                            }
+                        } else {
+                            if (!v4_2.equals(com.mycompany.app.pref.PrefPath.v)) {
+                                com.mycompany.app.data.DataCast.m(this.N0).j();
+                                com.mycompany.app.pref.PrefPath.v = v4_2;
+                                com.mycompany.app.pref.PrefSet.c(6, this.N0, "mScanMusic", v4_2);
+                            }
+                        }
+                    } else {
+                        if (!v4_2.equals(com.mycompany.app.pref.PrefPath.t)) {
+                            com.mycompany.app.data.DataCast.m(this.N0).j();
+                            com.mycompany.app.pref.PrefPath.t = v4_2;
+                            com.mycompany.app.pref.PrefSet.c(6, this.N0, "mScanImage", v4_2);
+                        }
+                    }
+                    com.mycompany.app.main.MainUtil.R6(this.N0, v3_4);
+                    this.m1 = 1;
+                    this.r1 = 1;
+                    int v3_3 = this.o1;
+                    if (v3_3 != 0) {
+                        v3_3.I();
+                    }
+                    com.mycompany.app.main.MainUtil.x7(this, com.mycompany.app.soulbrowser.R$string.dir_scanning);
+                } else {
+                    com.mycompany.app.main.MainUtil.x7(this, com.mycompany.app.soulbrowser.R$string.invalid_path);
+                }
+            } else {
+                com.mycompany.app.main.MainUtil.x7(this, com.mycompany.app.soulbrowser.R$string.invalid_path);
+            }
+        }
+        return;
+    }
+
+    public final boolean dispatchTouchEvent(android.view.MotionEvent p2)
+    {
+        com.mycompany.app.main.MainListView v0 = this.o1;
+        if (v0 != null) {
+            v0.m(p2);
+            return super.dispatchTouchEvent(p2);
+        } else {
+            return 0;
+        }
+    }
+
+    public final void onBackPressed()
+    {
+        boolean v0_0 = this.o1;
+        if ((!v0_0) || (!v0_0.G())) {
+            super.onBackPressed();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onConfigurationChanged(android.content.res.Configuration p5)
+    {
+        super.onConfigurationChanged(p5);
+        int v0_0 = this.o1;
+        if (v0_0 != 0) {
+            if (v0_0.T(p5)) {
+                com.mycompany.app.view.MyButtonText v5_5 = this.n1;
+                if (v5_5 != null) {
+                    int v3_1;
+                    boolean v2_0 = this.getWindow();
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        v3_1 = -460552;
+                    } else {
+                        v3_1 = -16777216;
+                    }
+                    v5_5.b(v2_0, v3_1);
+                }
+                com.mycompany.app.view.MyButtonText v5_1 = this.p1;
+                if (v5_1 != null) {
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        v5_1.setTextColor(-16777216);
+                        this.p1.t(-460552, 553648128);
+                    } else {
+                        v5_1.setTextColor(-328966);
+                        this.p1.t(-15198184, -12632257);
+                    }
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onCreate(android.os.Bundle p5)
+    {
+        super.onCreate(p5);
+        this.j1 = 1;
+        com.mycompany.app.main.MainUtil.N6(this);
+        this.t0(this.getIntent());
+        if (this.k1) {
+            com.mycompany.app.main.MainApp.y(this.getResources());
+        }
+        com.mycompany.app.main.MainListView v0_2;
+        com.mycompany.app.main.MainListView v0_1 = com.mycompany.app.pref.PrefList.o;
+        if (v0_1 != 4) {
+            if (v0_1 != 6) {
+                v0_2 = com.mycompany.app.soulbrowser.R$string.video;
+            } else {
+                v0_2 = com.mycompany.app.soulbrowser.R$string.audio;
+            }
+        } else {
+            v0_2 = com.mycompany.app.soulbrowser.R$string.image;
+        }
+        this.d0(20, 0);
+        this.setContentView(com.mycompany.app.soulbrowser.R$layout.main_list_cast);
+        com.mycompany.app.main.list.MainListCast$2 v1_6 = ((com.mycompany.app.view.MyStatusRelative) this.findViewById(com.mycompany.app.soulbrowser.R$id.main_layout));
+        this.n1 = v1_6;
+        v1_6.setWindow(this.getWindow());
+        this.initMainScreenOn(this.n1);
+        com.mycompany.app.main.list.MainListCast$2 v1_9 = new com.mycompany.app.main.MainListView$ListViewConfig();
+        v1_9.a = 13;
+        v1_9.e = this.n1;
+        v1_9.f = v0_2;
+        v1_9.g = com.mycompany.app.main.MainApp.V0;
+        v1_9.h = 1;
+        v1_9.j = 0;
+        v1_9.k = 1;
+        this.o1 = new com.mycompany.app.main.MainListView(this, this.N0, v1_9, new com.mycompany.app.main.list.MainListCast$1(this));
+        com.mycompany.app.main.MainListView v0_10 = ((com.mycompany.app.view.MyButtonText) this.findViewById(com.mycompany.app.soulbrowser.R$id.scan_view));
+        this.p1 = v0_10;
+        if (!com.mycompany.app.main.MainApp.B1) {
+            v0_10.setTextColor(-16777216);
+            this.p1.t(-460552, 553648128);
+        } else {
+            v0_10.setTextColor(-328966);
+            this.p1.t(-15198184, -12632257);
+        }
+        this.p1.setOnClickListener(new com.mycompany.app.main.list.MainListCast$2(this));
+        this.o1.N(1, 1);
+        return;
+    }
+
+    public final void onDestroy()
+    {
+        super.onDestroy();
+        com.mycompany.app.view.MyButtonText v0_0 = this.o1;
+        if (v0_0 != null) {
+            v0_0.H();
+            this.o1 = 0;
+        }
+        com.mycompany.app.view.MyButtonText v0_1 = this.p1;
+        if (v0_1 != null) {
+            v0_1.s();
+            this.p1 = 0;
+        }
+        this.n1 = 0;
+        return;
+    }
+
+    public final void onNewIntent(android.content.Intent p1)
+    {
+        super.onNewIntent(p1);
+        this.t0(p1);
+        return;
+    }
+
+    public final void onPause()
+    {
+        int v0_0 = this.isFinishing();
+        super.onPause();
+        if ((this.k1) && (!this.l1)) {
+            androidx.core.app.ActivityCompat.n(this);
+        }
+        this.l1 = 0;
+        int v1_0 = this.o1;
+        if (v1_0 != 0) {
+            v1_0.J(v0_0);
+        }
+        if (v0_0 != 0) {
+            this.u0();
+            int v0_1 = this.s1;
+            if (v0_1 != 0) {
+                v0_1.c = 1;
+            }
+            this.s1 = 0;
+        }
+        return;
+    }
+
+    public final void onResume()
+    {
+        super.onResume();
+        int v1 = 1;
+        int v0_1 = (this.j1 ^ 1);
+        if ((v0_1 == 0) || (this.m1)) {
+            v1 = 0;
+        }
+        com.mycompany.app.main.MainListView v3_1 = this.o1;
+        if (v3_1 != null) {
+            v3_1.K(v0_1, v1);
+        }
+        this.j1 = 0;
+        this.m1 = 0;
+        return;
+    }
+
+    public final void t0(android.content.Intent p3)
+    {
+        if (p3 != null) {
+            com.mycompany.app.main.MainApp v3_8 = p3.getBooleanExtra("EXTRA_SHORT", 0);
+            this.k1 = v3_8;
+            if (v3_8 != null) {
+                if (com.mycompany.app.pref.PrefList.o == 0) {
+                    com.mycompany.app.pref.PrefAlbum.r(this.N0, 1);
+                    com.mycompany.app.pref.PrefImage.r(this.N0, 1);
+                    com.mycompany.app.pref.PrefList.r(this.N0, 1);
+                    com.mycompany.app.pref.PrefPath.r(this.N0, 1);
+                }
+                if (com.mycompany.app.main.MainUtil.X5()) {
+                    com.mycompany.app.main.MainApp v3_7 = com.mycompany.app.main.MainApp.q(this.getApplicationContext());
+                    if (v3_7 != null) {
+                        v3_7.u = 1;
+                    }
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void u0()
+    {
+        int v0_0 = this.q1;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.q1 = 0;
+        }
+        return;
+    }
+}

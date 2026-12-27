@@ -1,0 +1,241 @@
+package com.mycompany.app.dialog;
+public class DialogDownEdit extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int s0;
+    public com.mycompany.app.main.MainActivity S;
+    public android.content.Context T;
+    public com.mycompany.app.view.MyLineFrame U;
+    public com.mycompany.app.view.MyRoundImage V;
+    public android.widget.TextView W;
+    public com.mycompany.app.view.MyRoundImage X;
+    public com.mycompany.app.view.MyLineLinear Y;
+    public android.widget.TextView Z;
+    public com.mycompany.app.view.MyEditText a0;
+    public com.mycompany.app.view.MyLineRelative b0;
+    public android.widget.TextView c0;
+    public com.mycompany.app.view.MyButtonImage d0;
+    public android.widget.TextView e0;
+    public android.graphics.Bitmap f0;
+    public String g0;
+    public com.mycompany.app.dialog.DialogDownPage$DownPageListener h0;
+    public String i0;
+    public String j0;
+    public boolean k0;
+    public com.mycompany.app.dialog.DialogPreview l0;
+    public boolean m0;
+    public java.util.List n0;
+    public String o0;
+    public android.widget.PopupMenu p0;
+    public String q0;
+    public com.mycompany.app.main.MainUri$UriItem r0;
+
+    public DialogDownEdit(com.mycompany.app.main.MainActivity p1, String p2, android.graphics.Bitmap p3, com.mycompany.app.dialog.DialogDownPage$DownPageListener p4)
+    {
+        super(p1);
+        super.S = p1;
+        super.T = super.getContext();
+        super.f0 = p3;
+        super.g0 = p2;
+        super.h0 = p4;
+        super.k(new com.mycompany.app.dialog.DialogDownEdit$1(super));
+        return;
+    }
+
+    public static void t(com.mycompany.app.dialog.DialogDownEdit p3)
+    {
+        if ((p3.T != null) && (p3.a0 != null)) {
+            if (!android.text.TextUtils.isEmpty(com.mycompany.app.pref.PrefPath.o)) {
+                com.mycompany.app.dialog.DialogDownEdit$9 v0_1 = com.mycompany.app.main.MainUtil.N0(p3.a0, 1);
+                if (!android.text.TextUtils.isEmpty(v0_1)) {
+                    android.content.Context v1_1 = v0_1.getBytes();
+                    if ((v1_1 == null) || (v1_1.length <= 200)) {
+                        com.mycompany.app.dialog.DialogDownEdit$9 v0_3 = com.mycompany.app.main.MainUtil.I3(v0_1, ".jpg");
+                        if (!android.text.TextUtils.isEmpty(v0_3)) {
+                            com.mycompany.app.dialog.DialogDownEdit$9 v0_4 = com.mycompany.app.main.MainUtil.d3(v0_3);
+                            com.mycompany.app.main.MainUtil.C4(p3.T, p3.a0);
+                            p3.q0 = v0_4;
+                            p3.k(new com.mycompany.app.dialog.DialogDownEdit$9(p3));
+                        } else {
+                            com.mycompany.app.main.MainUtil.x7(p3.T, com.mycompany.app.soulbrowser.R$string.input_name);
+                        }
+                    } else {
+                        com.mycompany.app.main.MainUtil.x7(p3.T, com.mycompany.app.soulbrowser.R$string.long_name);
+                    }
+                } else {
+                    com.mycompany.app.main.MainUtil.x7(p3.T, com.mycompany.app.soulbrowser.R$string.input_name);
+                }
+            } else {
+                com.mycompany.app.main.MainUtil.x7(p3.T, com.mycompany.app.soulbrowser.R$string.select_dir);
+            }
+        }
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.T != null) {
+            com.mycompany.app.view.MyButtonImage v0_9 = this.l0;
+            if (v0_9 != null) {
+                v0_9.dismiss();
+                this.l0 = 0;
+            }
+            com.mycompany.app.view.MyButtonImage v0_10 = this.p0;
+            if (v0_10 != null) {
+                v0_10.dismiss();
+                this.p0 = 0;
+            }
+            com.mycompany.app.view.MyButtonImage v0_1 = this.U;
+            if (v0_1 != null) {
+                v0_1.a();
+                this.U = 0;
+            }
+            com.mycompany.app.view.MyButtonImage v0_2 = this.V;
+            if (v0_2 != null) {
+                v0_2.l();
+                this.V = 0;
+            }
+            com.mycompany.app.view.MyButtonImage v0_4 = this.X;
+            if (v0_4 != null) {
+                v0_4.l();
+                this.X = 0;
+            }
+            com.mycompany.app.view.MyButtonImage v0_5 = this.Y;
+            if (v0_5 != null) {
+                v0_5.a();
+                this.Y = 0;
+            }
+            com.mycompany.app.view.MyButtonImage v0_6 = this.a0;
+            if (v0_6 != null) {
+                v0_6.c();
+                this.a0 = 0;
+            }
+            com.mycompany.app.view.MyButtonImage v0_7 = this.b0;
+            if (v0_7 != null) {
+                v0_7.a();
+                this.b0 = 0;
+            }
+            com.mycompany.app.view.MyButtonImage v0_8 = this.d0;
+            if (v0_8 != null) {
+                v0_8.h();
+                this.d0 = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.W = 0;
+            this.Z = 0;
+            this.c0 = 0;
+            this.e0 = 0;
+            this.f0 = 0;
+            this.g0 = 0;
+            this.h0 = 0;
+            this.i0 = 0;
+            this.j0 = 0;
+            this.n0 = 0;
+            this.o0 = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final boolean u(int p2, int p3, android.content.Intent p4)
+    {
+        if (p2 != 20) {
+            return 0;
+        } else {
+            if ((p3 == -1) && (p4)) {
+                android.content.Context v2_5 = p4.getData();
+                if (v2_5 != null) {
+                    com.mycompany.app.dialog.DialogDownEdit$7 v3_1 = com.mycompany.app.main.MainUri.a(v2_5);
+                    if (!android.text.TextUtils.isEmpty(v3_1)) {
+                        if ((!android.text.TextUtils.isEmpty(v3_1)) && (!v3_1.equals(com.mycompany.app.pref.PrefPath.o))) {
+                            com.mycompany.app.pref.PrefPath.o = v3_1;
+                            this.k(new com.mycompany.app.dialog.DialogDownEdit$7(this));
+                        }
+                        com.mycompany.app.main.MainUtil.R6(this.T, v2_5);
+                    } else {
+                        com.mycompany.app.main.MainUtil.x7(this.T, com.mycompany.app.soulbrowser.R$string.invalid_path);
+                        return 1;
+                    }
+                } else {
+                    com.mycompany.app.main.MainUtil.x7(this.T, com.mycompany.app.soulbrowser.R$string.invalid_path);
+                    return 1;
+                }
+            }
+            return 1;
+        }
+    }
+
+    public final void v(boolean p3)
+    {
+        if (p3) {
+            p3 = this.j();
+        }
+        com.mycompany.app.dialog.DialogPreview v0_0 = this.U;
+        if (v0_0 != null) {
+            int v1;
+            if (!p3) {
+                v1 = 0;
+            } else {
+                v1 = 8;
+            }
+            v0_0.setVisibility(v1);
+        }
+        com.mycompany.app.dialog.DialogPreview v0_1 = this.l0;
+        if (v0_1 != null) {
+            v0_1.u(p3);
+        }
+        return;
+    }
+
+    public final void w(String p5)
+    {
+        if (this.a0 != null) {
+            if (!android.text.TextUtils.isEmpty(p5)) {
+                this.i0 = p5;
+            }
+            String v5_2;
+            if (!this.k0) {
+                v5_2 = this.i0;
+            } else {
+                v5_2 = com.mycompany.app.main.MainUtil.N0(this.a0, 1);
+            }
+            String v5_3 = com.mycompany.app.main.MainUtil.d3(v5_2);
+            if (!android.text.TextUtils.isEmpty(com.mycompany.app.pref.PrefPath.o)) {
+                int v3_2;
+                this.c0.setText(this.o0);
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    v3_2 = -16777216;
+                } else {
+                    v3_2 = -328966;
+                }
+                this.c0.setTextColor(v3_2);
+                if (!android.text.TextUtils.isEmpty(v5_3)) {
+                    String v5_4 = com.mycompany.app.main.MainUtil.I3(v5_3, ".jpg");
+                    this.Y.setDrawLine(1);
+                    this.Z.setVisibility(8);
+                    this.j0 = v5_4;
+                    this.a0.setText(v5_4);
+                    return;
+                } else {
+                    this.j0 = v5_3;
+                    this.a0.setText(v5_3);
+                    this.Y.setDrawLine(1);
+                    this.Z.setVisibility(8);
+                    return;
+                }
+            } else {
+                this.j0 = v5_3;
+                this.a0.setText(v5_3);
+                this.c0.setText(com.mycompany.app.soulbrowser.R$string.not_selected);
+                this.c0.setTextColor(-769226);
+                this.Y.setDrawLine(1);
+                this.Z.setVisibility(8);
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+}

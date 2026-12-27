@@ -1,0 +1,381 @@
+package com.mycompany.app.dialog;
+public class DialogDownFile extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int E0;
+    public String A0;
+    public com.mycompany.app.main.MainUri$UriItem B0;
+    public final com.bumptech.glide.request.RequestListener C0;
+    public final com.bumptech.glide.request.RequestListener D0;
+    public com.mycompany.app.main.MainActivity S;
+    public android.content.Context T;
+    public final boolean U;
+    public com.mycompany.app.view.MyAdFrame V;
+    public com.mycompany.app.view.MyAdNative W;
+    public boolean X;
+    public com.mycompany.app.view.MyLineFrame Y;
+    public com.mycompany.app.view.MyRoundImage Z;
+    public android.widget.TextView a0;
+    public com.mycompany.app.view.MyRoundImage b0;
+    public com.mycompany.app.view.MyLineLinear c0;
+    public android.widget.TextView d0;
+    public com.mycompany.app.view.MyEditText e0;
+    public com.mycompany.app.view.MyLineRelative f0;
+    public android.widget.TextView g0;
+    public com.mycompany.app.view.MyButtonImage h0;
+    public android.widget.ImageView i0;
+    public com.mycompany.app.view.MyLineLinear j0;
+    public android.widget.TextView k0;
+    public String l0;
+    public String m0;
+    public String n0;
+    public com.mycompany.app.dialog.DialogDownUrl$DownUrlListener o0;
+    public String p0;
+    public String q0;
+    public boolean r0;
+    public boolean s0;
+    public com.bumptech.glide.load.model.GlideUrl t0;
+    public com.bumptech.glide.RequestManager u0;
+    public android.graphics.drawable.Drawable v0;
+    public boolean w0;
+    public java.util.List x0;
+    public String y0;
+    public android.widget.PopupMenu z0;
+
+    public DialogDownFile(com.mycompany.app.main.list.MainListDown p2, String p3, String p4, String p5, boolean p6, com.mycompany.app.dialog.DialogDownUrl$DownUrlListener p7)
+    {
+        super(p2);
+        super.C0 = new com.mycompany.app.dialog.DialogDownFile$12(super);
+        super.D0 = new com.mycompany.app.dialog.DialogDownFile$14(super);
+        super.S = p2;
+        super.T = super.getContext();
+        super.l0 = p3;
+        super.m0 = p4;
+        super.n0 = p5;
+        super.o0 = p7;
+        super.U = p6;
+        super.k(new com.mycompany.app.dialog.DialogDownFile$1(super));
+        return;
+    }
+
+    public static void t(com.mycompany.app.dialog.DialogDownFile p3)
+    {
+        com.bumptech.glide.load.model.GlideUrl v0_0 = p3.Z;
+        if (v0_0 != null) {
+            v0_0.o(-460552, com.mycompany.app.soulbrowser.R$drawable.outline_image_black_24);
+            boolean v1_1 = 0;
+            if (!com.mycompany.app.compress.Compress.I(com.mycompany.app.main.MainUtil.Z3(p3.l0, 0, 0))) {
+                p3.y = 1;
+                p3.i0.setVisibility(4);
+                if (!android.webkit.URLUtil.isNetworkUrl(p3.l0)) {
+                    p3.t0 = 0;
+                } else {
+                    if (!p3.w0) {
+                        v1_1 = p3.m0;
+                    }
+                    p3.t0 = com.mycompany.app.main.MainUtil.t1(p3.T, p3.l0, v1_1);
+                }
+                p3.k(new com.mycompany.app.dialog.DialogDownFile$11(p3));
+            } else {
+                p3.z();
+            }
+        }
+        return;
+    }
+
+    public static void u(com.mycompany.app.dialog.DialogDownFile p6)
+    {
+        int v0_0 = p6.v0;
+        if ((v0_0 != 0) && ((p6.b0 != null) && (p6.Y != null))) {
+            try {
+                int v0_4 = v0_0.getIntrinsicWidth();
+                float v1_0 = p6.v0.getIntrinsicHeight();
+            } catch (com.mycompany.app.view.MyRoundImage v6_2) {
+                v6_2.printStackTrace();
+            }
+            if (v0_4 > 0) {
+                if (v1_0 > 0) {
+                    android.widget.FrameLayout$LayoutParams v2_2 = ((android.widget.FrameLayout$LayoutParams) p6.b0.getLayoutParams());
+                    if (v2_2 != null) {
+                        int v3 = v2_2.height;
+                        if (v3 > 0) {
+                            int v4_2 = (p6.Y.getWidth() - (com.mycompany.app.main.MainApp.w1 * 2));
+                            if (v4_2 > 0) {
+                                int v0_3 = Math.round((((float) v3) * (((float) v0_4) / ((float) v1_0))));
+                                if (v0_3 <= v4_2) {
+                                    v4_2 = v0_3;
+                                } else {
+                                }
+                                v2_2.width = v4_2;
+                                p6.b0.setLayoutParams(v2_2);
+                            } else {
+                            }
+                        } else {
+                        }
+                    } else {
+                    }
+                } else {
+                }
+            }
+        }
+        return;
+    }
+
+    public static void v(com.mycompany.app.dialog.DialogDownFile p3)
+    {
+        if ((p3.T != null) && (p3.e0 != null)) {
+            if (!android.text.TextUtils.isEmpty(com.mycompany.app.pref.PrefPath.o)) {
+                int v0_1 = com.mycompany.app.main.MainUtil.N0(p3.e0, 1);
+                if (!android.text.TextUtils.isEmpty(v0_1)) {
+                    android.content.Context v1_1 = v0_1.getBytes();
+                    if ((v1_1 == null) || (v1_1.length <= 200)) {
+                        int v0_3 = com.mycompany.app.main.MainUtil.d3(v0_1);
+                        com.mycompany.app.main.MainUtil.C4(p3.T, p3.e0);
+                        p3.A0 = v0_3;
+                        p3.k(new com.mycompany.app.dialog.DialogDownFile$16(p3));
+                    } else {
+                        com.mycompany.app.main.MainUtil.x7(p3.T, com.mycompany.app.soulbrowser.R$string.long_name);
+                    }
+                } else {
+                    com.mycompany.app.main.MainUtil.x7(p3.T, com.mycompany.app.soulbrowser.R$string.input_name);
+                }
+            } else {
+                com.mycompany.app.main.MainUtil.x7(p3.T, com.mycompany.app.soulbrowser.R$string.select_dir);
+            }
+        }
+        return;
+    }
+
+    public final void A(String p2)
+    {
+        if (!android.text.TextUtils.isEmpty(p2)) {
+            if (!p2.equals(com.mycompany.app.pref.PrefPath.o)) {
+                com.mycompany.app.pref.PrefPath.o = p2;
+                this.k(new com.mycompany.app.dialog.DialogDownFile$15(this));
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.T != null) {
+            com.mycompany.app.view.MyLineLinear v0_10 = this.z0;
+            if (v0_10 != null) {
+                v0_10.dismiss();
+                this.z0 = 0;
+            }
+            com.mycompany.app.view.MyLineLinear v0_13 = this.V;
+            if (v0_13 != null) {
+                v0_13.j = 0;
+                this.V = 0;
+            }
+            this.W = 0;
+            com.mycompany.app.main.MainApp.g(this.T);
+            if (this.u0 != null) {
+                this.u0 = 0;
+            }
+            com.mycompany.app.view.MyLineLinear v0_3 = this.Y;
+            if (v0_3 != null) {
+                v0_3.a();
+                this.Y = 0;
+            }
+            com.mycompany.app.view.MyLineLinear v0_5 = this.Z;
+            if (v0_5 != null) {
+                v0_5.l();
+                this.Z = 0;
+            }
+            com.mycompany.app.view.MyLineLinear v0_6 = this.b0;
+            if (v0_6 != null) {
+                v0_6.l();
+                this.b0 = 0;
+            }
+            com.mycompany.app.view.MyLineLinear v0_7 = this.c0;
+            if (v0_7 != null) {
+                v0_7.a();
+                this.c0 = 0;
+            }
+            com.mycompany.app.view.MyLineLinear v0_8 = this.e0;
+            if (v0_8 != null) {
+                v0_8.c();
+                this.e0 = 0;
+            }
+            com.mycompany.app.view.MyLineLinear v0_9 = this.f0;
+            if (v0_9 != null) {
+                v0_9.a();
+                this.f0 = 0;
+            }
+            com.mycompany.app.view.MyLineLinear v0_11 = this.h0;
+            if (v0_11 != null) {
+                v0_11.h();
+                this.h0 = 0;
+            }
+            com.mycompany.app.view.MyLineLinear v0_12 = this.j0;
+            if (v0_12 != null) {
+                v0_12.a();
+                this.j0 = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.a0 = 0;
+            this.d0 = 0;
+            this.g0 = 0;
+            this.i0 = 0;
+            this.k0 = 0;
+            this.l0 = 0;
+            this.m0 = 0;
+            this.n0 = 0;
+            this.o0 = 0;
+            this.p0 = 0;
+            this.q0 = 0;
+            this.t0 = 0;
+            this.v0 = 0;
+            this.x0 = 0;
+            this.y0 = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void w(boolean p3)
+    {
+        if (this.Y != null) {
+            if (p3 != null) {
+                p3 = this.j();
+            }
+            if (p3 == null) {
+                com.mycompany.app.view.MyLineFrame v3_11 = this.W;
+                if ((v3_11 == null) || (!v3_11.l())) {
+                    com.mycompany.app.view.MyLineFrame v3_2 = this.W;
+                    if (v3_2 != null) {
+                        v3_2.setVisibility(8);
+                    }
+                    com.mycompany.app.view.MyLineFrame v3_3 = this.V;
+                    if (v3_3 != null) {
+                        v3_3.setVisibility(8);
+                    }
+                    this.Y.setVisibility(0);
+                } else {
+                    com.mycompany.app.view.MyLineFrame v3_5 = this.W;
+                    if (v3_5 != null) {
+                        v3_5.setVisibility(0);
+                    }
+                    com.mycompany.app.view.MyLineFrame v3_6 = this.V;
+                    if (v3_6 != null) {
+                        v3_6.setVisibility(0);
+                    }
+                    this.Y.setVisibility(8);
+                }
+                return;
+            } else {
+                com.mycompany.app.view.MyLineFrame v3_8 = this.W;
+                if (v3_8 != null) {
+                    v3_8.setVisibility(8);
+                }
+                com.mycompany.app.view.MyLineFrame v3_9 = this.V;
+                if (v3_9 != null) {
+                    v3_9.setVisibility(8);
+                }
+                this.Y.setVisibility(8);
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void x()
+    {
+        if (this.V != null) {
+            boolean v0_4 = this.W;
+            if (v0_4) {
+                if (v0_4.l()) {
+                    this.V.a(this.W);
+                    this.W.setDarkMode(1);
+                    this.w(this.i());
+                } else {
+                    this.w(this.i());
+                    return;
+                }
+            }
+        }
+        return;
+    }
+
+    public final void y(String p5)
+    {
+        if (this.e0 != null) {
+            if (!android.text.TextUtils.isEmpty(p5)) {
+                this.p0 = p5;
+            }
+            android.widget.TextView v5_2;
+            if (!this.r0) {
+                v5_2 = this.p0;
+            } else {
+                v5_2 = com.mycompany.app.main.MainUtil.N0(this.e0, 1);
+            }
+            android.widget.TextView v5_3 = com.mycompany.app.main.MainUtil.d3(v5_2);
+            if (!android.text.TextUtils.isEmpty(com.mycompany.app.pref.PrefPath.o)) {
+                int v3_2;
+                this.g0.setText(this.y0);
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    v3_2 = -16777216;
+                } else {
+                    v3_2 = -328966;
+                }
+                this.g0.setTextColor(v3_2);
+                if (!android.text.TextUtils.isEmpty(v5_3)) {
+                    if (this.V == null) {
+                        this.c0.setDrawLine(1);
+                        this.d0.setVisibility(8);
+                    }
+                    this.q0 = v5_3;
+                    this.e0.setText(v5_3);
+                    return;
+                } else {
+                    this.q0 = v5_3;
+                    this.e0.setText(v5_3);
+                    if (this.V == null) {
+                        this.c0.setDrawLine(1);
+                        this.d0.setVisibility(8);
+                    }
+                    return;
+                }
+            } else {
+                this.q0 = v5_3;
+                this.e0.setText(v5_3);
+                this.g0.setText(com.mycompany.app.soulbrowser.R$string.not_selected);
+                this.g0.setTextColor(-769226);
+                if (this.V == null) {
+                    this.c0.setDrawLine(1);
+                    this.d0.setVisibility(8);
+                }
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void z()
+    {
+        this.y = 1;
+        this.i0.setVisibility(4);
+        boolean v1_0 = 0;
+        if (!android.webkit.URLUtil.isNetworkUrl(this.l0)) {
+            this.t0 = 0;
+        } else {
+            if (!this.w0) {
+                v1_0 = this.m0;
+            }
+            this.t0 = com.mycompany.app.main.MainUtil.t1(this.T, this.l0, v1_0);
+        }
+        this.k(new com.mycompany.app.dialog.DialogDownFile$13(this));
+        return;
+    }
+}

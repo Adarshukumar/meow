@@ -1,0 +1,265 @@
+package com.mycompany.app.dialog;
+public class DialogBlockImage extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int x0;
+    public com.mycompany.app.main.MainActivity S;
+    public android.content.Context T;
+    public com.mycompany.app.dialog.DialogSetAdblock$DialogAdsListener U;
+    public String V;
+    public String W;
+    public String X;
+    public com.mycompany.app.view.MyDialogRelative Y;
+    public com.mycompany.app.view.MyLineFrame Z;
+    public com.mycompany.app.view.MyRoundImage a0;
+    public com.mycompany.app.view.MyButtonImage b0;
+    public android.widget.ImageView c0;
+    public com.mycompany.app.view.MyRoundImage d0;
+    public com.mycompany.app.view.MyRecyclerView e0;
+    public com.mycompany.app.view.MyLineText f0;
+    public com.mycompany.app.setting.SettingListAdapter g0;
+    public com.bumptech.glide.load.model.GlideUrl h0;
+    public com.bumptech.glide.RequestManager i0;
+    public android.graphics.drawable.Drawable j0;
+    public boolean k0;
+    public com.mycompany.app.dialog.DialogBlockImage$DialogTask l0;
+    public com.mycompany.app.dialog.DialogListBook m0;
+    public boolean n0;
+    public boolean o0;
+    public boolean p0;
+    public boolean q0;
+    public boolean r0;
+    public boolean s0;
+    public boolean t0;
+    public com.mycompany.app.web.WebClean u0;
+    public final com.bumptech.glide.request.RequestListener v0;
+    public final com.bumptech.glide.request.RequestListener w0;
+
+    public DialogBlockImage(com.mycompany.app.main.MainActivity p2, String p3, String p4, com.mycompany.app.dialog.DialogSetAdblock$DialogAdsListener p5)
+    {
+        super(p2);
+        super.v0 = new com.mycompany.app.dialog.DialogBlockImage$7(super);
+        super.w0 = new com.mycompany.app.dialog.DialogBlockImage$9(super);
+        super.S = p2;
+        super.T = super.getContext();
+        super.U = p5;
+        int v2_1 = com.mycompany.app.main.MainUtil.o6(p3);
+        super.V = v2_1;
+        super.W = com.mycompany.app.main.MainUtil.B1(v2_1, 1);
+        super.X = p4;
+        super.u0 = com.mycompany.app.main.MainApp.w(super.T, 0);
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_block_image, new com.mycompany.app.dialog.DialogBlockImage$1(super));
+        return;
+    }
+
+    public static void t(com.mycompany.app.dialog.DialogBlockImage p6)
+    {
+        int v0_0 = p6.j0;
+        if ((v0_0 != 0) && ((p6.d0 != null) && (p6.Z != null))) {
+            try {
+                int v0_4 = v0_0.getIntrinsicWidth();
+                float v1_0 = p6.j0.getIntrinsicHeight();
+            } catch (com.mycompany.app.view.MyRoundImage v6_2) {
+                v6_2.printStackTrace();
+            }
+            if (v0_4 > 0) {
+                if (v1_0 > 0) {
+                    android.widget.FrameLayout$LayoutParams v2_2 = ((android.widget.FrameLayout$LayoutParams) p6.d0.getLayoutParams());
+                    if (v2_2 != null) {
+                        int v3 = v2_2.height;
+                        if (v3 > 0) {
+                            int v4_2 = (p6.Z.getWidth() - (com.mycompany.app.main.MainApp.w1 * 2));
+                            if (v4_2 > 0) {
+                                int v0_3 = Math.round((((float) v3) * (((float) v0_4) / ((float) v1_0))));
+                                if (v0_3 <= v4_2) {
+                                    v4_2 = v0_3;
+                                } else {
+                                }
+                                v2_2.width = v4_2;
+                                p6.d0.setLayoutParams(v2_2);
+                            } else {
+                            }
+                        } else {
+                        }
+                    } else {
+                    }
+                } else {
+                }
+            }
+        }
+        return;
+    }
+
+    public static void u(com.mycompany.app.dialog.DialogBlockImage p3)
+    {
+        com.bumptech.glide.load.model.GlideUrl v0_0 = p3.a0;
+        if (v0_0 != null) {
+            v0_0.o(-460552, com.mycompany.app.soulbrowser.R$drawable.outline_image_black_24);
+            boolean v1_1 = 0;
+            if (!com.mycompany.app.compress.Compress.I(com.mycompany.app.main.MainUtil.Z3(p3.X, 0, 0))) {
+                if (!android.webkit.URLUtil.isNetworkUrl(p3.X)) {
+                    p3.h0 = 0;
+                } else {
+                    if (!p3.k0) {
+                        v1_1 = p3.V;
+                    }
+                    p3.h0 = com.mycompany.app.main.MainUtil.t1(p3.T, p3.X, v1_1);
+                }
+                p3.k(new com.mycompany.app.dialog.DialogBlockImage$6(p3));
+            } else {
+                p3.w();
+            }
+        }
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.T != null) {
+            int v1_1 = this.l0;
+            if (v1_1 != 0) {
+                v1_1.c = 1;
+            }
+            this.l0 = 0;
+            int v3_0 = this.m0;
+            if (v3_0 != 0) {
+                v3_0.dismiss();
+                this.m0 = 0;
+            }
+            com.mycompany.app.dialog.DialogSetAdblock$DialogAdsListener v4 = this.U;
+            if (v4 != null) {
+                if ((!this.n0) && (!this.o0)) {
+                    int v3_3 = 0;
+                } else {
+                    v3_3 = 1;
+                }
+                int v5_1;
+                if (this.s0 == v3_3) {
+                    v5_1 = 0;
+                } else {
+                    v5_1 = 1;
+                }
+                int v6_1;
+                if (this.p0 == com.mycompany.app.pref.PrefWeb.l) {
+                    v6_1 = 0;
+                } else {
+                    v6_1 = 1;
+                }
+                if ((v3_3 == 0) || ((v5_1 == 0) || (this.t0))) {
+                    String v10 = 0;
+                } else {
+                    v10 = this.X;
+                }
+                v4.a(v5_1, v6_1, this.q0, (this.r0 ^ 1), this.t0, v10);
+                this.U = 0;
+            }
+            String v0_4 = this.Y;
+            if (v0_4 != null) {
+                v0_4.c();
+                this.Y = 0;
+            }
+            String v0_5 = this.Z;
+            if (v0_5 != null) {
+                v0_5.a();
+                this.Z = 0;
+            }
+            String v0_6 = this.a0;
+            if (v0_6 != null) {
+                v0_6.l();
+                this.a0 = 0;
+            }
+            String v0_7 = this.b0;
+            if (v0_7 != null) {
+                v0_7.h();
+                this.b0 = 0;
+            }
+            if (this.i0 != null) {
+                this.i0 = 0;
+            }
+            String v0_9 = this.d0;
+            if (v0_9 != null) {
+                v0_9.l();
+                this.d0 = 0;
+            }
+            String v0_10 = this.e0;
+            if (v0_10 != null) {
+                v0_10.m0();
+                this.e0 = 0;
+            }
+            String v0_11 = this.f0;
+            if (v0_11 != null) {
+                v0_11.q();
+                this.f0 = 0;
+            }
+            String v0_12 = this.g0;
+            if (v0_12 != null) {
+                v0_12.w();
+                this.g0 = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.c0 = 0;
+            this.V = 0;
+            this.W = 0;
+            this.X = 0;
+            this.h0 = 0;
+            this.j0 = 0;
+            this.u0 = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void v(boolean p15)
+    {
+        if (this.g0 != null) {
+            int v12;
+            int v6;
+            com.mycompany.app.dialog.DialogListBook v0_3 = this.u0;
+            if (v0_3 == null) {
+                v6 = 0;
+                v12 = 0;
+            } else {
+                v6 = v0_3.P(this.W, this.X);
+                v12 = this.u0.O(this.V, this.X);
+            }
+            if (this.n0 != v6) {
+                this.n0 = v6;
+                com.mycompany.app.dialog.DialogListBook v0_4 = this.g0;
+                int v8_0 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+                v8_0(1, com.mycompany.app.soulbrowser.R$string.item_block_site, 0, 0, v6, 1);
+                v0_4.A(v8_0);
+            }
+            if (this.o0 != v12) {
+                this.o0 = v12;
+                com.mycompany.app.dialog.DialogListBook v0_6 = this.g0;
+                com.mycompany.app.setting.SettingListAdapter$SettingItem v1_3 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+                v1_3(2, com.mycompany.app.soulbrowser.R$string.item_block_page, 0, 0, v12, 1);
+                v0_6.A(v1_3);
+            }
+            com.mycompany.app.dialog.DialogListBook v0_7 = this.m0;
+            if (v0_7 != null) {
+                v0_7.k(p15);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void w()
+    {
+        boolean v1 = 0;
+        if (!android.webkit.URLUtil.isNetworkUrl(this.X)) {
+            this.h0 = 0;
+        } else {
+            if (!this.k0) {
+                v1 = this.V;
+            }
+            this.h0 = com.mycompany.app.main.MainUtil.t1(this.T, this.X, v1);
+        }
+        this.k(new com.mycompany.app.dialog.DialogBlockImage$8(this));
+        return;
+    }
+}

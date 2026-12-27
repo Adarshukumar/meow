@@ -1,0 +1,440 @@
+package com.mycompany.app.setting;
+public class SettingClean extends com.mycompany.app.setting.SettingActivity {
+    public static final int[] a2;
+    public static final int[] b2;
+    public static final int[] c2;
+    public static final int[] d2;
+    public static final int[] e2;
+    public static final int[] f2;
+    public static final int[] g2;
+    public static final int[] h2;
+    public boolean D1;
+    public boolean E1;
+    public String F1;
+    public android.widget.PopupMenu G1;
+    public com.mycompany.app.view.MyDialogBottom H1;
+    public com.mycompany.app.dialog.DialogListBook I1;
+    public android.widget.PopupMenu J1;
+    public android.widget.PopupMenu K1;
+    public android.widget.PopupMenu L1;
+    public String M1;
+    public String N1;
+    public String O1;
+    public boolean P1;
+    public long Q1;
+    public long R1;
+    public boolean S1;
+    public boolean T1;
+    public boolean U1;
+    public boolean V1;
+    public java.util.ArrayList W1;
+    public android.widget.PopupMenu X1;
+    public boolean Y1;
+    public com.mycompany.app.view.MyDialogBottom Z1;
+
+    static SettingClean()
+    {
+        int[] v0_0 = com.mycompany.app.soulbrowser.R$string.not_used;
+        com.mycompany.app.setting.SettingClean.a2 = new int[] {v0_0, com.mycompany.app.soulbrowser.R$string.check_once, com.mycompany.app.soulbrowser.R$string.check_keep});
+        com.mycompany.app.setting.SettingClean.b2 = new int[] {0, com.mycompany.app.soulbrowser.R$string.over_block_info, com.mycompany.app.soulbrowser.R$string.fast_down_guide});
+        com.mycompany.app.setting.SettingClean.c2 = new int[] {1, 2, 0});
+        com.mycompany.app.setting.SettingClean.d2 = new int[] {v0_0, com.mycompany.app.soulbrowser.R$string.level_weak, com.mycompany.app.soulbrowser.R$string.normal_rate, com.mycompany.app.soulbrowser.R$string.level_strong});
+        com.mycompany.app.setting.SettingClean.e2 = new int[] {0, com.mycompany.app.soulbrowser.R$string.pop_block_info3, com.mycompany.app.soulbrowser.R$string.pop_block_info2, com.mycompany.app.soulbrowser.R$string.pop_block_info1});
+        com.mycompany.app.setting.SettingClean.f2 = new int[] {3, 2, 1, 0});
+        com.mycompany.app.setting.SettingClean.g2 = new int[] {v0_0, com.mycompany.app.soulbrowser.R$string.app_site, com.mycompany.app.soulbrowser.R$string.always_block});
+        com.mycompany.app.setting.SettingClean.h2 = new int[] {2, 1, 0});
+        return;
+    }
+
+    public SettingClean()
+    {
+        return;
+    }
+
+    public static boolean E0(android.content.Context p7)
+    {
+        if (p7 != null) {
+            int v1_0;
+            int v3 = 1;
+            if (com.mycompany.app.pref.PrefWeb.l) {
+                v1_0 = 0;
+            } else {
+                com.mycompany.app.pref.PrefWeb.l = 1;
+                com.mycompany.app.pref.PrefSet.j(p7, 14, "mAdsBlock");
+                v1_0 = 1;
+            }
+            int v4_1 = (com.mycompany.app.main.MainConst.b ^ 1);
+            if (com.mycompany.app.pref.PrefTts.q != v4_1) {
+                com.mycompany.app.pref.PrefTts.q = v4_1;
+                com.mycompany.app.pref.PrefSet.j(p7, 12, "mCheckEle2");
+                v1_0 = 1;
+            }
+            if (com.mycompany.app.pref.PrefTts.r != 0) {
+                com.mycompany.app.pref.PrefTts.r = 0;
+                com.mycompany.app.pref.PrefSet.j(p7, 12, "mCheckOver2");
+                v1_0 = 1;
+            }
+            if (com.mycompany.app.pref.PrefWeb.m != 1) {
+                com.mycompany.app.pref.PrefWeb.m = 1;
+                com.mycompany.app.pref.PrefSet.j(p7, 14, "mPopBlock2");
+                v1_0 = 1;
+            }
+            if (com.mycompany.app.pref.PrefPdf.s == 2) {
+                v3 = v1_0;
+            } else {
+                com.mycompany.app.pref.PrefPdf.s = 2;
+                com.mycompany.app.pref.PrefSet.j(p7, 7, "mAppBlock2");
+            }
+            if (com.mycompany.app.pref.PrefPdf.E == 0) {
+                com.mycompany.app.pref.PrefPdf.E = System.currentTimeMillis();
+                com.mycompany.app.pref.PrefSet.j(p7, 7, "mFilterTime");
+            }
+            if (com.mycompany.app.pref.PrefPdf.F != 7) {
+                com.mycompany.app.pref.PrefPdf.F = 7;
+                com.mycompany.app.pref.PrefSet.j(p7, 7, "mFilterDay");
+            }
+            return v3;
+        } else {
+            return 0;
+        }
+    }
+
+    public final void D0(java.io.File p8, boolean p9)
+    {
+        if (!p8.isDirectory()) {
+            if (!p9) {
+                p8.delete();
+            }
+        } else {
+            java.io.File[] v0_1 = p8.listFiles();
+            if ((v0_1 == null) || (v0_1.length <= 0)) {
+            } else {
+                int v1_1 = v0_1.length;
+                int v3 = 0;
+                while (v3 < v1_1) {
+                    java.io.File v4 = v0_1[v3];
+                    if (this.N0 != null) {
+                        if (!v4.isDirectory()) {
+                            boolean v5_2 = this.W1;
+                            if ((!v5_2) || (!v5_2.contains(v4.getPath()))) {
+                                v4.delete();
+                            }
+                        } else {
+                            this.D0(v4, 0);
+                        }
+                        v3++;
+                    } else {
+                        return;
+                    }
+                }
+            }
+        }
+        return;
+    }
+
+    public final String F0()
+    {
+        if (com.mycompany.app.pref.PrefPdf.s != 0) {
+            if (android.text.TextUtils.isEmpty(this.O1)) {
+                this.O1 = this.getString(com.mycompany.app.soulbrowser.R$string.app_block_info1);
+            }
+            if (com.mycompany.app.pref.PrefPdf.s != 2) {
+                String v0_3 = new StringBuilder();
+                v0_3.append(this.O1);
+                v0_3.append("\n");
+                v0_3.append(this.getString(com.mycompany.app.soulbrowser.R$string.app_block_info2));
+                return v0_3.toString();
+            } else {
+                return this.O1;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final void G0()
+    {
+        int v0_0 = this.H1;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.H1 = 0;
+        }
+        return;
+    }
+
+    public final void H0(int p5)
+    {
+        if (this.H1 == null) {
+            com.mycompany.app.setting.SettingClean$11 v0_3 = this.I1;
+            if ((v0_3 == null) && (this.Z1 == null)) {
+                if (v0_3 != null) {
+                    v0_3.dismiss();
+                    this.I1 = 0;
+                }
+                com.mycompany.app.setting.SettingClean$11 v0_2 = new com.mycompany.app.main.MainListView$ListViewConfig();
+                v0_2.a = p5;
+                v0_2.i = 1;
+                if (p5 != 19) {
+                    if (p5 != 20) {
+                        if (p5 != 21) {
+                            if (p5 != 22) {
+                                if (p5 != 23) {
+                                    v0_2.f = com.mycompany.app.soulbrowser.R$string.ads_filter;
+                                    this.V1 = 1;
+                                    this.S1 = 1;
+                                    this.T1 = 0;
+                                } else {
+                                    v0_2.f = com.mycompany.app.soulbrowser.R$string.blocked_image;
+                                }
+                            } else {
+                                v0_2.f = com.mycompany.app.soulbrowser.R$string.blocked_link;
+                            }
+                        } else {
+                            v0_2.f = com.mycompany.app.soulbrowser.R$string.pop_white;
+                        }
+                    } else {
+                        v0_2.f = com.mycompany.app.soulbrowser.R$string.over_white;
+                    }
+                } else {
+                    v0_2.f = com.mycompany.app.soulbrowser.R$string.ads_white;
+                }
+                int v5_9 = new com.mycompany.app.dialog.DialogListBook(this, v0_2, this.F1, 0);
+                this.I1 = v5_9;
+                v5_9.setOnDismissListener(new com.mycompany.app.setting.SettingClean$10(this));
+                this.I1.p = new com.mycompany.app.setting.SettingClean$11(this);
+                return;
+            }
+        }
+        return;
+    }
+
+    public final void a0(int p7, int p8, android.content.Intent p9)
+    {
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v0_0 = this.I1;
+        if ((v0_0 == null) || (!v0_0.h(p7, p8, p9))) {
+            if (p7 != 3) {
+                if ((p7 == 2) && ((p8 == -1) && (com.mycompany.app.pref.PrefSecret.y != 0))) {
+                    this.H0(22);
+                }
+                return;
+            } else {
+                if (p8 == -1) {
+                    if (this.Y1) {
+                        this.Y1 = 0;
+                        com.mycompany.app.pref.PrefSecret.y = 0;
+                        com.mycompany.app.pref.PrefSecret.z = "";
+                        int v7_5 = com.mycompany.app.pref.PrefSecret.q(this.N0, 0);
+                        v7_5.p("mLinkLockType");
+                        v7_5.p("mLinkLockCode");
+                        v7_5.a();
+                    }
+                    int v7_6 = this.t1;
+                    if (v7_6 != 0) {
+                        com.mycompany.app.setting.SettingListAdapter$SettingItem v8_5 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+                        v8_5(15, com.mycompany.app.soulbrowser.R$string.lock_type, com.mycompany.app.main.MainConst.U[com.mycompany.app.pref.PrefSecret.y], 0, 2);
+                        v7_6.A(v8_5);
+                    }
+                }
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void finish()
+    {
+        if ((!this.U1) && ((!this.S1) || ((this.T1) || (this.Q1 == com.mycompany.app.db.book.DbBookFilter.d(this.N0))))) {
+            int v5_1 = com.mycompany.app.pref.PrefTts.q;
+            if (this.P1 != v5_1) {
+                this.P1 = v5_1;
+                if (v5_1 != 0) {
+                    android.content.Intent v0_5 = new android.content.Intent();
+                    v0_5.putExtra("EXTRA_FILTER", 0);
+                    if (this.E1) {
+                        v0_5.putExtra("EXTRA_TYPE", 62);
+                    }
+                    this.setResult(-1, v0_5);
+                }
+            }
+        } else {
+            android.content.Intent v0_7 = new android.content.Intent();
+            v0_7.putExtra("EXTRA_FILTER", 1);
+            if (this.E1) {
+                v0_7.putExtra("EXTRA_TYPE", 62);
+            }
+            this.setResult(-1, v0_7);
+        }
+        super.finish();
+        return;
+    }
+
+    public final void onConfigurationChanged(android.content.res.Configuration p2)
+    {
+        super.onConfigurationChanged(p2);
+        com.mycompany.app.dialog.DialogListBook v0 = this.I1;
+        if (v0 != null) {
+            v0.i(p2);
+        }
+        return;
+    }
+
+    public final void onCreate(android.os.Bundle p6)
+    {
+        super.onCreate(p6);
+        this.D1 = 1;
+        this.E1 = this.getIntent().getBooleanExtra("EXTRA_POPUP", 0);
+        this.F1 = this.getIntent().getStringExtra("EXTRA_PATH");
+        this.P1 = com.mycompany.app.pref.PrefTts.q;
+        this.d0(9, 0);
+        this.d0(3, 0);
+        this.d0(2, 0);
+        this.A0(com.mycompany.app.soulbrowser.R$layout.setting_list, com.mycompany.app.soulbrowser.R$string.clean_mode);
+        this.u1 = com.mycompany.app.main.MainApp.x1;
+        this.z0(16, new com.mycompany.app.setting.SettingClean$1(this));
+        this.y0(0, new com.mycompany.app.setting.SettingClean$2(this));
+        boolean v0_9 = new com.mycompany.app.setting.SettingListAdapter(((java.util.ArrayList) this.s0()), 0, this.s1, new com.mycompany.app.setting.SettingClean$3(this));
+        this.t1 = v0_9;
+        this.r1.setAdapter(v0_9);
+        this.b0(new com.mycompany.app.setting.SettingClean$4(this));
+        if ((!this.B0()) && (com.mycompany.app.pref.PrefAlbum.n)) {
+            this.C0(3);
+        }
+        return;
+    }
+
+    public final void onDestroy()
+    {
+        super.onDestroy();
+        this.F1 = 0;
+        this.M1 = 0;
+        this.N1 = 0;
+        this.O1 = 0;
+        this.W1 = 0;
+        return;
+    }
+
+    public final void onPause()
+    {
+        super.onPause();
+        if (!this.isFinishing()) {
+            android.widget.PopupMenu v0_7 = this.I1;
+            if (v0_7 != null) {
+                v0_7.j(0);
+            }
+        } else {
+            this.G0();
+            android.widget.PopupMenu v0_8 = this.I1;
+            if (v0_8 != null) {
+                v0_8.dismiss();
+                this.I1 = 0;
+            }
+            android.widget.PopupMenu v0_0 = this.Z1;
+            if (v0_0 != null) {
+                v0_0.dismiss();
+                this.Z1 = 0;
+            }
+            android.widget.PopupMenu v0_1 = this.G1;
+            if (v0_1 != null) {
+                v0_1.dismiss();
+                this.G1 = 0;
+            }
+            android.widget.PopupMenu v0_3 = this.J1;
+            if (v0_3 != null) {
+                v0_3.dismiss();
+                this.J1 = 0;
+            }
+            android.widget.PopupMenu v0_4 = this.K1;
+            if (v0_4 != null) {
+                v0_4.dismiss();
+                this.K1 = 0;
+            }
+            android.widget.PopupMenu v0_5 = this.L1;
+            if (v0_5 != null) {
+                v0_5.dismiss();
+                this.L1 = 0;
+            }
+            android.widget.PopupMenu v0_6 = this.X1;
+            if (v0_6 != null) {
+                v0_6.dismiss();
+                this.X1 = 0;
+            }
+        }
+        return;
+    }
+
+    public final void onResume()
+    {
+        super.onResume();
+        if (!this.D1) {
+            int v0_1 = this.I1;
+            if (v0_1 != 0) {
+                v0_1.k(1);
+            }
+        }
+        this.D1 = 0;
+        return;
+    }
+
+    public final java.util.List s0()
+    {
+        com.mycompany.app.setting.SettingClean v0 = this;
+        if (android.text.TextUtils.isEmpty(this.M1)) {
+            java.util.ArrayList v1_11 = new StringBuilder();
+            v1_11.append(this.getString(com.mycompany.app.soulbrowser.R$string.check_element));
+            v1_11.append(" ");
+            v1_11.append(this.getString(com.mycompany.app.soulbrowser.R$string.check_ele_info_0));
+            this.M1 = v1_11.toString();
+        }
+        if (android.text.TextUtils.isEmpty(this.N1)) {
+            this.N1 = this.getString(com.mycompany.app.soulbrowser.R$string.memory_warning_1);
+        }
+        int v8_0 = (com.mycompany.app.pref.PrefWeb.l ^ 1);
+        java.util.ArrayList v1_9 = new java.util.ArrayList();
+        v1_9.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(0, 1));
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v2_16 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v2_16(1, com.mycompany.app.soulbrowser.R$string.ads_block, com.mycompany.app.soulbrowser.R$string.ads_block_info, 1, com.mycompany.app.pref.PrefWeb.l, 1);
+        v1_9.add(v2_16);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v2_17 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v2_17(v0.M1, v0.N1, com.mycompany.app.pref.PrefTts.q, v8_0, v8_0);
+        v1_9.add(v2_17);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v2_18 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v2_18(3, com.mycompany.app.soulbrowser.R$string.ads_filter, 0, 0, 0);
+        v1_9.add(v2_18);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v2_19 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v2_19(4, com.mycompany.app.soulbrowser.R$string.ads_white, 0, com.mycompany.app.soulbrowser.R$string.guide_ads_allow, 2);
+        v1_9.add(v2_19);
+        v1_9.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(5, 0));
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v2_23 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        int v4_7 = com.mycompany.app.pref.PrefTts.r;
+        v2_23(6, com.mycompany.app.soulbrowser.R$string.over_block, com.mycompany.app.setting.SettingClean.a2[v4_7], com.mycompany.app.setting.SettingClean.b2[v4_7], 1);
+        v1_9.add(v2_23);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v2_24 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v2_24(7, com.mycompany.app.soulbrowser.R$string.over_white, 0, com.mycompany.app.soulbrowser.R$string.guide_over_allow, 2);
+        v1_9.add(v2_24);
+        v1_9.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(8, 0));
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v2_0 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        int v4_0 = com.mycompany.app.pref.PrefWeb.m;
+        v2_0(9, com.mycompany.app.soulbrowser.R$string.pop_block, com.mycompany.app.setting.SettingClean.d2[v4_0], com.mycompany.app.setting.SettingClean.e2[v4_0], 1);
+        v1_9.add(v2_0);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v2_2 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v2_2(10, com.mycompany.app.soulbrowser.R$string.pop_white, 0, com.mycompany.app.soulbrowser.R$string.guide_pop_allow, 2);
+        v1_9.add(v2_2);
+        v1_9.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(11, 0));
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v2_5 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v2_5(12, com.mycompany.app.soulbrowser.R$string.app_block, com.mycompany.app.setting.SettingClean.g2[com.mycompany.app.pref.PrefPdf.s], this.F0(), 3);
+        v1_9.add(v2_5);
+        v1_9.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(13, 0));
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v2_9 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v2_9(14, com.mycompany.app.soulbrowser.R$string.blocked_link, 0, 0, 1);
+        v1_9.add(v2_9);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v2_10 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v2_10(15, com.mycompany.app.soulbrowser.R$string.lock_type, com.mycompany.app.main.MainConst.U[com.mycompany.app.pref.PrefSecret.y], 0, 2);
+        v1_9.add(v2_10);
+        v1_9.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(16, 0));
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v2_14 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v2_14(17, com.mycompany.app.soulbrowser.R$string.blocked_image, 0, 0, 3);
+        com.mycompany.app.dialog.a.w(v1_9, v2_14, 18, 0);
+        return v1_9;
+    }
+}

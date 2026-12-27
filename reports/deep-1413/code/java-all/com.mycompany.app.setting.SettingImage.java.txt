@@ -1,0 +1,128 @@
+package com.mycompany.app.setting;
+public class SettingImage extends com.mycompany.app.setting.SettingActivity {
+    public static final synthetic int F1;
+    public android.widget.PopupMenu D1;
+    public boolean E1;
+
+    public SettingImage()
+    {
+        return;
+    }
+
+    public static boolean D0(android.content.Context p7)
+    {
+        if (p7 != null) {
+            int v1_0;
+            int v3 = 1;
+            if (com.mycompany.app.pref.PrefImage.k) {
+                v1_0 = 0;
+            } else {
+                com.mycompany.app.pref.PrefImage.k = 1;
+                com.mycompany.app.pref.PrefSet.j(p7, 3, "mShowThumb");
+                v1_0 = 1;
+            }
+            if (!com.mycompany.app.pref.PrefImage.l) {
+                com.mycompany.app.pref.PrefImage.l = 1;
+                com.mycompany.app.pref.PrefSet.j(p7, 3, "mShowGuide");
+                v1_0 = 1;
+            }
+            boolean v4_1 = com.mycompany.app.main.MainApp.b1;
+            String v5_0 = (v4_1 * 2);
+            if ((com.mycompany.app.pref.PrefImage.B != 0) || ((com.mycompany.app.pref.PrefImage.C != 0) || ((com.mycompany.app.pref.PrefImage.D != v4_1) || ((com.mycompany.app.pref.PrefImage.E != v4_1) || ((com.mycompany.app.pref.PrefImage.F != v5_0) || (com.mycompany.app.pref.PrefImage.G != v5_0)))))) {
+                com.mycompany.app.pref.PrefImage.B = 0;
+                com.mycompany.app.pref.PrefImage.C = 0;
+                com.mycompany.app.pref.PrefImage.D = v4_1;
+                com.mycompany.app.pref.PrefImage.E = v4_1;
+                com.mycompany.app.pref.PrefImage.F = v5_0;
+                com.mycompany.app.pref.PrefImage.G = v5_0;
+                boolean v4_2 = com.mycompany.app.pref.PrefImage.q(p7, 0);
+                v4_2.p("mTapLeft");
+                v4_2.p("mTapRight");
+                v4_2.p("mPortAreaLeft");
+                v4_2.p("mPortAreaRight");
+                v4_2.p("mLandAreaLeft");
+                v4_2.p("mLandAreaRight");
+                v4_2.b();
+            }
+            if (com.mycompany.app.pref.PrefImage.m) {
+                com.mycompany.app.pref.PrefImage.m = 0;
+                com.mycompany.app.pref.PrefSet.j(p7, 3, "mVolTurn");
+                v1_0 = 1;
+            }
+            if (com.mycompany.app.pref.PrefImage.n == 1) {
+                v3 = v1_0;
+            } else {
+                com.mycompany.app.pref.PrefImage.n = 1;
+                com.mycompany.app.pref.PrefSet.j(p7, 3, "mScreenOff");
+            }
+            return v3;
+        } else {
+            return 0;
+        }
+    }
+
+    public final void finish()
+    {
+        int v1_1;
+        android.content.Intent v0_1 = new android.content.Intent();
+        if (this.E1 == com.mycompany.app.pref.PrefImage.k) {
+            v1_1 = 0;
+        } else {
+            v1_1 = 1;
+        }
+        v0_1.putExtra("EXTRA_THUMB", v1_1);
+        this.setResult(-1, v0_1);
+        super.finish();
+        return;
+    }
+
+    public final void onCreate(android.os.Bundle p5)
+    {
+        super.onCreate(p5);
+        this.E1 = com.mycompany.app.pref.PrefImage.k;
+        this.A0(com.mycompany.app.soulbrowser.R$layout.setting_list, com.mycompany.app.soulbrowser.R$string.setting);
+        this.u1 = com.mycompany.app.main.MainApp.x1;
+        this.z0(0, new com.mycompany.app.setting.SettingImage$1(this));
+        com.mycompany.app.setting.SettingListAdapter v5_3 = new com.mycompany.app.setting.SettingListAdapter(((java.util.ArrayList) this.s0()), 0, this.s1, new com.mycompany.app.setting.SettingImage$2(this));
+        this.t1 = v5_3;
+        this.r1.setAdapter(v5_3);
+        return;
+    }
+
+    public final void onPause()
+    {
+        super.onPause();
+        if (this.isFinishing()) {
+            int v0_1 = this.D1;
+            if (v0_1 != 0) {
+                v0_1.dismiss();
+                this.D1 = 0;
+            }
+        }
+        return;
+    }
+
+    public final java.util.List s0()
+    {
+        java.util.ArrayList v0_1 = new java.util.ArrayList();
+        v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(0, 1));
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_10 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v1_10(1, com.mycompany.app.soulbrowser.R$string.show_thumb, com.mycompany.app.soulbrowser.R$string.show_thumb_info, 1, com.mycompany.app.pref.PrefImage.k, 1);
+        v0_1.add(v1_10);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_0 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v1_0(2, com.mycompany.app.soulbrowser.R$string.show_page_guide, 0, 2, com.mycompany.app.pref.PrefImage.l, 1);
+        v0_1.add(v1_0);
+        v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(3, 0));
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_4 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v1_4(4, com.mycompany.app.soulbrowser.R$string.tap_turn, 0, 0, 1);
+        v0_1.add(v1_4);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_5 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v1_5(5, com.mycompany.app.soulbrowser.R$string.volume_turn, 0, 2, com.mycompany.app.pref.PrefImage.m, 1);
+        v0_1.add(v1_5);
+        v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(6, 0));
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_9 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v1_9(7, com.mycompany.app.soulbrowser.R$string.screen_off, com.mycompany.app.main.MainConst.F[com.mycompany.app.pref.PrefImage.n], com.mycompany.app.main.MainConst.G[com.mycompany.app.pref.PrefImage.n], 3);
+        com.mycompany.app.dialog.a.w(v0_1, v1_9, 8, 0);
+        return v0_1;
+    }
+}

@@ -1,0 +1,113 @@
+package com.mycompany.app.setting;
+public class SettingFontAdapter extends androidx.recyclerview.widget.RecyclerView$Adapter {
+    public java.util.List c;
+    public com.mycompany.app.setting.SettingFontAdapter$SettingFontListener d;
+    public String e;
+    public int f;
+
+    public SettingFontAdapter(String p1, com.mycompany.app.setting.SettingFontAdapter$SettingFontListener p2)
+    {
+        this.d = p2;
+        this.e = p1;
+        return;
+    }
+
+    public final int b()
+    {
+        int v0_0 = this.f;
+        if (v0_0 == 0) {
+            int v0_1 = this.c;
+            if (v0_1 != 0) {
+                return v0_1.size();
+            } else {
+                return 0;
+            }
+        } else {
+            return v0_0;
+        }
+    }
+
+    public final long c(int p3)
+    {
+        return 0;
+    }
+
+    public final int d(int p3)
+    {
+        java.util.List v0_0 = this.c;
+        if ((v0_0 != null) && ((p3 >= 0) && (p3 < v0_0.size()))) {
+            int v3_1 = ((com.mycompany.app.setting.SettingFont$FontItem) this.c.get(p3));
+            if (v3_1 != 0) {
+                return v3_1.a;
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final void l(androidx.recyclerview.widget.RecyclerView$ViewHolder p6, int p7)
+    {
+        if (((com.mycompany.app.setting.SettingFontAdapter$QuickListHolder) p6).a != null) {
+            com.mycompany.app.view.MyLineFrame v0_1 = ((com.mycompany.app.setting.SettingFontAdapter$QuickListHolder) p6).t;
+            if (v0_1 != null) {
+                String v1_4 = this.c;
+                if ((v1_4 != null) && ((p7 >= 0) && (p7 < v1_4.size()))) {
+                    String v1_2 = ((com.mycompany.app.setting.SettingFont$FontItem) this.c.get(p7));
+                    if (v1_2 != null) {
+                        v0_1.setTag(Integer.valueOf(p7));
+                        v0_1.setOnClickListener(new com.mycompany.app.setting.SettingFontAdapter$1(this));
+                        ((com.mycompany.app.setting.SettingFontAdapter$QuickListHolder) p6).u.p(-460552, com.mycompany.app.soulbrowser.R$drawable.outline_note_black_24, v1_2.c);
+                        int v6_2 = ((com.mycompany.app.setting.SettingFontAdapter$QuickListHolder) p6).v;
+                        if (v1_2.e == null) {
+                            v1_2.e = com.mycompany.app.main.MainUtil.p1(v6_2.getContext(), v1_2.b);
+                        }
+                        v6_2.setTypeface(v1_2.e);
+                        v6_2.setText(v1_2.c);
+                        if ((android.text.TextUtils.isEmpty(this.e)) || (!this.e.equals(v1_2.b))) {
+                            int v7_15;
+                            if (!com.mycompany.app.main.MainApp.B1) {
+                                v7_15 = -16777216;
+                            } else {
+                                v7_15 = -328966;
+                            }
+                            v6_2.setTextColor(v7_15);
+                        } else {
+                            v6_2.setTextColor(-769226);
+                        }
+                        if (!com.mycompany.app.main.MainApp.B1) {
+                            v0_1.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_list_back);
+                        } else {
+                            v0_1.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_list_back_dark);
+                        }
+                        v0_1.b();
+                    }
+                }
+            }
+        }
+        return;
+    }
+
+    public final androidx.recyclerview.widget.RecyclerView$ViewHolder m(androidx.recyclerview.widget.RecyclerView p4, int p5)
+    {
+        com.mycompany.app.setting.SettingFontAdapter$QuickListHolder v4_1;
+        if (p5 != 3) {
+            v4_1 = new com.mycompany.app.setting.SettingFontAdapter$QuickListHolder(com.mycompany.app.main.MainApp.o(p4.getContext()).inflate(com.mycompany.app.soulbrowser.R$layout.quick_add_list_item, p4, 0), p5);
+        } else {
+            com.mycompany.app.setting.SettingFontAdapter$QuickListHolder v0_4 = new android.view.View(p4.getContext());
+            v0_4.setLayoutParams(new androidx.recyclerview.widget.RecyclerView$LayoutParams(-1, (com.mycompany.app.main.MainApp.x1 * 4)));
+            v4_1 = new com.mycompany.app.setting.SettingFontAdapter$QuickListHolder(v0_4, p5);
+        }
+        return v4_1;
+    }
+
+    public final void s(String p2)
+    {
+        if (!com.mycompany.app.main.MainUtil.V4(this.e, p2)) {
+            this.e = p2;
+            this.e();
+        }
+        return;
+    }
+}

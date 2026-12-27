@@ -1,0 +1,172 @@
+package com.mycompany.app.subtitle;
+public class FormatASS {
+
+    public static void a(com.mycompany.app.subtitle.Caption p6, java.util.ArrayList p7)
+    {
+        if (p7.size() != 0) {
+            java.util.List v7_2 = ((java.util.List) p7.get(0));
+            if (v7_2 != null) {
+                if (p6.a.a < p6.b.a) {
+                    com.mycompany.app.subtitle.SubtitleItem v0_1 = v7_2.size();
+                    if (v0_1 > null) {
+                        com.mycompany.app.subtitle.SubtitleItem v0_4 = ((com.mycompany.app.subtitle.SubtitleItem) v7_2.get((v0_1 - 1)));
+                        if ((v0_4 != null) && (v0_4.a == ((long) p6.a.a))) {
+                            v0_4.b = p6.c;
+                            v7_2.add(new com.mycompany.app.subtitle.SubtitleItem(((long) p6.b.a), 0));
+                            return;
+                        }
+                    }
+                    v7_2.add(new com.mycompany.app.subtitle.SubtitleItem(((long) p6.a.a), p6.c));
+                }
+                v7_2.add(new com.mycompany.app.subtitle.SubtitleItem(((long) p6.b.a), 0));
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public static com.mycompany.app.subtitle.Caption b(String[] p6, String[] p7, float p8)
+    {
+        com.mycompany.app.subtitle.Caption v1_1 = new com.mycompany.app.subtitle.Caption();
+        int v2 = 0;
+        while (v2 < p7.length) {
+            String v3_1 = p7[v2].trim();
+            if (!v3_1.equalsIgnoreCase("Start")) {
+                if (!v3_1.equalsIgnoreCase("End")) {
+                    if (v3_1.equalsIgnoreCase("Text")) {
+                        v1_1.c = p6[v2].replaceAll("\\{.*?}", "").replace("\n", float v0_0).replace("\\N", "<br />");
+                    }
+                } else {
+                    v1_1.b = new com.mycompany.app.subtitle.Time(2, p6[v2].trim());
+                }
+            } else {
+                v1_1.a = new com.mycompany.app.subtitle.Time(2, p6[v2].trim());
+            }
+            v2++;
+        }
+        if (p8 != 1120403456) {
+            int v7_6 = v1_1.a;
+            float v8_1 = (p8 / 1120403456);
+            v7_6.a = ((int) (((float) v7_6.a) / v8_1));
+            int v6_2 = v1_1.b;
+            v6_2.a = ((int) (((float) v6_2.a) / v8_1));
+        }
+        return v1_1;
+    }
+
+    public static java.util.ArrayList c(java.io.InputStream p10, String p11, com.mycompany.app.subtitle.Subtitle$SubtitleListener p12)
+    {
+        if (p10 != null) {
+            try {
+                int v4_0 = new java.io.BufferedReader(new java.io.InputStreamReader(p10, p11));
+                Exception v10_2 = 0;
+            } catch (Exception v10_1) {
+                v10_1.printStackTrace();
+                v4_0 = 0;
+                v10_2 = 1;
+            }
+            if (v10_2 == null) {
+                Exception v10_4 = new java.util.ArrayList();
+                v10_4.add(new java.util.ArrayList());
+                Exception v11_6 = new java.util.ArrayList();
+                String v2_0 = v4_0.readLine();
+                float v5_1 = 1120403456;
+                while (v2_0 != null) {
+                    if (!p12.a()) {
+                        String v2_16 = v2_0.trim();
+                        if (!v2_16.startsWith("[")) {
+                            v2_0 = v4_0.readLine();
+                        } else {
+                            if (!v2_16.equalsIgnoreCase("[Script info]")) {
+                                if ((!v2_16.equalsIgnoreCase("[v4 Styles]")) && (!v2_16.equalsIgnoreCase("[v4 Styles+]"))) {
+                                    if (!v2_16.equalsIgnoreCase("[v4+ Styles]")) {
+                                        if (!v2_16.trim().equalsIgnoreCase("[Events]")) {
+                                            if (!v2_16.trim().equalsIgnoreCase("[Fonts]")) {
+                                                if (!v2_16.trim().equalsIgnoreCase("[Graphics]")) {
+                                                    v2_0 = v4_0.readLine().trim();
+                                                } else {
+                                                }
+                                            }
+                                            v2_0 = v4_0.readLine().trim();
+                                        } else {
+                                            String v2_2 = v4_0.readLine().trim();
+                                            if (!v2_2.startsWith("Format:")) {
+                                                while (!v2_2.startsWith("Format:")) {
+                                                    v2_2 = v4_0.readLine().trim();
+                                                }
+                                            }
+                                            String v2_25 = v2_2.split(":")[1].trim().split(",");
+                                            String v6_0 = v4_0.readLine().trim();
+                                            while (!v6_0.startsWith("[")) {
+                                                if (v6_0.startsWith("Dialogue:")) {
+                                                    String v6_5 = com.mycompany.app.subtitle.FormatASS.b(v6_0.split(":", 2)[1].trim().split(",", v2_25.length), v2_25, v5_1);
+                                                    if (v6_5 != null) {
+                                                        Integer v8_6 = v6_5.a.a;
+                                                        while (v11_6.contains(Integer.valueOf(v8_6))) {
+                                                            v8_6++;
+                                                        }
+                                                        v6_5.a.a = v8_6;
+                                                        v11_6.add(Integer.valueOf(v8_6));
+                                                        com.mycompany.app.subtitle.FormatASS.a(v6_5, v10_4);
+                                                    }
+                                                }
+                                                v6_0 = v4_0.readLine().trim();
+                                            }
+                                            v2_0 = v6_0;
+                                        }
+                                    } else {
+                                    }
+                                }
+                                String v2_4 = v4_0.readLine().trim();
+                                if (!v2_4.startsWith("Format:")) {
+                                    while (!v2_4.startsWith("Format:")) {
+                                        v2_4 = v4_0.readLine().trim();
+                                    }
+                                }
+                                v2_0 = v4_0.readLine().trim();
+                                while (!v2_0.startsWith("[")) {
+                                    v2_0 = v4_0.readLine().trim();
+                                }
+                            } else {
+                                v2_0 = v4_0.readLine().trim();
+                                while (!v2_0.startsWith("[")) {
+                                    if (!v2_0.startsWith("Script Type:")) {
+                                        if (v2_0.startsWith("Timer:")) {
+                                            v5_1 = Float.parseFloat(v2_0.split(":")[1].trim().replace(44, 46));
+                                        }
+                                    } else {
+                                    }
+                                    v2_0 = v4_0.readLine().trim();
+                                }
+                            }
+                        }
+                    } else {
+                        break;
+                    }
+                }
+                if (v4_0 != 0) {
+                    try {
+                        v4_0.close();
+                    } catch (Exception v11_5) {
+                        v11_5.printStackTrace();
+                    }
+                }
+                return v10_4;
+            } else {
+                if (v4_0 != 0) {
+                    try {
+                        v4_0.close();
+                    } catch (Exception v10_5) {
+                        v10_5.printStackTrace();
+                    }
+                }
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+}

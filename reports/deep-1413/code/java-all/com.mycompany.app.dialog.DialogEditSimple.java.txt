@@ -1,0 +1,77 @@
+package com.mycompany.app.dialog;
+public class DialogEditSimple extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int Z;
+    public android.content.Context S;
+    public com.mycompany.app.dialog.DialogPrintPage$PathChangeListener T;
+    public com.mycompany.app.view.MyLineText U;
+    public com.mycompany.app.view.MyEditText V;
+    public com.mycompany.app.view.MyButtonImage W;
+    public com.mycompany.app.view.MyLineText X;
+    public boolean Y;
+
+    public DialogEditSimple(com.mycompany.app.web.WebViewActivity p1, com.mycompany.app.dialog.DialogPrintPage$PathChangeListener p2)
+    {
+        super(p1);
+        super.S = super.getContext();
+        super.T = p2;
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_edit_simple, new com.mycompany.app.dialog.DialogEditSimple$1(super));
+        return;
+    }
+
+    public static void t(com.mycompany.app.dialog.DialogEditSimple p2)
+    {
+        int v0_0 = p2.V;
+        if (v0_0 != 0) {
+            int v0_5 = com.mycompany.app.main.MainUtil.N0(v0_0, 1);
+            if (!android.text.TextUtils.isEmpty(v0_5)) {
+                int v0_6 = com.mycompany.app.main.MainUtil.o6(v0_5);
+                if (android.webkit.URLUtil.isNetworkUrl(v0_6)) {
+                    com.mycompany.app.dialog.DialogPrintPage$PathChangeListener v2_1 = p2.T;
+                    if (v2_1 != null) {
+                        v2_1.a(v0_6);
+                    }
+                } else {
+                    com.mycompany.app.main.MainUtil.w6(p2.V);
+                    com.mycompany.app.main.MainUtil.x7(p2.S, com.mycompany.app.soulbrowser.R$string.invalid_url);
+                }
+            } else {
+                com.mycompany.app.main.MainUtil.w6(p2.V);
+                com.mycompany.app.main.MainUtil.x7(p2.S, com.mycompany.app.soulbrowser.R$string.input_url);
+            }
+        }
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.S != null) {
+            com.mycompany.app.view.MyLineText v0_4 = this.U;
+            if (v0_4 != null) {
+                v0_4.q();
+                this.U = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_5 = this.V;
+            if (v0_5 != null) {
+                v0_5.c();
+                this.V = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_1 = this.W;
+            if (v0_1 != null) {
+                v0_1.h();
+                this.W = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_2 = this.X;
+            if (v0_2 != null) {
+                v0_2.q();
+                this.X = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+}

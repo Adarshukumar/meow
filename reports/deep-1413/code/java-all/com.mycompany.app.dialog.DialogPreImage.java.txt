@@ -1,0 +1,177 @@
+package com.mycompany.app.dialog;
+public class DialogPreImage extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int o0;
+    public com.mycompany.app.main.MainActivity S;
+    public android.content.Context T;
+    public com.mycompany.app.dialog.DialogPreview$PreviewListener U;
+    public String V;
+    public String W;
+    public android.widget.RelativeLayout X;
+    public com.mycompany.app.view.MyDialogRelative Y;
+    public android.widget.FrameLayout Z;
+    public android.widget.ImageView a0;
+    public com.mycompany.app.view.MyCoverView b0;
+    public com.mycompany.app.view.MyFadeFrame c0;
+    public com.mycompany.app.view.MyButtonImage d0;
+    public com.mycompany.app.view.MyButtonImage e0;
+    public com.mycompany.app.view.MyButtonImage f0;
+    public com.mycompany.app.view.MyButtonImage g0;
+    public com.mycompany.app.view.MyButtonImage h0;
+    public com.mycompany.app.view.MyFadeFrame i0;
+    public com.mycompany.app.zoom.ZoomImageAttacher j0;
+    public com.bumptech.glide.RequestManager k0;
+    public boolean l0;
+    public final com.bumptech.glide.request.RequestListener m0;
+    public final com.bumptech.glide.request.RequestListener n0;
+
+    public DialogPreImage(com.mycompany.app.main.MainActivity p2, String p3, String p4, com.mycompany.app.dialog.DialogPreview$PreviewListener p5)
+    {
+        super(p2);
+        super.m0 = new com.mycompany.app.dialog.DialogPreImage$15(super);
+        super.n0 = new com.mycompany.app.dialog.DialogPreImage$17(super);
+        super.S = p2;
+        super.T = super.getContext();
+        super.V = p3;
+        super.W = p4;
+        super.U = p5;
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_preview, new com.mycompany.app.dialog.DialogPreImage$1(super));
+        return;
+    }
+
+    public static void t(com.mycompany.app.dialog.DialogPreImage p2)
+    {
+        if (p2.a0 != null) {
+            if (!android.text.TextUtils.isEmpty(p2.V)) {
+                com.mycompany.app.dialog.DialogPreImage$14 v0_11 = p2.c0;
+                if (v0_11 != null) {
+                    v0_11.e(0);
+                }
+                p2.b0.j();
+                if (!com.mycompany.app.compress.Compress.I(com.mycompany.app.main.MainUtil.Z3(p2.V, 0, 0))) {
+                    p2.k(new com.mycompany.app.dialog.DialogPreImage$14(p2));
+                } else {
+                    p2.k(new com.mycompany.app.dialog.DialogPreImage$16(p2));
+                }
+            } else {
+                p2.v();
+            }
+        }
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.T != null) {
+            if (this.k0 != null) {
+                this.k0 = 0;
+            }
+            com.mycompany.app.zoom.ZoomImageAttacher v0_12 = this.Y;
+            if (v0_12 != null) {
+                v0_12.c();
+                this.Y = 0;
+            }
+            com.mycompany.app.zoom.ZoomImageAttacher v0_1 = this.b0;
+            if (v0_1 != null) {
+                v0_1.g();
+                this.b0 = 0;
+            }
+            com.mycompany.app.zoom.ZoomImageAttacher v0_2 = this.c0;
+            if (v0_2 != null) {
+                v0_2.d();
+                this.c0 = 0;
+            }
+            com.mycompany.app.zoom.ZoomImageAttacher v0_4 = this.d0;
+            if (v0_4 != null) {
+                v0_4.h();
+                this.d0 = 0;
+            }
+            com.mycompany.app.zoom.ZoomImageAttacher v0_5 = this.e0;
+            if (v0_5 != null) {
+                v0_5.h();
+                this.e0 = 0;
+            }
+            com.mycompany.app.zoom.ZoomImageAttacher v0_6 = this.f0;
+            if (v0_6 != null) {
+                v0_6.h();
+                this.f0 = 0;
+            }
+            com.mycompany.app.zoom.ZoomImageAttacher v0_7 = this.g0;
+            if (v0_7 != null) {
+                v0_7.h();
+                this.g0 = 0;
+            }
+            com.mycompany.app.zoom.ZoomImageAttacher v0_8 = this.h0;
+            if (v0_8 != null) {
+                v0_8.h();
+                this.h0 = 0;
+            }
+            com.mycompany.app.zoom.ZoomImageAttacher v0_10 = this.i0;
+            if (v0_10 != null) {
+                v0_10.d();
+                this.i0 = 0;
+            }
+            com.mycompany.app.zoom.ZoomImageAttacher v0_11 = this.j0;
+            if (v0_11 != null) {
+                v0_11.r();
+                this.j0 = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.U = 0;
+            this.V = 0;
+            this.W = 0;
+            this.X = 0;
+            this.Z = 0;
+            this.a0 = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final boolean dispatchTouchEvent(android.view.MotionEvent p1)
+    {
+        return super.dispatchTouchEvent(p1);
+    }
+
+    public final void u(boolean p3)
+    {
+        if (this.Z != null) {
+            if (p3 != null) {
+                p3 = this.j();
+            }
+            android.view.ViewGroup$LayoutParams v0_2 = this.Z.getLayoutParams();
+            if (p3 == null) {
+                v0_2.height = ((int) com.mycompany.app.main.MainUtil.E(this.T, 1134559232));
+                com.mycompany.app.zoom.ZoomImageAttacher v3_3 = this.j0;
+                if (v3_3 != null) {
+                    v3_3.v();
+                }
+            } else {
+                v0_2.height = ((int) com.mycompany.app.main.MainUtil.E(this.T, 1133248512));
+                com.mycompany.app.zoom.ZoomImageAttacher v3_7 = this.j0;
+                if (v3_7 != null) {
+                    v3_7.v();
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void v()
+    {
+        android.widget.ImageView v0_0 = this.a0;
+        if (v0_0 != null) {
+            v0_0.setScaleType(android.widget.ImageView$ScaleType.CENTER_INSIDE);
+            this.a0.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_error_dark_web_48);
+            this.a0.setOnClickListener(new com.mycompany.app.dialog.DialogPreImage$19(this));
+            return;
+        } else {
+            return;
+        }
+    }
+}

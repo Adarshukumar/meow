@@ -1,0 +1,74 @@
+package com.mycompany.app.dialog;
+public class DialogSetHead extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int d0;
+    public android.content.Context S;
+    public final com.mycompany.app.dialog.DialogSetFull$DialogApplyListener T;
+    public android.widget.FrameLayout U;
+    public android.view.View V;
+    public com.mycompany.app.view.MyBarView W;
+    public com.mycompany.app.view.MyRecyclerView X;
+    public com.mycompany.app.view.MyLineText Y;
+    public com.mycompany.app.main.MainHeadAdapter Z;
+    public int a0;
+    public int b0;
+    public int c0;
+
+    public DialogSetHead(android.app.Activity p1, com.mycompany.app.dialog.DialogSetFull$DialogApplyListener p2)
+    {
+        super(p1);
+        super.S = super.getContext();
+        super.T = p2;
+        super.a0 = com.mycompany.app.pref.PrefWeb.J;
+        super.b0 = com.mycompany.app.pref.PrefWeb.K;
+        super.c0 = com.mycompany.app.pref.PrefWeb.L;
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_set_head, new com.mycompany.app.dialog.DialogSetHead$1(super));
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.S != null) {
+            com.mycompany.app.main.MainHeadAdapter v0_4 = this.W;
+            if (v0_4 != null) {
+                v0_4.c();
+                this.W = 0;
+            }
+            com.mycompany.app.main.MainHeadAdapter v0_5 = this.X;
+            if (v0_5 != null) {
+                v0_5.m0();
+                this.X = 0;
+            }
+            com.mycompany.app.main.MainHeadAdapter v0_1 = this.Y;
+            if (v0_1 != null) {
+                v0_1.q();
+                this.Y = 0;
+            }
+            com.mycompany.app.main.MainHeadAdapter v0_2 = this.Z;
+            if (v0_2 != null) {
+                v0_2.d = 0;
+                v0_2.e = 0;
+                this.Z = 0;
+            }
+            this.S = 0;
+            this.U = 0;
+            this.V = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void t()
+    {
+        if (this.W != null) {
+            this.V.setBackgroundColor(this.b0);
+            this.W.setBackgroundColor(this.b0);
+            this.W.h(this.S, 0, 0, 0, 0, 0, 1, 0, 2, this.c0);
+            return;
+        } else {
+            return;
+        }
+    }
+}

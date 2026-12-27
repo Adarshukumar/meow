@@ -1,0 +1,568 @@
+package com.mycompany.app.image;
+public class ImageViewWrapper {
+
+    public static com.mycompany.app.image.ImageViewWrapper D(android.content.Context p16, com.mycompany.app.image.ImageViewActivity p17, int p18, android.view.Window p19, android.content.Intent p20, com.mycompany.app.image.ImageViewActivity$SavedItem p21)
+    {
+        if (p18 != null) {
+            if (p18 != 1) {
+                if (p18 != 3) {
+                    if (p18 != 2) {
+                        return new com.mycompany.app.image.ImageViewWrapper();
+                    } else {
+                        com.mycompany.app.image.ImageViewWrapper v0_6 = new com.mycompany.app.image.ImageViewListHori();
+                        v0_6.f = 1;
+                        v0_6.a = p16;
+                        v0_6.b = p17;
+                        v0_6.c = p19;
+                        if (!com.mycompany.app.main.MainUtil.t5(p16)) {
+                            v0_6.d = com.mycompany.app.pref.PrefImage.q;
+                        } else {
+                            v0_6.d = (com.mycompany.app.pref.PrefImage.q ^ 1);
+                        }
+                        v0_6.M0();
+                        if (p21 == null) {
+                            if (p20 != 0) {
+                                com.mycompany.app.image.ImageViewActivity v2_63 = p20.getIntExtra("EXTRA_TYPE", 0);
+                                v0_6.p = v2_63;
+                                if (v2_63 != null) {
+                                    com.mycompany.app.image.ImageViewActivity v2_81 = p20.getIntExtra("EXTRA_INDEX", -1);
+                                    if (v2_81 != -1) {
+                                        com.mycompany.app.web.WebLoadWrap v1_116 = v0_6.p;
+                                        if (v1_116 != 1) {
+                                            if (v1_116 != 2) {
+                                                if (v1_116 != 3) {
+                                                    if (v1_116 == 12) {
+                                                        v0_6.o = p20.getStringExtra("EXTRA_NAME");
+                                                        v0_6.r = com.mycompany.app.data.DataUrl.b(v0_6.a).a();
+                                                        v0_6.s = v2_81;
+                                                        v0_6.t = p20.getIntExtra("EXTRA_PAGE", 0);
+                                                        v0_6.i = p20.getStringExtra("EXTRA_REFERER");
+                                                        v0_6.j = p20.getBooleanExtra("EXTRA_PRELOAD", 0);
+                                                        v0_6.k = p20.getIntExtra("EXTRA_LOAD_TYPE", 0);
+                                                    }
+                                                } else {
+                                                    com.mycompany.app.web.WebLoadWrap v1_213 = p20.getStringExtra("EXTRA_PATH");
+                                                    v0_6.q = v1_213;
+                                                    if (android.text.TextUtils.isEmpty(v1_213)) {
+                                                        com.mycompany.app.web.WebLoadWrap v1_226 = com.mycompany.app.data.DataCmp.m(v0_6.a).f(v2_81);
+                                                        if (v1_226 != null) {
+                                                            com.mycompany.app.view.MySizeFrame v3_46 = p20.getBooleanExtra("EXTRA_BOOK", 0);
+                                                            v0_6.n = v1_226.H;
+                                                            v0_6.o = v1_226.h;
+                                                            v0_6.q = v1_226.g;
+                                                            v0_6.r = v1_226.q;
+                                                            if ((v3_46 != null) || (com.mycompany.app.pref.PrefList.n)) {
+                                                                v0_6.s = v1_226.r;
+                                                                v0_6.t = v1_226.s;
+                                                            }
+                                                        }
+                                                    } else {
+                                                        v0_6.h = 1;
+                                                        v0_6.o = com.mycompany.app.main.MainUtil.Z0(v0_6.a, v0_6.q);
+                                                        if (com.mycompany.app.pref.PrefList.n) {
+                                                            com.mycompany.app.web.WebLoadWrap v1_15 = com.mycompany.app.db.DbCmp.a(v0_6.a, v0_6.q);
+                                                            if (v1_15 != null) {
+                                                                v0_6.r = v1_15.q;
+                                                                v0_6.s = v1_15.r;
+                                                                v0_6.t = v1_15.s;
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            } else {
+                                                com.mycompany.app.web.WebLoadWrap v1_17 = p20.getStringExtra("EXTRA_PATH");
+                                                v0_6.q = v1_17;
+                                                if (android.text.TextUtils.isEmpty(v1_17)) {
+                                                    com.mycompany.app.web.WebLoadWrap v1_21 = com.mycompany.app.data.DataPdf.m(v0_6.a).f(v2_81);
+                                                    if (v1_21 != null) {
+                                                        com.mycompany.app.view.MySizeFrame v3_2 = p20.getBooleanExtra("EXTRA_BOOK", 0);
+                                                        v0_6.n = v1_21.H;
+                                                        v0_6.o = v1_21.h;
+                                                        v0_6.q = v1_21.g;
+                                                        v0_6.r = v1_21.q;
+                                                        if ((v3_2 != null) || (com.mycompany.app.pref.PrefList.n)) {
+                                                            v0_6.s = v1_21.r;
+                                                            v0_6.t = v1_21.s;
+                                                        }
+                                                    }
+                                                } else {
+                                                    v0_6.h = 1;
+                                                    v0_6.o = com.mycompany.app.main.MainUtil.Z0(v0_6.a, v0_6.q);
+                                                    if (com.mycompany.app.pref.PrefList.n) {
+                                                        com.mycompany.app.web.WebLoadWrap v1_28 = com.mycompany.app.db.DbPdf.a(v0_6.a, v0_6.q);
+                                                        if (v1_28 != null) {
+                                                            v0_6.r = v1_28.q;
+                                                            v0_6.s = v1_28.r;
+                                                            v0_6.t = v1_28.s;
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        } else {
+                                            com.mycompany.app.web.WebLoadWrap v1_32 = com.mycompany.app.data.DataAlbum.m(v0_6.a).f(v2_81);
+                                            if (v1_32 != null) {
+                                                com.mycompany.app.view.MySizeFrame v3_3 = p20.getBooleanExtra("EXTRA_BOOK", 0);
+                                                v0_6.n = v1_32.H;
+                                                v0_6.o = v1_32.h;
+                                                v0_6.q = v1_32.g;
+                                                v0_6.r = v1_32.q;
+                                                if ((v3_3 != null) || (com.mycompany.app.pref.PrefList.n)) {
+                                                    v0_6.s = v1_32.r;
+                                                    v0_6.t = v1_32.s;
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        } else {
+                            v0_6.h = p21.a;
+                            v0_6.i = p21.b;
+                            com.mycompany.app.web.WebLoadWrap v1_36 = p21.c;
+                            v0_6.j = v1_36;
+                            com.mycompany.app.image.ImageViewActivity v2_36 = p21.e;
+                            v0_6.k = v2_36;
+                            v0_6.n = p21.m;
+                            v0_6.o = p21.i;
+                            v0_6.p = p21.f;
+                            v0_6.z = p21.g;
+                            v0_6.q = p21.h;
+                            v0_6.r = p21.j;
+                            v0_6.s = p21.k;
+                            v0_6.t = p21.l;
+                            v0_6.N = p21.n;
+                            v0_6.K = p21.o;
+                            if (v1_36 != null) {
+                                com.mycompany.app.web.WebLoadWrap v1_37 = v0_6.F;
+                                if (v1_37 != null) {
+                                    v1_37.q = p21.d;
+                                    v1_37.r = v2_36;
+                                }
+                            }
+                        }
+                        com.mycompany.app.web.WebLoadWrap v1_39 = new com.nostra13.universalimageloader.core.DisplayImageOptions$Builder();
+                        v1_39.h = 1;
+                        v1_39.i = 1;
+                        v1_39.m = 1;
+                        v1_39.q = new com.nostra13.universalimageloader.core.display.NoneBitmapDisplayer();
+                        v0_6.X = new com.nostra13.universalimageloader.core.DisplayImageOptions(v1_39);
+                        v0_6.E0 = new android.os.Handler(android.os.Looper.getMainLooper());
+                        com.mycompany.app.web.WebLoadWrap v1_42 = v0_6.b;
+                        if (v1_42 != null) {
+                            v1_42.L0 = new com.mycompany.app.image.ImageViewListHori$22(v0_6);
+                        }
+                        v0_6.Q0();
+                        if (android.os.Build$VERSION.SDK_INT < 30) {
+                            com.mycompany.app.image.ImageViewActivity v2_46;
+                            com.mycompany.app.web.WebLoadWrap v1_44 = v0_6.b;
+                            if (v1_44 != null) {
+                                v2_46 = v1_44.X();
+                            } else {
+                                v2_46 = 0;
+                            }
+                            if (v2_46 != null) {
+                                v2_46.setOnSystemUiVisibilityChangeListener(new com.mycompany.app.image.ImageViewListHori$1(v0_6));
+                            }
+                        }
+                        v0_6.v = new com.mycompany.app.image.ImageViewListHori$EventHandler(v0_6);
+                        v0_6.b.setContentView(com.mycompany.app.soulbrowser.R$layout.image_view_list_hori);
+                        v0_6.D = ((com.mycompany.app.view.MySizeFrame) v0_6.b.findViewById(com.mycompany.app.soulbrowser.R$id.main_layout));
+                        v0_6.E = ((com.mycompany.app.image.ImageListHori) v0_6.b.findViewById(com.mycompany.app.soulbrowser.R$id.main_view));
+                        v0_6.I = ((android.widget.ImageView) v0_6.b.findViewById(com.mycompany.app.soulbrowser.R$id.image_view));
+                        v0_6.L = ((com.mycompany.app.view.MyButtonImage) v0_6.b.findViewById(com.mycompany.app.soulbrowser.R$id.gif_icon));
+                        v0_6.O = ((com.mycompany.app.view.MyCoverView) v0_6.b.findViewById(com.mycompany.app.soulbrowser.R$id.load_view));
+                        v0_6.P = ((com.mycompany.app.image.ImageCoverView) v0_6.b.findViewById(com.mycompany.app.soulbrowser.R$id.cover_view));
+                        v0_6.Q = ((com.mycompany.app.image.ImageViewControl) v0_6.b.findViewById(com.mycompany.app.soulbrowser.R$id.control_view));
+                        v0_6.T = ((com.mycompany.app.view.MyFadeRelative) v0_6.b.findViewById(com.mycompany.app.soulbrowser.R$id.noti_view));
+                        v0_6.U = v0_6.b.findViewById(com.mycompany.app.soulbrowser.R$id.noti_image);
+                        v0_6.V = ((android.widget.TextView) v0_6.b.findViewById(com.mycompany.app.soulbrowser.R$id.noti_type));
+                        v0_6.W = ((android.widget.TextView) v0_6.b.findViewById(com.mycompany.app.soulbrowser.R$id.noti_direction));
+                        if (v0_6.k != 0) {
+                            com.mycompany.app.web.WebLoadWrap v1_85 = v0_6.a;
+                            if (v1_85 != null) {
+                                com.mycompany.app.web.WebLoadWrap v1_87 = com.mycompany.app.data.DataUrl.b(v1_85).b;
+                                if ((v1_87 != null) && (!v1_87.isEmpty())) {
+                                    com.mycompany.app.image.ImageViewActivity v2_60 = v1_87.size();
+                                    com.mycompany.app.view.MySizeFrame v3_16 = -1;
+                                    String v4_2 = 0;
+                                    int v5_2 = 0;
+                                    while (v5_2 < v2_60) {
+                                        if (v5_2 != v0_6.s) {
+                                            String v6_8 = ((String) v1_87.get(v5_2));
+                                            if ((android.webkit.URLUtil.isNetworkUrl(v6_8)) && ((v3_16 == -1) || (Math.abs((v0_6.s - v5_2)) < Math.abs((v0_6.s - v3_16))))) {
+                                                v3_16 = v5_2;
+                                                v4_2 = v6_8;
+                                            }
+                                        }
+                                        v5_2++;
+                                    }
+                                    int v5_3 = -1;
+                                    String v6_5 = 0;
+                                    int v7_1 = 0;
+                                    while (v7_1 < v2_60) {
+                                        if ((v7_1 != v0_6.s) && (v7_1 != v3_16)) {
+                                            String v8_3 = ((String) v1_87.get(v7_1));
+                                            if ((android.webkit.URLUtil.isNetworkUrl(v8_3)) && ((v5_3 == -1) || (Math.abs((v0_6.s - v7_1)) < Math.abs((v0_6.s - v5_3))))) {
+                                                v5_3 = v7_1;
+                                                v6_5 = v8_3;
+                                            }
+                                        }
+                                        v7_1++;
+                                    }
+                                    if (!android.text.TextUtils.isEmpty(v4_2)) {
+                                        v0_6.l = com.mycompany.app.web.WebLoadWrap.a(v0_6.k, v0_6.b, v0_6.D, v4_2, 1, new com.mycompany.app.image.ImageViewListHori$19(v0_6));
+                                    }
+                                    if (!android.text.TextUtils.isEmpty(v6_5)) {
+                                        v0_6.m = com.mycompany.app.web.WebLoadWrap.a(v0_6.k, v0_6.b, v0_6.D, v6_5, 0, new com.mycompany.app.image.ImageViewListHori$20(v0_6));
+                                    }
+                                }
+                            }
+                        }
+                        v0_6.D.setBackgroundColor(com.mycompany.app.pref.PrefImage.z);
+                        v0_6.D.setListener(new com.mycompany.app.image.ImageViewListHori$2(v0_6));
+                        com.mycompany.app.web.WebLoadWrap v1_100 = new com.mycompany.app.zoom.ZoomImageAttacher(v0_6.I, v0_6);
+                        v0_6.d0 = v1_100;
+                        v1_100.c = v0_6.D;
+                        v0_6.E.setLayoutManager(new com.mycompany.app.view.MyManagerLinear(0));
+                        v0_6.E.setPageMargin(com.mycompany.app.main.MainUtil.K1(v0_6.b));
+                        v0_6.E.setAttacher(v0_6.d0);
+                        v0_6.E.setListener(new com.mycompany.app.image.ImageViewListHori$3(v0_6));
+                        v0_6.L.setOnClickListener(new com.mycompany.app.image.ImageViewListHori$4(v0_6));
+                        if (v0_6.N) {
+                            v0_6.N = 0;
+                            v0_6.U0(0);
+                        }
+                        v0_6.Q.p(v0_6.b, v0_6.c, v0_6.d, v0_6);
+                        v0_6.Q.setIconType(v0_6.p);
+                        com.mycompany.app.web.WebLoadWrap v1_111 = v0_6.p;
+                        if ((v1_111 != 1) && ((v1_111 != 2) && ((v1_111 != 3) && (v1_111 != 12)))) {
+                            com.mycompany.app.main.MainUtil.x7(v0_6.a, com.mycompany.app.soulbrowser.R$string.invalid_path);
+                            v0_6.a0();
+                        } else {
+                            com.mycompany.app.web.WebLoadWrap v1_114;
+                            if (v0_6.K != 1) {
+                                v1_114 = 0;
+                                v0_6.V0(0);
+                            } else {
+                                v0_6.T0();
+                                v1_114 = 0;
+                            }
+                            v0_6.Z(v1_114);
+                        }
+                        com.mycompany.app.main.MainUtil.V6(v0_6.a, 0);
+                        com.mycompany.app.main.MainUtil.M6(v0_6.a);
+                        return v0_6;
+                    }
+                } else {
+                    com.mycompany.app.image.ImageViewWrapper v0_8 = new com.mycompany.app.image.ImageViewListVert();
+                    v0_8.f = 1;
+                    v0_8.a = p16;
+                    v0_8.b = p17;
+                    v0_8.c = p19;
+                    if (!com.mycompany.app.main.MainUtil.t5(p16)) {
+                        v0_8.d = com.mycompany.app.pref.PrefImage.q;
+                    } else {
+                        v0_8.d = (com.mycompany.app.pref.PrefImage.q ^ 1);
+                    }
+                    v0_8.M0();
+                    if (p21 == null) {
+                        if (p20 != 0) {
+                            com.mycompany.app.image.ImageViewActivity v2_88 = p20.getIntExtra("EXTRA_TYPE", 0);
+                            v0_8.p = v2_88;
+                            if (v2_88 != null) {
+                                com.mycompany.app.image.ImageViewActivity v2_89 = p20.getIntExtra("EXTRA_INDEX", -1);
+                                if (v2_89 != -1) {
+                                    com.mycompany.app.web.WebLoadWrap v1_124 = v0_8.p;
+                                    if (v1_124 != 1) {
+                                        if (v1_124 != 2) {
+                                            if (v1_124 != 3) {
+                                                if (v1_124 == 12) {
+                                                    v0_8.o = p20.getStringExtra("EXTRA_NAME");
+                                                    v0_8.r = com.mycompany.app.data.DataUrl.b(v0_8.a).a();
+                                                    v0_8.s = v2_89;
+                                                    v0_8.t = p20.getIntExtra("EXTRA_PAGE", 0);
+                                                    v0_8.i = p20.getStringExtra("EXTRA_REFERER");
+                                                    v0_8.j = p20.getBooleanExtra("EXTRA_PRELOAD", 0);
+                                                    v0_8.k = p20.getIntExtra("EXTRA_LOAD_TYPE", 0);
+                                                }
+                                            } else {
+                                                com.mycompany.app.web.WebLoadWrap v1_130 = p20.getStringExtra("EXTRA_PATH");
+                                                v0_8.q = v1_130;
+                                                if (android.text.TextUtils.isEmpty(v1_130)) {
+                                                    com.mycompany.app.web.WebLoadWrap v1_134 = com.mycompany.app.data.DataCmp.m(v0_8.a).f(v2_89);
+                                                    if (v1_134 != null) {
+                                                        com.mycompany.app.view.MySizeFrame v3_29 = p20.getBooleanExtra("EXTRA_BOOK", 0);
+                                                        v0_8.n = v1_134.H;
+                                                        v0_8.o = v1_134.h;
+                                                        v0_8.q = v1_134.g;
+                                                        v0_8.r = v1_134.q;
+                                                        if ((v3_29 != null) || (com.mycompany.app.pref.PrefList.n)) {
+                                                            v0_8.s = v1_134.r;
+                                                            v0_8.t = v1_134.s;
+                                                        }
+                                                    }
+                                                } else {
+                                                    v0_8.h = 1;
+                                                    v0_8.o = com.mycompany.app.main.MainUtil.Z0(v0_8.a, v0_8.q);
+                                                    if (com.mycompany.app.pref.PrefList.n) {
+                                                        com.mycompany.app.web.WebLoadWrap v1_142 = com.mycompany.app.db.DbCmp.a(v0_8.a, v0_8.q);
+                                                        if (v1_142 != null) {
+                                                            v0_8.r = v1_142.q;
+                                                            v0_8.s = v1_142.r;
+                                                            v0_8.t = v1_142.s;
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        } else {
+                                            com.mycompany.app.web.WebLoadWrap v1_144 = p20.getStringExtra("EXTRA_PATH");
+                                            v0_8.q = v1_144;
+                                            if (android.text.TextUtils.isEmpty(v1_144)) {
+                                                com.mycompany.app.web.WebLoadWrap v1_149 = com.mycompany.app.data.DataPdf.m(v0_8.a).f(v2_89);
+                                                if (v1_149 != null) {
+                                                    com.mycompany.app.view.MySizeFrame v3_30 = p20.getBooleanExtra("EXTRA_BOOK", 0);
+                                                    v0_8.n = v1_149.H;
+                                                    v0_8.o = v1_149.h;
+                                                    v0_8.q = v1_149.g;
+                                                    v0_8.r = v1_149.q;
+                                                    if ((v3_30 != null) || (com.mycompany.app.pref.PrefList.n)) {
+                                                        v0_8.s = v1_149.r;
+                                                        v0_8.t = v1_149.s;
+                                                    }
+                                                }
+                                            } else {
+                                                v0_8.h = 1;
+                                                v0_8.o = com.mycompany.app.main.MainUtil.Z0(v0_8.a, v0_8.q);
+                                                if (com.mycompany.app.pref.PrefList.n) {
+                                                    com.mycompany.app.web.WebLoadWrap v1_157 = com.mycompany.app.db.DbPdf.a(v0_8.a, v0_8.q);
+                                                    if (v1_157 != null) {
+                                                        v0_8.r = v1_157.q;
+                                                        v0_8.s = v1_157.r;
+                                                        v0_8.t = v1_157.s;
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    } else {
+                                        com.mycompany.app.web.WebLoadWrap v1_162 = com.mycompany.app.data.DataAlbum.m(v0_8.a).f(v2_89);
+                                        if (v1_162 != null) {
+                                            com.mycompany.app.view.MySizeFrame v3_31 = p20.getBooleanExtra("EXTRA_BOOK", 0);
+                                            v0_8.n = v1_162.H;
+                                            v0_8.o = v1_162.h;
+                                            v0_8.q = v1_162.g;
+                                            v0_8.r = v1_162.q;
+                                            if ((v3_31 != null) || (com.mycompany.app.pref.PrefList.n)) {
+                                                v0_8.s = v1_162.r;
+                                                v0_8.t = v1_162.s;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    } else {
+                        v0_8.h = p21.a;
+                        v0_8.i = p21.b;
+                        com.mycompany.app.web.WebLoadWrap v1_167 = p21.c;
+                        v0_8.j = v1_167;
+                        com.mycompany.app.image.ImageViewActivity v2_123 = p21.e;
+                        v0_8.k = v2_123;
+                        v0_8.n = p21.m;
+                        v0_8.o = p21.i;
+                        v0_8.p = p21.f;
+                        v0_8.z = p21.g;
+                        v0_8.q = p21.h;
+                        v0_8.r = p21.j;
+                        v0_8.s = p21.k;
+                        v0_8.t = p21.l;
+                        v0_8.N = p21.n;
+                        v0_8.K = p21.o;
+                        if (v1_167 != null) {
+                            com.mycompany.app.web.WebLoadWrap v1_168 = v0_8.F;
+                            if (v1_168 != null) {
+                                v1_168.q = p21.d;
+                                v1_168.r = v2_123;
+                            }
+                        }
+                    }
+                    com.mycompany.app.web.WebLoadWrap v1_170 = new com.nostra13.universalimageloader.core.DisplayImageOptions$Builder();
+                    v1_170.h = 1;
+                    v1_170.i = 1;
+                    v1_170.m = 1;
+                    v1_170.q = new com.nostra13.universalimageloader.core.display.NoneBitmapDisplayer();
+                    v0_8.X = new com.nostra13.universalimageloader.core.DisplayImageOptions(v1_170);
+                    v0_8.D0 = new android.os.Handler(android.os.Looper.getMainLooper());
+                    com.mycompany.app.web.WebLoadWrap v1_173 = v0_8.b;
+                    if (v1_173 != null) {
+                        v1_173.L0 = new com.mycompany.app.image.ImageViewListVert$22(v0_8);
+                    }
+                    v0_8.Q0();
+                    if (android.os.Build$VERSION.SDK_INT < 30) {
+                        com.mycompany.app.web.WebLoadWrap v1_176;
+                        com.mycompany.app.web.WebLoadWrap v1_175 = v0_8.b;
+                        if (v1_175 != null) {
+                            v1_176 = v1_175.X();
+                        } else {
+                            v1_176 = 0;
+                        }
+                        if (v1_176 != null) {
+                            v1_176.setOnSystemUiVisibilityChangeListener(new com.mycompany.app.image.ImageViewListVert$1(v0_8));
+                        }
+                    }
+                    v0_8.v = new com.mycompany.app.image.ImageViewListVert$EventHandler(v0_8);
+                    v0_8.b.setContentView(com.mycompany.app.soulbrowser.R$layout.image_view_list_vert);
+                    v0_8.D = ((com.mycompany.app.view.MySizeFrame) v0_8.b.findViewById(com.mycompany.app.soulbrowser.R$id.main_layout));
+                    v0_8.E = ((com.mycompany.app.image.ImageListVert) v0_8.b.findViewById(com.mycompany.app.soulbrowser.R$id.main_view));
+                    v0_8.I = ((android.widget.ImageView) v0_8.b.findViewById(com.mycompany.app.soulbrowser.R$id.image_view));
+                    v0_8.L = ((com.mycompany.app.view.MyButtonImage) v0_8.b.findViewById(com.mycompany.app.soulbrowser.R$id.gif_icon));
+                    v0_8.O = ((com.mycompany.app.view.MyCoverView) v0_8.b.findViewById(com.mycompany.app.soulbrowser.R$id.load_view));
+                    v0_8.P = ((com.mycompany.app.image.ImageCoverView) v0_8.b.findViewById(com.mycompany.app.soulbrowser.R$id.cover_view));
+                    v0_8.Q = ((com.mycompany.app.image.ImageViewControl) v0_8.b.findViewById(com.mycompany.app.soulbrowser.R$id.control_view));
+                    v0_8.T = ((com.mycompany.app.view.MyFadeRelative) v0_8.b.findViewById(com.mycompany.app.soulbrowser.R$id.noti_view));
+                    v0_8.U = v0_8.b.findViewById(com.mycompany.app.soulbrowser.R$id.noti_image);
+                    v0_8.V = ((android.widget.TextView) v0_8.b.findViewById(com.mycompany.app.soulbrowser.R$id.noti_type));
+                    v0_8.W = ((android.widget.TextView) v0_8.b.findViewById(com.mycompany.app.soulbrowser.R$id.noti_direction));
+                    if (v0_8.k != 0) {
+                        com.mycompany.app.web.WebLoadWrap v1_214 = v0_8.a;
+                        if (v1_214 != null) {
+                            com.mycompany.app.web.WebLoadWrap v1_216 = com.mycompany.app.data.DataUrl.b(v1_214).b;
+                            if ((v1_216 != null) && (!v1_216.isEmpty())) {
+                                com.mycompany.app.image.ImageViewActivity v2_152 = v1_216.size();
+                                com.mycompany.app.view.MySizeFrame v3_43 = 0;
+                                String v4_7 = 0;
+                                int v5_8 = -1;
+                                while (v4_7 < v2_152) {
+                                    if (v4_7 != v0_8.s) {
+                                        String v6_17 = ((String) v1_216.get(v4_7));
+                                        if ((android.webkit.URLUtil.isNetworkUrl(v6_17)) && ((v5_8 == -1) || (Math.abs((v0_8.s - v4_7)) < Math.abs((v0_8.s - v5_8))))) {
+                                            v5_8 = v4_7;
+                                            v3_43 = v6_17;
+                                        }
+                                    }
+                                    v4_7++;
+                                }
+                                String v4_8 = 0;
+                                String v6_11 = 0;
+                                int v7_8 = -1;
+                                while (v6_11 < v2_152) {
+                                    if ((v6_11 != v0_8.s) && (v6_11 != v5_8)) {
+                                        String v8_9 = ((String) v1_216.get(v6_11));
+                                        if ((android.webkit.URLUtil.isNetworkUrl(v8_9)) && ((v7_8 == -1) || (Math.abs((v0_8.s - v6_11)) < Math.abs((v0_8.s - v7_8))))) {
+                                            v7_8 = v6_11;
+                                            v4_8 = v8_9;
+                                        }
+                                    }
+                                    v6_11++;
+                                }
+                                if (!android.text.TextUtils.isEmpty(v3_43)) {
+                                    v0_8.l = com.mycompany.app.web.WebLoadWrap.a(v0_8.k, v0_8.b, v0_8.D, v3_43, 1, new com.mycompany.app.image.ImageViewListVert$19(v0_8));
+                                }
+                                if (!android.text.TextUtils.isEmpty(v4_8)) {
+                                    v0_8.m = com.mycompany.app.web.WebLoadWrap.a(v0_8.k, v0_8.b, v0_8.D, v4_8, 0, new com.mycompany.app.image.ImageViewListVert$20(v0_8));
+                                }
+                            }
+                        }
+                    }
+                    v0_8.D.setBackgroundColor(com.mycompany.app.pref.PrefImage.z);
+                    v0_8.D.setListener(new com.mycompany.app.image.ImageViewListVert$2(v0_8));
+                    com.mycompany.app.web.WebLoadWrap v1_230 = new com.mycompany.app.zoom.ZoomImageAttacher(v0_8.I, v0_8);
+                    v0_8.d0 = v1_230;
+                    v1_230.c = v0_8.D;
+                    v0_8.E.setLayoutManager(new com.mycompany.app.view.MyManagerLinear(1));
+                    v0_8.E.setPageMargin(com.mycompany.app.main.MainUtil.K1(v0_8.b));
+                    v0_8.E.setAttacher(v0_8.d0);
+                    v0_8.E.setListener(new com.mycompany.app.image.ImageViewListVert$3(v0_8));
+                    v0_8.L.setOnClickListener(new com.mycompany.app.image.ImageViewListVert$4(v0_8));
+                    if (v0_8.N) {
+                        v0_8.N = 0;
+                        v0_8.U0(0);
+                    }
+                    v0_8.P.setVertical(1);
+                    v0_8.Q.p(v0_8.b, v0_8.c, v0_8.d, v0_8);
+                    v0_8.Q.setIconType(v0_8.p);
+                    com.mycompany.app.web.WebLoadWrap v1_1 = v0_8.p;
+                    if ((v1_1 != 1) && ((v1_1 != 2) && ((v1_1 != 3) && (v1_1 != 12)))) {
+                        com.mycompany.app.main.MainUtil.x7(v0_8.a, com.mycompany.app.soulbrowser.R$string.invalid_path);
+                        v0_8.a0();
+                    } else {
+                        com.mycompany.app.web.WebLoadWrap v1_4;
+                        if (v0_8.K != 1) {
+                            v1_4 = 0;
+                            v0_8.V0(0);
+                        } else {
+                            v0_8.T0();
+                            v1_4 = 0;
+                        }
+                        v0_8.Z(v1_4);
+                    }
+                    com.mycompany.app.main.MainUtil.V6(v0_8.a, 0);
+                    com.mycompany.app.main.MainUtil.M6(v0_8.a);
+                    return v0_8;
+                }
+            } else {
+                String v6_0 = new com.mycompany.app.image.ImageViewPageScroll;
+                v6_0(p16, p17, p19, p20, p21);
+                return v6_0;
+            }
+        } else {
+            String v6_1 = new com.mycompany.app.image.ImageViewPageEffect;
+            v6_1(p16, p17, p19, p20, p21);
+            return v6_1;
+        }
+    }
+
+    public boolean A(android.view.MotionEvent p1)
+    {
+        return 0;
+    }
+
+    public int B()
+    {
+        return -1;
+    }
+
+    public int C()
+    {
+        return -1;
+    }
+
+    public void E(int p1, int p2, android.content.Intent p3)
+    {
+        return;
+    }
+
+    public boolean F()
+    {
+        return 0;
+    }
+
+    public void G(android.content.res.Configuration p1)
+    {
+        return;
+    }
+
+    public void H()
+    {
+        return;
+    }
+
+    public boolean I(int p1)
+    {
+        return 0;
+    }
+
+    public void J(boolean p1)
+    {
+        return;
+    }
+
+    public void K()
+    {
+        return;
+    }
+
+    public void L()
+    {
+        return;
+    }
+}

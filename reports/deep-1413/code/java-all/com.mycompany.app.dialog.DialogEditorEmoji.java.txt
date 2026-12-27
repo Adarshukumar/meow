@@ -1,0 +1,44 @@
+package com.mycompany.app.dialog;
+public class DialogEditorEmoji extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int Z;
+    public final int S;
+    public android.app.Activity T;
+    public android.content.Context U;
+    public com.mycompany.app.dialog.DialogEditorText$EditorSetListener V;
+    public com.mycompany.app.view.MyRecyclerView W;
+    public int X;
+    public int Y;
+
+    public DialogEditorEmoji(com.mycompany.app.editor.EditorActivity p2, com.mycompany.app.dialog.DialogEditorText$EditorSetListener p3)
+    {
+        super(p2);
+        super.x = 0;
+        super.D = 1;
+        super.T = p2;
+        int v2_4 = super.getContext();
+        super.U = v2_4;
+        super.V = p3;
+        super.S = ((int) com.mycompany.app.main.MainUtil.E(v2_4, 1094713344));
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_editor_emoji, new com.mycompany.app.dialog.DialogEditorEmoji$1(super));
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.U != null) {
+            com.mycompany.app.view.MyRecyclerView v0_2 = this.W;
+            if (v0_2 != null) {
+                v0_2.m0();
+                this.W = 0;
+            }
+            this.T = 0;
+            this.U = 0;
+            this.V = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+}

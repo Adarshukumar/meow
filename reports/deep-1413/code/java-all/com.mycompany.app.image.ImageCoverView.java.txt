@@ -1,0 +1,224 @@
+package com.mycompany.app.image;
+public class ImageCoverView extends android.view.View {
+    public boolean c;
+    public int j;
+    public android.graphics.Bitmap k;
+    public android.graphics.drawable.Drawable l;
+    public int m;
+    public int n;
+    public android.graphics.Paint o;
+    public android.animation.ValueAnimator p;
+    public float q;
+
+    public ImageCoverView(android.content.Context p1, android.util.AttributeSet p2)
+    {
+        super(p1, p2);
+        return;
+    }
+
+    public final void a(int p10, android.view.View p11, boolean p12)
+    {
+        if (this.p == null) {
+            this.j = p10;
+            this.k = 0;
+            this.l = 0;
+            this.o = 0;
+            this.q = 0;
+            if (p10 != null) {
+                if (p10 != 2) {
+                    com.mycompany.app.image.ImageCoverView$2 v11_2;
+                    com.mycompany.app.image.ImageCoverView$3 v10_1 = this.getContext();
+                    if (this.j != 3) {
+                        v11_2 = com.mycompany.app.soulbrowser.R$drawable.outline_page_loading;
+                    } else {
+                        v11_2 = com.mycompany.app.view.MyImageView.getErrorIcon();
+                    }
+                    com.mycompany.app.image.ImageCoverView$3 v10_2 = com.mycompany.app.main.MainUtil.R(v10_1, v11_2);
+                    this.l = v10_2;
+                    if (v10_2 != null) {
+                        this.m = v10_2.getIntrinsicWidth();
+                        this.n = this.l.getIntrinsicHeight();
+                        com.mycompany.app.image.ImageCoverView$3 v10_7 = new android.graphics.Paint();
+                        this.o = v10_7;
+                        v10_7.setAntiAlias(1);
+                        this.o.setStyle(android.graphics.Paint$Style.FILL);
+                        this.o.setColor(com.mycompany.app.pref.PrefImage.z);
+                    } else {
+                        this.setVisibility(8);
+                        return;
+                    }
+                } else {
+                    com.mycompany.app.image.ImageCoverView$3 v10_10 = com.mycompany.app.main.MainUtil.N3(p11, com.mycompany.app.pref.PrefImage.z, 1056964608, 0, android.graphics.Bitmap$Config.RGB_565);
+                    this.k = v10_10;
+                    if (com.mycompany.app.main.MainUtil.I5(v10_10)) {
+                        com.mycompany.app.image.ImageCoverView$3 v10_13 = new android.graphics.Paint();
+                        this.o = v10_13;
+                        v10_13.setAntiAlias(1);
+                    } else {
+                        this.setVisibility(8);
+                        return;
+                    }
+                }
+                if (!p12) {
+                    com.mycompany.app.image.ImageCoverView$3 v10_14 = new float[2];
+                    v10_14 = {0, 1065353216};
+                    this.p = android.animation.ValueAnimator.ofFloat(v10_14);
+                } else {
+                    com.mycompany.app.image.ImageCoverView$3 v10_16 = new float[2];
+                    v10_16 = {0, -1082130432};
+                    this.p = android.animation.ValueAnimator.ofFloat(v10_16);
+                }
+                this.p.setDuration(400);
+                this.p.addUpdateListener(new com.mycompany.app.image.ImageCoverView$1(this));
+                this.p.addListener(new com.mycompany.app.image.ImageCoverView$2(this));
+                super.setVisibility(0);
+                this.post(new com.mycompany.app.image.ImageCoverView$3(this));
+                return;
+            } else {
+                this.setVisibility(8);
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void b()
+    {
+        if (this.p == null) {
+            this.setVisibility(8);
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final boolean c()
+    {
+        int v0_1;
+        if (this.p == null) {
+            v0_1 = 0;
+        } else {
+            v0_1 = 1;
+        }
+        return v0_1;
+    }
+
+    public final void d(android.view.View p7, int p8)
+    {
+        if (this.p == null) {
+            if (p8 == 2) {
+                this.j = p8;
+                this.l = 0;
+                this.o = 0;
+                this.q = 0;
+                int v7_1 = com.mycompany.app.main.MainUtil.N3(p7, com.mycompany.app.pref.PrefImage.z, 1056964608, 0, android.graphics.Bitmap$Config.RGB_565);
+                this.k = v7_1;
+                if (com.mycompany.app.main.MainUtil.I5(v7_1)) {
+                    int v7_4 = new android.graphics.Paint();
+                    this.o = v7_4;
+                    v7_4.setAntiAlias(1);
+                    super.setVisibility(0);
+                    return;
+                } else {
+                    this.setVisibility(8);
+                    return;
+                }
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void onDetachedFromWindow()
+    {
+        android.animation.ValueAnimator v0 = this.p;
+        this.p = 0;
+        if (v0 != null) {
+            v0.cancel();
+        }
+        super.onDetachedFromWindow();
+        return;
+    }
+
+    public final void onDraw(android.graphics.Canvas p9)
+    {
+        if (this.o != null) {
+            if (this.j != 2) {
+                if (this.l != null) {
+                    float v7;
+                    android.graphics.drawable.Drawable v0_16 = this.getWidth();
+                    int v2_1 = this.getHeight();
+                    if (!this.c) {
+                        int v3_2 = ((float) v0_16);
+                        v7 = (v3_2 * this.q);
+                        if (v7 >= 0) {
+                            p9.drawRect(v7, 0, v3_2, ((float) v2_1), this.o);
+                        } else {
+                            p9.drawRect(0, 0, (v3_2 + v7), ((float) v2_1), this.o);
+                        }
+                    } else {
+                        int v4_2 = ((float) v2_1);
+                        v7 = (v4_2 * this.q);
+                        if (v7 >= 0) {
+                            p9.drawRect(0, v7, ((float) v0_16), v4_2, this.o);
+                        } else {
+                            p9.drawRect(0, 0, ((float) v0_16), (v4_2 + v7), this.o);
+                        }
+                    }
+                    android.graphics.drawable.Drawable v0_8 = this.l;
+                    if (v0_8 != null) {
+                        int v1_8 = ((this.getWidth() - this.m) / 2);
+                        int v2_10 = ((this.getHeight() - this.n) / 2);
+                        if (!this.c) {
+                            v1_8 += Math.round(v7);
+                        } else {
+                            v2_10 += Math.round(v7);
+                        }
+                        v0_8.setBounds(v1_8, v2_10, (this.m + v1_8), (this.n + v2_10));
+                    }
+                    this.l.draw(p9);
+                    return;
+                } else {
+                    return;
+                }
+            } else {
+                if (com.mycompany.app.main.MainUtil.I5(this.k)) {
+                    p9.scale(1073741824, 1073741824);
+                    if (!this.c) {
+                        p9.drawBitmap(this.k, (((float) this.getWidth()) * this.q), 0, this.o);
+                    } else {
+                        p9.drawBitmap(this.k, 0, (((float) this.getHeight()) * this.q), this.o);
+                    }
+                }
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public void setVertical(boolean p1)
+    {
+        this.c = p1;
+        return;
+    }
+
+    public void setVisibility(int p2)
+    {
+        super.setVisibility(p2);
+        int v2_1 = this.p;
+        this.p = 0;
+        if (v2_1 != 0) {
+            v2_1.cancel();
+        }
+        this.j = 0;
+        this.k = 0;
+        this.l = 0;
+        this.o = 0;
+        this.q = 0;
+        return;
+    }
+}

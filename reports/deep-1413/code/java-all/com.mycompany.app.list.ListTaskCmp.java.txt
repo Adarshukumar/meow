@@ -1,0 +1,237 @@
+package com.mycompany.app.list;
+public class ListTaskCmp extends com.mycompany.app.list.ListTask {
+    public static boolean l;
+    public final android.content.Context a;
+    public final boolean b;
+    public final com.mycompany.app.list.ListTask$ListTaskListener c;
+    public com.mycompany.app.list.ListTaskCmp$ListTask d;
+    public com.mycompany.app.list.ListScan e;
+    public boolean f;
+    public boolean g;
+    public boolean h;
+    public com.mycompany.app.list.ListTaskCmp$SaveTask i;
+    public boolean j;
+    public String k;
+
+    public ListTaskCmp(android.content.Context p1, boolean p2, com.mycompany.app.list.ListTask$ListTaskListener p3)
+    {
+        this.a = p1;
+        this.b = p2;
+        this.c = p3;
+        return;
+    }
+
+    public static void p(com.mycompany.app.list.ListTaskCmp p1, java.util.List p2, String p3, int p4, int p5, int p6)
+    {
+        if (p2 != null) {
+            com.mycompany.app.main.MainItem$GroupItem v1_1 = new com.mycompany.app.main.MainItem$GroupItem();
+            v1_1.d = p2.size();
+            int v0_0 = 0;
+            v1_1.a = 0;
+            v1_1.b = p3;
+            v1_1.c = p4;
+            v1_1.e = (p6 - p4);
+            v1_1.f = p5;
+            if (p5 == p4) {
+                v0_0 = 1;
+            }
+            v1_1.g = v0_0;
+            p2.add(v1_1);
+        }
+        return;
+    }
+
+    public static com.mycompany.app.main.MainItem$ChildItem r(com.mycompany.app.main.MainUri$UriItem p4)
+    {
+        if (p4 != null) {
+            com.mycompany.app.main.MainItem$ChildItem v0_1 = new com.mycompany.app.main.MainItem$ChildItem();
+            v0_1.e = p4.c;
+            v0_1.f = p4.d;
+            v0_1.g = p4.e;
+            String v1_3 = p4.f;
+            v0_1.h = v1_3;
+            v0_1.y = p4.g;
+            v0_1.z = p4.h;
+            v0_1.c = 0;
+            v0_1.t = -460552;
+            v0_1.u = com.mycompany.app.soulbrowser.R$drawable.outline_note_zip_black_24;
+            if (com.mycompany.app.pref.PrefList.h == 4) {
+                v0_1.v = com.mycompany.app.main.MainUtil.V0(v1_3);
+            }
+            com.mycompany.app.list.ListTaskCmp.s(v0_1);
+            return v0_1;
+        } else {
+            return 0;
+        }
+    }
+
+    public static void s(com.mycompany.app.main.MainItem$ChildItem p4)
+    {
+        if (p4 != null) {
+            String v0_0 = com.mycompany.app.pref.PrefList.h;
+            if (v0_0 != 1) {
+                if (v0_0 == 4) {
+                    if (android.text.TextUtils.isEmpty(p4.v)) {
+                        p4.v = com.mycompany.app.main.MainUtil.V0(p4.h);
+                    }
+                    String v0_3 = p4.v;
+                    p4.j = v0_3;
+                    p4.k = v0_3;
+                    if (!android.text.TextUtils.isEmpty(v0_3)) {
+                        p4.k = p4.k.toLowerCase(java.util.Locale.US);
+                    }
+                }
+            } else {
+                p4.j = p4.e;
+                String v0_8 = p4.f;
+                p4.k = v0_8;
+                if (!android.text.TextUtils.isEmpty(v0_8)) {
+                    p4.k = p4.k.toLowerCase(java.util.Locale.US);
+                }
+            }
+            if (!android.text.TextUtils.isEmpty(p4.h)) {
+                String v0_15 = p4.h.toLowerCase(java.util.Locale.US);
+                java.util.Locale v2_5 = v0_15.lastIndexOf(".");
+                if (v2_5 == -1) {
+                    p4.l = v0_15;
+                    p4.m = 0;
+                } else {
+                    p4.l = v0_15.substring(0, v2_5);
+                    p4.m = v0_15.substring((v2_5 + 1));
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void a()
+    {
+        int v0_0 = this.d;
+        if (v0_0 != 0) {
+            v0_0.c = 1;
+        }
+        this.d = 0;
+        com.mycompany.app.list.ListScan v2 = this.e;
+        if (v2 != null) {
+            com.mycompany.app.list.ListScan$ScanTask v3 = v2.e;
+            if (v3 != null) {
+                v3.c = 1;
+            }
+            v2.e = 0;
+        }
+        this.e = 0;
+        return;
+    }
+
+    public final boolean d()
+    {
+        return 1;
+    }
+
+    public final boolean e()
+    {
+        return 1;
+    }
+
+    public final boolean f()
+    {
+        if ((!this.f) && (this.e == null)) {
+            int v0_2 = 0;
+        } else {
+            v0_2 = 1;
+        }
+        return v0_2;
+    }
+
+    public final void g(boolean p7)
+    {
+        this.f = 0;
+        this.g = 0;
+        com.mycompany.app.list.ListTaskCmp.l = 0;
+        if (this.d == null) {
+            android.content.Context v0_5 = this.e;
+            if (v0_5 != null) {
+                com.mycompany.app.list.ListTaskCmp$1 v3_0 = v0_5.e;
+                if (v3_0 != null) {
+                    v3_0.c = 1;
+                }
+                v0_5.e = 0;
+            }
+            android.content.Context v0_2 = new com.mycompany.app.list.ListScan(this.a, 3, p7, new com.mycompany.app.list.ListTaskCmp$1(this));
+            this.e = v0_2;
+            com.mycompany.app.list.ListScan$ScanTask v7_1 = v0_2.e;
+            if (v7_1 != null) {
+                v7_1.c = 1;
+            }
+            v0_2.e = 0;
+            com.mycompany.app.list.ListScan$ScanTask v7_3 = new com.mycompany.app.list.ListScan$ScanTask(v0_2);
+            v0_2.e = v7_3;
+            v7_3.b(v0_2.a);
+            return;
+        } else {
+            this.f = 1;
+            return;
+        }
+    }
+
+    public final void h(boolean p8, java.util.ArrayList p9)
+    {
+        this.q(0, p8, 0, 0, 0, p9);
+        return;
+    }
+
+    public final void i(boolean p8, boolean p9, boolean p10)
+    {
+        if ((p8 == 0) || (android.text.TextUtils.isEmpty(com.mycompany.app.pref.PrefPath.r))) {
+            int v8_3 = 0;
+        } else {
+            v8_3 = 1;
+        }
+        this.f = v8_3;
+        this.g = p9;
+        this.h = p10;
+        this.q(1, 0, 0, 0, 0, 0);
+        return;
+    }
+
+    public final void j(String p10)
+    {
+        this.a();
+        this.f = 0;
+        this.g = 0;
+        this.h = 1;
+        this.j = 1;
+        this.k = p10;
+        com.mycompany.app.list.ListTaskCmp$ListTask v10_1 = new com.mycompany.app.list.ListTaskCmp$ListTask;
+        v10_1(this, 0, 0, 0, 0, 0, 0);
+        this.d = v10_1;
+        v10_1.b(this.a);
+        return;
+    }
+
+    public final void l(String p8, boolean p9, boolean p10)
+    {
+        this.q(p9, 0, p8, p10, 0, 0);
+        return;
+    }
+
+    public final void n()
+    {
+        this.j = 0;
+        this.k = 0;
+        return;
+    }
+
+    public final void q(boolean p10, boolean p11, String p12, boolean p13, java.util.List p14, java.util.ArrayList p15)
+    {
+        com.mycompany.app.list.ListTaskCmp.l = 0;
+        this.a();
+        com.mycompany.app.list.ListTaskCmp$ListTask v0_1 = new com.mycompany.app.list.ListTaskCmp$ListTask;
+        v0_1(this, p10, p11, p12, p13, ((java.util.ArrayList) p14), p15);
+        this.d = v0_1;
+        v0_1.b(this.a);
+        return;
+    }
+}

@@ -1,0 +1,673 @@
+package com.mycompany.app.image;
+public class ImageListHori extends androidx.recyclerview.widget.RecyclerView {
+    public final android.content.Context L0;
+    public com.mycompany.app.image.ImageScrollListener M0;
+    public com.mycompany.app.image.ImageListAdapter N0;
+    public androidx.recyclerview.widget.LinearLayoutManager O0;
+    public com.mycompany.app.zoom.ZoomImageAttacher P0;
+    public int Q0;
+    public int R0;
+    public int S0;
+    public int[] T0;
+    public boolean U0;
+    public int V0;
+    public int W0;
+    public int X0;
+    public boolean Y0;
+    public boolean Z0;
+    public boolean a1;
+    public boolean b1;
+    public android.animation.ValueAnimator c1;
+    public int d1;
+
+    public ImageListHori(android.content.Context p1, android.util.AttributeSet p2)
+    {
+        super(p1, p2);
+        super.L0 = p1;
+        super.V0 = 0;
+        com.mycompany.app.image.ImageListHori$1 v1_3 = new int[2];
+        super.T0 = v1_3;
+        super.h(new com.mycompany.app.image.ImageListHori$1(super));
+        return;
+    }
+
+    private int getFirstVisiblePosition()
+    {
+        int v0_0 = this.O0;
+        if (v0_0 != 0) {
+            return v0_0.U0();
+        } else {
+            return 0;
+        }
+    }
+
+    private int getLastVisiblePosition()
+    {
+        int v0_0 = this.O0;
+        if (v0_0 != 0) {
+            return v0_0.V0();
+        } else {
+            return 0;
+        }
+    }
+
+    private android.graphics.Point getMainSize()
+    {
+        android.graphics.Point v0_0 = this.M0;
+        if (v0_0 != null) {
+            return v0_0.c();
+        } else {
+            return com.mycompany.app.main.MainUtil.c3(this.L0);
+        }
+    }
+
+    public static void k0(com.mycompany.app.image.ImageListHori p12)
+    {
+        if ((p12.M0 != null) && ((!p12.a1) && (!p12.U0))) {
+            int v0_5 = p12.getWidth();
+            int v1_6 = p12.getFirstVisiblePosition();
+            int v2_0 = p12.getChildCount();
+            int v4_0 = 0;
+            while (v4_0 < v2_0) {
+                int v5_1 = ((com.mycompany.app.view.MyImageView) p12.getChildAt(v4_0));
+                if (v5_1 != 0) {
+                    com.mycompany.app.image.ImageScrollListener v6_0 = p12.o0(v5_1);
+                    int v5_2 = v5_1.getViewWidth();
+                    int v7_0 = (v0_5 / 2);
+                    if ((v6_0 <= v7_0) && ((v5_2 + v6_0) > v7_0)) {
+                        p12.Q0 = (v4_0 + v1_6);
+                        break;
+                    }
+                }
+                v4_0++;
+            }
+            int v1_1 = ((com.mycompany.app.view.MyImageView) p12.getChildAt((p12.Q0 - v1_6)));
+            if (v1_1 != 0) {
+                if (p12.Y0) {
+                    int v2_4 = p12.Q0;
+                    if (v2_4 >= p12.R0) {
+                        if (v2_4 > p12.S0) {
+                            if (p12.o0(v1_1) >= (- p12.X0)) {
+                                return;
+                            } else {
+                                p12.a1 = 1;
+                                p12.j0();
+                                p12.M0.f(0, 1);
+                                return;
+                            }
+                        }
+                    } else {
+                        if ((v1_1.getViewWidth() + p12.o0(v1_1)) <= (v0_5 + p12.X0)) {
+                            return;
+                        } else {
+                            p12.a1 = 1;
+                            p12.j0();
+                            p12.M0.f(0, 0);
+                            return;
+                        }
+                    }
+                }
+                p12.M0.e(1, p12.Q0, p12.n0(v1_1, v0_5), v1_1.getImageWidth(), v1_1.getImageHeight());
+            }
+        }
+        return;
+    }
+
+    public static void l0(com.mycompany.app.image.ImageListHori p13, int p14)
+    {
+        if (p13.M0 != null) {
+            float v0_10 = p13.Z0;
+            boolean v1_6 = 0;
+            p13.Z0 = 0;
+            float v2_6 = p13.getFirstVisiblePosition();
+            com.mycompany.app.view.MyImageView v3_1 = ((com.mycompany.app.view.MyImageView) p13.getChildAt((p13.Q0 - v2_6)));
+            if (v3_1 != null) {
+                float v5_9;
+                int v6_3;
+                float v8_5;
+                float v2_1;
+                int v4 = p13.getWidth();
+                float v5_6 = p13.R0;
+                if (v5_6 == p13.S0) {
+                    v2_1 = 0;
+                    v5_9 = 0;
+                    v6_3 = 0;
+                    v8_5 = 0;
+                } else {
+                    float v5_12 = ((com.mycompany.app.view.MyImageView) p13.getChildAt((v5_6 - v2_6)));
+                    if (v5_12 == 0) {
+                        v5_9 = 0;
+                        v6_3 = 0;
+                    } else {
+                        v5_9 = (p13.o0(v5_12) + p13.X0);
+                        if (v5_9 <= 0) {
+                        } else {
+                            v6_3 = 1;
+                        }
+                    }
+                    float v2_3 = ((com.mycompany.app.view.MyImageView) p13.getChildAt((p13.S0 - v2_6)));
+                    if (v2_3 == 0) {
+                        v2_1 = 0;
+                    } else {
+                        v2_1 = ((v2_3.getViewWidth() + p13.o0(v2_3)) - p13.X0);
+                        if (v2_1 >= v4) {
+                        } else {
+                            v2_1 -= v4;
+                            v8_5 = 1;
+                        }
+                    }
+                }
+                if ((v6_3 == 0) || (v8_5 == 0)) {
+                    if (v6_3 == 0) {
+                        if (v8_5 == 0) {
+                            if (p14 == 0) {
+                                float v14_27 = p13.N0;
+                                if ((v14_27 == 0) || ((v14_27.y() <= 0) || (v3_1.getImageWidth() <= v3_1.getImageHeight()))) {
+                                    p14 = 2;
+                                } else {
+                                    if (!com.mycompany.app.pref.PrefImage.q) {
+                                        p14 = 3;
+                                    } else {
+                                        p14 = 4;
+                                    }
+                                }
+                            }
+                            if ((v3_1.n) && (v3_1.getImageWidth() > v3_1.getImageHeight())) {
+                                v1_6 = 1;
+                            }
+                            float v7_5 = p13.W0;
+                            if (v1_6) {
+                                v7_5 *= 2;
+                            }
+                            float v14_2;
+                            float v7_6 = ((float) (v3_1.getViewWidth() - v7_5));
+                            float v8_11 = ((float) v4);
+                            float v10_0 = 0;
+                            if (v7_6 > v8_11) {
+                                if (p14 != 3) {
+                                    if (p14 != 4) {
+                                        v14_2 = ((v7_6 / 1073741824) + ((float) (p13.o0(v3_1) + p13.X0)));
+                                        float v7_1 = ((v7_6 - v8_11) / 1073741824);
+                                        if (com.mycompany.app.pref.PrefImage.q) {
+                                            v7_1 *= -1082130432;
+                                        }
+                                        v10_0 = v7_1;
+                                        if (v0_10 != 0) {
+                                            v10_0 *= -1082130432;
+                                        }
+                                    } else {
+                                        float v14_3 = (v7_6 / 1073741824);
+                                        float v5_5 = ((((float) (p13.o0(v3_1) + p13.X0)) + v7_6) - (v7_6 / 1082130432));
+                                        if (v1_6) {
+                                            v5_5 += ((float) p13.W0);
+                                        }
+                                        if (v14_3 > v8_11) {
+                                            v10_0 = ((v14_3 - v8_11) / 1073741824);
+                                            if (com.mycompany.app.pref.PrefImage.q) {
+                                                v10_0 *= -1082130432;
+                                            }
+                                        }
+                                        v14_2 = v5_5;
+                                    }
+                                } else {
+                                    float v14_6 = (v7_6 / 1073741824);
+                                    if (v14_6 > v8_11) {
+                                        v10_0 = ((v14_6 - v8_11) / 1073741824);
+                                        if (com.mycompany.app.pref.PrefImage.q) {
+                                            v10_0 *= -1082130432;
+                                        }
+                                    }
+                                    v14_2 = (((float) (p13.o0(v3_1) + p13.X0)) + (v7_6 / 1082130432));
+                                }
+                            } else {
+                                v14_2 = (((float) (p13.o0(v3_1) + p13.X0)) + (v7_6 / 1073741824));
+                            }
+                            void v13_1 = p13.setScrollPos(Math.round(((v14_2 - ((float) (v4 / 2))) - v10_0)));
+                        } else {
+                            v13_1 = p13.setScrollPos(v2_1);
+                        }
+                    } else {
+                        v13_1 = p13.setScrollPos(v5_9);
+                    }
+                } else {
+                    if (v5_9 <= (- v2_1)) {
+                        v13_1 = p13.setScrollPos(Math.round((((float) (v2_1 - v5_9)) / 1073741824)));
+                    } else {
+                        v13_1 = p13.setScrollPos(Math.round((((float) (v5_9 - v2_1)) / 1073741824)));
+                    }
+                }
+                v13_1.M0.e(0, v13_1.Q0, v13_1.n0(v3_1, v4), v3_1.getImageWidth(), v3_1.getImageHeight());
+                v13_1.post(new com.mycompany.app.image.ImageListHori$4(v13_1));
+            } else {
+                p13.V0 = 0;
+                p13.M0.b(0);
+                p13.post(new com.mycompany.app.image.ImageListHori$3(p13));
+            }
+        }
+        return;
+    }
+
+    public static synthetic void m0(com.mycompany.app.image.ImageListHori p0, int p1)
+    {
+        p0.setScrollPos(p1);
+        return;
+    }
+
+    private void setMinMax(int p3)
+    {
+        int v0_0 = this.N0;
+        if (v0_0 != 0) {
+            int v0_1 = v0_0.y();
+            int v3_1 = (p3 - (p3 % v0_1));
+            this.R0 = v3_1;
+            int v0_3 = ((v0_1 + v3_1) - 1);
+            this.S0 = v0_3;
+            com.mycompany.app.image.ImageListAdapter v1_0 = this.N0;
+            v1_0.s = v3_1;
+            v1_0.t = v0_3;
+            return;
+        } else {
+            return;
+        }
+    }
+
+    private void setScrollPos(int p2)
+    {
+        if (p2 != 0) {
+            this.scrollBy(p2, 0);
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final boolean dispatchTouchEvent(android.view.MotionEvent p5)
+    {
+        boolean v0_0 = p5.getActionMasked();
+        int v2 = 1;
+        if ((!this.a1) && ((!this.U0) && ((!this.b1) && (this.c1 == null)))) {
+            if (!v0_0) {
+                boolean v0_1 = this.P0;
+                if (v0_1) {
+                    int v1_2;
+                    if (this.V0 == 0) {
+                        v1_2 = 0;
+                    } else {
+                        v1_2 = 1;
+                    }
+                    v0_1.C = v1_2;
+                }
+            }
+            boolean v0_2 = this.P0;
+            if ((!v0_2) || (!v0_2.q())) {
+                boolean v0_4 = this.M0;
+                if ((!v0_4) || (!v0_4.d())) {
+                    v2 = 0;
+                }
+                if (!com.mycompany.app.main.MainUtil.g(this.getMainSize(), p5, v2)) {
+                    return super.dispatchTouchEvent(p5);
+                } else {
+                    return 0;
+                }
+            } else {
+                return 0;
+            }
+        } else {
+            if (!v0_0) {
+                boolean v5_2 = this.P0;
+                if (v5_2) {
+                    v5_2.C = 1;
+                }
+            }
+            return 0;
+        }
+    }
+
+    public final int n0(com.mycompany.app.view.MyImageView p4, int p5)
+    {
+        int v0_0 = this.N0;
+        if ((v0_0 != 0) && (v0_0.y() != 0)) {
+            int v2 = 2;
+            if (p4.getImageWidth() > p4.getImageHeight()) {
+                int v0_1 = this.o0(p4);
+                if ((((p4.getViewWidth() + v0_1) + v0_1) / 2) >= (p5 / 2)) {
+                    v2 = 3;
+                } else {
+                    v2 = 4;
+                }
+            }
+            return v2;
+        } else {
+            return 0;
+        }
+    }
+
+    public final int o0(android.view.View p2)
+    {
+        if (this.T0 == null) {
+            int v0_2 = new int[2];
+            this.T0 = v0_2;
+        }
+        p2.getLocationOnScreen(this.T0);
+        return this.T0[0];
+    }
+
+    public final void onSizeChanged(int p1, int p2, int p3, int p4)
+    {
+        super.onSizeChanged(p1, p2, p3, p4);
+        com.mycompany.app.image.ImageScrollListener v3_1 = this.M0;
+        if (v3_1 != null) {
+            v3_1.a(p1, p2);
+        }
+        return;
+    }
+
+    public final void p0()
+    {
+        if (this.M0 != null) {
+            if ((!this.a1) && ((!this.U0) && ((!this.b1) && ((this.c1 == null) && (this.V0 == 0))))) {
+                this.b1 = 1;
+                int v1_0 = this.getFirstVisiblePosition();
+                if (this.Y0) {
+                    int v2_9 = this.R0;
+                    if (v1_0 <= v2_9) {
+                        int v2_12 = ((com.mycompany.app.view.MyImageView) this.getChildAt((v2_9 - v1_0)));
+                        if (v2_12 != 0) {
+                            int v5_4 = this.X0;
+                            if ((this.o0(v2_12) + v5_4) >= (- v5_4)) {
+                                this.a1 = 1;
+                                this.M0.f(2, 0);
+                                this.b1 = 0;
+                                return;
+                            }
+                        } else {
+                            this.b1 = 0;
+                            return;
+                        }
+                    }
+                }
+                int v0_21 = ((com.mycompany.app.view.MyImageView) this.getChildAt((this.getLastVisiblePosition() - v1_0)));
+                if (v0_21 != 0) {
+                    int v1_1 = this.getWidth();
+                    int v2_15 = this.o0(v0_21);
+                    int v5_7 = (this.X0 + v2_15);
+                    int v2_16 = this.X0;
+                    int v6_9 = ((v0_21.getViewWidth() + v2_15) - v2_16);
+                    if (v5_7 < (- v2_16)) {
+                        int v2_20 = ((v0_21.getViewWidth() - this.W0) / 2);
+                        if (v2_20 > v1_1) {
+                            int v3_3;
+                            int v2_21 = (v2_20 + v5_7);
+                            if ((!v0_21.n) || (v0_21.getImageWidth() <= v0_21.getImageHeight())) {
+                                v3_3 = v2_21;
+                            } else {
+                                v3_3 = (this.X0 + v2_21);
+                            }
+                            if (v3_3 >= (- this.X0)) {
+                                int v2_22 = (v2_21 - v1_1);
+                                if ((v0_21.n) && (v0_21.getImageWidth() > v0_21.getImageHeight())) {
+                                    v2_22 -= this.X0;
+                                }
+                                if (v2_22 >= (- this.X0)) {
+                                    this.s0(Math.max(v5_7, (- v1_1)));
+                                    this.b1 = 0;
+                                } else {
+                                    this.s0(v2_22);
+                                    this.b1 = 0;
+                                    return;
+                                }
+                            } else {
+                                this.s0(Math.max(v3_3, (- v1_1)));
+                                this.b1 = 0;
+                                return;
+                            }
+                        } else {
+                            if ((!v0_21.n) || (v0_21.getImageWidth() <= v0_21.getImageHeight())) {
+                                this.s0(Math.max(v5_7, (- v1_1)));
+                            } else {
+                                if (v6_9 < (v1_1 - this.X0)) {
+                                    this.s0((v6_9 - v1_1));
+                                } else {
+                                    int v2_4 = this.W0;
+                                    this.s0((((v6_9 - (((v0_21.getViewWidth() - v2_4) - v2_4) / 2)) - v2_4) - v1_1));
+                                }
+                            }
+                            this.b1 = 0;
+                            return;
+                        }
+                    } else {
+                        if ((!v0_21.n) || (v0_21.getImageWidth() <= v0_21.getImageHeight())) {
+                            this.s0(((v5_7 - v1_1) - this.W0));
+                        } else {
+                            int v2_7 = this.W0;
+                            int v6_5 = ((v6_9 - (((v0_21.getViewWidth() - v2_7) - v2_7) / 2)) - v2_7);
+                            if (v6_5 >= (v1_1 - this.X0)) {
+                                this.s0(((v5_7 - v1_1) - v2_7));
+                            } else {
+                                this.s0((v6_5 - v1_1));
+                            }
+                        }
+                        this.b1 = 0;
+                        return;
+                    }
+                } else {
+                    this.b1 = 0;
+                    return;
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void q0(int p2, int p3)
+    {
+        if (this.N0 != null) {
+            this.U0 = 1;
+            this.Q0 = p2;
+            this.setMinMax(p2);
+            this.N0.e();
+            this.d0(p2);
+            this.post(new com.mycompany.app.image.ImageListHori$2(this, p3));
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void r0()
+    {
+        if (this.M0 != null) {
+            if ((!this.a1) && ((!this.U0) && ((!this.b1) && ((this.c1 == null) && (this.V0 == 0))))) {
+                this.b1 = 1;
+                int v1_5 = this.getWidth();
+                int v2_4 = this.getFirstVisiblePosition();
+                if (this.Y0) {
+                    int v5_3 = this.S0;
+                    if (this.getLastVisiblePosition() >= v5_3) {
+                        int v2_6 = ((com.mycompany.app.view.MyImageView) this.getChildAt((v5_3 - v2_4)));
+                        if (v2_6 != 0) {
+                            int v3_5 = this.X0;
+                            if (((v2_6.getViewWidth() + this.o0(v2_6)) - v3_5) <= (v3_5 + v1_5)) {
+                                this.a1 = 1;
+                                this.M0.f(1, 1);
+                                this.b1 = 0;
+                                return;
+                            }
+                        } else {
+                            this.b1 = 0;
+                            return;
+                        }
+                    }
+                }
+                int v0_17 = ((com.mycompany.app.view.MyImageView) this.getChildAt(0));
+                if (v0_17 != 0) {
+                    int v2_10 = this.o0(v0_17);
+                    int v3_8 = (this.X0 + v2_10);
+                    int v2_11 = this.X0;
+                    int v5_7 = ((v0_17.getViewWidth() + v2_10) - v2_11);
+                    if (v5_7 > (v2_11 + v1_5)) {
+                        int v2_15 = ((v0_17.getViewWidth() - this.W0) / 2);
+                        if (v2_15 > v1_5) {
+                            int v2_16 = (v5_7 - v2_15);
+                            int v3_9 = (v2_16 - v1_5);
+                            if ((v0_17.n) && (v0_17.getImageWidth() > v0_17.getImageHeight())) {
+                                v3_9 -= this.X0;
+                            }
+                            if (v3_9 <= this.X0) {
+                                if ((v0_17.n) && (v0_17.getImageWidth() > v0_17.getImageHeight())) {
+                                    v2_16 += this.X0;
+                                }
+                                if (v2_16 <= this.X0) {
+                                    this.s0(Math.min((v5_7 - v1_5), v1_5));
+                                    this.b1 = 0;
+                                } else {
+                                    this.s0(v2_16);
+                                    this.b1 = 0;
+                                    return;
+                                }
+                            } else {
+                                this.s0(Math.min(v3_9, v1_5));
+                                this.b1 = 0;
+                                return;
+                            }
+                        } else {
+                            if ((!v0_17.n) || (v0_17.getImageWidth() <= v0_17.getImageHeight())) {
+                                this.s0(Math.min((v5_7 - v1_5), v1_5));
+                            } else {
+                                int v1_0 = this.W0;
+                                int v0_4 = (v0_17.getViewWidth() - v1_0);
+                                if (v3_8 > this.X0) {
+                                    this.s0(v3_8);
+                                } else {
+                                    this.s0(((v3_8 + ((v0_4 - v1_0) / 2)) + v1_0));
+                                }
+                            }
+                            this.b1 = 0;
+                            return;
+                        }
+                    } else {
+                        if ((!v0_17.n) || (v0_17.getImageWidth() <= v0_17.getImageHeight())) {
+                            this.s0((v5_7 + this.W0));
+                        } else {
+                            int v1_3 = this.W0;
+                            int v0_13 = (v5_7 - (((v0_17.getViewWidth() - v1_3) - v1_3) / 2));
+                            if (v0_13 <= this.X0) {
+                                this.s0((v5_7 + v1_3));
+                            } else {
+                                this.s0(v0_13);
+                            }
+                        }
+                        this.b1 = 0;
+                        return;
+                    }
+                } else {
+                    this.b1 = 0;
+                    return;
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void s0(int p4)
+    {
+        if ((p4 != null) && (this.c1 == null)) {
+            int v1_2;
+            this.d1 = 0;
+            int v1_3 = this.getWidth();
+            if (v1_3 == 0) {
+                v1_2 = 200;
+            } else {
+                v1_2 = ((int) ((((float) Math.abs(p4)) / ((float) v1_3)) * 1128792064));
+                if (v1_2 < 100) {
+                    v1_2 = 100;
+                }
+            }
+            android.animation.ValueAnimator v4_2 = android.animation.ValueAnimator.ofInt(new int[] {0, p4}));
+            this.c1 = v4_2;
+            v4_2.setDuration(((long) v1_2));
+            if (android.os.Build$VERSION.SDK_INT >= 22) {
+                this.c1.setInterpolator(new android.view.animation.LinearInterpolator());
+            }
+            this.c1.addUpdateListener(new com.mycompany.app.image.ImageListHori$5(this));
+            this.c1.addListener(new com.mycompany.app.image.ImageListHori$6(this));
+            this.c1.start();
+        }
+        return;
+    }
+
+    public void setAdapter(androidx.recyclerview.widget.RecyclerView$Adapter p2)
+    {
+        if (p2 == null) {
+            this.N0 = 0;
+        } else {
+            this.N0 = ((com.mycompany.app.image.ImageListAdapter) p2);
+        }
+        super.setAdapter(p2);
+        return;
+    }
+
+    public void setAttacher(com.mycompany.app.zoom.ZoomImageAttacher p1)
+    {
+        this.P0 = p1;
+        return;
+    }
+
+    public void setLayoutManager(androidx.recyclerview.widget.RecyclerView$LayoutManager p2)
+    {
+        if (p2 == null) {
+            this.O0 = 0;
+        } else {
+            this.O0 = ((androidx.recyclerview.widget.LinearLayoutManager) p2);
+        }
+        super.setLayoutManager(p2);
+        return;
+    }
+
+    public void setListener(com.mycompany.app.image.ImageScrollListener p1)
+    {
+        this.M0 = p1;
+        return;
+    }
+
+    public void setLoading(boolean p1)
+    {
+        this.a1 = p1;
+        return;
+    }
+
+    public void setNextChanged(boolean p1)
+    {
+        this.Z0 = p1;
+        return;
+    }
+
+    public void setNextOpenable(boolean p1)
+    {
+        this.Y0 = p1;
+        return;
+    }
+
+    public void setPageMargin(int p2)
+    {
+        this.W0 = p2;
+        this.X0 = Math.round((((float) p2) / 1073741824));
+        return;
+    }
+
+    public void setVisibility(int p2)
+    {
+        super.setVisibility(p2);
+        int v2_1 = this.c1;
+        this.c1 = 0;
+        if (v2_1 != 0) {
+            v2_1.cancel();
+        }
+        this.d1 = 0;
+        return;
+    }
+}

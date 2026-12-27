@@ -1,0 +1,52 @@
+package com.mycompany.app.dialog;
+public class DialogSetRead extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int Z;
+    public com.mycompany.app.main.MainActivity S;
+    public android.content.Context T;
+    public com.mycompany.app.dialog.DialogSetRead$SetReadListener U;
+    public String V;
+    public com.mycompany.app.view.MyButtonImage W;
+    public com.mycompany.app.view.MyRecyclerView X;
+    public com.mycompany.app.main.MainSelectAdapter Y;
+
+    public DialogSetRead(com.mycompany.app.web.WebViewActivity p1, String p2, com.mycompany.app.dialog.DialogSetRead$SetReadListener p3)
+    {
+        super(p1);
+        super.S = p1;
+        super.T = super.getContext();
+        super.U = p3;
+        super.V = p2;
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_set_option, new com.mycompany.app.dialog.DialogSetRead$1(super));
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.T != null) {
+            com.mycompany.app.main.MainSelectAdapter v0_3 = this.W;
+            if (v0_3 != null) {
+                v0_3.h();
+                this.W = 0;
+            }
+            com.mycompany.app.main.MainSelectAdapter v0_4 = this.X;
+            if (v0_4 != null) {
+                v0_4.m0();
+                this.X = 0;
+            }
+            com.mycompany.app.main.MainSelectAdapter v0_1 = this.Y;
+            if (v0_1 != null) {
+                v0_1.t();
+                this.Y = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.U = 0;
+            this.V = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+}

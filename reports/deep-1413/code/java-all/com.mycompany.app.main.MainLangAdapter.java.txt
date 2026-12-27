@@ -1,0 +1,465 @@
+package com.mycompany.app.main;
+public class MainLangAdapter extends androidx.recyclerview.widget.RecyclerView$Adapter {
+    public android.content.Context c;
+    public final int d;
+    public java.util.List e;
+    public java.util.List f;
+    public int g;
+    public String h;
+    public com.mycompany.app.main.MainLangAdapter$MainLangListener i;
+    public boolean j;
+    public boolean k;
+    public boolean l;
+    public android.os.Handler m;
+    public int n;
+    public int o;
+    public int p;
+
+    public MainLangAdapter(android.content.Context p1, int p2, java.util.List p3, java.util.List p4, int p5, com.mycompany.app.main.MainLangAdapter$MainLangListener p6)
+    {
+        this.c = p1;
+        this.d = p2;
+        this.e = p3;
+        this.f = p4;
+        this.g = p5;
+        this.i = p6;
+        this.n = -1;
+        this.o = -1;
+        return;
+    }
+
+    public final int b()
+    {
+        int v0_0 = this.p;
+        if (v0_0 == 0) {
+            int v1 = 0;
+            if (!this.j) {
+                int v0_5;
+                int v0_4 = this.e;
+                if (v0_4 == 0) {
+                    v0_5 = 0;
+                } else {
+                    v0_5 = v0_4.size();
+                }
+                java.util.List v2 = this.f;
+                if (v2 != null) {
+                    v1 = v2.size();
+                }
+                return (v0_5 + v1);
+            } else {
+                int v0_2 = this.f;
+                if (v0_2 != 0) {
+                    v1 = v0_2.size();
+                }
+                return v1;
+            }
+        } else {
+            return v0_0;
+        }
+    }
+
+    public final long c(int p3)
+    {
+        int v3_1 = this.t(p3);
+        if (v3_1 != 0) {
+            return ((long) v3_1.c);
+        } else {
+            return -1;
+        }
+    }
+
+    public final int d(int p1)
+    {
+        int v1_1 = this.t(p1);
+        if (v1_1 != 0) {
+            return v1_1.a;
+        } else {
+            return 0;
+        }
+    }
+
+    public final void l(androidx.recyclerview.widget.RecyclerView$ViewHolder p13, int p14)
+    {
+        boolean v0_0 = ((com.mycompany.app.main.MainLangAdapter$ViewHolder) p13).a;
+        if (v0_0) {
+            com.mycompany.app.view.MyLineRelative v1 = ((com.mycompany.app.main.MainLangAdapter$ViewHolder) p13).t;
+            if (v1 != null) {
+                com.mycompany.app.main.MainLangAdapter$MainLangItem v2 = this.t(p14);
+                if (v2 != null) {
+                    int v5 = -16777216;
+                    com.mycompany.app.main.MainLangAdapter$2 v6_0 = -1;
+                    if (!this.j) {
+                        int v3_1;
+                        int v3_0 = this.e;
+                        if (v3_0 == 0) {
+                            v3_1 = 0;
+                        } else {
+                            v3_1 = v3_0.size();
+                        }
+                        int v3_3;
+                        if (v3_1 != 0) {
+                            if (p14 != v3_1) {
+                                if (p14 != (v3_1 - 2)) {
+                                    v3_3 = 0;
+                                } else {
+                                    v3_3 = 2;
+                                }
+                            } else {
+                                v3_3 = 1;
+                            }
+                        }
+                        int v10_3 = -460552;
+                        if (v3_3 != 1) {
+                            if (v3_3 != 2) {
+                                if (this.n == p14) {
+                                    this.n = -1;
+                                    v1.setClipToOutline(0);
+                                }
+                                if (this.o == p14) {
+                                    this.o = -1;
+                                    v1.setClipToOutline(0);
+                                }
+                                int v14_25;
+                                if (p14 == (this.b() - 1)) {
+                                    v14_25 = 0;
+                                } else {
+                                    v14_25 = 1;
+                                }
+                                v1.setDrawLine(v14_25);
+                                v0_0.setBackground(0);
+                            } else {
+                                if (this.o != p14) {
+                                    this.o = p14;
+                                    v1.setOutlineProvider(new com.mycompany.app.main.MainLangAdapter$4());
+                                    v1.setClipToOutline(1);
+                                }
+                                v1.setDrawLine(0);
+                                if (com.mycompany.app.main.MainApp.B1) {
+                                    v10_3 = -16777216;
+                                }
+                                v0_0.setBackgroundColor(v10_3);
+                            }
+                        } else {
+                            if (this.n != p14) {
+                                this.n = p14;
+                                v1.setOutlineProvider(new com.mycompany.app.main.MainLangAdapter$3());
+                                v1.setClipToOutline(1);
+                            }
+                            int v14_29;
+                            if (p14 == (this.b() - 1)) {
+                                v14_29 = 0;
+                            } else {
+                                v14_29 = 1;
+                            }
+                            v1.setDrawLine(v14_29);
+                            if (com.mycompany.app.main.MainApp.B1) {
+                                v10_3 = -16777216;
+                            }
+                            v0_0.setBackgroundColor(v10_3);
+                        }
+                    } else {
+                        int v14_31;
+                        this.n = -1;
+                        this.o = -1;
+                        v1.setClipToOutline(0);
+                        if (p14 == (this.b() - 1)) {
+                            v14_31 = 0;
+                        } else {
+                            v14_31 = 1;
+                        }
+                        v1.setDrawLine(v14_31);
+                        v0_0.setBackground(0);
+                    }
+                    v1.setTag(((com.mycompany.app.main.MainLangAdapter$ViewHolder) p13));
+                    v1.setOnClickListener(new com.mycompany.app.main.MainLangAdapter$1(this));
+                    boolean v0_2 = ((com.mycompany.app.main.MainLangAdapter$ViewHolder) p13).u;
+                    int v9_0 = 8;
+                    if (android.text.TextUtils.isEmpty(v2.d)) {
+                        v0_2.setVisibility(8);
+                    } else {
+                        if ((!this.j) || (android.text.TextUtils.isEmpty(v2.f))) {
+                            v0_2.setText(v2.d);
+                        } else {
+                            int v14_6;
+                            if (!com.mycompany.app.main.MainApp.B1) {
+                                v14_6 = -769226;
+                            } else {
+                                v14_6 = -1;
+                            }
+                            v0_2.setText(com.mycompany.app.main.MainUtil.T5(v2.d, v14_6, 0, v2.f), android.widget.TextView$BufferType.SPANNABLE);
+                        }
+                        v0_2.setVisibility(0);
+                    }
+                    int v10_2 = ((com.mycompany.app.main.MainLangAdapter$ViewHolder) p13).v;
+                    if ((!this.k) || (android.text.TextUtils.isEmpty(v2.h))) {
+                        v10_2.setVisibility(8);
+                    } else {
+                        if ((!this.j) || (android.text.TextUtils.isEmpty(v2.f))) {
+                            v10_2.setText(v2.h);
+                        } else {
+                            if (!com.mycompany.app.main.MainApp.B1) {
+                                v6_0 = -769226;
+                            }
+                            v10_2.setText(com.mycompany.app.main.MainUtil.T5(v2.h, v6_0, 0, v2.f), android.widget.TextView$BufferType.SPANNABLE);
+                        }
+                        v10_2.setVisibility(0);
+                    }
+                    int v14_19;
+                    int v14_18 = v2.c;
+                    com.mycompany.app.main.MainLangAdapter$2 v6_2 = this.g;
+                    if ((v14_18 != v6_2) && (v14_18 != (v6_2 + -1000))) {
+                        v14_19 = 0;
+                    } else {
+                        v14_19 = 1;
+                    }
+                    String v11_2 = ((com.mycompany.app.main.MainLangAdapter$ViewHolder) p13).w;
+                    if ((v2.a != 0) || (v14_19 == 0)) {
+                        v11_2.setVisibility(8);
+                    } else {
+                        this.h = v2.d;
+                        if (!com.mycompany.app.main.MainApp.B1) {
+                            v11_2.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.outline_done_black_24);
+                        } else {
+                            v11_2.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.outline_done_dark_24);
+                        }
+                        com.mycompany.app.main.MainLangAdapter$2 v6_10;
+                        if (!this.j) {
+                            v6_10 = 0;
+                        } else {
+                            v6_10 = 8;
+                        }
+                        v11_2.setVisibility(v6_10);
+                    }
+                    android.animation.AnimatorSet v13_2 = ((com.mycompany.app.main.MainLangAdapter$ViewHolder) p13).x;
+                    if (v2.a != 1) {
+                        v13_2.setVisibility(8);
+                    } else {
+                        if (!com.mycompany.app.main.MainApp.B1) {
+                            v13_2.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_close_black_18);
+                            v13_2.setBgPreColor(-2039584);
+                        } else {
+                            v13_2.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_close_dark_18);
+                            v13_2.setBgPreColor(-12632257);
+                        }
+                        if (!this.j) {
+                            v9_0 = 0;
+                        }
+                        v13_2.setVisibility(v9_0);
+                        v13_2.setOnClickListener(new com.mycompany.app.main.MainLangAdapter$2(this, v2));
+                    }
+                    com.mycompany.app.main.MainLangAdapter$2 v6 = -6184543;
+                    if (v14_19 == 0) {
+                        if ((!this.j) || (android.text.TextUtils.isEmpty(v2.f))) {
+                            int v7_5;
+                            if (!com.mycompany.app.main.MainApp.B1) {
+                                v7_5 = -16777216;
+                            } else {
+                                v7_5 = -328966;
+                            }
+                            v0_2.setTextColor(v7_5);
+                        } else {
+                            int v7_7;
+                            if (!com.mycompany.app.main.MainApp.B1) {
+                                v7_7 = -16777216;
+                            } else {
+                                v7_7 = -6184543;
+                            }
+                            v0_2.setTextColor(v7_7);
+                        }
+                    } else {
+                        v0_2.setTextColor(-769226);
+                    }
+                    if (this.k) {
+                        if (v14_19 == 0) {
+                            if ((!this.j) || (android.text.TextUtils.isEmpty(v2.f))) {
+                                if (com.mycompany.app.main.MainApp.B1) {
+                                    v5 = -328966;
+                                }
+                                v10_2.setTextColor(v5);
+                            } else {
+                                if (com.mycompany.app.main.MainApp.B1) {
+                                    v5 = -6184543;
+                                }
+                                v10_2.setTextColor(v5);
+                            }
+                        } else {
+                            v10_2.setTextColor(-769226);
+                        }
+                    }
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        v1.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_list_back);
+                    } else {
+                        v1.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_list_back_dark);
+                    }
+                    if ((v2.c != this.g) || (!v2.g)) {
+                        android.animation.AnimatorSet v13_9 = v1.x;
+                        if (v13_9 != null) {
+                            v13_9.cancel();
+                            v1.x = 0;
+                        }
+                    } else {
+                        v1.b();
+                    }
+                    v2.g = 0;
+                }
+            }
+        }
+        return;
+    }
+
+    public final androidx.recyclerview.widget.RecyclerView$ViewHolder m(androidx.recyclerview.widget.RecyclerView p4, int p5)
+    {
+        com.mycompany.app.main.MainLangAdapter$ViewHolder v4_1;
+        if (p5 != 2) {
+            v4_1 = new com.mycompany.app.main.MainLangAdapter$ViewHolder(com.mycompany.app.main.MainApp.o(p4.getContext()).inflate(com.mycompany.app.soulbrowser.R$layout.main_list_item_locale, p4, 0), p5);
+        } else {
+            com.mycompany.app.main.MainLangAdapter$ViewHolder v0_4 = new android.view.View(p4.getContext());
+            v0_4.setLayoutParams(new androidx.recyclerview.widget.RecyclerView$LayoutParams(-1, (com.mycompany.app.main.MainApp.x1 * 4)));
+            v4_1 = new com.mycompany.app.main.MainLangAdapter$ViewHolder(v0_4, p5);
+        }
+        return v4_1;
+    }
+
+    public final void s()
+    {
+        android.content.Context v0_0 = this.e;
+        if ((v0_0 != null) && (!v0_0.isEmpty())) {
+            this.e = 0;
+            android.content.Context v0_5 = this.g;
+            if (v0_5 >= 1000) {
+                this.g = (v0_5 - 1000);
+            }
+            com.mycompany.app.db.book.DbRecentLang.g(this.c, this.d);
+        }
+        return;
+    }
+
+    public final com.mycompany.app.main.MainLangAdapter$MainLangItem t(int p3)
+    {
+        com.mycompany.app.main.MainLangAdapter$MainLangItem v1_0 = 0;
+        if (!this.j) {
+            java.util.List v0_11;
+            java.util.List v0_7 = this.e;
+            if (v0_7 == null) {
+                v0_11 = 0;
+            } else {
+                v0_11 = v0_7.size();
+            }
+            if (p3 >= v0_11) {
+                Object v3_4 = (p3 - v0_11);
+                java.util.List v0_1 = this.f;
+                if ((v0_1 != null) && ((v3_4 >= null) && (v3_4 < v0_1.size()))) {
+                    v1_0 = ((com.mycompany.app.main.MainLangAdapter$MainLangItem) this.f.get(v3_4));
+                }
+                return v1_0;
+            } else {
+                java.util.List v0_4 = this.e;
+                if ((v0_4 != null) && ((p3 >= null) && (p3 < v0_4.size()))) {
+                    v1_0 = ((com.mycompany.app.main.MainLangAdapter$MainLangItem) this.e.get(p3));
+                }
+                return v1_0;
+            }
+        } else {
+            java.util.List v0_8 = this.f;
+            if ((v0_8 != null) && ((p3 >= null) && (p3 < v0_8.size()))) {
+                v1_0 = ((com.mycompany.app.main.MainLangAdapter$MainLangItem) this.f.get(p3));
+            }
+            return v1_0;
+        }
+    }
+
+    public final boolean u()
+    {
+        int v0_0 = this.e;
+        if ((v0_0 != 0) && (!v0_0.isEmpty())) {
+            int v0_6 = this.d;
+            int v2_0 = com.mycompany.app.db.book.DbRecentLang.e(v0_6);
+            if (v2_0 != 0) {
+                if (v2_0 == -1) {
+                    v2_0 = 2147483647;
+                }
+                Exception v5_2;
+                Exception v5_0 = this.c;
+                if (v5_0 != null) {
+                    try {
+                        int v0_3 = com.mycompany.app.db.DbUtil.g(com.mycompany.app.db.book.DbRecentLang.d(v5_0).getWritableDatabase(), "DbRecentLang_table", 0, "_type=?", new String[] {Integer.toString(v0_6)}), 0);
+                    } catch (Exception v5_1) {
+                        v0_3 = 0;
+                        v5_1.printStackTrace();
+                        v5_2 = 0;
+                        if (v0_3 != 0) {
+                            v0_3.close();
+                        }
+                    }
+                    if (v0_3 == 0) {
+                    } else {
+                        try {
+                            v5_2 = v0_3.getCount();
+                        } catch (Exception v5_1) {
+                        }
+                    }
+                } else {
+                    v5_2 = 0;
+                }
+                v2_0 = Math.min(v2_0, v5_2);
+            }
+            if (v2_0 != 0) {
+                android.database.sqlite.SQLiteDatabase v6_2 = new java.util.ArrayList();
+                String v7_2 = this.e.size();
+                int v8_1 = 0;
+                while (v8_1 < v7_2) {
+                    int v9_3 = ((com.mycompany.app.main.MainLangAdapter$MainLangItem) this.e.get(v8_1));
+                    if (v9_3 != 0) {
+                        if (v9_3.a == 1) {
+                            if (v8_1 >= v2_0) {
+                                int v10_2 = this.g;
+                                if (v9_3.c == v10_2) {
+                                    this.g = (v10_2 + -1000);
+                                }
+                            } else {
+                                v6_2.add(v9_3);
+                            }
+                        } else {
+                        }
+                    } else {
+                    }
+                    v8_1++;
+                }
+                if (!v6_2.isEmpty()) {
+                    int v2_3 = new com.mycompany.app.main.MainLangAdapter$MainLangItem();
+                    v2_3.a = 2;
+                    v2_3.c = -1;
+                    v6_2.add(v2_3);
+                    this.e = v6_2;
+                    return 1;
+                } else {
+                    this.e = 0;
+                    int v2_4 = this.g;
+                    if (v2_4 >= 1000) {
+                        this.g = (v2_4 - 1000);
+                    }
+                    return 1;
+                }
+            } else {
+                this.e = 0;
+                int v1_1 = this.g;
+                if (v1_1 >= 1000) {
+                    this.g = (v1_1 - 1000);
+                }
+                return 1;
+            }
+        }
+        return 0;
+    }
+
+    public final void v(boolean p1, boolean p2)
+    {
+        this.k = p1;
+        if (p2) {
+            this.n = -1;
+            this.o = -1;
+            this.e();
+        }
+        return;
+    }
+}

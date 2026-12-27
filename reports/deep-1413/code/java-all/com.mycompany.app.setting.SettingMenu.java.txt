@@ -1,0 +1,664 @@
+package com.mycompany.app.setting;
+public class SettingMenu extends com.mycompany.app.setting.CastActivity {
+    public static final synthetic int V1;
+    public com.mycompany.app.view.MyManagerLinear A1;
+    public com.mycompany.app.quick.MenuDragHelper B1;
+    public androidx.recyclerview.widget.ItemTouchHelper C1;
+    public boolean D1;
+    public android.widget.TextView E1;
+    public com.mycompany.app.view.MyButtonImage F1;
+    public com.mycompany.app.view.MyButtonImage G1;
+    public com.mycompany.app.view.MyButtonImage H1;
+    public int[] I1;
+    public int[] J1;
+    public android.widget.PopupMenu K1;
+    public com.mycompany.app.view.MyDialogBottom L1;
+    public com.mycompany.app.view.MyDialogBottom M1;
+    public com.mycompany.app.dialog.DialogSetColumn N1;
+    public com.mycompany.app.dialog.DialogSetItem O1;
+    public com.mycompany.app.dialog.DialogSetBar P1;
+    public com.mycompany.app.dialog.DialogSaveConfirm Q1;
+    public boolean R1;
+    public com.mycompany.app.view.MyFadeFrame S1;
+    public boolean T1;
+    public int U1;
+    public com.mycompany.app.view.MyStatusRelative j1;
+    public com.mycompany.app.view.MyButtonImage k1;
+    public android.widget.TextView l1;
+    public com.mycompany.app.view.MyButtonImage m1;
+    public com.mycompany.app.view.MyButtonImage n1;
+    public com.mycompany.app.view.MyRecyclerView o1;
+    public com.mycompany.app.main.MenuIconAdapter p1;
+    public com.mycompany.app.view.MyManagerGrid q1;
+    public com.mycompany.app.quick.MenuDragHelper r1;
+    public androidx.recyclerview.widget.ItemTouchHelper s1;
+    public boolean t1;
+    public android.widget.TextView u1;
+    public com.mycompany.app.view.MyButtonImage v1;
+    public com.mycompany.app.view.MyButtonImage w1;
+    public com.mycompany.app.view.MyButtonImage x1;
+    public com.mycompany.app.view.MyRecyclerView y1;
+    public com.mycompany.app.main.MenuIconAdapter z1;
+
+    public SettingMenu()
+    {
+        return;
+    }
+
+    public static void s0(com.mycompany.app.setting.SettingMenu p3, boolean p4)
+    {
+        if (com.mycompany.app.pref.PrefRead.t) {
+            if (!p3.B0()) {
+                p3.x0();
+                com.mycompany.app.view.MyDialogBottom v0_4 = new com.mycompany.app.view.MyDialogBottom(p3);
+                p3.L1 = v0_4;
+                v0_4.d(com.mycompany.app.soulbrowser.R$layout.dialog_confirm, new com.mycompany.app.setting.SettingMenu$24(p3));
+                p3.L1.setOnDismissListener(new com.mycompany.app.setting.SettingMenu$25(p3, p4));
+            }
+        } else {
+            p3.getClass();
+        }
+        return;
+    }
+
+    public static void t0(com.mycompany.app.setting.SettingMenu p2, boolean p3)
+    {
+        if (p3 == 0) {
+            int v3_2 = p2.z1;
+            if (v3_2 != 0) {
+                int v3_3 = v3_2.s(68, 0);
+                p2.D0();
+                p2.H0(v3_3, 0);
+            }
+        } else {
+            int v3_4 = p2.p1;
+            if (v3_4 != 0) {
+                int v3_1 = v3_4.s(68, 0);
+                p2.D0();
+                p2.o1.post(new com.mycompany.app.setting.SettingMenu$16(p2, v3_1));
+            }
+        }
+        return;
+    }
+
+    public static void u0(int p8, int p9, com.mycompany.app.setting.SettingMenu p10, boolean p11)
+    {
+        if (!p10.B0()) {
+            p10.z0();
+            com.mycompany.app.dialog.DialogSetItem v0_3 = p10.p1;
+            if ((v0_3 != null) && (p10.z1 != null)) {
+                com.mycompany.app.dialog.DialogSetItem v0_2 = new com.mycompany.app.dialog.DialogSetItem;
+                v0_2(p10, p9, v0_3.v(0), p10.z1.v(0), new com.mycompany.app.setting.SettingMenu$29(p9, p8, p10, p11));
+                p10.O1 = v0_2;
+                v0_2.setOnDismissListener(new com.mycompany.app.setting.SettingMenu$30(p10));
+            }
+        }
+        return;
+    }
+
+    public static boolean v0(com.mycompany.app.setting.SettingMenu p3)
+    {
+        int v0_0 = p3.z1;
+        int v1 = 0;
+        if ((v0_0 != 0) && (v0_0.b() >= 7)) {
+            com.mycompany.app.main.MainUtil.x7(p3, com.mycompany.app.soulbrowser.R$string.not_space);
+            v1 = 1;
+        }
+        return v1;
+    }
+
+    public static void w0(com.mycompany.app.setting.SettingMenu p3, android.view.View p4, int p5, int p6, boolean p7)
+    {
+        com.mycompany.app.setting.SettingMenu$17 v0_0 = p3.K1;
+        if (v0_0 == null) {
+            if (v0_0 != null) {
+                v0_0.dismiss();
+                p3.K1 = 0;
+            }
+            if (p4 != null) {
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    p3.K1 = new android.widget.PopupMenu(p3, p4);
+                } else {
+                    p3.K1 = new android.widget.PopupMenu(new android.view.ContextThemeWrapper(p3, com.mycompany.app.soulbrowser.R$style.MenuThemeDark), p4);
+                }
+                com.mycompany.app.setting.SettingMenu$17 v0_4;
+                com.mycompany.app.view.MyStatusRelative v4_2 = p3.K1.getMenu();
+                if (!p7) {
+                    v0_4 = com.mycompany.app.soulbrowser.R$string.move_up;
+                } else {
+                    v0_4 = com.mycompany.app.soulbrowser.R$string.move_down;
+                }
+                v4_2.add(0, 1, 0, v0_4);
+                v4_2.add(0, 0, 0, com.mycompany.app.soulbrowser.R$string.edit);
+                v4_2.add(0, 2, 0, com.mycompany.app.soulbrowser.R$string.delete);
+                p3.K1.setOnMenuItemClickListener(new com.mycompany.app.setting.SettingMenu$17(p5, p6, p3, p7));
+                p3.K1.setOnDismissListener(new com.mycompany.app.setting.SettingMenu$18(p3));
+                com.mycompany.app.view.MyStatusRelative v4_5 = p3.j1;
+                if (v4_5 != null) {
+                    v4_5.post(new com.mycompany.app.setting.SettingMenu$19(p3));
+                }
+            }
+        }
+        return;
+    }
+
+    public final boolean A0()
+    {
+        boolean v0_0 = this.p1;
+        if ((v0_0) && (this.z1 != null)) {
+            if (!v0_0.x(this.I1, 0)) {
+                if (this.z1.x(this.J1, 0)) {
+                    return 1;
+                }
+            } else {
+                return 1;
+            }
+        }
+        return 0;
+    }
+
+    public final boolean B0()
+    {
+        if (this.L1 == null) {
+            if (this.M1 == null) {
+                if (this.N1 == null) {
+                    if (this.O1 == null) {
+                        if (this.P1 == null) {
+                            if (this.Q1 == null) {
+                                return 0;
+                            } else {
+                                return 1;
+                            }
+                        } else {
+                            return 1;
+                        }
+                    } else {
+                        return 1;
+                    }
+                } else {
+                    return 1;
+                }
+            } else {
+                return 1;
+            }
+        } else {
+            return 1;
+        }
+    }
+
+    public final void C0(boolean p6)
+    {
+        if ((this.p1 != null) && (this.z1 != null)) {
+            if (!this.R1) {
+                String v0_1 = 1;
+                this.R1 = 1;
+                com.mycompany.app.pref.PrefMain v1_0 = com.mycompany.app.pref.PrefMain.q(this.N0, 0);
+                if (!this.p1.x(this.I1, 0)) {
+                    v0_1 = 0;
+                } else {
+                    if (!p6) {
+                        com.mycompany.app.pref.PrefMain.u = "3,4,5,7,8,20,66,11,69,60,45,12,14,15,16,41,62,6,61,17,9,18,54,19,47,10,46,32,33,40";
+                        this.I1 = com.mycompany.app.main.MainUtil.S1("3,4,5,7,8,20,66,11,69,60,45,12,14,15,16,41,62,6,61,17,9,18,54,19,47,10,46,32,33,40");
+                    } else {
+                        com.mycompany.app.pref.PrefMain.u = com.mycompany.app.main.MainUtil.T1(this.p1.v(0));
+                    }
+                    if (!p6) {
+                        v1_0.p("mMenuItems");
+                    } else {
+                        v1_0.o("mMenuItems", com.mycompany.app.pref.PrefMain.u);
+                    }
+                }
+                if (!this.z1.x(this.J1, 0)) {
+                    if (v0_1 != null) {
+                        v1_0.a();
+                    }
+                } else {
+                    if (!p6) {
+                        com.mycompany.app.pref.PrefMain.v = "21,22,23,24,25";
+                        this.J1 = com.mycompany.app.main.MainUtil.S1("21,22,23,24,25");
+                    } else {
+                        com.mycompany.app.pref.PrefMain.v = com.mycompany.app.main.MainUtil.T1(this.z1.v(0));
+                    }
+                    if (!p6) {
+                        v1_0.p("mMidItems");
+                    } else {
+                        v1_0.o("mMidItems", com.mycompany.app.pref.PrefMain.v);
+                    }
+                }
+                if (!p6) {
+                    this.R1 = 0;
+                } else {
+                    this.finish();
+                }
+            } else {
+                return;
+            }
+        }
+        return;
+    }
+
+    public final void D0()
+    {
+        if (this.u1 != null) {
+            com.mycompany.app.view.MyButtonImage v0_6 = this.p1;
+            if (v0_6 != null) {
+                if (v0_6.b() <= 0) {
+                    this.u1.setVisibility(0);
+                    this.v1.setVisibility(8);
+                } else {
+                    this.u1.setVisibility(8);
+                    this.v1.setVisibility(0);
+                }
+                if (this.z1.b() <= 0) {
+                    this.E1.setVisibility(0);
+                    this.F1.setVisibility(8);
+                } else {
+                    this.E1.setVisibility(8);
+                    this.F1.setVisibility(0);
+                }
+            }
+        }
+        return;
+    }
+
+    public final void E0()
+    {
+        com.mycompany.app.view.MyManagerGrid v0 = this.q1;
+        if (v0 != null) {
+            int v1 = this.U1;
+            if (v1 != 0) {
+                if (v0.F != v1) {
+                    v0.x1(v1);
+                }
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void F0()
+    {
+        if (!com.mycompany.app.main.MainApp.B1) {
+            this.k1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_chevron_left_black_24);
+            this.l1.setTextColor(-16777216);
+            this.m1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_replay_black_4_20);
+            this.n1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_done_black_4_20);
+            this.o1.setBackgroundColor(-1);
+            this.u1.setTextColor(-16777216);
+            this.v1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_settings_black_24);
+            this.w1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_border_clear_black_24);
+            this.x1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_add_black_24);
+            this.y1.setBackgroundColor(-1);
+            this.E1.setTextColor(-16777216);
+            this.F1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_settings_black_24);
+            this.G1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_border_clear_black_24);
+            this.H1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_add_black_24);
+        } else {
+            this.k1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_chevron_left_dark_24);
+            this.l1.setTextColor(-328966);
+            this.m1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_replay_dark_4_20);
+            this.n1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_done_dark_4_20);
+            this.o1.setBackgroundColor(-14606047);
+            this.u1.setTextColor(-328966);
+            this.v1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_settings_dark_24);
+            this.w1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_border_clear_dark_24);
+            this.x1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_add_dark_24);
+            this.y1.setBackgroundColor(-14606047);
+            this.E1.setTextColor(-328966);
+            this.F1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_settings_dark_24);
+            this.G1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_border_clear_dark_24);
+            this.H1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_add_dark_24);
+        }
+        int v0_30;
+        if (!com.mycompany.app.main.MainApp.B1) {
+            v0_30 = 553648128;
+        } else {
+            v0_30 = -12632257;
+        }
+        this.k1.setBgPreColor(v0_30);
+        this.m1.setBgPreColor(v0_30);
+        this.n1.setBgPreColor(v0_30);
+        this.v1.setBgPreColor(v0_30);
+        this.w1.setBgPreColor(v0_30);
+        this.x1.setBgPreColor(v0_30);
+        this.F1.setBgPreColor(v0_30);
+        this.G1.setBgPreColor(v0_30);
+        this.H1.setBgPreColor(v0_30);
+        return;
+    }
+
+    public final void G0()
+    {
+        if (!this.B0()) {
+            com.mycompany.app.dialog.DialogSaveConfirm v0_2 = this.Q1;
+            if (v0_2 != null) {
+                v0_2.dismiss();
+                this.Q1 = 0;
+            }
+            com.mycompany.app.dialog.DialogSaveConfirm v0_1 = new com.mycompany.app.dialog.DialogSaveConfirm(this, new com.mycompany.app.setting.SettingMenu$33(this));
+            this.Q1 = v0_1;
+            v0_1.setOnDismissListener(new com.mycompany.app.setting.SettingMenu$34(this));
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void H0(int p3, boolean p4)
+    {
+        if (p3 >= 0) {
+            com.mycompany.app.view.MyStatusRelative v0 = this.j1;
+            if (v0 != null) {
+                v0.post(new com.mycompany.app.setting.SettingMenu$31(p3, this, p4));
+            }
+        }
+        return;
+    }
+
+    public final void onBackPressed()
+    {
+        if (!this.R1) {
+            if (!this.A0()) {
+                super.onBackPressed();
+                return;
+            } else {
+                this.G0();
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void onConfigurationChanged(android.content.res.Configuration p5)
+    {
+        super.onConfigurationChanged(p5);
+        this.E0();
+        android.view.Window v0_3 = this.P1;
+        if (v0_3 != null) {
+            int v2_0 = this.Z();
+            if (v0_3.Z != null) {
+                if (v2_0 != 0) {
+                    v2_0 = v0_3.j();
+                }
+                int v2_1;
+                if (v2_0 == 0) {
+                    v2_1 = 0;
+                } else {
+                    v2_1 = 8;
+                }
+                v0_3.Z.setVisibility(v2_1);
+            }
+        }
+        com.mycompany.app.main.MainApp.B1 = com.mycompany.app.main.MainUtil.L4(1, p5);
+        com.mycompany.app.main.MainApp.C1 = com.mycompany.app.main.MainUtil.L4(0, p5);
+        Exception v5_2 = this.p1;
+        if (v5_2 != null) {
+            v5_2.e();
+        }
+        Exception v5_3 = this.z1;
+        if (v5_3 != null) {
+            v5_3.e();
+        }
+        android.view.Window v0_4 = com.mycompany.app.main.MainApp.B1;
+        if (this.T1 != v0_4) {
+            this.T1 = v0_4;
+            Exception v5_5 = this.j1;
+            if (v5_5 != null) {
+                try {
+                    int v1_2;
+                    android.view.Window v0_5 = this.getWindow();
+                } catch (Exception v5_6) {
+                    v5_6.printStackTrace();
+                    return;
+                }
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    v1_2 = -460552;
+                } else {
+                    v1_2 = -16777216;
+                }
+                v5_5.b(v0_5, v1_2);
+                this.F0();
+                this.p0();
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void onCreate(android.os.Bundle p8)
+    {
+        super.onCreate(p8);
+        com.mycompany.app.main.MainUtil.U6(this);
+        this.I1 = com.mycompany.app.main.MainUtil.S1(com.mycompany.app.pref.PrefMain.u);
+        this.J1 = com.mycompany.app.main.MainUtil.S1(com.mycompany.app.pref.PrefMain.v);
+        this.T1 = com.mycompany.app.main.MainApp.B1;
+        com.mycompany.app.view.MyStatusRelative v8_8 = com.mycompany.app.pref.PrefMain.s;
+        this.U1 = v8_8;
+        if (v8_8 == null) {
+            this.U1 = 5;
+        }
+        this.setContentView(com.mycompany.app.soulbrowser.R$layout.setting_menu);
+        this.j1 = ((com.mycompany.app.view.MyStatusRelative) this.findViewById(com.mycompany.app.soulbrowser.R$id.main_layout));
+        this.k1 = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.title_icon));
+        this.l1 = ((android.widget.TextView) this.findViewById(com.mycompany.app.soulbrowser.R$id.title_text));
+        this.m1 = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_reset));
+        this.n1 = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_apply));
+        this.o1 = ((com.mycompany.app.view.MyRecyclerView) this.findViewById(com.mycompany.app.soulbrowser.R$id.menu_view));
+        this.u1 = ((android.widget.TextView) this.findViewById(com.mycompany.app.soulbrowser.R$id.menu_noti));
+        this.v1 = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.menu_set));
+        this.w1 = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.menu_space));
+        this.x1 = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.menu_add));
+        this.y1 = ((com.mycompany.app.view.MyRecyclerView) this.findViewById(com.mycompany.app.soulbrowser.R$id.mid_view));
+        this.E1 = ((android.widget.TextView) this.findViewById(com.mycompany.app.soulbrowser.R$id.mid_noti));
+        this.F1 = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.mid_set));
+        this.G1 = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.mid_space));
+        this.H1 = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.mid_add));
+        this.j1.setWindow(this.getWindow());
+        this.initMainScreenOn(this.j1);
+        this.l1.setText(com.mycompany.app.soulbrowser.R$string.list_menu);
+        this.F0();
+        this.k1.setOnClickListener(new com.mycompany.app.setting.SettingMenu$1(this));
+        this.m1.setOnClickListener(new com.mycompany.app.setting.SettingMenu$2(this));
+        this.n1.setOnClickListener(new com.mycompany.app.setting.SettingMenu$3(this));
+        this.q1 = new com.mycompany.app.view.MyManagerGrid(this.U1);
+        com.mycompany.app.view.MyStatusRelative v8_9 = new com.mycompany.app.main.MenuIconAdapter;
+        v8_9(this.o1, this.I1, 0, 1, new com.mycompany.app.setting.SettingMenu$4(this));
+        this.p1 = v8_9;
+        com.mycompany.app.view.MyStatusRelative v8_11 = new com.mycompany.app.quick.MenuDragHelper(new com.mycompany.app.setting.SettingMenu$5(this));
+        this.r1 = v8_11;
+        com.mycompany.app.setting.SettingMenu$15 v0_11 = new androidx.recyclerview.widget.ItemTouchHelper(v8_11);
+        this.s1 = v0_11;
+        v0_11.i(this.o1);
+        this.o1.setLayoutManager(this.q1);
+        this.o1.setAdapter(this.p1);
+        this.o1.h(new com.mycompany.app.setting.SettingMenu$6(this));
+        this.v1.setOnClickListener(new com.mycompany.app.setting.SettingMenu$7(this));
+        this.w1.setOnClickListener(new com.mycompany.app.setting.SettingMenu$8(this));
+        this.x1.setOnClickListener(new com.mycompany.app.setting.SettingMenu$9(this));
+        this.A1 = new com.mycompany.app.view.MyManagerLinear(0);
+        com.mycompany.app.view.MyStatusRelative v8_22 = new com.mycompany.app.main.MenuIconAdapter;
+        v8_22(this.y1, this.J1, 1, 1, new com.mycompany.app.setting.SettingMenu$10(this));
+        this.z1 = v8_22;
+        com.mycompany.app.view.MyStatusRelative v8_25 = new com.mycompany.app.quick.MenuDragHelper(new com.mycompany.app.setting.SettingMenu$11(this));
+        this.B1 = v8_25;
+        com.mycompany.app.setting.SettingMenu$15 v0_26 = new androidx.recyclerview.widget.ItemTouchHelper(v8_25);
+        this.C1 = v0_26;
+        v0_26.i(this.y1);
+        this.y1.setLayoutManager(this.A1);
+        this.y1.setAdapter(this.z1);
+        this.F1.setOnClickListener(new com.mycompany.app.setting.SettingMenu$12(this));
+        this.G1.setOnClickListener(new com.mycompany.app.setting.SettingMenu$13(this));
+        this.H1.setOnClickListener(new com.mycompany.app.setting.SettingMenu$14(this));
+        this.D0();
+        if (com.mycompany.app.pref.PrefRead.r) {
+            this.v1.setNoti(1);
+            this.F1.setNoti(1);
+            this.j1.post(new com.mycompany.app.setting.SettingMenu$15(this));
+        }
+        return;
+    }
+
+    public final void onDestroy()
+    {
+        super.onDestroy();
+        com.mycompany.app.view.MyFadeFrame v0_0 = this.k1;
+        if (v0_0 != null) {
+            v0_0.h();
+            this.k1 = 0;
+        }
+        com.mycompany.app.view.MyFadeFrame v0_14 = this.m1;
+        if (v0_14 != null) {
+            v0_14.h();
+            this.m1 = 0;
+        }
+        com.mycompany.app.view.MyFadeFrame v0_1 = this.n1;
+        if (v0_1 != null) {
+            v0_1.h();
+            this.n1 = 0;
+        }
+        com.mycompany.app.view.MyFadeFrame v0_2 = this.o1;
+        if (v0_2 != null) {
+            v0_2.m0();
+            this.o1 = 0;
+        }
+        com.mycompany.app.view.MyFadeFrame v0_3 = this.p1;
+        if (v0_3 != null) {
+            v0_3.z();
+            this.p1 = 0;
+        }
+        com.mycompany.app.view.MyFadeFrame v0_4 = this.r1;
+        if (v0_4 != null) {
+            v0_4.d = 0;
+            this.r1 = 0;
+        }
+        com.mycompany.app.view.MyFadeFrame v0_5 = this.v1;
+        if (v0_5 != null) {
+            v0_5.h();
+            this.v1 = 0;
+        }
+        com.mycompany.app.view.MyFadeFrame v0_6 = this.w1;
+        if (v0_6 != null) {
+            v0_6.h();
+            this.w1 = 0;
+        }
+        com.mycompany.app.view.MyFadeFrame v0_7 = this.x1;
+        if (v0_7 != null) {
+            v0_7.h();
+            this.x1 = 0;
+        }
+        com.mycompany.app.view.MyFadeFrame v0_8 = this.y1;
+        if (v0_8 != null) {
+            v0_8.m0();
+            this.y1 = 0;
+        }
+        com.mycompany.app.view.MyFadeFrame v0_9 = this.z1;
+        if (v0_9 != null) {
+            v0_9.z();
+            this.z1 = 0;
+        }
+        com.mycompany.app.view.MyFadeFrame v0_10 = this.B1;
+        if (v0_10 != null) {
+            v0_10.d = 0;
+            this.B1 = 0;
+        }
+        com.mycompany.app.view.MyFadeFrame v0_11 = this.F1;
+        if (v0_11 != null) {
+            v0_11.h();
+            this.F1 = 0;
+        }
+        com.mycompany.app.view.MyFadeFrame v0_12 = this.G1;
+        if (v0_12 != null) {
+            v0_12.h();
+            this.G1 = 0;
+        }
+        com.mycompany.app.view.MyFadeFrame v0_13 = this.H1;
+        if (v0_13 != null) {
+            v0_13.h();
+            this.H1 = 0;
+        }
+        com.mycompany.app.view.MyFadeFrame v0_15 = this.S1;
+        if (v0_15 != null) {
+            v0_15.d();
+            this.S1 = 0;
+        }
+        this.j1 = 0;
+        this.l1 = 0;
+        this.q1 = 0;
+        this.s1 = 0;
+        this.u1 = 0;
+        this.E1 = 0;
+        this.I1 = 0;
+        this.A1 = 0;
+        this.C1 = 0;
+        this.J1 = 0;
+        return;
+    }
+
+    public final void onPause()
+    {
+        super.onPause();
+        if (this.isFinishing()) {
+            this.x0();
+            this.y0();
+            android.widget.PopupMenu v0_4 = this.N1;
+            if (v0_4 != null) {
+                v0_4.dismiss();
+                this.N1 = 0;
+            }
+            this.z0();
+            android.widget.PopupMenu v0_0 = this.P1;
+            if (v0_0 != null) {
+                v0_0.dismiss();
+                this.P1 = 0;
+            }
+            android.widget.PopupMenu v0_1 = this.Q1;
+            if (v0_1 != null) {
+                v0_1.dismiss();
+                this.Q1 = 0;
+            }
+            android.widget.PopupMenu v0_3 = this.K1;
+            if (v0_3 != null) {
+                v0_3.dismiss();
+                this.K1 = 0;
+            }
+        }
+        return;
+    }
+
+    public final void x0()
+    {
+        int v0_0 = this.L1;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.L1 = 0;
+        }
+        return;
+    }
+
+    public final void y0()
+    {
+        int v0_0 = this.M1;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.M1 = 0;
+        }
+        return;
+    }
+
+    public final void z0()
+    {
+        int v0_0 = this.O1;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.O1 = 0;
+        }
+        return;
+    }
+}

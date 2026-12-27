@@ -1,0 +1,115 @@
+package com.mycompany.app.dialog;
+public class DialogSetImage extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int h0;
+    public android.app.Activity S;
+    public android.content.Context T;
+    public com.mycompany.app.dialog.DialogSetImage$ChangedListener U;
+    public final boolean V;
+    public android.widget.ImageView W;
+    public android.widget.TextView X;
+    public com.mycompany.app.view.MyRecyclerView Y;
+    public com.mycompany.app.view.MyLineText Z;
+    public com.mycompany.app.setting.SettingListAdapter a0;
+    public android.widget.PopupMenu b0;
+    public android.widget.PopupMenu c0;
+    public int d0;
+    public boolean e0;
+    public boolean f0;
+    public int g0;
+
+    public DialogSetImage(com.mycompany.app.image.ImageViewActivity p1, com.mycompany.app.dialog.DialogSetImage$ChangedListener p2)
+    {
+        super(p1);
+        super.S = p1;
+        super.T = super.getContext();
+        super.U = p2;
+        int v1_11 = super.i();
+        super.V = v1_11;
+        if (v1_11 == 0) {
+            super.d0 = com.mycompany.app.pref.PrefImage.r;
+            super.e0 = com.mycompany.app.pref.PrefImage.t;
+            super.f0 = com.mycompany.app.pref.PrefImage.v;
+            super.g0 = com.mycompany.app.pref.PrefImage.x;
+        } else {
+            super.d0 = com.mycompany.app.pref.PrefImage.s;
+            super.e0 = com.mycompany.app.pref.PrefImage.u;
+            super.f0 = com.mycompany.app.pref.PrefImage.w;
+            super.g0 = com.mycompany.app.pref.PrefImage.y;
+        }
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_set_image, new com.mycompany.app.dialog.DialogSetImage$1(super));
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.T != null) {
+            com.mycompany.app.setting.SettingListAdapter v0_5 = this.b0;
+            if (v0_5 != null) {
+                v0_5.dismiss();
+                this.b0 = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_6 = this.c0;
+            if (v0_6 != null) {
+                v0_6.dismiss();
+                this.c0 = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_1 = this.Y;
+            if (v0_1 != null) {
+                v0_1.m0();
+                this.Y = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_2 = this.Z;
+            if (v0_2 != null) {
+                v0_2.q();
+                this.Z = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_4 = this.a0;
+            if (v0_4 != null) {
+                v0_4.w();
+                this.a0 = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.U = 0;
+            this.W = 0;
+            this.X = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final java.util.ArrayList t()
+    {
+        int v5_6;
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_0 = this.e0;
+        int v2_2 = Math.round(com.mycompany.app.main.MainUtil.h6(this.T, ((float) this.g0)));
+        java.util.ArrayList v3_0 = new java.util.ArrayList();
+        boolean v10_0 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v10_0(0, com.mycompany.app.soulbrowser.R$string.type, com.mycompany.app.main.MainConst.Z[this.d0], 0, 0);
+        v3_0.add(v10_0);
+        int v4_2 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v4_2(1, com.mycompany.app.soulbrowser.R$string.size, com.mycompany.app.main.MainConst.a0[v1_0], com.mycompany.app.main.MainConst.b0[v1_0], 0);
+        v3_0.add(v4_2);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_1 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v1_1(2, com.mycompany.app.soulbrowser.R$string.page_split, com.mycompany.app.soulbrowser.R$string.split_info, 0, this.f0, 1);
+        v3_0.add(v1_1);
+        if (this.d0 != 0) {
+            v5_6 = 0;
+        } else {
+            v5_6 = 1;
+        }
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_3 = new com.mycompany.app.setting.SettingListAdapter$SettingItem();
+        v1_3.a = 10;
+        v1_3.b = 3;
+        v1_3.c = com.mycompany.app.soulbrowser.R$string.margin;
+        v1_3.n = 50;
+        v1_3.o = v2_2;
+        v1_3.r = v5_6;
+        v1_3.t = 0;
+        v3_0.add(v1_3);
+        return v3_0;
+    }
+}

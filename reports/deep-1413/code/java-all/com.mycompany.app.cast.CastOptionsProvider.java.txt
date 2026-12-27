@@ -1,0 +1,69 @@
+package com.mycompany.app.cast;
+public class CastOptionsProvider implements com.google.android.gms.cast.framework.OptionsProvider {
+
+    public CastOptionsProvider()
+    {
+        return;
+    }
+
+    public java.util.List getAdditionalSessionProviders(android.content.Context p1)
+    {
+        return 0;
+    }
+
+    public com.google.android.gms.cast.framework.CastOptions getCastOptions(android.content.Context p22)
+    {
+        boolean v0_1 = new com.google.android.gms.cast.framework.media.NotificationOptions$Builder();
+        java.util.ArrayList v4 = "com.google.android.gms.cast.framework.action.FORWARD";
+        int v5 = "com.google.android.gms.cast.framework.action.SKIP_NEXT";
+        com.google.android.gms.cast.framework.CastOptions$Builder v1_0 = java.util.Arrays.asList(new String[] {"com.google.android.gms.cast.framework.action.SKIP_PREV", "com.google.android.gms.cast.framework.action.STOP_CASTING"}));
+        String v3_2 = new int[] {2, 5});
+        if (v1_0 == null) {
+            throw new IllegalArgumentException("When setting actions to null, you must also set compatActionIndices to null.");
+        } else {
+            java.util.ArrayList v4_1 = v1_0.size();
+            if (2 > v4_1) {
+                throw new IllegalArgumentException(android.support.v4.media.a.g("Invalid number of compat actions: 2 > ", v4_1, "."));
+            } else {
+                int v5_0 = 0;
+                while (v5_0 < 2) {
+                    com.google.android.gms.cast.LaunchOptions v6_0 = v3_2[v5_0];
+                    if ((v6_0 < null) || (v6_0 >= v4_1)) {
+                        throw new IllegalArgumentException(android.support.v4.media.a.i("Index ", v6_0, " in compatActionIndices out of range: [0, ", (v4_1 - 1), "]"));
+                    } else {
+                        v5_0++;
+                    }
+                }
+                boolean v0_11;
+                v0_1.b = new java.util.ArrayList(v1_0);
+                v0_1.c = java.util.Arrays.copyOf(v3_2, 2);
+                v0_1.a = com.mycompany.app.cast.ExpandedControlsActivity.getName();
+                boolean v0_8 = v0_1.a();
+                com.google.android.gms.cast.framework.CastOptions v2_5 = new com.google.android.gms.cast.framework.media.CastMediaOptions$Builder();
+                v2_5.b = new com.mycompany.app.cast.CastOptionsProvider$ImagePickerImpl();
+                v2_5.c = v0_8;
+                v2_5.a = com.mycompany.app.cast.ExpandedControlsActivity.getName();
+                boolean v0_10 = v2_5.b;
+                if (v0_10) {
+                    v0_11 = v0_10.a;
+                } else {
+                    v0_11 = 0;
+                }
+                boolean v0_12 = new com.google.android.gms.cast.framework.media.CastMediaOptions;
+                v0_12("com.google.android.gms.cast.framework.media.MediaIntentReceiver", v2_5.a, v0_11, v2_5.c, 0, v2_5.d);
+                com.google.android.gms.cast.framework.CastOptions$Builder v1_10 = new com.google.android.gms.cast.framework.CastOptions$Builder();
+                v1_10.a = "6B292972";
+                boolean v0_14 = com.google.android.gms.internal.cast.zzev.b(v0_12).a(com.google.android.gms.cast.framework.CastOptions.A);
+                com.google.android.gms.cast.framework.CastOptions v2_8 = com.google.android.gms.cast.framework.CastOptions.y;
+                com.google.android.gms.cast.framework.zzj v18 = v2_8;
+                com.google.android.gms.internal.cast.zzez.c(v2_8, "use Optional.orNull() instead of Optional.or(null)");
+                com.google.android.gms.cast.framework.CastOptions v2_9 = com.google.android.gms.cast.framework.CastOptions.z;
+                com.google.android.gms.cast.framework.zzl v19 = v2_9;
+                com.google.android.gms.internal.cast.zzez.c(v2_9, "use Optional.orNull() instead of Optional.or(null)");
+                com.google.android.gms.cast.framework.CastOptions v20 = new com.google.android.gms.cast.framework.CastOptions;
+                v20(v1_10.a, v1_10.b, 0, v1_10.c, v1_10.d, ((com.google.android.gms.cast.framework.media.CastMediaOptions) v0_14), v1_10.e, v1_10.f, 0, 0, 0, v1_10.g, v1_10.h, 0, v18, v19);
+                return v20;
+            }
+        }
+    }
+}

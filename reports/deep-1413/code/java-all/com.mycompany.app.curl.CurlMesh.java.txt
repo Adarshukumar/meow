@@ -1,0 +1,563 @@
+package com.mycompany.app.curl;
+public class CurlMesh {
+    public static final float[] E;
+    public static final float[] F;
+    public static final float[] G;
+    public static final short[] H;
+    public final java.nio.ShortBuffer A;
+    public boolean B;
+    public float C;
+    public com.mycompany.app.main.MainItem$ViewItem D;
+    public final com.mycompany.app.curl.CurlMesh$Array a;
+    public final com.mycompany.app.curl.CurlMesh$Array b;
+    public final com.mycompany.app.curl.CurlMesh$Array c;
+    public final com.mycompany.app.curl.CurlMesh$Array d;
+    public final com.mycompany.app.curl.CurlMesh$Array e;
+    public final com.mycompany.app.curl.CurlMesh$Array f;
+    public final com.mycompany.app.curl.CurlMesh$Array g;
+    public final com.mycompany.app.curl.CurlMesh$Array h;
+    public final java.nio.FloatBuffer i;
+    public final java.nio.FloatBuffer j;
+    public final java.nio.FloatBuffer k;
+    public final java.nio.FloatBuffer l;
+    public final java.nio.FloatBuffer m;
+    public int n;
+    public boolean o;
+    public final int p;
+    public final com.mycompany.app.curl.CurlMesh$Vertex[] q;
+    public int r;
+    public int[] s;
+    public android.graphics.Bitmap t;
+    public android.graphics.Bitmap u;
+    public boolean v;
+    public int w;
+    public int x;
+    public boolean y;
+    public final java.nio.FloatBuffer z;
+
+    static CurlMesh()
+    {
+        float[] v1 = new float[4];
+        v1 = {0, 0, 0, 1056964608};
+        com.mycompany.app.curl.CurlMesh.E = v1;
+        short[] v0_3 = new float[4];
+        v0_3 = {0, 0, 0, 0};
+        com.mycompany.app.curl.CurlMesh.F = v0_3;
+        short[] v0_5 = new float[12];
+        v0_5 = {-1082130432, -1082130432, 0, 1065353216, -1082130432, 0, 1065353216, 1065353216, 0, -1082130432, 1065353216, 0};
+        com.mycompany.app.curl.CurlMesh.G = v0_5;
+        short[] v0_2 = new short[6];
+        v0_2 = {0, 1, 2, 0, 2, 3};
+        com.mycompany.app.curl.CurlMesh.H = v0_2;
+        return;
+    }
+
+    public CurlMesh()
+    {
+        this.y = 1;
+        this.o = 0;
+        java.nio.ShortBuffer v3_30 = new com.mycompany.app.curl.CurlMesh$Vertex[4];
+        this.q = v3_30;
+        this.v = 0;
+        this.p = 10;
+        this.e = new com.mycompany.app.curl.CurlMesh$Array(12);
+        this.c = new com.mycompany.app.curl.CurlMesh$Array(7);
+        this.d = new com.mycompany.app.curl.CurlMesh$Array(4);
+        this.b = new com.mycompany.app.curl.CurlMesh$Array(2);
+        this.h = new com.mycompany.app.curl.CurlMesh$Array(11);
+        java.nio.ShortBuffer v3_16 = 0;
+        while (v3_16 < 11) {
+            this.h.b(new com.mycompany.app.curl.CurlMesh$Vertex());
+            v3_16++;
+        }
+        this.f = new com.mycompany.app.curl.CurlMesh$Array(((this.p + 2) * 2));
+        this.a = new com.mycompany.app.curl.CurlMesh$Array(((this.p + 2) * 2));
+        this.g = new com.mycompany.app.curl.CurlMesh$Array(((this.p + 2) * 2));
+        java.nio.ShortBuffer v3_15 = 0;
+        while (v3_15 < ((this.p + 2) * 2)) {
+            this.g.b(new com.mycompany.app.curl.CurlMesh$ShadowVertex());
+            v3_15++;
+        }
+        java.nio.ShortBuffer v3_14 = 0;
+        while (v3_14 < 4) {
+            this.q[v3_14] = new com.mycompany.app.curl.CurlMesh$Vertex();
+            v3_14++;
+        }
+        int v2_1 = this.q;
+        java.nio.ShortBuffer v3_29 = v2_1[0];
+        java.nio.ShortBuffer v0_20 = v2_1[1];
+        java.nio.ByteOrder v6_16 = v2_1[3];
+        v6_16.d = -4616189618054758400;
+        v0_20.d = -4616189618054758400;
+        v0_20.c = -4616189618054758400;
+        v3_29.c = -4616189618054758400;
+        java.nio.ShortBuffer v0_21 = v2_1[2];
+        v6_16.c = 4607182418800017408;
+        v0_21.d = 4607182418800017408;
+        v0_21.c = 4607182418800017408;
+        v3_29.d = 4607182418800017408;
+        java.nio.ShortBuffer v0_24 = ((this.p * 2) + 6);
+        java.nio.ShortBuffer v3_34 = java.nio.ByteBuffer.allocateDirect((v0_24 * 12)).order(java.nio.ByteOrder.nativeOrder()).asFloatBuffer();
+        this.m = v3_34;
+        v3_34.position(0);
+        java.nio.ShortBuffer v3_39 = java.nio.ByteBuffer.allocateDirect((v0_24 * 8)).order(java.nio.ByteOrder.nativeOrder()).asFloatBuffer();
+        this.l = v3_39;
+        v3_39.position(0);
+        java.nio.ShortBuffer v0_3 = java.nio.ByteBuffer.allocateDirect((v0_24 * 16)).order(java.nio.ByteOrder.nativeOrder()).asFloatBuffer();
+        this.i = v0_3;
+        v0_3.position(0);
+        java.nio.ShortBuffer v0_5 = (this.p + 2);
+        java.nio.ShortBuffer v3_5 = java.nio.ByteBuffer.allocateDirect((v0_5 * 64)).order(java.nio.ByteOrder.nativeOrder()).asFloatBuffer();
+        this.j = v3_5;
+        v3_5.position(0);
+        java.nio.ShortBuffer v0_9 = java.nio.ByteBuffer.allocateDirect((v0_5 * 48)).order(java.nio.ByteOrder.nativeOrder()).asFloatBuffer();
+        this.k = v0_9;
+        v0_9.position(0);
+        this.r = 0;
+        this.n = 0;
+        this.z = java.nio.ByteBuffer.allocateDirect(48).order(java.nio.ByteOrder.nativeOrder()).asFloatBuffer();
+        this.A = java.nio.ByteBuffer.allocateDirect(12).order(java.nio.ByteOrder.nativeOrder()).asShortBuffer();
+        java.nio.ShortBuffer v0_16 = 0;
+        while (v0_16 < 12) {
+            this.z.put(com.mycompany.app.curl.CurlMesh.G[v0_16]);
+            v0_16++;
+        }
+        java.nio.ShortBuffer v0_17 = 0;
+        while (v0_17 < 6) {
+            this.A.put(com.mycompany.app.curl.CurlMesh.H[v0_17]);
+            v0_17++;
+        }
+        this.z.position(0);
+        this.A.position(0);
+        return;
+    }
+
+    public final void a(com.mycompany.app.curl.CurlMesh$Vertex p5)
+    {
+        java.nio.FloatBuffer v1_4 = this.m;
+        v1_4.put(((float) p5.e));
+        v1_4.put(((float) p5.f));
+        v1_4.put(((float) p5.g));
+        double v2_0 = this.i;
+        v2_0.put(((p5.b * ((float) android.graphics.Color.red(p5.a))) / 1132396544));
+        v2_0.put(((p5.b * ((float) android.graphics.Color.green(p5.a))) / 1132396544));
+        v2_0.put(((p5.b * ((float) android.graphics.Color.blue(p5.a))) / 1132396544));
+        v2_0.put((((float) android.graphics.Color.alpha(p5.a)) / 1132396544));
+        java.nio.FloatBuffer v1_5 = this.l;
+        v1_5.put(((float) p5.h));
+        v1_5.put(((float) p5.i));
+        return;
+    }
+
+    public final declared_synchronized void b(android.graphics.PointF p30, android.graphics.PointF p31, double p32)
+    {
+        com.mycompany.app.curl.CurlMesh v1 = this;
+        this.m.position(0);
+        this.i.position(0);
+        this.l.position(0);
+        com.mycompany.app.curl.CurlMesh$ShadowVertex v5_11 = Math.acos(((double) p31.x));
+        if (p31.y > 0) {
+            v5_11 = (- v5_11);
+        }
+        if (Double.compare(v5_11, 0) != 0) {
+            if (Double.compare(v5_11, 4614256656552045848) == 0) {
+                v5_11 -= 4502148214488346440;
+            }
+        } else {
+            v5_11 += 4502148214488346440;
+        }
+        this.h.c(this.d);
+        this.d.c = 0;
+        int v3_33 = 0;
+        while (v3_33 < 4) {
+            double v9_24 = ((com.mycompany.app.curl.CurlMesh$Vertex) this.h.e());
+            v9_24.b(this.q[v3_33]);
+            int v7_64 = ((double) (- p30.y));
+            v9_24.e = (v9_24.e + ((double) (- p30.x)));
+            v9_24.f = (v9_24.f + v7_64);
+            v9_24.a((- v5_11));
+            int v7_66 = 0;
+            while(true) {
+                int v8_26 = this.d;
+                if (v7_66 < v8_26.c) {
+                    int v8_28 = ((com.mycompany.app.curl.CurlMesh$Vertex) v8_26.d(v7_66));
+                    double v10_25 = v9_24.e;
+                    double v12_8 = v8_28.e;
+                    if (v10_25 <= v12_8) {
+                        if ((Double.compare(v10_25, v12_8) == 0) && (v9_24.f > v8_28.f)) {
+                            break;
+                        }
+                        v7_66++;
+                    } else {
+                    }
+                }
+                this.d.a(v7_66, v9_24);
+                v3_33++;
+                float v11 = 4614256656552045848;
+            }
+        }
+        int v3_34 = new int[][4];
+        int v7_14 = 1;
+        v3_34[0] = new int[] {0, 1});
+        v3_34[1] = new int[] {0, 2});
+        v3_34[2] = new int[] {1, 3});
+        v3_34[3] = new int[] {2, 3});
+        float v11_11 = ((com.mycompany.app.curl.CurlMesh$Vertex) this.d.d(0));
+        double v12_11 = ((com.mycompany.app.curl.CurlMesh$Vertex) this.d.d(2));
+        com.mycompany.app.curl.CurlMesh$Vertex v13_7 = ((com.mycompany.app.curl.CurlMesh$Vertex) this.d.d(3));
+        int v19 = v5_11;
+        if (Math.sqrt((((v11_11.f - v12_11.f) * (v11_11.f - v12_11.f)) + ((v11_11.e - v12_11.e) * (v11_11.e - v12_11.e)))) > Math.sqrt((((v11_11.f - v13_7.f) * (v11_11.f - v13_7.f)) + ((v11_11.e - v13_7.e) * (v11_11.e - v13_7.e))))) {
+            v3_34[1][1] = 3;
+            v3_34[2][1] = 2;
+        }
+        this.w = 0;
+        this.x = 0;
+        this.g.c(this.a);
+        v1.g.c(v1.f);
+        this.a.c = 0;
+        this.f.c = 0;
+        float v11_0 = (p32 * 4614256656552045848);
+        com.mycompany.app.curl.CurlMesh$Array v4_3 = this.e;
+        v4_3.c = 0;
+        if (this.p > 0) {
+            v4_3.b(Double.valueOf(0));
+        }
+        com.mycompany.app.curl.CurlMesh$Array v4_4 = 1;
+        while(true) {
+            com.mycompany.app.curl.CurlMesh$ShadowVertex v5_6 = this.p;
+            if (v4_4 >= v5_6) {
+                break;
+            }
+            this.e.b(Double.valueOf((((- v11_0) * ((double) v4_4)) / ((double) (v5_6 - 1)))));
+            v4_4++;
+        }
+        this.e.b(Double.valueOf((((com.mycompany.app.curl.CurlMesh$Vertex) this.d.d(3)).e - 4607182418800017408)));
+        com.mycompany.app.curl.CurlMesh$Array v4_10 = (((com.mycompany.app.curl.CurlMesh$Vertex) this.d.d(0)).e + 4607182418800017408);
+        int v6_0 = 0;
+        while(true) {
+            double v10_0 = this.e;
+            if (v6_0 >= v10_0.c) {
+                break;
+            }
+            double v14_0 = ((Double) v10_0.d(v6_0)).doubleValue();
+            double v10_3 = 0;
+            while(true) {
+                com.mycompany.app.curl.CurlMesh$Vertex v13_1 = this.d;
+                if (v10_3 >= v13_1.c) {
+                    break;
+                }
+                int v8_21 = ((com.mycompany.app.curl.CurlMesh$Vertex) v13_1.d(v10_3));
+                double v24_4 = v11_0;
+                float v11_5 = v8_21.e;
+                if ((v11_5 >= v14_0) && (v11_5 <= v4_10)) {
+                    double v9_21 = ((com.mycompany.app.curl.CurlMesh$Vertex) this.h.e());
+                    v9_21.b(v8_21);
+                    float v11_8 = this.d(this.d, v3_34, v9_21.e);
+                    if ((v11_8.c != v7_14) || (((com.mycompany.app.curl.CurlMesh$Vertex) v11_8.d(0)).f <= v8_21.f)) {
+                        if (v11_8.c > 1) {
+                            this.h.b(v9_21);
+                            this.h.c(v11_8);
+                        } else {
+                            this.c.b(v9_21);
+                            this.c.c(v11_8);
+                        }
+                    } else {
+                        this.c.c(v11_8);
+                        this.c.b(v9_21);
+                    }
+                }
+                v10_3++;
+                v11_0 = v24_4;
+                v7_14 = 1;
+            }
+            double v24_0 = v11_0;
+            com.mycompany.app.curl.CurlMesh$Array v4_35 = this.d(v13_1, v3_34, v14_0);
+            com.mycompany.app.curl.CurlMesh$ShadowVertex v5_20 = v4_35.c;
+            if (v5_20 != 2) {
+                if (v5_20 != null) {
+                    this.h.c(v4_35);
+                }
+            } else {
+                com.mycompany.app.curl.CurlMesh$ShadowVertex v5_23 = ((com.mycompany.app.curl.CurlMesh$Vertex) v4_35.d(0));
+                double v9_5 = ((com.mycompany.app.curl.CurlMesh$Vertex) v4_35.d(1));
+                if (v5_23.f >= v9_5.f) {
+                    this.c.c(v4_35);
+                } else {
+                    this.c.b(v9_5);
+                    this.c.b(v5_23);
+                }
+            }
+            while(true) {
+                com.mycompany.app.curl.CurlMesh$Array v4_38 = this.c;
+                if (v4_38.c <= 0) {
+                    break;
+                }
+                int v7_30;
+                double v12_2;
+                com.mycompany.app.curl.CurlMesh$Array v4_40 = ((com.mycompany.app.curl.CurlMesh$Vertex) v4_38.e());
+                this.h.b(v4_40);
+                if (v6_0 != 0) {
+                    if (v6_0 == (this.e.c - 1)) {
+                        v12_2 = v24_0;
+                        long v16 = 4614256656552045848;
+                        v4_40.e = (- (v4_40.e + v12_2));
+                        v4_40.g = (p32 * 4611686018427387904);
+                        v4_40.c = (- v4_40.c);
+                        this.w = (this.w + 1);
+                    } else {
+                        v12_2 = v24_0;
+                        if (Double.compare(v12_2, 0) != 0) {
+                            double v10_9 = ((v4_40.e / v12_2) * 4614256656552045848);
+                            v4_40.e = (p32 * Math.sin(v10_9));
+                            v4_40.g = (p32 - (Math.cos(v10_9) * p32));
+                            v4_40.c = (v4_40.c * Math.cos(v10_9));
+                            v4_40.b = ((float) ((Math.sqrt((Math.sin(v10_9) + 4607182418800017408)) * 4606281698659794944) + 4591870180174331904));
+                            if (v4_40.g < p32) {
+                                this.x = (this.x + 1);
+                                v7_30 = 1;
+                                if (v7_30 != this.o) {
+                                    v4_40.a = -1;
+                                } else {
+                                    v4_40.a = -7829368;
+                                }
+                                int v7_43 = v19;
+                                v4_40.a(v7_43);
+                                int v18_1 = v6_0;
+                                com.mycompany.app.curl.CurlMesh$ShadowVertex v5_33 = ((double) p30.y);
+                                double v24_3 = v7_43;
+                                v4_40.e = (v4_40.e + ((double) p30.x));
+                                v4_40.f = (v4_40.f + v5_33);
+                                this.a(v4_40);
+                                com.mycompany.app.curl.CurlMesh$ShadowVertex v5_34 = v4_40.g;
+                                if ((v5_34 > 0) && (v5_34 <= p32)) {
+                                    com.mycompany.app.curl.CurlMesh$ShadowVertex v5_37 = ((com.mycompany.app.curl.CurlMesh$ShadowVertex) this.g.e());
+                                    v5_37.d = v4_40.e;
+                                    v5_37.e = v4_40.f;
+                                    double v9_15 = v4_40.g;
+                                    v5_37.f = v9_15;
+                                    double v27 = (v9_15 / 4611686018427387904);
+                                    v5_37.b = (((double) (- p31.x)) * v27);
+                                    v5_37.c = (((double) (- p31.y)) * v27);
+                                    v5_37.a = (v9_15 / p32);
+                                    int v6_10 = this.a;
+                                    v6_10.a(((v6_10.c + 1) / 2), v5_37);
+                                }
+                                if (v4_40.g <= p32) {
+                                } else {
+                                    com.mycompany.app.curl.CurlMesh$ShadowVertex v5_41 = ((com.mycompany.app.curl.CurlMesh$ShadowVertex) this.g.e());
+                                    v5_41.d = v4_40.e;
+                                    v5_41.e = v4_40.f;
+                                    int v6_13 = v4_40.g;
+                                    v5_41.f = v6_13;
+                                    int v6_14 = (v6_13 - p32);
+                                    int v8_15 = (v6_14 / 4613937818241073152);
+                                    v5_41.b = (v4_40.c * v8_15);
+                                    v5_41.c = (v8_15 * v4_40.d);
+                                    v5_41.a = (v6_14 / (4611686018427387904 * p32));
+                                    com.mycompany.app.curl.CurlMesh$Array v4_42 = this.f;
+                                    v4_42.a(((v4_42.c + 1) / 2), v5_41);
+                                }
+                                v6_0 = v18_1;
+                                v19 = v24_3;
+                                v24_0 = v12_2;
+                            } else {
+                                this.w = (this.w + 1);
+                            }
+                        }
+                    }
+                    v7_30 = 0;
+                } else {
+                    this.x = (this.x + 1);
+                    v12_2 = v24_0;
+                    v7_30 = 1;
+                }
+            }
+            v7_14 = 1;
+            double v24 = v19;
+            v6_0++;
+            v11_0 = v24_0;
+            v4_10 = v14_0;
+        }
+        this.m.position(0);
+        this.i.position(0);
+        this.l.position(0);
+        this.j.position(0);
+        this.k.position(0);
+        this.n = 0;
+        int v0_6 = 0;
+        while(true) {
+            int v2_1 = this.a;
+            if (v0_6 >= v2_1.c) {
+                break;
+            }
+            int v2_15 = ((com.mycompany.app.curl.CurlMesh$ShadowVertex) v2_1.d(v0_6));
+            this.k.put(((float) v2_15.d));
+            this.k.put(((float) v2_15.e));
+            this.k.put(((float) v2_15.f));
+            this.k.put(((float) (v2_15.d + v2_15.b)));
+            this.k.put(((float) (v2_15.e + v2_15.c)));
+            this.k.put(((float) v2_15.f));
+            int v3_27 = 0;
+            while (v3_27 < 4) {
+                com.mycompany.app.curl.CurlMesh$Array v4_33 = com.mycompany.app.curl.CurlMesh.F[v3_27];
+                this.j.put(((float) ((((double) (com.mycompany.app.curl.CurlMesh.E[v3_27] - v4_33)) * v2_15.a) + ((double) v4_33))));
+                v3_27++;
+            }
+            this.j.put(com.mycompany.app.curl.CurlMesh.F);
+            this.n = (this.n + 2);
+            v0_6++;
+        }
+        this.r = 0;
+        int v6_1 = 0;
+        while(true) {
+            int v0_8 = this.f;
+            if (v6_1 >= v0_8.c) {
+                break;
+            }
+            int v0_12 = ((com.mycompany.app.curl.CurlMesh$ShadowVertex) v0_8.d(v6_1));
+            this.k.put(((float) v0_12.d));
+            this.k.put(((float) v0_12.e));
+            this.k.put(((float) v0_12.f));
+            this.k.put(((float) (v0_12.d + v0_12.b)));
+            this.k.put(((float) (v0_12.e + v0_12.c)));
+            this.k.put(((float) v0_12.f));
+            int v2_11 = 0;
+            while (v2_11 < 4) {
+                com.mycompany.app.curl.CurlMesh$Array v4_12 = com.mycompany.app.curl.CurlMesh.F[v2_11];
+                this.j.put(((float) ((((double) (com.mycompany.app.curl.CurlMesh.E[v2_11] - v4_12)) * v0_12.a) + ((double) v4_12))));
+                v2_11++;
+            }
+            this.j.put(com.mycompany.app.curl.CurlMesh.F);
+            this.r = (this.r + 2);
+            v6_1++;
+        }
+        this.j.position(0);
+        this.k.position(0);
+        return;
+    }
+
+    public final boolean c(javax.microedition.khronos.opengles.GL10 p8)
+    {
+        if (this.B) {
+            int v0_3 = this.C;
+            if (v0_3 <= 0) {
+                this.B = 0;
+                return 1;
+            } else {
+                this.C = (v0_3 - 1036831949);
+                p8.glEnable(3042);
+                p8.glBlendFunc(770, 771);
+                p8.glColor4f(1040522936, 1040522936, 1040522936, this.C);
+                p8.glEnableClientState(32884);
+                p8.glVertexPointer(3, 5126, 0, this.z);
+                p8.glDrawElements(4, 6, 5123, this.A);
+                p8.glDisableClientState(32884);
+                p8.glDisable(3042);
+                return 1;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final com.mycompany.app.curl.CurlMesh$Array d(com.mycompany.app.curl.CurlMesh$Array p18, int[][] p19, double p20)
+    {
+        com.mycompany.app.curl.CurlMesh v0_0 = this;
+        com.mycompany.app.curl.CurlMesh$Array v1 = p18;
+        com.mycompany.app.curl.CurlMesh$Array v5 = this.b;
+        int v6_6 = 0;
+        v5.c = 0;
+        int v7 = 0;
+        while (v7 < p19.length) {
+            int v16;
+            double v8_3 = ((com.mycompany.app.curl.CurlMesh$Vertex) v1.d(p19[v7][v6_6]));
+            com.mycompany.app.curl.CurlMesh$Vertex v9_3 = ((com.mycompany.app.curl.CurlMesh$Vertex) v1.d(p19[v7][1]));
+            com.mycompany.app.curl.CurlMesh$Vertex v10_1 = v8_3.e;
+            if (v10_1 <= p20) {
+                v16 = v7;
+            } else {
+                double v12_1 = v9_3.e;
+                if (v12_1 >= p20) {
+                } else {
+                    double v14_2 = ((p20 - v12_1) / (v10_1 - v12_1));
+                    com.mycompany.app.curl.CurlMesh$Vertex v10_5 = ((com.mycompany.app.curl.CurlMesh$Vertex) v0_0.h.e());
+                    v10_5.b(v9_3);
+                    v10_5.e = p20;
+                    v16 = v7;
+                    v10_5.f = (((v8_3.f - v9_3.f) * v14_2) + v10_5.f);
+                    v10_5.h = (((v8_3.h - v9_3.h) * v14_2) + v10_5.h);
+                    v10_5.i = (((v8_3.i - v9_3.i) * v14_2) + v10_5.i);
+                    v10_5.c = (((v8_3.c - v9_3.c) * v14_2) + v10_5.c);
+                    v10_5.d = (((v8_3.d - v9_3.d) * v14_2) + v10_5.d);
+                    v5.b(v10_5);
+                }
+            }
+            v7 = (v16 + 1);
+            v6_6 = 0;
+            v0_0 = this;
+            v1 = p18;
+        }
+        return v5;
+    }
+
+    public final void e()
+    {
+        java.nio.FloatBuffer v0 = this.m;
+        v0.position(0);
+        java.nio.FloatBuffer v2 = this.i;
+        v2.position(0);
+        java.nio.FloatBuffer v3 = this.l;
+        v3.position(0);
+        int v4 = 0;
+        while (v4 < 4) {
+            com.mycompany.app.curl.CurlMesh$Vertex v5_2 = ((com.mycompany.app.curl.CurlMesh$Vertex) this.h.d(0));
+            v5_2.b(this.q[v4]);
+            if (!this.o) {
+                v5_2.a = -1;
+            } else {
+                v5_2.a = -7829368;
+            }
+            this.a(v5_2);
+            v4++;
+        }
+        this.x = 4;
+        this.w = 0;
+        v0.position(0);
+        v2.position(0);
+        v3.position(0);
+        this.r = 0;
+        this.n = 0;
+        return;
+    }
+
+    public final declared_synchronized void f(android.graphics.Bitmap p2, android.graphics.Bitmap p3)
+    {
+        android.graphics.Bitmap v0 = this.u;
+        if (v0 != null) {
+            v0.recycle();
+        }
+        this.t = p2;
+        this.u = p3;
+        this.v = 1;
+        this.B = 0;
+        return;
+    }
+
+    public final void g(float p9, float p10)
+    {
+        com.mycompany.app.curl.CurlMesh$Vertex[] v0 = this.q;
+        double v1_3 = v0[0];
+        v1_3.h = ((double) p9);
+        v1_3.i = ((double) 0);
+        com.mycompany.app.curl.CurlMesh$Vertex v9_7 = v0[1];
+        v9_7.h = ((double) p9);
+        v9_7.i = ((double) 1065353216);
+        com.mycompany.app.curl.CurlMesh$Vertex v9_2 = v0[2];
+        v9_2.h = ((double) p10);
+        v9_2.i = ((double) 0);
+        com.mycompany.app.curl.CurlMesh$Vertex v9_4 = v0[3];
+        v9_4.h = ((double) p10);
+        v9_4.i = ((double) 1065353216);
+        return;
+    }
+}

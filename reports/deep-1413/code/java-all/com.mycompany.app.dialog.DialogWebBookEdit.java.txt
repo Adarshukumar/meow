@@ -1,0 +1,232 @@
+package com.mycompany.app.dialog;
+public class DialogWebBookEdit extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int w0;
+    public com.mycompany.app.main.MainActivity S;
+    public android.content.Context T;
+    public com.mycompany.app.view.MyDialogLinear U;
+    public com.mycompany.app.view.MyRoundImage V;
+    public com.mycompany.app.view.MyEditText W;
+    public android.widget.TextView X;
+    public com.mycompany.app.view.MyEditText Y;
+    public com.mycompany.app.view.MyLineFrame Z;
+    public android.widget.TextView a0;
+    public android.widget.TextView b0;
+    public com.mycompany.app.view.MyLineText c0;
+    public final boolean d0;
+    public String e0;
+    public String f0;
+    public com.mycompany.app.dialog.DialogWebBookEdit$BookEditListener g0;
+    public com.mycompany.app.dialog.DialogWebBookList h0;
+    public boolean i0;
+    public boolean j0;
+    public final boolean k0;
+    public com.mycompany.app.main.MainItem$ChildItem l0;
+    public String m0;
+    public String n0;
+    public String o0;
+    public String p0;
+    public final long q0;
+    public String r0;
+    public String s0;
+    public android.graphics.Bitmap t0;
+    public long u0;
+    public String v0;
+
+    public DialogWebBookEdit(com.mycompany.app.main.MainActivity p4, com.mycompany.app.main.MainItem$ChildItem p5, String p6, String p7, com.mycompany.app.dialog.DialogWebBookEdit$BookEditListener p8)
+    {
+        int v4_2;
+        int v8_2;
+        long v0;
+        super(p4);
+        super.S = p4;
+        super.T = super.getContext();
+        super.g0 = p8;
+        super.d0 = android.text.TextUtils.isEmpty(p6);
+        if (p5 == null) {
+            if (!com.mycompany.app.pref.PrefSync.h) {
+                v4_2 = com.mycompany.app.pref.PrefAlbum.H;
+            } else {
+                v4_2 = com.mycompany.app.pref.PrefAlbum.I;
+            }
+            super.k0 = 1;
+            v8_2 = 0;
+            v0 = 0;
+        } else {
+            v4_2 = p5.e;
+            v8_2 = p5.x;
+            v0 = p5.w;
+        }
+        if (android.text.TextUtils.isEmpty(v4_2)) {
+            v4_2 = "/";
+        }
+        super.l0 = p5;
+        super.m0 = p6;
+        super.n0 = p7;
+        super.o0 = v4_2;
+        super.p0 = v8_2;
+        super.q0 = v0;
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_web_book_edit, new com.mycompany.app.dialog.DialogWebBookEdit$1(super));
+        return;
+    }
+
+    public static void t(com.mycompany.app.dialog.DialogWebBookEdit p4, long p5)
+    {
+        int v0_0 = p4.W;
+        if (v0_0 != 0) {
+            int v0_2 = com.mycompany.app.main.MainUtil.N0(v0_0, 1);
+            if (!android.text.TextUtils.isEmpty(v0_2)) {
+                String v1_0 = com.mycompany.app.main.MainUtil.N0(p4.Y, 1);
+                if (!android.text.TextUtils.isEmpty(v1_0)) {
+                    p4.r0 = v1_0;
+                    p4.s0 = v0_2;
+                    p4.t0 = 0;
+                    p4.u0 = p5;
+                    p4.v0 = 0;
+                    if (p4.k0) {
+                        p4.k(new com.mycompany.app.dialog.DialogWebBookEdit$11(p4));
+                    } else {
+                        p4.v();
+                    }
+                } else {
+                    com.mycompany.app.main.MainUtil.w6(p4.Y);
+                    com.mycompany.app.main.MainUtil.x7(p4.T, com.mycompany.app.soulbrowser.R$string.input_url);
+                    p4.i0 = 0;
+                }
+            } else {
+                com.mycompany.app.main.MainUtil.w6(p4.W);
+                com.mycompany.app.main.MainUtil.x7(p4.T, com.mycompany.app.soulbrowser.R$string.input_name);
+                p4.i0 = 0;
+            }
+        }
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.T != null) {
+            this.u();
+            com.mycompany.app.view.MyLineText v0_7 = this.U;
+            if (v0_7 != null) {
+                v0_7.b();
+                this.U = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_1 = this.V;
+            if (v0_1 != null) {
+                v0_1.l();
+                this.V = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_2 = this.W;
+            if (v0_2 != null) {
+                v0_2.c();
+                this.W = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_3 = this.Y;
+            if (v0_3 != null) {
+                v0_3.c();
+                this.Y = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_5 = this.Z;
+            if (v0_5 != null) {
+                v0_5.a();
+                this.Z = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_6 = this.c0;
+            if (v0_6 != null) {
+                v0_6.q();
+                this.c0 = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.a0 = 0;
+            this.b0 = 0;
+            this.X = 0;
+            this.e0 = 0;
+            this.f0 = 0;
+            this.g0 = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void u()
+    {
+        int v0_0 = this.h0;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.h0 = 0;
+        }
+        return;
+    }
+
+    public final void v()
+    {
+        android.graphics.Bitmap v0_0 = this.U;
+        if (v0_0 != null) {
+            v0_0.e(0, 0, 1, 0);
+            if (!this.d0) {
+                android.graphics.Bitmap v0_5 = this.g0;
+                if (v0_5 != null) {
+                    this.t0 = v0_5.getIcon();
+                }
+            }
+            this.k(new com.mycompany.app.dialog.DialogWebBookEdit$12(this));
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void w(String p3, String p4, android.graphics.Bitmap p5)
+    {
+        if (this.V != null) {
+            if (!com.mycompany.app.main.MainUtil.I5(p5)) {
+                if (!android.text.TextUtils.isEmpty(p3)) {
+                    com.mycompany.app.main.MainItem$ViewItem v4_1 = new com.mycompany.app.main.MainItem$ViewItem();
+                    v4_1.a = 1;
+                    v4_1.q = p3;
+                    v4_1.s = p3;
+                    v4_1.t = 2;
+                    com.nostra13.universalimageloader.core.ImageLoader v3_3 = new com.nostra13.universalimageloader.core.DisplayImageOptions$Builder();
+                    v3_3.h = 1;
+                    v3_3.a(android.graphics.Bitmap$Config.RGB_565);
+                    v3_3.q = new com.nostra13.universalimageloader.core.display.NoneBitmapDisplayer();
+                    com.nostra13.universalimageloader.core.ImageLoader.g().d(v4_1, this.V, new com.nostra13.universalimageloader.core.DisplayImageOptions(v3_3), new com.mycompany.app.dialog.DialogWebBookEdit$8(this));
+                    return;
+                } else {
+                    this.j0 = 1;
+                    this.V.p(-460552, com.mycompany.app.soulbrowser.R$drawable.outline_public_black_24, p4);
+                    return;
+                }
+            } else {
+                this.j0 = 0;
+                this.V.setIconSmall(1);
+                this.V.setImageBitmap(p5);
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void x(String p5)
+    {
+        if (this.b0 != null) {
+            this.f0 = p5;
+            if ((!android.text.TextUtils.isEmpty(p5)) && (!p5.equals("/"))) {
+                android.widget.TextView v0_1 = this.b0;
+                StringBuilder v1_1 = new StringBuilder();
+                v1_1.append(this.T.getString(com.mycompany.app.soulbrowser.R$string.bookmark));
+                v1_1.append(p5);
+                v0_1.setText(v1_1.toString());
+            } else {
+                this.b0.setText(com.mycompany.app.soulbrowser.R$string.bookmark);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+}

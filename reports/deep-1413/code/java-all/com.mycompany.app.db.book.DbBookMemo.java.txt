@@ -1,0 +1,117 @@
+package com.mycompany.app.db.book;
+public class DbBookMemo extends android.database.sqlite.SQLiteOpenHelper {
+    public static com.mycompany.app.db.book.DbBookMemo c;
+
+    public static java.io.File a(android.content.Context p13, String p14)
+    {
+        if ((p13 != null) && (!android.text.TextUtils.isEmpty(p14))) {
+            int v4_1 = 0;
+            try {
+                java.io.BufferedWriter v8_1;
+                java.io.OutputStream v9_1;
+                java.io.File v13_2 = com.mycompany.app.db.DbUtil.g(com.mycompany.app.db.book.DbBookMemo.b(p13).getWritableDatabase(), "DbBookMemo_table", 0, 0, 0, 0);
+                try {
+                    if ((v13_2 == null) || (!v13_2.moveToFirst())) {
+                        v8_1 = 0;
+                        v9_1 = 0;
+                        if (v13_2 != null) {
+                            v13_2.close();
+                        }
+                        if (v8_1 != null) {
+                            try {
+                                v8_1.close();
+                            } catch (java.io.File v13_3) {
+                                v13_3.printStackTrace();
+                            }
+                        }
+                        if (v9_1 != null) {
+                            try {
+                                v9_1.close();
+                            } catch (java.io.File v13_4) {
+                                v13_4.printStackTrace();
+                            }
+                        }
+                        if (v4_1 != 0) {
+                            return new java.io.File(p14);
+                        } else {
+                            java.io.File v13_8 = new java.io.File(p14);
+                            if (v13_8.exists()) {
+                                v13_8.delete();
+                            }
+                            return 0;
+                        }
+                    } else {
+                        int v5_2 = v13_2.getColumnIndex("_text");
+                        int v6_1 = v13_2.getColumnIndex("_time");
+                        int v7_1 = v13_2.getColumnIndex("_order");
+                        v8_1 = 0;
+                        v9_1 = 0;
+                        do {
+                            if (v8_1 == null) {
+                                try {
+                                    v9_1 = com.mycompany.app.main.MainUtil.a1(p14, 0);
+                                    v8_1 = new java.io.BufferedWriter(new java.io.OutputStreamWriter(v9_1, java.nio.charset.StandardCharsets.UTF_8));
+                                } catch (int v10_3) {
+                                    v10_3.printStackTrace();
+                                }
+                                if (v8_1 == null) {
+                                }
+                            }
+                            if (com.mycompany.app.main.MainUtil.Z(v8_1)) {
+                                if (com.mycompany.app.main.MainUtil.b0(v8_1, "_text", v13_2.getString(v5_2))) {
+                                    if (com.mycompany.app.main.MainUtil.a0(v8_1, "_time", v13_2.getLong(v6_1))) {
+                                        if (com.mycompany.app.main.MainUtil.Y(v8_1, "_order", v13_2.getInt(v7_1))) {
+                                        }
+                                    } else {
+                                    }
+                                } else {
+                                }
+                            } else {
+                            }
+                        } while(
+    public static com.mycompany.app.db.book.DbBookMemo b(android.content.Context p5)
+    {
+        if (com.mycompany.app.db.book.DbBookMemo.c == null) {
+            if (com.mycompany.app.db.book.DbBookMemo.c == null) {
+                com.mycompany.app.db.book.DbBookMemo.c = new com.mycompany.app.db.book.DbBookMemo(com.mycompany.app.main.MainUtil.Q(p5), "DbBookMemo.db", 0, 1);
+            }
+        }
+        return com.mycompany.app.db.book.DbBookMemo.c;
+    }
+
+    public static void d(android.content.Context p3, long p4)
+    {
+        if ((p3 != null) && (p4 > 0)) {
+            com.mycompany.app.db.DbUtil.b(com.mycompany.app.db.book.DbBookMemo.b(p3).getWritableDatabase(), "DbBookMemo_table", p4);
+        }
+        return;
+    }
+
+    public static void e(android.content.Context p3, long p4, int p6)
+    {
+        if ((p3 != null) && (p4 > 0)) {
+            try {
+                android.content.ContentValues v0_2 = new android.content.ContentValues();
+                v0_2.put("_order", Integer.valueOf(p6));
+                com.mycompany.app.db.DbUtil.i(com.mycompany.app.db.book.DbBookMemo.b(p3).getWritableDatabase(), "DbBookMemo_table", v0_2, p4);
+                return;
+            } catch (Exception v3_3) {
+                v3_3.printStackTrace();
+            }
+        }
+        return;
+    }
+
+    public final void onCreate(android.database.sqlite.SQLiteDatabase p2)
+    {
+        p2.execSQL("CREATE TABLE DbBookMemo_table (_id INTEGER PRIMARY KEY, _text TEXT, _time INTEGER, _order INTEGER, _rsv1 TEXT, _rsv2 TEXT, _rsv3 TEXT, _rsv4 INTEGER, _rsv5 INTEGER, _rsv6 INTEGER);");
+        return;
+    }
+
+    public final void onUpgrade(android.database.sqlite.SQLiteDatabase p1, int p2, int p3)
+    {
+        p1.execSQL("DROP TABLE IF EXISTS DbBookMemo_table");
+        p1.execSQL("CREATE TABLE DbBookMemo_table (_id INTEGER PRIMARY KEY, _text TEXT, _time INTEGER, _order INTEGER, _rsv1 TEXT, _rsv2 TEXT, _rsv3 TEXT, _rsv4 INTEGER, _rsv5 INTEGER, _rsv6 INTEGER);");
+        return;
+    }
+}

@@ -1,0 +1,44 @@
+package com.mycompany.app.dialog;
+public class DialogSetLock extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int X;
+    public android.content.Context S;
+    public int T;
+    public com.mycompany.app.view.MyRecyclerView U;
+    public com.mycompany.app.view.MyLineText V;
+    public com.mycompany.app.setting.SettingListAdapter W;
+
+    public DialogSetLock(com.mycompany.app.setting.SettingSecure p2)
+    {
+        super(p2);
+        super.S = super.getContext();
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_set_list, new com.mycompany.app.dialog.DialogSetLock$1(super));
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.S != null) {
+            com.mycompany.app.setting.SettingListAdapter v0_3 = this.U;
+            if (v0_3 != null) {
+                v0_3.m0();
+                this.U = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_4 = this.V;
+            if (v0_4 != null) {
+                v0_4.q();
+                this.V = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_1 = this.W;
+            if (v0_1 != null) {
+                v0_1.w();
+                this.W = 0;
+            }
+            this.S = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+}

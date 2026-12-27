@@ -1,0 +1,174 @@
+package com.mycompany.app.quick;
+public class ListDragHelper extends androidx.recyclerview.widget.ItemTouchHelper$Callback {
+    public com.mycompany.app.quick.ListDragHelper$ListDragListener d;
+    public boolean e;
+    public int f;
+    public android.view.View g;
+    public int h;
+    public int i;
+    public boolean j;
+
+    public final void a(androidx.recyclerview.widget.RecyclerView$ViewHolder p3)
+    {
+        if ((this.e) && (this.i == -1)) {
+            int v0_4 = this.g;
+            if ((v0_4 != 0) && ((p3 != 0) && (v0_4.equals(p3.a)))) {
+                int v3_1 = p3.c();
+                if (this.h != v3_1) {
+                    this.i = v3_1;
+                }
+            }
+        }
+        return;
+    }
+
+    public final void b(androidx.recyclerview.widget.RecyclerView p2, androidx.recyclerview.widget.RecyclerView$ViewHolder p3)
+    {
+        this.o();
+        this.h = -1;
+        this.i = -1;
+        this.j = 0;
+        super.b(p2, p3);
+        return;
+    }
+
+    public final int e()
+    {
+        return this.f;
+    }
+
+    public final int f()
+    {
+        return androidx.recyclerview.widget.ItemTouchHelper$Callback.j(15, 0);
+    }
+
+    public final void k(android.graphics.Canvas p18, androidx.recyclerview.widget.RecyclerView p19, androidx.recyclerview.widget.RecyclerView$ViewHolder p20, float p21, float p22, int p23, boolean p24)
+    {
+        if (!this.j) {
+            if (p24) {
+                if ((p23 != 2) || (!this.e)) {
+                    float v5 = p21;
+                } else {
+                    android.view.View v9_1;
+                    android.view.View v4 = p20.a;
+                    if (v4 != null) {
+                        int v10 = v4.getWidth();
+                        int v11 = v4.getHeight();
+                        int v6_2 = ((v10 / 2) + (v4.getLeft() + ((int) p21)));
+                        int v8_2 = ((v11 / 2) + (v4.getTop() + ((int) p22)));
+                        int v12_4 = p19.getChildCount();
+                        int v13 = 0;
+                        while (v13 < v12_4) {
+                            android.view.View v15 = p19.getChildAt(v13);
+                            if ((v15 != null) && (!v15.equals(v4))) {
+                                android.view.View v9_0 = v15.getLeft();
+                                int v1_2 = v15.getTop();
+                                if ((v6_2 > v9_0) && ((v6_2 < (v9_0 + v10)) && ((v8_2 > v1_2) && (v8_2 < (v1_2 + v11))))) {
+                                    int v1_3 = v15.getTag();
+                                    if ((v1_3 != 0) && (((v1_3 instanceof com.mycompany.app.main.MainListAdapter2$MainListHolder)) && (((com.mycompany.app.main.MainListAdapter2$MainListHolder) v1_3).t != 2))) {
+                                        v9_1 = v15;
+                                        if (v9_1 != null) {
+                                            int v2_4 = this.g;
+                                            if ((v2_4 == 0) || (!v9_1.equals(v2_4))) {
+                                                this.o();
+                                                this.i = -1;
+                                                this.g = v9_1;
+                                                v9_1.setScaleX(1066192077);
+                                                this.g.setScaleY(1066192077);
+                                            }
+                                        } else {
+                                            this.o();
+                                            this.i = -1;
+                                        }
+                                        super.k(p18, p19, p20, p21, p22, p23, p24);
+                                        return;
+                                    }
+                                }
+                            }
+                            v13++;
+                            int v2 = p23;
+                        }
+                        v9_1 = 0;
+                    }
+                }
+                super.k(p18, p19, p20, p21, p22, p23, p24);
+                return;
+            } else {
+                super.k(p18, p19, p20, p21, p22, p23, p24);
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void l(androidx.recyclerview.widget.RecyclerView$ViewHolder p2, androidx.recyclerview.widget.RecyclerView$ViewHolder p3)
+    {
+        com.mycompany.app.quick.ListDragHelper$ListDragListener v0 = this.d;
+        if (v0 != null) {
+            int v3_1 = p3.c();
+            if (v0.b(p2.c(), v3_1)) {
+                this.o();
+                this.h = v3_1;
+                this.i = -1;
+                this.j = 0;
+            }
+        }
+        return;
+    }
+
+    public final void m(androidx.recyclerview.widget.RecyclerView$ViewHolder p5, int p6)
+    {
+        com.mycompany.app.quick.ListDragHelper$ListDragListener v0 = this.d;
+        if (p6 != 1) {
+            if (p6 != 2) {
+                if (p6 == 0) {
+                    if (this.g != null) {
+                        this.o();
+                        int v5_1 = this.h;
+                        if (v5_1 != -1) {
+                            int v3_0 = this.i;
+                            if ((v3_0 != -1) && (v5_1 != v3_0)) {
+                                this.j = 1;
+                                if (v0 != null) {
+                                    v0.c(v5_1, v3_0);
+                                }
+                            }
+                        }
+                    }
+                    this.h = -1;
+                    this.i = -1;
+                }
+            } else {
+                this.j = 0;
+                if (p5 != 0) {
+                    this.h = p5.c();
+                }
+            }
+        } else {
+            this.j = 0;
+        }
+        if ((!this.j) && (v0 != null)) {
+            v0.a(p6);
+        }
+        return;
+    }
+
+    public final void n()
+    {
+        return;
+    }
+
+    public final void o()
+    {
+        int v0_0 = this.g;
+        if (v0_0 != 0) {
+            v0_0.setScaleX(1065353216);
+            this.g.setScaleY(1065353216);
+            this.g = 0;
+            return;
+        } else {
+            return;
+        }
+    }
+}

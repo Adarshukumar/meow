@@ -1,0 +1,978 @@
+package com.mycompany.app.video;
+public class VideoControl extends com.mycompany.app.view.MyFadeRelative {
+    public android.view.View A;
+    public android.widget.TextView B;
+    public com.mycompany.app.view.MyButtonImage C;
+    public android.widget.LinearLayout D;
+    public com.mycompany.app.view.MyButtonImage E;
+    public com.mycompany.app.view.MyButtonImage F;
+    public com.mycompany.app.view.MyButtonImage G;
+    public com.mycompany.app.view.MyButtonImage H;
+    public com.mycompany.app.view.MyButtonImage I;
+    public com.mycompany.app.view.MyButtonImage J;
+    public com.mycompany.app.view.MyButtonImage K;
+    public com.mycompany.app.view.MyButtonCheck L;
+    public android.view.View M;
+    public com.mycompany.app.view.MyAreaView N;
+    public int O;
+    public int P;
+    public int Q;
+    public int R;
+    public android.view.View S;
+    public com.mycompany.app.view.MyButtonImage T;
+    public com.mycompany.app.view.MyButtonImage U;
+    public com.mycompany.app.view.MyButtonImage V;
+    public com.mycompany.app.view.MyButtonImage W;
+    public com.mycompany.app.view.MyButtonImage a0;
+    public com.mycompany.app.view.MyButtonImage b0;
+    public com.mycompany.app.view.MyButtonImage c0;
+    public com.mycompany.app.view.MyTextView d0;
+    public com.mycompany.app.view.MyButtonImage e0;
+    public com.mycompany.app.view.MyTextView f0;
+    public android.widget.SeekBar g0;
+    public android.widget.TextView h0;
+    public android.widget.TextView i0;
+    public boolean j0;
+    public boolean k0;
+    public com.mycompany.app.video.VideoControl$EventHandler l0;
+    public boolean m0;
+    public android.webkit.WebView n0;
+    public boolean o0;
+    public final android.widget.SeekBar$OnSeekBarChangeListener p0;
+    public android.content.Context v;
+    public com.mycompany.app.main.MainActivity w;
+    public android.view.Window x;
+    public com.mycompany.app.video.VideoControl$ControlListener y;
+    public boolean z;
+
+    public VideoControl(android.content.Context p1, android.util.AttributeSet p2)
+    {
+        super(p1, p2);
+        super.p0 = new com.mycompany.app.video.VideoControl$26(super);
+        super.v = p1;
+        return;
+    }
+
+    public static synthetic void h(com.mycompany.app.video.VideoControl p1)
+    {
+        p1.setIconsClickable(0);
+        return;
+    }
+
+    public static void i(com.mycompany.app.video.VideoControl p3)
+    {
+        int v0_0 = p3.y;
+        if (v0_0 != 0) {
+            p3.j0 = 1;
+            int v0_1 = v0_0.v();
+            if (v0_1 != 0) {
+                com.mycompany.app.video.VideoControl$ControlListener v2_0 = (p3.y.t() + 10000);
+                if (v2_0 <= v0_1) {
+                    v0_1 = v2_0;
+                }
+                p3.y.c(v0_1);
+                p3.x(1);
+            }
+        }
+        return;
+    }
+
+    public static void j(com.mycompany.app.video.VideoControl p3)
+    {
+        int v0_0 = p3.y;
+        if (v0_0 != 0) {
+            p3.j0 = 1;
+            if (v0_0.v() != 0) {
+                int v0_1 = (p3.y.t() + -10000);
+                if (v0_1 < 0) {
+                    v0_1 = 0;
+                }
+                p3.y.c(v0_1);
+                p3.x(1);
+            }
+        }
+        return;
+    }
+
+    private void setIconShow(boolean p5)
+    {
+        if (this.C != null) {
+            int v0_1 = 4;
+            if (p5 == null) {
+                this.B.setVisibility(4);
+                this.C.setVisibility(8);
+                this.D.setVisibility(4);
+                this.L.setVisibility(8);
+                this.T.setVisibility(8);
+                this.U.setVisibility(8);
+                this.V.setVisibility(8);
+                this.W.setVisibility(8);
+                this.a0.setVisibility(8);
+                this.c0.setVisibility(8);
+                this.d0.setVisibility(8);
+                this.e0.setVisibility(8);
+                this.f0.setVisibility(8);
+                this.N.setVisibility(4);
+            } else {
+                android.view.View v5_12 = this.n0;
+                if (v5_12 == null) {
+                    this.B.setVisibility(0);
+                    this.C.setVisibility(0);
+                    this.D.setVisibility(0);
+                    this.E.setVisibility(0);
+                    this.F.setVisibility(0);
+                    this.G.setVisibility(0);
+                    if (android.os.Build$VERSION.SDK_INT < 23) {
+                        this.H.setVisibility(8);
+                    } else {
+                        this.H.setVisibility(0);
+                    }
+                    this.I.setVisibility(0);
+                    this.K.setVisibility(0);
+                    this.L.setVisibility(0);
+                    this.T.setVisibility(0);
+                    this.U.setVisibility(0);
+                    this.V.setVisibility(0);
+                    this.W.setVisibility(0);
+                    this.a0.setVisibility(0);
+                    this.c0.setVisibility(0);
+                    this.d0.setVisibility(0);
+                    this.e0.setVisibility(0);
+                    this.f0.setVisibility(0);
+                    android.view.View v5_36 = this.N;
+                    if (v5_36.a()) {
+                        v0_1 = 0;
+                    }
+                    v5_36.setVisibility(v0_1);
+                    this.S.setVisibility(0);
+                } else {
+                    this.w(v5_12, this.o0);
+                    return;
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    private void setIconsClickable(boolean p2)
+    {
+        com.mycompany.app.view.MyButtonImage v0_0 = this.C;
+        if (v0_0 != null) {
+            v0_0.setClickable(p2);
+            this.E.setClickable(p2);
+            this.F.setClickable(p2);
+            this.G.setClickable(p2);
+            this.H.setClickable(p2);
+            this.I.setClickable(p2);
+            this.J.setClickable(p2);
+            this.K.setClickable(p2);
+            this.L.setClickable(p2);
+            this.T.setClickable(p2);
+            this.U.setClickable(p2);
+            this.V.setClickable(p2);
+            this.W.setClickable(p2);
+            this.a0.setClickable(p2);
+            this.b0.setClickable(p2);
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final boolean dispatchTouchEvent(android.view.MotionEvent p2)
+    {
+        boolean v0_0 = this.y;
+        if ((!v0_0) || (!v0_0.e())) {
+            return super.dispatchTouchEvent(p2);
+        } else {
+            this.setIconsPressed(0);
+            return 0;
+        }
+    }
+
+    public final void e()
+    {
+        super.e();
+        com.mycompany.app.view.MyButtonImage v0_0 = this.l0;
+        if (v0_0 != null) {
+            v0_0.removeMessages(0);
+            this.l0 = 0;
+        }
+        com.mycompany.app.view.MyButtonImage v0_15 = this.C;
+        if (v0_15 != null) {
+            v0_15.h();
+            this.C = 0;
+        }
+        com.mycompany.app.view.MyButtonImage v0_1 = this.E;
+        if (v0_1 != null) {
+            v0_1.h();
+            this.E = 0;
+        }
+        com.mycompany.app.view.MyButtonImage v0_2 = this.F;
+        if (v0_2 != null) {
+            v0_2.h();
+            this.F = 0;
+        }
+        com.mycompany.app.view.MyButtonImage v0_3 = this.G;
+        if (v0_3 != null) {
+            v0_3.h();
+            this.G = 0;
+        }
+        com.mycompany.app.view.MyButtonImage v0_4 = this.H;
+        if (v0_4 != null) {
+            v0_4.h();
+            this.H = 0;
+        }
+        com.mycompany.app.view.MyButtonImage v0_5 = this.I;
+        if (v0_5 != null) {
+            v0_5.h();
+            this.I = 0;
+        }
+        com.mycompany.app.view.MyButtonImage v0_6 = this.J;
+        if (v0_6 != null) {
+            v0_6.h();
+            this.J = 0;
+        }
+        com.mycompany.app.view.MyButtonImage v0_7 = this.K;
+        if (v0_7 != null) {
+            v0_7.h();
+            this.K = 0;
+        }
+        com.mycompany.app.view.MyButtonImage v0_8 = this.L;
+        if (v0_8 != null) {
+            v0_8.h();
+            this.L = 0;
+        }
+        com.mycompany.app.view.MyButtonImage v0_9 = this.N;
+        if (v0_9 != null) {
+            v0_9.m = 0;
+            v0_9.n = 0;
+            v0_9.o = 0;
+            v0_9.D = 0;
+            this.N = 0;
+        }
+        com.mycompany.app.view.MyButtonImage v0_10 = this.T;
+        if (v0_10 != null) {
+            v0_10.h();
+            this.T = 0;
+        }
+        com.mycompany.app.view.MyButtonImage v0_11 = this.U;
+        if (v0_11 != null) {
+            v0_11.h();
+            this.U = 0;
+        }
+        com.mycompany.app.view.MyButtonImage v0_12 = this.V;
+        if (v0_12 != null) {
+            v0_12.h();
+            this.V = 0;
+        }
+        com.mycompany.app.view.MyButtonImage v0_13 = this.W;
+        if (v0_13 != null) {
+            v0_13.h();
+            this.W = 0;
+        }
+        com.mycompany.app.view.MyButtonImage v0_14 = this.a0;
+        if (v0_14 != null) {
+            v0_14.h();
+            this.a0 = 0;
+        }
+        com.mycompany.app.view.MyButtonImage v0_16 = this.b0;
+        if (v0_16 != null) {
+            v0_16.h();
+            this.b0 = 0;
+        }
+        com.mycompany.app.view.MyButtonImage v0_17 = this.c0;
+        if (v0_17 != null) {
+            v0_17.h();
+            this.c0 = 0;
+        }
+        com.mycompany.app.view.MyButtonImage v0_18 = this.e0;
+        if (v0_18 != null) {
+            v0_18.h();
+            this.e0 = 0;
+        }
+        this.v = 0;
+        this.w = 0;
+        this.y = 0;
+        this.A = 0;
+        this.B = 0;
+        this.D = 0;
+        this.d0 = 0;
+        this.f0 = 0;
+        this.M = 0;
+        this.S = 0;
+        this.g0 = 0;
+        this.h0 = 0;
+        this.i0 = 0;
+        this.n0 = 0;
+        return;
+    }
+
+    public final String k(long p3)
+    {
+        long v0_0 = this.y;
+        if (v0_0 != 0) {
+            return com.mycompany.app.main.MainUtil.h2(((long) v0_0.v()), p3);
+        } else {
+            return 0;
+        }
+    }
+
+    public final void l(boolean p2)
+    {
+        if (this.l0 != null) {
+            this.y();
+            this.b(p2, 0);
+            this.l0.removeMessages(0);
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final boolean m()
+    {
+        boolean v0_0 = this.L;
+        if (v0_0) {
+            return v0_0.Q;
+        } else {
+            return 0;
+        }
+    }
+
+    public final boolean n()
+    {
+        boolean v0_0 = this.B;
+        int v1 = 0;
+        if (v0_0) {
+            if ((v0_0.isPressed()) || ((this.C.isPressed()) || ((this.D.isPressed()) || ((this.E.isPressed()) || ((this.F.isPressed()) || ((this.G.isPressed()) || ((this.H.isPressed()) || ((this.I.isPressed()) || ((this.J.isPressed()) || ((this.K.isPressed()) || ((this.L.isPressed()) || ((this.S.isPressed()) || ((this.T.isPressed()) || ((this.U.isPressed()) || ((this.V.isPressed()) || ((this.W.isPressed()) || ((this.a0.isPressed()) || (this.b0.isPressed())))))))))))))))))) {
+                v1 = 1;
+            }
+            return v1;
+        } else {
+            return 0;
+        }
+    }
+
+    public final boolean o(android.view.MotionEvent p3)
+    {
+        if (!this.o0) {
+            if (!this.m()) {
+                return 0;
+            } else {
+                if (p3 != 0) {
+                    this.L.onTouchEvent(p3);
+                }
+                return 1;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final void onConfigurationChanged(android.content.res.Configuration p1)
+    {
+        super.onConfigurationChanged(p1);
+        this.v();
+        return;
+    }
+
+    public final void onFinishInflate()
+    {
+        super.onFinishInflate();
+        this.A = this.findViewById(com.mycompany.app.soulbrowser.R$id.pad_bot);
+        this.B = ((android.widget.TextView) this.findViewById(com.mycompany.app.soulbrowser.R$id.title_view));
+        this.C = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_back));
+        this.D = ((android.widget.LinearLayout) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_frame));
+        this.E = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_rotate));
+        this.F = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_size));
+        this.G = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_loop));
+        this.H = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_rate));
+        this.I = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_crop));
+        this.J = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_pip));
+        this.K = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_setting));
+        this.L = ((com.mycompany.app.view.MyButtonCheck) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_lock));
+        this.M = this.findViewById(com.mycompany.app.soulbrowser.R$id.area_anchor);
+        this.N = ((com.mycompany.app.view.MyAreaView) this.findViewById(com.mycompany.app.soulbrowser.R$id.area_view));
+        this.S = this.findViewById(com.mycompany.app.soulbrowser.R$id.bottom_view);
+        this.T = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_frwd));
+        this.U = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_play));
+        this.V = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_ffwd));
+        this.W = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_audio));
+        this.a0 = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_sub));
+        this.b0 = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_down));
+        this.c0 = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_bright));
+        this.d0 = ((com.mycompany.app.view.MyTextView) this.findViewById(com.mycompany.app.soulbrowser.R$id.bright_info));
+        this.e0 = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_volume));
+        this.f0 = ((com.mycompany.app.view.MyTextView) this.findViewById(com.mycompany.app.soulbrowser.R$id.volume_info));
+        this.g0 = ((android.widget.SeekBar) this.findViewById(com.mycompany.app.soulbrowser.R$id.seek_bar));
+        this.h0 = ((android.widget.TextView) this.findViewById(com.mycompany.app.soulbrowser.R$id.total_time));
+        this.i0 = ((android.widget.TextView) this.findViewById(com.mycompany.app.soulbrowser.R$id.current_time));
+        this.O = ((int) com.mycompany.app.main.MainUtil.E(this.v, 1113587712));
+        this.P = ((int) com.mycompany.app.main.MainUtil.E(this.v, 1121452032));
+        this.R = ((int) com.mycompany.app.main.MainUtil.E(this.v, 1128792064));
+        this.v();
+        this.B.setOnClickListener(new com.mycompany.app.video.VideoControl$2());
+        this.C.setOnClickListener(new com.mycompany.app.video.VideoControl$3(this));
+        this.D.setOnClickListener(new com.mycompany.app.video.VideoControl$4());
+        this.t();
+        this.E.setOnClickListener(new com.mycompany.app.video.VideoControl$5(this));
+        this.F.setOnClickListener(new com.mycompany.app.video.VideoControl$6(this));
+        this.r();
+        this.G.setOnClickListener(new com.mycompany.app.video.VideoControl$7(this));
+        com.mycompany.app.video.VideoControl$EventHandler v0_45 = android.os.Build$VERSION.SDK_INT;
+        if (v0_45 < 23) {
+            this.H.setVisibility(8);
+        } else {
+            this.H.setOnClickListener(new com.mycompany.app.video.VideoControl$8(this));
+        }
+        this.I.setOnClickListener(new com.mycompany.app.video.VideoControl$9(this));
+        if (v0_45 < 26) {
+            this.J.setVisibility(8);
+        } else {
+            this.J.setOnClickListener(new com.mycompany.app.video.VideoControl$10(this));
+        }
+        this.K.setNoti(com.mycompany.app.pref.PrefVideo.u);
+        this.K.setOnClickListener(new com.mycompany.app.video.VideoControl$11(this));
+        this.L.setCheckArea(1);
+        this.L.setOnClickListener(new com.mycompany.app.video.VideoControl$12(this));
+        this.S.setOnClickListener(new com.mycompany.app.video.VideoControl$13());
+        this.T.setOnClickListener(new com.mycompany.app.video.VideoControl$14(this));
+        this.U.setOnClickListener(new com.mycompany.app.video.VideoControl$15(this));
+        this.V.setOnClickListener(new com.mycompany.app.video.VideoControl$16(this));
+        this.W.setOnClickListener(new com.mycompany.app.video.VideoControl$17(this));
+        this.a0.setOnClickListener(new com.mycompany.app.video.VideoControl$18(this));
+        if (this.m0) {
+            this.b0.setVisibility(0);
+        }
+        this.b0.setOnClickListener(new com.mycompany.app.video.VideoControl$19(this));
+        this.c0.setOnClickListener(new com.mycompany.app.video.VideoControl$20(this));
+        this.e0.setOnClickListener(new com.mycompany.app.video.VideoControl$21(this));
+        this.g0.setSplitTrack(0);
+        this.g0.setMax(1000);
+        this.g0.setOnSeekBarChangeListener(this.p0);
+        this.g0.setOnTouchListener(new com.mycompany.app.video.VideoControl$22(this));
+        this.setIconShow(1);
+        this.l0 = new com.mycompany.app.video.VideoControl$EventHandler(this);
+        return;
+    }
+
+    public final void onSizeChanged(int p1, int p2, int p3, int p4)
+    {
+        super.onSizeChanged(p1, p2, p3, p4);
+        this.v();
+        return;
+    }
+
+    public final void onVisibilityChanged(android.view.View p1, int p2)
+    {
+        super.onVisibilityChanged(p1, p2);
+        if (p2 == 0) {
+            this.v();
+        }
+        return;
+    }
+
+    public final void p(int p4, int p5)
+    {
+        String v0_0 = this.g0;
+        if (v0_0 != null) {
+            if (p4 != null) {
+                if (p4 >= 1000) {
+                    v0_0.setMax(1000);
+                    int v5_3 = Math.round(((((float) p5) / 1148846080) * ((float) p4)));
+                    this.y.c(v5_3);
+                    this.h0.setText(this.k(((long) p4)));
+                    this.i0.setText(this.k(((long) v5_3)));
+                    this.y.z(v5_3);
+                } else {
+                    v0_0.setMax(1);
+                    this.y.c(p5);
+                    this.h0.setText("00:01");
+                    this.i0.setText("00:00");
+                    this.y.z(p5);
+                }
+            } else {
+                this.s();
+                this.g0.setMax(0);
+                this.h0.setText("00:00");
+                this.i0.setText("00:00");
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void q()
+    {
+        com.mycompany.app.view.MyButtonImage v0_0 = this.D;
+        if (v0_0 != null) {
+            int v1_2;
+            if (!this.o0) {
+                v1_2 = com.mycompany.app.main.MainApp.y1;
+            } else {
+                v1_2 = com.mycompany.app.main.MainApp.w1;
+            }
+            int v2_1 = 0;
+            if (v0_0.getPaddingTop() != v1_2) {
+                this.D.setPaddingRelative(0, v1_2, com.mycompany.app.main.MainApp.y1, 0);
+            }
+            com.mycompany.app.view.MyButtonImage v0_4 = ((android.widget.RelativeLayout$LayoutParams) this.C.getLayoutParams());
+            if (v0_4 != null) {
+                if (this.o0) {
+                    v2_1 = (com.mycompany.app.main.MainApp.Z0 + v1_2);
+                }
+                if (v0_4.topMargin != v2_1) {
+                    v0_4.topMargin = v2_1;
+                    this.C.requestLayout();
+                    return;
+                } else {
+                    return;
+                }
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void r()
+    {
+        com.mycompany.app.view.MyButtonImage v0 = this.G;
+        if (v0 != null) {
+            if (!com.mycompany.app.pref.PrefVideo.m) {
+                v0.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_arrow_right_alt_white_24);
+            } else {
+                v0.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_repeat_white_24);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void s()
+    {
+        com.mycompany.app.view.MyButtonImage v0_0 = this.y;
+        if (v0_0 != null) {
+            if (this.U != null) {
+                if (!v0_0.F()) {
+                    if (!this.y.x()) {
+                        this.U.setImageResource(com.mycompany.app.soulbrowser.R$drawable.baseline_play_arrow_white_24);
+                    } else {
+                        this.U.setImageResource(com.mycompany.app.soulbrowser.R$drawable.baseline_pause_white_24);
+                    }
+                } else {
+                    this.U.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_error_noti_white_24);
+                }
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public void setIconClicked(boolean p1)
+    {
+        this.j0 = p1;
+        return;
+    }
+
+    public void setIconDown(boolean p4)
+    {
+        int v1 = 0;
+        if (this.o0) {
+            p4 = 0;
+        }
+        this.m0 = p4;
+        if (this.b0 != null) {
+            if (!this.m()) {
+                if (!this.m0) {
+                    v1 = 8;
+                }
+                this.b0.setVisibility(v1);
+            } else {
+                this.b0.setVisibility(8);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public void setIconsPressed(boolean p3)
+    {
+        android.widget.SeekBar v0_0 = this.B;
+        if (v0_0 != null) {
+            this.j0 = 0;
+            v0_0.setPressed(p3);
+            this.C.setPressed(p3);
+            this.D.setPressed(p3);
+            this.E.setPressed(p3);
+            this.F.setPressed(p3);
+            this.G.setPressed(p3);
+            this.H.setPressed(p3);
+            this.I.setPressed(p3);
+            this.J.setPressed(p3);
+            this.K.setPressed(p3);
+            this.L.setPressed(p3);
+            this.S.setPressed(p3);
+            this.T.setPressed(p3);
+            this.U.setPressed(p3);
+            this.V.setPressed(p3);
+            this.W.setPressed(p3);
+            this.a0.setPressed(p3);
+            this.b0.setPressed(p3);
+            this.g0.setPressed(p3);
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public void setRtl(boolean p1)
+    {
+        this.z = p1;
+        return;
+    }
+
+    public void setTouchLock(boolean p4)
+    {
+        if (this.L != null) {
+            int v1 = 0;
+            if (this.o0) {
+                p4 = 0;
+            }
+            if (p4 != this.m()) {
+                if (p4 == null) {
+                    this.setIconShow(1);
+                    this.L.setVisibility(0);
+                    this.L.l(0, 1);
+                    if (!this.m0) {
+                        v1 = 8;
+                    }
+                    this.b0.setVisibility(v1);
+                    com.mycompany.app.main.MainUtil.x7(this.v, com.mycompany.app.soulbrowser.R$string.touch_unlocked);
+                } else {
+                    this.setIconShow(0);
+                    this.L.setVisibility(0);
+                    this.L.l(1, 1);
+                    this.b0.setVisibility(8);
+                    com.mycompany.app.main.MainUtil.x7(this.v, com.mycompany.app.soulbrowser.R$string.touch_locked);
+                }
+                if (this.y != null) {
+                    this.post(new com.mycompany.app.video.VideoControl$25(this));
+                    return;
+                } else {
+                    return;
+                }
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public void setVisibility(int p2)
+    {
+        if (this.getVisibility() != p2) {
+            this.setIconsPressed(0);
+        }
+        super.setVisibility(p2);
+        return;
+    }
+
+    public final void t()
+    {
+        com.mycompany.app.view.MyButtonImage v0 = this.E;
+        if (v0 != null) {
+            int v1_1 = com.mycompany.app.pref.PrefVideo.l;
+            if (v1_1 != 1) {
+                if (v1_1 != 2) {
+                    v0.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_screen_rotation_white_24);
+                } else {
+                    v0.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_screen_lock_landscape_white_24);
+                }
+            } else {
+                v0.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_screen_lock_portrait_white_24);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void u()
+    {
+        if (this.B != null) {
+            this.n0 = 0;
+            int v0_2 = 0;
+            this.o0 = 0;
+            this.q();
+            if (!this.m()) {
+                this.setIconShow(1);
+                this.L.setVisibility(0);
+                this.L.l(0, 1);
+                if (!this.m0) {
+                    v0_2 = 8;
+                }
+                this.b0.setVisibility(v0_2);
+            } else {
+                this.setIconShow(0);
+                this.L.setVisibility(0);
+                this.L.l(1, 1);
+                this.b0.setVisibility(8);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void v()
+    {
+        android.view.View v0_0 = this.w;
+        if ((v0_0 != null) && ((this.x != null) && (this.A != null))) {
+            android.view.View v0_1;
+            if (v0_0 != null) {
+                v0_1 = v0_0.Z();
+            } else {
+                v0_1 = com.mycompany.app.main.MainUtil.s5(this.v);
+            }
+            android.view.View v0_2;
+            if (v0_1 != null) {
+                v0_2 = 0;
+            } else {
+                v0_2 = com.mycompany.app.main.MainUtil.B2(this.v, this.x, this.w.X());
+            }
+            if (v0_2 <= null) {
+                android.view.View v0_5 = this.A.getLayoutParams();
+                if (v0_5 != null) {
+                    v0_5.height = 0;
+                }
+                this.A.setVisibility(4);
+            } else {
+                android.view.ViewGroup$LayoutParams v2_2 = this.A.getLayoutParams();
+                if (v2_2 != null) {
+                    v2_2.height = v0_2;
+                }
+                this.A.setVisibility(0);
+            }
+        }
+        return;
+    }
+
+    public final void w(android.webkit.WebView p3, boolean p4)
+    {
+        if (this.B != null) {
+            this.n0 = p3;
+            this.o0 = p4;
+            this.q();
+            this.D.setVisibility(0);
+            this.T.setVisibility(8);
+            this.U.setVisibility(8);
+            this.V.setVisibility(8);
+            this.W.setVisibility(8);
+            this.a0.setVisibility(8);
+            this.b0.setVisibility(8);
+            this.N.setVisibility(8);
+            this.S.setVisibility(8);
+            if (!this.o0) {
+                this.B.setVisibility(0);
+                this.C.setVisibility(0);
+                this.E.setVisibility(0);
+                this.F.setVisibility(0);
+                this.G.setVisibility(0);
+                if (android.os.Build$VERSION.SDK_INT < 23) {
+                    this.H.setVisibility(8);
+                } else {
+                    this.H.setVisibility(0);
+                }
+                this.I.setVisibility(0);
+                this.K.setVisibility(0);
+                this.L.setVisibility(0);
+                this.c0.setVisibility(0);
+                this.d0.setVisibility(0);
+                this.e0.setVisibility(0);
+                this.f0.setVisibility(0);
+            } else {
+                this.B.setVisibility(4);
+                this.C.setVisibility(0);
+                this.E.setVisibility(0);
+                this.F.setVisibility(8);
+                this.G.setVisibility(0);
+                this.H.setVisibility(0);
+                this.I.setVisibility(8);
+                this.K.setVisibility(8);
+                this.L.setVisibility(8);
+                this.c0.setVisibility(8);
+                this.d0.setVisibility(8);
+                this.e0.setVisibility(8);
+                this.f0.setVisibility(8);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void x(boolean p7)
+    {
+        if (this.N != null) {
+            if (this.getVisibility() != 0) {
+                this.setIconsPressed(0);
+            }
+            com.mycompany.app.view.MyAreaView v0_1;
+            com.mycompany.app.view.MyAreaView v0_15 = this.w;
+            if (v0_15 != null) {
+                v0_1 = v0_15.Z();
+            } else {
+                v0_1 = com.mycompany.app.main.MainUtil.s5(this.v);
+            }
+            com.mycompany.app.view.MyAreaView v0_3;
+            if (v0_1 == null) {
+                v0_3 = this.P;
+            } else {
+                v0_3 = this.O;
+            }
+            if (this.Q == v0_3) {
+                if (!this.N.a()) {
+                    this.N.setVisibility(4);
+                } else {
+                    this.N.d(this.R, this.c0.getTop());
+                    if (!this.m()) {
+                        this.N.setVisibility(0);
+                    } else {
+                        this.N.setVisibility(4);
+                    }
+                    com.mycompany.app.view.MyAreaView v0_14 = this.N;
+                    if (v0_14.E) {
+                        v0_14.postDelayed(new com.mycompany.app.video.VideoControl$23(this), 100);
+                    }
+                }
+            } else {
+                this.Q = v0_3;
+                int v2_3 = ((android.widget.RelativeLayout$LayoutParams) this.M.getLayoutParams());
+                if (v2_3 == 0) {
+                } else {
+                    v2_3.height = v0_3;
+                    this.M.requestLayout();
+                    this.N.setSkipDraw(1);
+                }
+            }
+            this.g(1);
+            this.z(p7);
+        }
+        return;
+    }
+
+    public final void y()
+    {
+        if (this.g0 != null) {
+            if (this.k0) {
+                this.p(this.y.v(), this.g0.getProgress());
+                this.setIconsClickable(1);
+                this.k0 = 0;
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void z(boolean p8)
+    {
+        if (this.y != null) {
+            int v0_3 = this.l0;
+            if (v0_3 != 0) {
+                v0_3.removeMessages(0);
+                if (p8 != null) {
+                    if ((this.getVisibility() == 0) && (!this.k0)) {
+                        if (this.isEnabled()) {
+                            this.B.setText(this.y.M());
+                            this.t();
+                            this.r();
+                            this.s();
+                            if (this.y != null) {
+                                android.widget.TextView v8_17 = this.d0;
+                                if (v8_17 != null) {
+                                    if (!com.mycompany.app.pref.PrefVideo.r) {
+                                        v8_17.setText("S");
+                                    } else {
+                                        int v0_7 = new StringBuilder();
+                                        v0_7.append(com.mycompany.app.pref.PrefVideo.s);
+                                        v0_7.append("%");
+                                        v8_17.setText(v0_7.toString());
+                                    }
+                                    android.widget.TextView v8_19 = this.y.o();
+                                    int v0_9 = this.f0;
+                                    long v2_3 = new StringBuilder("");
+                                    v2_3.append(v8_19);
+                                    v0_9.setText(v2_3.toString());
+                                    if (v8_19 != null) {
+                                        this.e0.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_volume_up_white_24);
+                                    } else {
+                                        this.e0.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_volume_off_white_24);
+                                    }
+                                }
+                            }
+                            android.widget.TextView v8_23 = this.y.v();
+                            int v0_13 = this.y.t();
+                            this.l0.sendEmptyMessageDelayed(0, ((long) (1000 - (v0_13 % 1000))));
+                            if (v8_23 != null) {
+                                if (v8_23 >= 1000) {
+                                    this.g0.setMax(1000);
+                                    if (v0_13 <= v8_23) {
+                                        this.g0.setProgress(Math.round(((((float) v0_13) * 1148846080) / ((float) v8_23))));
+                                    } else {
+                                        this.g0.setProgress(1000);
+                                    }
+                                    this.h0.setText(this.k(((long) v8_23)));
+                                    this.i0.setText(this.k(((long) v0_13)));
+                                } else {
+                                    this.g0.setMax(v8_23);
+                                    if (v0_13 <= v8_23) {
+                                        this.g0.setProgress(v0_13);
+                                    } else {
+                                        this.g0.setProgress(v8_23);
+                                    }
+                                    this.h0.setText("00:01");
+                                    this.i0.setText("00:00");
+                                }
+                            } else {
+                                this.g0.setMax(0);
+                                this.g0.setProgress(0);
+                                this.h0.setText("00:00");
+                                this.i0.setText("00:00");
+                            }
+                            if (!this.y.x()) {
+                                this.y.z(v0_13);
+                            }
+                        } else {
+                            this.l0.sendEmptyMessageDelayed(0, 1000);
+                            return;
+                        }
+                    }
+                    return;
+                } else {
+                    this.s();
+                    this.l0.sendEmptyMessageDelayed(0, 1000);
+                    return;
+                }
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+}

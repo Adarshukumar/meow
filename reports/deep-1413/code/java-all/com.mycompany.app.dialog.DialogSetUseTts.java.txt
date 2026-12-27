@@ -1,0 +1,65 @@
+package com.mycompany.app.dialog;
+public class DialogSetUseTts extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int a0;
+    public com.mycompany.app.main.MainActivity S;
+    public android.content.Context T;
+    public com.mycompany.app.dialog.DialogSetFull$DialogApplyListener U;
+    public com.mycompany.app.view.MyButtonImage V;
+    public com.mycompany.app.view.MyRecyclerView W;
+    public com.mycompany.app.setting.SettingListAdapter X;
+    public com.mycompany.app.dialog.DialogSetTts Y;
+    public boolean Z;
+
+    public DialogSetUseTts(com.mycompany.app.web.WebViewActivity p1, com.mycompany.app.dialog.DialogSetFull$DialogApplyListener p2)
+    {
+        super(p1);
+        super.S = p1;
+        super.T = super.getContext();
+        super.U = p2;
+        super.Z = com.mycompany.app.pref.PrefTts.g;
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_set_option, new com.mycompany.app.dialog.DialogSetUseTts$1(super));
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.T != null) {
+            int v1_1 = com.mycompany.app.pref.PrefTts.g;
+            if (this.Z != v1_1) {
+                this.Z = v1_1;
+                com.mycompany.app.setting.SettingListAdapter v0_7 = this.U;
+                if (v0_7 != null) {
+                    v0_7.a();
+                }
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_1 = this.Y;
+            if (v0_1 != null) {
+                v0_1.dismiss();
+                this.Y = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_2 = this.V;
+            if (v0_2 != null) {
+                v0_2.h();
+                this.V = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_4 = this.W;
+            if (v0_4 != null) {
+                v0_4.m0();
+                this.W = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_5 = this.X;
+            if (v0_5 != null) {
+                v0_5.w();
+                this.X = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.U = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+}

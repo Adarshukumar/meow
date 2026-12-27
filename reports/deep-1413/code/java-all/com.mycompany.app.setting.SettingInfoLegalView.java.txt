@@ -1,0 +1,181 @@
+package com.mycompany.app.setting;
+public class SettingInfoLegalView extends com.mycompany.app.setting.SettingActivity {
+    public static final synthetic int O1;
+    public boolean D1;
+    public boolean E1;
+    public com.mycompany.app.view.MyCoverView F1;
+    public com.mycompany.app.main.MainTxtAdapter G1;
+    public com.mycompany.app.setting.SettingInfoLegalView$LoadTask H1;
+    public android.view.GestureDetector I1;
+    public android.view.ScaleGestureDetector J1;
+    public boolean K1;
+    public java.net.HttpURLConnection L1;
+    public java.io.InputStream M1;
+    public java.io.BufferedReader N1;
+
+    public SettingInfoLegalView()
+    {
+        return;
+    }
+
+    public final void D0(boolean p2)
+    {
+        com.mycompany.app.setting.SettingInfoLegalView$1 v0_0 = this.N1;
+        if (v0_0 != null) {
+            try {
+                v0_0.close();
+            } catch (com.mycompany.app.setting.SettingInfoLegalView$1 v0_4) {
+                v0_4.printStackTrace();
+            }
+        }
+        com.mycompany.app.setting.SettingInfoLegalView$1 v0_5 = this.M1;
+        if (v0_5 != null) {
+            try {
+                v0_5.close();
+            } catch (com.mycompany.app.setting.SettingInfoLegalView$1 v0_6) {
+                v0_6.printStackTrace();
+            }
+        }
+        if (p2 == null) {
+            java.net.HttpURLConnection v2_1 = this.L1;
+            this.L1 = 0;
+            if (v2_1 != null) {
+                this.b0(new com.mycompany.app.setting.SettingInfoLegalView$1(v2_1));
+                return;
+            } else {
+                return;
+            }
+        } else {
+            java.net.HttpURLConnection v2_2 = this.L1;
+            if (v2_2 != null) {
+                v2_2.disconnect();
+                this.L1 = 0;
+            }
+            return;
+        }
+    }
+
+    public final boolean dispatchTouchEvent(android.view.MotionEvent p3)
+    {
+        if (p3) {
+            if ((p3.getActionMasked() == 5) && ((p3.getPointerCount() > 1) && ((this.J1 == null) && (this.N0 != null)))) {
+                this.J1 = new android.view.ScaleGestureDetector(this, new com.mycompany.app.setting.SettingInfoLegalView$3(this));
+            }
+            android.view.ScaleGestureDetector v0_3 = this.I1;
+            if (v0_3 != null) {
+                v0_3.onTouchEvent(p3);
+            }
+            android.view.ScaleGestureDetector v0_5 = this.J1;
+            if (v0_5 != null) {
+                v0_5.onTouchEvent(p3);
+            }
+            return super.dispatchTouchEvent(p3);
+        } else {
+            return 0;
+        }
+    }
+
+    public final void onConfigurationChanged(android.content.res.Configuration p2)
+    {
+        super.onConfigurationChanged(p2);
+        int v0_0 = com.mycompany.app.main.MainApp.B1;
+        if (this.K1 != v0_0) {
+            this.K1 = v0_0;
+            Exception v2_4 = this.r1;
+            if (v2_4 != null) {
+                int v0_1;
+                if (v0_0 == 0) {
+                    v0_1 = -1;
+                } else {
+                    v0_1 = -14606047;
+                }
+                try {
+                    v2_4.setBackgroundColor(v0_1);
+                    Exception v2_2 = this.G1;
+                } catch (Exception v2_3) {
+                    v2_3.printStackTrace();
+                    return;
+                }
+                if (v2_2 == null) {
+                    return;
+                } else {
+                    v2_2.e();
+                    return;
+                }
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void onCreate(android.os.Bundle p3)
+    {
+        com.mycompany.app.setting.SettingInfoLegalView$LoadTask v3_4;
+        super.onCreate(p3);
+        this.K1 = com.mycompany.app.main.MainApp.B1;
+        this.D1 = this.getIntent().getBooleanExtra("EXTRA_WEB", 0);
+        com.mycompany.app.setting.SettingInfoLegalView$LoadTask v3_3 = this.getIntent().getBooleanExtra("EXTRA_TOS", 0);
+        this.E1 = v3_3;
+        if (v3_3 == null) {
+            v3_4 = com.mycompany.app.soulbrowser.R$string.notice_privacy;
+        } else {
+            v3_4 = com.mycompany.app.soulbrowser.R$string.notice_tos;
+        }
+        android.content.Context v0_3;
+        this.A0(com.mycompany.app.soulbrowser.R$layout.setting_legal, v3_4);
+        if (!com.mycompany.app.main.MainApp.B1) {
+            v0_3 = -1;
+        } else {
+            v0_3 = -14606047;
+        }
+        this.r1.setBackgroundColor(v0_3);
+        com.mycompany.app.setting.SettingInfoLegalView$LoadTask v3_8 = ((com.mycompany.app.view.MyCoverView) this.findViewById(com.mycompany.app.soulbrowser.R$id.load_view));
+        this.F1 = v3_8;
+        v3_8.k(1);
+        com.mycompany.app.setting.SettingInfoLegalView$LoadTask v3_9 = this.H1;
+        if (v3_9 != null) {
+            v3_9.c = 1;
+        }
+        this.H1 = 0;
+        com.mycompany.app.setting.SettingInfoLegalView$LoadTask v3_13 = new com.mycompany.app.setting.SettingInfoLegalView$LoadTask(this);
+        this.H1 = v3_13;
+        v3_13.b(this.N0);
+        return;
+    }
+
+    public final void onDestroy()
+    {
+        super.onDestroy();
+        com.mycompany.app.main.MainTxtAdapter v0_0 = this.F1;
+        if (v0_0 != null) {
+            v0_0.g();
+            this.F1 = 0;
+        }
+        com.mycompany.app.main.MainTxtAdapter v0_1 = this.G1;
+        if (v0_1 != null) {
+            v0_1.j = v0_1.b();
+            v0_1.e = 0;
+            v0_1.g = 0;
+            this.G1 = 0;
+        }
+        this.I1 = 0;
+        this.J1 = 0;
+        return;
+    }
+
+    public final void onPause()
+    {
+        super.onPause();
+        if (this.isFinishing()) {
+            this.D0(0);
+            int v0_3 = this.H1;
+            if (v0_3 != 0) {
+                v0_3.c = 1;
+            }
+            this.H1 = 0;
+        }
+        return;
+    }
+}

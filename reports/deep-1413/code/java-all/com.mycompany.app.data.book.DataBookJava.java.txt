@@ -1,0 +1,132 @@
+package com.mycompany.app.data.book;
+public class DataBookJava extends com.mycompany.app.data.book.DataBookList {
+    public java.util.List c;
+
+    public static com.mycompany.app.data.book.DataBookJava m(android.content.Context p2)
+    {
+        Throwable v2_1 = com.mycompany.app.main.MainApp.q(p2);
+        if (v2_1 != null) {
+            if (v2_1.v0 == null) {
+                if (v2_1.v0 == null) {
+                    v2_1.v0 = new com.mycompany.app.data.book.DataBookJava();
+                }
+            }
+            return v2_1.v0;
+        } else {
+            return new com.mycompany.app.data.book.DataBookJava();
+        }
+    }
+
+    public final void k(String p2)
+    {
+        if (!android.text.TextUtils.isEmpty(p2)) {
+            java.util.List v0_3 = this.c;
+            if (v0_3 != null) {
+                if (v0_3.contains(p2)) {
+                    return;
+                }
+            } else {
+                this.c = new java.util.ArrayList();
+            }
+            this.c.add(p2);
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void l(String p2)
+    {
+        try {
+            java.util.List v0_0 = this.c;
+        } catch (Exception v2_1) {
+            v2_1.printStackTrace();
+            return;
+        }
+        if (v0_0 != null) {
+            if (!v0_0.isEmpty()) {
+                if (!android.text.TextUtils.isEmpty(p2)) {
+                    this.c.remove(p2);
+                    return;
+                } else {
+                    return;
+                }
+            } else {
+            }
+        }
+        return;
+    }
+
+    public final boolean n(String p3)
+    {
+        try {
+            java.util.List v1_0 = this.c;
+        } catch (boolean v3_2) {
+            v3_2.printStackTrace();
+            return 0;
+        }
+        if (v1_0 != null) {
+            if (!v1_0.isEmpty()) {
+                if (!android.text.TextUtils.isEmpty(p3)) {
+                    return this.c.contains(p3);
+                } else {
+                    return 0;
+                }
+            } else {
+            }
+        }
+        return 0;
+    }
+
+    public final boolean o(String p3)
+    {
+        try {
+            java.util.List v1_0 = this.c;
+        } catch (boolean v3_2) {
+            v3_2.printStackTrace();
+            return 0;
+        }
+        if (v1_0 != null) {
+            if (!v1_0.isEmpty()) {
+                boolean v3_3 = com.mycompany.app.main.MainUtil.o6(p3);
+                if (!android.text.TextUtils.isEmpty(v3_3)) {
+                    return this.c.contains(v3_3);
+                } else {
+                    return 0;
+                }
+            } else {
+            }
+        }
+        return 0;
+    }
+
+    public final boolean p(String p3, String p4)
+    {
+        try {
+            java.util.List v1_0 = this.c;
+        } catch (boolean v3_6) {
+            v3_6.printStackTrace();
+            return 0;
+        }
+        if (v1_0 != null) {
+            if (!v1_0.isEmpty()) {
+                boolean v3_7 = com.mycompany.app.main.MainUtil.o6(p3);
+                if (!android.text.TextUtils.isEmpty(v3_7)) {
+                    if (!this.c.contains(v3_7)) {
+                        if (!android.text.TextUtils.isEmpty(p4)) {
+                            return this.c.contains(p4);
+                        } else {
+                            return 0;
+                        }
+                    } else {
+                        return 1;
+                    }
+                } else {
+                    return 0;
+                }
+            } else {
+            }
+        }
+        return 0;
+    }
+}

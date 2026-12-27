@@ -1,0 +1,183 @@
+package com.mycompany.app.setting;
+public class SettingVideo extends com.mycompany.app.setting.SettingActivity {
+    public static final synthetic int F1;
+    public android.widget.PopupMenu D1;
+    public com.mycompany.app.dialog.DialogSeekSimple E1;
+
+    public SettingVideo()
+    {
+        return;
+    }
+
+    public static boolean D0(android.content.Context p5)
+    {
+        String v0_0 = 0;
+        if (p5 != null) {
+            String v3 = 1;
+            if (!com.mycompany.app.pref.PrefVideo.j) {
+                com.mycompany.app.pref.PrefVideo.j = 1;
+                com.mycompany.app.pref.PrefSet.j(p5, 13, "mPipHome");
+                v0_0 = 1;
+            }
+            if (!com.mycompany.app.pref.PrefVideo.k) {
+                com.mycompany.app.pref.PrefVideo.k = 1;
+                com.mycompany.app.pref.PrefSet.j(p5, 13, "mCutOut");
+                v0_0 = 1;
+            }
+            if (!com.mycompany.app.pref.PrefVideo.o) {
+                com.mycompany.app.pref.PrefVideo.o = 1;
+                com.mycompany.app.pref.PrefSet.j(p5, 13, "mDragBright");
+                v0_0 = 1;
+            }
+            if (!com.mycompany.app.pref.PrefVideo.n) {
+                com.mycompany.app.pref.PrefVideo.n = 1;
+                com.mycompany.app.pref.PrefSet.j(p5, 13, "mDragVolume");
+                v0_0 = 1;
+            }
+            if (!com.mycompany.app.pref.PrefVideo.p) {
+                com.mycompany.app.pref.PrefVideo.p = 1;
+                com.mycompany.app.pref.PrefSet.j(p5, 13, "mDragSeek");
+                v0_0 = 1;
+            }
+            if (com.mycompany.app.pref.PrefVideo.q == 100) {
+                v3 = v0_0;
+            } else {
+                com.mycompany.app.pref.PrefVideo.q = 100;
+                com.mycompany.app.pref.PrefSet.j(p5, 13, "mSeekSense");
+            }
+            String v0_6 = com.mycompany.app.main.MainApp.b1;
+            int v1_6 = (v0_6 * 2);
+            if ((com.mycompany.app.pref.PrefVideo.x != 3) || ((com.mycompany.app.pref.PrefVideo.y != 3) || ((com.mycompany.app.pref.PrefVideo.z != 3) || ((com.mycompany.app.pref.PrefVideo.A != v0_6) || ((com.mycompany.app.pref.PrefVideo.B != v0_6) || ((com.mycompany.app.pref.PrefVideo.C != v1_6) || (com.mycompany.app.pref.PrefVideo.D != v1_6))))))) {
+                com.mycompany.app.pref.PrefVideo.x = 3;
+                com.mycompany.app.pref.PrefVideo.y = 3;
+                com.mycompany.app.pref.PrefVideo.z = 3;
+                com.mycompany.app.pref.PrefVideo.A = v0_6;
+                com.mycompany.app.pref.PrefVideo.B = v0_6;
+                com.mycompany.app.pref.PrefVideo.C = v1_6;
+                com.mycompany.app.pref.PrefVideo.D = v1_6;
+                com.mycompany.app.pref.PrefVideo v5_1 = com.mycompany.app.pref.PrefVideo.q(p5);
+                v5_1.p("mTapLeft");
+                v5_1.p("mTapRight");
+                v5_1.p("mTapCenter");
+                v5_1.p("mPortAreaLeft");
+                v5_1.p("mPortAreaRight");
+                v5_1.p("mLandAreaLeft");
+                v5_1.p("mLandAreaRight");
+                v5_1.b();
+            }
+            return v3;
+        } else {
+            return 0;
+        }
+    }
+
+    public static String E0(int p1)
+    {
+        StringBuilder v0_1 = new StringBuilder();
+        v0_1.append(p1);
+        v0_1.append("%");
+        return v0_1.toString();
+    }
+
+    public final void a0(int p7, int p8, android.content.Intent p9)
+    {
+        if ((p7 == 3) && (p8 == -1)) {
+            com.mycompany.app.setting.SettingListAdapter v7_2 = this.t1;
+            if (v7_2 != null) {
+                com.mycompany.app.setting.SettingListAdapter$SettingItem v8_1 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+                v8_1(12, com.mycompany.app.soulbrowser.R$string.lock_type, com.mycompany.app.main.MainConst.U[com.mycompany.app.pref.PrefSecret.A], com.mycompany.app.soulbrowser.R$string.touch_lock_info, 3);
+                v7_2.A(v8_1);
+            }
+        }
+        return;
+    }
+
+    public final void onCreate(android.os.Bundle p5)
+    {
+        super.onCreate(p5);
+        this.d0(3, 0);
+        this.A0(com.mycompany.app.soulbrowser.R$layout.setting_list, com.mycompany.app.soulbrowser.R$string.setting);
+        this.u1 = com.mycompany.app.main.MainApp.x1;
+        this.z0(16, new com.mycompany.app.setting.SettingVideo$1(this));
+        com.mycompany.app.setting.SettingListAdapter v5_4 = new com.mycompany.app.setting.SettingListAdapter(((java.util.ArrayList) this.s0()), 0, this.s1, new com.mycompany.app.setting.SettingVideo$2(this));
+        this.t1 = v5_4;
+        this.r1.setAdapter(v5_4);
+        this.B0();
+        return;
+    }
+
+    public final void onPause()
+    {
+        super.onPause();
+        if (this.isFinishing()) {
+            com.mycompany.app.dialog.DialogSeekSimple v0_1 = this.D1;
+            if (v0_1 != null) {
+                v0_1.dismiss();
+                this.D1 = 0;
+            }
+            com.mycompany.app.dialog.DialogSeekSimple v0_2 = this.E1;
+            if (v0_2 != null) {
+                v0_2.dismiss();
+                this.E1 = 0;
+            }
+        }
+        return;
+    }
+
+    public final java.util.List s0()
+    {
+        int v7_2;
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_0 = android.os.Build$VERSION.SDK_INT;
+        if (v1_0 >= 26) {
+            v7_2 = 0;
+        } else {
+            v7_2 = com.mycompany.app.soulbrowser.R$string.pip_info;
+        }
+        int v8_1;
+        if (v1_0 < 28) {
+            v8_1 = 3;
+        } else {
+            v8_1 = 1;
+        }
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v5_4 = new StringBuilder();
+        v5_4.append(this.getString(com.mycompany.app.soulbrowser.R$string.drag_seek_info));
+        v5_4.append("\n");
+        v5_4.append(this.getString(com.mycompany.app.soulbrowser.R$string.not_support_site));
+        String v15 = v5_4.toString();
+        int v23 = (com.mycompany.app.pref.PrefVideo.p ^ 1);
+        int v14_1 = new java.util.ArrayList();
+        v14_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(0, 1));
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v12_0 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_0(1, com.mycompany.app.soulbrowser.R$string.pip_home, v7_2, v8_1, com.mycompany.app.pref.PrefVideo.j, 1);
+        v14_1.add(v12_0);
+        if (v1_0 >= 28) {
+            com.mycompany.app.setting.SettingListAdapter$SettingItem v1_7 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+            v1_7(2, com.mycompany.app.soulbrowser.R$string.display_cutout, com.mycompany.app.soulbrowser.R$string.display_cutout_info, 2, com.mycompany.app.pref.PrefVideo.k, 1);
+            v14_1.add(v1_7);
+        }
+        v14_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(3, 0));
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_10 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v1_10(4, com.mycompany.app.soulbrowser.R$string.drag_bright, com.mycompany.app.soulbrowser.R$string.drag_bright_info, 1, com.mycompany.app.pref.PrefVideo.o, 1);
+        v14_1.add(v1_10);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_11 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v1_11(5, com.mycompany.app.soulbrowser.R$string.drag_volume, com.mycompany.app.soulbrowser.R$string.drag_volume_info, 2, com.mycompany.app.pref.PrefVideo.n, 1);
+        v14_1.add(v1_11);
+        v14_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(6, 0));
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_14 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        java.util.ArrayList v4_3 = v14_1;
+        v1_14(7, com.mycompany.app.soulbrowser.R$string.drag_seek, v15, com.mycompany.app.pref.PrefVideo.p, 1, 0);
+        v4_3.add(v1_14);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_15 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v1_15(8, com.mycompany.app.soulbrowser.R$string.swipe_sense, 0, 2, com.mycompany.app.setting.SettingVideo.E0(com.mycompany.app.pref.PrefVideo.q), v23, v23);
+        v4_3.add(v1_15);
+        v4_3.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(9, 0));
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_3 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v1_3(10, com.mycompany.app.soulbrowser.R$string.double_tap, 0, com.mycompany.app.soulbrowser.R$string.not_support_site, 3);
+        v4_3.add(v1_3);
+        v4_3.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(11, 0));
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_6 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v1_6(12, com.mycompany.app.soulbrowser.R$string.lock_type, com.mycompany.app.main.MainConst.U[com.mycompany.app.pref.PrefSecret.A], com.mycompany.app.soulbrowser.R$string.touch_lock_info, 3);
+        com.mycompany.app.dialog.a.w(v4_3, v1_6, 13, 0);
+        return v4_3;
+    }
+}

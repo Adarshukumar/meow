@@ -1,0 +1,94 @@
+package com.mycompany.app.gdrive;
+public class DataGdrive {
+    public java.util.ArrayList a;
+    public java.util.ArrayList b;
+
+    public static com.mycompany.app.gdrive.DataGdrive c(android.content.Context p2)
+    {
+        Throwable v2_1 = com.mycompany.app.main.MainApp.q(p2);
+        if (v2_1 != null) {
+            if (v2_1.E0 == null) {
+                if (v2_1.E0 == null) {
+                    v2_1.E0 = new com.mycompany.app.gdrive.DataGdrive();
+                }
+            }
+            return v2_1.E0;
+        } else {
+            return new com.mycompany.app.gdrive.DataGdrive();
+        }
+    }
+
+    public final void a(com.mycompany.app.gdrive.DataGdrive$GdriveItem p3)
+    {
+        if (!android.text.TextUtils.isEmpty(p3.a)) {
+            if (this.a == null) {
+                this.a = new java.util.ArrayList();
+            }
+            java.util.ArrayList v0_10 = this.b;
+            if (v0_10 != null) {
+                if (v0_10.contains(p3.a)) {
+                    return;
+                }
+            } else {
+                this.b = new java.util.ArrayList();
+            }
+            this.a.add(p3);
+            this.b.add(p3.a);
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void b(String p2)
+    {
+        if (!android.text.TextUtils.isEmpty(p2)) {
+            java.util.ArrayList v0_7 = this.b;
+            if ((v0_7 != null) && (!v0_7.isEmpty())) {
+                int v2_1 = this.b.indexOf(p2);
+                if (v2_1 >= 0) {
+                    java.util.ArrayList v0_1 = this.a;
+                    if ((v0_1 != null) && (v2_1 < v0_1.size())) {
+                        this.a.remove(v2_1);
+                    }
+                    java.util.ArrayList v0_4 = this.b;
+                    if ((v0_4 != null) && (v2_1 < v0_4.size())) {
+                        this.b.remove(v2_1);
+                    }
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void d(String p2, String p3)
+    {
+        if (!android.text.TextUtils.isEmpty(p2)) {
+            com.mycompany.app.gdrive.DataGdrive$GdriveItem v0_2 = new com.mycompany.app.gdrive.DataGdrive$GdriveItem();
+            v0_2.a = p2;
+            v0_2.b = p3;
+            if (!android.text.TextUtils.isEmpty(p2)) {
+                int v2_1 = this.a;
+                if ((v2_1 != 0) && (!v2_1.isEmpty())) {
+                    int v2_3 = this.b;
+                    if ((v2_3 != 0) && (!v2_3.isEmpty())) {
+                        int v2_6 = this.b.indexOf(v0_2.a);
+                        if ((v2_6 >= 0) && (v2_6 < this.a.size())) {
+                            this.a.set(v2_6, v0_2);
+                            return;
+                        } else {
+                            this.a(v0_2);
+                            return;
+                        }
+                    }
+                }
+                this.a(v0_2);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+}

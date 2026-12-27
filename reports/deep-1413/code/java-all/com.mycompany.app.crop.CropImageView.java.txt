@@ -1,0 +1,457 @@
+package com.mycompany.app.crop;
+public class CropImageView extends android.widget.ImageView {
+    public android.graphics.Paint c;
+    public android.graphics.Paint j;
+    public android.graphics.Paint k;
+    public android.graphics.Paint l;
+    public final float m;
+    public final float n;
+    public final float o;
+    public final float p;
+    public final float q;
+    public final float r;
+    public android.graphics.RectF s;
+    public android.graphics.PointF t;
+    public com.mycompany.app.crop.Handle u;
+    public boolean v;
+    public int w;
+    public int x;
+    public boolean y;
+
+    public CropImageView(android.content.Context p4, android.util.AttributeSet p5)
+    {
+        super(p4, p5);
+        super.y = 1;
+        super.v = 0;
+        super.w = 1;
+        super.x = 1;
+        float v0_6 = ((float) com.mycompany.app.main.MainApp.w1);
+        android.graphics.Paint v1_0 = (v0_6 / 1090519040);
+        super.p = v1_0;
+        super.o = (v0_6 - v1_0);
+        super.m = com.mycompany.app.main.MainUtil.E(p4, 1103101952);
+        android.graphics.PointF v4_2 = super.p;
+        super.r = v4_2;
+        super.n = v4_2;
+        android.graphics.PointF v4_4 = new android.graphics.Paint();
+        super.c = v4_4;
+        v4_4.setAntiAlias(1);
+        float v0_2 = android.graphics.Paint$Style.STROKE;
+        super.c.setStyle(v0_2);
+        super.c.setStrokeWidth(super.r);
+        super.c.setColor(1895825407);
+        android.graphics.PointF v4_9 = new android.graphics.Paint();
+        super.l = v4_9;
+        v4_9.setAntiAlias(1);
+        super.l.setStyle(android.graphics.Paint$Style.FILL);
+        super.l.setColor(-1342177280);
+        android.graphics.PointF v4_13 = (super.o / 1082130432);
+        super.q = (v4_13 / 1082130432);
+        android.graphics.Paint v2_3 = new android.graphics.Paint();
+        super.j = v2_3;
+        v2_3.setAntiAlias(1);
+        super.j.setStyle(v0_2);
+        super.j.setStrokeWidth(v4_13);
+        super.j.setColor(-1342177280);
+        android.graphics.Paint v1_6 = new android.graphics.Paint();
+        super.k = v1_6;
+        v1_6.setAntiAlias(1);
+        super.k.setStyle(v0_2);
+        super.k.setStrokeWidth((v4_13 - super.q));
+        super.k.setColor(-1);
+        super.t = new android.graphics.PointF();
+        return;
+    }
+
+    private android.graphics.RectF getBitmapRect()
+    {
+        float v0_0 = this.getDrawable();
+        if (v0_0 != 0) {
+            float v2_4 = v0_0.getIntrinsicWidth();
+            float v0_5 = v0_0.getIntrinsicHeight();
+            if ((v2_4 != 0) && (v0_5 != 0)) {
+                float v1_1 = new float[9];
+                this.getImageMatrix().getValues(v1_1);
+                float v1_4 = (v1_1[5] + ((float) this.getPaddingTop()));
+                float v2_1 = (((float) v2_4) * v1_1[0]);
+                float v0_2 = (((float) v0_5) * v1_1[4]);
+                float v3_4 = Math.max(v1_1[2], 0);
+                float v1_5 = Math.max(v1_4, ((float) this.getPaddingTop()));
+                return new android.graphics.RectF(v3_4, v1_5, Math.min((v2_1 + v3_4), ((float) this.getWidth())), Math.min((v0_2 + v1_5), ((float) (this.getHeight() - this.getPaddingBottom()))));
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    private float getTargetAspectRatio()
+    {
+        return (((float) this.w) / ((float) this.x));
+    }
+
+    public final void a(android.graphics.RectF p6, boolean p7)
+    {
+        if (p6 != 0) {
+            float v6_2;
+            float v2_2;
+            float v3_0;
+            com.mycompany.app.crop.Edge v0_6;
+            if (!this.v) {
+                v0_6 = p6.left;
+                v2_2 = p6.top;
+                v3_0 = p6.right;
+                v6_2 = p6.bottom;
+            } else {
+                if ((p6.width() / p6.height()) <= this.getTargetAspectRatio()) {
+                    com.mycompany.app.crop.Edge v0_5 = ((p6.width() / this.getTargetAspectRatio()) / 1073741824);
+                    float v1_3 = p6.left;
+                    v2_2 = (p6.centerY() - v0_5);
+                    v3_0 = p6.right;
+                    v6_2 = (p6.centerY() + v0_5);
+                    v0_6 = v1_3;
+                } else {
+                    float v1_6 = ((this.getTargetAspectRatio() * p6.height()) / 1073741824);
+                    v0_6 = (p6.centerX() - v1_6);
+                    v2_2 = p6.top;
+                    v3_0 = (p6.centerX() + v1_6);
+                    v6_2 = p6.bottom;
+                }
+            }
+            com.mycompany.app.crop.Edge v7_2;
+            float v1_8;
+            if (p7 == null) {
+                v7_2 = ((v3_0 - v0_6) * 1036831949);
+                v1_8 = (1036831949 * (v6_2 - v2_2));
+            } else {
+                v7_2 = 0;
+                v1_8 = 0;
+            }
+            com.mycompany.app.crop.Edge.j.c = (v0_6 + v7_2);
+            com.mycompany.app.crop.Edge.k.c = (v2_2 + v1_8);
+            com.mycompany.app.crop.Edge.l.c = (v3_0 - v7_2);
+            com.mycompany.app.crop.Edge.m.c = (v6_2 - v1_8);
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public android.graphics.Bitmap getCroppedImage()
+    {
+        Exception v0_0 = this.getDrawable();
+        if ((v0_0 != null) && ((v0_0 instanceof android.graphics.drawable.BitmapDrawable))) {
+            int v2_10 = new float[9];
+            this.getImageMatrix().getValues(v2_10);
+            int v3_0 = 0;
+            int v4_0 = v2_10[0];
+            int v5_1 = v2_10[4];
+            int v6_1 = v2_10[2];
+            int v2_1 = (v2_10[5] + ((float) this.getPaddingTop()));
+            if (v6_1 < 0) {
+                v6_1 = 0;
+            }
+            if (v2_1 < ((float) this.getPaddingTop())) {
+                v2_1 = ((float) this.getPaddingTop());
+            }
+            Exception v0_2 = ((android.graphics.drawable.BitmapDrawable) v0_0).getBitmap();
+            if (com.mycompany.app.main.MainUtil.I5(v0_2)) {
+                int v7_8 = v0_2.getWidth();
+                int v8_1 = v0_2.getHeight();
+                int v9_0 = com.mycompany.app.crop.Edge.j;
+                int v6_2 = Math.round(((v9_0.c - v6_1) / v4_0));
+                com.mycompany.app.crop.Edge v10_3 = com.mycompany.app.crop.Edge.k;
+                int v2_4 = Math.round(((v10_3.c - v2_1) / v5_1));
+                if ((v6_2 < 0) || (v6_2 >= v7_8)) {
+                    v6_2 = 0;
+                }
+                if ((v2_4 >= 0) && (v2_4 < v8_1)) {
+                    v3_0 = v2_4;
+                }
+                int v2_12 = Math.round(Math.min(((com.mycompany.app.crop.Edge.l.c - v9_0.c) / v4_0), ((float) (v7_8 - v6_2))));
+                int v4_8 = Math.round(Math.min(((com.mycompany.app.crop.Edge.m.c - v10_3.c) / v5_1), ((float) (v8_1 - v3_0))));
+                if (v2_12 <= 0) {
+                    v2_12 = 1;
+                }
+                if ((v6_2 + v2_12) <= v7_8) {
+                    if (v4_8 <= 0) {
+                        v4_8 = 1;
+                    }
+                    if ((v3_0 + v4_8) <= v8_1) {
+                        try {
+                            return android.graphics.Bitmap.createBitmap(v0_2, v6_2, v3_0, v2_12, v4_8);
+                        } catch (Exception v0_5) {
+                            v0_5.printStackTrace();
+                        } catch (Exception v0_4) {
+                            v0_4.printStackTrace();
+                        }
+                    } else {
+                        return 0;
+                    }
+                } else {
+                    return 0;
+                }
+            } else {
+                return 0;
+            }
+        }
+        return 0;
+    }
+
+    public final void invalidate()
+    {
+        if (this.y) {
+            super.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onDraw(android.graphics.Canvas p19)
+    {
+        com.mycompany.app.crop.CropImageView v1 = this;
+        if (this.y) {
+            try {
+                void v18_1 = super.onDraw(p19);
+            } catch (float v0_3) {
+                v0_3.printStackTrace();
+            }
+            if (this.s == null) {
+                float v0_1 = v18_1.getBitmapRect();
+                this.s = v0_1;
+                if (v0_1 != 0) {
+                    this.a(v0_1, 0);
+                } else {
+                    return;
+                }
+            }
+            float v0_2 = this.s;
+            float v2_1 = com.mycompany.app.crop.Edge.m;
+            float v3_0 = com.mycompany.app.crop.Edge.l;
+            float v4_0 = com.mycompany.app.crop.Edge.k;
+            android.graphics.Canvas v5_17 = com.mycompany.app.crop.Edge.j;
+            if ((v0_2 != 0) && (this.k != null)) {
+                android.graphics.Paint v10_13 = v5_17.c;
+                float v6_17 = v4_0.c;
+                float v9_13 = v3_0.c;
+                float v8_13 = v2_1.c;
+                p19.drawRect(v0_2.left, v0_2.top, v0_2.right, v6_17, this.l);
+                p19.drawRect(v0_2.left, v8_13, v0_2.right, v0_2.bottom, this.l);
+                float v15_4 = v8_13;
+                float v13_3 = v9_13;
+                p19.drawRect(v0_2.left, v6_17, v10_13, v15_4, this.l);
+                p19.drawRect(v13_3, v6_17, v0_2.right, v15_4, this.l);
+            }
+            float v12_6 = this.c;
+            if (v12_6 != 0) {
+                p19.drawRect(v5_17.c, v4_0.c, v3_0.c, v2_1.c, v12_6);
+            }
+            if (this.k != null) {
+                float v0_6 = v5_17.c;
+                float v4_2 = v4_0.c;
+                float v3_1 = v3_0.c;
+                float v2_3 = v2_1.c;
+                android.graphics.Paint v11_8 = this.j;
+                if (v11_8 != null) {
+                    p19.drawLine(v0_6, (v4_2 - this.p), v0_6, (v4_2 + this.o), v11_8);
+                    p19.drawLine((v0_6 - this.p), v4_2, (v0_6 + this.o), v4_2, this.j);
+                    p19.drawLine(v3_1, (v4_2 - v1.p), v3_1, (v4_2 + v1.o), this.j);
+                    p19.drawLine((v3_1 + v1.p), v4_2, (v3_1 - v1.o), v4_2, this.j);
+                    p19.drawLine(v0_6, (v2_3 + v1.p), v0_6, (v2_3 - v1.o), this.j);
+                    p19.drawLine((v0_6 - v1.p), v2_3, (v0_6 + v1.o), v2_3, v1.j);
+                    p19.drawLine(v3_1, (v2_3 + v1.p), v3_1, (v2_3 - v1.o), this.j);
+                    p19.drawLine((v3_1 + v1.p), v2_3, (v3_1 - v1.o), v2_3, this.j);
+                }
+                float v12_0 = (this.p - this.q);
+                float v13_0 = (this.o - (v12_0 / 1073741824));
+                float v14_0 = (v4_2 - v12_0);
+                float v15_0 = (v4_2 + v13_0);
+                p19.drawLine(v0_6, v14_0, v0_6, v15_0, this.k);
+                float v16_0 = (v0_6 - v12_0);
+                float v17 = (v0_6 + v13_0);
+                p19.drawLine(v16_0, v4_2, v17, v4_2, this.k);
+                p19.drawLine(v3_1, v14_0, v3_1, v15_0, this.k);
+                float v14_1 = (v3_1 + v12_0);
+                float v15_1 = (v3_1 - v13_0);
+                p19.drawLine(v14_1, v4_2, v15_1, v4_2, this.k);
+                float v4_1 = (v2_3 + v12_0);
+                float v12_1 = (v2_3 - v13_0);
+                p19.drawLine(v0_6, v4_1, v0_6, v12_1, this.k);
+                p19.drawLine(v16_0, v2_3, v17, v2_3, this.k);
+                p19.drawLine(v3_1, v4_1, v3_1, v12_1, this.k);
+                p19.drawLine(v14_1, v2_3, v15_1, v2_3, this.k);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onSizeChanged(int p1, int p2, int p3, int p4)
+    {
+        super.onSizeChanged(p1, p2, p3, p4);
+        this.s = 0;
+        return;
+    }
+
+    public final boolean onTouchEvent(android.view.MotionEvent p13)
+    {
+        if (this.isEnabled()) {
+            com.mycompany.app.crop.HandleHelper v0_5 = p13.getAction();
+            com.mycompany.app.crop.Handle v2_2 = 0;
+            if (v0_5 == null) {
+                com.mycompany.app.crop.HandleHelper v0_1 = p13.getX();
+                float v13_2 = p13.getY();
+                if (this.t != null) {
+                    float v9_2;
+                    int v1_5 = com.mycompany.app.crop.Edge.j.c;
+                    float v4_1 = com.mycompany.app.crop.Edge.k.c;
+                    float v5_1 = com.mycompany.app.crop.Edge.l.c;
+                    float v6_3 = com.mycompany.app.crop.Edge.m.c;
+                    float v7_2 = this.m;
+                    float v8_2 = com.mycompany.app.crop.HandleUtil.a(v0_1, v13_2, v1_5, v4_1);
+                    if (v8_2 >= 2139095040) {
+                        v9_2 = 0;
+                        v8_2 = 2139095040;
+                    } else {
+                        v9_2 = com.mycompany.app.crop.Handle.j;
+                    }
+                    float v10_2 = com.mycompany.app.crop.HandleUtil.a(v0_1, v13_2, v5_1, v4_1);
+                    if (v10_2 < v8_2) {
+                        v9_2 = com.mycompany.app.crop.Handle.k;
+                        v8_2 = v10_2;
+                    }
+                    float v10_3 = com.mycompany.app.crop.HandleUtil.a(v0_1, v13_2, v1_5, v6_3);
+                    if (v10_3 < v8_2) {
+                        v9_2 = com.mycompany.app.crop.Handle.l;
+                        v8_2 = v10_3;
+                    }
+                    float v10_4 = com.mycompany.app.crop.HandleUtil.a(v0_1, v13_2, v5_1, v6_3);
+                    if (v10_4 < v8_2) {
+                        v9_2 = com.mycompany.app.crop.Handle.m;
+                        v8_2 = v10_4;
+                    }
+                    if (v8_2 > v7_2) {
+                        float v8_4 = v0_1 cmp v1_5;
+                        if ((v8_4 <= 0) || ((v0_1 >= v5_1) || (Math.abs((v13_2 - v4_1)) > v7_2))) {
+                            if ((v8_4 <= 0) || ((v0_1 >= v5_1) || (Math.abs((v13_2 - v6_3)) > v7_2))) {
+                                if ((Math.abs((v0_1 - v1_5)) > v7_2) || ((v13_2 <= v4_1) || (v13_2 >= v6_3))) {
+                                    if ((Math.abs((v0_1 - v5_1)) > v7_2) || ((v13_2 <= v4_1) || (v13_2 >= v6_3))) {
+                                        if ((v8_4 >= 0) && ((v0_1 <= v5_1) && ((v13_2 >= v4_1) && (v13_2 <= v6_3)))) {
+                                            v2_2 = com.mycompany.app.crop.Handle.r;
+                                        }
+                                    } else {
+                                        v2_2 = com.mycompany.app.crop.Handle.p;
+                                    }
+                                } else {
+                                    v2_2 = com.mycompany.app.crop.Handle.n;
+                                }
+                            } else {
+                                v2_2 = com.mycompany.app.crop.Handle.q;
+                            }
+                        } else {
+                            v2_2 = com.mycompany.app.crop.Handle.o;
+                        }
+                    } else {
+                        v2_2 = v9_2;
+                    }
+                    this.u = v2_2;
+                    if (v2_2 != null) {
+                        float v13_1;
+                        float v7_0 = this.t;
+                        float v8_0 = 0;
+                        switch (v2_2.ordinal()) {
+                            case 0:
+                                v8_0 = (v1_5 - v0_1);
+                                v13_1 = (v4_1 - v13_2);
+                                break;
+                            case 1:
+                                v8_0 = (v5_1 - v0_1);
+                                break;
+                            case 2:
+                                v8_0 = (v1_5 - v0_1);
+                                v13_1 = (v6_3 - v13_2);
+                                break;
+                            case 3:
+                                v8_0 = (v5_1 - v0_1);
+                                break;
+                            case 4:
+                                v8_0 = (v1_5 - v0_1);
+                                v13_1 = 0;
+                                break;
+                            case 5:
+                                v13_1 = (v4_1 - v13_2);
+                                break;
+                            case 6:
+                                v8_0 = (v5_1 - v0_1);
+                                break;
+                            case 7:
+                                v13_1 = (v6_3 - v13_2);
+                                break;
+                            case 8:
+                                v5_1 = ((v5_1 + v1_5) / 1073741824);
+                                v4_1 = ((v4_1 + v6_3) / 1073741824);
+                                break;
+                            default:
+                        }
+                        v7_0.x = v8_0;
+                        v7_0.y = v13_1;
+                        this.invalidate();
+                    }
+                }
+                return 1;
+            } else {
+                if (v0_5 != 1) {
+                    if (v0_5 == 2) {
+                        com.mycompany.app.crop.HandleHelper v0_2 = p13.getX();
+                        float v13_3 = p13.getY();
+                        int v1_3 = this.t;
+                        if (v1_3 != 0) {
+                            com.mycompany.app.crop.Handle v2_1 = this.u;
+                            if (v2_1 != null) {
+                                float v4_4 = this.s;
+                                if (v4_4 != 0) {
+                                    float v7_1 = (v0_2 + v1_3.x);
+                                    float v8_1 = (v13_3 + v1_3.y);
+                                    if (!this.v) {
+                                        v2_1.c.b(v7_1, v8_1, this.n, v4_4);
+                                    } else {
+                                        float v9_0 = this.getTargetAspectRatio();
+                                        android.graphics.RectF v11_0 = this.s;
+                                        if (v11_0 != null) {
+                                            v2_1.c.a(v7_1, v8_1, v9_0, this.n, v11_0);
+                                        }
+                                    }
+                                    this.invalidate();
+                                }
+                            }
+                        }
+                        this.getParent().requestDisallowInterceptTouchEvent(1);
+                        return 1;
+                    } else {
+                        if (v0_5 != 3) {
+                            return 0;
+                        }
+                    }
+                }
+                this.getParent().requestDisallowInterceptTouchEvent(0);
+                if (this.u != null) {
+                    this.u = 0;
+                    this.invalidate();
+                }
+                return 1;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public void setFixedAspectRatio(boolean p1)
+    {
+        this.v = p1;
+        this.requestLayout();
+        return;
+    }
+}

@@ -1,0 +1,281 @@
+package com.mycompany.app.setting;
+public class SettingPay extends com.mycompany.app.setting.SettingActivity {
+    public static final synthetic int S1;
+    public String D1;
+    public boolean E1;
+    public boolean F1;
+    public com.mycompany.app.help.PayHelper G1;
+    public boolean H1;
+    public boolean I1;
+    public com.mycompany.app.setting.SettingPay$PayItem J1;
+    public com.mycompany.app.setting.SettingPay$PayItem K1;
+    public com.mycompany.app.setting.SettingPay$PayItem L1;
+    public android.widget.PopupMenu M1;
+    public com.mycompany.app.view.MyDialogBottom N1;
+    public com.mycompany.app.dialog.DialogGreeting O1;
+    public com.mycompany.app.dialog.DialogPayQuiz P1;
+    public int Q1;
+    public com.android.billingclient.api.ProductDetails R1;
+
+    public SettingPay()
+    {
+        return;
+    }
+
+    public static com.mycompany.app.setting.SettingPay$PayItem D0(String p2, java.util.HashMap p3)
+    {
+        if (!p3.isEmpty()) {
+            com.android.billingclient.api.ProductDetails v2_2 = ((com.android.billingclient.api.ProductDetails) p3.get(p2));
+            if (v2_2 != null) {
+                String v3_1 = v2_2.a().a;
+                if (!android.text.TextUtils.isEmpty(v3_1)) {
+                    com.mycompany.app.setting.SettingPay$PayItem v0_3 = new com.mycompany.app.setting.SettingPay$PayItem();
+                    v0_3.a = v2_2;
+                    v0_3.b = v3_1;
+                    return v0_3;
+                } else {
+                    return 0;
+                }
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final void E0()
+    {
+        int v0_0 = this.N1;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.N1 = 0;
+        }
+        return;
+    }
+
+    public final void F0()
+    {
+        int v0_0 = this.P1;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.P1 = 0;
+        }
+        return;
+    }
+
+    public final void G0(com.mycompany.app.setting.SettingPay$PayItem p2, boolean p3)
+    {
+        if ((this.N1 == null) && ((this.O1 == null) && (this.P1 == null))) {
+            this.F0();
+            if (p2 != 0) {
+                if ((p3 == null) || (!this.I1)) {
+                    com.mycompany.app.dialog.DialogPayQuiz v3_2 = new com.mycompany.app.dialog.DialogPayQuiz(this, p2.a, new com.mycompany.app.setting.SettingPay$15(this));
+                    this.P1 = v3_2;
+                    v3_2.setOnDismissListener(new com.mycompany.app.setting.SettingPay$16(this));
+                    return;
+                } else {
+                    com.mycompany.app.main.MainUtil.x7(this, com.mycompany.app.soulbrowser.R$string.already_paid);
+                    return;
+                }
+            } else {
+                if (!this.H1) {
+                    com.mycompany.app.main.MainUtil.x7(this, com.mycompany.app.soulbrowser.R$string.wait_retry);
+                } else {
+                    com.mycompany.app.main.MainUtil.x7(this, com.mycompany.app.soulbrowser.R$string.pay_fail);
+                }
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void a0(int p2, int p3, android.content.Intent p4)
+    {
+        if ((p2 == 33) && (p3 == -1)) {
+            this.E1 = 1;
+            if (!this.F1) {
+                if (p4 == null) {
+                    this.F1 = 1;
+                } else {
+                    this.F1 = p4.getBooleanExtra("EXTRA_FILTER", 1);
+                }
+            }
+        }
+        return;
+    }
+
+    public final void finish()
+    {
+        if (this.E1) {
+            android.content.Intent v0_2 = new android.content.Intent();
+            v0_2.putExtra("EXTRA_FILTER", this.F1);
+            this.setResult(-1, v0_2);
+        }
+        super.finish();
+        return;
+    }
+
+    public final void onCreate(android.os.Bundle p5)
+    {
+        super.onCreate(p5);
+        this.D1 = this.getIntent().getStringExtra("EXTRA_PATH");
+        this.d0(33, 0);
+        this.A0(com.mycompany.app.soulbrowser.R$layout.setting_list, com.mycompany.app.soulbrowser.R$string.purchase);
+        this.u1 = com.mycompany.app.main.MainApp.x1;
+        this.y0(0, new com.mycompany.app.setting.SettingPay$1(this));
+        android.content.Intent v5_7 = new com.mycompany.app.setting.SettingListAdapter(((java.util.ArrayList) this.s0()), 0, this.s1, new com.mycompany.app.setting.SettingPay$2(this));
+        this.t1 = v5_7;
+        v5_7.c = this;
+        this.r1.setAdapter(v5_7);
+        if ((this.E0 != null) && (this.G1 == null)) {
+            this.b0(new com.mycompany.app.setting.SettingPay$3(this));
+        }
+        int v1_3 = -1;
+        if (this.r1 != null) {
+            android.content.Intent v5_13 = this.getIntent();
+            if ((v5_13 != null) && (v5_13.getBooleanExtra("EXTRA_NOTI", 0))) {
+                v1_3 = v5_13.getIntExtra("EXTRA_INDEX", -1);
+            }
+        }
+        this.Q1 = v1_3;
+        return;
+    }
+
+    public final void onDestroy()
+    {
+        super.onDestroy();
+        this.D1 = 0;
+        this.J1 = 0;
+        this.K1 = 0;
+        this.L1 = 0;
+        return;
+    }
+
+    public final void onPause()
+    {
+        super.onPause();
+        if (!this.isFinishing()) {
+            com.mycompany.app.dialog.DialogGreeting v0_6 = this.O1;
+            if (v0_6 != null) {
+                int v1_1 = v0_6.Z;
+                if (v1_1 != 0) {
+                    v1_1.w();
+                }
+                com.mycompany.app.dialog.DialogGreeting v0_7 = v0_6.q0;
+                if (v0_7 != null) {
+                    v0_7.D();
+                }
+            }
+        } else {
+            if (this.G1 != null) {
+                this.b0(new com.mycompany.app.setting.SettingPay$4(this));
+            }
+            com.mycompany.app.dialog.DialogGreeting v0_3 = this.M1;
+            if (v0_3 != null) {
+                v0_3.dismiss();
+                this.M1 = 0;
+            }
+            this.E0();
+            com.mycompany.app.dialog.DialogGreeting v0_5 = this.O1;
+            if (v0_5 != null) {
+                v0_5.dismiss();
+                this.O1 = 0;
+            }
+            this.F0();
+        }
+        return;
+    }
+
+    public final void onResume()
+    {
+        super.onResume();
+        com.mycompany.app.web.WebNestView v0_0 = this.O1;
+        if (v0_0 != null) {
+            com.mycompany.app.web.WebNestView v1 = v0_0.Z;
+            if (v1 != null) {
+                v1.onResume();
+            }
+            com.mycompany.app.web.WebNestView v0_1 = v0_0.q0;
+            if (v0_1 != null) {
+                com.mycompany.app.web.WebNestView v0_2 = v0_1.l0;
+                if (v0_2 != null) {
+                    v0_2.onResume();
+                }
+            }
+        }
+        return;
+    }
+
+    public final java.util.List s0()
+    {
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v5_6;
+        int v6_3;
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_6 = new StringBuilder();
+        v1_6.append(this.getString(com.mycompany.app.soulbrowser.R$string.remove_ads_info_1));
+        v1_6.append("\n");
+        v1_6.append(this.getString(com.mycompany.app.soulbrowser.R$string.remove_ads_info_2));
+        int v3_3 = new StringBuilder();
+        v3_3.append(this.getString(com.mycompany.app.soulbrowser.R$string.remove_ads_info_3));
+        v3_3.append("\n");
+        v3_3.append(this.getString(com.mycompany.app.soulbrowser.R$string.remove_ads_info_4));
+        int v4_7 = new StringBuilder();
+        v4_7.append(this.getString(com.mycompany.app.soulbrowser.R$string.donate_info_1));
+        v4_7.append("\n");
+        v4_7.append(this.getString(com.mycompany.app.soulbrowser.R$string.donate_info_2));
+        int v2_6 = this.getString(com.mycompany.app.soulbrowser.R$string.loading);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_7 = v1_6.toString();
+        int v3_4 = v3_3.toString();
+        int v4_8 = v4_7.toString();
+        if (!com.mycompany.app.main.MainApp.B1) {
+            v5_6 = com.mycompany.app.soulbrowser.R$drawable.outline_favorite_black_4_20;
+            v6_3 = com.mycompany.app.soulbrowser.R$drawable.outline_local_cafe_black_24;
+        } else {
+            v5_6 = com.mycompany.app.soulbrowser.R$drawable.outline_favorite_dark_4_20;
+            v6_3 = com.mycompany.app.soulbrowser.R$drawable.outline_local_cafe_dark_24;
+        }
+        int v12 = v5_6;
+        int v13 = v6_3;
+        java.util.ArrayList v14_1 = new java.util.ArrayList();
+        v14_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(0, 1));
+        int v11_1 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v15_1 = v11_1;
+        v11_1(1, com.mycompany.app.soulbrowser.R$string.remove_ads, 0, v2_6, 1, 0);
+        v14_1.add(v15_1);
+        int v11_3 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v11_3(2, v1_7, 0, 0, 0);
+        v14_1.add(v11_3);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_9 = new com.mycompany.app.setting.SettingListAdapter$SettingItem();
+        v1_9.a = 16;
+        v1_9.b = 3;
+        v1_9.d = v3_4;
+        v1_9.t = 2;
+        v14_1.add(v1_9);
+        v14_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(4, 0));
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_13 = new com.mycompany.app.setting.SettingListAdapter$SettingItem();
+        v1_13.a = 21;
+        v1_13.b = 5;
+        v1_13.c = com.mycompany.app.soulbrowser.R$string.donation;
+        v1_13.e = v12;
+        v14_1.add(v1_13);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_1 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        int v8_0 = v13;
+        int v9_0 = v2_6;
+        v1_1(6, com.mycompany.app.soulbrowser.R$string.donate_1, v8_0, v9_0, 1, 0);
+        v14_1.add(v1_1);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_2 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v1_2(7, com.mycompany.app.soulbrowser.R$string.donate_2, v8_0, v9_0, 0, 0);
+        v14_1.add(v1_2);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_3 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v1_3(8, v4_8, 0, 0, 0);
+        v14_1.add(v1_3);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_5 = new com.mycompany.app.setting.SettingListAdapter$SettingItem();
+        v1_5.a = 12;
+        v1_5.b = 9;
+        v1_5.u = com.mycompany.app.soulbrowser.R$drawable.dev_cat;
+        v1_5.t = 2;
+        com.mycompany.app.dialog.a.w(v14_1, v1_5, 10, 0);
+        return v14_1;
+    }
+}

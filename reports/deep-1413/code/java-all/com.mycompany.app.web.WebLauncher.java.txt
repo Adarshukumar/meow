@@ -1,0 +1,37 @@
+package com.mycompany.app.web;
+public class WebLauncher extends com.mycompany.app.main.MainActivity {
+    public static final synthetic int N0;
+
+    public WebLauncher()
+    {
+        return;
+    }
+
+    public final void j0(String p4, boolean p5, boolean p6)
+    {
+        android.content.Context v0 = this.getApplicationContext();
+        android.content.Intent v1 = com.mycompany.app.main.MainUtil.V3(v0);
+        v1.putExtra("EXTRA_PATH", p4);
+        if (p5 != null) {
+            v1.putExtra("EXTRA_EXT", 1);
+        }
+        if ((!p6) && (com.mycompany.app.main.MainUtil.X5())) {
+            String v5_2 = com.mycompany.app.main.MainApp.q(v0);
+            if (v5_2 != null) {
+                v5_2.u = 1;
+            }
+            v1.putExtra("EXTRA_LAUNCH_LOCK", 1);
+        }
+        v1.addFlags(67108864);
+        this.startActivity(v1);
+        this.finish();
+        return;
+    }
+
+    public final void onCreate(android.os.Bundle p1)
+    {
+        super.onCreate(p1);
+        this.b0(new com.mycompany.app.web.WebLauncher$1(this));
+        return;
+    }
+}

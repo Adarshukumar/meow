@@ -1,0 +1,33 @@
+package com.mycompany.app.crop;
+abstract class HandleHelper {
+    public final com.mycompany.app.crop.Edge a;
+    public final com.mycompany.app.crop.Edge b;
+    public final com.mycompany.app.crop.EdgePair c;
+
+    public HandleHelper(com.mycompany.app.crop.Edge p2, com.mycompany.app.crop.Edge p3)
+    {
+        this.a = p2;
+        this.b = p3;
+        com.mycompany.app.crop.EdgePair v0_1 = new com.mycompany.app.crop.EdgePair();
+        v0_1.a = p2;
+        v0_1.b = p3;
+        this.c = v0_1;
+        return;
+    }
+
+    public abstract void a(float p0, float p1, float p2, float p3, android.graphics.RectF p4);
+
+    public void b(float p9, float p10, float p11, android.graphics.RectF p12)
+    {
+        com.mycompany.app.crop.Edge v0_0 = this.c;
+        com.mycompany.app.crop.Edge v1 = v0_0.a;
+        com.mycompany.app.crop.Edge v0_1 = v0_0.b;
+        if (v1 != null) {
+            v1.b(p9, p10, p11, 1065353216, p12);
+        }
+        if (v0_1 != null) {
+            v0_1.b(p9, p10, p11, 1065353216, p12);
+        }
+        return;
+    }
+}

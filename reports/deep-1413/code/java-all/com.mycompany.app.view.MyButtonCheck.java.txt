@@ -1,0 +1,1045 @@
+package com.mycompany.app.view;
+public class MyButtonCheck extends android.view.View {
+    public android.graphics.Paint A;
+    public android.animation.ValueAnimator B;
+    public android.animation.ValueAnimator C;
+    public float D;
+    public boolean E;
+    public android.graphics.RectF F;
+    public int G;
+    public int H;
+    public android.graphics.Paint I;
+    public int J;
+    public android.graphics.drawable.Drawable K;
+    public boolean L;
+    public int M;
+    public android.graphics.drawable.Drawable N;
+    public boolean O;
+    public boolean P;
+    public boolean Q;
+    public android.animation.ValueAnimator R;
+    public android.animation.ValueAnimator S;
+    public float T;
+    public android.graphics.Paint U;
+    public float V;
+    public float W;
+    public boolean a0;
+    public float b0;
+    public boolean c;
+    public float c0;
+    public boolean d0;
+    public android.view.View$OnClickListener e0;
+    public android.view.View$OnLongClickListener f0;
+    public android.animation.ValueAnimator g0;
+    public android.animation.ValueAnimator h0;
+    public boolean i0;
+    public android.content.Context j;
+    public boolean j0;
+    public boolean k;
+    public boolean k0;
+    public int l;
+    public boolean m;
+    public boolean n;
+    public int o;
+    public float p;
+    public int q;
+    public android.graphics.RectF r;
+    public int s;
+    public int t;
+    public android.graphics.Paint u;
+    public boolean v;
+    public float w;
+    public android.graphics.RectF x;
+    public int y;
+    public int z;
+
+    public MyButtonCheck(android.content.Context p1, android.util.AttributeSet p2)
+    {
+        super(p1, p2);
+        super.g(p1, p2);
+        return;
+    }
+
+    public static synthetic void a(com.mycompany.app.view.MyButtonCheck p0, int p1)
+    {
+        p0.setOnlyVisibility(p1);
+        return;
+    }
+
+    public static int f(int p1)
+    {
+        if (com.mycompany.app.main.MainApp.B1) {
+            if (p1 != com.mycompany.app.soulbrowser.R$drawable.outline_done_black_24) {
+                if (p1 != com.mycompany.app.soulbrowser.R$drawable.baseline_check_box_black_24) {
+                    if (p1 != com.mycompany.app.soulbrowser.R$drawable.outline_check_box_outline_blank_black_24) {
+                        if (p1 != com.mycompany.app.soulbrowser.R$drawable.baseline_check_circle_black_24) {
+                            if (p1 == com.mycompany.app.soulbrowser.R$drawable.outline_radio_button_unchecked_black_24) {
+                                p1 = com.mycompany.app.soulbrowser.R$drawable.outline_radio_button_unchecked_dark_24;
+                            }
+                            return p1;
+                        } else {
+                            return com.mycompany.app.soulbrowser.R$drawable.baseline_check_circle_dark_24;
+                        }
+                    } else {
+                        return com.mycompany.app.soulbrowser.R$drawable.outline_check_box_outline_blank_dark_24;
+                    }
+                } else {
+                    return com.mycompany.app.soulbrowser.R$drawable.baseline_check_box_dark_24;
+                }
+            } else {
+                return com.mycompany.app.soulbrowser.R$drawable.outline_done_dark_24;
+            }
+        } else {
+            return p1;
+        }
+    }
+
+    private void setOnlyVisibility(int p1)
+    {
+        super.setVisibility(p1);
+        return;
+    }
+
+    public final void b()
+    {
+        if (this.h0 == null) {
+            if (this.getVisibility() == 0) {
+                android.animation.ValueAnimator v0_11 = this.getAlpha();
+                com.mycompany.app.view.MyButtonCheck$12 v1_7 = new float[2];
+                v1_7[0] = v0_11;
+                v1_7[1] = 0;
+                com.mycompany.app.view.MyButtonCheck$12 v1_0 = android.animation.ValueAnimator.ofFloat(v1_7);
+                this.h0 = v1_0;
+                v1_0.setDuration(((long) (v0_11 * 1137180672)));
+                if ((android.os.Build$VERSION.SDK_INT >= 22) && (this.i0)) {
+                    com.mycompany.app.dialog.a.s(this.h0);
+                }
+                this.h0.addUpdateListener(new com.mycompany.app.view.MyButtonCheck$11(this));
+                this.h0.addListener(new com.mycompany.app.view.MyButtonCheck$12(this));
+                android.animation.ValueAnimator v0_8 = this.g0;
+                if (v0_8 != null) {
+                    v0_8.cancel();
+                    this.g0 = 0;
+                }
+                this.h0.start();
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void c()
+    {
+        if (this.g0 == null) {
+            if ((this.getVisibility() != 0) || (this.h0 != null)) {
+                com.mycompany.app.view.MyButtonCheck$10 v1_1;
+                if (this.getVisibility() != 0) {
+                    v1_1 = 0;
+                } else {
+                    v1_1 = this.getAlpha();
+                }
+                int v2_1;
+                this.setOnlyVisibility(0);
+                if (!this.isEnabled()) {
+                    v2_1 = 1053609165;
+                } else {
+                    v2_1 = 1065353216;
+                }
+                if (v1_1 < v2_1) {
+                    float[] v4_2 = new float[2];
+                    v4_2[0] = v1_1;
+                    v4_2[1] = v2_1;
+                    android.animation.ValueAnimator v0_2 = android.animation.ValueAnimator.ofFloat(v4_2);
+                    this.g0 = v0_2;
+                    v0_2.setDuration(((long) ((1065353216 - v1_1) * 1137180672)));
+                    if ((android.os.Build$VERSION.SDK_INT >= 22) && (this.i0)) {
+                        com.mycompany.app.dialog.a.z(this.g0);
+                    }
+                    this.g0.addUpdateListener(new com.mycompany.app.view.MyButtonCheck$9(this));
+                    this.g0.addListener(new com.mycompany.app.view.MyButtonCheck$10(this));
+                    android.animation.ValueAnimator v0_8 = this.h0;
+                    if (v0_8 != null) {
+                        v0_8.cancel();
+                        this.h0 = 0;
+                    }
+                    this.g0.start();
+                    return;
+                } else {
+                    return;
+                }
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void d()
+    {
+        android.animation.ValueAnimator v0_0 = this.B;
+        if (v0_0 != null) {
+            v0_0.cancel();
+            this.B = 0;
+        }
+        android.animation.ValueAnimator v0_4 = this.C;
+        if (v0_4 != null) {
+            v0_4.cancel();
+            this.C = 0;
+        }
+        android.animation.ValueAnimator v0_5 = this.R;
+        if (v0_5 != null) {
+            v0_5.cancel();
+            this.R = 0;
+        }
+        android.animation.ValueAnimator v0_1 = this.S;
+        if (v0_1 != null) {
+            v0_1.cancel();
+            this.S = 0;
+        }
+        android.animation.ValueAnimator v0_2 = this.g0;
+        if (v0_2 != null) {
+            v0_2.cancel();
+            this.g0 = 0;
+        }
+        android.animation.ValueAnimator v0_3 = this.h0;
+        if (v0_3 != null) {
+            v0_3.cancel();
+            this.h0 = 0;
+        }
+        return;
+    }
+
+    public final void e(android.graphics.drawable.Drawable p8)
+    {
+        if (p8 != null) {
+            if (!this.P) {
+                int v0_4 = this.getWidth();
+                int v1_3 = this.getHeight();
+                int v2_3 = p8.getIntrinsicWidth();
+                int v3_0 = p8.getIntrinsicHeight();
+                int v4_1 = ((v0_4 - v2_3) / 2);
+                int v5_1 = ((v1_3 - v3_0) / 2);
+                p8.setBounds(Math.max(v4_1, this.getPaddingLeft()), Math.max(v5_1, this.getPaddingTop()), Math.min((v2_3 + v4_1), (v0_4 - this.getPaddingRight())), Math.min((v3_0 + v5_1), (v1_3 - this.getPaddingBottom())));
+                return;
+            } else {
+                p8.setBounds(0, 0, this.getWidth(), this.getHeight());
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void g(android.content.Context p4, android.util.AttributeSet p5)
+    {
+        this.c = 1;
+        this.j = p4;
+        this.l = com.mycompany.app.main.MainApp.o1;
+        if (p5 != null) {
+            android.graphics.drawable.Drawable v4_24 = p4.obtainStyledAttributes(p5, com.mycompany.app.soulbrowser.R$styleable.MyButton);
+            this.k = v4_24.getBoolean(com.mycompany.app.soulbrowser.R$styleable.MyButton_roundRect, 0);
+            this.l = v4_24.getDimensionPixelSize(com.mycompany.app.soulbrowser.R$styleable.MyButton_roundRadius, this.l);
+            this.n = v4_24.getBoolean(com.mycompany.app.soulbrowser.R$styleable.MyButton_bgNorFixed, 0);
+            this.o = v4_24.getDimensionPixelSize(com.mycompany.app.soulbrowser.R$styleable.MyButton_bgNorStroke, 0);
+            this.p = ((float) v4_24.getDimensionPixelSize(com.mycompany.app.soulbrowser.R$styleable.MyButton_bgNorRadius, 0));
+            this.q = v4_24.getDimensionPixelSize(com.mycompany.app.soulbrowser.R$styleable.MyButton_bgNorHeight, 0);
+            this.s = v4_24.getColor(com.mycompany.app.soulbrowser.R$styleable.MyButton_bgNorColor, 0);
+            if (Float.compare(this.p, 0) != 0) {
+                this.m = 1;
+            }
+            this.w = ((float) v4_24.getDimensionPixelSize(com.mycompany.app.soulbrowser.R$styleable.MyButton_bgPreRadius, 0));
+            this.y = v4_24.getColor(com.mycompany.app.soulbrowser.R$styleable.MyButton_bgPreColor, 0);
+            if (Float.compare(this.w, 0) != 0) {
+                this.v = 1;
+            }
+            this.J = v4_24.getResourceId(com.mycompany.app.soulbrowser.R$styleable.MyButton_checked, 0);
+            this.M = v4_24.getResourceId(com.mycompany.app.soulbrowser.R$styleable.MyButton_unchecked, 0);
+            v4_24.recycle();
+        }
+        if (this.k) {
+            this.r = new android.graphics.RectF();
+            this.x = new android.graphics.RectF();
+        }
+        android.graphics.drawable.Drawable v4_23 = this.s;
+        if (v4_23 != null) {
+            if ((com.mycompany.app.main.MainApp.B1) && (v4_23 == -1)) {
+                this.s = -16777216;
+            }
+            android.graphics.drawable.Drawable v4_27 = new android.graphics.Paint();
+            this.u = v4_27;
+            v4_27.setAntiAlias(1);
+            if (this.o == 0) {
+                this.u.setStyle(android.graphics.Paint$Style.FILL);
+            } else {
+                this.u.setStyle(android.graphics.Paint$Style.STROKE);
+                this.u.setStrokeWidth(((float) this.o));
+            }
+            this.u.setColor(this.s);
+            this.t = this.u.getAlpha();
+        }
+        android.graphics.drawable.Drawable v4_4 = this.y;
+        if (v4_4 != null) {
+            if ((com.mycompany.app.main.MainApp.B1) && ((v4_4 == -2039584) || (v4_4 == 553648128))) {
+                this.y = -12632257;
+            }
+            android.graphics.drawable.Drawable v4_7 = new android.graphics.Paint();
+            this.A = v4_7;
+            v4_7.setAntiAlias(1);
+            this.A.setStyle(android.graphics.Paint$Style.FILL);
+            this.A.setColor(this.y);
+            this.z = this.A.getAlpha();
+        }
+        android.graphics.drawable.Drawable v4_12 = this.J;
+        if (v4_12 != null) {
+            android.graphics.drawable.Drawable v4_13 = com.mycompany.app.view.MyButtonCheck.f(v4_12);
+            this.J = v4_13;
+            this.K = com.mycompany.app.main.MainUtil.R(this.j, v4_13);
+        }
+        android.graphics.drawable.Drawable v4_15 = this.M;
+        if (v4_15 != null) {
+            android.graphics.drawable.Drawable v4_16 = com.mycompany.app.view.MyButtonCheck.f(v4_15);
+            this.M = v4_16;
+            this.N = com.mycompany.app.main.MainUtil.R(this.j, v4_16);
+        }
+        this.L = 1;
+        this.O = 1;
+        return;
+    }
+
+    public int getDuration()
+    {
+        return 200;
+    }
+
+    public final void h()
+    {
+        this.c = 0;
+        this.d();
+        this.r = 0;
+        this.x = 0;
+        this.u = 0;
+        this.A = 0;
+        this.F = 0;
+        this.I = 0;
+        this.K = 0;
+        this.N = 0;
+        this.U = 0;
+        this.e0 = 0;
+        this.f0 = 0;
+        return;
+    }
+
+    public final void i(int p4, int p5)
+    {
+        int v4_8;
+        if (this.s == p4) {
+            v4_8 = 0;
+        } else {
+            this.s = p4;
+            if (p4 == 0) {
+                this.u = 0;
+            } else {
+                int v4_16 = new android.graphics.Paint();
+                this.u = v4_16;
+                v4_16.setAntiAlias(1);
+                if (this.o == 0) {
+                    this.u.setStyle(android.graphics.Paint$Style.FILL);
+                } else {
+                    this.u.setStyle(android.graphics.Paint$Style.STROKE);
+                    this.u.setStrokeWidth(((float) this.o));
+                }
+                this.u.setColor(this.s);
+                this.t = this.u.getAlpha();
+            }
+            v4_8 = 1;
+        }
+        if (this.y == p5) {
+            if (v4_8 != 0) {
+                this.invalidate();
+            }
+        } else {
+            this.y = p5;
+            if (p5 == 0) {
+                this.A = 0;
+            } else {
+                int v4_10 = new android.graphics.Paint();
+                this.A = v4_10;
+                v4_10.setAntiAlias(1);
+                this.A.setStyle(android.graphics.Paint$Style.FILL);
+                this.A.setColor(this.y);
+                this.z = this.A.getAlpha();
+            }
+        }
+        return;
+    }
+
+    public final void invalidate()
+    {
+        if (this.c) {
+            super.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final boolean isPressed()
+    {
+        if ((!this.d0) && (!super.isPressed())) {
+            int v0_2 = 0;
+        } else {
+            v0_2 = 1;
+        }
+        return v0_2;
+    }
+
+    public final void j(int p3)
+    {
+        this.E = 0;
+        if ((this.H != -12632257) || (this.G != p3)) {
+            this.H = -12632257;
+            this.G = p3;
+            if (p3 == null) {
+                this.F = 0;
+                this.I = 0;
+            } else {
+                if ((this.k) && (this.F == null)) {
+                    this.F = new android.graphics.RectF();
+                }
+                android.graphics.RectF v3_7 = new android.graphics.Paint();
+                this.I = v3_7;
+                v3_7.setAntiAlias(1);
+                this.I.setStyle(android.graphics.Paint$Style.STROKE);
+                this.I.setStrokeWidth(((float) this.G));
+                this.I.setColor(this.H);
+            }
+            this.invalidate();
+        }
+        return;
+    }
+
+    public final void k(int p5, int p6)
+    {
+        if ((p5) || (this.K == null)) {
+            if (this.J != p5) {
+                this.J = p5;
+                if (p5) {
+                    this.K = com.mycompany.app.main.MainUtil.R(this.j, p5);
+                } else {
+                    this.K = 0;
+                }
+                this.L = 1;
+            }
+        } else {
+            this.J = 0;
+            this.K = 0;
+            this.L = 1;
+        }
+        if ((p6 != 0) || (this.N == null)) {
+            if (this.M != p6) {
+                this.M = p6;
+                if (p6 != 0) {
+                    this.N = com.mycompany.app.main.MainUtil.R(this.j, p6);
+                } else {
+                    this.N = 0;
+                }
+                this.O = 1;
+            }
+        } else {
+            this.M = 0;
+            this.N = 0;
+            this.O = 1;
+        }
+        if ((this.L) || (this.O)) {
+            this.invalidate();
+        }
+        return;
+    }
+
+    public final void l(boolean p6, boolean p7)
+    {
+        if (this.Q != p6) {
+            this.Q = p6;
+            if (p7 != null) {
+                if (p6 == null) {
+                    if ((this.K != null) && (this.S == null)) {
+                        float[] v2_0 = new float[2];
+                        v2_0[0] = this.T;
+                        v2_0[1] = 0;
+                        android.animation.ValueAnimator v6_5 = android.animation.ValueAnimator.ofFloat(v2_0);
+                        this.S = v6_5;
+                        v6_5.setDuration(200);
+                        if (android.os.Build$VERSION.SDK_INT >= 22) {
+                            com.mycompany.app.dialog.a.s(this.S);
+                        }
+                        this.S.addUpdateListener(new com.mycompany.app.view.MyButtonCheck$7(this));
+                        this.S.addListener(new com.mycompany.app.view.MyButtonCheck$8(this));
+                        android.animation.ValueAnimator v6_10 = this.R;
+                        if (v6_10 != null) {
+                            v6_10.cancel();
+                        }
+                        this.S.start();
+                    }
+                } else {
+                    if ((this.K != null) && (this.R == null)) {
+                        float[] v2_2 = new float[2];
+                        v2_2[0] = this.T;
+                        v2_2[1] = 1065353216;
+                        android.animation.ValueAnimator v6_16 = android.animation.ValueAnimator.ofFloat(v2_2);
+                        this.R = v6_16;
+                        v6_16.setDuration(200);
+                        if (android.os.Build$VERSION.SDK_INT >= 22) {
+                            com.mycompany.app.dialog.a.z(this.R);
+                        }
+                        this.R.addUpdateListener(new com.mycompany.app.view.MyButtonCheck$5(this));
+                        this.R.addListener(new com.mycompany.app.view.MyButtonCheck$6(this));
+                        android.animation.ValueAnimator v6_21 = this.S;
+                        if (v6_21 != null) {
+                            v6_21.cancel();
+                        }
+                        this.R.start();
+                    }
+                }
+            }
+            this.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void m(int p5, int p6, int p7)
+    {
+        boolean v5_6;
+        if (this.s == p5) {
+            v5_6 = 0;
+        } else {
+            this.s = p5;
+            if (!p5) {
+                this.u = 0;
+            } else {
+                boolean v5_1 = new android.graphics.Paint();
+                this.u = v5_1;
+                v5_1.setAntiAlias(1);
+                this.u.setStyle(android.graphics.Paint$Style.FILL);
+                this.u.setColor(this.s);
+                this.t = this.u.getAlpha();
+            }
+            v5_6 = 1;
+        }
+        if (this.y != 0) {
+            this.y = 0;
+            this.A = 0;
+            v5_6 = 1;
+        }
+        if ((p6 != null) || (this.K == null)) {
+            if (this.J != p6) {
+                this.J = p6;
+                if (p6 != null) {
+                    this.K = com.mycompany.app.main.MainUtil.R(this.j, p6);
+                } else {
+                    this.K = 0;
+                }
+                this.L = 1;
+            }
+        } else {
+            this.J = 0;
+            this.K = 0;
+            this.L = 1;
+        }
+        if ((p7 != 0) || (this.N == null)) {
+            if (this.M != p7) {
+                this.M = p7;
+                if (p7 != 0) {
+                    this.N = com.mycompany.app.main.MainUtil.R(this.j, p7);
+                } else {
+                    this.N = 0;
+                }
+                this.O = 1;
+            }
+        } else {
+            this.M = 0;
+            this.N = 0;
+            this.O = 1;
+        }
+        if ((v5_6) || ((this.L) || (this.O))) {
+            this.invalidate();
+        }
+        return;
+    }
+
+    public final void n()
+    {
+        if (this.A != null) {
+            if (this.C == null) {
+                android.animation.ValueAnimator v0_10 = this.D;
+                if (v0_10 > 1061997773) {
+                    float[] v2_2 = new float[2];
+                    v2_2[0] = v0_10;
+                    v2_2[1] = 1061997773;
+                    android.animation.ValueAnimator v0_2 = android.animation.ValueAnimator.ofFloat(v2_2);
+                    this.C = v0_2;
+                    v0_2.setDuration(200);
+                    if (android.os.Build$VERSION.SDK_INT >= 22) {
+                        com.mycompany.app.dialog.a.s(this.C);
+                    }
+                    this.C.addUpdateListener(new com.mycompany.app.view.MyButtonCheck$3(this));
+                    this.C.addListener(new com.mycompany.app.view.MyButtonCheck$4(this));
+                    android.animation.ValueAnimator v0_8 = this.B;
+                    if (v0_8 != null) {
+                        v0_8.cancel();
+                    }
+                    this.C.start();
+                    return;
+                } else {
+                    return;
+                }
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void o(boolean p1, boolean p2)
+    {
+        if (p1 == 0) {
+            if (!p2) {
+                this.setVisibility(8);
+            } else {
+                this.b();
+            }
+        } else {
+            if (!p2) {
+                this.setVisibility(0);
+            } else {
+                this.c();
+            }
+        }
+        return;
+    }
+
+    public final void onDetachedFromWindow()
+    {
+        this.d();
+        super.onDetachedFromWindow();
+        return;
+    }
+
+    public final void onDraw(android.graphics.Canvas p10)
+    {
+        if (this.c) {
+            android.graphics.drawable.Drawable v0_1;
+            float v1_0 = 1;
+            if ((!this.d0) && ((this.B == null) && (this.C == null))) {
+                v0_1 = 0;
+            } else {
+                v0_1 = 1;
+            }
+            float v3_4 = this.u;
+            if (v3_4 != 0) {
+                if ((v0_1 == null) || (this.n)) {
+                    v3_4.setAlpha(this.t);
+                    float v3_11 = this.r;
+                    if (v3_11 == 0) {
+                        p10.drawCircle(this.b0, this.c0, this.p, this.u);
+                    } else {
+                        float v6_5 = this.l;
+                        p10.drawRoundRect(v3_11, ((float) v6_5), ((float) v6_5), this.u);
+                    }
+                } else {
+                    float v3_15 = Math.round((((1065353216 - this.D) * ((float) this.t)) * 1084227584));
+                    float v6_11 = this.t;
+                    if (v3_15 > v6_11) {
+                        v3_15 = v6_11;
+                    }
+                    this.u.setAlpha(v3_15);
+                    float v3_16 = this.r;
+                    if (v3_16 == 0) {
+                        p10.drawCircle(this.b0, this.c0, this.p, this.u);
+                    } else {
+                        float v6_14 = this.l;
+                        p10.drawRoundRect(v3_16, ((float) v6_14), ((float) v6_14), this.u);
+                    }
+                }
+            }
+            android.graphics.drawable.Drawable v0_17;
+            if (v0_1 == null) {
+                v0_17 = 0;
+            } else {
+                android.graphics.drawable.Drawable v0_15 = this.A;
+                if (v0_15 == null) {
+                } else {
+                    v0_15.setAlpha(Math.round((((this.D - 1061997773) * ((float) this.z)) * 1084227584)));
+                    p10.save();
+                    p10.scale(this.D, this.D, this.b0, this.c0);
+                    android.graphics.drawable.Drawable v0_19 = this.x;
+                    if (v0_19 == null) {
+                        p10.drawCircle(this.b0, this.c0, this.w, this.A);
+                    } else {
+                        float v3_23 = this.l;
+                        p10.drawRoundRect(v0_19, ((float) v3_23), ((float) v3_23), this.A);
+                    }
+                    v0_17 = 1;
+                }
+            }
+            if (this.I == null) {
+                if (v0_17 != null) {
+                    p10.restore();
+                }
+            } else {
+                if ((v0_17 != null) && (this.E)) {
+                    p10.restore();
+                }
+                float v3_27 = this.F;
+                if (v3_27 == 0) {
+                    float v7_0;
+                    if (v0_17 == null) {
+                        v7_0 = this.p;
+                    } else {
+                        v7_0 = this.w;
+                    }
+                    p10.drawCircle(this.b0, this.c0, (v7_0 - (((float) this.G) / 1073741824)), this.I);
+                } else {
+                    float v4_2 = this.l;
+                    p10.drawRoundRect(v3_27, ((float) v4_2), ((float) v4_2), this.I);
+                }
+                if ((v0_17 != null) && (!this.E)) {
+                    p10.restore();
+                }
+            }
+            if ((this.R == null) && (this.S == null)) {
+                v1_0 = 0;
+            }
+            if (v1_0 != 0) {
+                android.graphics.drawable.Drawable v0_7 = this.N;
+                if (v0_7 != null) {
+                    if (this.O) {
+                        this.O = 0;
+                        this.e(v0_7);
+                    }
+                    this.N.draw(p10);
+                }
+            } else {
+                if (!this.Q) {
+                    this.T = 0;
+                } else {
+                    this.T = 1065353216;
+                }
+            }
+            android.graphics.drawable.Drawable v0_9 = this.K;
+            if (v0_9 != null) {
+                if (this.L) {
+                    this.L = 0;
+                    this.e(v0_9);
+                }
+                if ((this.Q) || (v1_0 != 0)) {
+                    p10.scale(this.T, this.T, this.b0, this.c0);
+                    this.K.draw(p10);
+                }
+            }
+            android.graphics.drawable.Drawable v0_13 = this.U;
+            if (v0_13 != null) {
+                if (!this.a0) {
+                    float v2_1 = this.W;
+                    p10.drawCircle((this.b0 - v2_1), (this.c0 - v2_1), this.V, v0_13);
+                } else {
+                    float v2_3 = this.W;
+                    p10.drawCircle((this.b0 + v2_3), (this.c0 - v2_3), this.V, v0_13);
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onSizeChanged(int p6, int p7, int p8, int p9)
+    {
+        float v1_1;
+        super.onSizeChanged(p6, p7, p8, p9);
+        this.L = 1;
+        this.O = 1;
+        android.graphics.RectF v9_8 = (((float) p6) / 1073741824);
+        this.b0 = v9_8;
+        float v0_11 = (((float) p7) / 1073741824);
+        this.c0 = v0_11;
+        float v1_0 = this.o;
+        if (v1_0 == 0) {
+            v1_1 = 0;
+        } else {
+            v1_1 = (((float) v1_0) / 1073741824);
+        }
+        if (!this.m) {
+            this.p = (v9_8 - v1_1);
+        }
+        if (!this.v) {
+            this.w = v9_8;
+        }
+        android.graphics.RectF v9_1 = this.q;
+        if (v9_1 == null) {
+            android.graphics.RectF v9_2 = this.r;
+            if (v9_2 != null) {
+                v9_2.set(v1_1, v1_1, (((float) p6) - v1_1), (((float) p7) - v1_1));
+            }
+            android.graphics.RectF v9_3 = this.x;
+            if (v9_3 != null) {
+                v9_3.set(0, 0, ((float) p6), ((float) p7));
+            }
+            android.graphics.RectF v9_4 = this.F;
+            if (v9_4 != null) {
+                float v0_3 = (((float) this.G) / 1073741824);
+                v9_4.set(v0_3, v0_3, (((float) p6) - v0_3), (((float) p7) - v0_3));
+            }
+        } else {
+            float v7_3 = (((float) v9_1) / 1073741824);
+            android.graphics.RectF v9_5 = this.r;
+            if (v9_5 != null) {
+                v9_5.set(v1_1, ((v0_11 - v7_3) + v1_1), (((float) p6) - v1_1), ((v0_11 + v7_3) - v1_1));
+            }
+            android.graphics.RectF v9_6 = this.x;
+            if (v9_6 != null) {
+                float v0_6 = this.c0;
+                v9_6.set(0, (v0_6 - v7_3), ((float) p6), (v0_6 + v7_3));
+            }
+            android.graphics.RectF v9_7 = this.F;
+            if (v9_7 != null) {
+                float v0_10 = (((float) this.G) / 1073741824);
+                float v8_3 = this.c0;
+                v9_7.set(v0_10, ((v8_3 - v7_3) + v0_10), (((float) p6) - v0_10), ((v8_3 + v7_3) - v0_10));
+            }
+        }
+        return;
+    }
+
+    public final boolean onTouchEvent(android.view.MotionEvent p6)
+    {
+        if ((this.e0 != null) && ((this.isEnabled()) && ((this.isClickable()) && (this.A != null)))) {
+            com.mycompany.app.view.MyButtonCheck$2 v1_2 = p6.getActionMasked();
+            if (v1_2 == null) {
+                if ((!this.k0) || (com.mycompany.app.main.MainUtil.o5(this, ((int) p6.getRawX()), ((int) p6.getRawY()), com.mycompany.app.main.MainApp.v1))) {
+                    this.d0 = 1;
+                    if ((this.A != null) && (this.B == null)) {
+                        this.D = 1061997773;
+                        android.animation.ValueAnimator v0_1 = new float[2];
+                        v0_1 = {1061997773, 1065353216};
+                        android.animation.ValueAnimator v0_2 = android.animation.ValueAnimator.ofFloat(v0_1);
+                        this.B = v0_2;
+                        v0_2.setDuration(200);
+                        if (android.os.Build$VERSION.SDK_INT >= 22) {
+                            com.mycompany.app.dialog.a.z(this.B);
+                        }
+                        this.B.addUpdateListener(new com.mycompany.app.view.MyButtonCheck$1(this));
+                        this.B.addListener(new com.mycompany.app.view.MyButtonCheck$2(this));
+                        android.animation.ValueAnimator v0_7 = this.C;
+                        if (v0_7 != null) {
+                            v0_7.cancel();
+                        }
+                        this.B.start();
+                    }
+                }
+            } else {
+                if (v1_2 == 1) {
+                    if ((this.d0) && (this.e0 != null)) {
+                        this.post(new com.mycompany.app.view.MyButtonCheck$15(this));
+                    }
+                } else {
+                    if (v1_2 == 2) {
+                        if ((!this.d0) || (com.mycompany.app.main.MainUtil.o5(this, ((int) p6.getRawX()), ((int) p6.getRawY()), com.mycompany.app.main.MainApp.v1))) {
+                            return super.onTouchEvent(p6);
+                        } else {
+                            this.d0 = 0;
+                            this.n();
+                            return super.onTouchEvent(p6);
+                        }
+                    } else {
+                        if (v1_2 != 3) {
+                            return super.onTouchEvent(p6);
+                        }
+                    }
+                }
+                if (this.d0) {
+                    this.d0 = 0;
+                    this.n();
+                }
+            }
+            return super.onTouchEvent(p6);
+        } else {
+            this.d0 = 0;
+            return super.onTouchEvent(p6);
+        }
+    }
+
+    public void setBgNorColor(int p2)
+    {
+        if (this.s != p2) {
+            this.s = p2;
+            if (p2 == 0) {
+                this.u = 0;
+            } else {
+                int v2_10 = new android.graphics.Paint();
+                this.u = v2_10;
+                v2_10.setAntiAlias(1);
+                if (this.o == 0) {
+                    this.u.setStyle(android.graphics.Paint$Style.FILL);
+                } else {
+                    this.u.setStyle(android.graphics.Paint$Style.STROKE);
+                    this.u.setStrokeWidth(((float) this.o));
+                }
+                this.u.setColor(this.s);
+                this.t = this.u.getAlpha();
+            }
+            this.invalidate();
+        }
+        return;
+    }
+
+    public void setBgPreColor(int p2)
+    {
+        if (this.y != p2) {
+            this.y = p2;
+            if (p2 == 0) {
+                this.A = 0;
+            } else {
+                int v2_7 = new android.graphics.Paint();
+                this.A = v2_7;
+                v2_7.setAntiAlias(1);
+                this.A.setStyle(android.graphics.Paint$Style.FILL);
+                this.A.setColor(this.y);
+                this.z = this.A.getAlpha();
+            }
+            this.invalidate();
+        }
+        return;
+    }
+
+    public void setCheckArea(boolean p1)
+    {
+        this.k0 = p1;
+        return;
+    }
+
+    public void setClickable(boolean p1)
+    {
+        super.setClickable(p1);
+        if ((p1 == 0) && (this.d0)) {
+            this.d0 = 0;
+            this.invalidate();
+        }
+        return;
+    }
+
+    public void setEnabled(boolean p4)
+    {
+        boolean v1_0;
+        super.setEnabled(p4);
+        if (!p4) {
+            v1_0 = 1053609165;
+        } else {
+            v1_0 = 1065353216;
+        }
+        this.setAlpha(v1_0);
+        if (this.i0) {
+            this.i0 = 0;
+            this.j0 = 0;
+            this.setScaleX(1065353216);
+            this.setScaleY(1065353216);
+            this.setRotation(0);
+        }
+        if ((!p4) && (this.d0)) {
+            this.d0 = 0;
+            this.invalidate();
+        }
+        return;
+    }
+
+    public void setFullSize(boolean p2)
+    {
+        if (this.P != p2) {
+            this.P = p2;
+            this.L = 1;
+            this.O = 1;
+            this.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public void setNoti(boolean p2)
+    {
+        if (p2 == 0) {
+            if (this.U != null) {
+                this.U = 0;
+                this.invalidate();
+            }
+        } else {
+            if (this.U == null) {
+                int v2_9 = new android.graphics.Paint();
+                this.U = v2_9;
+                v2_9.setAntiAlias(1);
+                this.U.setStyle(android.graphics.Paint$Style.FILL);
+                this.U.setColor(-65536);
+                int v2_4 = this.getContext();
+                this.a0 = com.mycompany.app.main.MainUtil.t5(v2_4);
+                this.V = ((float) com.mycompany.app.main.MainApp.y1);
+                this.W = com.mycompany.app.main.MainUtil.E(v2_4, 1092616192);
+                this.invalidate();
+            }
+        }
+        return;
+    }
+
+    public void setOnClickListener(android.view.View$OnClickListener p1)
+    {
+        this.e0 = p1;
+        super.setOnClickListener(new com.mycompany.app.view.MyButtonCheck$13());
+        return;
+    }
+
+    public void setOnLongClickListener(android.view.View$OnLongClickListener p1)
+    {
+        this.f0 = p1;
+        super.setOnLongClickListener(new com.mycompany.app.view.MyButtonCheck$14(this));
+        return;
+    }
+
+    public void setVisibility(int p4)
+    {
+        int v0_0 = this.g0;
+        if (v0_0 != 0) {
+            v0_0.cancel();
+            this.g0 = 0;
+        }
+        int v0_5 = this.h0;
+        if (v0_5 != 0) {
+            v0_5.cancel();
+            this.h0 = 0;
+        }
+        int v0_2;
+        if (!this.isEnabled()) {
+            v0_2 = 1053609165;
+        } else {
+            v0_2 = 1065353216;
+        }
+        this.setAlpha(v0_2);
+        if (this.i0) {
+            this.i0 = 0;
+            this.j0 = 0;
+            this.setScaleX(1065353216);
+            this.setScaleY(1065353216);
+            this.setRotation(0);
+        }
+        super.setVisibility(p4);
+        if ((p4) && (this.d0)) {
+            this.d0 = 0;
+            this.invalidate();
+        }
+        return;
+    }
+}

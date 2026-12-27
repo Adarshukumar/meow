@@ -1,0 +1,403 @@
+package com.mycompany.app.pref;
+public class PrefCore {
+    public final Object a;
+    public String b;
+    public String c;
+    public com.google.gson.JsonObject d;
+    public java.util.concurrent.ExecutorService e;
+
+    public PrefCore(android.content.Context p2, String p3)
+    {
+        this.a = new Object();
+        if (p2 != null) {
+            this.h(p2, p3);
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void a()
+    {
+        Exception v0_1 = new com.mycompany.app.pref.PrefCore$1(this);
+        java.util.concurrent.ExecutorService v1 = this.e;
+        if (v1 != null) {
+            try {
+                v1.execute(v0_1);
+            } catch (Exception v0_2) {
+                v0_2.printStackTrace();
+            }
+        }
+        return;
+    }
+
+    public final void b()
+    {
+        if (this.d != null) {
+            if (!android.text.TextUtils.isEmpty(this.c)) {
+                try {
+                } catch (java.io.OutputStream v1_7) {
+                    Exception v3_4 = 0;
+                    Exception v0_2 = v1_7;
+                    java.io.OutputStream v1_6 = 0;
+                    v0_2.printStackTrace();
+                    if (v3_4 != null) {
+                        try {
+                            v3_4.close();
+                        } catch (Exception v0_4) {
+                            v0_4.printStackTrace();
+                        }
+                    }
+                    if (v1_6 != null) {
+                        try {
+                            v1_6.close();
+                        } catch (Exception v0_5) {
+                            v0_5.printStackTrace();
+                        }
+                    }
+                    return;
+                }
+                Exception v2_0 = this.d.toString();
+                if (!android.text.TextUtils.isEmpty(v2_0)) {
+                    if (!android.text.TextUtils.isEmpty(this.b)) {
+                        java.io.OutputStream v1_4 = new java.io.File(this.b);
+                        if (!v1_4.isDirectory()) {
+                            v1_4.mkdir();
+                        } else {
+                        }
+                    } else {
+                    }
+                    v1_6 = com.mycompany.app.main.MainUtil.a1(this.c, 0);
+                    try {
+                        v3_4 = new java.io.BufferedWriter(new java.io.OutputStreamWriter(v1_6, java.nio.charset.StandardCharsets.UTF_8));
+                        try {
+                            v3_4.write(v2_0);
+                        } catch (Exception v0_2) {
+                        }
+                    } catch (Exception v2_2) {
+                        v3_4 = 0;
+                        v0_2 = v2_2;
+                    }
+                } else {
+                    return;
+                }
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final boolean c(String p2, boolean p3)
+    {
+        boolean v0_0 = this.d;
+        if (v0_0) {
+            boolean v2_2 = v0_0.o(p2);
+            if (v2_2) {
+                try {
+                    if (!(v2_2 instanceof com.google.gson.JsonNull)) {
+                        return v2_2.c();
+                    } else {
+                        return p3;
+                    }
+                } catch (boolean v2_1) {
+                    v2_1.printStackTrace();
+                    return p3;
+                }
+            } else {
+                return p3;
+            }
+        } else {
+            return p3;
+        }
+    }
+
+    public final float d(float p2, String p3)
+    {
+        boolean v0_0 = this.d;
+        if (v0_0) {
+            Exception v3_2 = v0_0.o(p3);
+            if (v3_2 != null) {
+                try {
+                    if (!(v3_2 instanceof com.google.gson.JsonNull)) {
+                        return v3_2.f();
+                    } else {
+                        return p2;
+                    }
+                } catch (Exception v3_1) {
+                    v3_1.printStackTrace();
+                    return p2;
+                }
+            } else {
+                return p2;
+            }
+        } else {
+            return p2;
+        }
+    }
+
+    public final int e(int p2, String p3)
+    {
+        boolean v0_0 = this.d;
+        if (v0_0) {
+            Exception v3_2 = v0_0.o(p3);
+            if (v3_2 != null) {
+                try {
+                    if (!(v3_2 instanceof com.google.gson.JsonNull)) {
+                        return v3_2.j();
+                    } else {
+                        return p2;
+                    }
+                } catch (Exception v3_1) {
+                    v3_1.printStackTrace();
+                    return p2;
+                }
+            } else {
+                return p2;
+            }
+        } else {
+            return p2;
+        }
+    }
+
+    public final long f(long p2, String p4)
+    {
+        boolean v0_0 = this.d;
+        if (v0_0) {
+            Exception v4_2 = v0_0.o(p4);
+            if (v4_2 != null) {
+                try {
+                    if (!(v4_2 instanceof com.google.gson.JsonNull)) {
+                        return v4_2.l();
+                    } else {
+                        return p2;
+                    }
+                } catch (Exception v4_1) {
+                    v4_1.printStackTrace();
+                    return p2;
+                }
+            } else {
+                return p2;
+            }
+        } else {
+            return p2;
+        }
+    }
+
+    public final String g(String p2, String p3)
+    {
+        boolean v0_0 = this.d;
+        if (v0_0) {
+            String v2_2 = v0_0.o(p2);
+            if (v2_2 != null) {
+                try {
+                    if (!(v2_2 instanceof com.google.gson.JsonNull)) {
+                        String v2_3 = v2_2.m();
+                        if (v2_3 != null) {
+                            return v2_3;
+                        }
+                    } else {
+                        return p3;
+                    }
+                } catch (String v2_1) {
+                    v2_1.printStackTrace();
+                }
+                return p3;
+            } else {
+                return p3;
+            }
+        } else {
+            return p3;
+        }
+    }
+
+    public final void h(android.content.Context p3, String p4)
+    {
+        if (p3 != null) {
+            this.e = com.mycompany.app.main.MainApp.j(p3);
+            try {
+                Exception v3_1 = new java.io.File(p3.getFilesDir(), ".pref").getPath();
+            } catch (Exception v3_2) {
+                v3_2.printStackTrace();
+                return;
+            }
+            if (!android.text.TextUtils.isEmpty(v3_1)) {
+                StringBuilder v0_2 = new StringBuilder();
+                v0_2.append(v3_1);
+                v0_2.append("/");
+                v0_2.append(p4);
+                String v4_1 = v0_2.toString();
+                this.b = v3_1;
+                this.c = v4_1;
+                this.j();
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final boolean i()
+    {
+        int v0_1;
+        if (this.d != null) {
+            v0_1 = 0;
+        } else {
+            v0_1 = 1;
+        }
+        return v0_1;
+    }
+
+    public final void j()
+    {
+        if (!android.text.TextUtils.isEmpty(this.c)) {
+            try {
+                if (new java.io.File(this.c).exists()) {
+                    Object v1_1 = com.mycompany.app.main.MainUtil.Y0(this.c);
+                    try {
+                        boolean v2_1 = new java.io.BufferedReader(new java.io.InputStreamReader(v1_1));
+                        try {
+                            int v3_3 = new StringBuilder();
+                            try {
+                                while(true) {
+                                    Exception v4_1 = v2_1.readLine();
+                                    v3_3.append(v4_1);
+                                }
+                            } catch (Exception v4_0) {
+                                v4_0.printStackTrace();
+                            }
+                            if (v4_1 != null) {
+                            }
+                        } catch (Exception v4_0) {
+                            v3_3 = 0;
+                        }
+                    } catch (Exception v4_0) {
+                        v2_1 = 0;
+                        v3_3 = v2_1;
+                    }
+                } else {
+                    return;
+                }
+            } catch (Exception v4_0) {
+                v1_1 = 0;
+                v2_1 = 0;
+            }
+            if (v2_1) {
+                try {
+                    v2_1.close();
+                } catch (boolean v2_2) {
+                    v2_2.printStackTrace();
+                }
+            }
+            if (v1_1 != null) {
+                try {
+                    v1_1.close();
+                } catch (Object v1_2) {
+                    v1_2.printStackTrace();
+                }
+            }
+            if (v3_3 != 0) {
+                Object v1_3 = v3_3.toString();
+                if (!android.text.TextUtils.isEmpty(v1_3)) {
+                    try {
+                        Throwable v0_3 = com.google.gson.JsonParser.b(v1_3).k();
+                    } catch (Object v1_6) {
+                        v1_6.printStackTrace();
+                    }
+                    if (v0_3 != null) {
+                        try {
+                            this.d = v0_3;
+                            return;
+                        } catch (Throwable v0_4) {
+                            throw v0_4;
+                        }
+                    } else {
+                        return;
+                    }
+                } else {
+                    return;
+                }
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void k(String p4, boolean p5)
+    {
+        if (this.d == null) {
+            this.d = new com.google.gson.JsonObject();
+        }
+        com.google.gson.JsonObject v1_3 = this.d;
+        com.google.gson.internal.LinkedTreeMap v5_2 = Boolean.valueOf(p5);
+        v1_3.getClass();
+        v1_3.c.put(p4, new com.google.gson.JsonPrimitive(v5_2));
+        return;
+    }
+
+    public final void l(float p4, String p5)
+    {
+        if (this.d == null) {
+            this.d = new com.google.gson.JsonObject();
+        }
+        com.google.gson.JsonObject v1_3 = this.d;
+        com.google.gson.internal.LinkedTreeMap v4_3 = Float.valueOf(p4);
+        v1_3.getClass();
+        v1_3.c.put(p5, new com.google.gson.JsonPrimitive(v4_3));
+        return;
+    }
+
+    public final void m(int p4, String p5)
+    {
+        if (this.d == null) {
+            this.d = new com.google.gson.JsonObject();
+        }
+        com.google.gson.JsonObject v1_3 = this.d;
+        com.google.gson.internal.LinkedTreeMap v4_3 = Integer.valueOf(p4);
+        v1_3.getClass();
+        v1_3.c.put(p5, new com.google.gson.JsonPrimitive(v4_3));
+        return;
+    }
+
+    public final void n(long p3, String p5)
+    {
+        if (this.d == null) {
+            this.d = new com.google.gson.JsonObject();
+        }
+        com.google.gson.JsonObject v1_3 = this.d;
+        com.google.gson.internal.LinkedTreeMap v3_3 = Long.valueOf(p3);
+        v1_3.getClass();
+        v1_3.c.put(p5, new com.google.gson.JsonPrimitive(v3_3));
+        return;
+    }
+
+    public final void o(String p4, String p5)
+    {
+        if (p5 == null) {
+            p5 = "";
+        }
+        if (this.d == null) {
+            this.d = new com.google.gson.JsonObject();
+        }
+        com.google.gson.JsonObject v1_3 = this.d;
+        v1_3.getClass();
+        v1_3.c.put(p4, new com.google.gson.JsonPrimitive(p5));
+        return;
+    }
+
+    public final void p(String p3)
+    {
+        com.google.gson.internal.LinkedTreeMap v1_0 = this.d;
+        if (v1_0 != null) {
+            v1_0.c.remove(p3);
+            return;
+        } else {
+            return;
+        }
+    }
+}

@@ -1,0 +1,358 @@
+package com.mycompany.app.db.book;
+public class DbBookPass extends android.database.sqlite.SQLiteOpenHelper {
+    public static com.mycompany.app.db.book.DbBookPass c;
+
+    public static java.io.File a(android.content.Context p17, String p18)
+    {
+        if ((p17 != 0) && (!android.text.TextUtils.isEmpty(p18))) {
+            int v8_0 = 0;
+            try {
+                int v8_1;
+                int v15_0;
+                java.io.OutputStream v16;
+                int v9_1 = com.mycompany.app.db.DbUtil.g(com.mycompany.app.db.book.DbBookPass.d(p17).getWritableDatabase(), "DbBookPass_table", 0, 0, 0, 0);
+                try {
+                    if ((v9_1 == 0) || (!v9_1.moveToFirst())) {
+                        v8_1 = 0;
+                        v15_0 = 0;
+                        v16 = 0;
+                        if (v9_1 != 0) {
+                            v9_1.close();
+                        }
+                        if (v15_0 != 0) {
+                            try {
+                                v15_0.close();
+                            } catch (Exception v0_2) {
+                                v0_2.printStackTrace();
+                            }
+                        }
+                        if (v16 != null) {
+                            try {
+                                v16.close();
+                            } catch (Exception v0_4) {
+                                v0_4.printStackTrace();
+                            }
+                        }
+                        if (v8_1 != 0) {
+                            return new java.io.File(p18);
+                        } else {
+                            Exception v0_8 = new java.io.File(p18);
+                            if (v0_8.exists()) {
+                                v0_8.delete();
+                            }
+                            return 0;
+                        }
+                    } else {
+                        int v10_1 = v9_1.getColumnIndex("_secret");
+                        int v11_1 = v9_1.getColumnIndex("_path");
+                        int v12_1 = v9_1.getColumnIndex("_icon");
+                        int v13_1 = v9_1.getColumnIndex("_user_val");
+                        int v14_1 = v9_1.getColumnIndex("_pass_val");
+                        v15_0 = 0;
+                        v16 = 0;
+                        while(true) {
+                            if (v15_0 != 0) {
+                                try {
+                                    if (com.mycompany.app.main.MainUtil.Z(v15_0)) {
+                                        if (com.mycompany.app.main.MainUtil.Y(v15_0, "_secret", v9_1.getInt(v10_1))) {
+                                            if (com.mycompany.app.main.MainUtil.b0(v15_0, "_path", v9_1.getString(v11_1))) {
+                                                if (com.mycompany.app.main.MainUtil.X(v15_0, "_icon", v9_1.getBlob(v12_1))) {
+                                                    if (com.mycompany.app.main.MainUtil.b0(v15_0, "_user_val", v9_1.getString(v13_1))) {
+                                                        if (com.mycompany.app.main.MainUtil.b0(v15_0, "_pass_val", v9_1.getString(v14_1))) {
+                                                            try {
+                                                                if (!v9_1.moveToNext()) {
+                                                                    break;
+                                                                }
+                                                                v8_0 = 0;
+                                                            } catch (Exception v0_1) {
+                                                                v8_1 = 1;
+                                                                v0_1.printStackTrace();
+                                                            }
+                                                        }
+                                                    } else {
+                                                    }
+                                                } else {
+                                                }
+                                            } else {
+                                            }
+                                        } else {
+                                        }
+                                    } else {
+                                    }
+                                } catch (Exception v0_1) {
+                                    v8_1 = 0;
+                                }
+                            } else {
+                                try {
+                                    int v7 = com.mycompany.app.main.MainUtil.a1(p18, v8_0);
+                                    try {
+                                        int v17_1 = v15_0;
+                                        try {
+                                            v15_0 = new java.io.BufferedWriter(new java.io.OutputStreamWriter(v7, java.nio.charset.StandardCharsets.UTF_8));
+                                            v16 = v7;
+                                        } catch (Exception v0_10) {
+                                            v16 = v7;
+                                            try {
+                                                v0_10.printStackTrace();
+                                                v15_0 = v17_1;
+                                            } catch (Exception v0_1) {
+                                                v8_1 = 0;
+                                                v15_0 = v17_1;
+                                            }
+                                        }
+                                        if (v15_0 != 0) {
+                                        }
+                                    } catch (Exception v0_10) {
+                                        v17_1 = v15_0;
+                                    }
+                                } catch (Exception v0_10) {
+                                    v17_1 = v15_0;
+                                }
+                            }
+                            v8_1 = 0;
+                        }
+                        v8_1 = 1;
+                    }
+                } catch (Exception v0_1) {
+                    v8_1 = 0;
+                    v15_0 = 0;
+                    v16 = 0;
+                }
+            } catch (Exception v0_1) {
+                v8_1 = 0;
+                v9_1 = 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public static android.graphics.Bitmap b(android.content.Context p8, String p9)
+    {
+        if ((p8 != null) && (!android.text.TextUtils.isEmpty(p9))) {
+            android.database.sqlite.SQLiteDatabase v2_1;
+            String[] v6 = new String[2];
+            if (!com.mycompany.app.pref.PrefSync.h) {
+                v2_1 = "0";
+            } else {
+                v2_1 = "1";
+            }
+            v6[0] = v2_1;
+            v6[1] = p9;
+            try {
+                byte[] v9_3;
+                android.graphics.Bitmap v8_2 = com.mycompany.app.db.DbUtil.g(com.mycompany.app.db.book.DbBookPass.d(p8).getWritableDatabase(), "DbBookPass_table", new String[] {"_icon"}), "_secret=? AND _path=?", v6, 0);
+                try {
+                    if ((v8_2 == null) || (!v8_2.moveToFirst())) {
+                        v9_3 = 0;
+                        if (v8_2 != null) {
+                            v8_2.close();
+                        }
+                        if ((v9_3 != null) && (v9_3.length > 0)) {
+                            return com.mycompany.app.main.BitmapUtil.a(v9_3, v9_3.length);
+                        }
+                    } else {
+                        v9_3 = v8_2.getBlob(v8_2.getColumnIndex("_icon"));
+                    }
+                } catch (byte[] v9_1) {
+                    v9_1.printStackTrace();
+                }
+            } catch (byte[] v9_1) {
+                v8_2 = 0;
+            }
+        }
+        return 0;
+    }
+
+    public static com.mycompany.app.db.book.DbBookPass d(android.content.Context p5)
+    {
+        if (com.mycompany.app.db.book.DbBookPass.c == null) {
+            if (com.mycompany.app.db.book.DbBookPass.c == null) {
+                com.mycompany.app.db.book.DbBookPass.c = new com.mycompany.app.db.book.DbBookPass(com.mycompany.app.main.MainUtil.Q(p5), "DbBookPass.db", 0, 2);
+            }
+        }
+        return com.mycompany.app.db.book.DbBookPass.c;
+    }
+
+    public static java.util.ArrayList e(android.content.Context p8, String p9)
+    {
+        java.util.ArrayList v0_0 = 0;
+        if ((p8 != 0) && (!android.text.TextUtils.isEmpty(p9))) {
+            int v1_0;
+            String[] v6 = new String[2];
+            if (!com.mycompany.app.pref.PrefSync.h) {
+                v1_0 = "0";
+            } else {
+                v1_0 = "1";
+            }
+            v6[0] = v1_0;
+            v6[1] = p9;
+            try {
+                int v8_2 = com.mycompany.app.db.DbUtil.g(com.mycompany.app.db.book.DbBookPass.d(p8).getWritableDatabase(), "DbBookPass_table", 0, "_secret=? AND _path=?", v6, 0);
+                try {
+                    if ((v8_2 == 0) || (!v8_2.moveToFirst())) {
+                        if (v8_2 != 0) {
+                            v8_2.close();
+                        }
+                    } else {
+                        Exception v9_4 = v8_2.getColumnIndex("_user_val");
+                        int v1_4 = v8_2.getColumnIndex("_pass_val");
+                        java.util.ArrayList v2_3 = new java.util.ArrayList();
+                        try {
+                            do {
+                                java.util.ArrayList v0_2 = new com.mycompany.app.main.MainItem$ChildItem();
+                                v0_2.o = v8_2.getString(v9_4);
+                                v0_2.E = v8_2.getString(v1_4);
+                                v2_3.add(v0_2);
+                            } while(v8_2.moveToNext());
+                            v0_0 = v2_3;
+                        } catch (Exception v9_1) {
+                            v0_0 = v2_3;
+                            v9_1.printStackTrace();
+                        }
+                        if (!v8_2.moveToNext()) {
+                        }
+                    }
+                } catch (Exception v9_1) {
+                }
+            } catch (Exception v9_1) {
+                v8_2 = 0;
+            }
+        }
+        return v0_0;
+    }
+
+    public static long g(android.content.Context p2, String p3, android.graphics.Bitmap p4, String p5, String p6, String p7)
+    {
+        if ((p2 != 0) && ((!android.text.TextUtils.isEmpty(p3)) && ((!android.text.TextUtils.isEmpty(p5)) && (!android.text.TextUtils.isEmpty(p6))))) {
+            if (android.text.TextUtils.isEmpty(p7)) {
+                p7 = android.support.v4.media.a.C("https://", p3);
+            }
+            android.content.ContentValues v0_2 = new android.content.ContentValues();
+            v0_2.put("_path", p3);
+            v0_2.put("_user_val", p5);
+            v0_2.put("_pass_val", p6);
+            v0_2.put("_rsv1", p7);
+            if (com.mycompany.app.main.MainUtil.I5(p4)) {
+                try {
+                    Exception v3_6 = new java.io.ByteArrayOutputStream();
+                    p4.compress(android.graphics.Bitmap$CompressFormat.PNG, 100, v3_6);
+                    v0_2.put("_icon", v3_6.toByteArray());
+                    v3_6.close();
+                } catch (Exception v3_7) {
+                    v3_7.printStackTrace();
+                }
+            }
+            v0_2.put("_secret", Integer.valueOf(com.mycompany.app.pref.PrefSync.h));
+            return com.mycompany.app.db.DbUtil.e(com.mycompany.app.db.book.DbBookPass.d(p2).getWritableDatabase(), "DbBookPass_table", v0_2);
+        } else {
+            return 0;
+        }
+    }
+
+    public static void h(android.content.Context p17, String p18, android.graphics.Bitmap p19, String p20, String p21, String p22)
+    {
+        if ((p17 != null) && ((!android.text.TextUtils.isEmpty(p18)) && ((!android.text.TextUtils.isEmpty(p20)) && (!android.text.TextUtils.isEmpty(p21))))) {
+            String v3;
+            if (!android.text.TextUtils.isEmpty(p22)) {
+                v3 = p22;
+            } else {
+                v3 = android.support.v4.media.a.C("https://", p18);
+            }
+            Exception v0_13;
+            String[] v12 = new String[3];
+            if (!com.mycompany.app.pref.PrefSync.h) {
+                v0_13 = "0";
+            } else {
+                v0_13 = "1";
+            }
+            Exception v5_3;
+            android.graphics.Bitmap v15;
+            int v13 = 0;
+            v12[0] = v0_13;
+            v12[1] = p18;
+            Exception v0_14 = 2;
+            v12[2] = p20;
+            if (!com.mycompany.app.main.MainUtil.O5(p18)) {
+                if (com.mycompany.app.main.MainUtil.I5(p19)) {
+                    v15 = p19;
+                } else {
+                    v5_3 = com.mycompany.app.main.MainUtil.T3(com.mycompany.app.main.MainUtil.G1(p18));
+                    v15 = v5_3;
+                }
+            } else {
+                v5_3 = com.mycompany.app.main.BitmapUtil.e(p17.getResources(), com.mycompany.app.soulbrowser.R$drawable.baseline_search_youtube);
+            }
+            boolean v16 = 0;
+            try {
+                Exception v5_7 = com.mycompany.app.db.DbUtil.g(com.mycompany.app.db.book.DbBookPass.d(p17).getWritableDatabase(), "DbBookPass_table", new String[] {"_icon"}), "_secret=? AND _path=? AND _user_val=?", v12, 0);
+                try {
+                    if ((v5_7 != null) && (v5_7.moveToFirst())) {
+                        try {
+                            if (com.mycompany.app.main.MainUtil.I5(v15)) {
+                                Exception v0_20 = v5_7.getBlob(v5_7.getColumnIndex("_icon"));
+                                if ((v0_20 != null) && (v0_20.length > 0)) {
+                                    v13 = 1;
+                                }
+                            }
+                        } catch (Exception v0_21) {
+                            v16 = v5_7;
+                            Exception v5_8 = v0_21;
+                            v0_14 = 1;
+                            v5_8.printStackTrace();
+                            Exception v5_9 = v0_14;
+                            if (v16) {
+                                v16.close();
+                            }
+                            if (v5_9 != null) {
+                                android.content.ContentValues v6_4 = new android.content.ContentValues();
+                                v6_4.put("_path", p18);
+                                v6_4.put("_user_val", p20);
+                                v6_4.put("_pass_val", p21);
+                                v6_4.put("_rsv1", v3);
+                                if ((v13 == 0) && (com.mycompany.app.main.MainUtil.I5(v15))) {
+                                    try {
+                                        Exception v0_5 = new java.io.ByteArrayOutputStream();
+                                        v15.compress(android.graphics.Bitmap$CompressFormat.PNG, 100, v0_5);
+                                        v6_4.put("_icon", v0_5.toByteArray());
+                                        v0_5.close();
+                                    } catch (Exception v0_6) {
+                                        v0_6.printStackTrace();
+                                    }
+                                }
+                                if (v5_9 != 1) {
+                                    v6_4.put("_secret", Integer.valueOf(com.mycompany.app.pref.PrefSync.h));
+                                    com.mycompany.app.db.DbUtil.e(com.mycompany.app.db.book.DbBookPass.d(p17).getWritableDatabase(), "DbBookPass_table", v6_4);
+                                } else {
+                                    com.mycompany.app.db.DbUtil.h(com.mycompany.app.db.book.DbBookPass.d(p17).getWritableDatabase(), "DbBookPass_table", v6_4, "_secret=? AND _path=? AND _user_val=?", v12);
+                                }
+                            }
+                            return;
+                        }
+                        v0_14 = 1;
+                    }
+                } catch (Exception v0_16) {
+                    v16 = v5_7;
+                    v5_8 = v0_16;
+                    v0_14 = 0;
+                }
+                v16 = v5_7;
+            } catch (Exception v0_16) {
+            }
+        }
+        return;
+    }
+
+    public final void onCreate(android.database.sqlite.SQLiteDatabase p2)
+    {
+        p2.execSQL("CREATE TABLE DbBookPass_table (_id INTEGER PRIMARY KEY, _secret INTEGER, _path TEXT, _icon BLOB, _user_id TEXT, _user_name TEXT, _user_val TEXT, _pass_id TEXT, _pass_name TEXT, _pass_val TEXT, _rsv1 TEXT, _rsv2 TEXT, _rsv3 TEXT, _rsv4 INTEGER, _rsv5 INTEGER, _rsv6 INTEGER);");
+        return;
+    }
+
+    public final void onUpgrade(android.database.sqlite.SQLiteDatabase p1, int p2, int p3)
+    {
+        p1.execSQL("DROP TABLE IF EXISTS DbBookPass_table");
+        p1.execSQL("CREATE TABLE DbBookPass_table (_id INTEGER PRIMARY KEY, _secret INTEGER, _path TEXT, _icon BLOB, _user_id TEXT, _user_name TEXT, _user_val TEXT, _pass_id TEXT, _pass_name TEXT, _pass_val TEXT, _rsv1 TEXT, _rsv2 TEXT, _rsv3 TEXT, _rsv4 INTEGER, _rsv5 INTEGER, _rsv6 INTEGER);");
+        return;
+    }
+}

@@ -1,0 +1,110 @@
+package com.mycompany.app.dialog;
+public class DialogSetSort extends com.mycompany.app.view.MyDialogBottom {
+    public static final int[] f0;
+    public static final int[] g0;
+    public static final int[] h0;
+    public static final int[] i0;
+    public static final int[] j0;
+    public static final int[] k0;
+    public static final int[] l0;
+    public static final int[] m0;
+    public static final int[] n0;
+    public static final int[] o0;
+    public static final int[] p0;
+    public static final int[] q0;
+    public static final int[] r0;
+    public static final int[] s0;
+    public android.app.Activity S;
+    public android.content.Context T;
+    public final int U;
+    public com.mycompany.app.dialog.DialogSetFull$DialogApplyListener V;
+    public int W;
+    public int X;
+    public boolean Y;
+    public com.mycompany.app.view.MyRecyclerView Z;
+    public com.mycompany.app.view.MyLineText a0;
+    public com.mycompany.app.setting.SettingListAdapter b0;
+    public android.widget.PopupMenu c0;
+    public android.widget.PopupMenu d0;
+    public android.widget.PopupMenu e0;
+
+    static DialogSetSort()
+    {
+        int[] v2 = com.mycompany.app.soulbrowser.R$string.file;
+        int v9 = com.mycompany.app.soulbrowser.R$string.sort_ext;
+        int v4 = v9;
+        com.mycompany.app.dialog.DialogSetSort.f0 = new int[] {com.mycompany.app.soulbrowser.R$string.not_used, com.mycompany.app.soulbrowser.R$string.permission});
+        com.mycompany.app.dialog.DialogSetSort.g0 = new int[] {1, 0});
+        com.mycompany.app.dialog.DialogSetSort.h0 = new int[] {1, 4, 0});
+        com.mycompany.app.dialog.DialogSetSort.i0 = new int[] {2, 0});
+        com.mycompany.app.dialog.DialogSetSort.j0 = new int[] {1, 3, 0});
+        com.mycompany.app.dialog.DialogSetSort.k0 = new int[] {6, 0});
+        com.mycompany.app.dialog.DialogSetSort.l0 = new int[] {7, 0});
+        com.mycompany.app.dialog.DialogSetSort.m0 = new int[] {5, 6, 0});
+        com.mycompany.app.dialog.DialogSetSort.n0 = new int[] {com.mycompany.app.soulbrowser.R$string.sort_name, com.mycompany.app.soulbrowser.R$string.sort_data, v9, com.mycompany.app.soulbrowser.R$string.sort_time, com.mycompany.app.soulbrowser.R$string.sort_size});
+        com.mycompany.app.dialog.DialogSetSort.o0 = new int[] {0, 1, 2, 3, 4});
+        com.mycompany.app.dialog.DialogSetSort.p0 = new int[] {0, 3, 4});
+        com.mycompany.app.dialog.DialogSetSort.q0 = new int[] {0, 2, 3, 4});
+        com.mycompany.app.dialog.DialogSetSort.r0 = new int[] {0, 1, 3});
+        com.mycompany.app.dialog.DialogSetSort.s0 = new int[] {0, 3});
+        return;
+    }
+
+    public DialogSetSort(com.mycompany.app.main.MainActivity p1, int p2, com.mycompany.app.dialog.DialogSetFull$DialogApplyListener p3)
+    {
+        super(p1);
+        super.S = p1;
+        super.T = super.getContext();
+        super.V = p3;
+        super.U = p2;
+        super.W = com.mycompany.app.pref.PrefUtil.d(p2);
+        super.X = com.mycompany.app.pref.PrefUtil.e(p2);
+        super.Y = com.mycompany.app.pref.PrefUtil.f(p2);
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_set_list, new com.mycompany.app.dialog.DialogSetSort$1(super));
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.T != null) {
+            com.mycompany.app.setting.SettingListAdapter v0_6 = this.c0;
+            if (v0_6 != null) {
+                v0_6.dismiss();
+                this.c0 = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_7 = this.d0;
+            if (v0_7 != null) {
+                v0_7.dismiss();
+                this.d0 = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_1 = this.e0;
+            if (v0_1 != null) {
+                v0_1.dismiss();
+                this.e0 = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_2 = this.Z;
+            if (v0_2 != null) {
+                v0_2.m0();
+                this.Z = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_4 = this.a0;
+            if (v0_4 != null) {
+                v0_4.q();
+                this.a0 = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_5 = this.b0;
+            if (v0_5 != null) {
+                v0_5.w();
+                this.b0 = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.V = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+}

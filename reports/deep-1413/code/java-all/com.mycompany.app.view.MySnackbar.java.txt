@@ -1,0 +1,443 @@
+package com.mycompany.app.view;
+public class MySnackbar extends android.widget.FrameLayout {
+    public com.mycompany.app.view.MySnackbar$EventHandler A;
+    public boolean B;
+    public com.mycompany.app.web.WebNestFrame C;
+    public int D;
+    public android.view.View E;
+    public int F;
+    public int G;
+    public int H;
+    public String I;
+    public boolean J;
+    public boolean K;
+    public boolean L;
+    public int M;
+    public int N;
+    public android.view.View O;
+    public boolean c;
+    public android.content.Context j;
+    public com.mycompany.app.view.MySnackbar$SnackbarListener k;
+    public com.mycompany.app.view.MySnackbar$SnackItem l;
+    public com.mycompany.app.view.MySnackSub m;
+    public android.widget.TextView n;
+    public com.mycompany.app.view.MyLineLinear o;
+    public android.widget.TextView p;
+    public com.mycompany.app.view.MyLineText q;
+    public com.mycompany.app.view.MyButtonImage r;
+    public com.mycompany.app.view.MyRoundImage s;
+    public android.widget.TextView t;
+    public String u;
+    public com.mycompany.app.main.MainListLoader v;
+    public android.view.ViewGroup w;
+    public android.view.View x;
+    public android.animation.ValueAnimator y;
+    public android.animation.ValueAnimator z;
+
+    public MySnackbar(android.content.Context p2)
+    {
+        super(p2);
+        super.c = 1;
+        super.j = p2;
+        super.setVisibility(4);
+        super.A = new com.mycompany.app.view.MySnackbar$EventHandler(super);
+        return;
+    }
+
+    public static void a(com.mycompany.app.view.MySnackbar p11, com.mycompany.app.view.MySnackSub p12)
+    {
+        com.mycompany.app.view.MySnackbar$7 v0_0 = p11.D;
+        android.view.View v1 = p11.E;
+        com.mycompany.app.view.MySnackbar$6 v2_8 = p11.F;
+        android.widget.TextView v3_0 = p11.G;
+        com.mycompany.app.view.MySnackbar$5 v4_2 = p11.H;
+        int v5_1 = p11.I;
+        boolean v6 = p11.J;
+        boolean v7 = p11.K;
+        com.mycompany.app.view.MyLineText v8_6 = p11.L;
+        com.mycompany.app.view.MySnackbar$4 v9_19 = p11.M;
+        p11.E = 0;
+        p11.I = 0;
+        if (p11.m == null) {
+            int v10_2 = p11.j;
+            if (v10_2 != 0) {
+                if (p12 == null) {
+                    p11.m = ((com.mycompany.app.view.MySnackSub) com.mycompany.app.main.MainApp.x(v10_2, v9_19));
+                } else {
+                    p11.m = p12;
+                }
+                com.mycompany.app.view.MyButtonImage v12_16 = p11.m;
+                v12_16.j = p11;
+                v12_16.k = com.mycompany.app.main.MainApp.B1;
+                if (v8_6 != null) {
+                    p11 = p11.setIconView(v5_1);
+                }
+                if (v2_8 != null) {
+                    com.mycompany.app.view.MySnackbar$4 v9_3;
+                    com.mycompany.app.view.MyLineText v8_2 = ((android.widget.TextView) p11.m.findViewById(com.mycompany.app.soulbrowser.R$id.message_view));
+                    p11.n = v8_2;
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        v9_3 = -16777216;
+                    } else {
+                        v9_3 = -328966;
+                    }
+                    v8_2.setTextColor(v9_3);
+                    p11.n.setText(v2_8);
+                    p11.n.setVisibility(0);
+                }
+                if (v3_0 > null) {
+                    if (!v7) {
+                        com.mycompany.app.view.MySnackbar$4 v9_6 = ((com.mycompany.app.view.MyLineLinear) p11.m.findViewById(com.mycompany.app.soulbrowser.R$id.button_view));
+                        p11.o = v9_6;
+                        v9_6.setVisibility(0);
+                        if (v2_8 == null) {
+                            p11.o.setDrawLine(0);
+                        }
+                    }
+                    com.mycompany.app.view.MySnackbar$4 v9_10 = ((android.widget.TextView) p11.m.findViewById(com.mycompany.app.soulbrowser.R$id.action_1_view));
+                    p11.p = v9_10;
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        v9_10.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal);
+                        p11.p.setTextColor(-14784824);
+                    } else {
+                        v9_10.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal_dark);
+                        p11.p.setTextColor(-328966);
+                    }
+                    p11.p.setText(v3_0);
+                    p11.p.setOnClickListener(new com.mycompany.app.view.MySnackbar$4(p11));
+                }
+                if (v4_2 > null) {
+                    com.mycompany.app.view.MySnackbar$4 v9_18 = ((com.mycompany.app.view.MyLineText) p11.m.findViewById(com.mycompany.app.soulbrowser.R$id.action_2_view));
+                    p11.q = v9_18;
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        v9_18.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal);
+                        p11.q.setTextColor(-14784824);
+                    } else {
+                        v9_18.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal_dark);
+                        p11.q.setTextColor(-328966);
+                    }
+                    p11.q.setText(v4_2);
+                    p11.q.setVisibility(0);
+                    if (v6) {
+                        p11.q.setNotiCenter(1);
+                    }
+                    p11.q.setOnClickListener(new com.mycompany.app.view.MySnackbar$5(p11));
+                }
+                if ((v2_8 != null) || (v7)) {
+                    com.mycompany.app.view.MyButtonImage v12_7 = ((com.mycompany.app.view.MyButtonImage) p11.m.findViewById(com.mycompany.app.soulbrowser.R$id.close_view));
+                    p11.r = v12_7;
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        v12_7.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_close_black_18);
+                        p11.r.setBgPreColor(-2039584);
+                    } else {
+                        v12_7.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_close_dark_18);
+                        p11.r.setBgPreColor(-12632257);
+                    }
+                    p11.r.setVisibility(0);
+                    p11.r.setNoAnim(1);
+                    p11.r.setOnClickListener(new com.mycompany.app.view.MySnackbar$6(p11));
+                }
+                p11.N = v0_0;
+                p11.O = v1;
+                p11.w.post(new com.mycompany.app.view.MySnackbar$7(p11));
+            }
+        }
+        return;
+    }
+
+    private void setIconView(String p5)
+    {
+        com.mycompany.app.main.MainItem$ChildItem v0_0 = this.m;
+        if (v0_0 != null) {
+            if (this.s == null) {
+                this.s = ((com.mycompany.app.view.MyRoundImage) v0_0.findViewById(com.mycompany.app.soulbrowser.R$id.icon_view));
+            }
+            if (this.t == null) {
+                this.t = ((android.widget.TextView) this.m.findViewById(com.mycompany.app.soulbrowser.R$id.name_view));
+            }
+            if ((this.s != null) && (this.t != null)) {
+                this.u = com.mycompany.app.main.MainUtil.G1(p5);
+                com.mycompany.app.main.MainItem$ChildItem v0_7 = com.mycompany.app.main.MainUtil.B0(p5);
+                if (android.text.TextUtils.isEmpty(v0_7)) {
+                    v0_7 = p5;
+                }
+                android.content.Context v2_1;
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    v2_1 = -16777216;
+                } else {
+                    v2_1 = -328966;
+                }
+                this.t.setTextColor(v2_1);
+                this.t.setText(v0_7);
+                if (!android.text.TextUtils.isEmpty(p5)) {
+                    com.mycompany.app.main.MainItem$ChildItem v0_10 = com.mycompany.app.main.MainUtil.T3(this.u);
+                    if (!com.mycompany.app.main.MainUtil.I5(v0_10)) {
+                        com.mycompany.app.main.MainItem$ChildItem v0_12 = new com.mycompany.app.main.MainItem$ChildItem();
+                        v0_12.a = 18;
+                        v0_12.c = 11;
+                        v0_12.g = p5;
+                        if (this.v == null) {
+                            this.v = new com.mycompany.app.main.MainListLoader(this.j, 0, new com.mycompany.app.view.MySnackbar$1(this));
+                        }
+                        this.s.setTag(Integer.valueOf(0));
+                        this.v.d(this.s, v0_12);
+                    } else {
+                        this.s.setIconSmall(1);
+                        this.s.setImageBitmap(v0_10);
+                        return;
+                    }
+                } else {
+                    this.s.p(-460552, com.mycompany.app.soulbrowser.R$drawable.outline_public_black_24, this.u);
+                    return;
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void b(boolean p2)
+    {
+        this.k = 0;
+        if (!p2) {
+            this.d();
+        } else {
+            this.c();
+        }
+        return;
+    }
+
+    public final void c()
+    {
+        if (this.z == null) {
+            if (this.m != null) {
+                com.mycompany.app.view.MySnackbar$12 v1_8 = this.A;
+                if (v1_8 != null) {
+                    v1_8.removeMessages(0);
+                }
+                com.mycompany.app.view.MySnackbar$12 v1_1;
+                if (this.x == null) {
+                    v1_1 = this.getTranslationY();
+                } else {
+                    v1_1 = (this.getTranslationY() - this.x.getTranslationY());
+                }
+                float v2_4 = ((float) this.m.getHeight());
+                long v3_3 = ((long) (((v2_4 - v1_1) / v2_4) * 1127481344));
+                if ((v1_1 < v2_4) && (v3_3 > 0)) {
+                    float[] v6_3 = new float[2];
+                    v6_3[0] = v1_1;
+                    v6_3[1] = v2_4;
+                    android.animation.ValueAnimator v0_2 = android.animation.ValueAnimator.ofFloat(v6_3);
+                    this.z = v0_2;
+                    v0_2.setDuration(v3_3);
+                    this.z.addUpdateListener(new com.mycompany.app.view.MySnackbar$11(this));
+                    this.z.addListener(new com.mycompany.app.view.MySnackbar$12(this));
+                    android.animation.ValueAnimator v0_5 = this.y;
+                    if (v0_5 != null) {
+                        v0_5.cancel();
+                        this.y = 0;
+                    }
+                    this.z.start();
+                    return;
+                } else {
+                    this.z = 0;
+                    this.setVisibility(8);
+                    this.d();
+                    return;
+                }
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void d()
+    {
+        if (this.c) {
+            this.c = 0;
+            com.mycompany.app.view.MySnackSub v1_6 = this.l;
+            if (v1_6 != null) {
+                this.l = 0;
+                com.mycompany.app.view.MySnackSub v1_7 = v1_6.f;
+                if ((v1_7 != null) && (v1_7.c)) {
+                    if (this.w != null) {
+                        v1_7.setValid(0);
+                        this.C = v1_7;
+                        this.w.post(new com.mycompany.app.view.MySnackbar$2(this));
+                    } else {
+                        v1_7.q(0);
+                    }
+                }
+            }
+            com.mycompany.app.view.MySnackSub v1_1 = this.k;
+            if (v1_1 != null) {
+                v1_1.onDismiss();
+                this.k = 0;
+            }
+            com.mycompany.app.view.MySnackSub v1_2 = this.A;
+            if (v1_2 != null) {
+                v1_2.removeMessages(0);
+                this.A = 0;
+            }
+            com.mycompany.app.view.MySnackSub v1_3 = this.y;
+            if (v1_3 != null) {
+                v1_3.cancel();
+                this.y = 0;
+            }
+            com.mycompany.app.view.MySnackSub v1_4 = this.z;
+            if (v1_4 != null) {
+                v1_4.cancel();
+                this.z = 0;
+            }
+            com.mycompany.app.view.MySnackSub v1_5 = this.m;
+            if (v1_5 != null) {
+                v1_5.c = 0;
+                v1_5.j = 0;
+                v1_5.m = 0;
+                v1_5.n = 0;
+                this.m = 0;
+            }
+            Exception v0_2 = this.v;
+            if (v0_2 != null) {
+                v0_2.e();
+                this.v = 0;
+            }
+            Exception v0_3 = this.o;
+            if (v0_3 != null) {
+                v0_3.a();
+                this.o = 0;
+            }
+            Exception v0_4 = this.q;
+            if (v0_4 != null) {
+                v0_4.q();
+                this.q = 0;
+            }
+            Exception v0_5 = this.r;
+            if (v0_5 != null) {
+                v0_5.h();
+                this.r = 0;
+            }
+            Exception v0_6 = this.s;
+            if (v0_6 != null) {
+                v0_6.l();
+                this.s = 0;
+            }
+            this.j = 0;
+            this.n = 0;
+            this.p = 0;
+            this.t = 0;
+            this.u = 0;
+            this.x = 0;
+            Exception v0_7 = this.w;
+            if (v0_7 != null) {
+                try {
+                    v0_7.removeView(this);
+                } catch (Exception v0_8) {
+                    v0_8.printStackTrace();
+                }
+                this.w = 0;
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void e(android.view.ViewGroup p11, int p12, int p13, int p14, com.mycompany.app.view.MySnackbar$SnackbarListener p15)
+    {
+        this.g(p11, 0, 0, p12, p13, p14, 0, 0, p15);
+        return;
+    }
+
+    public final void f(android.view.ViewGroup p11, int p12, android.view.View p13, int p14, int p15, int p16, com.mycompany.app.view.MySnackbar$SnackbarListener p17)
+    {
+        this.g(p11, p12, p13, p14, p15, p16, 0, 0, p17);
+        return;
+    }
+
+    public final void g(android.view.ViewGroup p2, int p3, android.view.View p4, int p5, int p6, int p7, String p8, boolean p9, com.mycompany.app.view.MySnackbar$SnackbarListener p10)
+    {
+        if ((p2 != null) && (this.w == null)) {
+            int v0_1;
+            this.w = p2;
+            this.k = p10;
+            androidx.asynclayoutinflater.view.AsyncLayoutInflater v2_2 = 0;
+            if ((p5 != 0) || ((p6 <= 0) || (p7 != 0))) {
+                v0_1 = 0;
+            } else {
+                v0_1 = 1;
+            }
+            int v10_1;
+            if (v0_1 == 0) {
+                v2_2 = (android.text.TextUtils.isEmpty(p8) ^ 1);
+                if (v2_2 == null) {
+                    v10_1 = com.mycompany.app.soulbrowser.R$layout.snackbar_layout;
+                } else {
+                    v10_1 = com.mycompany.app.soulbrowser.R$layout.snackbar_layout3;
+                }
+            } else {
+                v10_1 = com.mycompany.app.soulbrowser.R$layout.snackbar_layout2;
+            }
+            this.D = p3;
+            this.E = p4;
+            this.F = p5;
+            this.G = p6;
+            this.H = p7;
+            this.I = p8;
+            this.J = p9;
+            this.K = v0_1;
+            this.L = v2_2;
+            this.M = v10_1;
+            new androidx.asynclayoutinflater.view.AsyncLayoutInflater(this.j).a(v10_1, this, new com.mycompany.app.view.MySnackbar$3(this));
+        }
+        return;
+    }
+
+    public com.mycompany.app.view.MySnackbar$SnackItem getSnackItem()
+    {
+        com.mycompany.app.view.MySnackbar$SnackItem v0 = this.l;
+        this.l = 0;
+        return v0;
+    }
+
+    public final void invalidate()
+    {
+        if (this.c) {
+            super.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public void setSnackItem(com.mycompany.app.view.MySnackbar$SnackItem p1)
+    {
+        this.l = p1;
+        return;
+    }
+
+    public void setTouchEvent(android.view.MotionEvent p5)
+    {
+        com.mycompany.app.view.MySnackbar$EventHandler v5_1 = p5.getActionMasked();
+        if (v5_1 != null) {
+            if ((v5_1 == 1) || (v5_1 == 3)) {
+                this.B = 0;
+                com.mycompany.app.view.MySnackbar$EventHandler v5_4 = this.A;
+                if (v5_4 != null) {
+                    v5_4.removeMessages(0);
+                    this.A.sendEmptyMessageDelayed(0, 3000);
+                }
+            }
+        } else {
+            this.B = 1;
+            com.mycompany.app.view.MySnackbar$EventHandler v5_3 = this.A;
+            if (v5_3 != null) {
+                v5_3.removeMessages(0);
+            }
+        }
+        return;
+    }
+}

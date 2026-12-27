@@ -1,0 +1,127 @@
+package com.mycompany.app.dialog;
+public class DialogSetGesture extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int i0;
+    public com.mycompany.app.main.MainActivity S;
+    public android.content.Context T;
+    public com.mycompany.app.dialog.DialogSetDesk$SetDeskListener U;
+    public String V;
+    public String W;
+    public com.mycompany.app.view.MyDialogLinear X;
+    public com.mycompany.app.view.MyButtonImage Y;
+    public com.mycompany.app.view.MyRecyclerView Z;
+    public com.mycompany.app.setting.SettingListAdapter a0;
+    public com.mycompany.app.dialog.DialogSetGesture$DialogTask b0;
+    public com.mycompany.app.dialog.DialogListBook c0;
+    public boolean d0;
+    public boolean e0;
+    public boolean f0;
+    public boolean g0;
+    public String h0;
+
+    public DialogSetGesture(com.mycompany.app.web.WebViewActivity p1, String p2, com.mycompany.app.dialog.DialogSetDesk$SetDeskListener p3)
+    {
+        super(p1);
+        super.S = p1;
+        super.T = super.getContext();
+        super.U = p3;
+        int v1_4 = com.mycompany.app.main.MainUtil.o6(p2);
+        super.V = v1_4;
+        super.W = com.mycompany.app.main.MainUtil.B1(v1_4, 1);
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_set_option, new com.mycompany.app.dialog.DialogSetGesture$1(super));
+        return;
+    }
+
+    public final void dismiss()
+    {
+        com.mycompany.app.setting.SettingListAdapter v0_0 = 0;
+        this.c = 0;
+        if (this.T != null) {
+            int v1_1 = this.b0;
+            if (v1_1 != 0) {
+                v1_1.c = 1;
+            }
+            this.b0 = 0;
+            com.mycompany.app.dialog.DialogSetDesk$SetDeskListener v3_0 = this.c0;
+            if (v3_0 != null) {
+                v3_0.dismiss();
+                this.c0 = 0;
+            }
+            com.mycompany.app.dialog.DialogSetDesk$SetDeskListener v3_1 = this.U;
+            if (v3_1 != null) {
+                if ((com.mycompany.app.pref.PrefAlbum.J) || ((this.e0) || (this.f0))) {
+                    v0_0 = 1;
+                }
+                if (this.g0 != v0_0) {
+                    v3_1.a(v0_0);
+                }
+                this.U = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_1 = this.X;
+            if (v0_1 != null) {
+                v0_1.b();
+                this.X = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_2 = this.Y;
+            if (v0_2 != null) {
+                v0_2.h();
+                this.Y = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_3 = this.Z;
+            if (v0_3 != null) {
+                v0_3.m0();
+                this.Z = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_4 = this.a0;
+            if (v0_4 != null) {
+                v0_4.w();
+                this.a0 = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.V = 0;
+            this.W = 0;
+            this.h0 = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void t(boolean p23)
+    {
+        if (this.a0 != null) {
+            boolean v8 = com.mycompany.app.data.book.DataBookGesture.m(this.T).n(this.W);
+            boolean v14 = com.mycompany.app.data.book.DataBookGesture.m(this.T).o(this.V);
+            boolean v2_1 = com.mycompany.app.pref.PrefAlbum.J;
+            if (this.d0 != v2_1) {
+                this.d0 = v2_1;
+                com.mycompany.app.dialog.DialogListBook v1_3 = this.a0;
+                com.mycompany.app.setting.SettingListAdapter$SettingItem v3_0 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+                v3_0(0, com.mycompany.app.soulbrowser.R$string.use_gesture, this.h0, (v2_1 ^ 1), 2, 0);
+                v1_3.A(v3_0);
+            }
+            if (this.e0 != v8) {
+                this.e0 = v8;
+                com.mycompany.app.dialog.DialogListBook v1_6 = this.a0;
+                boolean v2_2 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+                v2_2(2, com.mycompany.app.soulbrowser.R$string.gesture_block_site, 0, 1, v8, 1);
+                v1_6.A(v2_2);
+            }
+            if (this.f0 != v14) {
+                this.f0 = v14;
+                com.mycompany.app.dialog.DialogListBook v1_8 = this.a0;
+                boolean v2_3 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+                v2_3(3, com.mycompany.app.soulbrowser.R$string.gesture_block_page, 0, 0, v14, 1);
+                v1_8.A(v2_3);
+            }
+            com.mycompany.app.dialog.DialogListBook v1_10 = this.c0;
+            if (v1_10 != null) {
+                v1_10.k(p23);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+}

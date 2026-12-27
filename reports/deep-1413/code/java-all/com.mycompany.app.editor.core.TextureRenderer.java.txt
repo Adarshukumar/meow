@@ -1,0 +1,58 @@
+package com.mycompany.app.editor.core;
+public class TextureRenderer {
+    public static final float[] k;
+    public static final float[] l;
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public java.nio.FloatBuffer e;
+    public java.nio.FloatBuffer f;
+    public int g;
+    public int h;
+    public int i;
+    public int j;
+
+    static TextureRenderer()
+    {
+        float[] v1 = new float[8];
+        v1 = {0, 1065353216, 1065353216, 1065353216, 0, 0, 1065353216, 0};
+        com.mycompany.app.editor.core.TextureRenderer.k = v1;
+        float[] v0_1 = new float[8];
+        v0_1 = {-1082130432, -1082130432, 1065353216, -1082130432, -1082130432, 1065353216, 1065353216, 1065353216};
+        com.mycompany.app.editor.core.TextureRenderer.l = v0_1;
+        return;
+    }
+
+    public final void a()
+    {
+        java.nio.FloatBuffer v1_0 = this.f;
+        if (v1_0 != null) {
+            int v5_1;
+            int v3_1 = ((((float) this.g) / ((float) this.h)) / (((float) this.i) / ((float) this.j)));
+            int v2_0 = -1082130432;
+            float v4_2 = 1065353216;
+            if (v3_1 <= 1065353216) {
+                v5_1 = (- v3_1);
+            } else {
+                v4_2 = (1065353216 / v3_1);
+                v2_0 = (-1082130432 / v3_1);
+                v3_1 = 1065353216;
+                v5_1 = -1082130432;
+            }
+            float[] v6_1 = new float[8];
+            v6_1[0] = v2_0;
+            v6_1[1] = v5_1;
+            v6_1[2] = v4_2;
+            v6_1[3] = v5_1;
+            v6_1[4] = v2_0;
+            v6_1[5] = v3_1;
+            v6_1[6] = v4_2;
+            v6_1[7] = v3_1;
+            v1_0.put(v6_1).position(0);
+            return;
+        } else {
+            return;
+        }
+    }
+}

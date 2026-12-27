@@ -1,0 +1,379 @@
+package com.mycompany.app.widget;
+public class WidgetBookProvider extends android.appwidget.AppWidgetProvider {
+    public static final synthetic int k;
+    public android.content.Context a;
+    public android.appwidget.AppWidgetManager b;
+    public android.os.Handler c;
+    public java.util.List d;
+    public int e;
+    public boolean f;
+    public android.content.Context g;
+    public boolean h;
+    public android.content.Context i;
+    public String j;
+
+    public WidgetBookProvider()
+    {
+        return;
+    }
+
+    public static void a(com.mycompany.app.widget.WidgetBookProvider p5)
+    {
+        android.os.Handler v0_0 = p5.d;
+        if ((v0_0 != null) && (p5.e >= 0)) {
+            android.os.Handler v0_3 = v0_0.size();
+            com.mycompany.app.widget.WidgetBookProvider$5 v1_8 = p5.e;
+            if (v1_8 < v0_3) {
+                com.mycompany.app.widget.WidgetBookProvider$5 v1_1 = ((com.mycompany.app.widget.WidgetSearchProvider$WidgetItem) p5.d.get(v1_8));
+                p5.h(p5.a, p5.b, v1_1.a, v1_1.b);
+                com.mycompany.app.widget.WidgetBookProvider$5 v1_4 = (p5.e + 1);
+                p5.e = v1_4;
+                if (v1_4 < v0_3) {
+                    android.os.Handler v0_1 = p5.c;
+                    if (v0_1 != null) {
+                        v0_1.post(new com.mycompany.app.widget.WidgetBookProvider$5(p5));
+                    } else {
+                        p5.f();
+                    }
+                } else {
+                    p5.f();
+                }
+            } else {
+                p5.f();
+            }
+        } else {
+            p5.f();
+        }
+        return;
+    }
+
+    public static android.graphics.Bitmap b(String p2)
+    {
+        if (!android.text.TextUtils.isEmpty(p2)) {
+            android.graphics.Bitmap v0_1 = com.nostra13.universalimageloader.core.ImageLoader.g().h().a(com.nostra13.universalimageloader.utils.MemoryCacheUtils.a(2, p2));
+            if (!com.mycompany.app.main.MainUtil.I5(v0_1)) {
+                return com.mycompany.app.main.MainUtil.T3(com.mycompany.app.main.MainUtil.G1(p2));
+            } else {
+                return v0_1;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public static void d(android.content.Context p4, int[] p5)
+    {
+        if ((p5 != null) && (p5.length != 0)) {
+            int v0_1 = p5.length;
+            int v1 = 0;
+            while (v1 < v0_1) {
+                int v2 = p5[v1];
+                com.mycompany.app.widget.WidgetBookProvider.e(p4, v2, com.mycompany.app.widget.WidgetBookData.b().a(v2));
+                v1++;
+            }
+            android.appwidget.AppWidgetManager.getInstance(p4).notifyAppWidgetViewDataChanged(p5, com.mycompany.app.soulbrowser.R$id.list_view);
+        }
+        return;
+    }
+
+    public static void e(android.content.Context p19, int p20, String p21)
+    {
+        if ((p19 != null) && (p20 != 0)) {
+            android.util.SparseArray v3_6;
+            Exception v0_17 = com.mycompany.app.main.MainUtil.u6(p21);
+            int v5_8 = "/";
+            if (!android.text.TextUtils.isEmpty(v0_17)) {
+                Exception v0_0 = android.support.v4.media.a.C("/", v0_17);
+                if (com.mycompany.app.db.book.DbBookWeb.h(p19, com.mycompany.app.main.MainUtil.b1(0, v0_0), com.mycompany.app.main.MainUtil.Z0(0, v0_0))) {
+                    v3_6 = v0_0;
+                } else {
+                    v3_6 = "/";
+                }
+            }
+            java.util.ArrayList v6_2 = new java.util.ArrayList();
+            int v10 = "_title";
+            int v11 = "_time";
+            int v8_0 = 1;
+            try {
+                int v4_6;
+                String v9_1 = com.mycompany.app.db.DbUtil.g(com.mycompany.app.db.book.DbBookWeb.g(p19).getWritableDatabase(), "DbBookWeb_table", new String[] {"_id", "_rsv4"}), "_secret=? AND _dir=?", new String[] {"0", v3_6}), 0);
+                try {
+                    if ((v9_1 == null) || (!v9_1.moveToFirst())) {
+                        v4_6 = "/";
+                        if (v9_1 != null) {
+                            v9_1.close();
+                        }
+                        if (!v6_2.isEmpty()) {
+                            if (!com.mycompany.app.pref.PrefList.C) {
+                                com.mycompany.app.main.MainUtil.m(v6_2, com.mycompany.app.main.MainUtil.y7(0, com.mycompany.app.pref.PrefList.E, com.mycompany.app.pref.PrefList.F));
+                            } else {
+                                com.mycompany.app.main.MainUtil.m(v6_2, new com.mycompany.app.main.MainUtil$SortChildUser());
+                            }
+                        }
+                        if (!v4_6.equals(v3_6)) {
+                            Exception v0_10 = new com.mycompany.app.main.MainItem$ChildItem();
+                            v0_10.b = 1;
+                            v0_10.i = 1;
+                            String v9_0 = "..";
+                            if (!android.text.TextUtils.isEmpty(v3_6)) {
+                                int v4_0 = v3_6.lastIndexOf(v4_6);
+                                if (v4_0 >= 0) {
+                                    int v4_1 = (v4_0 + 1);
+                                    if (v4_1 < v3_6.length()) {
+                                        v9_0 = v3_6.substring(v4_1);
+                                    }
+                                }
+                            }
+                            v0_10.h = v9_0;
+                            v0_10.g = com.mycompany.app.main.MainUtil.b1(0, v3_6);
+                            v6_2.add(0, v0_10);
+                        }
+                        int v4_5 = com.mycompany.app.widget.WidgetBookData.b();
+                        v4_5.getClass();
+                        if ((p20 != 0) && (!android.text.TextUtils.isEmpty(v3_6))) {
+                            Exception v0_13 = new com.mycompany.app.widget.WidgetBookData$WidgetBookItem();
+                            v0_13.a = v3_6;
+                            v0_13.b = v6_2;
+                            if (v4_5.a == null) {
+                                v4_5.a = new android.util.SparseArray();
+                            }
+                            v4_5.a.put(p20, v0_13);
+                            v4_5.c(p19);
+                        }
+                    } else {
+                        Exception v0_20 = v9_1.getColumnIndex("_id");
+                        int v10_1 = v9_1.getColumnIndex("_isdir");
+                        int v11_1 = v9_1.getColumnIndex("_path");
+                        int v12_2 = v9_1.getColumnIndex("_title");
+                        int v13_2 = v9_1.getColumnIndex("_rsv4");
+                        while(true) {
+                            com.mycompany.app.main.MainItem$ChildItem v14_2 = new com.mycompany.app.main.MainItem$ChildItem();
+                            v14_2.a = 17;
+                            String v15_4 = v5_8;
+                            int v4_10;
+                            v14_2.w = v9_1.getLong(v0_20);
+                            if (v9_1.getInt(v10_1) != v8_0) {
+                                v4_10 = 0;
+                            } else {
+                                v4_10 = 1;
+                            }
+                            v14_2.i = v4_10;
+                            v14_2.e = v3_6;
+                            v14_2.h = v9_1.getString(v12_2);
+                            if (!v14_2.i) {
+                                v4_6 = v15_4;
+                                int v5_10 = v9_1.getString(v11_1);
+                                v14_2.g = v5_10;
+                                if (!android.text.TextUtils.isEmpty(v5_10)) {
+                                    if (!com.mycompany.app.pref.PrefList.C) {
+                                        com.mycompany.app.list.book.ListBookWeb.p(v14_2);
+                                    } else {
+                                        v14_2.n = v9_1.getLong(v13_2);
+                                    }
+                                    com.mycompany.app.widget.WidgetBookProvider.g(p19, v14_2);
+                                    v6_2.add(v14_2);
+                                } else {
+                                }
+                            } else {
+                                v4_6 = v15_4;
+                                if (!v3_6.equals(v4_6)) {
+                                    int v5_2 = new StringBuilder();
+                                    v5_2.append(v3_6);
+                                    v5_2.append(v4_6);
+                                    v5_2.append(v14_2.h);
+                                    v14_2.g = v5_2.toString();
+                                } else {
+                                    int v5_5 = new StringBuilder();
+                                    v5_5.append(v4_6);
+                                    v5_5.append(v14_2.h);
+                                    v14_2.g = v5_5.toString();
+                                }
+                            }
+                            if (!v9_1.moveToNext()) {
+                                break;
+                            }
+                            v5_8 = v4_6;
+                            v8_0 = 1;
+                        }
+                    }
+                } catch (Exception v0_1) {
+                    v4_6 = "/";
+                    v0_1.printStackTrace();
+                }
+            } catch (Exception v0_1) {
+                v4_6 = "/";
+                v9_1 = 0;
+            }
+        }
+        return;
+    }
+
+    public static void g(android.content.Context p4, com.mycompany.app.main.MainItem$ChildItem p5)
+    {
+        if ((!p5.i) && (!android.text.TextUtils.isEmpty(p5.g))) {
+            if (!com.mycompany.app.main.MainUtil.I5(com.mycompany.app.widget.WidgetBookProvider.b(p5.g))) {
+                android.graphics.Bitmap v4_1 = com.mycompany.app.main.MainUtil.f0(p5.a, p5.w, p4, p5.g);
+                if (com.mycompany.app.main.MainUtil.I5(v4_1)) {
+                    com.nostra13.universalimageloader.core.ImageLoader.g().h().b(com.nostra13.universalimageloader.utils.MemoryCacheUtils.a(2, p5.g), v4_1);
+                }
+            } else {
+                return;
+            }
+        }
+        return;
+    }
+
+    public final void c(android.content.Context p2, android.appwidget.AppWidgetManager p3, java.util.ArrayList p4)
+    {
+        if ((p4 != null) && (!p4.isEmpty())) {
+            this.a = p2;
+            this.b = p3;
+            android.os.Handler v2_2 = new android.os.Handler(android.os.Looper.getMainLooper());
+            this.c = v2_2;
+            this.d = p4;
+            this.e = 0;
+            v2_2.post(new com.mycompany.app.widget.WidgetBookProvider$4(this));
+            return;
+        } else {
+            this.f();
+            return;
+        }
+    }
+
+    public final void f()
+    {
+        this.a = 0;
+        this.b = 0;
+        this.c = 0;
+        this.d = 0;
+        return;
+    }
+
+    public final void h(android.content.Context p6, android.appwidget.AppWidgetManager p7, int p8, boolean p9)
+    {
+        if ((p6 != null) && (p8 != 0)) {
+            int v2_6;
+            int v1_2 = p6.getPackageName();
+            if (p9 == null) {
+                v2_6 = com.mycompany.app.soulbrowser.R$layout.widget_book_layout;
+            } else {
+                v2_6 = com.mycompany.app.soulbrowser.R$layout.widget_book_layout2;
+            }
+            int v2_1;
+            android.widget.RemoteViews v0_1 = new android.widget.RemoteViews(v1_2, v2_6);
+            v0_1.setEmptyView(com.mycompany.app.soulbrowser.R$id.list_view, com.mycompany.app.soulbrowser.R$id.empty_view);
+            if (p9 == null) {
+                v2_1 = com.mycompany.app.widget.WidgetBookService;
+            } else {
+                v2_1 = com.mycompany.app.widget.WidgetBookService2;
+            }
+            com.mycompany.app.widget.WidgetBookProvider$3 v9_1;
+            int v1_1 = new android.content.Intent(p6, v2_1);
+            v1_1.putExtra("appWidgetId", p8);
+            v1_1.setData(android.net.Uri.parse(v1_1.toUri(1)));
+            if (p9 == null) {
+                v9_1 = com.mycompany.app.widget.WidgetBookProvider;
+            } else {
+                v9_1 = com.mycompany.app.widget.WidgetBookProvider2;
+            }
+            com.mycompany.app.widget.WidgetBookProvider$3 v9_6;
+            android.content.Intent v4_3 = new android.content.Intent(p6, v9_1);
+            v4_3.putExtra("appWidgetId", p8);
+            v4_3.setAction("com.mycompany.app.soulbrowser.ACTION_BOOKGET_SELECT");
+            v4_3.setData(android.net.Uri.parse(v4_3.toUri(1)));
+            if (android.os.Build$VERSION.SDK_INT < 31) {
+                v9_6 = 134217728;
+            } else {
+                v9_6 = 167772160;
+            }
+            com.mycompany.app.widget.WidgetBookProvider$3 v9_7 = android.app.PendingIntent.getBroadcast(p6, 9, v4_3, v9_6);
+            v0_1.setRemoteAdapter(com.mycompany.app.soulbrowser.R$id.list_view, v1_1);
+            v0_1.setPendingIntentTemplate(com.mycompany.app.soulbrowser.R$id.list_view, v9_7);
+            p7.updateAppWidget(p8, v0_1);
+            String v7_2 = com.mycompany.app.widget.WidgetBookData.b().a(p8);
+            if (p8 != 0) {
+                com.mycompany.app.main.MainApp.H(p6, new com.mycompany.app.widget.WidgetBookProvider$3(this, p6, p8, v7_2));
+            }
+        }
+        return;
+    }
+
+    public void onDeleted(android.content.Context p6, int[] p7)
+    {
+        super.onDeleted(p6, p7);
+        if ((p6 != null) && ((p7 != null) && (p7.length != 0))) {
+            int v0_1 = p7.length;
+            int v1 = 0;
+            while (v1 < v0_1) {
+                Exception v2_1 = p7[v1];
+                com.mycompany.app.widget.WidgetBookData v3 = com.mycompany.app.widget.WidgetBookData.b();
+                if (v2_1 != null) {
+                    android.util.SparseArray v4 = v3.a;
+                    if (v4 != null) {
+                        try {
+                            v4.remove(v2_1);
+                        } catch (Exception v2_0) {
+                            v2_0.printStackTrace();
+                        }
+                        v3.c(p6);
+                    }
+                } else {
+                    v3.getClass();
+                }
+                v1++;
+            }
+        }
+        return;
+    }
+
+    public void onReceive(android.content.Context p4, android.content.Intent p5)
+    {
+        super.onReceive(p4, p5);
+        String v0_1 = p5.getAction();
+        v0_1.getClass();
+        if (v0_1.equals("com.mycompany.app.soulbrowser.ACTION_BOOKGET_SELECT")) {
+            String v0_0 = p5.getIntExtra("appWidgetId", 0);
+            com.mycompany.app.widget.WidgetBookProvider$3 v1_1 = p5.getBooleanExtra("EXTRA_TYPE", 0);
+            com.mycompany.app.widget.WidgetBookProvider$2 v5_1 = p5.getStringExtra("EXTRA_PATH");
+            if (v1_1 == null) {
+                this.i = p4;
+                this.j = v5_1;
+                new android.os.Handler(android.os.Looper.getMainLooper()).post(new com.mycompany.app.widget.WidgetBookProvider$2(this));
+            } else {
+                if ((p4 != null) && (v0_0 != null)) {
+                    com.mycompany.app.main.MainApp.H(p4, new com.mycompany.app.widget.WidgetBookProvider$3(this, p4, v0_0, v5_1));
+                }
+            }
+        } else {
+            if (v0_1.equals("com.mycompany.app.soulbrowser.ACTION_BOOKGET_UPDATE")) {
+                com.mycompany.app.widget.WidgetBookProvider$2 v5_5 = p5.getBooleanExtra("EXTRA_LOAD", 0);
+                this.g = p4;
+                this.h = v5_5;
+                com.mycompany.app.main.MainApp.H(p4, new com.mycompany.app.widget.WidgetBookProvider$1(this));
+            }
+        }
+        return;
+    }
+
+    public void onUpdate(android.content.Context p6, android.appwidget.AppWidgetManager p7, int[] p8)
+    {
+        if ((p6 != null) && ((p8 != null) && (p8.length != 0))) {
+            int v0_1 = p8.length;
+            java.util.ArrayList v1_1 = 0;
+            int v2 = 0;
+            while (v2 < v0_1) {
+                boolean v3_1 = p8[v2];
+                com.mycompany.app.widget.WidgetSearchProvider$WidgetItem v4_1 = new com.mycompany.app.widget.WidgetSearchProvider$WidgetItem();
+                v4_1.a = v3_1;
+                v4_1.b = this.f;
+                if (v1_1 == null) {
+                    v1_1 = new java.util.ArrayList();
+                }
+                v1_1.add(v4_1);
+                v2++;
+            }
+            this.c(p6, p7, v1_1);
+        }
+        return;
+    }
+}

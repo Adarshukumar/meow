@@ -1,0 +1,459 @@
+package com.mycompany.app.image;
+public class ImageTransView extends android.widget.FrameLayout {
+    public int A;
+    public int B;
+    public int C;
+    public int D;
+    public boolean E;
+    public boolean c;
+    public android.content.Context j;
+    public com.mycompany.app.image.ImageTransView$ImageTransListener k;
+    public android.widget.FrameLayout l;
+    public com.mycompany.app.view.MyButtonText m;
+    public com.mycompany.app.view.MyButtonImage n;
+    public com.mycompany.app.view.MyButtonImage o;
+    public com.mycompany.app.view.MyButtonImage p;
+    public com.mycompany.app.view.MyButtonImage q;
+    public com.mycompany.app.view.MyButtonImage r;
+    public int s;
+    public boolean t;
+    public final int u;
+    public final int v;
+    public int w;
+    public int x;
+    public int y;
+    public int z;
+
+    public ImageTransView(com.mycompany.app.image.ImageViewActivity p2)
+    {
+        super(p2);
+        super.c = 1;
+        super.j = p2;
+        com.mycompany.app.image.ImageTransView$2 v2_3 = com.mycompany.app.main.MainApp.w1;
+        super.u = v2_3;
+        super.v = (v2_3 * 2);
+        super.setOnClickListener(new com.mycompany.app.image.ImageTransView$1());
+        super.setOnLongClickListener(new com.mycompany.app.image.ImageTransView$2(super));
+        return;
+    }
+
+    public final void a(android.view.View p3, int p4)
+    {
+        int v4_8;
+        p3.setTag(Integer.valueOf(p4));
+        p3.setOnClickListener(new com.mycompany.app.image.ImageTransView$4(this));
+        p3.setOnLongClickListener(new com.mycompany.app.image.ImageTransView$5(this));
+        int v0_1 = this.u;
+        if (p4 != 1) {
+            if (p4 != 2) {
+                if (p4 != 3) {
+                    if (p4 == 4) {
+                        if (com.mycompany.app.pref.PrefZone.h0) {
+                            v0_1 += com.mycompany.app.main.MainApp.Z0;
+                        }
+                        if (com.mycompany.app.pref.PrefZone.i0) {
+                            v0_1 += com.mycompany.app.main.MainApp.Z0;
+                        }
+                        if (com.mycompany.app.pref.PrefZone.j0) {
+                            v0_1 += com.mycompany.app.main.MainApp.Z0;
+                        }
+                        if (com.mycompany.app.pref.PrefZone.k0) {
+                            v4_8 = com.mycompany.app.main.MainApp.Z0;
+                            v0_1 += v4_8;
+                        }
+                    }
+                } else {
+                    if (com.mycompany.app.pref.PrefZone.h0) {
+                        v0_1 += com.mycompany.app.main.MainApp.Z0;
+                    }
+                    if (com.mycompany.app.pref.PrefZone.i0) {
+                        v0_1 += com.mycompany.app.main.MainApp.Z0;
+                    }
+                    if (com.mycompany.app.pref.PrefZone.j0) {
+                        v4_8 = com.mycompany.app.main.MainApp.Z0;
+                    }
+                }
+            } else {
+                if (com.mycompany.app.pref.PrefZone.h0) {
+                    v0_1 += com.mycompany.app.main.MainApp.Z0;
+                }
+                if (com.mycompany.app.pref.PrefZone.i0) {
+                    v4_8 = com.mycompany.app.main.MainApp.Z0;
+                }
+            }
+        } else {
+            if (com.mycompany.app.pref.PrefZone.h0) {
+                v4_8 = com.mycompany.app.main.MainApp.Z0;
+            }
+        }
+        int v4_19 = new android.widget.FrameLayout$LayoutParams(com.mycompany.app.main.MainApp.Z0, com.mycompany.app.main.MainApp.Z0);
+        v4_19.topMargin = this.u;
+        v4_19.setMarginStart(v0_1);
+        this.addView(p3, v4_19);
+        return;
+    }
+
+    public final void b()
+    {
+        if (this.l != null) {
+            com.mycompany.app.view.MyButtonText v0_2 = this.m;
+            com.mycompany.app.view.MyButtonText v5 = 0;
+            if (this.c) {
+                if (com.mycompany.app.pref.PrefZone.h0) {
+                    if (v0_2 == null) {
+                        int v1_0 = this.j;
+                        v0_2 = new com.mycompany.app.view.MyButtonText(v1_0, 0);
+                        v0_2.r(v1_0, 0);
+                        v0_2.v = ((float) com.mycompany.app.main.MainApp.c1);
+                        v0_2.s = 1;
+                        v0_2.D = ((float) com.mycompany.app.main.MainApp.d1);
+                        v0_2.C = 1;
+                        v0_2.t(-1593835520, -1586137739);
+                        v0_2.setGravity(17);
+                        v0_2.setTextSize(1, 1099956224);
+                        v0_2.setTextColor(-328966);
+                    }
+                    this.a(v0_2, 0);
+                    v5 = v0_2;
+                } else {
+                    if (v0_2 != null) {
+                        v0_2.s();
+                    }
+                }
+            }
+            this.m = v5;
+            this.n = this.f(0, this.n, com.mycompany.app.pref.PrefZone.h0);
+            this.o = this.f(1, this.o, com.mycompany.app.pref.PrefZone.i0);
+            this.p = this.f(2, this.p, com.mycompany.app.pref.PrefZone.j0);
+            this.q = this.f(3, this.q, com.mycompany.app.pref.PrefZone.k0);
+            this.r = this.f(4, this.r, com.mycompany.app.pref.PrefZone.l0);
+            this.j();
+            this.l.post(new com.mycompany.app.image.ImageTransView$3(this));
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final int c(int p2)
+    {
+        if (p2 != 2) {
+            if (p2 != 0) {
+                if (p2 != 1) {
+                    if (p2 != 3) {
+                        if (p2 != 4) {
+                            return 0;
+                        } else {
+                            return com.mycompany.app.soulbrowser.R$drawable.outline_center_focus_strong_white_24;
+                        }
+                    } else {
+                        return com.mycompany.app.soulbrowser.R$drawable.outline_format_color_fill_white_24;
+                    }
+                } else {
+                    return com.mycompany.app.soulbrowser.R$drawable.outline_refresh_white_24;
+                }
+            } else {
+                return com.mycompany.app.soulbrowser.R$drawable.outline_search_white_24;
+            }
+        } else {
+            if (!this.t) {
+                return com.mycompany.app.soulbrowser.R$drawable.outline_g_translate_white_24;
+            } else {
+                return com.mycompany.app.soulbrowser.R$drawable.outline_g_translate_color_24;
+            }
+        }
+    }
+
+    public final void d()
+    {
+        this.c = 0;
+        if (this.j != null) {
+            com.mycompany.app.view.MyButtonImage v0_7 = this.l;
+            if (v0_7 != null) {
+                this.l = 0;
+                v0_7.removeView(this);
+            }
+            com.mycompany.app.view.MyButtonImage v0_8 = this.m;
+            if (v0_8 != null) {
+                v0_8.s();
+                this.m = 0;
+            }
+            com.mycompany.app.view.MyButtonImage v0_1 = this.n;
+            if (v0_1 != null) {
+                v0_1.h();
+                this.n = 0;
+            }
+            com.mycompany.app.view.MyButtonImage v0_2 = this.o;
+            if (v0_2 != null) {
+                v0_2.h();
+                this.o = 0;
+            }
+            com.mycompany.app.view.MyButtonImage v0_4 = this.p;
+            if (v0_4 != null) {
+                v0_4.h();
+                this.p = 0;
+            }
+            com.mycompany.app.view.MyButtonImage v0_5 = this.q;
+            if (v0_5 != null) {
+                v0_5.h();
+                this.q = 0;
+            }
+            com.mycompany.app.view.MyButtonImage v0_6 = this.r;
+            if (v0_6 != null) {
+                v0_6.h();
+                this.r = 0;
+            }
+            this.j = 0;
+            this.k = 0;
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final boolean dispatchTouchEvent(android.view.MotionEvent p7)
+    {
+        if (this.c) {
+            int v0_5 = p7.getActionMasked();
+            if (v0_5 == 0) {
+                int v0_12 = p7.getRawX();
+                int v2_11 = p7.getRawY();
+                this.E = 0;
+                this.w = Math.round(v0_12);
+                this.x = Math.round(v2_11);
+                int v0_4 = com.mycompany.app.dialog.a.a(com.mycompany.app.pref.PrefZtri.T, com.mycompany.app.pref.PrefZtri.U, ((float) (this.C - this.A)), com.mycompany.app.pref.PrefZtri.T);
+                int v1_4 = com.mycompany.app.dialog.a.a(com.mycompany.app.pref.PrefZtri.V, com.mycompany.app.pref.PrefZtri.W, ((float) (this.D - this.B)), com.mycompany.app.pref.PrefZtri.V);
+                this.y = (v0_4 - this.w);
+                this.z = (v1_4 - this.x);
+            } else {
+                if (v0_5 != 1) {
+                    if (v0_5 == 2) {
+                        if (this.E) {
+                            int v0_9 = p7.getRawX();
+                            int v1_7 = p7.getRawY();
+                            if (com.mycompany.app.main.MainUtil.F0(((float) this.w), v0_9, ((float) this.x), v1_7) >= (((float) com.mycompany.app.main.MainApp.y1) / 1073741824)) {
+                                this.w = Math.round(v0_9);
+                                int v0_11 = Math.round(v1_7);
+                                this.x = v0_11;
+                                this.g((this.w + this.y), (v0_11 + this.z));
+                                return super.dispatchTouchEvent(p7);
+                            }
+                        }
+                    } else {
+                        if (v0_5 != 3) {
+                            return super.dispatchTouchEvent(p7);
+                        }
+                    }
+                }
+                if (this.E) {
+                    this.E = 0;
+                    this.i();
+                }
+            }
+            return super.dispatchTouchEvent(p7);
+        } else {
+            return super.dispatchTouchEvent(p7);
+        }
+    }
+
+    public final void e()
+    {
+        android.widget.FrameLayout v0 = this.l;
+        if (v0 != null) {
+            v0.removeView(this);
+            this.removeAllViews();
+            this.b();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final com.mycompany.app.view.MyButtonImage f(int p3, com.mycompany.app.view.MyButtonImage p4, boolean p5)
+    {
+        if (this.c) {
+            if (p5 != 0) {
+                if (p4 == null) {
+                    p4 = new com.mycompany.app.view.MyButtonImage(this.j);
+                    int v0_2 = ((float) com.mycompany.app.main.MainApp.d1);
+                    p4.p = ((float) com.mycompany.app.main.MainApp.c1);
+                    p4.m = 1;
+                    p4.w = v0_2;
+                    p4.v = 1;
+                    p4.x = v0_2;
+                    p4.i(-1593835520, -1586137739);
+                    p4.setScaleType(android.widget.ImageView$ScaleType.CENTER_INSIDE);
+                    p4.setImageResource(this.c(p3));
+                }
+                this.a(p4, p3);
+                return p4;
+            } else {
+                if (p4 != null) {
+                    p4.h();
+                }
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final void g(int p6, int p7)
+    {
+        if (this.c) {
+            int v0_3 = this.A;
+            float v2_2 = this.C;
+            if ((p6 + v0_3) > v2_2) {
+                p6 = (v2_2 - v0_3);
+            }
+            float v1_3 = this.B;
+            int v4_1 = this.D;
+            if ((p7 + v1_3) > v4_1) {
+                p7 = (v4_1 - v1_3);
+            }
+            if (p6 < 0) {
+                p6 = 0;
+            }
+            if (p7 < 0) {
+                p7 = 0;
+            }
+            int v0_2 = ((float) (v2_2 - (v0_3 + p6)));
+            float v1_1 = ((float) (v4_1 - (v1_3 + p7)));
+            com.mycompany.app.pref.PrefZtri.T = ((float) p6);
+            com.mycompany.app.pref.PrefZtri.U = v0_2;
+            com.mycompany.app.pref.PrefZtri.V = ((float) p7);
+            com.mycompany.app.pref.PrefZtri.W = v1_1;
+            this.setX(((float) (p6 - this.u)));
+            this.setY(((float) (p7 - this.u)));
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void h()
+    {
+        if (this.c) {
+            int v0_1 = this.l;
+            if (v0_1 != 0) {
+                int v0_12 = (v0_1.getWidth() + this.v);
+                int v1_1 = (this.l.getHeight() + this.v);
+                if ((v0_12 != this.C) || (v1_1 != this.D)) {
+                    int v1_6;
+                    int v0_4;
+                    this.C = v0_12;
+                    this.D = v1_1;
+                    float v2_3 = com.mycompany.app.pref.PrefZtri.T;
+                    float v3 = com.mycompany.app.pref.PrefZtri.U;
+                    float v4 = com.mycompany.app.pref.PrefZtri.V;
+                    float v5 = com.mycompany.app.pref.PrefZtri.W;
+                    if ((v2_3 >= 0) || ((v3 >= 0) || ((v4 >= 0) || (v5 >= 0)))) {
+                        v0_4 = com.mycompany.app.dialog.a.a(v2_3, v3, ((float) (v0_12 - this.A)), v2_3);
+                        v1_6 = com.mycompany.app.dialog.a.a(v4, v5, ((float) (this.D - this.B)), v4);
+                    } else {
+                        v0_4 = ((v0_12 - this.A) / 2);
+                        v1_6 = ((v1_1 - this.B) / 3);
+                    }
+                    this.g(v0_4, v1_6);
+                    if ((Float.compare(v2_3, com.mycompany.app.pref.PrefZtri.T) != 0) || ((Float.compare(v3, com.mycompany.app.pref.PrefZtri.U) != 0) || ((Float.compare(v4, com.mycompany.app.pref.PrefZtri.V) != 0) || (Float.compare(v5, com.mycompany.app.pref.PrefZtri.W) != 0)))) {
+                        this.i();
+                    }
+                } else {
+                    return;
+                }
+            }
+        }
+        return;
+    }
+
+    public final void i()
+    {
+        com.mycompany.app.pref.PrefZtri v0_0 = this.j;
+        if (v0_0 != null) {
+            com.mycompany.app.pref.PrefZtri v0_1 = com.mycompany.app.pref.PrefZtri.q(v0_0);
+            if (v0_1 != null) {
+                v0_1.l(com.mycompany.app.pref.PrefZtri.T, "mItrsLtX");
+                v0_1.l(com.mycompany.app.pref.PrefZtri.U, "mItrsRtX");
+                v0_1.l(com.mycompany.app.pref.PrefZtri.V, "mItrsUpY");
+                v0_1.l(com.mycompany.app.pref.PrefZtri.W, "mItrsDnY");
+                v0_1.a();
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void invalidate()
+    {
+        if (this.c) {
+            super.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void j()
+    {
+        com.mycompany.app.view.MyButtonImage v0_0 = this.m;
+        if (v0_0 != null) {
+            if (com.mycompany.app.pref.PrefAlbum.v != 5) {
+                v0_0.setText(com.mycompany.app.web.WebTransOcrCtrl.getTransCap());
+                this.m.setVisibility(0);
+                this.n.setVisibility(8);
+            } else {
+                this.n.setImageResource(this.c(0));
+                this.n.setVisibility(0);
+                this.m.setVisibility(8);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onConfigurationChanged(android.content.res.Configuration p1)
+    {
+        super.onConfigurationChanged(p1);
+        this.h();
+        return;
+    }
+
+    public final void onLayout(boolean p1, int p2, int p3, int p4, int p5)
+    {
+        super.onLayout(p1, p2, p3, p4, p5).h();
+        return;
+    }
+
+    public final void onSizeChanged(int p1, int p2, int p3, int p4)
+    {
+        super.onSizeChanged(p1, p2, p3, p4);
+        this.h();
+        return;
+    }
+
+    public void setFltListener(com.mycompany.app.image.ImageTransView$ImageTransListener p1)
+    {
+        this.k = p1;
+        return;
+    }
+
+    public void setIconTrans(boolean p3)
+    {
+        com.mycompany.app.view.MyButtonImage v0 = this.p;
+        if (v0 != null) {
+            if (this.t != p3) {
+                this.t = p3;
+                v0.setImageResource(this.c(2));
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+}

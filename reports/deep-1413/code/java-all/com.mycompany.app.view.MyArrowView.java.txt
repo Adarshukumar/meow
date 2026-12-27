@@ -1,0 +1,272 @@
+package com.mycompany.app.view;
+public class MyArrowView extends android.view.View {
+    public int c;
+    public int j;
+    public float k;
+    public float l;
+    public android.graphics.Paint m;
+    public android.graphics.Path n;
+    public android.graphics.RectF o;
+    public android.graphics.Paint p;
+    public android.graphics.Path q;
+    public boolean r;
+
+    public MyArrowView(android.content.Context p1)
+    {
+        super(p1);
+        super.b(p1);
+        return;
+    }
+
+    public MyArrowView(android.content.Context p1, android.util.AttributeSet p2)
+    {
+        super(p1, p2);
+        super.b(p1);
+        return;
+    }
+
+    public final void a()
+    {
+        this.c = 6;
+        this.j = -65536;
+        int v0_17 = ((float) com.mycompany.app.main.MainApp.x1);
+        this.k = (v0_17 / 1073741824);
+        this.l = ((float) Math.round((v0_17 * 1061158912)));
+        if (this.m == null) {
+            int v0_6 = new android.graphics.Paint();
+            this.m = v0_6;
+            v0_6.setAntiAlias(1);
+            this.m.setStyle(android.graphics.Paint$Style.STROKE);
+        }
+        this.m.setStrokeWidth((this.k / 1073741824));
+        this.m.setColor(this.j);
+        if (this.p == null) {
+            int v0_12 = new android.graphics.Paint();
+            this.p = v0_12;
+            v0_12.setAntiAlias(1);
+            this.p.setStyle(android.graphics.Paint$Style.FILL);
+        }
+        this.p.setStrokeWidth((this.k / 1073741824));
+        this.p.setColor(this.j);
+        if (this.c != 6) {
+            this.n = 0;
+            this.o = 0;
+        } else {
+            this.n = new android.graphics.Path();
+            this.o = new android.graphics.RectF();
+        }
+        this.invalidate();
+        return;
+    }
+
+    public final void b(android.content.Context p4)
+    {
+        int v0_4;
+        if (!com.mycompany.app.main.MainApp.B1) {
+            v0_4 = -16777216;
+        } else {
+            v0_4 = -328966;
+        }
+        this.j = v0_4;
+        int v0_11 = ((float) com.mycompany.app.main.MainApp.w1);
+        this.k = (v0_11 / 1073741824);
+        this.l = ((float) Math.round((v0_11 * 1061158912)));
+        this.r = com.mycompany.app.main.MainUtil.t5(p4);
+        android.graphics.Path v4_3 = new android.graphics.Paint();
+        this.m = v4_3;
+        v4_3.setAntiAlias(1);
+        this.m.setStyle(android.graphics.Paint$Style.STROKE);
+        this.m.setStrokeWidth((this.k / 1073741824));
+        this.m.setColor(this.j);
+        android.graphics.Path v4_8 = new android.graphics.Paint();
+        this.p = v4_8;
+        v4_8.setAntiAlias(1);
+        this.p.setStyle(android.graphics.Paint$Style.FILL);
+        this.p.setStrokeWidth((this.k / 1073741824));
+        this.p.setColor(this.j);
+        this.q = new android.graphics.Path();
+        return;
+    }
+
+    public final void c(int p4)
+    {
+        if ((this.c != p4) || (this.j != -1)) {
+            this.c = p4;
+            this.j = -1;
+            if (this.m == null) {
+                int v4_2 = new android.graphics.Paint();
+                this.m = v4_2;
+                v4_2.setAntiAlias(1);
+                this.m.setStyle(android.graphics.Paint$Style.STROKE);
+                this.m.setStrokeWidth((this.k / 1073741824));
+            }
+            this.m.setColor(this.j);
+            if (this.p == null) {
+                int v4_8 = new android.graphics.Paint();
+                this.p = v4_8;
+                v4_8.setAntiAlias(1);
+                this.p.setStyle(android.graphics.Paint$Style.FILL);
+                this.p.setStrokeWidth((this.k / 1073741824));
+            }
+            this.p.setColor(this.j);
+            if (this.c != 6) {
+                this.n = 0;
+                this.o = 0;
+            } else {
+                this.n = new android.graphics.Path();
+                this.o = new android.graphics.RectF();
+            }
+            this.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onDraw(android.graphics.Canvas p18)
+    {
+        com.mycompany.app.view.MyArrowView v0 = this;
+        if ((this.m != null) && ((this.q != null) && (this.p != null))) {
+            int v13;
+            int v12;
+            float v8_1 = ((float) this.getWidth());
+            float v9 = (v8_1 / 1073741824);
+            float v10 = ((float) this.getHeight());
+            float v11 = (v10 / 1073741824);
+            android.graphics.Path v1_22 = this.c;
+            float v5 = 1;
+            if (v1_22 != null) {
+                v12 = 1;
+                v13 = 2;
+                if (v1_22 != 1) {
+                    if (v1_22 != 2) {
+                        if (v1_22 != 3) {
+                            if (v1_22 != 4) {
+                                if (v1_22 != 5) {
+                                    if (v1_22 == 6) {
+                                        android.graphics.Path v1_47 = this.n;
+                                        if (v1_47 != null) {
+                                            p18.drawPath(v1_47, this.m);
+                                        } else {
+                                            return;
+                                        }
+                                    }
+                                } else {
+                                    float v2_27 = this.l;
+                                    p18.drawLine(v2_27, v11, (v8_1 - v2_27), v11, this.m);
+                                }
+                            } else {
+                                float v3_33 = this.l;
+                                p18.drawLine(v9, v3_33, v9, (v10 - v3_33), this.m);
+                            }
+                        } else {
+                            p18.drawLine(0, v11, (v8_1 - this.l), v11, this.m);
+                        }
+                    } else {
+                        p18.drawLine(this.l, v11, v8_1, v11, this.m);
+                    }
+                } else {
+                    p18.drawLine(v9, 0, v9, (v10 - this.l), this.m);
+                }
+            } else {
+                v12 = 1;
+                v13 = 2;
+                p18.drawLine(v9, this.l, v9, v10, this.m);
+            }
+            android.graphics.Path v1_58 = this.c;
+            if (v1_58 != null) {
+                if (v1_58 != v12) {
+                    if (v1_58 != v13) {
+                        if (v1_58 != 3) {
+                            if (v1_58 != 4) {
+                                if (v1_58 != 5) {
+                                    if (v1_58 == 6) {
+                                        float v8_0;
+                                        if (!this.r) {
+                                            v8_0 = this.k;
+                                        } else {
+                                            v8_0 = (v8_1 - this.k);
+                                        }
+                                        this.q.moveTo(v8_0, v10);
+                                        this.q.lineTo((v8_0 - this.k), (v10 - this.l));
+                                        this.q.lineTo((this.k + v8_0), (v10 - this.l));
+                                        this.q.lineTo(v8_0, v10);
+                                    }
+                                } else {
+                                    this.q.moveTo(0, v11);
+                                    this.q.lineTo(this.l, (v11 - this.k));
+                                    this.q.lineTo(this.l, (this.k + v11));
+                                    this.q.lineTo(0, v11);
+                                    this.q.close();
+                                    p18.drawPath(this.q, this.p);
+                                    this.q.moveTo(v8_1, v11);
+                                    this.q.lineTo((v8_1 - this.l), (v11 - this.k));
+                                    this.q.lineTo((v8_1 - this.l), (this.k + v11));
+                                    this.q.lineTo(v8_1, v11);
+                                }
+                            } else {
+                                this.q.moveTo(v9, 0);
+                                v0.q.lineTo((v9 - this.k), v0.l);
+                                this.q.lineTo((this.k + v9), this.l);
+                                this.q.lineTo(v9, 0);
+                                this.q.close();
+                                p18.drawPath(this.q, this.p);
+                                this.q.reset();
+                                this.q.moveTo(v9, v10);
+                                this.q.lineTo((v9 - this.k), (v10 - this.l));
+                                this.q.lineTo((this.k + v9), (v10 - this.l));
+                                this.q.lineTo(v9, v10);
+                            }
+                        } else {
+                            this.q.moveTo(v8_1, v11);
+                            this.q.lineTo((v8_1 - this.l), (v11 - this.k));
+                            this.q.lineTo((v8_1 - this.l), (this.k + v11));
+                            this.q.lineTo(v8_1, v11);
+                        }
+                    } else {
+                        this.q.moveTo(0, v11);
+                        this.q.lineTo(this.l, (v11 - this.k));
+                        this.q.lineTo(this.l, (this.k + v11));
+                        this.q.lineTo(0, v11);
+                    }
+                } else {
+                    this.q.moveTo(v9, v10);
+                    this.q.lineTo((v9 - this.k), (v10 - this.l));
+                    this.q.lineTo((this.k + v9), (v10 - this.l));
+                    this.q.lineTo(v9, v10);
+                }
+            } else {
+                this.q.moveTo(v9, 0);
+                v0.q.lineTo((v9 - this.k), v0.l);
+                this.q.lineTo((this.k + v9), this.l);
+                this.q.lineTo(v9, 0);
+            }
+            this.q.close();
+            p18.drawPath(this.q, this.p);
+        }
+        return;
+    }
+
+    public final void onSizeChanged(int p2, int p3, int p4, int p5)
+    {
+        super.onSizeChanged(p2, p3, p4, p5);
+        int v4_1 = this.o;
+        if ((v4_1 != 0) && (this.n != null)) {
+            int v5_3 = this.k;
+            v4_1.set(v5_3, v5_3, (((float) p2) - v5_3), ((((float) (p3 + p3)) - v5_3) - this.l));
+            this.n.addArc(this.o, -1020002304, 1127481344);
+        }
+        return;
+    }
+
+    public void setType(int p2)
+    {
+        if (this.c != p2) {
+            this.c = p2;
+            this.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+}

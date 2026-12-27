@@ -1,0 +1,246 @@
+package com.mycompany.app.setting;
+public class SettingAdvanced extends com.mycompany.app.setting.SettingActivity {
+    public static final synthetic int I1;
+    public boolean D1;
+    public String E1;
+    public android.widget.PopupMenu F1;
+    public com.mycompany.app.dialog.DialogListBook G1;
+    public boolean H1;
+
+    public SettingAdvanced()
+    {
+        return;
+    }
+
+    public static boolean D0(android.content.Context p6)
+    {
+        if (p6 != null) {
+            int v1_0;
+            int v3 = 1;
+            if (!com.mycompany.app.pref.PrefPdf.n) {
+                v1_0 = 0;
+            } else {
+                com.mycompany.app.pref.PrefPdf.n = 0;
+                com.mycompany.app.pref.PrefSet.j(p6, 7, "mSaveData");
+                v1_0 = 1;
+            }
+            if (com.mycompany.app.pref.PrefZone.p) {
+                com.mycompany.app.pref.PrefZone.p = 0;
+                com.mycompany.app.pref.PrefSet.j(p6, 15, "mPreRaster");
+                v1_0 = 1;
+            }
+            if (!com.mycompany.app.pref.PrefPdf.o) {
+                com.mycompany.app.pref.PrefPdf.o = 1;
+                com.mycompany.app.pref.PrefSet.j(p6, 7, "mBlockAmp");
+                v1_0 = 1;
+            }
+            if (com.mycompany.app.pref.PrefWeb.B != 0) {
+                com.mycompany.app.pref.PrefWeb.B = 0;
+                com.mycompany.app.pref.PrefSet.j(p6, 14, "mCookieType");
+                v1_0 = 1;
+            }
+            if (com.mycompany.app.pref.PrefWeb.C != 0) {
+                com.mycompany.app.pref.PrefWeb.C = 0;
+                com.mycompany.app.pref.PrefSet.j(p6, 14, "mThirdType");
+                v1_0 = 1;
+            }
+            if (!com.mycompany.app.pref.PrefWeb.D) {
+                com.mycompany.app.pref.PrefWeb.D = 1;
+                com.mycompany.app.pref.PrefSet.j(p6, 14, "mEnableJs");
+                v1_0 = 1;
+            }
+            if (com.mycompany.app.pref.PrefPdf.m) {
+                com.mycompany.app.pref.PrefPdf.m = 0;
+                com.mycompany.app.pref.PrefSet.j(p6, 7, "mOnlyHttps2");
+                v1_0 = 1;
+            }
+            if (com.mycompany.app.pref.PrefPdf.p) {
+                com.mycompany.app.pref.PrefPdf.p = 0;
+                com.mycompany.app.pref.PrefSet.j(p6, 7, "mBlockSsl");
+                v1_0 = 1;
+            }
+            if (!com.mycompany.app.pref.PrefPdf.q) {
+                v3 = v1_0;
+            } else {
+                com.mycompany.app.pref.PrefPdf.q = 0;
+                com.mycompany.app.pref.PrefSet.j(p6, 7, "mDebugMode");
+            }
+            return v3;
+        } else {
+            return 0;
+        }
+    }
+
+    public final void E0(com.mycompany.app.setting.SettingListAdapter$ViewHolder p8, int p9)
+    {
+        com.mycompany.app.setting.SettingAdvanced$3 v0_0 = this.F1;
+        if (v0_0 == null) {
+            if (v0_0 != null) {
+                v0_0.dismiss();
+                this.F1 = 0;
+            }
+            if (p8 != null) {
+                com.mycompany.app.view.MyStatusRelative v8_6 = p8.C;
+                if (v8_6 != null) {
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        this.F1 = new android.widget.PopupMenu(this, v8_6);
+                    } else {
+                        this.F1 = new android.widget.PopupMenu(new android.view.ContextThemeWrapper(this, com.mycompany.app.soulbrowser.R$style.MenuThemeDark), v8_6);
+                    }
+                    com.mycompany.app.setting.SettingAdvanced$3 v0_6;
+                    com.mycompany.app.view.MyStatusRelative v8_2 = this.F1.getMenu();
+                    if (p9 != 6) {
+                        v0_6 = com.mycompany.app.pref.PrefWeb.B;
+                    } else {
+                        v0_6 = com.mycompany.app.pref.PrefWeb.C;
+                    }
+                    int v1_3 = com.mycompany.app.main.MainConst.L.length;
+                    int v3 = 0;
+                    while (v3 < v1_3) {
+                        int v4_1 = com.mycompany.app.main.MainConst.L[v3];
+                        int v6 = 1;
+                        android.view.MenuItem vtmp3 = v8_2.add(0, v3, 0, com.mycompany.app.main.MainConst.M[v4_1]).setCheckable(1);
+                        if (v0_6 != v4_1) {
+                            v6 = 0;
+                        }
+                        vtmp3.setChecked(v6);
+                        v3++;
+                    }
+                    this.F1.setOnMenuItemClickListener(new com.mycompany.app.setting.SettingAdvanced$3(this, v1_3, p9));
+                    this.F1.setOnDismissListener(new com.mycompany.app.setting.SettingAdvanced$4(this));
+                    com.mycompany.app.view.MyStatusRelative v8_5 = this.l1;
+                    if (v8_5 != null) {
+                        v8_5.post(new com.mycompany.app.setting.SettingAdvanced$5(this));
+                    } else {
+                        return;
+                    }
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onConfigurationChanged(android.content.res.Configuration p2)
+    {
+        super.onConfigurationChanged(p2);
+        com.mycompany.app.dialog.DialogListBook v0 = this.G1;
+        if (v0 != null) {
+            v0.i(p2);
+        }
+        return;
+    }
+
+    public final void onCreate(android.os.Bundle p5)
+    {
+        super.onCreate(p5);
+        this.D1 = 1;
+        this.E1 = this.getIntent().getStringExtra("EXTRA_PATH");
+        this.A0(com.mycompany.app.soulbrowser.R$layout.setting_list, com.mycompany.app.soulbrowser.R$string.advanced);
+        this.u1 = com.mycompany.app.main.MainApp.x1;
+        this.z0(0, new com.mycompany.app.setting.SettingAdvanced$1(this));
+        com.mycompany.app.setting.SettingListAdapter v5_6 = new com.mycompany.app.setting.SettingListAdapter(((java.util.ArrayList) this.s0()), 0, this.s1, new com.mycompany.app.setting.SettingAdvanced$2(this));
+        this.t1 = v5_6;
+        this.r1.setAdapter(v5_6);
+        this.B0();
+        return;
+    }
+
+    public final void onDestroy()
+    {
+        super.onDestroy();
+        this.E1 = 0;
+        return;
+    }
+
+    public final void onPause()
+    {
+        super.onPause();
+        if (!this.isFinishing()) {
+            com.mycompany.app.dialog.DialogListBook v0_2 = this.G1;
+            if (v0_2 != null) {
+                v0_2.j(0);
+            }
+        } else {
+            com.mycompany.app.dialog.DialogListBook v0_3 = this.F1;
+            if (v0_3 != null) {
+                v0_3.dismiss();
+                this.F1 = 0;
+            }
+            com.mycompany.app.dialog.DialogListBook v0_0 = this.G1;
+            if (v0_0 != null) {
+                v0_0.dismiss();
+                this.G1 = 0;
+            }
+        }
+        return;
+    }
+
+    public final void onResume()
+    {
+        super.onResume();
+        if (!this.D1) {
+            int v0_1 = this.G1;
+            if (v0_1 != 0) {
+                v0_1.k(1);
+            }
+        }
+        this.D1 = 0;
+        return;
+    }
+
+    public final java.util.List s0()
+    {
+        java.util.ArrayList v1_1 = new StringBuilder();
+        v1_1.append(this.getString(com.mycompany.app.soulbrowser.R$string.accept_cookie_info_1));
+        v1_1.append("\n");
+        v1_1.append(this.getString(com.mycompany.app.soulbrowser.R$string.accept_cookie_info_2));
+        int v3_2 = new StringBuilder();
+        v3_2.append(this.getString(com.mycompany.app.soulbrowser.R$string.java_script_info));
+        v3_2.append("\n");
+        v3_2.append(this.getString(com.mycompany.app.soulbrowser.R$string.dark_mode_info_2));
+        int v8_3 = v1_1.toString();
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v12_1 = v3_2.toString();
+        java.util.ArrayList v1_3 = new java.util.ArrayList();
+        v1_3.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(0, 1));
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v2_13 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v2_13(1, com.mycompany.app.soulbrowser.R$string.save_data, com.mycompany.app.soulbrowser.R$string.not_support_site, 1, com.mycompany.app.pref.PrefPdf.n, 1);
+        v1_3.add(v2_13);
+        if (android.os.Build$VERSION.SDK_INT >= 23) {
+            com.mycompany.app.setting.SettingListAdapter$SettingItem v2_15 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+            v2_15(2, com.mycompany.app.soulbrowser.R$string.pre_raster, com.mycompany.app.soulbrowser.R$string.memory_warning_1, 0, com.mycompany.app.pref.PrefZone.p, 1);
+            v1_3.add(v2_15);
+        }
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v2_17 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v2_17(3, com.mycompany.app.soulbrowser.R$string.block_amp, com.mycompany.app.soulbrowser.R$string.block_amp_info, 2, com.mycompany.app.pref.PrefPdf.o, 1);
+        v1_3.add(v2_17);
+        v1_3.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(4, 0));
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v2_21 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        boolean v10_2 = com.mycompany.app.main.MainConst.M;
+        v2_21(5, com.mycompany.app.soulbrowser.R$string.accept_cookie, v10_2[com.mycompany.app.pref.PrefWeb.B], v8_3, 1);
+        v1_3.add(v2_21);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v2_22 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v2_22(6, com.mycompany.app.soulbrowser.R$string.third_cookie, v10_2[com.mycompany.app.pref.PrefWeb.C], 0, 2);
+        v1_3.add(v2_22);
+        v1_3.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(7, 0));
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v2_25 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v2_25(8, com.mycompany.app.soulbrowser.R$string.java_script, v12_1, com.mycompany.app.pref.PrefWeb.D, 1, 0);
+        v1_3.add(v2_25);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v2_0 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v2_0(9, com.mycompany.app.soulbrowser.R$string.js_black, 0, com.mycompany.app.soulbrowser.R$string.js_black_info, 2);
+        v1_3.add(v2_0);
+        v1_3.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(10, 0));
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v2_3 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v2_3(11, com.mycompany.app.soulbrowser.R$string.only_https, com.mycompany.app.soulbrowser.R$string.only_https_info, 1, com.mycompany.app.pref.PrefPdf.m, 1);
+        v1_3.add(v2_3);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v2_4 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v2_4(12, com.mycompany.app.soulbrowser.R$string.block_ssl, com.mycompany.app.soulbrowser.R$string.block_ssl_info, 2, com.mycompany.app.pref.PrefPdf.p, 1);
+        v1_3.add(v2_4);
+        v1_3.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(13, 0));
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v2_7 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v2_7(14, com.mycompany.app.soulbrowser.R$string.debug_mode, com.mycompany.app.soulbrowser.R$string.debug_mode_info, 3, com.mycompany.app.pref.PrefPdf.q, 1);
+        com.mycompany.app.dialog.a.w(v1_3, v2_7, 15, 0);
+        return v1_3;
+    }
+}

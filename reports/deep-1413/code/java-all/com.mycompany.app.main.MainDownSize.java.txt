@@ -1,0 +1,327 @@
+package com.mycompany.app.main;
+public class MainDownSize {
+    public android.content.Context a;
+    public boolean b;
+    public java.net.HttpURLConnection c;
+
+    public static synthetic void a(com.mycompany.app.main.MainDownSize p0, com.mycompany.app.main.MainDownSvc$DownItem p1, com.mycompany.app.main.MainDownSvc$M3u8Item p2, java.util.List p3, com.mycompany.app.dialog.DialogDownSize$DownSizeListener p4)
+    {
+        p0.d(p1, p2, p3, p4);
+        return;
+    }
+
+    public final void b(android.content.Context p17, String p18, String p19, com.mycompany.app.dialog.DialogDownSize$DownSizeListener p20)
+    {
+        java.util.ArrayList v2_4 = 0;
+        if (!android.text.TextUtils.isEmpty(p18)) {
+            this.a = p17;
+            this.b = 1;
+            com.mycompany.app.main.MainDownSvc$M3u8Item v4_1 = new com.mycompany.app.main.MainDownSvc$DownItem();
+            v4_1.f = p18;
+            v4_1.g = p19;
+            String v5_6 = com.mycompany.app.main.MainDownSvc.p(p18);
+            v4_1.I = v5_6;
+            if (v5_6 != null) {
+                if (v5_6 != 15) {
+                    if (v5_6 != 14) {
+                        if (v5_6 != 13) {
+                            String v5_10 = new com.mycompany.app.main.MainDownSize$1(p20);
+                            if (!android.text.TextUtils.isEmpty(v4_1.f)) {
+                                java.util.ArrayList v0_12 = v4_1.I;
+                                if (v0_12 != 1) {
+                                    java.util.ArrayList v2_0 = 0;
+                                    if (v0_12 != 2) {
+                                        java.util.ArrayList v0_2;
+                                        java.util.ArrayList v0_3;
+                                        if (v0_12 != 4) {
+                                            if (v0_12 != 6) {
+                                                if (v0_12 != 8) {
+                                                    if (v0_12 != 10) {
+                                                        if (v0_12 != 11) {
+                                                            if (v0_12 != 12) {
+                                                                v0_3 = 0;
+                                                            } else {
+                                                                v0_3 = com.mycompany.app.down.DownParseTsfile.a(this.a, v4_1.f, v4_1.g, 0, 1, new com.mycompany.app.main.MainDownSize$8(this));
+                                                            }
+                                                        } else {
+                                                            v0_3 = com.mycompany.app.down.DownParseTsfile.a(this.a, v4_1.f, v4_1.g, 0, 0, new com.mycompany.app.main.MainDownSize$7(this));
+                                                        }
+                                                    } else {
+                                                        v0_2 = com.mycompany.app.down.DownParseVimeo.b(this.a, v4_1.f, v4_1.g);
+                                                        if (v0_2 == null) {
+                                                            java.util.ArrayList v15 = v2_0;
+                                                            v2_0 = v0_2;
+                                                            v0_3 = v15;
+                                                        } else {
+                                                            v2_0 = com.mycompany.app.down.DownParseVimeo.d(v0_2.j, v0_2.f, v0_2.b, 0);
+                                                        }
+                                                    }
+                                                } else {
+                                                    v0_2 = com.mycompany.app.down.DownParseDzen.b(v4_1.f);
+                                                    if (v0_2 == null) {
+                                                    } else {
+                                                        v2_0 = com.mycompany.app.down.DownParseDzen.c(this.a, v0_2.a, v4_1.g, v0_2.g, v0_2.b, 0, new com.mycompany.app.main.MainDownSize$6(this));
+                                                    }
+                                                }
+                                            } else {
+                                                v0_2 = com.mycompany.app.down.DownParseKakao.b(v4_1.f);
+                                                if (v0_2 == null) {
+                                                } else {
+                                                    v2_0 = com.mycompany.app.down.DownParseKakao.c(this.a, v0_2.a, v4_1.g, v0_2.g, v0_2.b, 0, new com.mycompany.app.main.MainDownSize$5(this));
+                                                }
+                                            }
+                                        } else {
+                                            v0_2 = com.mycompany.app.down.DownParseReddit.a(v4_1.f);
+                                            if (v0_2 == null) {
+                                            } else {
+                                                v2_0 = com.mycompany.app.down.DownParseReddit.b(v0_2.b);
+                                            }
+                                        }
+                                        this.d(v4_1, v2_0, v0_3, v5_10);
+                                    } else {
+                                        android.content.Context v7_0 = com.mycompany.app.down.DownParseM3u8.l(v4_1.f);
+                                        if (v7_0 != null) {
+                                            com.mycompany.app.main.MainDownSize$8 v12_1 = com.mycompany.app.down.DownParseM3u8.n(v7_0.a);
+                                            String v8_1 = new com.mycompany.app.down.DownParseM3u8(this.a);
+                                            int v10_1 = v7_0.a;
+                                            int v11_1 = v4_1.g;
+                                            com.mycompany.app.main.MainDownSize$6 v13_2 = v7_0.b;
+                                            com.mycompany.app.main.MainDownSize$4 v14 = new com.mycompany.app.main.MainDownSize$4;
+                                            v14(this, v8_1, v4_1, v7_0, v5_10);
+                                            v8_1.m(0, v10_1, v11_1, v12_1, v13_2, v14);
+                                        } else {
+                                            this.d(v4_1, v7_0, 0, v5_10);
+                                        }
+                                    }
+                                } else {
+                                    java.util.ArrayList v0_9 = com.mycompany.app.main.MainUtil.J0(v4_1.f);
+                                    int v1_2 = com.mycompany.app.down.DownParseM3u8.n(v0_9);
+                                    java.util.ArrayList v2_3 = new com.mycompany.app.down.DownParseM3u8(this.a);
+                                    v2_3.k(v0_9, v4_1.g, v1_2, new com.mycompany.app.main.MainDownSize$3(this, v2_3, v4_1, v5_10));
+                                }
+                            } else {
+                                v5_10.a(0);
+                            }
+                            return;
+                        } else {
+                            p20.a(0);
+                            return;
+                        }
+                    } else {
+                        p20.a(0);
+                        return;
+                    }
+                } else {
+                    if ((!android.text.TextUtils.isEmpty(v4_1.f)) && (this.b)) {
+                        android.content.Context v7_5 = this.c(com.mycompany.app.main.MainUtil.K0(v4_1.f, 0), v4_1.g);
+                        if (this.b) {
+                            long vtmp9 = this.c(com.mycompany.app.main.MainUtil.K0(v4_1.f, 1), v4_1.g);
+                            if (this.b) {
+                                v2_4 = (vtmp9 + v7_5);
+                            }
+                        }
+                    }
+                    p20.a(v2_4);
+                    return;
+                }
+            } else {
+                p20.a(this.c(v4_1.f, v4_1.g));
+                return;
+            }
+        } else {
+            p20.a(0);
+            return;
+        }
+    }
+
+    public final long c(String p10, String p11)
+    {
+        if (!android.text.TextUtils.isEmpty(p10)) {
+            if (this.b) {
+                long v10_1 = com.mycompany.app.main.MainUtil.E3(0, 0, this.a, p10, p11, 0);
+                this.c = v10_1;
+                if (v10_1 != 0) {
+                    long v10_10;
+                    long v10_4;
+                    v10_1.setDoInput(1);
+                    this.c.connect();
+                    long v10_3 = this.c;
+                    if (v10_3 != 0) {
+                        try {
+                            v10_4 = v10_3.getContentType();
+                        } catch (long v10_5) {
+                            v10_5.printStackTrace();
+                            v10_4 = 0;
+                        }
+                    }
+                    if ((android.text.TextUtils.isEmpty(v10_4)) || (!v10_4.startsWith("text/html"))) {
+                        if (android.os.Build$VERSION.SDK_INT < 24) {
+                            v10_10 = ((long) this.c.getContentLength());
+                            java.net.HttpURLConnection v3_0 = this.c;
+                            if (v3_0 != null) {
+                                v3_0.disconnect();
+                                this.c = 0;
+                            }
+                            if (this.b) {
+                                return v10_10;
+                            } else {
+                                return 0;
+                            }
+                        } else {
+                            v10_10 = com.google.common.primitives.a.a(this.c);
+                        }
+                    } else {
+                        v10_10 = 0;
+                    }
+                } else {
+                    return 0;
+                }
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final void d(com.mycompany.app.main.MainDownSvc$DownItem p15, com.mycompany.app.main.MainDownSvc$M3u8Item p16, java.util.List p17, com.mycompany.app.dialog.DialogDownSize$DownSizeListener p18)
+    {
+        if ((p15 != null) && (!android.text.TextUtils.isEmpty(p15.f))) {
+            if ((p17 != null) && (p17.size() != 0)) {
+                if (this.b) {
+                    com.google.gson.JsonObject v1_0 = p15.I;
+                    java.util.ArrayList v7_2 = 0;
+                    if (v1_0 != 2) {
+                        if (v1_0 != 4) {
+                            if (v1_0 != 6) {
+                                if (v1_0 != 8) {
+                                    if ((v1_0 == 10) && (p16 != null)) {
+                                        v7_2 = com.mycompany.app.down.DownParseVimeo.d(p16.j, p16.f, 0, 1);
+                                    }
+                                } else {
+                                    if (p16 != null) {
+                                        v7_2 = com.mycompany.app.down.DownParseDzen.c(this.a, p16.a, p15.g, p16.h, p16.c, p15, new com.mycompany.app.main.MainDownSize$11(this));
+                                    }
+                                }
+                            } else {
+                                if (p16 != null) {
+                                    v7_2 = com.mycompany.app.down.DownParseKakao.c(this.a, p16.a, p15.g, p16.h, p16.c, p15, new com.mycompany.app.main.MainDownSize$10(this));
+                                }
+                            }
+                        } else {
+                            if (p16 != null) {
+                                v7_2 = com.mycompany.app.down.DownParseReddit.b(p16.c);
+                            }
+                        }
+                    } else {
+                        if ((p16 != null) && (!android.text.TextUtils.isEmpty(p16.c))) {
+                            String v11_2 = com.mycompany.app.down.DownParseM3u8.n(p16.a);
+                            java.util.ArrayList v7_7 = new com.mycompany.app.down.DownParseM3u8(this.a);
+                            String v9_2 = p16.a;
+                            String v10_2 = p15.g;
+                            com.mycompany.app.main.MainDownSvc$DownItem v12_2 = p16.c;
+                            com.mycompany.app.main.MainDownSize$11 v13_4 = new com.mycompany.app.main.MainDownSize$9;
+                            v13_4(this, v7_7, p15, p17, p18);
+                            v7_7.m(0, v9_2, v10_2, v11_2, v12_2, v13_4);
+                            return;
+                        }
+                    }
+                    this.e(p15, p17, v7_2, p18);
+                    return;
+                } else {
+                    if (p18 != null) {
+                        p18.a(0);
+                    }
+                    return;
+                }
+            } else {
+                if (p18 != null) {
+                    p18.a(0);
+                }
+                return;
+            }
+        } else {
+            if (p18 != null) {
+                p18.a(0);
+            }
+            return;
+        }
+    }
+
+    public final void e(com.mycompany.app.main.MainDownSvc$DownItem p9, java.util.List p10, java.util.List p11, com.mycompany.app.dialog.DialogDownSize$DownSizeListener p12)
+    {
+        if ((p9) && (!android.text.TextUtils.isEmpty(p9.f))) {
+            int v3;
+            long v2_0 = 0;
+            if (p10 == null) {
+                v3 = 0;
+            } else {
+                v3 = p10.size();
+            }
+            if (v3 != 0) {
+                if (this.b) {
+                    if (p11 != null) {
+                        v2_0 = p11.size();
+                    }
+                    if (this.b) {
+                        long v4_5 = (this.c(((String) p10.get((v3 / 2))), p9.g) * ((long) v3));
+                        if (this.b) {
+                            if (v2_0 > 0) {
+                                v4_5 += (this.c(((String) p11.get((v2_0 / 2))), p9.g) * ((long) v2_0));
+                            }
+                            if (this.b) {
+                                if (p12 != null) {
+                                    p12.a(v4_5);
+                                }
+                                return;
+                            } else {
+                                if (p12 != null) {
+                                    p12.a(0);
+                                }
+                                return;
+                            }
+                        } else {
+                            if (p12 != null) {
+                                p12.a(0);
+                            }
+                            return;
+                        }
+                    } else {
+                        if (p12 != null) {
+                            p12.a(0);
+                        }
+                        return;
+                    }
+                } else {
+                    if (p12 != null) {
+                        p12.a(0);
+                    }
+                    return;
+                }
+            } else {
+                if (p12 != null) {
+                    p12.a(0);
+                }
+                return;
+            }
+        } else {
+            if (p12 != null) {
+                p12.a(0);
+            }
+            return;
+        }
+    }
+
+    public final void f()
+    {
+        android.content.Context v0 = this.a;
+        this.a = 0;
+        this.b = 0;
+        if (this.c != null) {
+            com.mycompany.app.main.MainApp.H(v0, new com.mycompany.app.main.MainDownSize$2(this));
+            return;
+        } else {
+            return;
+        }
+    }
+}

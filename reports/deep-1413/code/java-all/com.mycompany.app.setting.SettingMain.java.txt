@@ -1,0 +1,981 @@
+package com.mycompany.app.setting;
+public class SettingMain extends com.mycompany.app.setting.SettingActivity {
+    public String D1;
+    public boolean E1;
+    public boolean F1;
+    public boolean G1;
+    public int H1;
+    public boolean I1;
+    public com.mycompany.app.view.MyButtonImage J1;
+    public boolean K1;
+    public boolean L1;
+    public android.widget.RelativeLayout M1;
+    public android.widget.EditText N1;
+    public com.mycompany.app.view.MyButtonImage O1;
+    public com.mycompany.app.view.MyButtonImage P1;
+    public com.mycompany.app.view.MyRoundView Q1;
+    public boolean R1;
+    public boolean S1;
+    public com.mycompany.app.setting.SettingMain$SearchTask T1;
+    public java.util.List U1;
+    public java.util.List V1;
+    public boolean W1;
+    public boolean X1;
+    public int Y1;
+    public boolean Z1;
+    public int a2;
+    public int b2;
+    public boolean c2;
+    public boolean d2;
+    public boolean e2;
+    public boolean f2;
+    public int g2;
+    public long h2;
+    public boolean i2;
+    public boolean j2;
+
+    public SettingMain()
+    {
+        return;
+    }
+
+    public static java.util.ArrayList D0(com.mycompany.app.setting.SettingMain p22, android.content.Context p23)
+    {
+        java.util.ArrayList v8_1 = new java.util.ArrayList();
+        java.util.ArrayList v0_105 = new StringBuilder();
+        v0_105.append(p23.getString(com.mycompany.app.soulbrowser.R$string.lang_res));
+        v0_105.append(" (GitHub)");
+        java.util.ArrayList v9_0 = v0_105.toString();
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v10_16 = new java.util.ArrayList();
+        int v11_21 = android.os.Build$VERSION.SDK_INT;
+        if (v11_21 >= 24) {
+            com.mycompany.app.setting.SettingListAdapter$SettingItem v13_6 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+            v13_6(p23, 1, 1, com.mycompany.app.soulbrowser.R$string.default_browser, 0, 0);
+            v10_16.add(v13_6);
+        }
+        if (v11_21 >= 26) {
+            int v14_7 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+            v14_7(p23, 1, 2, com.mycompany.app.soulbrowser.R$string.notification, 0, 0);
+            v10_16.add(v14_7);
+        }
+        int v14_11 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v14_11(p23, 1, 4, com.mycompany.app.soulbrowser.R$string.locale, 0, 0);
+        v10_16.add(v14_11);
+        int v6_49 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v6_49(p23, 1, 5, v9_0, 0);
+        v10_16.add(v6_49);
+        java.util.ArrayList v9_5 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v9_5(p23, 1, 6, com.mycompany.app.soulbrowser.R$string.trans_report, com.mycompany.app.soulbrowser.R$string.trans_report_info, 0);
+        v10_16.add(v9_5);
+        java.util.ArrayList v9_6 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v9_6(p23, 1, 8, com.mycompany.app.soulbrowser.R$string.app_keyboard, 0, 0);
+        v10_16.add(v9_6);
+        java.util.ArrayList v9_7 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v9_7(p23, 1, 9, com.mycompany.app.soulbrowser.R$string.double_back, 0, 0);
+        v10_16.add(v9_7);
+        java.util.ArrayList v9_8 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v9_8(p23, 1, 11, com.mycompany.app.soulbrowser.R$string.album_shortcut, com.mycompany.app.soulbrowser.R$string.album_short_info, 0);
+        v10_16.add(v9_8);
+        java.util.ArrayList v9_9 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v9_9(p23, 1, 12, com.mycompany.app.soulbrowser.R$string.cast_shortcut, com.mycompany.app.soulbrowser.R$string.cast_short_info, 0);
+        v10_16.add(v9_9);
+        v8_1.addAll(v10_16);
+        java.util.ArrayList v0_192 = new StringBuilder();
+        com.google.android.gms.internal.ads.a.o(p23, com.mycompany.app.soulbrowser.R$string.accept_cookie_info_1, v0_192, "\n");
+        v0_192.append(p23.getString(com.mycompany.app.soulbrowser.R$string.accept_cookie_info_2));
+        android.content.Context v1_4 = new StringBuilder();
+        com.google.android.gms.internal.ads.a.o(p23, com.mycompany.app.soulbrowser.R$string.java_script_info, v1_4, "\n");
+        v1_4.append(p23.getString(com.mycompany.app.soulbrowser.R$string.dark_mode_info_2));
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v10_1 = v0_192.toString();
+        int v12_2 = v1_4.toString();
+        int v14_2 = new java.util.ArrayList();
+        String v15_1 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v15_1(p23, 2, 1, com.mycompany.app.soulbrowser.R$string.save_data, com.mycompany.app.soulbrowser.R$string.not_support_site, 0);
+        v14_2.add(v15_1);
+        if (v11_21 >= 23) {
+            String v15_2 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+            v15_2(p23, 2, 2, com.mycompany.app.soulbrowser.R$string.pre_raster, com.mycompany.app.soulbrowser.R$string.memory_warning_1, 0);
+            v14_2.add(v15_2);
+        }
+        String v15_3 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v15_3(p23, 2, 3, com.mycompany.app.soulbrowser.R$string.block_amp, com.mycompany.app.soulbrowser.R$string.block_amp_info, 0);
+        v14_2.add(v15_3);
+        String v15_4 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v15_4(p23, 2, 5, com.mycompany.app.soulbrowser.R$string.accept_cookie, 0, v10_1);
+        v14_2.add(v15_4);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v10_27 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v10_27(p23, 2, 6, com.mycompany.app.soulbrowser.R$string.third_cookie, 0, 0);
+        v14_2.add(v10_27);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v10_28 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v10_28(p23, 2, 8, com.mycompany.app.soulbrowser.R$string.java_script, 0, v12_2);
+        v14_2.add(v10_28);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v10_29 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v10_29(p23, 2, 9, com.mycompany.app.soulbrowser.R$string.js_black, com.mycompany.app.soulbrowser.R$string.js_black_info, 0);
+        v14_2.add(v10_29);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v10_30 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v10_30(p23, 2, 11, com.mycompany.app.soulbrowser.R$string.only_https, com.mycompany.app.soulbrowser.R$string.only_https_info, 0);
+        v14_2.add(v10_30);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v10_31 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v10_31(p23, 2, 12, com.mycompany.app.soulbrowser.R$string.block_ssl, com.mycompany.app.soulbrowser.R$string.block_ssl_info, 0);
+        v14_2.add(v10_31);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v10_32 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v10_32(p23, 2, 14, com.mycompany.app.soulbrowser.R$string.debug_mode, com.mycompany.app.soulbrowser.R$string.debug_mode_info, 0);
+        v14_2.add(v10_32);
+        v8_1.addAll(v14_2);
+        java.util.ArrayList v0_79 = new StringBuilder(" (");
+        v0_79.append(p23.getString(com.mycompany.app.soulbrowser.R$string.long_press));
+        v0_79.append(")");
+        java.util.ArrayList v0_80 = v0_79.toString();
+        android.content.Context v1_33 = new StringBuilder();
+        v1_33.append(p23.getString(com.mycompany.app.soulbrowser.R$string.link));
+        v1_33.append(v0_80);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v10_33 = v1_33.toString();
+        android.content.Context v1_35 = new StringBuilder();
+        v1_35.append(p23.getString(com.mycompany.app.soulbrowser.R$string.image));
+        v1_35.append(v0_80);
+        int v12_11 = v1_35.toString();
+        int v14_5 = new java.util.ArrayList();
+        String v15_5 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v15_5(p23, 3, 1, com.mycompany.app.soulbrowser.R$string.home_page, com.mycompany.app.soulbrowser.R$string.page_home_info, 0);
+        v14_5.add(v15_5);
+        String v15_6 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v15_6(p23, 3, 2, com.mycompany.app.soulbrowser.R$string.start_page, com.mycompany.app.soulbrowser.R$string.page_start_info, 0);
+        v14_5.add(v15_6);
+        String v15_7 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v15_7(p23, 3, 3, com.mycompany.app.soulbrowser.R$string.new_url, com.mycompany.app.soulbrowser.R$string.page_tab_info, 0);
+        v14_5.add(v15_7);
+        String v15_8 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v15_8(p23, 3, 5, com.mycompany.app.soulbrowser.R$string.permission, 0, 0);
+        v14_5.add(v15_8);
+        String v15_9 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v15_9(p23, 3, 7, com.mycompany.app.soulbrowser.R$string.search_engine, 0, 0);
+        v14_5.add(v15_9);
+        String v15_10 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v15_10(p23, 3, 8, com.mycompany.app.soulbrowser.R$string.user_agent, 0, 0);
+        v14_5.add(v15_10);
+        String v15_11 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v15_11(p23, 3, 10, com.mycompany.app.soulbrowser.R$string.link_app, 0, 0);
+        v14_5.add(v15_11);
+        int v6_35 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v6_35(p23, 3, 11, v10_33, 0);
+        v14_5.add(v6_35);
+        int v6_36 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v6_36(p23, 3, 12, v12_11, 0);
+        v14_5.add(v6_36);
+        v8_1.addAll(v14_5);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v10_35 = new java.util.ArrayList();
+        int v12_12 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_12(p23, 4, 2, com.mycompany.app.soulbrowser.R$string.backup_import, 0, 0);
+        v10_35.add(v12_12);
+        int v12_13 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_13(p23, 4, 3, com.mycompany.app.soulbrowser.R$string.backup_export, 0, 0);
+        v10_35.add(v12_13);
+        v8_1.addAll(v10_35);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v10_37 = new java.util.ArrayList();
+        int v12_14 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_14(p23, 6, 1, com.mycompany.app.soulbrowser.R$string.remove_ads, 0, 0);
+        v10_37.add(v12_14);
+        int v12_15 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_15(p23, 6, 6, com.mycompany.app.soulbrowser.R$string.donate_1, 0, 0);
+        v10_37.add(v12_15);
+        int v12_16 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_16(p23, 6, 7, com.mycompany.app.soulbrowser.R$string.donate_2, 0, 0);
+        v10_37.add(v12_16);
+        v8_1.addAll(v10_37);
+        java.util.ArrayList v0_98 = new StringBuilder();
+        com.google.android.gms.internal.ads.a.o(p23, com.mycompany.app.soulbrowser.R$string.check_element, v0_98, " ");
+        int v12_17 = com.mycompany.app.dialog.a.m(p23, com.mycompany.app.soulbrowser.R$string.check_ele_info_0, v0_98);
+        java.util.ArrayList v0_100 = new StringBuilder();
+        if (com.mycompany.app.pref.PrefPdf.s != 0) {
+            v0_100.append(p23.getString(com.mycompany.app.soulbrowser.R$string.app_block_info1));
+            if (com.mycompany.app.pref.PrefPdf.s != 2) {
+                v0_100.append("\n");
+                v0_100.append(p23.getString(com.mycompany.app.soulbrowser.R$string.app_block_info2));
+            }
+        }
+        int v11_22;
+        String v15_12 = v0_100.toString();
+        int v5_46 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        int v14_10 = v5_46;
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v13_8 = new java.util.ArrayList();
+        v5_46(p23, 7, 1, com.mycompany.app.soulbrowser.R$string.ads_block, com.mycompany.app.soulbrowser.R$string.ads_block_info, 0);
+        v13_8.add(v14_10);
+        int v6_43 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v6_43(p23, 7, 2, v12_17, com.mycompany.app.soulbrowser.R$string.memory_warning_1);
+        v13_8.add(v6_43);
+        int v12_18 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_18(p23, 7, 3, com.mycompany.app.soulbrowser.R$string.ads_filter, 0, 0);
+        v13_8.add(v12_18);
+        int v12_19 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_19(p23, 7, 4, com.mycompany.app.soulbrowser.R$string.ads_white, com.mycompany.app.soulbrowser.R$string.guide_ads_allow, 0);
+        v13_8.add(v12_19);
+        int v12_20 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_20(p23, 7, 6, com.mycompany.app.soulbrowser.R$string.over_block, com.mycompany.app.setting.SettingClean.b2[com.mycompany.app.pref.PrefTts.r], 0);
+        v13_8.add(v12_20);
+        int v12_21 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_21(p23, 7, 7, com.mycompany.app.soulbrowser.R$string.over_white, com.mycompany.app.soulbrowser.R$string.guide_over_allow, 0);
+        v13_8.add(v12_21);
+        int v12_22 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_22(p23, 7, 9, com.mycompany.app.soulbrowser.R$string.pop_block, com.mycompany.app.setting.SettingClean.e2[com.mycompany.app.pref.PrefWeb.m], 0);
+        v13_8.add(v12_22);
+        int v12_23 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_23(p23, 7, 10, com.mycompany.app.soulbrowser.R$string.pop_white, com.mycompany.app.soulbrowser.R$string.guide_pop_allow, 0);
+        v13_8.add(v12_23);
+        int v12_24 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_24(p23, 7, 12, com.mycompany.app.soulbrowser.R$string.app_block, 0, v15_12);
+        v13_8.add(v12_24);
+        int v12_25 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_25(p23, 7, 14, com.mycompany.app.soulbrowser.R$string.blocked_link, 0, 0);
+        v13_8.add(v12_25);
+        int v12_26 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_26(p23, 7, 15, com.mycompany.app.soulbrowser.R$string.lock_type, 0, 0);
+        v13_8.add(v12_26);
+        int v12_27 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_27(p23, 7, 17, com.mycompany.app.soulbrowser.R$string.blocked_image, 0, 0);
+        v13_8.add(v12_27);
+        v8_1.addAll(v13_8);
+        java.util.ArrayList v0_119 = new StringBuilder();
+        com.google.android.gms.internal.ads.a.o(p23, com.mycompany.app.soulbrowser.R$string.down_expire_1, v0_119, "\n");
+        int v12_28 = com.mycompany.app.dialog.a.m(p23, com.mycompany.app.soulbrowser.R$string.down_limit_info, v0_119);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v13_10 = new java.util.ArrayList();
+        int v14_12 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v14_12(p23, 8, 1, com.mycompany.app.soulbrowser.R$string.down_manager, 0, 0);
+        v13_10.add(v14_12);
+        int v14_13 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v14_13(p23, 8, 2, com.mycompany.app.soulbrowser.R$string.down_location, 0, 0);
+        v13_10.add(v14_13);
+        int v14_14 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v14_14(p23, 8, 4, com.mycompany.app.soulbrowser.R$string.fast_down, com.mycompany.app.soulbrowser.R$string.not_support_site, 0);
+        v13_10.add(v14_14);
+        int v14_15 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v14_15(p23, 8, 5, com.mycompany.app.soulbrowser.R$string.retry_count, com.mycompany.app.soulbrowser.R$string.retry_count_info, 0);
+        v13_10.add(v14_15);
+        int v14_16 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v14_16(p23, 8, 6, com.mycompany.app.soulbrowser.R$string.down_limit, 0, v12_28);
+        v13_10.add(v14_16);
+        int v12_29 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_29(p23, 8, 8, com.mycompany.app.soulbrowser.R$string.report_site, com.mycompany.app.soulbrowser.R$string.report_down, 0);
+        v13_10.add(v12_29);
+        v8_1.addAll(v13_10);
+        if (v11_21 >= 26) {
+            v11_22 = 0;
+        } else {
+            v11_22 = com.mycompany.app.soulbrowser.R$string.pip_info;
+        }
+        int v12_31 = new java.util.ArrayList();
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v13_11 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v13_11(p23, 9, 1, com.mycompany.app.soulbrowser.R$string.video_manager, 0, 0);
+        v12_31.add(v13_11);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v13_12 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v13_12(p23, 9, 2, com.mycompany.app.soulbrowser.R$string.icon_color, 0, 0);
+        v12_31.add(v13_12);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v13_13 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v13_13(p23, 9, 3, com.mycompany.app.soulbrowser.R$string.detail_setting, 0, 0);
+        v12_31.add(v13_13);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v13_14 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v13_14(p23, 9, 6, com.mycompany.app.soulbrowser.R$string.back_play, com.mycompany.app.soulbrowser.R$string.not_support_site, 0);
+        v12_31.add(v13_14);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v13_15 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v13_15(p23, 9, 10, com.mycompany.app.soulbrowser.R$string.youtube_auto, 0, 0);
+        v12_31.add(v13_15);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v13_16 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v13_16(p23, 9, 11, com.mycompany.app.soulbrowser.R$string.youtube_unmute, 0, 0);
+        v12_31.add(v13_16);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v13_17 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v13_17(p23, 9, 12, com.mycompany.app.soulbrowser.R$string.youtube_speed, 0, 0);
+        v12_31.add(v13_17);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v13_18 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v13_18(p23, 9, 13, com.mycompany.app.soulbrowser.R$string.youtube_pip, v11_22, 0);
+        v12_31.add(v13_18);
+        int v11_23 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v11_23(p23, 9, 14, com.mycompany.app.soulbrowser.R$string.icon_color, 0, 0);
+        v12_31.add(v11_23);
+        v8_1.addAll(v12_31);
+        java.util.ArrayList v0_139 = new StringBuilder();
+        com.google.android.gms.internal.ads.a.o(p23, com.mycompany.app.soulbrowser.R$string.not_support_site, v0_139, "\n");
+        int v6_54 = com.mycompany.app.dialog.a.m(p23, com.mycompany.app.soulbrowser.R$string.memory_warning_1, v0_139);
+        int v11_25 = new java.util.ArrayList();
+        int v12_32 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_32(p23, 10, 2, com.mycompany.app.soulbrowser.R$string.without_load, 0, v6_54);
+        v11_25.add(v12_32);
+        int v12_33 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_33(p23, 10, 3, com.mycompany.app.soulbrowser.R$string.mem_limit, 0, com.mycompany.app.setting.SettingMemory.H0(p23));
+        v11_25.add(v12_33);
+        int v12_34 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_34(p23, 10, 6, com.mycompany.app.soulbrowser.R$string.open_limit, 0, com.mycompany.app.setting.SettingMemory.J0(p23));
+        v11_25.add(v12_34);
+        int v12_35 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_35(p23, 10, 7, com.mycompany.app.soulbrowser.R$string.mem_limit, 0, com.mycompany.app.setting.SettingMemory.I0(p23));
+        v11_25.add(v12_35);
+        int v12_36 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_36(p23, 10, 8, com.mycompany.app.soulbrowser.R$string.mem_block_list, 0, 0);
+        v11_25.add(v12_36);
+        int v12_37 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_37(p23, 10, 10, com.mycompany.app.soulbrowser.R$string.mem_keep, com.mycompany.app.soulbrowser.R$string.mem_keep_info, 0);
+        v11_25.add(v12_37);
+        v8_1.addAll(v11_25);
+        int v11_27 = new java.util.ArrayList();
+        int v6_59 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v6_59(p23, 12, 1, "UI", 0);
+        v11_27.add(v6_59);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v13_20 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v13_20(p23, 12, 2, com.mycompany.app.soulbrowser.R$string.web_page, 0, 0);
+        v11_27.add(v13_20);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v13_21 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v13_21(p23, 12, 3, com.mycompany.app.soulbrowser.R$string.screen_info_system, 0, 0);
+        v11_27.add(v13_21);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v13_22 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v13_22(p23, 12, 5, com.mycompany.app.soulbrowser.R$string.header_title, 0, 0);
+        v11_27.add(v13_22);
+        if (com.mycompany.app.pref.PrefWeb.I == 2) {
+            com.mycompany.app.setting.SettingListAdapter$SettingItem v13_23 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+            v13_23(p23, 12, 6, com.mycompany.app.soulbrowser.R$string.header_color, 0, 0);
+            v11_27.add(v13_23);
+        }
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v13_24 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v13_24(p23, 12, 7, com.mycompany.app.soulbrowser.R$string.dark_home, com.mycompany.app.soulbrowser.R$string.dark_home_info, 0);
+        v11_27.add(v13_24);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v13_25 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v13_25(p23, 12, 9, com.mycompany.app.soulbrowser.R$string.brightness, 0, 0);
+        v11_27.add(v13_25);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v13_26 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v13_26(p23, 12, 10, com.mycompany.app.soulbrowser.R$string.screen_off, 0, 0);
+        v11_27.add(v13_26);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v13_27 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v13_27(p23, 12, 11, com.mycompany.app.soulbrowser.R$string.screen_rotate, 0, 0);
+        v11_27.add(v13_27);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v13_28 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v13_28(p23, 12, 13, com.mycompany.app.soulbrowser.R$string.screen_filter, 0, 0);
+        v11_27.add(v13_28);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v13_29 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v13_29(p23, 12, 14, com.mycompany.app.soulbrowser.R$string.filter_color, 0, 0);
+        v11_27.add(v13_29);
+        v8_1.addAll(v11_27);
+        int v11_29 = new java.util.ArrayList();
+        int v12_39 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_39(p23, 15, 1, com.mycompany.app.soulbrowser.R$string.tab_add_pos, 0, 0);
+        v11_29.add(v12_39);
+        int v12_40 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_40(p23, 15, 2, com.mycompany.app.soulbrowser.R$string.auto_group, com.mycompany.app.soulbrowser.R$string.auto_group_info, 0);
+        v11_29.add(v12_40);
+        int v12_41 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_41(p23, 15, 4, com.mycompany.app.soulbrowser.R$string.show_tab_bar, 0, 0);
+        v11_29.add(v12_41);
+        int v12_42 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_42(p23, 15, 5, com.mycompany.app.soulbrowser.R$string.detail_setting, 0, 0);
+        v11_29.add(v12_42);
+        int v12_43 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_43(p23, 15, 6, com.mycompany.app.soulbrowser.R$string.tab_swipe_up, 0, 0);
+        v11_29.add(v12_43);
+        int v12_44 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_44(p23, 15, 7, com.mycompany.app.soulbrowser.R$string.tab_swipe_dn, 0, 0);
+        v11_29.add(v12_44);
+        int v12_45 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_45(p23, 15, 9, com.mycompany.app.soulbrowser.R$string.tab_indicator, com.mycompany.app.soulbrowser.R$string.tab_indi_info, 0);
+        v11_29.add(v12_45);
+        int v12_46 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_46(p23, 15, 10, com.mycompany.app.soulbrowser.R$string.tab_loop, com.mycompany.app.soulbrowser.R$string.tab_loop_info, 0);
+        v11_29.add(v12_46);
+        int v12_47 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_47(p23, 15, 11, com.mycompany.app.soulbrowser.R$string.undelete, 0, 0);
+        v11_29.add(v12_47);
+        int v12_48 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_48(p23, 15, 12, com.mycompany.app.soulbrowser.R$string.use_tab_anim, 0, 0);
+        v11_29.add(v12_48);
+        int v12_49 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_49(p23, 15, 14, com.mycompany.app.soulbrowser.R$string.open_new_tab, 0, 0);
+        v11_29.add(v12_49);
+        int v12_50 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_50(p23, 15, 15, com.mycompany.app.soulbrowser.R$string.tab_keyboard, 0, 0);
+        v11_29.add(v12_50);
+        int v12_51 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_51(p23, 15, 16, com.mycompany.app.soulbrowser.R$string.home_close, 0, 0);
+        v11_29.add(v12_51);
+        int v12_52 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_52(p23, 15, 18, com.mycompany.app.soulbrowser.R$string.last_noti, com.mycompany.app.soulbrowser.R$string.last_noti_info, 0);
+        v11_29.add(v12_52);
+        int v12_53 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_53(p23, 15, 19, com.mycompany.app.soulbrowser.R$string.last_swipe, 0, 0);
+        v11_29.add(v12_53);
+        int v12_54 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_54(p23, 15, 20, com.mycompany.app.soulbrowser.R$string.last_exit, 0, 0);
+        v11_29.add(v12_54);
+        v8_1.addAll(v11_29);
+        int v11_31 = new java.util.ArrayList();
+        int v12_55 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_55(p23, 16, 1, com.mycompany.app.soulbrowser.R$string.full_tool, 0, 0);
+        v11_31.add(v12_55);
+        int v12_56 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_56(p23, 16, 2, com.mycompany.app.soulbrowser.R$string.land_mode, 0, 0);
+        v11_31.add(v12_56);
+        int v12_57 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_57(p23, 16, 3, com.mycompany.app.soulbrowser.R$string.float_button, 0, 0);
+        v11_31.add(v12_57);
+        int v12_58 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_58(p23, 16, 5, com.mycompany.app.soulbrowser.R$string.address_label, 0, 0);
+        v11_31.add(v12_58);
+        int v12_59 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_59(p23, 16, 6, com.mycompany.app.soulbrowser.R$string.address_icon, 0, 0);
+        v11_31.add(v12_59);
+        int v12_60 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_60(p23, 16, 7, com.mycompany.app.soulbrowser.R$string.search_suggest, 0, 0);
+        v11_31.add(v12_60);
+        int v12_61 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_61(p23, 16, 8, com.mycompany.app.soulbrowser.R$string.auto_comp, 0, 0);
+        v11_31.add(v12_61);
+        int v12_62 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_62(p23, 16, 10, com.mycompany.app.soulbrowser.R$string.recent_search, 0, 0);
+        v11_31.add(v12_62);
+        int v12_63 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_63(p23, 16, 11, com.mycompany.app.soulbrowser.R$string.recent_secret, 0, 0);
+        v11_31.add(v12_63);
+        int v12_64 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_64(p23, 16, 13, com.mycompany.app.soulbrowser.R$string.onehand_icon, com.mycompany.app.soulbrowser.R$string.long_move_guide, 0);
+        v11_31.add(v12_64);
+        int v12_65 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_65(p23, 16, 14, com.mycompany.app.soulbrowser.R$string.icon_color, 0, 0);
+        v11_31.add(v12_65);
+        int v12_66 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_66(p23, 16, 15, com.mycompany.app.soulbrowser.R$string.onehand_area, 0, 0);
+        v11_31.add(v12_66);
+        int v12_67 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_67(p23, 16, 17, com.mycompany.app.soulbrowser.R$string.pull_refresh, 0, 0);
+        v11_31.add(v12_67);
+        int v12_68 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_68(p23, 16, 18, com.mycompany.app.soulbrowser.R$string.show_up, 0, 0);
+        v11_31.add(v12_68);
+        int v12_69 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_69(p23, 16, 19, com.mycompany.app.soulbrowser.R$string.show_scroll, 0, 0);
+        v11_31.add(v12_69);
+        int v12_70 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_70(p23, 16, 20, com.mycompany.app.soulbrowser.R$string.vol_scroll, 0, 0);
+        v11_31.add(v12_70);
+        int v12_71 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_71(p23, 16, 21, com.mycompany.app.soulbrowser.R$string.use_scroll_anim, 0, 0);
+        v11_31.add(v12_71);
+        v8_1.addAll(v11_31);
+        int v11_33 = new java.util.ArrayList();
+        int v12_72 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_72(p23, 18, 1, com.mycompany.app.soulbrowser.R$string.show_image, com.mycompany.app.soulbrowser.R$string.show_image_info, 0);
+        v11_33.add(v12_72);
+        int v12_73 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_73(p23, 18, 2, com.mycompany.app.soulbrowser.R$string.free_scale, 0, 0);
+        v11_33.add(v12_73);
+        int v12_74 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_74(p23, 18, 3, com.mycompany.app.soulbrowser.R$string.reader_mode, 0, 0);
+        v11_33.add(v12_74);
+        int v12_75 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_75(p23, 18, 5, com.mycompany.app.soulbrowser.R$string.text_size, 0, 0);
+        v11_33.add(v12_75);
+        int v12_0 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_0(p23, 18, 6, com.mycompany.app.soulbrowser.R$string.font, com.mycompany.app.soulbrowser.R$string.font_info_1, 0);
+        v11_33.add(v12_0);
+        v8_1.addAll(v11_33);
+        java.util.ArrayList v0_2 = p23.getString(com.mycompany.app.soulbrowser.R$string.move_up);
+        android.content.Context v1_2 = p23.getString(com.mycompany.app.soulbrowser.R$string.move_down);
+        int v2_1 = p23.getString(com.mycompany.app.soulbrowser.R$string.move_left);
+        int v3_2 = p23.getString(com.mycompany.app.soulbrowser.R$string.move_right);
+        int v4_2 = new StringBuilder();
+        com.google.android.gms.internal.ads.a.o(p23, com.mycompany.app.soulbrowser.R$string.gesture_block_info_2, v4_2, "\n");
+        int v6_0 = com.mycompany.app.dialog.a.m(p23, com.mycompany.app.soulbrowser.R$string.gesture_block_info_3, v4_2);
+        int v11_0 = android.support.v4.media.a.D(v0_2, " + ", v2_1);
+        int v12_1 = android.support.v4.media.a.D(v0_2, " + ", v3_2);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v13_0 = android.support.v4.media.a.D(v1_2, " + ", v2_1);
+        int v14_0 = android.support.v4.media.a.D(v1_2, " + ", v3_2);
+        java.util.ArrayList v0_4 = new StringBuilder();
+        com.google.android.gms.internal.ads.a.o(p23, com.mycompany.app.soulbrowser.R$string.tab_gesture, v0_4, " ");
+        String v15_0 = com.mycompany.app.dialog.a.m(p23, com.mycompany.app.soulbrowser.R$string.two_finger, v0_4);
+        int v4_4 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v19 = v4_4;
+        v4_4(p23, 19, 1, com.mycompany.app.soulbrowser.R$string.use_gesture, 0, v6_0);
+        int v6_1 = new java.util.ArrayList();
+        v6_1.add(v19);
+        int v5_6 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v21 = v5_6;
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v10_0 = v6_1;
+        v5_6(p23, 19, 2, com.mycompany.app.soulbrowser.R$string.gesture_block_list, com.mycompany.app.soulbrowser.R$string.gesture_block_info_1, 0);
+        v10_0.add(v21);
+        int v6_3 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        android.content.Context v7_1 = v6_3;
+        v6_3(p23, 19, 4, com.mycompany.app.soulbrowser.R$string.swipe, 0, 0);
+        v10_0.add(v7_1);
+        android.content.Context v7_2 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v7_2(p23, 19, 5, com.mycompany.app.soulbrowser.R$string.swipe_sense, 0, 0);
+        v10_0.add(v7_2);
+        int v6_6 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v6_6(p23, 19, 7, v11_0, 0);
+        v10_0.add(v6_6);
+        int v6_7 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v6_7(p23, 19, 8, v12_1, 0);
+        v10_0.add(v6_7);
+        int v6_8 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v6_8(p23, 19, 9, v13_0, 0);
+        v10_0.add(v6_8);
+        int v6_9 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v6_9(p23, 19, 10, v14_0, 0);
+        v10_0.add(v6_9);
+        int v6_10 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v6_10(p23, 19, 12, v15_0, 0);
+        v10_0.add(v6_10);
+        v8_1.addAll(v10_0);
+        android.content.Context v7_4 = new java.util.ArrayList();
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v10_2 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v10_2(p23, 20, 1, com.mycompany.app.soulbrowser.R$string.trans_detect, 0, 0);
+        v7_4.add(v10_2);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v10_3 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v10_3(p23, 20, 2, com.mycompany.app.soulbrowser.R$string.locale, 0, 0);
+        v7_4.add(v10_3);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v10_4 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v10_4(p23, 20, 3, com.mycompany.app.soulbrowser.R$string.recent_lang, 0, 0);
+        v7_4.add(v10_4);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v10_5 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v10_5(p23, 20, 5, com.mycompany.app.soulbrowser.R$string.icon_pos, 0, 0);
+        v7_4.add(v10_5);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v10_6 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v10_6(p23, 20, 6, com.mycompany.app.soulbrowser.R$string.icon_color, 0, 0);
+        v7_4.add(v10_6);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v10_7 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v10_7(p23, 20, 8, com.mycompany.app.soulbrowser.R$string.trans_except, com.mycompany.app.soulbrowser.R$string.trans_except_info, 0);
+        v7_4.add(v10_7);
+        v8_1.addAll(v7_4);
+        java.util.ArrayList v0_23 = new StringBuilder();
+        com.google.android.gms.internal.ads.a.o(p23, com.mycompany.app.soulbrowser.R$string.stop_icon_info, v0_23, "\n");
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v10_8 = com.mycompany.app.dialog.a.m(p23, com.mycompany.app.soulbrowser.R$string.long_move_guide, v0_23);
+        int v11_3 = new java.util.ArrayList();
+        int v12_3 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_3(p23, 21, 1, com.mycompany.app.soulbrowser.R$string.tts_on, com.mycompany.app.soulbrowser.R$string.tts_info_1, 0);
+        v11_3.add(v12_3);
+        int v12_4 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_4(p23, 21, 2, com.mycompany.app.soulbrowser.R$string.detail_setting, 0, 0);
+        v11_3.add(v12_4);
+        int v12_5 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v12_5(p23, 21, 4, com.mycompany.app.soulbrowser.R$string.stop_icon, 0, v10_8);
+        v11_3.add(v12_5);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v10_9 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v10_9(p23, 21, 5, com.mycompany.app.soulbrowser.R$string.icon_color, 0, 0);
+        v11_3.add(v10_9);
+        v8_1.addAll(v11_3);
+        java.util.ArrayList v0_29 = p23.getString(com.mycompany.app.soulbrowser.R$string.web_stream);
+        android.content.Context v1_13 = new StringBuilder();
+        v1_13.append(p23.getString(com.mycompany.app.soulbrowser.R$string.video));
+        v1_13.append(" ");
+        v1_13.append(v0_29);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v10_10 = v1_13.toString();
+        android.content.Context v1_15 = new StringBuilder();
+        v1_15.append(p23.getString(com.mycompany.app.soulbrowser.R$string.image));
+        v1_15.append(p22);
+        v1_15.append(v0_29);
+        int v11_4 = v1_15.toString();
+        int v12_7 = new java.util.ArrayList();
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v13_2 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v13_2(p23, 22, 1, com.mycompany.app.soulbrowser.R$string.cast_on, 0, 0);
+        v12_7.add(v13_2);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v13_3 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v13_3(p23, 22, 2, com.mycompany.app.soulbrowser.R$string.repeat_play, 0, 0);
+        v12_7.add(v13_3);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v13_4 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v13_4(p23, 22, 5, com.mycompany.app.soulbrowser.R$string.local_file, 0, 0);
+        v12_7.add(v13_4);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v13_5 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v13_5(p23, 22, 6, com.mycompany.app.soulbrowser.R$string.subtitle, 0, 0);
+        v12_7.add(v13_5);
+        int v6_17 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v6_17(p23, 22, 7, v10_10, 0);
+        v12_7.add(v6_17);
+        int v6_18 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v6_18(p23, 22, 8, v11_4, 0);
+        v12_7.add(v6_18);
+        v8_1.addAll(v12_7);
+        java.util.ArrayList v0_39 = new StringBuilder();
+        com.google.android.gms.internal.ads.a.o(p23, com.mycompany.app.soulbrowser.R$string.keyboard_secure_info_1, v0_39, "\n");
+        int v6_19 = com.mycompany.app.dialog.a.m(p23, com.mycompany.app.soulbrowser.R$string.keyboard_secure_info_2, v0_39);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v10_12 = new java.util.ArrayList();
+        int v11_5 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v11_5(p23, 24, 1, "Do Not Track", 0);
+        v10_12.add(v11_5);
+        int v11_6 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v11_6(p23, 24, 2, "Global Privacy Control", 0);
+        v10_12.add(v11_6);
+        int v11_7 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v11_7(p23, 24, 4, com.mycompany.app.soulbrowser.R$string.keyboard_secure, 0, v6_19);
+        v10_12.add(v11_7);
+        int v11_8 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v11_8(p23, 24, 6, com.mycompany.app.soulbrowser.R$string.app_lock, 0, 0);
+        v10_12.add(v11_8);
+        int v11_9 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v11_9(p23, 24, 7, com.mycompany.app.soulbrowser.R$string.only_secret, 0, 0);
+        v10_12.add(v11_9);
+        int v11_10 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v11_10(p23, 24, 8, com.mycompany.app.soulbrowser.R$string.lock_reset_target, 0, com.mycompany.app.setting.SettingSecure.E0(p23));
+        v10_12.add(v11_10);
+        int v11_11 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v11_11(p23, 24, 10, com.mycompany.app.soulbrowser.R$string.android_shot, 0, 0);
+        v10_12.add(v11_11);
+        v8_1.addAll(v10_12);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v10_15 = new java.util.ArrayList();
+        int v11_12 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v11_12(p23, 25, 1, com.mycompany.app.soulbrowser.R$string.lock_type, 0, 0);
+        v10_15.add(v11_12);
+        int v11_13 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v11_13(p23, 25, 3, com.mycompany.app.soulbrowser.R$string.secret_hist, com.mycompany.app.soulbrowser.R$string.secret_hist_info, 0);
+        v10_15.add(v11_13);
+        int v11_14 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v11_14(p23, 25, 4, com.mycompany.app.soulbrowser.R$string.secret_down, com.mycompany.app.soulbrowser.R$string.secret_down_info, 0);
+        v10_15.add(v11_14);
+        int v11_15 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v11_15(p23, 25, 6, com.mycompany.app.soulbrowser.R$string.keep_tab, com.mycompany.app.soulbrowser.R$string.keep_tab_info, 0);
+        v10_15.add(v11_15);
+        int v11_16 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v11_16(p23, 25, 7, com.mycompany.app.soulbrowser.R$string.keep_login, com.mycompany.app.soulbrowser.R$string.keep_login_info, 0);
+        v10_15.add(v11_16);
+        int v11_17 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v11_17(p23, 25, 9, com.mycompany.app.soulbrowser.R$string.notification, 0, 0);
+        v10_15.add(v11_17);
+        int v11_18 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v11_18(p23, 25, 11, com.mycompany.app.soulbrowser.R$string.reset, com.mycompany.app.soulbrowser.R$string.secret_reset_guide, 0);
+        v10_15.add(v11_18);
+        v8_1.addAll(v10_15);
+        java.util.ArrayList v0_56 = new StringBuilder();
+        com.google.android.gms.internal.ads.a.o(p23, com.mycompany.app.soulbrowser.R$string.not_support_site, v0_56, "\n");
+        int v6_25 = com.mycompany.app.dialog.a.m(p23, com.mycompany.app.soulbrowser.R$string.password_info, v0_56);
+        java.util.ArrayList v9_2 = new java.util.ArrayList();
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v10_17 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v10_17(p23, 26, 1, com.mycompany.app.soulbrowser.R$string.password_save, 0, v6_25);
+        v9_2.add(v10_17);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v10_18 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v10_18(p23, 26, 2, com.mycompany.app.soulbrowser.R$string.login_lock, com.mycompany.app.soulbrowser.R$string.login_lock_info, 0);
+        v9_2.add(v10_18);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v10_19 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v10_19(p23, 26, 3, com.mycompany.app.soulbrowser.R$string.password_button, com.mycompany.app.soulbrowser.R$string.long_move_guide, 0);
+        v9_2.add(v10_19);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v10_20 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v10_20(p23, 26, 4, com.mycompany.app.soulbrowser.R$string.icon_color, 0, 0);
+        v9_2.add(v10_20);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v10_21 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v10_21(p23, 26, 6, com.mycompany.app.soulbrowser.R$string.list, 0, 0);
+        v9_2.add(v10_21);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v10_22 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v10_22(p23, 26, 7, com.mycompany.app.soulbrowser.R$string.lock_type, 0, 0);
+        v9_2.add(v10_22);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v10_23 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v10_23(p23, 26, 9, com.mycompany.app.soulbrowser.R$string.reset, com.mycompany.app.soulbrowser.R$string.password_reset_guide, 0);
+        v9_2.add(v10_23);
+        v8_1.addAll(v9_2);
+        java.util.ArrayList v9_4 = new java.util.ArrayList();
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v10_24 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v10_24(p23, 27, 1, com.mycompany.app.soulbrowser.R$string.now_delete, 0, 0);
+        v9_4.add(v10_24);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v10_25 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v10_25(p23, 27, 3, com.mycompany.app.soulbrowser.R$string.exit_delete, com.mycompany.app.soulbrowser.R$string.exit_guide, 0);
+        v9_4.add(v10_25);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v10_26 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v10_26(p23, 27, 4, com.mycompany.app.soulbrowser.R$string.exit_del_noti, 0, 0);
+        v9_4.add(v10_26);
+        v8_1.addAll(v9_4);
+        v8_1.addAll(com.mycompany.app.setting.SettingVpn.E0(p23));
+        v8_1.addAll(com.mycompany.app.setting.SettingInfo.D0(p23));
+        return v8_1;
+    }
+
+    public final void E0()
+    {
+        boolean v1_0 = com.mycompany.app.pref.PrefMain.i;
+        if (this.H1 != v1_0) {
+            this.H1 = v1_0;
+            com.mycompany.app.main.MainUtil.P6(this);
+        }
+        boolean v1_2 = com.mycompany.app.main.MainApp.B1;
+        if (this.K1 != v1_2) {
+            this.K1 = v1_2;
+            this.G0();
+        }
+        android.widget.EditText v0_1 = com.mycompany.app.main.MainUtil.B5();
+        if (this.I1 != v0_1) {
+            this.I1 = v0_1;
+            com.mycompany.app.main.MainUtil.J6(this.N1);
+        }
+        return;
+    }
+
+    public final void F0()
+    {
+        this.R1 = 0;
+        int v1_1 = this.t1;
+        if (v1_1 != 0) {
+            v1_1.h = 0;
+        }
+        com.mycompany.app.view.MyRoundView v0_4 = this.M1;
+        if (v0_4 != null) {
+            int v1_2 = this.T1;
+            if (v1_2 != 0) {
+                v1_2.c = 1;
+            }
+            this.T1 = 0;
+            com.mycompany.app.view.MyHeaderView v2_0 = this.m1;
+            if (v2_0 != null) {
+                v2_0.removeView(v0_4);
+                this.M1 = 0;
+            }
+            com.mycompany.app.view.MyRoundView v0_1 = this.O1;
+            if (v0_1 != null) {
+                v0_1.h();
+                this.O1 = 0;
+            }
+            com.mycompany.app.view.MyRoundView v0_2 = this.P1;
+            if (v0_2 != null) {
+                v0_2.h();
+                this.P1 = 0;
+            }
+            com.mycompany.app.view.MyRoundView v0_3 = this.Q1;
+            if (v0_3 != null) {
+                v0_3.a();
+                this.Q1 = 0;
+            }
+            this.N1 = 0;
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void G0()
+    {
+        com.mycompany.app.view.MyButtonImage v0_0 = this.J1;
+        if (v0_0 != null) {
+            if (!com.mycompany.app.main.MainApp.B1) {
+                v0_0.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_search_black_4_20);
+                this.J1.setBgPreColor(553648128);
+            } else {
+                v0_0.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_search_dark_4_20);
+                this.J1.setBgPreColor(-12632257);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void a0(int p4, int p5, android.content.Intent p6)
+    {
+        if (p4 != 33) {
+            if (p4 != 1) {
+                if (p4 != 4) {
+                    if (p4 != 5) {
+                        if ((p4 == 2) && (p5 == -1)) {
+                            this.startActivity(new android.content.Intent(this.N0, com.mycompany.app.setting.SettingPassword));
+                        }
+                    } else {
+                        if (p5 == -1) {
+                            this.d0(1, new android.content.Intent(this.N0, com.mycompany.app.setting.SettingSecret));
+                        }
+                    }
+                } else {
+                    if (p5 == -1) {
+                        this.startActivity(new android.content.Intent(this.N0, com.mycompany.app.setting.SettingSecure));
+                    }
+                }
+            } else {
+                if (p5 == -1) {
+                    this.G1 = 1;
+                }
+            }
+        } else {
+            if (p5 == -1) {
+                this.E1 = 1;
+                if (!this.F1) {
+                    if (p6 == null) {
+                        this.F1 = 1;
+                    } else {
+                        this.F1 = p6.getBooleanExtra("EXTRA_FILTER", 1);
+                    }
+                }
+            }
+        }
+        return;
+    }
+
+    public final void finish()
+    {
+        if ((this.E1) || (this.G1)) {
+            android.content.Intent v0_3 = new android.content.Intent();
+            if (this.E1) {
+                v0_3.putExtra("EXTRA_PRELOAD", 1);
+                v0_3.putExtra("EXTRA_FILTER", this.F1);
+            }
+            if (this.G1) {
+                v0_3.putExtra("EXTRA_STATUS", 1);
+            }
+            this.setResult(-1, v0_3);
+        }
+        super.finish();
+        return;
+    }
+
+    public final void onBackPressed()
+    {
+        if (!this.R1) {
+            super.onBackPressed();
+            return;
+        } else {
+            this.F0();
+            com.mycompany.app.setting.SettingListAdapter v0_1 = this.t1;
+            if (v0_1 != null) {
+                v0_1.B(this.s0());
+            }
+            return;
+        }
+    }
+
+    public final void onConfigurationChanged(android.content.res.Configuration p2)
+    {
+        super.onConfigurationChanged(p2);
+        boolean v0 = com.mycompany.app.main.MainApp.B1;
+        if (this.K1 != v0) {
+            this.K1 = v0;
+            this.G0();
+        }
+        return;
+    }
+
+    public final void onCreate(android.os.Bundle p5)
+    {
+        super.onCreate(p5);
+        this.D1 = this.getIntent().getStringExtra("EXTRA_PATH");
+        this.H1 = com.mycompany.app.pref.PrefMain.i;
+        this.I1 = com.mycompany.app.main.MainUtil.B5();
+        this.d0(33, 0);
+        this.d0(1, 0);
+        this.d0(4, 0);
+        this.d0(5, 0);
+        this.d0(2, 0);
+        this.A0(com.mycompany.app.soulbrowser.R$layout.setting_list, com.mycompany.app.soulbrowser.R$string.setting);
+        this.u1 = com.mycompany.app.main.MainApp.x1;
+        this.z0(62, new com.mycompany.app.setting.SettingMain$1(this));
+        this.J1 = ((com.mycompany.app.view.MyButtonImage) this.l1.findViewById(com.mycompany.app.soulbrowser.R$id.icon_help));
+        this.K1 = com.mycompany.app.main.MainApp.B1;
+        this.G0();
+        this.J1.setVisibility(0);
+        this.J1.setOnClickListener(new com.mycompany.app.setting.SettingMain$2(this));
+        com.mycompany.app.setting.SettingListAdapter v5_20 = new com.mycompany.app.setting.SettingListAdapter(((java.util.ArrayList) this.s0()), 0, this.s1, new com.mycompany.app.setting.SettingMain$3(this));
+        this.t1 = v5_20;
+        this.r1.setAdapter(v5_20);
+        this.B0();
+        return;
+    }
+
+    public final void onDestroy()
+    {
+        super.onDestroy();
+        if (this.R1) {
+            this.F0();
+        }
+        com.mycompany.app.view.MyButtonImage v0_1 = this.J1;
+        if (v0_1 != null) {
+            v0_1.h();
+            this.J1 = 0;
+        }
+        this.D1 = 0;
+        this.U1 = 0;
+        this.V1 = 0;
+        return;
+    }
+
+    public final void onPause()
+    {
+        super.onPause();
+        if (this.R1) {
+            this.F0();
+            int v0_1 = this.t1;
+            if (v0_1 != 0) {
+                v0_1.B(this.s0());
+            }
+            this.V1 = 0;
+        }
+        return;
+    }
+
+    public final void onResume()
+    {
+        super.onResume();
+        this.E0();
+        return;
+    }
+
+    public final java.util.List s0()
+    {
+        java.util.ArrayList v0_1 = new java.util.ArrayList();
+        v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(0, 1));
+        if (!com.mycompany.app.main.MainApp.B1) {
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(1, com.mycompany.app.soulbrowser.R$string.general, com.mycompany.app.soulbrowser.R$drawable.outline_settings_black_24, 1));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(2, com.mycompany.app.soulbrowser.R$string.advanced, com.mycompany.app.soulbrowser.R$drawable.outline_settings_suggest_black_24, 0));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(3, com.mycompany.app.soulbrowser.R$string.site, com.mycompany.app.soulbrowser.R$drawable.outline_public_black_24, 0));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(4, com.mycompany.app.soulbrowser.R$string.backup_title, com.mycompany.app.soulbrowser.R$drawable.outline_autorenew_black_24, 2));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(5, 0));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(6, com.mycompany.app.soulbrowser.R$string.purchase, com.mycompany.app.soulbrowser.R$drawable.outline_credit_card_black_24, 1));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(7, com.mycompany.app.soulbrowser.R$string.clean_mode, com.mycompany.app.soulbrowser.R$drawable.outline_verified_user_black_24, 0));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(8, com.mycompany.app.soulbrowser.R$string.down_set, com.mycompany.app.soulbrowser.R$drawable.outline_download_black_24, 0));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(9, com.mycompany.app.soulbrowser.R$string.media, com.mycompany.app.soulbrowser.R$drawable.baseline_play_arrow_black_24, 0));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(10, com.mycompany.app.soulbrowser.R$string.mem_save, com.mycompany.app.soulbrowser.R$drawable.outline_energy_savings_leaf_black_24, 2));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(11, 0));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(12, com.mycompany.app.soulbrowser.R$string.display_title, com.mycompany.app.soulbrowser.R$drawable.outline_format_color_fill_black_24, 1));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(13, com.mycompany.app.soulbrowser.R$string.layout_title, com.mycompany.app.soulbrowser.R$drawable.outline_space_dashboard_black_24, 0));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(14, com.mycompany.app.soulbrowser.R$string.list_menu, com.mycompany.app.soulbrowser.R$drawable.outline_dashboard_customize_black_24, 0));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(15, com.mycompany.app.soulbrowser.R$string.tab_item, com.mycompany.app.soulbrowser.R$drawable.outline_filter_none_black_24, 0));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(16, com.mycompany.app.soulbrowser.R$string.composition, com.mycompany.app.soulbrowser.R$drawable.outline_build_black_24, 2));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(17, 0));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(18, com.mycompany.app.soulbrowser.R$string.web_content, com.mycompany.app.soulbrowser.R$drawable.outline_web_black_24, 1));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(19, com.mycompany.app.soulbrowser.R$string.gesture, com.mycompany.app.soulbrowser.R$drawable.outline_gesture_black_24, 0));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(20, com.mycompany.app.soulbrowser.R$string.translator, com.mycompany.app.soulbrowser.R$drawable.outline_translate_black_24, 0));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(21, com.mycompany.app.soulbrowser.R$string.tts_mode, com.mycompany.app.soulbrowser.R$drawable.outline_text_to_speech_black_24, 0));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(22, com.mycompany.app.soulbrowser.R$string.tv_cast, com.mycompany.app.soulbrowser.R$drawable.outline_cast_black_24, 2));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(23, 0));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(24, com.mycompany.app.soulbrowser.R$string.security, com.mycompany.app.soulbrowser.R$drawable.outline_security_black_24, 1));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(25, com.mycompany.app.soulbrowser.R$string.secret_mode, com.mycompany.app.soulbrowser.R$drawable.outline_secret_mode_black_24, 0));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(26, com.mycompany.app.soulbrowser.R$string.password, com.mycompany.app.soulbrowser.R$drawable.outline_lock_black_24, 0));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(27, com.mycompany.app.soulbrowser.R$string.clear_data, com.mycompany.app.soulbrowser.R$drawable.outline_delete_sweep_black_24, 0));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(28, com.mycompany.app.soulbrowser.R$string.vpn, com.mycompany.app.soulbrowser.R$drawable.outline_vpn_key_black_24, 2));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(29, 0));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(30, com.mycompany.app.soulbrowser.R$string.rate_app, com.mycompany.app.soulbrowser.R$drawable.outline_thumb_up_black_24, 1));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(31, com.mycompany.app.soulbrowser.R$string.share_app, com.mycompany.app.soulbrowser.R$drawable.outline_favorite_black_24, 0));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(32, com.mycompany.app.soulbrowser.R$string.feedback, com.mycompany.app.soulbrowser.R$drawable.outline_mail_black_24, 0));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(33, com.mycompany.app.soulbrowser.R$string.info, com.mycompany.app.soulbrowser.R$drawable.outline_info_black_24, 2));
+        } else {
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(1, com.mycompany.app.soulbrowser.R$string.general, com.mycompany.app.soulbrowser.R$drawable.outline_settings_dark_24, 1));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(2, com.mycompany.app.soulbrowser.R$string.advanced, com.mycompany.app.soulbrowser.R$drawable.outline_settings_suggest_dark_24, 0));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(3, com.mycompany.app.soulbrowser.R$string.site, com.mycompany.app.soulbrowser.R$drawable.outline_public_dark_24, 0));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(4, com.mycompany.app.soulbrowser.R$string.backup_title, com.mycompany.app.soulbrowser.R$drawable.outline_autorenew_dark_24, 2));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(5, 0));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(6, com.mycompany.app.soulbrowser.R$string.purchase, com.mycompany.app.soulbrowser.R$drawable.outline_credit_card_dark_24, 1));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(7, com.mycompany.app.soulbrowser.R$string.clean_mode, com.mycompany.app.soulbrowser.R$drawable.outline_verified_user_dark_24, 0));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(8, com.mycompany.app.soulbrowser.R$string.down_set, com.mycompany.app.soulbrowser.R$drawable.outline_download_dark_24, 0));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(9, com.mycompany.app.soulbrowser.R$string.media, com.mycompany.app.soulbrowser.R$drawable.baseline_play_arrow_dark_24, 0));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(10, com.mycompany.app.soulbrowser.R$string.mem_save, com.mycompany.app.soulbrowser.R$drawable.outline_energy_savings_leaf_dark_24, 2));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(11, 0));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(12, com.mycompany.app.soulbrowser.R$string.display_title, com.mycompany.app.soulbrowser.R$drawable.outline_format_color_fill_dark_24, 1));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(13, com.mycompany.app.soulbrowser.R$string.layout_title, com.mycompany.app.soulbrowser.R$drawable.outline_space_dashboard_dark_24, 0));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(14, com.mycompany.app.soulbrowser.R$string.list_menu, com.mycompany.app.soulbrowser.R$drawable.outline_dashboard_customize_dark_24, 0));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(15, com.mycompany.app.soulbrowser.R$string.tab_item, com.mycompany.app.soulbrowser.R$drawable.outline_filter_none_dark_24, 0));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(16, com.mycompany.app.soulbrowser.R$string.composition, com.mycompany.app.soulbrowser.R$drawable.outline_build_dark_24, 2));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(17, 0));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(18, com.mycompany.app.soulbrowser.R$string.web_content, com.mycompany.app.soulbrowser.R$drawable.outline_web_dark_24, 1));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(19, com.mycompany.app.soulbrowser.R$string.gesture, com.mycompany.app.soulbrowser.R$drawable.outline_gesture_dark_24, 0));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(20, com.mycompany.app.soulbrowser.R$string.translator, com.mycompany.app.soulbrowser.R$drawable.outline_translate_dark_24, 0));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(21, com.mycompany.app.soulbrowser.R$string.tts_mode, com.mycompany.app.soulbrowser.R$drawable.outline_text_to_speech_dark_24, 0));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(22, com.mycompany.app.soulbrowser.R$string.tv_cast, com.mycompany.app.soulbrowser.R$drawable.outline_cast_dark_24, 2));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(23, 0));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(24, com.mycompany.app.soulbrowser.R$string.security, com.mycompany.app.soulbrowser.R$drawable.outline_security_dark_24, 1));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(25, com.mycompany.app.soulbrowser.R$string.secret_mode, com.mycompany.app.soulbrowser.R$drawable.outline_secret_mode_dark_24, 0));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(26, com.mycompany.app.soulbrowser.R$string.password, com.mycompany.app.soulbrowser.R$drawable.outline_lock_dark_24, 0));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(27, com.mycompany.app.soulbrowser.R$string.clear_data, com.mycompany.app.soulbrowser.R$drawable.outline_delete_sweep_dark_24, 0));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(28, com.mycompany.app.soulbrowser.R$string.vpn, com.mycompany.app.soulbrowser.R$drawable.outline_vpn_key_dark_24, 2));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(29, 0));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(30, com.mycompany.app.soulbrowser.R$string.rate_app, com.mycompany.app.soulbrowser.R$drawable.outline_thumb_up_dark_24, 1));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(31, com.mycompany.app.soulbrowser.R$string.share_app, com.mycompany.app.soulbrowser.R$drawable.outline_favorite_dark_24, 0));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(32, com.mycompany.app.soulbrowser.R$string.feedback, com.mycompany.app.soulbrowser.R$drawable.outline_mail_dark_24, 0));
+            v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(33, com.mycompany.app.soulbrowser.R$string.info, com.mycompany.app.soulbrowser.R$drawable.outline_info_dark_24, 2));
+        }
+        v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(34, 0));
+        this.U1 = v0_1;
+        return v0_1;
+    }
+}

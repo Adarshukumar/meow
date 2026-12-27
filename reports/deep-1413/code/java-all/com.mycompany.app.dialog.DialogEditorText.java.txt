@@ -1,0 +1,113 @@
+package com.mycompany.app.dialog;
+public class DialogEditorText extends com.mycompany.app.view.MyDialogBottom {
+    public static final int[] e0;
+    public static final int[] f0;
+    public com.mycompany.app.main.MainActivity S;
+    public android.content.Context T;
+    public com.mycompany.app.dialog.DialogEditorText$EditorSetListener U;
+    public com.mycompany.app.view.MyKeypadDialog V;
+    public android.widget.FrameLayout W;
+    public android.widget.EditText X;
+    public com.mycompany.app.view.MyButtonCheck[] Y;
+    public com.mycompany.app.view.MyPaletteView Z;
+    public com.mycompany.app.view.MyLineText a0;
+    public String b0;
+    public int c0;
+    public float d0;
+
+    static DialogEditorText()
+    {
+        int v2 = com.mycompany.app.soulbrowser.R$id.text_color_02;
+        int v4 = com.mycompany.app.soulbrowser.R$id.text_color_04;
+        int v6 = com.mycompany.app.soulbrowser.R$id.text_color_06;
+        com.mycompany.app.dialog.DialogEditorText.e0 = new int[] {com.mycompany.app.soulbrowser.R$id.text_color_00, com.mycompany.app.soulbrowser.R$id.text_color_07});
+        int v8 = com.mycompany.app.soulbrowser.R$drawable.outline_done_white_24;
+        int v3 = v8;
+        v6 = v8;
+        com.mycompany.app.dialog.DialogEditorText.f0 = new int[] {com.mycompany.app.soulbrowser.R$drawable.outline_done_black_24, v8});
+        return;
+    }
+
+    public DialogEditorText(com.mycompany.app.main.MainActivity p2, String p3, int p4, com.mycompany.app.dialog.DialogEditorText$EditorSetListener p5)
+    {
+        super(p2);
+        super.x = 0;
+        super.S = p2;
+        super.T = super.getContext();
+        super.U = p5;
+        super.b0 = p3;
+        if (p4 != 0) {
+            super.c0 = p4;
+            super.d0 = -1082130432;
+        } else {
+            super.c0 = com.mycompany.app.pref.PrefRead.M;
+            super.d0 = com.mycompany.app.pref.PrefRead.N;
+        }
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_editor_text, new com.mycompany.app.dialog.DialogEditorText$1(super));
+        return;
+    }
+
+    public final void dismiss()
+    {
+        int v0_0 = 0;
+        this.c = 0;
+        if (this.T != null) {
+            int v1_1 = this.Y;
+            if (v1_1 != 0) {
+                int v1_2 = v1_1.length;
+                while (v0_0 < v1_2) {
+                    com.mycompany.app.view.MyButtonCheck[] v3_1 = this.Y[v0_0];
+                    if (v3_1 != null) {
+                        v3_1.h();
+                        this.Y[v0_0] = 0;
+                    }
+                    v0_0++;
+                }
+                this.Y = 0;
+            }
+            int v0_1 = this.V;
+            if (v0_1 != 0) {
+                v0_1.c();
+                this.V = 0;
+            }
+            int v0_2 = this.Z;
+            if (v0_2 != 0) {
+                v0_2.a();
+                this.Z = 0;
+            }
+            int v0_3 = this.a0;
+            if (v0_3 != 0) {
+                v0_3.q();
+                this.a0 = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.U = 0;
+            this.b0 = 0;
+            this.W = 0;
+            this.X = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void t()
+    {
+        int v0_0 = this.X;
+        if ((v0_0 != 0) && (this.Y != null)) {
+            v0_0.setTextColor(this.c0);
+            int v2 = 0;
+            while (v2 < com.mycompany.app.main.MainConst.k.length) {
+                if (this.c0 != com.mycompany.app.main.MainConst.k[v2]) {
+                    this.Y[v2].l(0, 1);
+                } else {
+                    this.Y[v2].l(1, 1);
+                }
+                v2++;
+            }
+        }
+        return;
+    }
+}

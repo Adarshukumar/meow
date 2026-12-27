@@ -1,0 +1,159 @@
+package com.mycompany.app.main;
+public class MainUriDoc {
+
+    public static String a(android.content.Context p6, android.net.Uri p7, com.mycompany.app.main.MainUri$NumItem p8)
+    {
+        if ((p6 != null) && ((p7 != null) && (p8 != null))) {
+            int v2_1;
+            if (p8.f <= 20) {
+                int v2_10 = new StringBuilder();
+                v2_10.append(p8.c);
+                v2_10.append(p8.e);
+                v2_10.append(p8.d);
+                v2_1 = android.provider.DocumentsContract.createDocument(p6.getContentResolver(), p7, "vnd.android.document/directory", v2_10.toString());
+                if (v2_1 != 0) {
+                    return v2_1.toString();
+                }
+            } else {
+                int v2_3 = new StringBuilder();
+                v2_3.append(p8.a);
+                v2_3.append("_");
+                v2_3.append(System.currentTimeMillis());
+                v2_3.append(p8.b);
+                v2_1 = android.provider.DocumentsContract.createDocument(p6.getContentResolver(), p7, "vnd.android.document/directory", v2_3.toString());
+            }
+            int v2_6 = p8.f;
+            if (v2_6 <= 20) {
+                p8.e = (p8.e + 1);
+                p8.f = (v2_6 + 1);
+                return com.mycompany.app.main.MainUriDoc.a(p6, p7, p8);
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public static String b(android.content.Context p3, String p4, String p5)
+    {
+        if ((p3 != null) && (!android.text.TextUtils.isEmpty(p4))) {
+            try {
+                int v4_1 = android.net.Uri.parse(p4);
+            } catch (int v4_2) {
+                Exception v0_1 = v4_2;
+                v4_1 = 0;
+                v0_1.printStackTrace();
+                return com.mycompany.app.main.MainUriDoc.a(p3, v4_1, com.mycompany.app.main.MainUri.g(p5));
+            }
+            if (v4_1 != 0) {
+                try {
+                    Exception v0_3 = android.provider.DocumentsContract.createDocument(p3.getContentResolver(), v4_1, "vnd.android.document/directory", p5);
+                } catch (Exception v0_1) {
+                }
+                if (v0_3 == null) {
+                    return com.mycompany.app.main.MainUriDoc.a(p3, v4_1, com.mycompany.app.main.MainUri.g(p5));
+                } else {
+                    return v0_3.toString();
+                }
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public static com.mycompany.app.main.MainUri$UriItem c(android.content.Context p8, android.net.Uri p9, String p10, String p11, com.mycompany.app.main.MainUri$NumItem p12)
+    {
+        if ((p8 != null) && ((p9 != null) && (p12 != null))) {
+            if (p12.f <= 20) {
+                int v3_9 = new StringBuilder();
+                v3_9.append(p12.c);
+                v3_9.append(p12.e);
+                v3_9.append(p12.d);
+                p9 = android.provider.DocumentsContract.createDocument(p8.getContentResolver(), p9, p11, v3_9.toString());
+                if (p9 != null) {
+                    return com.mycompany.app.main.MainUriDoc.d(p8, p9, p10, 1);
+                }
+            } else {
+                int v3_2 = new StringBuilder();
+                v3_2.append(p12.a);
+                v3_2.append("_");
+                v3_2.append(System.currentTimeMillis());
+                v3_2.append(p12.b);
+                p9 = android.provider.DocumentsContract.createDocument(p8.getContentResolver(), p9, p11, v3_2.toString());
+            }
+            int v3_5 = p12.f;
+            if (v3_5 <= 20) {
+                p12.e = (p12.e + 1);
+                p12.f = (v3_5 + 1);
+                return com.mycompany.app.main.MainUriDoc.c(p8, p9, p10, p11, p12);
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public static com.mycompany.app.main.MainUri$UriItem d(android.content.Context p4, android.net.Uri p5, String p6, boolean p7)
+    {
+        if ((p4 != 0) && (p5 != null)) {
+            com.mycompany.app.main.MainUri$UriItem v1_1 = new com.mycompany.app.main.MainUri$UriItem();
+            v1_1.b = p5;
+            v1_1.e = p5.toString();
+            if (!android.text.TextUtils.isEmpty(p6)) {
+                v1_1.c = p6;
+                v1_1.d = com.mycompany.app.main.MainUri.k(p4, p6);
+            }
+            String v5_1 = androidx.documentfile.provider.DocumentFile.b(p4, p5);
+            v1_1.f = v5_1.c();
+            if (p7 == 0) {
+                v1_1.g = v5_1.g();
+                String v5_2 = v5_1.h();
+                v1_1.h = v5_2;
+                if (v5_2 == 0) {
+                    v1_1.h = com.mycompany.app.main.MainUri.l(p4, v1_1.e);
+                }
+            } else {
+                v1_1.g = System.currentTimeMillis();
+            }
+            return v1_1;
+        }
+        return 0;
+    }
+
+    public static com.mycompany.app.main.MainUri$UriItem e(android.content.Context p5, android.net.Uri p6, com.mycompany.app.main.MainUri$NumItem p7)
+    {
+        if ((p5 != null) && ((p6 != null) && (p7 != null))) {
+            if (p7.f <= 20) {
+                int v2_10 = new StringBuilder();
+                v2_10.append(p7.c);
+                v2_10.append(p7.e);
+                v2_10.append(p7.d);
+                p6 = android.provider.DocumentsContract.renameDocument(p5.getContentResolver(), p6, v2_10.toString());
+                if (p6 != null) {
+                    return com.mycompany.app.main.MainUriDoc.d(p5, p6, 0, 0);
+                }
+            } else {
+                int v2_2 = new StringBuilder();
+                v2_2.append(p7.a);
+                v2_2.append("_");
+                v2_2.append(System.currentTimeMillis());
+                v2_2.append(p7.b);
+                p6 = android.provider.DocumentsContract.renameDocument(p5.getContentResolver(), p6, v2_2.toString());
+            }
+            int v2_5 = p7.f;
+            if (v2_5 <= 20) {
+                p7.e = (p7.e + 1);
+                p7.f = (v2_5 + 1);
+                return com.mycompany.app.main.MainUriDoc.e(p5, p6, p7);
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+}

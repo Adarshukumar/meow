@@ -1,0 +1,184 @@
+package com.mycompany.app.view;
+public class MySwitchView extends android.widget.FrameLayout {
+    public boolean c;
+    public final boolean j;
+    public boolean k;
+    public android.view.View l;
+    public android.view.View m;
+    public android.graphics.drawable.Drawable n;
+    public android.graphics.drawable.Drawable o;
+    public android.graphics.drawable.Drawable p;
+    public android.graphics.drawable.Drawable q;
+    public final int r;
+
+    public MySwitchView(android.content.Context p3, android.util.AttributeSet p4)
+    {
+        super(p3, p4);
+        super.j = com.mycompany.app.main.MainUtil.t5(p3);
+        super.c = 0;
+        super.r = (com.mycompany.app.main.MainApp.Z0 / 2);
+        android.view.View v4_2 = Math.round(com.mycompany.app.main.MainUtil.E(p3, 1099956224));
+        android.widget.FrameLayout$LayoutParams v0_1 = new android.widget.FrameLayout$LayoutParams((v4_2 * 2), v4_2);
+        v0_1.gravity = 17;
+        android.view.View v4_6 = new android.view.View(p3);
+        super.l = v4_6;
+        super.addView(v4_6, v0_1);
+        android.widget.FrameLayout$LayoutParams v0_3 = new android.widget.FrameLayout$LayoutParams((com.mycompany.app.main.MainApp.x1 * 3), (com.mycompany.app.main.MainApp.x1 * 3));
+        v0_3.gravity = 8388627;
+        android.view.View v4_11 = new android.view.View(p3);
+        super.m = v4_11;
+        super.addView(v4_11, v0_3);
+        super.c();
+        return;
+    }
+
+    private android.graphics.drawable.Drawable getThumbDrawable()
+    {
+        android.graphics.drawable.Drawable v0_1;
+        if (!this.c) {
+            v0_1 = this.q;
+        } else {
+            v0_1 = this.p;
+        }
+        return v0_1;
+    }
+
+    private android.graphics.drawable.Drawable getTrackDrawable()
+    {
+        android.graphics.drawable.Drawable v0_1;
+        if (!this.c) {
+            v0_1 = this.o;
+        } else {
+            v0_1 = this.n;
+        }
+        return v0_1;
+    }
+
+    private void setAppearance(boolean p9)
+    {
+        if (p9 == null) {
+            this.l.setBackground(this.getTrackDrawable());
+        } else {
+            android.graphics.drawable.TransitionDrawable v4_0 = this.l.getBackground();
+            if (v4_0 == null) {
+                this.l.setBackground(this.getTrackDrawable());
+            } else {
+                if ((v4_0 instanceof android.graphics.drawable.TransitionDrawable)) {
+                    v4_0 = ((android.graphics.drawable.TransitionDrawable) v4_0).getDrawable(1);
+                }
+                android.graphics.drawable.Drawable v6 = this.getTrackDrawable();
+                android.graphics.drawable.Drawable[] v7 = new android.graphics.drawable.Drawable[2];
+                v7[0] = v4_0;
+                v7[1] = v6;
+                android.graphics.drawable.Drawable v5_3 = new android.graphics.drawable.TransitionDrawable(v7);
+                v5_3.setCrossFadeEnabled(1);
+                this.l.setBackground(v5_3);
+                v5_3.startTransition(150);
+            }
+        }
+        if (p9 == null) {
+            this.m.setBackground(this.getThumbDrawable());
+        } else {
+            android.view.View v9_3 = this.m.getBackground();
+            if (v9_3 == null) {
+                this.m.setBackground(this.getThumbDrawable());
+            } else {
+                if ((v9_3 instanceof android.graphics.drawable.TransitionDrawable)) {
+                    v9_3 = ((android.graphics.drawable.TransitionDrawable) v9_3).getDrawable(1);
+                }
+                android.graphics.drawable.Drawable v5_4 = this.getThumbDrawable();
+                android.graphics.drawable.Drawable[] v1_1 = new android.graphics.drawable.Drawable[2];
+                v1_1[0] = v9_3;
+                v1_1[1] = v5_4;
+                android.graphics.drawable.TransitionDrawable v4_7 = new android.graphics.drawable.TransitionDrawable(v1_1);
+                v4_7.setCrossFadeEnabled(1);
+                this.m.setBackground(v4_7);
+                v4_7.startTransition(150);
+            }
+        }
+        return;
+    }
+
+    public final void a()
+    {
+        this.l = 0;
+        this.m = 0;
+        this.n = 0;
+        this.o = 0;
+        this.p = 0;
+        this.q = 0;
+        return;
+    }
+
+    public final void b(boolean p3, boolean p4)
+    {
+        if (this.m != null) {
+            if ((this.c != p3) || (this.k != this.j)) {
+                android.view.ViewPropertyAnimator v3_2;
+                this.c = p3;
+                this.k = this.j;
+                this.setAppearance(p4);
+                if (!this.j) {
+                    v3_2 = this.r;
+                } else {
+                    v3_2 = (- this.r);
+                }
+                this.m.animate().cancel();
+                float v0_4 = 0;
+                if (p4 == null) {
+                    if (this.c) {
+                        v0_4 = ((float) v3_2);
+                    }
+                    this.m.setTranslationX(v0_4);
+                } else {
+                    android.view.ViewPropertyAnimator vtmp2 = this.m.animate();
+                    if (this.c) {
+                        v0_4 = ((float) v3_2);
+                    }
+                    vtmp2.translationX(v0_4).setDuration(150).start();
+                }
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void c()
+    {
+        if (this.l != null) {
+            android.view.View v0_2 = this.getContext();
+            if (!com.mycompany.app.main.MainApp.B1) {
+                this.n = com.mycompany.app.main.MainUtil.R(v0_2, com.mycompany.app.soulbrowser.R$drawable.switc_track_on_bright);
+                this.o = com.mycompany.app.main.MainUtil.R(v0_2, com.mycompany.app.soulbrowser.R$drawable.switc_track_off_bright);
+                this.p = com.mycompany.app.main.MainUtil.R(v0_2, com.mycompany.app.soulbrowser.R$drawable.switc_thumb_on_bright);
+                this.q = com.mycompany.app.main.MainUtil.R(v0_2, com.mycompany.app.soulbrowser.R$drawable.switc_thumb_off_bright);
+            } else {
+                this.n = com.mycompany.app.main.MainUtil.R(v0_2, com.mycompany.app.soulbrowser.R$drawable.switc_track_on_dark);
+                this.o = com.mycompany.app.main.MainUtil.R(v0_2, com.mycompany.app.soulbrowser.R$drawable.switc_track_off_dark);
+                this.p = com.mycompany.app.main.MainUtil.R(v0_2, com.mycompany.app.soulbrowser.R$drawable.switc_thumb_on_dark);
+                this.q = com.mycompany.app.main.MainUtil.R(v0_2, com.mycompany.app.soulbrowser.R$drawable.switc_thumb_off_dark);
+            }
+            this.l.setBackground(this.getTrackDrawable());
+            this.m.setBackground(this.getThumbDrawable());
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public void setEnabled(boolean p1)
+    {
+        int v1_1;
+        super.setEnabled(p1);
+        if (p1 == 0) {
+            v1_1 = 1053609165;
+        } else {
+            v1_1 = 1065353216;
+        }
+        this.setAlpha(v1_1);
+        return;
+    }
+}

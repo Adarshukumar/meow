@@ -1,0 +1,42 @@
+package com.mycompany.app.torrent;
+public abstract class TorAlertDhtListener implements com.frostwire.jlibtorrent.AlertListener {
+
+    public final void a(com.frostwire.jlibtorrent.alerts.Alert p9)
+    {
+        if ((p9 instanceof com.frostwire.jlibtorrent.alerts.DhtStatsAlert)) {
+            com.frostwire.jlibtorrent.swig.dht_routing_bucket v0_1;
+            java.util.Iterator v9_4 = ((com.frostwire.jlibtorrent.swig.dht_stats_alert) ((com.frostwire.jlibtorrent.alerts.DhtStatsAlert) p9).a);
+            com.frostwire.jlibtorrent.swig.dht_routing_bucket v0_7 = com.frostwire.jlibtorrent.swig.libtorrent_jni.dht_stats_alert_routing_table_get(v9_4.A, v9_4);
+            if (v0_7 != 0) {
+                int v2_1 = new com.frostwire.jlibtorrent.swig.dht_routing_bucket_vector();
+                v2_1.b = 0;
+                v2_1.a = v0_7;
+                v0_1 = v2_1;
+            } else {
+                v0_1 = 0;
+            }
+            int v2_2 = ((int) com.frostwire.jlibtorrent.swig.libtorrent_jni.dht_routing_bucket_vector_size(v0_1.a, v0_1));
+            long v1_3 = new java.util.ArrayList(v2_2);
+            int v3 = 0;
+            while (v3 < v2_2) {
+                long v6_1 = com.frostwire.jlibtorrent.swig.libtorrent_jni.dht_routing_bucket_vector_get(v0_1.a, v0_1, v3);
+                com.frostwire.jlibtorrent.swig.dht_routing_bucket v5_1 = new com.frostwire.jlibtorrent.swig.dht_routing_bucket();
+                v5_1.b = 0;
+                v5_1.a = v6_1;
+                v1_3.add(new com.frostwire.jlibtorrent.DhtRoutingBucket(v5_1));
+                v3++;
+            }
+            java.util.Iterator v9_2 = v1_3.iterator();
+            while (v9_2.hasNext()) {
+                com.frostwire.jlibtorrent.swig.dht_routing_bucket v0_5 = ((com.frostwire.jlibtorrent.DhtRoutingBucket) v9_2.next()).a;
+                com.frostwire.jlibtorrent.swig.libtorrent_jni.dht_routing_bucket_num_nodes_get(v0_5.a, v0_5);
+            }
+        }
+        return;
+    }
+
+    public final int[] b()
+    {
+        return new int[] {com.frostwire.jlibtorrent.alerts.AlertType.x.c});
+    }
+}

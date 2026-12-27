@@ -1,0 +1,595 @@
+package com.mycompany.app.curl;
+public class CurlView extends android.opengl.GLSurfaceView implements com.mycompany.app.curl.CurlRenderer$RendererListener {
+    public final android.graphics.PointF A;
+    public final android.graphics.PointF B;
+    public boolean C;
+    public boolean D;
+    public float E;
+    public boolean c;
+    public com.mycompany.app.curl.CurlView$OnPageChangeListener j;
+    public boolean k;
+    public final com.mycompany.app.curl.CurlRenderer l;
+    public int m;
+    public int n;
+    public final android.graphics.RectF o;
+    public int p;
+    public int q;
+    public int r;
+    public final android.graphics.PointF s;
+    public final android.graphics.PointF t;
+    public final android.graphics.PointF u;
+    public final android.graphics.PointF v;
+    public long w;
+    public int x;
+    public float y;
+    public float z;
+
+    public CurlView(android.content.Context p9, android.util.AttributeSet p10)
+    {
+        super(p9, p10);
+        super.k = 0;
+        super.o = new android.graphics.RectF();
+        super.q = -1;
+        super.r = 0;
+        super.s = new android.graphics.PointF();
+        super.t = new android.graphics.PointF();
+        super.u = new android.graphics.PointF();
+        super.v = new android.graphics.PointF();
+        super.A = new android.graphics.PointF();
+        super.B = new android.graphics.PointF();
+        super.E = 1061997773;
+        if (!com.mycompany.app.main.MainUtil.t5(p9)) {
+            super.c = com.mycompany.app.pref.PrefImage.q;
+        } else {
+            super.c = (com.mycompany.app.pref.PrefImage.q ^ 1);
+        }
+        super.setEGLContextClientVersion(1);
+        super.setEGLConfigChooser(8, 8, 8, 8, 16, 0);
+        com.mycompany.app.curl.CurlRenderer v9_6 = new com.mycompany.app.curl.CurlRenderer(super.c, super);
+        super.l = v9_6;
+        super.setRenderer(v9_6);
+        super.setRenderMode(0);
+        return;
+    }
+
+    private void setTouchTranslate(android.graphics.PointF p4)
+    {
+        if ((this.m != 0) && (this.n != 0)) {
+            float v0_9 = this.o;
+            p4.x = (((v0_9.width() * p4.x) / ((float) this.m)) + v0_9.left);
+            float v0_3 = this.o;
+            p4.y = (((v0_3.height() * p4.y) / ((float) this.n)) + v0_3.top);
+        }
+        return;
+    }
+
+    public final void a()
+    {
+        this.f(this.getWidth(), this.getHeight());
+        return;
+    }
+
+    public final declared_synchronized void b()
+    {
+        try {
+            if (this.j != null) {
+                if (this.x != 0) {
+                    com.mycompany.app.curl.CurlView$OnPageChangeListener v0_13 = System.currentTimeMillis();
+                    if (v0_13 >= (this.w + 300)) {
+                        com.mycompany.app.curl.CurlView$OnPageChangeListener v0_3 = this.l.k;
+                        if (v0_3 != null) {
+                            if (v0_3.size() >= 3) {
+                                int v2_1 = 0;
+                                while (v2_1 < 3) {
+                                    com.mycompany.app.curl.CurlMesh v5_2 = ((com.mycompany.app.curl.CurlMesh) v0_3.get(v2_1));
+                                    if (v5_2 != null) {
+                                        v5_2.e();
+                                    }
+                                    v2_1++;
+                                }
+                            } else {
+                            }
+                        }
+                        com.mycompany.app.curl.CurlView$OnPageChangeListener v0_5 = this.r;
+                        int v2_2 = 2;
+                        if ((v0_5 != 2) || (this.x != 1)) {
+                            if ((v0_5 != 1) || (this.x != 2)) {
+                                v2_2 = 0;
+                            } else {
+                                this.l.e(this.o);
+                                this.q = (this.q - 1);
+                            }
+                        } else {
+                            this.l.d(this.o);
+                            this.q = (this.q + 1);
+                            v2_2 = 1;
+                        }
+                        this.r = 0;
+                        this.x = 0;
+                        com.mycompany.app.curl.CurlView$OnPageChangeListener v0_14 = this.l;
+                        v0_14.m = 0;
+                        if (v2_2 == 0) {
+                            this.j.b(0, this.q, 0);
+                        } else {
+                            this.j.b(v0_14.b(1), this.q, this.r);
+                        }
+                        return;
+                    } else {
+                        this.B.set(this.u);
+                        com.mycompany.app.curl.CurlView$OnPageChangeListener v0_20 = (1065353216 - (((float) (v0_13 - this.w)) / 1133903872));
+                        com.mycompany.app.curl.CurlView$OnPageChangeListener v1_4 = (1065353216 - ((1077936128 - (v0_20 * 1073741824)) * ((v0_20 * v0_20) * v0_20)));
+                        com.mycompany.app.curl.CurlView$OnPageChangeListener v0_22 = this.B;
+                        int v3_10 = this.v;
+                        android.graphics.PointF v6 = this.u;
+                        v0_22.x = android.support.v4.media.a.a(v3_10.x, v6.x, v1_4, v0_22.x);
+                        v0_22.y = android.support.v4.media.a.a(v3_10.y, v6.y, v1_4, v0_22.y);
+                        this.h(1);
+                        return;
+                    }
+                } else {
+                    return;
+                }
+            } else {
+                return;
+            }
+        } catch (com.mycompany.app.curl.CurlView$OnPageChangeListener v0_1) {
+            throw v0_1;
+        }
+    }
+
+    public final void c()
+    {
+        this.post(new com.mycompany.app.curl.CurlView$1(this));
+        return;
+    }
+
+    public final void d()
+    {
+        int v0 = this.r;
+        if (v0 != 0) {
+            com.mycompany.app.curl.CurlView$OnPageChangeListener v1 = this.j;
+            if (v1 != null) {
+                v1.f(v0);
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final boolean dispatchTouchEvent(android.view.MotionEvent p7)
+    {
+        int v1_0 = 0;
+        if (this.j != null) {
+            if (this.x == 0) {
+                if (this.k) {
+                    this.E = p7.getPressure();
+                }
+                float v0_5 = p7.getActionMasked();
+                if (v0_5 == 0) {
+                    this.D = 0;
+                    this.y = p7.getX();
+                    this.z = p7.getY();
+                    if (this.y < ((float) (this.m / 2))) {
+                        v1_0 = 1;
+                    }
+                    this.C = v1_0;
+                    this.A.set(p7.getX(), p7.getY());
+                    this.setTouchTranslate(this.A);
+                    android.graphics.PointF v7_16 = this.A;
+                    float v0_28 = v7_16.y;
+                    int v1_8 = this.o;
+                    float v2_2 = v1_8.top;
+                    if (v0_28 <= v2_2) {
+                        int v1_9 = v1_8.bottom;
+                        if (v0_28 < v1_9) {
+                            v7_16.y = v1_9;
+                        }
+                    } else {
+                        v7_16.y = v2_2;
+                    }
+                } else {
+                    if (v0_5 != 1) {
+                        if (v0_5 == 2) {
+                            if (!this.D) {
+                                this.B.set(p7.getX(), p7.getY());
+                                this.setTouchTranslate(this.B);
+                                if (this.r == 0) {
+                                    if (!this.j.c()) {
+                                        if (!this.j.e()) {
+                                            if (com.mycompany.app.main.MainUtil.F0(this.y, p7.getX(), this.z, p7.getY()) < ((float) com.mycompany.app.main.MainApp.k1)) {
+                                                return 1;
+                                            }
+                                        } else {
+                                            if (Math.abs((this.z - p7.getY())) <= ((float) com.mycompany.app.main.MainApp.k1)) {
+                                                if (Math.abs((this.y - p7.getX())) < ((float) com.mycompany.app.main.MainApp.k1)) {
+                                                    return 1;
+                                                }
+                                            } else {
+                                                this.D = 1;
+                                                return 1;
+                                            }
+                                        }
+                                        if ((!this.C) || ((this.q <= 0) || (p7.getX() <= this.y))) {
+                                            if ((this.C) || ((this.q >= this.p) || (p7.getX() >= this.y))) {
+                                                return 1;
+                                            } else {
+                                                this.A.x = this.o.right;
+                                                this.e(2);
+                                                return 1;
+                                            }
+                                        } else {
+                                            this.A.x = this.o.left;
+                                            this.e(1);
+                                            return 1;
+                                        }
+                                    } else {
+                                        this.D = 1;
+                                        return 1;
+                                    }
+                                } else {
+                                    this.h(1);
+                                    return 1;
+                                }
+                            }
+                        } else {
+                            if (v0_5 != 3) {
+                                return 1;
+                            }
+                        }
+                    }
+                    if ((!this.D) && (this.r != 0)) {
+                        this.B.set(p7.getX(), p7.getY());
+                        this.setTouchTranslate(this.B);
+                        this.u.set(this.B);
+                        this.v.set(this.A);
+                        this.w = System.currentTimeMillis();
+                        float v0_20 = this.o;
+                        int v1_6 = v0_20.left;
+                        float v0_21 = v0_20.right;
+                        if (this.B.x <= ((v1_6 + v0_21) / 1073741824)) {
+                            this.v.x = v1_6;
+                            this.x = 1;
+                        } else {
+                            this.v.x = v0_21;
+                            this.x = 2;
+                        }
+                        this.requestRender();
+                    }
+                }
+                return 1;
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final void e(int p3)
+    {
+        if (this.j != null) {
+            this.r = p3;
+            this.l.m = p3;
+            this.h(0);
+            this.j.g(this.l.b(1), this.r);
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void f(int p4, int p5)
+    {
+        if ((p4 != null) && (p5 != 0)) {
+            if ((p4 != this.m) || (p5 != this.n)) {
+                int v0_5 = (((float) p4) / ((float) p5));
+                android.graphics.RectF v1_0 = new android.graphics.RectF();
+                v1_0.left = (- v0_5);
+                v1_0.right = v0_5;
+                v1_0.top = 1065353216;
+                v1_0.bottom = -1082130432;
+                this.m = p4;
+                this.n = p5;
+                this.o.set(v1_0);
+                this.g();
+            } else {
+                return;
+            }
+        }
+        return;
+    }
+
+    public final void g()
+    {
+        if (this.j != null) {
+            int v0_1 = 0;
+            this.r = 0;
+            this.x = 0;
+            com.mycompany.app.curl.CurlView$OnPageChangeListener v1_3 = this.l;
+            v1_3.m = 0;
+            if (this.q != -1) {
+                com.mycompany.app.curl.CurlView$OnPageChangeListener v1_0 = v1_3.k;
+                if ((v1_0 != null) && (v1_0.size() >= 3)) {
+                    while (v0_1 < 3) {
+                        com.mycompany.app.curl.CurlRenderer.c(((com.mycompany.app.curl.CurlMesh) v1_0.get(v0_1)), this.o);
+                        v0_1++;
+                    }
+                }
+                this.j.d(this.l.b(1), this.q, this.r);
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public int getCurrentItem()
+    {
+        return this.q;
+    }
+
+    public com.mycompany.app.curl.CurlMesh getPageCenter()
+    {
+        return this.l.b(1);
+    }
+
+    public com.mycompany.app.curl.CurlMesh getPageLeft()
+    {
+        return this.l.b(0);
+    }
+
+    public java.util.List getPageList()
+    {
+        int v0_1 = this.l.k;
+        if ((v0_1 == 0) || (v0_1.size() < 3)) {
+            v0_1 = 0;
+        }
+        return v0_1;
+    }
+
+    public com.mycompany.app.curl.CurlMesh getPageRight()
+    {
+        return this.l.b(2);
+    }
+
+    public final void h(boolean p17)
+    {
+        com.mycompany.app.curl.CurlMesh v1_2;
+        if (!this.c) {
+            if (this.r != 1) {
+                v1_2 = this.l.b(1);
+            } else {
+                v1_2 = this.l.b(0);
+            }
+        } else {
+            if (this.r != 2) {
+                v1_2 = this.l.b(1);
+            } else {
+                v1_2 = this.l.b(2);
+            }
+        }
+        if (v1_2 != null) {
+            this.t.set(this.B);
+            double v4_1 = (((double) (this.o.width() / 1077936128)) * ((double) Math.max((1065353216 - this.E), 0)));
+            if (!this.c) {
+                if (this.r != 2) {
+                    float v2_65 = Math.max(Math.min(((double) (this.t.x - this.o.left)), v4_1), 0);
+                    double v4_13 = this.t;
+                    float v5_11 = v4_13.x;
+                    v4_13.x = ((float) (((double) v5_11) - Math.min(((double) (this.o.right - v5_11)), v2_65)));
+                    double v4_14 = this.s;
+                    float v5_15 = this.t;
+                    float v8_32 = this.A;
+                    v4_14.x = (v5_15.x + v8_32.x);
+                    v4_14.y = (v5_15.y - v8_32.y);
+                    v4_1 = v2_65;
+                } else {
+                    float v2_66 = this.s;
+                    float v3_36 = this.t;
+                    float v8_33 = this.A;
+                    float v6_41 = (v3_36.x - v8_33.x);
+                    v2_66.x = v6_41;
+                    float v3_38 = (v3_36.y - v8_33.y);
+                    v2_66.y = v3_38;
+                    float v2_69 = ((float) Math.sqrt(((double) ((v3_38 * v3_38) + (v6_41 * v6_41)))));
+                    float v13_0 = (v4_1 * 4614256656552045848);
+                    float v11_0 = ((double) v2_69);
+                    float v3_1 = (this.o.width() * 1073741824);
+                    if (v11_0 > (((double) v3_1) - v13_0)) {
+                        v13_0 = ((double) Math.max((v3_1 - v2_69), 0));
+                        v4_1 = (v13_0 / 4614256656552045848);
+                    }
+                    if (v11_0 < v13_0) {
+                        float v2_7 = (Math.sin((Math.sqrt((v11_0 / v13_0)) * 4614256656552045848)) * v4_1);
+                        float v6_1 = this.t;
+                        android.graphics.PointF v10_0 = this.s;
+                        v6_1.x = ((float) (((((double) v10_0.x) * v2_7) / v11_0) + ((double) v6_1.x)));
+                        v6_1.y = ((float) (((((double) v10_0.y) * v2_7) / v11_0) + ((double) v6_1.y)));
+                    } else {
+                        float v2_10 = ((v11_0 - v13_0) / 4611686018427387904);
+                        v4_1 = Math.max(Math.min(((double) (this.t.x - this.o.left)), v4_1), 0);
+                        float v6_4 = this.t;
+                        v6_4.y = ((float) (((double) v6_4.y) - ((((double) this.s.y) * v2_10) / v11_0)));
+                    }
+                }
+                float v2_12 = this.t;
+                float v3_3 = v2_12.x;
+                float v6_5 = this.o;
+                if (v3_3 < v6_5.right) {
+                    float v6_6 = v6_5.left;
+                    if (v3_3 < v6_6) {
+                        v2_12.x = v6_6;
+                    }
+                    if (Float.compare(this.s.y, 0) != 0) {
+                        float v2_16 = this.t;
+                        float v6_7 = this.o;
+                        float v8_20 = v6_7.left;
+                        float v9_0 = v2_16.y;
+                        android.graphics.PointF v10_4 = this.s;
+                        float v11_2 = v10_4.y;
+                        float v3_9 = ((((v2_16.x - v8_20) * v10_4.x) / v11_2) + v9_0);
+                        if (v11_2 < 0) {
+                            float v12_1 = v6_7.top;
+                            if (v3_9 < v12_1) {
+                                v10_4.x = (v9_0 - v12_1);
+                                v10_4.y = (v8_20 - v2_16.x);
+                                float v2_52 = this.s;
+                                float v2_57 = Math.sqrt(((double) ((v2_52.y * v2_52.y) + (v2_52.x * v2_52.x))));
+                                if (Double.compare(v2_57, 0) == 0) {
+                                    v1_2.e();
+                                } else {
+                                    float v6_33 = this.s;
+                                    v6_33.x = ((float) (((double) v6_33.x) / v2_57));
+                                    v6_33.y = ((float) (((double) v6_33.y) / v2_57));
+                                    v1_2.b(this.t, v6_33, v4_1);
+                                }
+                                if (p17) {
+                                    this.requestRender();
+                                }
+                                return;
+                            }
+                        }
+                        if (v11_2 > 0) {
+                            float v6_8 = v6_7.bottom;
+                            if (v3_9 > v6_8) {
+                                v10_4.x = (v6_8 - v9_0);
+                                v10_4.y = (v2_16.x - v8_20);
+                            }
+                        }
+                    }
+                } else {
+                    v1_2.e();
+                    if (p17) {
+                        this.requestRender();
+                    }
+                    return;
+                }
+            } else {
+                if (this.r != 1) {
+                    float v2_27 = Math.max(Math.min(((double) (this.o.right - this.t.x)), v4_1), 0);
+                    double v4_5 = this.t;
+                    float v5_0 = v4_5.x;
+                    v4_5.x = ((float) (Math.min(((double) (v5_0 - this.o.left)), v2_27) + ((double) v5_0)));
+                    double v4_6 = this.s;
+                    float v5_7 = this.t;
+                    float v8_23 = this.A;
+                    v4_6.x = (v5_7.x + v8_23.x);
+                    v4_6.y = (v5_7.y - v8_23.y);
+                    v4_1 = v2_27;
+                } else {
+                    float v2_28 = this.s;
+                    float v3_13 = this.t;
+                    android.graphics.PointF v15 = this.A;
+                    float v6_16 = (v3_13.x - v15.x);
+                    v2_28.x = v6_16;
+                    float v3_15 = (v3_13.y - v15.y);
+                    v2_28.y = v3_15;
+                    float v2_31 = ((float) Math.sqrt(((double) ((v3_15 * v3_15) + (v6_16 * v6_16)))));
+                    float v11_5 = (v4_1 * 4614256656552045848);
+                    float v8_24 = ((double) v2_31);
+                    float v3_20 = (this.o.width() * 1073741824);
+                    if (v8_24 > (((double) v3_20) - v11_5)) {
+                        v11_5 = ((double) Math.max((v3_20 - v2_31), 0));
+                        v4_1 = (v11_5 / 4614256656552045848);
+                    }
+                    if (v8_24 < v11_5) {
+                        float v2_39 = (Math.sin((Math.sqrt((v8_24 / v11_5)) * 4614256656552045848)) * v4_1);
+                        float v6_19 = this.t;
+                        float v12_2 = this.s;
+                        v6_19.x = ((float) (((((double) v12_2.x) * v2_39) / v8_24) + ((double) v6_19.x)));
+                        v6_19.y = ((float) (((((double) v12_2.y) * v2_39) / v8_24) + ((double) v6_19.y)));
+                    } else {
+                        float v2_42 = ((v8_24 - v11_5) / 4611686018427387904);
+                        v4_1 = Math.max(Math.min(((double) (this.t.x - this.o.left)), v4_1), 0);
+                        float v6_23 = this.t;
+                        v6_23.y = ((float) (((double) v6_23.y) - ((((double) this.s.y) * v2_42) / v8_24)));
+                    }
+                }
+                float v2_44 = this.t;
+                float v3_23 = v2_44.x;
+                float v6_25 = this.o;
+                if (v3_23 > v6_25.left) {
+                    float v6_26 = v6_25.right;
+                    if (v3_23 > v6_26) {
+                        v2_44.x = v6_26;
+                    }
+                    if (Float.compare(this.s.y, 0) != 0) {
+                        float v2_48 = this.t;
+                        float v6_27 = this.o;
+                        float v8_27 = v6_27.right;
+                        float v9_3 = v2_48.y;
+                        android.graphics.PointF v10_20 = this.s;
+                        float v11_7 = v10_20.y;
+                        float v3_29 = ((((v2_48.x - v8_27) * v10_20.x) / v11_7) + v9_3);
+                        if (v11_7 < 0) {
+                            float v12_14 = v6_27.top;
+                            if (v3_29 < v12_14) {
+                                v10_20.x = (v12_14 - v9_3);
+                                v10_20.y = (v2_48.x - v8_27);
+                            }
+                        }
+                        if (v11_7 > 0) {
+                            float v6_29 = v6_27.bottom;
+                            if (v3_29 > v6_29) {
+                                v10_20.x = (v9_3 - v6_29);
+                                v10_20.y = (v8_27 - v2_48.x);
+                            }
+                        }
+                    }
+                } else {
+                    v1_2.e();
+                    if (p17) {
+                        this.requestRender();
+                    }
+                    return;
+                }
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void onSizeChanged(int p1, int p2, int p3, int p4)
+    {
+        super.onSizeChanged(p1, p2, p3, p4);
+        this.f(p1, p2);
+        com.mycompany.app.curl.CurlView$OnPageChangeListener v3_1 = this.j;
+        if (v3_1 != null) {
+            v3_1.a(p1, p2);
+        }
+        return;
+    }
+
+    public void setEnableTouchPressure(boolean p1)
+    {
+        this.k = p1;
+        if (p1 == 0) {
+            this.E = 1061997773;
+        }
+        return;
+    }
+
+    public void setPrepared(boolean p2)
+    {
+        com.mycompany.app.curl.CurlRenderer v0 = this.l;
+        if (v0 != null) {
+            v0.n = p2;
+        }
+        return;
+    }
+
+    public void setReverse(boolean p2)
+    {
+        this.c = p2;
+        com.mycompany.app.curl.CurlRenderer v0 = this.l;
+        if (v0 != null) {
+            v0.c = p2;
+        }
+        return;
+    }
+}

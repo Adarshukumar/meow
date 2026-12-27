@@ -1,0 +1,382 @@
+package com.mycompany.app.setting;
+public class SettingDisplay extends com.mycompany.app.setting.SettingActivity {
+    public static final int[] T1;
+    public static final int[] U1;
+    public static final int[] V1;
+    public static final int[] W1;
+    public static final int[] X1;
+    public android.widget.PopupMenu D1;
+    public android.widget.PopupMenu E1;
+    public android.widget.PopupMenu F1;
+    public android.widget.PopupMenu G1;
+    public android.widget.PopupMenu H1;
+    public com.mycompany.app.view.MyDialogBottom I1;
+    public com.mycompany.app.dialog.DialogSetHead J1;
+    public com.mycompany.app.dialog.DialogEditIcon K1;
+    public com.mycompany.app.dialog.DialogSeekBright L1;
+    public boolean M1;
+    public boolean N1;
+    public int O1;
+    public boolean P1;
+    public int Q1;
+    public int R1;
+    public int S1;
+
+    static SettingDisplay()
+    {
+        com.mycompany.app.setting.SettingDisplay.T1 = new int[] {0, 1});
+        com.mycompany.app.setting.SettingDisplay.U1 = new int[] {com.mycompany.app.soulbrowser.R$string.theme_light, com.mycompany.app.soulbrowser.R$string.theme_dark});
+        com.mycompany.app.setting.SettingDisplay.V1 = new int[] {1, 2, 0});
+        com.mycompany.app.setting.SettingDisplay.W1 = new int[] {com.mycompany.app.soulbrowser.R$string.not_used, com.mycompany.app.soulbrowser.R$string.site_theme, com.mycompany.app.soulbrowser.R$string.user_defined});
+        com.mycompany.app.setting.SettingDisplay.X1 = new int[] {com.mycompany.app.soulbrowser.R$string.system_name, com.mycompany.app.soulbrowser.R$string.view_port, com.mycompany.app.soulbrowser.R$string.view_land});
+        return;
+    }
+
+    public SettingDisplay()
+    {
+        return;
+    }
+
+    public static void D0(com.mycompany.app.setting.SettingDisplay p4)
+    {
+        if (p4.t1 != null) {
+            String v0_1;
+            int v1_1;
+            if (!com.mycompany.app.pref.PrefPdf.k) {
+                v0_1 = p4.getString(com.mycompany.app.soulbrowser.R$string.system_name);
+                v1_1 = com.mycompany.app.soulbrowser.R$string.screen_info_system;
+            } else {
+                v0_1 = android.support.v4.media.a.o(new StringBuilder(), com.mycompany.app.pref.PrefPdf.l, "%");
+                v1_1 = 0;
+            }
+            p4.t1.D(9, v0_1);
+            p4.t1.z(9, v1_1);
+        }
+        return;
+    }
+
+    public static boolean E0(android.content.Context p9)
+    {
+        if (p9 != null) {
+            int v4_0;
+            int v1_1 = com.mycompany.app.main.MainConst.m[7];
+            float v3_1 = com.mycompany.app.main.MainConst.l[7];
+            int v6 = 1;
+            if (!com.mycompany.app.pref.PrefWeb.F) {
+                v4_0 = 0;
+            } else {
+                com.mycompany.app.pref.PrefWeb.F = 0;
+                com.mycompany.app.pref.PrefSet.j(p9, 14, "mThemeSys");
+                v4_0 = 1;
+            }
+            if (com.mycompany.app.pref.PrefWeb.G != 0) {
+                com.mycompany.app.pref.PrefWeb.G = 0;
+                com.mycompany.app.main.MainApp.B1 = 0;
+                com.mycompany.app.pref.PrefSet.j(p9, 14, "mThemeUi");
+                v4_0 = 1;
+            }
+            if (com.mycompany.app.pref.PrefWeb.H != 0) {
+                com.mycompany.app.pref.PrefWeb.H = 0;
+                com.mycompany.app.main.MainApp.C1 = 0;
+                com.mycompany.app.pref.PrefSet.j(p9, 14, "mThemeWeb");
+                v4_0 = 1;
+            }
+            if (com.mycompany.app.pref.PrefWeb.I != 1) {
+                com.mycompany.app.pref.PrefWeb.I = 1;
+                com.mycompany.app.pref.PrefSet.j(p9, 14, "mThemeHead");
+                v4_0 = 1;
+            }
+            if (com.mycompany.app.pref.PrefWeb.J != 16) {
+                com.mycompany.app.pref.PrefWeb.J = 16;
+                com.mycompany.app.main.MainUtil.G6();
+                com.mycompany.app.pref.PrefSet.j(p9, 14, "mHeadIndex");
+                v4_0 = 1;
+            }
+            if (!com.mycompany.app.pref.PrefWeb.N) {
+                com.mycompany.app.pref.PrefWeb.N = 1;
+                com.mycompany.app.pref.PrefSet.j(p9, 14, "mDarkHome");
+                v4_0 = 1;
+            }
+            if ((com.mycompany.app.pref.PrefPdf.k) || (com.mycompany.app.pref.PrefPdf.l != 90)) {
+                com.mycompany.app.pref.PrefPdf.k = 0;
+                com.mycompany.app.pref.PrefPdf.l = 90;
+                int v4_7 = com.mycompany.app.pref.PrefPdf.q(p9, 0);
+                v4_7.p("mUserBright");
+                v4_7.p("mBright");
+                v4_7.b();
+                v4_0 = 1;
+            }
+            if (com.mycompany.app.pref.PrefPdf.j != 0) {
+                com.mycompany.app.pref.PrefPdf.j = 0;
+                com.mycompany.app.pref.PrefSet.j(p9, 7, "mScreenOff");
+                v4_0 = 1;
+            }
+            if (com.mycompany.app.pref.PrefMain.i != 0) {
+                com.mycompany.app.pref.PrefMain.i = 0;
+                com.mycompany.app.pref.PrefSet.j(p9, 5, "mAppRotate");
+                v4_0 = 1;
+            }
+            if (com.mycompany.app.pref.PrefEditor.w != 0) {
+                com.mycompany.app.pref.PrefEditor.w = 0;
+                com.mycompany.app.pref.PrefSet.j(p9, 1, "mScrFilUse");
+                v4_0 = 1;
+            }
+            if ((com.mycompany.app.pref.PrefEditor.x == 60) && ((com.mycompany.app.pref.PrefEditor.y == v1_1) && (Float.compare(com.mycompany.app.pref.PrefEditor.z, v3_1) == 0))) {
+                v6 = v4_0;
+            } else {
+                com.mycompany.app.pref.PrefEditor.x = 60;
+                com.mycompany.app.pref.PrefEditor.y = v1_1;
+                com.mycompany.app.pref.PrefEditor.z = v3_1;
+                com.mycompany.app.pref.PrefEditor.A = com.mycompany.app.main.MainUtil.j1(v1_1, 60);
+                com.mycompany.app.pref.PrefEditor v9_1 = com.mycompany.app.pref.PrefEditor.r(p9);
+                v9_1.p("mScrFilAlpha");
+                v9_1.p("mScrFilColor");
+                v9_1.p("mScrFilPos");
+                v9_1.b();
+            }
+            return v6;
+        } else {
+            return 0;
+        }
+    }
+
+    public final void F0()
+    {
+        int v0_0 = this.I1;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.I1 = 0;
+        }
+        return;
+    }
+
+    public final void G0()
+    {
+        int v0_0 = this.J1;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.J1 = 0;
+        }
+        return;
+    }
+
+    public final boolean H0()
+    {
+        if (this.I1 == null) {
+            if (this.J1 == null) {
+                if (this.K1 == null) {
+                    if (this.L1 == null) {
+                        return 0;
+                    } else {
+                        return 1;
+                    }
+                } else {
+                    return 1;
+                }
+            } else {
+                return 1;
+            }
+        } else {
+            return 1;
+        }
+    }
+
+    public final void I0(com.mycompany.app.setting.SettingListAdapter$ViewHolder p7, int p8)
+    {
+        com.mycompany.app.setting.SettingDisplay$5 v0_0 = this.D1;
+        if (v0_0 == null) {
+            if (v0_0 != null) {
+                v0_0.dismiss();
+                this.D1 = 0;
+            }
+            if (p7 != null) {
+                com.mycompany.app.view.MyStatusRelative v7_6 = p7.C;
+                if (v7_6 != null) {
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        this.D1 = new android.widget.PopupMenu(this, v7_6);
+                    } else {
+                        this.D1 = new android.widget.PopupMenu(new android.view.ContextThemeWrapper(this, com.mycompany.app.soulbrowser.R$style.MenuThemeDark), v7_6);
+                    }
+                    int v1_2;
+                    com.mycompany.app.view.MyStatusRelative v7_2 = this.D1.getMenu();
+                    if (p8 != 1) {
+                        v1_2 = com.mycompany.app.pref.PrefWeb.H;
+                    } else {
+                        v1_2 = com.mycompany.app.pref.PrefWeb.G;
+                    }
+                    int v3 = 0;
+                    while (v3 < 2) {
+                        int v4_3;
+                        int v4_2 = com.mycompany.app.setting.SettingDisplay.T1[v3];
+                        android.view.MenuItem v5_3 = v7_2.add(0, v3, 0, com.mycompany.app.setting.SettingDisplay.U1[v4_2]).setCheckable(1);
+                        if (v1_2 != v4_2) {
+                            v4_3 = 0;
+                        } else {
+                            v4_3 = 1;
+                        }
+                        v5_3.setChecked(v4_3);
+                        v3++;
+                    }
+                    this.D1.setOnMenuItemClickListener(new com.mycompany.app.setting.SettingDisplay$5(this, v1_2, p8));
+                    this.D1.setOnDismissListener(new com.mycompany.app.setting.SettingDisplay$6(this));
+                    com.mycompany.app.view.MyStatusRelative v7_5 = this.l1;
+                    if (v7_5 != null) {
+                        v7_5.post(new com.mycompany.app.setting.SettingDisplay$7(this));
+                    } else {
+                        return;
+                    }
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onConfigurationChanged(android.content.res.Configuration p2)
+    {
+        super.onConfigurationChanged(p2);
+        com.mycompany.app.dialog.DialogEditIcon v2_1 = this.K1;
+        if (v2_1 != null) {
+            v2_1.v(this.Z());
+        }
+        return;
+    }
+
+    public final void onCreate(android.os.Bundle p5)
+    {
+        super.onCreate(p5);
+        if (com.mycompany.app.pref.PrefWeb.G == 2) {
+            com.mycompany.app.pref.PrefWeb.G = 0;
+        }
+        if (com.mycompany.app.pref.PrefWeb.H == 2) {
+            com.mycompany.app.pref.PrefWeb.H = 0;
+        }
+        this.A0(com.mycompany.app.soulbrowser.R$layout.setting_list, com.mycompany.app.soulbrowser.R$string.display_title);
+        this.u1 = com.mycompany.app.main.MainApp.x1;
+        com.mycompany.app.main.MainUtil.G6();
+        this.z0(0, new com.mycompany.app.setting.SettingDisplay$1(this));
+        if (com.mycompany.app.main.MainApp.D1 == 1) {
+            this.y0(0, new com.mycompany.app.setting.SettingDisplay$2(this));
+        }
+        com.mycompany.app.setting.SettingListAdapter v5_9 = new com.mycompany.app.setting.SettingListAdapter(((java.util.ArrayList) this.s0()), 0, this.s1, new com.mycompany.app.setting.SettingDisplay$3(this));
+        this.t1 = v5_9;
+        this.r1.setAdapter(v5_9);
+        this.B0();
+        return;
+    }
+
+    public final void onPause()
+    {
+        super.onPause();
+        if (this.isFinishing()) {
+            this.F0();
+            this.G0();
+            android.widget.PopupMenu v0_7 = this.K1;
+            if (v0_7 != null) {
+                v0_7.dismiss();
+                this.K1 = 0;
+            }
+            android.widget.PopupMenu v0_0 = this.L1;
+            if (v0_0 != null) {
+                v0_0.dismiss();
+                this.L1 = 0;
+            }
+            android.widget.PopupMenu v0_1 = this.D1;
+            if (v0_1 != null) {
+                v0_1.dismiss();
+                this.D1 = 0;
+            }
+            android.widget.PopupMenu v0_2 = this.E1;
+            if (v0_2 != null) {
+                v0_2.dismiss();
+                this.E1 = 0;
+            }
+            android.widget.PopupMenu v0_4 = this.F1;
+            if (v0_4 != null) {
+                v0_4.dismiss();
+                this.F1 = 0;
+            }
+            android.widget.PopupMenu v0_5 = this.G1;
+            if (v0_5 != null) {
+                v0_5.dismiss();
+                this.G1 = 0;
+            }
+            android.widget.PopupMenu v0_6 = this.H1;
+            if (v0_6 != null) {
+                v0_6.dismiss();
+                this.H1 = 0;
+            }
+        }
+        return;
+    }
+
+    public final java.util.List s0()
+    {
+        int v15_0;
+        int v8_0 = com.mycompany.app.pref.PrefWeb.F;
+        int v9_2 = com.mycompany.app.setting.SettingDisplay.U1;
+        int v5_2 = this.getString(v9_2[com.mycompany.app.pref.PrefWeb.G]);
+        if (com.mycompany.app.pref.PrefWeb.I != 1) {
+            v15_0 = 0;
+        } else {
+            v15_0 = com.mycompany.app.soulbrowser.R$string.site_theme_info;
+        }
+        int v20;
+        if (com.mycompany.app.pref.PrefMain.i != 0) {
+            v20 = 0;
+        } else {
+            v20 = com.mycompany.app.soulbrowser.R$string.screen_info_system;
+        }
+        String v24;
+        int v25;
+        if (!com.mycompany.app.pref.PrefPdf.k) {
+            v24 = this.getString(com.mycompany.app.soulbrowser.R$string.system_name);
+            v25 = com.mycompany.app.soulbrowser.R$string.screen_info_system;
+        } else {
+            v24 = android.support.v4.media.a.o(new StringBuilder(), com.mycompany.app.pref.PrefPdf.l, "%");
+            v25 = 0;
+        }
+        int v29 = com.mycompany.app.main.MainUtil.j1(com.mycompany.app.pref.PrefEditor.y, com.mycompany.app.pref.PrefEditor.x);
+        int v14_1 = new java.util.ArrayList();
+        v14_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(0, 1));
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v11_0 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v11_0(1, 1, "UI", v5_2, 0, v8_0);
+        v14_1.add(v11_0);
+        v14_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(2, com.mycompany.app.soulbrowser.R$string.web_page, v9_2[com.mycompany.app.pref.PrefWeb.H], v8_0));
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_26 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v1_26(3, com.mycompany.app.soulbrowser.R$string.screen_info_system, 0, 2, com.mycompany.app.pref.PrefWeb.F, 1);
+        v14_1.add(v1_26);
+        v14_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(4, 0));
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_30 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        java.util.ArrayList v3_7 = v14_1;
+        v1_30(5, com.mycompany.app.soulbrowser.R$string.header_title, com.mycompany.app.setting.SettingDisplay.W1[com.mycompany.app.pref.PrefWeb.I], v15_0, 1);
+        v3_7.add(v1_30);
+        if (com.mycompany.app.pref.PrefWeb.I == 2) {
+            com.mycompany.app.setting.SettingListAdapter$SettingItem v1_32 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+            v1_32(6, com.mycompany.app.soulbrowser.R$string.header_color, com.mycompany.app.pref.PrefWeb.K, 0, 0);
+            v3_7.add(v1_32);
+        }
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_33 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v1_33(7, com.mycompany.app.soulbrowser.R$string.dark_home, com.mycompany.app.soulbrowser.R$string.dark_home_info, 2, com.mycompany.app.pref.PrefWeb.N, 1);
+        v3_7.add(v1_33);
+        v3_7.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(8, 0));
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_2 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v1_2(9, com.mycompany.app.soulbrowser.R$string.brightness, v24, v25, 1);
+        v3_7.add(v1_2);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_3 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v1_3(10, com.mycompany.app.soulbrowser.R$string.screen_off, com.mycompany.app.main.MainConst.F[com.mycompany.app.pref.PrefPdf.j], com.mycompany.app.main.MainConst.G[com.mycompany.app.pref.PrefPdf.j], 0);
+        v3_7.add(v1_3);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_5 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v1_5(11, com.mycompany.app.soulbrowser.R$string.screen_rotate, com.mycompany.app.setting.SettingDisplay.X1[com.mycompany.app.pref.PrefMain.i], v20, 2);
+        v3_7.add(v1_5);
+        v3_7.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(12, 0));
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_9 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v1_9(13, com.mycompany.app.soulbrowser.R$string.screen_filter, com.mycompany.app.main.MainConst.S[com.mycompany.app.pref.PrefEditor.w], 0, 1);
+        v3_7.add(v1_9);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_10 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v1_10(14, com.mycompany.app.soulbrowser.R$string.filter_color, v29, 2, 0);
+        com.mycompany.app.dialog.a.w(v3_7, v1_10, 15, 0);
+        return v3_7;
+    }
+}

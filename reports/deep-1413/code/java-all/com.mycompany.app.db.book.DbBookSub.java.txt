@@ -1,0 +1,103 @@
+package com.mycompany.app.db.book;
+public class DbBookSub extends android.database.sqlite.SQLiteOpenHelper {
+    public static com.mycompany.app.db.book.DbBookSub c;
+
+    public static void a(android.content.Context p10)
+    {
+        if (p10 != null) {
+            try {
+                long v0_2;
+                android.database.Cursor v9 = com.mycompany.app.db.DbUtil.g(com.mycompany.app.db.book.DbBookSub.b(p10).getWritableDatabase(), "DbBookSub_table", new String[] {"_id"}), 0, 0, "_time ASC");
+            } catch (long v0_1) {
+                v0_1.printStackTrace();
+                v0_2 = 0;
+                if (v9 != null) {
+                    v9.close();
+                }
+                if (v0_2 > 0) {
+                    com.mycompany.app.db.DbUtil.b(com.mycompany.app.db.book.DbBookSub.b(p10).getWritableDatabase(), "DbBookSub_table", v0_2);
+                    return;
+                } else {
+                    return;
+                }
+            }
+            if ((v9 == null) || ((v9.getCount() <= 500) || (!v9.moveToFirst()))) {
+            } else {
+                v0_2 = v9.getLong(v9.getColumnIndex("_id"));
+            }
+        } else {
+            return;
+        }
+    }
+
+    public static com.mycompany.app.db.book.DbBookSub b(android.content.Context p5)
+    {
+        if (com.mycompany.app.db.book.DbBookSub.c == null) {
+            if (com.mycompany.app.db.book.DbBookSub.c == null) {
+                com.mycompany.app.db.book.DbBookSub.c = new com.mycompany.app.db.book.DbBookSub(com.mycompany.app.main.MainUtil.Q(p5), "DbBookSub.db", 0, 1);
+            }
+        }
+        return com.mycompany.app.db.book.DbBookSub.c;
+    }
+
+    public static void d(int p7, android.content.Context p8, String p9, String p10)
+    {
+        if ((p8 != null) && (!android.text.TextUtils.isEmpty(p9))) {
+            long v0_2 = new String[] {p9});
+            android.database.sqlite.SQLiteDatabase v1_1 = com.mycompany.app.db.book.DbBookSub.b(p8).getWritableDatabase();
+            int v3_1 = com.mycompany.app.db.DbUtil.d(v1_1, "DbBookSub_table", 0, "_path=?", v0_2);
+            if (v3_1 != 0) {
+                android.content.ContentValues v5_1 = new android.content.ContentValues();
+                v5_1.put("_path", p9);
+                v5_1.put("_rsv1", p10);
+                v5_1.put("_rsv4", Integer.valueOf(p7));
+                v5_1.put("_time", Long.valueOf(System.currentTimeMillis()));
+                if (v3_1 != 1) {
+                    if (com.mycompany.app.db.DbUtil.e(v1_1, "DbBookSub_table", v5_1) != 0) {
+                        com.mycompany.app.db.book.DbBookSub.a(p8);
+                    }
+                } else {
+                    com.mycompany.app.db.DbUtil.h(v1_1, "DbBookSub_table", v5_1, "_path=?", v0_2);
+                }
+            }
+        }
+        return;
+    }
+
+    public static void e(int p7, int p8, android.content.Context p9, String p10, String p11)
+    {
+        android.content.Context v9_1 = com.mycompany.app.main.MainUtil.Q(p9);
+        if (v9_1 != null) {
+            com.mycompany.app.db.book.DbBookSub$1 v6 = new com.mycompany.app.db.book.DbBookSub$1;
+            v6(p7, p8, v9_1, p10, p11);
+            com.mycompany.app.main.MainApp.H(v9_1, v6);
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public static void g(int p1, android.content.Context p2, String p3, String p4)
+    {
+        android.content.Context v2_1 = com.mycompany.app.main.MainUtil.Q(p2);
+        if (v2_1 != null) {
+            com.mycompany.app.main.MainApp.H(v2_1, new com.mycompany.app.db.book.DbBookSub$2(p1, v2_1, p3, p4));
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onCreate(android.database.sqlite.SQLiteDatabase p2)
+    {
+        p2.execSQL("CREATE TABLE DbBookSub_table (_id INTEGER PRIMARY KEY, _path TEXT, _sub TEXT, _sync INTEGER, _lang INTEGER, _time INTEGER, _rsv1 TEXT, _rsv2 TEXT, _rsv3 TEXT, _rsv4 INTEGER, _rsv5 INTEGER, _rsv6 INTEGER);");
+        return;
+    }
+
+    public final void onUpgrade(android.database.sqlite.SQLiteDatabase p1, int p2, int p3)
+    {
+        p1.execSQL("DROP TABLE IF EXISTS DbBookSub_table");
+        p1.execSQL("CREATE TABLE DbBookSub_table (_id INTEGER PRIMARY KEY, _path TEXT, _sub TEXT, _sync INTEGER, _lang INTEGER, _time INTEGER, _rsv1 TEXT, _rsv2 TEXT, _rsv3 TEXT, _rsv4 INTEGER, _rsv5 INTEGER, _rsv6 INTEGER);");
+        return;
+    }
+}

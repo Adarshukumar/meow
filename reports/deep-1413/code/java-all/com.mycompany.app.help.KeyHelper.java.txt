@@ -1,0 +1,52 @@
+package com.mycompany.app.help;
+public class KeyHelper {
+    public final int a;
+    public com.mycompany.app.help.KeyHelper$KeyHelperListener b;
+    public android.view.View c;
+    public android.view.View d;
+    public boolean e;
+    public boolean f;
+    public int g;
+    public int h;
+    public boolean i;
+
+    public KeyHelper(android.content.Context p1, com.mycompany.app.view.MyWebCoord p2, boolean p3, boolean p4, com.mycompany.app.help.KeyHelper$KeyHelperListener p5)
+    {
+        if (p2 != null) {
+            this.d = p2;
+            this.e = p3;
+            this.f = p4;
+            this.b = p5;
+            this.g = p2.getHeight();
+            this.a = ((int) com.mycompany.app.main.MainUtil.E(p1, 1120403456));
+            this.d.getViewTreeObserver().addOnGlobalLayoutListener(new com.mycompany.app.help.KeyHelper$1(this));
+        }
+        return;
+    }
+
+    public final void a(boolean p4, boolean p5)
+    {
+        if ((this.e != p4) || (this.f != p5)) {
+            this.e = p4;
+            this.f = p5;
+            android.view.View v0_2 = this.d;
+            if (v0_2 != null) {
+                if (android.os.Build$VERSION.SDK_INT >= 30) {
+                    if (p4 != null) {
+                        if (v0_2.getPaddingBottom() != 0) {
+                            this.d.setPadding(0, 0, 0, 0);
+                        }
+                    }
+                } else {
+                    if ((p4 != null) && (p5 != 0)) {
+                    }
+                }
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+}

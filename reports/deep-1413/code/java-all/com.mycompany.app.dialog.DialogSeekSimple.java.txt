@@ -1,0 +1,236 @@
+package com.mycompany.app.dialog;
+public class DialogSeekSimple extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int m0;
+    public final int S;
+    public final int T;
+    public android.app.Activity U;
+    public android.content.Context V;
+    public com.mycompany.app.dialog.DialogSeekAudio$DialogSeekListener W;
+    public final int X;
+    public com.mycompany.app.view.MyLineText Y;
+    public android.widget.TextView Z;
+    public android.widget.TextView a0;
+    public android.widget.SeekBar b0;
+    public com.mycompany.app.view.MyButtonImage c0;
+    public com.mycompany.app.view.MyButtonImage d0;
+    public com.mycompany.app.view.MyLineText e0;
+    public android.widget.TextView f0;
+    public com.mycompany.app.view.MyLineText g0;
+    public com.mycompany.app.view.MyDialogBottom h0;
+    public int i0;
+    public final int j0;
+    public boolean k0;
+    public String l0;
+
+    public DialogSeekSimple(android.app.Activity p5, int p6, int p7, com.mycompany.app.dialog.DialogSeekAudio$DialogSeekListener p8)
+    {
+        super(p5);
+        super.U = p5;
+        super.V = super.getContext();
+        super.W = p8;
+        super.X = p6;
+        super.i0 = p7;
+        if (p6 != null) {
+            if (p6 != 1) {
+                if (p6 != 2) {
+                    if (p6 != 3) {
+                        if (p6 != 4) {
+                            if (p6 != 5) {
+                                if (p6 != 6) {
+                                    if (p6 != 7) {
+                                        if (p6 != 10) {
+                                            super.S = 3;
+                                            super.T = 100;
+                                        } else {
+                                            super.S = 1;
+                                            super.T = 100;
+                                            super.l0 = com.mycompany.app.dialog.a.m(super.V, com.mycompany.app.soulbrowser.R$string.time_day, new StringBuilder(" "));
+                                        }
+                                    } else {
+                                        super.S = 3;
+                                        super.T = 100;
+                                    }
+                                } else {
+                                    super.S = 1;
+                                    super.T = 50;
+                                }
+                            } else {
+                                super.S = 1;
+                                super.T = 100;
+                            }
+                        } else {
+                            super.S = 2;
+                            super.T = 100;
+                        }
+                    } else {
+                        super.S = 0;
+                        super.T = 100;
+                    }
+                } else {
+                    super.S = 1;
+                    super.T = 9;
+                    super.j0 = 5;
+                }
+            } else {
+                super.S = 2;
+                super.T = 30;
+                super.j0 = 20;
+            }
+        } else {
+            super.S = 10;
+            super.T = 200;
+        }
+        String v5_11 = super.i0;
+        android.content.Context v6_3 = super.S;
+        if (v5_11 >= v6_3) {
+            android.content.Context v6_4 = super.T;
+            if (v5_11 > v6_4) {
+                super.i0 = v6_4;
+            }
+        } else {
+            super.i0 = v6_3;
+        }
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_seek_simple, new com.mycompany.app.dialog.DialogSeekSimple$1(super));
+        return;
+    }
+
+    public static void t(com.mycompany.app.dialog.DialogSeekSimple p6, int p7)
+    {
+        int v0_0 = p6.a0;
+        if (v0_0 != 0) {
+            String v1_2 = p6.S;
+            if (p7 >= v1_2) {
+                v1_2 = p6.T;
+                if (p7 > v1_2) {
+                    p7 = v1_2;
+                }
+            }
+            if (p6.i0 != p7) {
+                p6.i0 = p7;
+                StringBuilder v7_1 = p6.X;
+                if (v7_1 != null) {
+                    String v1_0 = 0;
+                    int v2 = p6.j0;
+                    if (v7_1 != 1) {
+                        if (v7_1 != 2) {
+                            if (v7_1 != 10) {
+                                com.google.android.gms.internal.ads.a.u(new StringBuilder(""), p6.i0, v0_0);
+                            } else {
+                                StringBuilder v7_5 = new StringBuilder();
+                                v7_5.append(p6.i0);
+                                v7_5.append(p6.l0);
+                                v0_0.setText(v7_5.toString());
+                            }
+                        } else {
+                            StringBuilder v7_7 = new StringBuilder("x");
+                            v7_7.append(com.mycompany.app.ocr.OcrDetector.y(p6.i0));
+                            v0_0.setText(v7_7.toString());
+                            StringBuilder v7_9 = p6.k0;
+                            if (p6.i0 > v2) {
+                                v1_0 = 1;
+                            }
+                            p6.k0 = v1_0;
+                            if (v7_9 != v1_0) {
+                                p6.v();
+                            }
+                        }
+                    } else {
+                        com.google.android.gms.internal.ads.a.u(new StringBuilder("x"), p6.i0, v0_0);
+                        StringBuilder v7_12 = p6.k0;
+                        if (p6.i0 > v2) {
+                            v1_0 = 1;
+                        }
+                        p6.k0 = v1_0;
+                        if (v7_12 != v1_0) {
+                            p6.v();
+                        }
+                    }
+                } else {
+                    com.google.android.gms.internal.ads.a.v(new StringBuilder(), p6.i0, "%", v0_0);
+                }
+            }
+        }
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.V != null) {
+            this.u();
+            com.mycompany.app.view.MyLineText v0_6 = this.Y;
+            if (v0_6 != null) {
+                v0_6.q();
+                this.Y = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_1 = this.c0;
+            if (v0_1 != null) {
+                v0_1.h();
+                this.c0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_2 = this.d0;
+            if (v0_2 != null) {
+                v0_2.h();
+                this.d0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_3 = this.g0;
+            if (v0_3 != null) {
+                v0_3.q();
+                this.g0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_5 = this.e0;
+            if (v0_5 != null) {
+                v0_5.q();
+                this.e0 = 0;
+            }
+            this.U = 0;
+            this.V = 0;
+            this.W = 0;
+            this.Z = 0;
+            this.a0 = 0;
+            this.b0 = 0;
+            this.f0 = 0;
+            this.l0 = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void u()
+    {
+        int v0_0 = this.h0;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.h0 = 0;
+        }
+        return;
+    }
+
+    public final void v()
+    {
+        android.widget.SeekBar v0_0 = this.Y;
+        if (v0_0 != null) {
+            if (!this.k0) {
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    v0_0.setTextColor(-16777216);
+                } else {
+                    v0_0.setTextColor(-328966);
+                }
+            } else {
+                v0_0.setTextColor(-769226);
+            }
+            if (!this.k0) {
+                this.b0.setProgressDrawable(com.mycompany.app.main.MainUtil.R(this.V, com.mycompany.app.soulbrowser.R$drawable.seek_progress_a));
+                this.b0.setThumb(com.mycompany.app.main.MainUtil.R(this.V, com.mycompany.app.soulbrowser.R$drawable.seek_thumb_a));
+            } else {
+                this.b0.setProgressDrawable(com.mycompany.app.main.MainUtil.R(this.V, com.mycompany.app.soulbrowser.R$drawable.seek_progress_r));
+                this.b0.setThumb(com.mycompany.app.main.MainUtil.R(this.V, com.mycompany.app.soulbrowser.R$drawable.seek_thumb_r));
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+}

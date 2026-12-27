@@ -1,0 +1,633 @@
+package com.mycompany.app.main;
+public class MenuIconAdapter extends androidx.recyclerview.widget.RecyclerView$Adapter {
+    public android.view.View c;
+    public final int d;
+    public int e;
+    public final boolean f;
+    public com.mycompany.app.main.MenuIconAdapter$MenuListener g;
+    public java.util.ArrayList h;
+    public boolean i;
+    public boolean j;
+    public int k;
+
+    public MenuIconAdapter(com.mycompany.app.view.MyRecyclerView p1, int[] p2, int p3, boolean p4, com.mycompany.app.main.MenuIconAdapter$MenuListener p5)
+    {
+        this.c = p1;
+        this.d = p3;
+        this.e = 0;
+        this.f = p4;
+        this.g = p5;
+        if (p3 != 3) {
+            this.D(p2, 0);
+        } else {
+            this.C(0, 0);
+        }
+        return;
+    }
+
+    public final void A(int p2)
+    {
+        java.util.ArrayList v0_0 = this.h;
+        if ((v0_0 != null) && ((p2 >= null) && (p2 < v0_0.size()))) {
+            com.mycompany.app.main.MenuIconAdapter$MainMenuItem v2_2 = ((com.mycompany.app.main.MenuIconAdapter$MainMenuItem) this.h.remove(p2));
+            this.t();
+            if (v2_2 != null) {
+                this.e();
+            } else {
+                return;
+            }
+        }
+        return;
+    }
+
+    public final void B(int p3, int p4)
+    {
+        com.mycompany.app.main.MenuIconAdapter$MainMenuItem v0_0 = this.h;
+        if (v0_0 != null) {
+            if ((p3 >= 0) && (p4 >= 0)) {
+                com.mycompany.app.main.MenuIconAdapter$MainMenuItem v0_3 = v0_0.size();
+                if ((p3 < v0_3) && (p4 < v0_3)) {
+                    com.mycompany.app.main.MenuIconAdapter$MainMenuItem v0_2 = ((com.mycompany.app.main.MenuIconAdapter$MainMenuItem) this.h.remove(p3));
+                    if (v0_2 != null) {
+                        this.h.add(p4, v0_2);
+                        this.t();
+                        this.h(p3, p4);
+                    } else {
+                        return;
+                    }
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void C(boolean p7, boolean p8)
+    {
+        int[] v7_2;
+        int[] v0_3;
+        int[] v1_1;
+        this.h = new java.util.ArrayList();
+        if (p7 == null) {
+            v7_2 = com.mycompany.app.main.MainUtil.S1(com.mycompany.app.pref.PrefMain.x);
+            v0_3 = com.mycompany.app.main.MainUtil.S1(com.mycompany.app.pref.PrefMain.y);
+            v1_1 = com.mycompany.app.main.MainUtil.S1(com.mycompany.app.pref.PrefMain.z);
+        } else {
+            v7_2 = com.mycompany.app.main.MainUtil.S1("26,27,28,29,30,2");
+            v0_3 = com.mycompany.app.main.MainUtil.S1("3,3,44,45,70,65");
+            v1_1 = com.mycompany.app.main.MainUtil.S1("0,0,0,0,0,0");
+        }
+        if ((v7_2 != null) && (v7_2.length != 0)) {
+            int v2_1 = v7_2.length;
+            int v3 = 0;
+            while (v3 < v2_1) {
+                com.mycompany.app.main.MenuIconAdapter$MainMenuItem v4_1 = new com.mycompany.app.main.MenuIconAdapter$MainMenuItem();
+                v4_1.a = v7_2[v3];
+                v4_1.b = v0_3[v3];
+                v4_1.c = v1_1[v3];
+                this.h.add(v4_1);
+                v3++;
+            }
+        }
+        this.t();
+        if (p8) {
+            this.e();
+        }
+        return;
+    }
+
+    public final void D(int[] p5, boolean p6)
+    {
+        if ((p5 == 0) || (p5.length == 0)) {
+            this.h = 0;
+        } else {
+            this.h = new java.util.ArrayList();
+            int v0_3 = p5.length;
+            int v1 = 0;
+            while (v1 < v0_3) {
+                com.mycompany.app.main.MenuIconAdapter$MainMenuItem v2_1 = new com.mycompany.app.main.MenuIconAdapter$MainMenuItem();
+                v2_1.a = p5[v1];
+                this.h.add(v2_1);
+                v1++;
+            }
+        }
+        this.t();
+        if (p6) {
+            this.e();
+        }
+        return;
+    }
+
+    public final void E(int p2, androidx.recyclerview.widget.LinearLayoutManager p3)
+    {
+        if ((p3 != 0) && ((p2 >= null) && (p2 < this.h.size()))) {
+            com.mycompany.app.view.MyIconFrame v2_5 = p3.x(p2);
+            if (v2_5 != null) {
+                com.mycompany.app.view.MyIconFrame v2_2;
+                com.mycompany.app.view.MyIconFrame v2_1 = v2_5.getTag();
+                if ((v2_1 == null) || (!(v2_1 instanceof com.mycompany.app.main.MenuIconAdapter$MenuHolder))) {
+                    v2_2 = 0;
+                } else {
+                    v2_2 = ((com.mycompany.app.main.MenuIconAdapter$MenuHolder) v2_1);
+                }
+                if (v2_2 != null) {
+                    if (this.e != 0) {
+                        com.mycompany.app.view.MyIconFrame v2_3 = v2_2.w;
+                        if (v2_3 != null) {
+                            v2_3.d();
+                        }
+                    } else {
+                        com.mycompany.app.view.MyIconFrame v2_4 = v2_2.t;
+                        if (v2_4 != null) {
+                            v2_4.d();
+                        }
+                    }
+                } else {
+                    return;
+                }
+            } else {
+                return;
+            }
+        }
+        return;
+    }
+
+    public final void F(int p3, int p4, int p5)
+    {
+        if ((p5 != 0) || (p4 != 0)) {
+            if ((p4 >= 0) && (p4 < 73)) {
+                com.mycompany.app.main.MenuIconAdapter$MainMenuItem v0_4 = this.h;
+                if ((v0_4 != null) && ((p3 >= 0) && (p3 < v0_4.size()))) {
+                    com.mycompany.app.main.MenuIconAdapter$MainMenuItem v0_2 = ((com.mycompany.app.main.MenuIconAdapter$MainMenuItem) this.h.get(p3));
+                    if (v0_2 != null) {
+                        if (p5 != 1) {
+                            if (p5 != 2) {
+                                if (v0_2.a != p4) {
+                                    v0_2.a = p4;
+                                } else {
+                                    return;
+                                }
+                            } else {
+                                if (v0_2.c != p4) {
+                                    v0_2.c = p4;
+                                } else {
+                                    return;
+                                }
+                            }
+                        } else {
+                            if (v0_2.b != p4) {
+                                v0_2.b = p4;
+                            } else {
+                                return;
+                            }
+                        }
+                        this.t();
+                        this.f(p3);
+                    } else {
+                        return;
+                    }
+                }
+            }
+            return;
+        } else {
+            this.A(p3);
+            return;
+        }
+    }
+
+    public final int b()
+    {
+        int v0_0 = this.k;
+        if (v0_0 == 0) {
+            int v0_1 = this.h;
+            if (v0_1 != 0) {
+                return v0_1.size();
+            } else {
+                return 0;
+            }
+        } else {
+            return v0_0;
+        }
+    }
+
+    public final int d(int p3)
+    {
+        int v3_1 = this.u(p3);
+        int v0 = this.d;
+        if (v3_1 != 0) {
+            if (v3_1.a != 1) {
+                return v0;
+            } else {
+                return 4;
+            }
+        } else {
+            return v0;
+        }
+    }
+
+    public final void l(androidx.recyclerview.widget.RecyclerView$ViewHolder p10, int p11)
+    {
+        int v0_0 = ((com.mycompany.app.main.MenuIconAdapter$MenuHolder) p10).a;
+        if (v0_0 != 0) {
+            int v11_8 = this.u(p11);
+            if (v11_8 != 0) {
+                boolean v1_0 = this.d;
+                int v3 = 1;
+                if (v1_0) {
+                    int v4_0 = this.c;
+                    if (v4_0 != 0) {
+                        int v5_5;
+                        if (v11_8.a != 1) {
+                            v5_5 = v1_0;
+                        } else {
+                            v5_5 = 4;
+                        }
+                        int v4_2 = this.w(v4_0.getWidth(), v5_5);
+                        if (v0_0.getWidth() != v4_2) {
+                            int v5_7 = v0_0.getLayoutParams();
+                            if (v5_7 != 0) {
+                                v5_7.width = v4_2;
+                                v0_0.requestLayout();
+                            }
+                        }
+                    }
+                }
+                int v5_8 = com.mycompany.app.main.MainUtil.r0(0, 0);
+                boolean v6 = this.f;
+                if (!v6) {
+                    if (v11_8.a != 68) {
+                        v0_0.setVisibility(0);
+                    } else {
+                        v0_0.setVisibility(4);
+                        return;
+                    }
+                } else {
+                    v0_0.setTag(((com.mycompany.app.main.MenuIconAdapter$MenuHolder) p10));
+                }
+                boolean v2_4;
+                int v0_1 = ((com.mycompany.app.main.MenuIconAdapter$MenuHolder) p10).t;
+                v0_1.setTag(((com.mycompany.app.main.MenuIconAdapter$MenuHolder) p10));
+                if (v11_8.a == 1) {
+                    v2_4 = 0;
+                } else {
+                    v2_4 = 1;
+                }
+                v0_1.c(v6, v2_4);
+                v0_1.setBgPreColor(com.mycompany.app.main.MainUtil.H1(v5_8, 0));
+                v0_1.setOnClickListener(new com.mycompany.app.main.MenuIconAdapter$1(this));
+                v0_1.setOnLongClickListener(new com.mycompany.app.main.MenuIconAdapter$2(this));
+                int v0_2 = v11_8.a;
+                boolean v2_10 = ((com.mycompany.app.main.MenuIconAdapter$MenuHolder) p10).v;
+                com.mycompany.app.view.MyIconView v7_1 = ((com.mycompany.app.main.MenuIconAdapter$MenuHolder) p10).u;
+                if (v0_2 != 1) {
+                    int v0_3;
+                    if (v0_2 != 2) {
+                        if (!v6) {
+                            v0_3 = com.mycompany.app.main.MainUtil.b2(v0_2, v5_8);
+                        } else {
+                            v0_3 = com.mycompany.app.main.MainUtil.d2(v0_2, v5_8);
+                        }
+                    } else {
+                        int v0_4;
+                        if (v1_0 != 2) {
+                            v0_4 = 0;
+                        } else {
+                            v0_4 = 1;
+                        }
+                        v0_3 = com.mycompany.app.main.MainUtil.a2(v5_8, v0_4);
+                    }
+                    if ((v1_0) && (v1_0 != 1)) {
+                        v7_1.setImageResource(v0_3);
+                    } else {
+                        v7_1.setBackgroundResource(v0_3);
+                    }
+                    int v0_6;
+                    int v0_5 = v11_8.a;
+                    if (!this.f) {
+                        v0_6 = com.mycompany.app.main.MainUtil.c2(v0_5);
+                    } else {
+                        v0_6 = com.mycompany.app.main.MainUtil.e2(v0_5);
+                    }
+                    v2_10.setText(v0_6);
+                } else {
+                    v7_1.setSetting(1);
+                    if ((this.j) && (v6)) {
+                        v7_1.q(1, 0);
+                    }
+                    v7_1.i(v5_8, 0, 0);
+                    v2_10.setText(com.mycompany.app.soulbrowser.R$string.address_bar);
+                }
+                if (!v6) {
+                    v7_1.setAlpha(1065353216);
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        v2_10.setTextColor(-16777216);
+                    } else {
+                        v2_10.setTextColor(-5197648);
+                    }
+                } else {
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        v2_10.setTextColor(-16777216);
+                    } else {
+                        v2_10.setTextColor(-328966);
+                    }
+                }
+                boolean v2_0 = ((com.mycompany.app.main.MenuIconAdapter$MenuHolder) p10).w;
+                if (v2_0) {
+                    int v5_1 = this.e;
+                    com.mycompany.app.view.MyTextVertical v10_2 = ((com.mycompany.app.main.MenuIconAdapter$MenuHolder) p10).x;
+                    if (v5_1 != 1) {
+                        if (v5_1 != 2) {
+                            v2_0.setVisibility(8);
+                            v10_2.setText(0);
+                        } else {
+                            if (v11_8.a == 1) {
+                                v3 = 0;
+                            }
+                            int v11_4;
+                            v2_0.c(v6, v3);
+                            v2_0.setVisibility(0);
+                            int v11_3 = v11_8.c;
+                            if (!this.f) {
+                                v11_4 = com.mycompany.app.main.MainUtil.c2(v11_3);
+                            } else {
+                                v11_4 = com.mycompany.app.main.MainUtil.e2(v11_3);
+                            }
+                            v10_2.setText(v11_4);
+                        }
+                    } else {
+                        if (v11_8.a == 1) {
+                            v3 = 0;
+                        }
+                        int v11_6;
+                        v2_0.c(v6, v3);
+                        v2_0.setVisibility(0);
+                        int v11_5 = v11_8.b;
+                        if (!this.f) {
+                            v11_6 = com.mycompany.app.main.MainUtil.c2(v11_5);
+                        } else {
+                            v11_6 = com.mycompany.app.main.MainUtil.e2(v11_5);
+                        }
+                        v10_2.setText(v11_6);
+                    }
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        v10_2.setTextColor(-16777216);
+                    } else {
+                        v10_2.setTextColor(-328966);
+                    }
+                }
+            }
+        }
+        return;
+    }
+
+    public final androidx.recyclerview.widget.RecyclerView$ViewHolder m(androidx.recyclerview.widget.RecyclerView p5, int p6)
+    {
+        com.mycompany.app.main.MenuIconAdapter$MenuHolder v0_4;
+        if (p6 != 0) {
+            int v1_4;
+            if (p6 != 1) {
+                v1_4 = com.mycompany.app.soulbrowser.R$layout.menu_item_expand;
+            } else {
+                v1_4 = com.mycompany.app.soulbrowser.R$layout.menu_item_default;
+            }
+            int v2_2 = this.w(p5.getMeasuredWidth(), p6);
+            android.view.View v5_1 = com.mycompany.app.main.MainApp.o(p5.getContext()).inflate(v1_4, p5, 0);
+            v5_1.setLayoutParams(new android.view.ViewGroup$LayoutParams(v2_2, -1));
+            v0_4 = new com.mycompany.app.main.MenuIconAdapter$MenuHolder(v5_1, p6);
+        } else {
+            v0_4 = new com.mycompany.app.main.MenuIconAdapter$MenuHolder(com.mycompany.app.main.MainApp.o(p5.getContext()).inflate(com.mycompany.app.soulbrowser.R$layout.menu_item_default, p5, 0), p6);
+        }
+        return v0_4;
+    }
+
+    public final int s(int p2, int p3)
+    {
+        if ((p3 != null) || (p2 != 0)) {
+            if ((p2 >= 0) && (p2 < 73)) {
+                if (this.h == null) {
+                    this.h = new java.util.ArrayList();
+                }
+                com.mycompany.app.main.MenuIconAdapter$MainMenuItem v3_2 = new com.mycompany.app.main.MenuIconAdapter$MainMenuItem();
+                v3_2.a = p2;
+                this.h.add(v3_2);
+                this.t();
+                this.e();
+                return (this.h.size() - 1);
+            } else {
+                return -1;
+            }
+        } else {
+            return -1;
+        }
+    }
+
+    public final void t()
+    {
+        int v0_0 = this.h;
+        int v1 = 0;
+        if (v0_0 != 0) {
+            int v0_1 = v0_0.size();
+            if (v0_1 >= 0) {
+                int v2 = 0;
+                while (v2 < v0_1) {
+                    int v3_1 = ((com.mycompany.app.main.MenuIconAdapter$MainMenuItem) this.h.get(v2));
+                    if ((v3_1 == 0) || (v3_1.a != 1)) {
+                        v2++;
+                    } else {
+                        v1 = 1;
+                        break;
+                    }
+                }
+            }
+        }
+        this.i = v1;
+        return;
+    }
+
+    public final com.mycompany.app.main.MenuIconAdapter$MainMenuItem u(int p2)
+    {
+        java.util.ArrayList v0_0 = this.h;
+        if ((v0_0 != null) && ((p2 >= null) && (p2 < v0_0.size()))) {
+            return ((com.mycompany.app.main.MenuIconAdapter$MainMenuItem) this.h.get(p2));
+        } else {
+            return 0;
+        }
+    }
+
+    public final int[] v(int p6)
+    {
+        int v0 = this.b();
+        if (v0 != 0) {
+            int[] v1 = new int[v0];
+            int v4 = 0;
+            if (p6 != 1) {
+                if (p6 != 2) {
+                    while (v4 < v0) {
+                        int v6_3 = ((com.mycompany.app.main.MenuIconAdapter$MainMenuItem) this.h.get(v4));
+                        if (v6_3 != 0) {
+                            int v6_4 = v6_3.a;
+                            if ((v6_4 >= 0) && (v6_4 < 73)) {
+                                v1[v4] = v6_4;
+                            }
+                        }
+                        v4++;
+                    }
+                    return v1;
+                }
+                while (v4 < v0) {
+                    int v6_7 = ((com.mycompany.app.main.MenuIconAdapter$MainMenuItem) this.h.get(v4));
+                    if (v6_7 != 0) {
+                        int v2_0 = v6_7.a;
+                        if ((v2_0 >= 0) && (v2_0 < 73)) {
+                            v1[v4] = v6_7.c;
+                        }
+                    }
+                    v4++;
+                }
+            } else {
+                while (v4 < v0) {
+                    int v6_11 = ((com.mycompany.app.main.MenuIconAdapter$MainMenuItem) this.h.get(v4));
+                    if (v6_11 != 0) {
+                        int v2_2 = v6_11.a;
+                        if ((v2_2 >= 0) && (v2_2 < 73)) {
+                            v1[v4] = v6_11.b;
+                        }
+                    }
+                    v4++;
+                }
+            }
+            return v1;
+        } else {
+            return 0;
+        }
+    }
+
+    public final int w(int p7, int p8)
+    {
+        int v0_0 = this.b();
+        if (v0_0 != 0) {
+            if (p8 != 1) {
+                if (this.i) {
+                    int v2_1 = (v0_0 + 2);
+                    int v3 = com.mycompany.app.main.MainApp.Z0;
+                    if ((v2_1 * v3) <= p7) {
+                        if (p8 != 4) {
+                            return v3;
+                        } else {
+                            return (p7 - ((v0_0 - 1) * v3));
+                        }
+                    } else {
+                        if (p8 != 4) {
+                            return (p7 / v2_1);
+                        } else {
+                            return ((p7 / v2_1) * 3);
+                        }
+                    }
+                } else {
+                    return (p7 / v0_0);
+                }
+            } else {
+                return (p7 / v0_0);
+            }
+        } else {
+            return -1;
+        }
+    }
+
+    public final boolean x(int[] p6, int p7)
+    {
+        int v1_4;
+        if (p6 == null) {
+            v1_4 = 0;
+        } else {
+            v1_4 = p6.length;
+        }
+        int v2 = this.b();
+        if (v1_4 == v2) {
+            if (v2 != 0) {
+                if (p7 != 1) {
+                    if (p7 != 2) {
+                        int v7_1 = 0;
+                        while (v7_1 < v2) {
+                            int v1_3 = ((com.mycompany.app.main.MenuIconAdapter$MainMenuItem) this.h.get(v7_1));
+                            if ((v1_3 == 0) || (p6[v7_1] == v1_3.a)) {
+                                v7_1++;
+                            } else {
+                                return 1;
+                            }
+                        }
+                    } else {
+                        int v7_2 = 0;
+                        while (v7_2 < v2) {
+                            int v1_8 = ((com.mycompany.app.main.MenuIconAdapter$MainMenuItem) this.h.get(v7_2));
+                            if ((v1_8 == 0) || (p6[v7_2] == v1_8.c)) {
+                                v7_2++;
+                            } else {
+                                return 1;
+                            }
+                        }
+                    }
+                } else {
+                    int v7_3 = 0;
+                    while (v7_3 < v2) {
+                        int v1_12 = ((com.mycompany.app.main.MenuIconAdapter$MainMenuItem) this.h.get(v7_3));
+                        if ((v1_12 == 0) || (p6[v7_3] == v1_12.b)) {
+                            v7_3++;
+                        } else {
+                            return 1;
+                        }
+                    }
+                }
+                return 0;
+            } else {
+                return 0;
+            }
+        } else {
+            return 1;
+        }
+    }
+
+    public final int y(int p4, int p5)
+    {
+        if (this.h == null) {
+            this.h = new java.util.ArrayList();
+        }
+        com.mycompany.app.main.MenuIconAdapter$MainMenuItem v0_4 = this.d;
+        if ((v0_4 != null) && (v0_4 != 1)) {
+            com.mycompany.app.main.MenuIconAdapter$MainMenuItem v0_1 = new com.mycompany.app.main.MenuIconAdapter$MainMenuItem();
+            v0_1.a = p5;
+            v0_1.c = 0;
+            if (p5 != 1) {
+                v0_1.b = 0;
+            } else {
+                v0_1.b = 51;
+            }
+            if ((p4 < 0) || (p4 >= this.h.size())) {
+                this.h.add(v0_1);
+                p4 = (this.h.size() - 1);
+            } else {
+                this.h.add(p4, v0_1);
+            }
+            this.t();
+            this.e();
+            return p4;
+        } else {
+            int v4_5 = new com.mycompany.app.main.MenuIconAdapter$MainMenuItem();
+            v4_5.a = p5;
+            this.h.add(v4_5);
+            int v4_8 = (this.h.size() - 1);
+            this.e();
+            return v4_8;
+        }
+    }
+
+    public final void z()
+    {
+        this.k = this.b();
+        this.c = 0;
+        this.g = 0;
+        this.h = 0;
+        return;
+    }
+}

@@ -1,0 +1,47 @@
+package com.mycompany.app.data;
+public class DataUrl {
+    public java.util.List a;
+    public java.util.List b;
+    public com.mycompany.app.data.DataUrl$ImgCntItem c;
+
+    public static com.mycompany.app.data.DataUrl b(android.content.Context p2)
+    {
+        Throwable v2_1 = com.mycompany.app.main.MainApp.q(p2);
+        if (v2_1 != null) {
+            if (v2_1.m0 == null) {
+                if (v2_1.m0 == null) {
+                    v2_1.m0 = new com.mycompany.app.data.DataUrl();
+                }
+            }
+            return v2_1.m0;
+        } else {
+            return new com.mycompany.app.data.DataUrl();
+        }
+    }
+
+    public final int a()
+    {
+        int v0_0 = this.a;
+        if (v0_0 != 0) {
+            return v0_0.size();
+        } else {
+            return 0;
+        }
+    }
+
+    public final void c(String p2, String p3)
+    {
+        if (!android.text.TextUtils.isEmpty(p2)) {
+            java.util.List v0_4 = this.a;
+            if ((v0_4 != null) && (!v0_4.isEmpty())) {
+                int v2_1 = this.a.indexOf(p2);
+                if ((v2_1 >= 0) && (v2_1 < this.a.size())) {
+                    this.a.set(v2_1, p3);
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+}

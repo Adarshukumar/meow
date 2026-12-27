@@ -1,0 +1,178 @@
+package com.mycompany.app.dialog;
+public class DialogBlockLink extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int o0;
+    public com.mycompany.app.main.MainActivity S;
+    public android.content.Context T;
+    public com.mycompany.app.dialog.DialogSetAdblock$DialogAdsListener U;
+    public String V;
+    public String W;
+    public String X;
+    public com.mycompany.app.view.MyDialogLinear Y;
+    public com.mycompany.app.view.MyRoundImage Z;
+    public android.widget.TextView a0;
+    public com.mycompany.app.view.MyButtonImage b0;
+    public com.mycompany.app.view.MyRecyclerView c0;
+    public com.mycompany.app.setting.SettingListAdapter d0;
+    public com.mycompany.app.dialog.DialogBlockLink$DialogTask e0;
+    public com.mycompany.app.dialog.DialogListBook f0;
+    public android.widget.PopupMenu g0;
+    public int h0;
+    public boolean i0;
+    public boolean j0;
+    public boolean k0;
+    public boolean l0;
+    public boolean m0;
+    public com.mycompany.app.main.MainListLoader n0;
+
+    public DialogBlockLink(com.mycompany.app.main.MainActivity p1, String p2, String p3, com.mycompany.app.dialog.DialogSetAdblock$DialogAdsListener p4)
+    {
+        super(p1);
+        super.S = p1;
+        super.T = super.getContext();
+        super.U = p4;
+        super.V = com.mycompany.app.main.MainUtil.o6(p2);
+        int v1_1 = com.mycompany.app.main.MainUtil.o6(p3);
+        super.W = v1_1;
+        super.X = com.mycompany.app.main.MainUtil.B1(v1_1, 1);
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_block_link, new com.mycompany.app.dialog.DialogBlockLink$1(super));
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.T != null) {
+            int v1_1 = this.e0;
+            if (v1_1 != 0) {
+                v1_1.c = 1;
+            }
+            this.e0 = 0;
+            boolean v3_0 = this.f0;
+            if (v3_0) {
+                v3_0.dismiss();
+                this.f0 = 0;
+            }
+            com.mycompany.app.dialog.DialogSetAdblock$DialogAdsListener v4 = this.U;
+            if (v4 != null) {
+                int v6;
+                if (this.k0 == com.mycompany.app.pref.PrefWeb.l) {
+                    v6 = 0;
+                } else {
+                    v6 = 1;
+                }
+                v4.a(0, v6, this.l0, (this.m0 ^ 1), 0, 0);
+                this.U = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_2 = this.n0;
+            if (v0_2 != null) {
+                v0_2.e();
+                this.n0 = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_3 = this.Y;
+            if (v0_3 != null) {
+                v0_3.b();
+                this.Y = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_4 = this.Z;
+            if (v0_4 != null) {
+                v0_4.l();
+                this.Z = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_5 = this.b0;
+            if (v0_5 != null) {
+                v0_5.h();
+                this.b0 = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_6 = this.c0;
+            if (v0_6 != null) {
+                v0_6.m0();
+                this.c0 = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_7 = this.d0;
+            if (v0_7 != null) {
+                v0_7.w();
+                this.d0 = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.V = 0;
+            this.W = 0;
+            this.X = 0;
+            this.a0 = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final java.util.ArrayList t()
+    {
+        java.util.ArrayList v1_1 = new java.util.ArrayList();
+        if (com.mycompany.app.pref.PrefSecret.y != 0) {
+            com.mycompany.app.setting.SettingListAdapter$SettingItem v2_5 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+            v2_5(2, com.mycompany.app.soulbrowser.R$string.link_block_site, 0, 0, this.i0, 1);
+            v1_1.add(v2_5);
+            com.mycompany.app.setting.SettingListAdapter$SettingItem v2_0 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+            v2_0(3, com.mycompany.app.soulbrowser.R$string.link_block_page, 0, 0, this.j0, 1);
+            v1_1.add(v2_0);
+            com.mycompany.app.setting.SettingListAdapter$SettingItem v2_1 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+            v2_1(4, com.mycompany.app.soulbrowser.R$string.blocked_link, 0, 0, 0);
+            v1_1.add(v2_1);
+        } else {
+            com.mycompany.app.setting.SettingListAdapter$SettingItem v2_3 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+            v2_3(0, com.mycompany.app.soulbrowser.R$string.lock_type, com.mycompany.app.main.MainConst.U[com.mycompany.app.pref.PrefSecret.y], 0, 0);
+            v1_1.add(v2_3);
+            com.mycompany.app.setting.SettingListAdapter$SettingItem v2_4 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+            v2_4(1, com.mycompany.app.soulbrowser.R$string.password_lock_1, 0, 0, 0);
+            v1_1.add(v2_4);
+        }
+        return v1_1;
+    }
+
+    public final void u(boolean p5)
+    {
+        if (this.d0 != null) {
+            com.mycompany.app.dialog.DialogListBook v0_5 = com.mycompany.app.data.book.DataBookLink.n(this.T).o(this.X);
+            java.util.ArrayList v1_1 = com.mycompany.app.data.book.DataBookLink.n(this.T).p(this.W);
+            int v3 = com.mycompany.app.pref.PrefSecret.y;
+            if ((this.h0 != v3) || ((this.i0 != v0_5) || (this.j0 != v1_1))) {
+                this.h0 = v3;
+                this.i0 = v0_5;
+                this.j0 = v1_1;
+                this.d0.B(this.t());
+            }
+            com.mycompany.app.dialog.DialogListBook v0_3 = this.f0;
+            if (v0_3 != null) {
+                v0_3.k(p5);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void v()
+    {
+        String v0_0 = this.Z;
+        if (v0_0 != null) {
+            v0_0.setIconSmall(0);
+            String v0_1 = com.mycompany.app.main.MainUtil.B1(this.W, 1);
+            if (!android.text.TextUtils.isEmpty(v0_1)) {
+                if ((v0_1.length() <= 2) || (!v0_1.startsWith(".", 1))) {
+                    if ((v0_1.length() > 4) && (v0_1.startsWith("www."))) {
+                        v0_1 = v0_1.substring(4);
+                    }
+                } else {
+                    v0_1 = v0_1.substring(2);
+                }
+            } else {
+                v0_1 = this.W;
+            }
+            this.Z.p(-460552, com.mycompany.app.soulbrowser.R$drawable.outline_public_black_24, v0_1);
+            return;
+        } else {
+            return;
+        }
+    }
+}

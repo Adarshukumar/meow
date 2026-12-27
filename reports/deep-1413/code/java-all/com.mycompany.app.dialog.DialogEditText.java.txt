@@ -1,0 +1,159 @@
+package com.mycompany.app.dialog;
+public class DialogEditText extends com.mycompany.app.view.MyDialogBottom {
+    public android.content.Context S;
+    public com.mycompany.app.dialog.DialogEditText$EditTextListener T;
+    public com.mycompany.app.view.MyDialogLinear U;
+    public com.mycompany.app.view.MyLineFrame V;
+    public com.mycompany.app.view.MyRoundImage W;
+    public android.widget.TextView X;
+    public com.mycompany.app.view.MyButtonCheck Y;
+    public android.widget.TextView Z;
+    public com.mycompany.app.view.MyEditText a0;
+    public com.mycompany.app.view.MyLineText b0;
+    public com.mycompany.app.dialog.DialogEditText$DialogTask c0;
+    public boolean d0;
+    public final boolean e0;
+    public final boolean f0;
+    public String g0;
+    public final int h0;
+    public String i0;
+    public final boolean j0;
+
+    public DialogEditText(com.mycompany.app.main.MainActivity p1, int p2, String p3, String p4, boolean p5, com.mycompany.app.dialog.DialogEditText$EditTextListener p6)
+    {
+        super(p1);
+        super.S = super.getContext();
+        super.T = p6;
+        super.g0 = p3;
+        if (!p5) {
+            if ((p2 == com.mycompany.app.soulbrowser.R$string.news_info_1) || (p2 == com.mycompany.app.soulbrowser.R$string.url)) {
+                super.f0 = 1;
+            }
+        } else {
+            super.e0 = 1;
+        }
+        super.h0 = p2;
+        super.i0 = p4;
+        super.j0 = 0;
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_edit_text, new com.mycompany.app.dialog.DialogEditText$1(super));
+        return;
+    }
+
+    public static void t(com.mycompany.app.dialog.DialogEditText p4)
+    {
+        int v0_0 = p4.a0;
+        if ((v0_0 != 0) && (p4.T != null)) {
+            if (!p4.f0) {
+                if (p4.e0) {
+                    int v0_2 = com.mycompany.app.main.MainUtil.p6(com.mycompany.app.main.MainUtil.N0(v0_0, 0));
+                    if (!android.text.TextUtils.isEmpty(v0_2)) {
+                        if (!android.text.TextUtils.isEmpty(p4.g0)) {
+                            com.mycompany.app.dialog.DialogEditText$DialogTask v3_8;
+                            p4.setCanceledOnTouchOutside(0);
+                            p4.U.e(0, 0, 1, 0);
+                            p4.a0.setEnabled(0);
+                            p4.b0.setEnabled(0);
+                            p4.b0.setActivated(1);
+                            p4.b0.setText(com.mycompany.app.soulbrowser.R$string.checking);
+                            if (!com.mycompany.app.main.MainApp.B1) {
+                                v3_8 = -2434342;
+                            } else {
+                                v3_8 = -8355712;
+                            }
+                            p4.b0.setTextColor(v3_8);
+                            String v1_4 = p4.g0;
+                            com.mycompany.app.dialog.DialogEditText$DialogTask v3_9 = p4.c0;
+                            if (v3_9 != null) {
+                                v3_9.c = 1;
+                            }
+                            p4.c0 = 0;
+                            com.mycompany.app.dialog.DialogEditText$DialogTask v2_2 = new com.mycompany.app.dialog.DialogEditText$DialogTask(p4, v1_4, v0_2);
+                            p4.c0 = v2_2;
+                            v2_2.b(p4.S);
+                        } else {
+                            p4.T.a(v0_2);
+                        }
+                    } else {
+                        com.mycompany.app.main.MainUtil.x7(p4.S, com.mycompany.app.soulbrowser.R$string.input_password);
+                    }
+                } else {
+                    p4.T.a(com.mycompany.app.main.MainUtil.N0(v0_0, 1));
+                }
+            } else {
+                int v0_5 = com.mycompany.app.main.MainUtil.N0(v0_0, 1);
+                if (!android.text.TextUtils.isEmpty(v0_5)) {
+                    int v0_6 = com.mycompany.app.main.MainUtil.o6(v0_5);
+                    if (android.webkit.URLUtil.isNetworkUrl(v0_6)) {
+                        p4.T.a(v0_6);
+                    } else {
+                        com.mycompany.app.main.MainUtil.x7(p4.S, com.mycompany.app.soulbrowser.R$string.invalid_url);
+                    }
+                } else {
+                    com.mycompany.app.main.MainUtil.x7(p4.S, com.mycompany.app.soulbrowser.R$string.empty);
+                }
+            }
+        }
+        return;
+    }
+
+    public final void cancel()
+    {
+        com.mycompany.app.dialog.DialogEditText$EditTextListener v0 = this.T;
+        if (v0 != null) {
+            v0.b();
+        }
+        this.dismiss();
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.S != null) {
+            int v0_2 = this.c0;
+            if (v0_2 != 0) {
+                v0_2.c = 1;
+            }
+            this.c0 = 0;
+            com.mycompany.app.view.MyLineText v1_0 = this.U;
+            if (v1_0 != null) {
+                v1_0.b();
+                this.U = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_1 = this.V;
+            if (v1_1 != null) {
+                v1_1.a();
+                this.V = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_2 = this.W;
+            if (v1_2 != null) {
+                v1_2.l();
+                this.W = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_3 = this.Y;
+            if (v1_3 != null) {
+                v1_3.h();
+                this.Y = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_4 = this.a0;
+            if (v1_4 != null) {
+                v1_4.c();
+                this.a0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_5 = this.b0;
+            if (v1_5 != null) {
+                v1_5.q();
+                this.b0 = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.X = 0;
+            this.Z = 0;
+            this.g0 = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+}

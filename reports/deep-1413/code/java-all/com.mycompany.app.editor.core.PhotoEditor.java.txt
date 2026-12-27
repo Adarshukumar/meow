@@ -1,0 +1,250 @@
+package com.mycompany.app.editor.core;
+public class PhotoEditor {
+    public android.content.Context a;
+    public com.mycompany.app.editor.core.PhotoEditor$PhotoListener b;
+    public android.view.LayoutInflater c;
+    public com.mycompany.app.editor.core.PhotoEditorView d;
+    public android.widget.ImageView e;
+    public com.mycompany.app.editor.core.PhotoDrawView f;
+    public java.util.ArrayList g;
+    public java.util.ArrayList h;
+    public int i;
+
+    public PhotoEditor(android.content.Context p1, com.mycompany.app.editor.core.PhotoEditorView p2, com.mycompany.app.editor.core.PhotoEditor$PhotoListener p3)
+    {
+        this.a = p1;
+        this.d = p2;
+        this.b = p3;
+        this.g = new java.util.ArrayList();
+        this.h = new java.util.ArrayList();
+        com.mycompany.app.editor.core.PhotoDrawView v1_1 = this.d;
+        if (v1_1 != null) {
+            this.e = v1_1.getImageView();
+            com.mycompany.app.editor.core.PhotoDrawView v1_4 = this.d.getDrawView();
+            this.f = v1_4;
+            v1_4.setListener(new com.mycompany.app.editor.core.PhotoEditor$1(this));
+        }
+        return;
+    }
+
+    public final void a(int p13, int p14, String p15)
+    {
+        if (this.d != null) {
+            android.view.View v0_1 = this.c;
+            if (v0_1 != null) {
+                android.view.View v0_2 = v0_1.inflate(com.mycompany.app.soulbrowser.R$layout.editor_text_object, 0);
+                android.widget.FrameLayout v7_1 = ((android.widget.FrameLayout) v0_2.findViewById(com.mycompany.app.soulbrowser.R$id.text_frame));
+                android.widget.TextView v9_1 = ((android.widget.TextView) v0_2.findViewById(com.mycompany.app.soulbrowser.R$id.text_view));
+                android.widget.ImageView v1_5 = ((android.widget.ImageView) v0_2.findViewById(com.mycompany.app.soulbrowser.R$id.text_close));
+                if (p14 != 1) {
+                    v9_1.setTextColor(p13);
+                } else {
+                    v9_1.setLayerType(1, 0);
+                    v9_1.setGravity(17);
+                    v9_1.setTextSize(1, 1108344832);
+                }
+                v9_1.setText(p15);
+                int v15_1 = this.a;
+                android.widget.ImageView v10 = this.e;
+                com.mycompany.app.editor.core.PhotoEditor$3 v11 = new com.mycompany.app.editor.core.PhotoEditor$3;
+                v11(this, v0_2, v1_5, v7_1, p14, v9_1);
+                java.util.ArrayList v13_4 = new com.mycompany.app.editor.core.PhotoTouchListener();
+                if (v15_1 != 0) {
+                    v13_4.c = com.mycompany.app.main.MainUtil.E(v15_1, 1065353216);
+                    v13_4.p = -1;
+                    v13_4.m = v10;
+                    v13_4.l = v11;
+                    v13_4.j = new com.mycompany.app.editor.core.ScaleGestureDetector(new com.mycompany.app.editor.core.PhotoTouchListener$1(v13_4));
+                    v13_4.k = new android.view.GestureDetector(v15_1, new com.mycompany.app.editor.core.PhotoTouchListener$2(v13_4));
+                }
+                v0_2.setOnTouchListener(v13_4);
+                v1_5.setOnClickListener(new com.mycompany.app.editor.core.PhotoEditor$4(this, v0_2));
+                this.c(0);
+                java.util.ArrayList v13_8 = new android.widget.RelativeLayout$LayoutParams(-2, -2);
+                v13_8.addRule(13, -1);
+                this.d.addView(v0_2, v13_8);
+                this.h.clear();
+                this.g.add(v0_2);
+                this.g();
+            }
+        }
+        return;
+    }
+
+    public final void b(int p3, int p4, String p5)
+    {
+        if (this.c == null) {
+            com.mycompany.app.main.MainApp.H(this.a, new com.mycompany.app.editor.core.PhotoEditor$2(this, p5, p3, p4));
+            return;
+        } else {
+            this.a(p3, p4, p5);
+            return;
+        }
+    }
+
+    public final void c(android.view.View p6)
+    {
+        int v0_0 = this.d;
+        if (v0_0 != 0) {
+            int v0_1 = v0_0.getChildCount();
+            int v2 = 0;
+            while (v2 < v0_1) {
+                android.widget.ImageView v3_0 = this.d.getChildAt(v2);
+                if ((v3_0 != null) && ((p6 == null) || (!p6.equals(v3_0)))) {
+                    int v4_3 = ((android.widget.FrameLayout) v3_0.findViewById(com.mycompany.app.soulbrowser.R$id.text_frame));
+                    if (v4_3 != 0) {
+                        v4_3.setBackgroundResource(0);
+                    }
+                    android.widget.ImageView v3_2 = ((android.widget.ImageView) v3_0.findViewById(com.mycompany.app.soulbrowser.R$id.text_close));
+                    if (v3_2 != null) {
+                        v3_2.setVisibility(8);
+                    }
+                }
+                v2++;
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void d()
+    {
+        java.util.ArrayList v0_0 = this.h;
+        if (v0_0 != null) {
+            java.util.ArrayList v0_1 = v0_0.size();
+            if (v0_1 != null) {
+                java.util.ArrayList v0_3 = (v0_1 - 1);
+                android.view.View v1_2 = ((android.view.View) this.h.get(v0_3));
+                if (!(v1_2 instanceof com.mycompany.app.editor.core.PhotoDrawView)) {
+                    if (this.d.indexOfChild(v1_2) != -1) {
+                        this.d.removeView(v1_2);
+                    } else {
+                        this.d.addView(v1_2);
+                    }
+                } else {
+                    com.mycompany.app.editor.core.PhotoEditorView v2_5 = this.f;
+                    java.util.Stack v3_1 = v2_5.s;
+                    if ((v3_1 != null) && (!v3_1.empty())) {
+                        v2_5.r.push(((com.mycompany.app.editor.core.PhotoDrawView$SaveLine) v2_5.s.pop()));
+                        v2_5.invalidate();
+                    }
+                }
+                this.h.remove(v0_3);
+                this.g.add(v1_2);
+                this.g();
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void e()
+    {
+        com.mycompany.app.editor.core.PhotoEditorView v0_0 = this.g;
+        if (v0_0 != null) {
+            com.mycompany.app.editor.core.PhotoEditorView v0_4 = v0_0.iterator();
+            while (v0_4.hasNext()) {
+                int v1_3 = ((android.view.View) v0_4.next());
+                if (!(v1_3 instanceof com.mycompany.app.editor.core.PhotoDrawView)) {
+                    this.d.removeView(v1_3);
+                }
+            }
+            com.mycompany.app.editor.core.PhotoEditorView v0_5 = this.f;
+            int v1_5 = v0_5.r;
+            if (v1_5 != 0) {
+                v1_5.clear();
+                v0_5.s.clear();
+                v0_5.invalidate();
+            }
+            this.g.clear();
+            this.h.clear();
+            this.g();
+            this.d.setEffectType(0);
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void f(com.mycompany.app.editor.core.PhotoEffectView$PhotoSaveListener p4)
+    {
+        com.mycompany.app.editor.core.PhotoEffectView$PhotoSaveListener v0_0 = this.d;
+        if (v0_0 != null) {
+            com.mycompany.app.editor.core.PhotoEditor$5 v1_1 = new com.mycompany.app.editor.core.PhotoEditor$5(this, p4);
+            int v4_2 = v0_0.m;
+            if (v4_2 != 0) {
+                if (v0_0.o != 0) {
+                    com.mycompany.app.editor.core.PhotoEditorView$1 v2_2 = new com.mycompany.app.editor.core.PhotoEditorView$1(v0_0, v1_1);
+                    if (v4_2.r == null) {
+                        v4_2.r = v2_2;
+                        v4_2.requestRender();
+                    }
+                } else {
+                    v1_1.a(0);
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void g()
+    {
+        int v0_0 = this.g;
+        if (v0_0 != 0) {
+            int v0_2;
+            int v2 = 0;
+            if (v0_0.size() <= 0) {
+                v0_2 = 0;
+            } else {
+                v0_2 = 1;
+            }
+            if (this.h.size() > 0) {
+                v2 = 1;
+            }
+            this.b.a(v0_2, v2);
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void h()
+    {
+        java.util.ArrayList v0_0 = this.g;
+        if (v0_0 != null) {
+            java.util.ArrayList v0_1 = v0_0.size();
+            if (v0_1 != null) {
+                java.util.ArrayList v0_3 = (v0_1 - 1);
+                android.view.View v1_2 = ((android.view.View) this.g.get(v0_3));
+                if (!(v1_2 instanceof com.mycompany.app.editor.core.PhotoDrawView)) {
+                    if (this.d.indexOfChild(v1_2) != -1) {
+                        this.d.removeView(v1_2);
+                    } else {
+                        this.d.addView(v1_2);
+                    }
+                } else {
+                    com.mycompany.app.editor.core.PhotoEditorView v2_5 = this.f;
+                    java.util.Stack v3_1 = v2_5.r;
+                    if ((v3_1 != null) && (!v3_1.empty())) {
+                        v2_5.s.push(((com.mycompany.app.editor.core.PhotoDrawView$SaveLine) v2_5.r.pop()));
+                        v2_5.invalidate();
+                    }
+                }
+                this.g.remove(v0_3);
+                this.h.add(v1_2);
+                this.g();
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+}

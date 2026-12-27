@@ -1,0 +1,289 @@
+package com.mycompany.app.view;
+public class MyAreaView extends android.view.View {
+    public int A;
+    public int B;
+    public float C;
+    public android.graphics.RectF D;
+    public boolean E;
+    public boolean F;
+    public final boolean G;
+    public final int c;
+    public final int j;
+    public final int k;
+    public final float l;
+    public boolean m;
+    public android.graphics.Paint n;
+    public android.graphics.Paint o;
+    public int p;
+    public int q;
+    public int r;
+    public int s;
+    public int t;
+    public int u;
+    public int v;
+    public int w;
+    public boolean x;
+    public int y;
+    public int z;
+
+    public MyAreaView(android.content.Context p3, android.util.AttributeSet p4)
+    {
+        super(p3, p4);
+        super.m = 1;
+        float v0_10 = super.getResources();
+        super.c = v0_10.getDimensionPixelSize(com.mycompany.app.soulbrowser.R$dimen.area_size);
+        super.j = v0_10.getDimensionPixelSize(com.mycompany.app.soulbrowser.R$dimen.area_padding);
+        super.l = com.mycompany.app.main.MainUtil.E(p3, 1056964608);
+        super.k = ((super.c * super.c) / 2);
+        super.G = com.mycompany.app.main.MainUtil.t5(p3);
+        android.graphics.Paint v3_3 = new android.graphics.Paint();
+        super.n = v3_3;
+        v3_3.setAntiAlias(1);
+        super.n.setColor(-1);
+        super.n.setStyle(android.graphics.Paint$Style.STROKE);
+        super.n.setStrokeWidth((super.l * 1073741824));
+        android.graphics.Paint v3_8 = new android.graphics.Paint();
+        super.o = v3_8;
+        v3_8.setAntiAlias(1);
+        super.o.setStyle(android.graphics.Paint$Style.FILL);
+        super.o.setColor(-1577058305);
+        return;
+    }
+
+    public final boolean a()
+    {
+        if ((this.E) || (!this.b())) {
+            int v0_2 = 0;
+        } else {
+            v0_2 = 1;
+        }
+        return v0_2;
+    }
+
+    public final boolean b()
+    {
+        int v0_0 = this.D;
+        int v1 = 0;
+        if (v0_0 != 0) {
+            if ((this.y != 0) && ((this.z != 0) && ((((int) v0_0.width()) > this.y) || (((int) this.D.height()) > this.z)))) {
+                v1 = 1;
+            }
+            return v1;
+        } else {
+            return 0;
+        }
+    }
+
+    public final boolean c(int p5, int p6, int p7, int p8, int p9, int p10, boolean p11)
+    {
+        int v0_0 = this.getLeft();
+        if (this.G) {
+            v0_0 = (this.getWidth() - v0_0);
+        }
+        if ((this.p != p5) || ((this.q != p6) || ((this.r != p7) || ((this.s != p8) || ((this.t != p9) || ((this.u != p10) || ((this.v != this.getTop()) || ((this.w != v0_0) || (this.x != p11))))))))) {
+            this.p = p5;
+            this.q = p6;
+            this.r = p7;
+            this.s = p8;
+            this.t = p9;
+            this.u = p10;
+            this.v = this.getTop();
+            this.w = v0_0;
+            this.x = p11;
+            int v5_7 = this.p;
+            this.y = v5_7;
+            this.z = this.q;
+            int v6_5 = this.r;
+            if (v6_5 != 0) {
+                android.widget.RelativeLayout$LayoutParams v9_3 = this.s;
+                if (v9_3 != null) {
+                    android.widget.RelativeLayout$LayoutParams v9_5 = (((float) v9_3) / ((float) v6_5));
+                    if (p11 != 0) {
+                        this.z = Math.max(Math.round((((float) v5_7) * v9_5)), this.z);
+                    }
+                    int v5_1 = Math.min(this.c, ((this.t - this.w) - this.j));
+                    int v6_1 = Math.round((((float) v5_1) * v9_5));
+                    int v10_8 = Math.min(this.c, ((this.u - this.v) - this.j));
+                    if (v6_1 > v10_8) {
+                        v5_1 = Math.round((((float) v10_8) / v9_5));
+                        v6_1 = v10_8;
+                    }
+                    if (!this.F) {
+                        while ((v5_1 * v6_1) > this.k) {
+                            int v10_11 = this.c;
+                            if ((v5_1 < (v10_11 / 2)) || (v6_1 < (v10_11 / 2))) {
+                                break;
+                            }
+                            v5_1 -= 10;
+                            v6_1 = Math.round((((float) v5_1) * v9_5));
+                        }
+                    } else {
+                        int v10_1 = com.mycompany.app.main.MainApp.w1;
+                        if (v5_1 < (v10_1 * 2)) {
+                            v5_1 = (v10_1 * 2);
+                            v6_1 = Math.round((((float) v5_1) * v9_5));
+                            int v10_4 = ((this.u - this.v) - this.j);
+                            if (v6_1 > v10_4) {
+                                v5_1 = Math.round((((float) v10_4) / v9_5));
+                                v6_1 = v10_4;
+                            }
+                        }
+                    }
+                    this.A = v5_1;
+                    this.B = v6_1;
+                    android.widget.RelativeLayout$LayoutParams v9_2 = ((android.widget.RelativeLayout$LayoutParams) this.getLayoutParams());
+                    v9_2.width = v5_1;
+                    v9_2.height = v6_1;
+                    this.requestLayout();
+                    this.C = 0;
+                    this.setAlpha(0);
+                    this.invalidate();
+                    return 1;
+                }
+            }
+            this.A = 0;
+            this.B = 0;
+            int v5_5 = ((android.widget.RelativeLayout$LayoutParams) this.getLayoutParams());
+            v5_5.width = 0;
+            v5_5.height = 0;
+            this.C = 0;
+            this.setAlpha(0);
+            this.invalidate();
+            return 1;
+        } else {
+            this.invalidate();
+            return 0;
+        }
+    }
+
+    public final void d(int p9, int p10)
+    {
+        this.c(this.p, this.q, this.r, this.s, p9, p10, this.x);
+        return;
+    }
+
+    public final void invalidate()
+    {
+        if (this.m) {
+            super.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onDraw(android.graphics.Canvas p16)
+    {
+        if (this.m) {
+            if ((this.n != null) && ((this.o != null) && (this.D != null))) {
+                if (this.a()) {
+                    float v1_2 = this.getWidth();
+                    float v3_0 = this.getHeight();
+                    if ((v1_2 == this.A) && (v3_0 == this.B)) {
+                        float v1_3 = ((float) v1_2);
+                        int v2_2 = (v1_3 / this.D.width());
+                        float v3_1 = ((float) v3_0);
+                        float v4_4 = (v3_1 / this.D.height());
+                        float v5_0 = this.D;
+                        int v7_0 = this.l;
+                        float v6_3 = (((- v5_0.left) * v2_2) + v7_0);
+                        float v5_4 = (((- v5_0.top) * v4_4) + v7_0);
+                        int v2_4 = (((((float) this.y) * v2_2) + v6_3) - v7_0);
+                        float v4_5 = (((((float) this.z) * v4_4) + v5_4) - v7_0);
+                        p16.drawColor(-1593835520);
+                        float v9_0 = v6_3;
+                        float v10_0 = v5_4;
+                        float v11_0 = v2_4;
+                        float v12_0 = v4_5;
+                        p16.drawRect(v9_0, v10_0, v11_0, v12_0, this.o);
+                        p16.drawRect(v9_0, v10_0, v11_0, v12_0, this.n);
+                        float v12_1 = this.l;
+                        p16.drawLine(v12_1, v12_1, (v1_3 - v12_1), v12_1, this.n);
+                        float v9_2 = this.l;
+                        p16.drawLine(v9_2, (v3_1 - v9_2), (v1_3 - v9_2), (v3_1 - v9_2), this.n);
+                        float v11_3 = this.l;
+                        p16.drawLine(v11_3, v11_3, v11_3, (v3_1 - v11_3), this.n);
+                        float v10_4 = this.l;
+                        p16.drawLine((v1_3 - v10_4), v10_4, (v1_3 - v10_4), (v3_1 - v10_4), this.n);
+                        float v1_7 = this.C;
+                        if (v1_7 < 1065353216) {
+                            float v1_8 = (v1_7 + 1036831949);
+                            this.C = v1_8;
+                            this.setAlpha(v1_8);
+                            this.invalidate();
+                        }
+                        return;
+                    } else {
+                        this.C = 0;
+                        return;
+                    }
+                } else {
+                    this.C = 0;
+                    return;
+                }
+            } else {
+                this.C = 0;
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void onLayout(boolean p9, int p10, int p11, int p12, int p13)
+    {
+        this = super.onLayout(p9, p10, p11, p12, p13);
+        if ((p9) && ((p11 != this.v) && (this.b()))) {
+            this.c(this.p, this.q, this.r, this.s, this.t, this.u, this.x);
+        }
+        return;
+    }
+
+    public void setFullMode(boolean p1)
+    {
+        this.F = p1;
+        return;
+    }
+
+    public void setRect2(android.graphics.RectF p10)
+    {
+        if (this.m) {
+            this.D = p10;
+            if (!this.c(this.p, this.q, this.r, this.s, this.t, this.u, this.x)) {
+                if ((this.A != 0) && (this.B != 0)) {
+                    int v10_4 = this.getWidth();
+                    int v0_1 = this.getHeight();
+                    if ((v10_4 != this.A) || (v0_1 != this.B)) {
+                        int v10_7 = ((android.widget.RelativeLayout$LayoutParams) this.getLayoutParams());
+                        v10_7.width = this.A;
+                        v10_7.height = this.B;
+                        this.requestLayout();
+                        this.C = 0;
+                        this.setAlpha(0);
+                        this.invalidate();
+                    } else {
+                        return;
+                    }
+                }
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public void setSkipDraw(boolean p2)
+    {
+        if (this.E != p2) {
+            this.E = p2;
+            this.C = 0;
+            this.setAlpha(0);
+            this.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+}

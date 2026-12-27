@@ -1,0 +1,113 @@
+package com.mycompany.app.web;
+public class WebSnsInsta {
+    public com.mycompany.app.main.MainActivity a;
+    public android.content.Context b;
+    public com.mycompany.app.web.WebSnsTask$SnsTaskListener c;
+    public android.view.ViewGroup d;
+    public android.webkit.WebView e;
+    public String f;
+    public boolean g;
+    public boolean h;
+    public boolean i;
+    public boolean j;
+    public boolean k;
+    public String l;
+    public String m;
+    public String n;
+    public String o;
+    public String p;
+    public String q;
+    public String r;
+
+    public static void a(com.mycompany.app.web.WebSnsInsta p3)
+    {
+        if (p3.k) {
+            p3.i = 0;
+            p3.j = 0;
+        } else {
+            int v0_2 = p3.e;
+            if (v0_2 != 0) {
+                if (!p3.i) {
+                    p3.i = 1;
+                    v0_2.post(new com.mycompany.app.web.WebSnsInsta$7(p3));
+                } else {
+                    p3.j = 1;
+                }
+            }
+        }
+        return;
+    }
+
+    public static void b(com.mycompany.app.web.WebSnsInsta p1, String p2)
+    {
+        if (p1.e != null) {
+            if (!com.mycompany.app.main.MainUtil.h5(p2)) {
+                if (!p1.g) {
+                    p1.g = 1;
+                    android.webkit.WebView v2_7 = p1.e;
+                    if (v2_7 != null) {
+                        v2_7.post(new com.mycompany.app.web.WebSnsInsta$5(p1));
+                    }
+                }
+            } else {
+                if (p1.g) {
+                    p1.g = 0;
+                    android.webkit.WebView v2_3 = p1.e;
+                    if (v2_3 != null) {
+                        v2_3.post(new com.mycompany.app.web.WebSnsInsta$4(p1));
+                    }
+                }
+            }
+        }
+        return;
+    }
+
+    public static String c(String p3, String p4)
+    {
+        if (p3 != null) {
+            if (p4 != 0) {
+                int v1_2 = p4.length();
+                if (v1_2 != 0) {
+                    int v4_2 = p3.indexOf(p4);
+                    if (v4_2 != -1) {
+                        int v4_1 = (v4_2 + v1_2);
+                        int v1_1 = p3.indexOf("\"", v4_1);
+                        if (v1_1 > v4_1) {
+                            return p3.substring(v4_1, v1_1);
+                        } else {
+                            return 0;
+                        }
+                    } else {
+                        return 0;
+                    }
+                } else {
+                    return 0;
+                }
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final void d()
+    {
+        android.webkit.WebView v0 = this.e;
+        if (v0 != null) {
+            com.mycompany.app.main.MainUtil.l6(v0);
+            this.e = 0;
+        }
+        this.a = 0;
+        this.b = 0;
+        this.c = 0;
+        this.d = 0;
+        this.f = 0;
+        this.l = 0;
+        this.m = 0;
+        this.n = 0;
+        this.o = 0;
+        this.p = 0;
+        return;
+    }
+}

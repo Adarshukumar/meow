@@ -1,0 +1,64 @@
+package com.mycompany.app.setting;
+public class SettingInfo extends com.mycompany.app.setting.SettingActivity {
+    public static final synthetic int D1;
+
+    public SettingInfo()
+    {
+        return;
+    }
+
+    public static java.util.ArrayList D0(android.content.Context p17)
+    {
+        java.util.ArrayList v0_1 = new java.util.ArrayList();
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v8 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v8(p17, 33, 1, com.mycompany.app.soulbrowser.R$string.app_ver, 0, 0);
+        v0_1.add(v8);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_0 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v1_0(p17, 33, 3, com.mycompany.app.soulbrowser.R$string.notice_tos, 0, 0);
+        v0_1.add(v1_0);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_1 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v1_1(p17, 33, 4, com.mycompany.app.soulbrowser.R$string.notice_privacy, 0, 0);
+        v0_1.add(v1_1);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_2 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v1_2(p17, 33, 5, com.mycompany.app.soulbrowser.R$string.license, 0, 0);
+        v0_1.add(v1_2);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_3 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v1_3(p17, 33, 7, com.mycompany.app.soulbrowser.R$string.home_page, 0, 0);
+        v0_1.add(v1_3);
+        return v0_1;
+    }
+
+    public final void onCreate(android.os.Bundle p5)
+    {
+        super.onCreate(p5);
+        this.A0(com.mycompany.app.soulbrowser.R$layout.setting_list, com.mycompany.app.soulbrowser.R$string.info);
+        this.u1 = com.mycompany.app.main.MainApp.x1;
+        com.mycompany.app.setting.SettingListAdapter v5_2 = new com.mycompany.app.setting.SettingListAdapter(((java.util.ArrayList) this.s0()), 0, this.s1, new com.mycompany.app.setting.SettingInfo$1(this));
+        this.t1 = v5_2;
+        this.r1.setAdapter(v5_2);
+        this.B0();
+        return;
+    }
+
+    public final java.util.List s0()
+    {
+        java.util.ArrayList v0_1 = new java.util.ArrayList();
+        v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(0, 1));
+        v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(1, com.mycompany.app.soulbrowser.R$string.app_ver, com.mycompany.app.main.MainUtil.J3(this.N0), 3));
+        v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(2, 0));
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_4 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v1_4(3, com.mycompany.app.soulbrowser.R$string.notice_tos, 0, 0, 1);
+        v0_1.add(v1_4);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_5 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v1_5(4, com.mycompany.app.soulbrowser.R$string.notice_privacy, 0, 0, 0);
+        v0_1.add(v1_5);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_6 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v1_6(5, com.mycompany.app.soulbrowser.R$string.license, 0, 0, 2);
+        v0_1.add(v1_6);
+        v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(6, 0));
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_9 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v1_9(7, com.mycompany.app.soulbrowser.R$string.home_page, 0, 0, 3);
+        com.mycompany.app.dialog.a.w(v0_1, v1_9, 8, 0);
+        return v0_1;
+    }
+}

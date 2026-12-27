@@ -1,0 +1,236 @@
+package com.mycompany.app.view;
+public class MyLineRelative extends android.widget.RelativeLayout {
+    public boolean c;
+    public boolean j;
+    public final boolean k;
+    public final boolean l;
+    public final boolean m;
+    public final boolean n;
+    public int o;
+    public final float p;
+    public android.graphics.Paint q;
+    public android.graphics.Paint r;
+    public float s;
+    public float t;
+    public boolean u;
+    public float v;
+    public boolean w;
+    public android.animation.AnimatorSet x;
+    public int y;
+    public int z;
+
+    public MyLineRelative(android.content.Context p5, android.util.AttributeSet p6)
+    {
+        super(p5, p6);
+        super.c = 1;
+        super.w = com.mycompany.app.main.MainApp.B1;
+        if (p6 != 0) {
+            android.content.res.TypedArray v5_1 = p5.obtainStyledAttributes(p6, com.mycompany.app.soulbrowser.R$styleable.MyLine);
+            android.graphics.Paint$Style v1_0 = 0;
+            super.k = v5_1.getBoolean(com.mycompany.app.soulbrowser.R$styleable.MyLine_lineUp, 0);
+            super.l = v5_1.getBoolean(com.mycompany.app.soulbrowser.R$styleable.MyLine_lineDn, 0);
+            super.m = v5_1.getBoolean(com.mycompany.app.soulbrowser.R$styleable.MyLine_lineLt, 0);
+            super.n = v5_1.getBoolean(com.mycompany.app.soulbrowser.R$styleable.MyLine_lineRt, 0);
+            super.o = v5_1.getDimensionPixelSize(com.mycompany.app.soulbrowser.R$styleable.MyLine_linePad, 0);
+            if ((super.k) || ((super.l) || ((super.m) || (super.n)))) {
+                v1_0 = 1;
+            }
+            super.j = v1_0;
+            if (v1_0 != null) {
+                int v6_15 = v5_1.getColor(com.mycompany.app.soulbrowser.R$styleable.MyLine_lineColor, -2434342);
+                float v2_2 = ((float) v5_1.getDimensionPixelSize(com.mycompany.app.soulbrowser.R$styleable.MyLine_lineSize, 1));
+                if ((v6_15 != 0) && (v2_2 != 0)) {
+                    if ((com.mycompany.app.main.MainApp.B1) && (v6_15 == -2434342)) {
+                        v6_15 = -12632257;
+                    }
+                    super.p = (v2_2 / 1073741824);
+                    android.graphics.Paint$Style v1_7 = new android.graphics.Paint();
+                    super.q = v1_7;
+                    v1_7.setAntiAlias(1);
+                    super.q.setStyle(android.graphics.Paint$Style.STROKE);
+                    super.q.setColor(v6_15);
+                    super.q.setStrokeWidth(v2_2);
+                }
+            }
+            v5_1.recycle();
+        }
+        return;
+    }
+
+    public final void a()
+    {
+        int v0_0 = this.x;
+        if (v0_0 != 0) {
+            v0_0.cancel();
+            this.x = 0;
+        }
+        this.c = 0;
+        this.q = 0;
+        this.r = 0;
+        return;
+    }
+
+    public final void b()
+    {
+        com.mycompany.app.view.MyLineRelative$3 v1_0 = this.x;
+        if (v1_0 != null) {
+            v1_0.cancel();
+        }
+        com.mycompany.app.view.MyLineRelative$3 v1_7;
+        if (!com.mycompany.app.main.MainApp.B1) {
+            v1_7 = -5854742;
+        } else {
+            v1_7 = -10395295;
+        }
+        this.y = v1_7;
+        this.z = 0;
+        android.animation.ValueAnimator v2_1 = android.animation.ValueAnimator.ofInt(new int[] {0, 140}));
+        com.mycompany.app.view.MyLineRelative$3 v1_3 = android.animation.ValueAnimator.ofInt(new int[] {140, 0}));
+        v2_1.addUpdateListener(new com.mycompany.app.view.MyLineRelative$1(this));
+        v1_3.addUpdateListener(new com.mycompany.app.view.MyLineRelative$2(this));
+        android.animation.AnimatorSet v3_5 = new android.animation.AnimatorSet();
+        this.x = v3_5;
+        v3_5.setDuration(1400);
+        android.animation.AnimatorSet v3_6 = this.x;
+        android.animation.Animator[] v4_2 = new android.animation.Animator[2];
+        v4_2[0] = v2_1;
+        v4_2[1] = v1_3;
+        v3_6.playSequentially(v4_2);
+        this.x.addListener(new com.mycompany.app.view.MyLineRelative$3(this));
+        this.x.start();
+        return;
+    }
+
+    public final void dispatchDraw(android.graphics.Canvas p10)
+    {
+        if (this.c) {
+            float v0_5 = this.v;
+            if (v0_5 < 0) {
+                p10.translate(0, v0_5);
+            }
+            super.dispatchDraw(p10);
+            if (this.x != null) {
+                p10.drawColor(com.mycompany.app.main.MainUtil.q0(this.y, this.z));
+            }
+            if ((this.j) && (this.q != null)) {
+                float v0_6 = this.getWidth();
+                float v1_1 = this.getHeight();
+                android.graphics.Canvas v3_0 = com.mycompany.app.main.MainApp.B1;
+                if (this.w != v3_0) {
+                    this.w = v3_0;
+                    try {
+                        android.graphics.Canvas v3_1;
+                        if (v3_0 == null) {
+                            v3_1 = -2434342;
+                        } else {
+                            v3_1 = -12632257;
+                        }
+                    } catch (float v2_2) {
+                        v2_2.printStackTrace();
+                    }
+                    this.q.setColor(v3_1);
+                }
+                if (this.k) {
+                    float v2_4 = this.o;
+                    float v7_0 = this.p;
+                    p10.drawLine(((float) v2_4), v7_0, ((float) (v0_6 - v2_4)), v7_0, this.q);
+                }
+                if (this.l) {
+                    float v2_8 = this.o;
+                    android.graphics.Canvas v3_3 = ((float) v1_1);
+                    int v5_1 = this.p;
+                    p10.drawLine(((float) v2_8), (v3_3 - v5_1), ((float) (v0_6 - v2_8)), (v3_3 - v5_1), this.q);
+                }
+                if (this.m) {
+                    float v6_3 = this.p;
+                    p10.drawLine(v6_3, 0, v6_3, ((float) v1_1), this.q);
+                }
+                if (this.n) {
+                    float v0_7 = ((float) v0_6);
+                    float v2_13 = this.p;
+                    p10.drawLine((v0_7 - v2_13), 0, (v0_7 - v2_13), ((float) v1_1), this.q);
+                }
+            }
+            float v0_9 = this.r;
+            if (v0_9 != 0) {
+                if (!this.u) {
+                    float v1_4 = this.t;
+                    p10.drawCircle(v1_4, (1073741824 * v1_4), this.s, v0_9);
+                } else {
+                    float v1_5 = this.t;
+                    p10.drawCircle((((float) this.getWidth()) - v1_5), (v1_5 * 1073741824), this.s, this.r);
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void invalidate()
+    {
+        if (this.c) {
+            super.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public void setDrawLine(boolean p2)
+    {
+        if (this.j != p2) {
+            this.j = p2;
+            this.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public void setLinePad(int p2)
+    {
+        if (this.o != p2) {
+            this.o = p2;
+            this.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public void setNoti(boolean p2)
+    {
+        if (p2 == 0) {
+            if (this.r != null) {
+                this.r = 0;
+                this.invalidate();
+            }
+        } else {
+            if (this.r == null) {
+                int v2_9 = new android.graphics.Paint();
+                this.r = v2_9;
+                v2_9.setAntiAlias(1);
+                this.r.setStyle(android.graphics.Paint$Style.FILL);
+                this.r.setColor(-65536);
+                int v2_4 = this.getContext();
+                this.u = com.mycompany.app.main.MainUtil.t5(v2_4);
+                this.s = ((float) com.mycompany.app.main.MainApp.y1);
+                this.t = com.mycompany.app.main.MainUtil.E(v2_4, 1092616192);
+                this.invalidate();
+            }
+        }
+        return;
+    }
+
+    public void setTransY(float p2)
+    {
+        if (Float.compare(this.v, p2) != 0) {
+            this.v = p2;
+            this.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+}

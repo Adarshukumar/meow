@@ -1,0 +1,31 @@
+package com.mycompany.app.image;
+public class ImageSeekBar extends android.widget.SeekBar {
+
+    public ImageSeekBar(android.content.Context p1, android.util.AttributeSet p2)
+    {
+        super(p1, p2);
+        super.setSplitTrack(0);
+        return;
+    }
+
+    public final void draw(android.graphics.Canvas p5)
+    {
+        if (com.mycompany.app.pref.PrefImage.q) {
+            p5.scale(-1082130432, 1065353216, (((float) this.getWidth()) / 1073741824), (((float) this.getHeight()) / 1073741824));
+        }
+        super.draw(p5);
+        return;
+    }
+
+    public final boolean onTouchEvent(android.view.MotionEvent p3)
+    {
+        if (this.isEnabled()) {
+            if (com.mycompany.app.pref.PrefImage.q) {
+                p3.setLocation((((float) this.getWidth()) - p3.getX()), p3.getY());
+            }
+            return super.onTouchEvent(p3);
+        } else {
+            return 0;
+        }
+    }
+}

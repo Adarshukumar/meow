@@ -1,0 +1,232 @@
+package com.mycompany.app.dialog;
+public class DialogSetTabPos extends com.mycompany.app.view.MyDialogBottom {
+    public static final int[] p0;
+    public static final int[] q0;
+    public com.mycompany.app.main.MainActivity S;
+    public android.content.Context T;
+    public com.mycompany.app.dialog.DialogSetFull$DialogApplyListener U;
+    public android.view.View V;
+    public com.mycompany.app.view.MyButtonImage W;
+    public com.mycompany.app.view.MyButtonRelative X;
+    public android.widget.ImageView Y;
+    public com.mycompany.app.view.MyLineImage Z;
+    public com.mycompany.app.view.MyLineImage a0;
+    public com.mycompany.app.view.MyLineImage b0;
+    public com.mycompany.app.view.MyLineImage c0;
+    public com.mycompany.app.view.MyLineImage d0;
+    public com.mycompany.app.view.MyLineImage e0;
+    public com.mycompany.app.view.MySelectView f0;
+    public com.mycompany.app.view.MyLineRelative g0;
+    public android.view.View h0;
+    public android.widget.TextView i0;
+    public android.widget.TextView j0;
+    public com.mycompany.app.view.MyLineText k0;
+    public int l0;
+    public android.widget.PopupMenu m0;
+    public com.mycompany.app.dialog.DialogCastGuide n0;
+    public com.bumptech.glide.RequestManager o0;
+
+    static DialogSetTabPos()
+    {
+        com.mycompany.app.dialog.DialogSetTabPos.p0 = new int[] {1, 2, 3, 4, 0});
+        com.mycompany.app.dialog.DialogSetTabPos.q0 = new int[] {com.mycompany.app.soulbrowser.R$string.not_show, com.mycompany.app.soulbrowser.R$string.above_top, com.mycompany.app.soulbrowser.R$string.below_top, com.mycompany.app.soulbrowser.R$string.above_bot, com.mycompany.app.soulbrowser.R$string.below_bot});
+        return;
+    }
+
+    public DialogSetTabPos(com.mycompany.app.setting.SettingTab p1, com.mycompany.app.dialog.DialogSetFull$DialogApplyListener p2)
+    {
+        super(p1);
+        super.S = p1;
+        super.T = super.getContext();
+        super.U = p2;
+        super.l0 = com.mycompany.app.pref.PrefWeb.t;
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_set_tab_pos, new com.mycompany.app.dialog.DialogSetTabPos$1(super));
+        return;
+    }
+
+    public static void t(com.mycompany.app.dialog.DialogSetTabPos p5, boolean p6)
+    {
+        float v0_0 = p5.j0;
+        if ((v0_0 != 0) && (p5.o0 != null)) {
+            v0_0.setText(com.mycompany.app.dialog.DialogSetTabPos.q0[p5.l0]);
+            float v0_110 = p5.l0;
+            com.mycompany.app.view.MyLineImage v1_13 = com.bumptech.glide.load.engine.DiskCacheStrategy.a;
+            if (v0_110 != 1) {
+                if (v0_110 != 2) {
+                    if (v0_110 != 3) {
+                        if (v0_110 != 4) {
+                            if (!com.mycompany.app.main.MainApp.B1) {
+                                ((com.bumptech.glide.RequestBuilder) com.mycompany.app.dialog.a.f(com.mycompany.app.soulbrowser.R$drawable.sample_top_bar_w, p5.o0, v1_13)).H(p5.b0);
+                                ((com.bumptech.glide.RequestBuilder) com.mycompany.app.dialog.a.f(com.mycompany.app.soulbrowser.R$drawable.sample_bot_bar_w, p5.o0, v1_13)).H(p5.e0);
+                            } else {
+                                ((com.bumptech.glide.RequestBuilder) com.mycompany.app.dialog.a.f(com.mycompany.app.soulbrowser.R$drawable.sample_top_bar_b, p5.o0, v1_13)).H(p5.b0);
+                                ((com.bumptech.glide.RequestBuilder) com.mycompany.app.dialog.a.f(com.mycompany.app.soulbrowser.R$drawable.sample_bot_bar_b, p5.o0, v1_13)).H(p5.e0);
+                            }
+                            p5.b0.setVisibility(0);
+                            p5.c0.setVisibility(4);
+                            p5.d0.setVisibility(4);
+                            p5.e0.setVisibility(0);
+                            if (p6 != null) {
+                                p5.f0.a();
+                            }
+                        } else {
+                            if (!com.mycompany.app.main.MainApp.B1) {
+                                ((com.bumptech.glide.RequestBuilder) com.mycompany.app.dialog.a.f(com.mycompany.app.soulbrowser.R$drawable.sample_top_bar_w, p5.o0, v1_13)).H(p5.b0);
+                                ((com.bumptech.glide.RequestBuilder) com.mycompany.app.dialog.a.f(com.mycompany.app.soulbrowser.R$drawable.sample_bot_bar_w, p5.o0, v1_13)).H(p5.d0);
+                                ((com.bumptech.glide.RequestBuilder) com.mycompany.app.dialog.a.f(com.mycompany.app.soulbrowser.R$drawable.sample_tab_bar_w, p5.o0, v1_13)).H(p5.e0);
+                            } else {
+                                ((com.bumptech.glide.RequestBuilder) com.mycompany.app.dialog.a.f(com.mycompany.app.soulbrowser.R$drawable.sample_top_bar_b, p5.o0, v1_13)).H(p5.b0);
+                                ((com.bumptech.glide.RequestBuilder) com.mycompany.app.dialog.a.f(com.mycompany.app.soulbrowser.R$drawable.sample_bot_bar_b, p5.o0, v1_13)).H(p5.d0);
+                                ((com.bumptech.glide.RequestBuilder) com.mycompany.app.dialog.a.f(com.mycompany.app.soulbrowser.R$drawable.sample_tab_bar_b, p5.o0, v1_13)).H(p5.e0);
+                            }
+                            p5.b0.setVisibility(0);
+                            p5.c0.setVisibility(4);
+                            p5.d0.setVisibility(0);
+                            p5.e0.setVisibility(0);
+                            if (p6 != null) {
+                                p5.f0.setY(p5.e0.getY());
+                                p5.f0.c(0);
+                            }
+                        }
+                    } else {
+                        if (!com.mycompany.app.main.MainApp.B1) {
+                            ((com.bumptech.glide.RequestBuilder) com.mycompany.app.dialog.a.f(com.mycompany.app.soulbrowser.R$drawable.sample_top_bar_w, p5.o0, v1_13)).H(p5.b0);
+                            ((com.bumptech.glide.RequestBuilder) com.mycompany.app.dialog.a.f(com.mycompany.app.soulbrowser.R$drawable.sample_tab_bar_w, p5.o0, v1_13)).H(p5.d0);
+                            ((com.bumptech.glide.RequestBuilder) com.mycompany.app.dialog.a.f(com.mycompany.app.soulbrowser.R$drawable.sample_bot_bar_w, p5.o0, v1_13)).H(p5.e0);
+                        } else {
+                            ((com.bumptech.glide.RequestBuilder) com.mycompany.app.dialog.a.f(com.mycompany.app.soulbrowser.R$drawable.sample_top_bar_b, p5.o0, v1_13)).H(p5.b0);
+                            ((com.bumptech.glide.RequestBuilder) com.mycompany.app.dialog.a.f(com.mycompany.app.soulbrowser.R$drawable.sample_tab_bar_b, p5.o0, v1_13)).H(p5.d0);
+                            ((com.bumptech.glide.RequestBuilder) com.mycompany.app.dialog.a.f(com.mycompany.app.soulbrowser.R$drawable.sample_bot_bar_b, p5.o0, v1_13)).H(p5.e0);
+                        }
+                        p5.b0.setVisibility(0);
+                        p5.c0.setVisibility(4);
+                        p5.d0.setVisibility(0);
+                        p5.e0.setVisibility(0);
+                        if (p6 != null) {
+                            p5.f0.setY(p5.d0.getY());
+                            p5.f0.c(0);
+                        }
+                    }
+                } else {
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        ((com.bumptech.glide.RequestBuilder) com.mycompany.app.dialog.a.f(com.mycompany.app.soulbrowser.R$drawable.sample_top_bar_w, p5.o0, v1_13)).H(p5.b0);
+                        ((com.bumptech.glide.RequestBuilder) com.mycompany.app.dialog.a.f(com.mycompany.app.soulbrowser.R$drawable.sample_tab_bar_w, p5.o0, v1_13)).H(p5.c0);
+                        ((com.bumptech.glide.RequestBuilder) com.mycompany.app.dialog.a.f(com.mycompany.app.soulbrowser.R$drawable.sample_bot_bar_w, p5.o0, v1_13)).H(p5.e0);
+                    } else {
+                        ((com.bumptech.glide.RequestBuilder) com.mycompany.app.dialog.a.f(com.mycompany.app.soulbrowser.R$drawable.sample_top_bar_b, p5.o0, v1_13)).H(p5.b0);
+                        ((com.bumptech.glide.RequestBuilder) com.mycompany.app.dialog.a.f(com.mycompany.app.soulbrowser.R$drawable.sample_tab_bar_b, p5.o0, v1_13)).H(p5.c0);
+                        ((com.bumptech.glide.RequestBuilder) com.mycompany.app.dialog.a.f(com.mycompany.app.soulbrowser.R$drawable.sample_bot_bar_b, p5.o0, v1_13)).H(p5.e0);
+                    }
+                    p5.b0.setVisibility(0);
+                    p5.c0.setVisibility(0);
+                    p5.d0.setVisibility(4);
+                    p5.e0.setVisibility(0);
+                    if (p6 != null) {
+                        p5.f0.setY(p5.c0.getY());
+                        p5.f0.c(0);
+                    }
+                }
+            } else {
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    ((com.bumptech.glide.RequestBuilder) com.mycompany.app.dialog.a.f(com.mycompany.app.soulbrowser.R$drawable.sample_tab_bar_w, p5.o0, v1_13)).H(p5.b0);
+                    ((com.bumptech.glide.RequestBuilder) com.mycompany.app.dialog.a.f(com.mycompany.app.soulbrowser.R$drawable.sample_top_bar_w, p5.o0, v1_13)).H(p5.c0);
+                    ((com.bumptech.glide.RequestBuilder) com.mycompany.app.dialog.a.f(com.mycompany.app.soulbrowser.R$drawable.sample_bot_bar_w, p5.o0, v1_13)).H(p5.e0);
+                } else {
+                    ((com.bumptech.glide.RequestBuilder) com.mycompany.app.dialog.a.f(com.mycompany.app.soulbrowser.R$drawable.sample_tab_bar_b, p5.o0, v1_13)).H(p5.b0);
+                    ((com.bumptech.glide.RequestBuilder) com.mycompany.app.dialog.a.f(com.mycompany.app.soulbrowser.R$drawable.sample_top_bar_b, p5.o0, v1_13)).H(p5.c0);
+                    ((com.bumptech.glide.RequestBuilder) com.mycompany.app.dialog.a.f(com.mycompany.app.soulbrowser.R$drawable.sample_bot_bar_b, p5.o0, v1_13)).H(p5.e0);
+                }
+                p5.b0.setVisibility(0);
+                p5.c0.setVisibility(0);
+                p5.d0.setVisibility(4);
+                p5.e0.setVisibility(0);
+                if (p6 != null) {
+                    p5.f0.setY(p5.b0.getY());
+                    p5.f0.c(0);
+                }
+            }
+        }
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.T != null) {
+            com.mycompany.app.view.MyLineText v0_9 = this.n0;
+            if (v0_9 != null) {
+                v0_9.dismiss();
+                this.n0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_13 = this.m0;
+            if (v0_13 != null) {
+                v0_13.dismiss();
+                this.m0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_1 = this.W;
+            if (v0_1 != null) {
+                v0_1.h();
+                this.W = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_2 = this.X;
+            if (v0_2 != null) {
+                v0_2.c();
+                this.X = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_4 = this.Z;
+            if (v0_4 != null) {
+                v0_4.a();
+                this.Z = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_5 = this.a0;
+            if (v0_5 != null) {
+                v0_5.a();
+                this.a0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_6 = this.b0;
+            if (v0_6 != null) {
+                v0_6.a();
+                this.b0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_7 = this.c0;
+            if (v0_7 != null) {
+                v0_7.a();
+                this.c0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_8 = this.d0;
+            if (v0_8 != null) {
+                v0_8.a();
+                this.d0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_10 = this.e0;
+            if (v0_10 != null) {
+                v0_10.a();
+                this.e0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_11 = this.g0;
+            if (v0_11 != null) {
+                v0_11.a();
+                this.g0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_12 = this.k0;
+            if (v0_12 != null) {
+                v0_12.q();
+                this.k0 = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.U = 0;
+            this.V = 0;
+            this.Y = 0;
+            this.f0 = 0;
+            this.h0 = 0;
+            this.i0 = 0;
+            this.j0 = 0;
+            this.o0 = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+}

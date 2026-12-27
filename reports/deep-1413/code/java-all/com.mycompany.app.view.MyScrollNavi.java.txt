@@ -1,0 +1,325 @@
+package com.mycompany.app.view;
+public class MyScrollNavi extends android.view.View {
+    public boolean c;
+    public int j;
+    public android.graphics.Paint k;
+    public android.graphics.drawable.Drawable l;
+    public boolean m;
+    public int n;
+    public float o;
+    public float p;
+    public int q;
+    public int r;
+    public int s;
+    public android.animation.ValueAnimator t;
+    public android.animation.ValueAnimator u;
+
+    public MyScrollNavi(android.content.Context p1, android.util.AttributeSet p2)
+    {
+        super(p1, p2);
+        return;
+    }
+
+    public static synthetic void a(com.mycompany.app.view.MyScrollNavi p1)
+    {
+        p1.setOnlyVisibility(4);
+        return;
+    }
+
+    private void setOnlyVisibility(int p1)
+    {
+        super.setVisibility(p1);
+        return;
+    }
+
+    public final void b()
+    {
+        if (this.u == null) {
+            if ((this.t == null) && (this.getVisibility() == 0)) {
+                com.mycompany.app.view.MyScrollNavi$1 v3_1;
+                int v1_10 = this.q;
+                com.mycompany.app.view.MyScrollNavi$2 v2_0 = this.getTranslationX();
+                if (!this.m) {
+                    v3_1 = ((float) v1_10);
+                } else {
+                    v3_1 = ((float) (- v1_10));
+                }
+                float v4_1 = Math.abs((v3_1 - v2_0));
+                if (Float.compare(v4_1, 0) != 0) {
+                    long v5_3 = new float[2];
+                    v5_3[0] = v2_0;
+                    v5_3[1] = v3_1;
+                    com.mycompany.app.view.MyScrollNavi$1 v3_3 = android.animation.ValueAnimator.ofFloat(v5_3);
+                    this.t = v3_3;
+                    v3_3.setDuration(((long) ((1128792064 * v4_1) / ((float) v1_10))));
+                    if (android.os.Build$VERSION.SDK_INT >= 22) {
+                        com.mycompany.app.dialog.a.z(this.t);
+                    }
+                    this.t.addUpdateListener(new com.mycompany.app.view.MyScrollNavi$1(this, v2_0, v4_1));
+                    this.t.addListener(new com.mycompany.app.view.MyScrollNavi$2(this));
+                    int v1_7 = this.u;
+                    if (v1_7 != 0) {
+                        v1_7.cancel();
+                        this.u = 0;
+                    }
+                    this.setOnlyVisibility(0);
+                    this.t.start();
+                } else {
+                    if (this.u == null) {
+                        this.setOnlyVisibility(4);
+                    }
+                    return;
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void c()
+    {
+        if (this.u == null) {
+            int v3_0;
+            com.mycompany.app.view.MyScrollNavi$4 v2_8 = (this.q * 2);
+            if (this.getVisibility() != 0) {
+                v3_0 = 0;
+            } else {
+                v3_0 = this.getTranslationX();
+            }
+            float v5_2;
+            if (!this.m) {
+                v5_2 = ((float) (- v2_8));
+            } else {
+                v5_2 = ((float) v2_8);
+            }
+            float v6_1 = Math.abs((v5_2 - v3_0));
+            if (Float.compare(v6_1, 0) != 0) {
+                int v1_1 = new float[2];
+                v1_1[0] = v3_0;
+                v1_1[1] = v5_2;
+                int v1_2 = android.animation.ValueAnimator.ofFloat(v1_1);
+                this.u = v1_2;
+                v1_2.setDuration(((long) ((1137180672 * v6_1) / ((float) v2_8))));
+                if (android.os.Build$VERSION.SDK_INT >= 22) {
+                    com.mycompany.app.dialog.a.z(this.u);
+                }
+                this.u.addUpdateListener(new com.mycompany.app.view.MyScrollNavi$3(this, v3_0, v6_1));
+                this.u.addListener(new com.mycompany.app.view.MyScrollNavi$4(this));
+                int v1_7 = this.t;
+                if (v1_7 != 0) {
+                    v1_7.cancel();
+                    this.t = 0;
+                }
+                this.setOnlyVisibility(0);
+                this.u.start();
+                return;
+            } else {
+                if (this.t == null) {
+                    this.setOnlyVisibility(4);
+                }
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void d(boolean p2, boolean p3)
+    {
+        this.m = p3;
+        this.c = 1;
+        this.n = com.mycompany.app.main.MainApp.y1;
+        this.p = ((float) com.mycompany.app.main.MainApp.w1);
+        this.q = com.mycompany.app.main.MainApp.b1;
+        int v0_1 = new android.graphics.Paint();
+        this.k = v0_1;
+        v0_1.setAntiAlias(1);
+        this.k.setStyle(android.graphics.Paint$Style.FILL);
+        this.k.setColor(-509171222);
+        if (p2 == null) {
+            if (!this.m) {
+                this.j = com.mycompany.app.soulbrowser.R$drawable.outline_chevron_right_white_24;
+            } else {
+                this.j = com.mycompany.app.soulbrowser.R$drawable.outline_chevron_left_white_24;
+            }
+        } else {
+            if (!this.m) {
+                this.j = com.mycompany.app.soulbrowser.R$drawable.outline_chevron_left_white_24;
+            } else {
+                this.j = com.mycompany.app.soulbrowser.R$drawable.outline_chevron_right_white_24;
+            }
+        }
+        this.l = com.mycompany.app.main.MainUtil.R(this.getContext(), this.j);
+        return;
+    }
+
+    public final boolean e()
+    {
+        int v1 = 0;
+        if (this.f()) {
+            if (!this.m) {
+                if (this.getTranslationX() < ((float) this.n)) {
+                    v1 = 1;
+                }
+                return v1;
+            } else {
+                if ((- this.getTranslationX()) < ((float) this.n)) {
+                    v1 = 1;
+                }
+                return v1;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final boolean f()
+    {
+        if ((this.t != null) || ((this.u != null) || (this.getVisibility() != 0))) {
+            int v0_3 = 0;
+        } else {
+            v0_3 = 1;
+        }
+        return v0_3;
+    }
+
+    public final void g()
+    {
+        this.c = 0;
+        android.animation.ValueAnimator v0_1 = this.t;
+        if (v0_1 != null) {
+            v0_1.cancel();
+            this.t = 0;
+        }
+        android.animation.ValueAnimator v0_2 = this.u;
+        if (v0_2 != null) {
+            v0_2.cancel();
+            this.u = 0;
+        }
+        this.k = 0;
+        this.l = 0;
+        return;
+    }
+
+    public final void h(float p7, float p8)
+    {
+        int v0_1;
+        if (this.getVisibility() != 0) {
+            v0_1 = 0;
+        } else {
+            v0_1 = 1;
+        }
+        if (v0_1 == 0) {
+            this.o = p7;
+        }
+        float v2_2;
+        float v7_4 = this.q;
+        float v3_0 = 0;
+        if (!this.m) {
+            float v7_1 = ((float) v7_4);
+            v2_2 = ((p8 - this.o) + v7_1);
+            if (v2_2 >= 0) {
+                if (v2_2 <= v7_1) {
+                    v3_0 = v2_2;
+                } else {
+                    this.o = p8;
+                    v3_0 = v7_1;
+                }
+            } else {
+                this.o = (p8 + v7_1);
+            }
+        } else {
+            float v4_1 = ((float) v7_4);
+            v2_2 = ((p8 - this.o) - v4_1);
+            if (v2_2 <= 0) {
+                v3_0 = ((float) (- v7_4));
+                if (v2_2 >= v3_0) {
+                } else {
+                    this.o = p8;
+                }
+            } else {
+                this.o = (p8 - v4_1);
+            }
+        }
+        this.setTranslationX(v3_0);
+        if (v0_1 == 0) {
+            this.setVisibility(0);
+        }
+        return;
+    }
+
+    public final void invalidate()
+    {
+        if (this.c) {
+            super.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onDetachedFromWindow()
+    {
+        android.animation.ValueAnimator v0_0 = this.t;
+        if (v0_0 != null) {
+            v0_0.cancel();
+            this.t = 0;
+        }
+        android.animation.ValueAnimator v0_1 = this.u;
+        if (v0_1 != null) {
+            v0_1.cancel();
+            this.u = 0;
+        }
+        super.onDetachedFromWindow();
+        return;
+    }
+
+    public final void onDraw(android.graphics.Canvas p5)
+    {
+        if (this.c) {
+            android.graphics.drawable.Drawable v0_2 = this.k;
+            if ((v0_2 != null) && (this.l != null)) {
+                p5.drawCircle(((float) this.r), ((float) this.s), this.p, v0_2);
+                this.l.draw(p5);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onSizeChanged(int p3, int p4, int p5, int p6)
+    {
+        super.onSizeChanged(p3, p4, p5, p6);
+        this.r = Math.round((((float) p3) / 1073741824));
+        int v3_2 = Math.round((((float) p4) / 1073741824));
+        this.s = v3_2;
+        android.graphics.drawable.Drawable v4_1 = this.l;
+        if (v4_1 != null) {
+            int v5_1 = com.mycompany.app.main.MainApp.w1;
+            int v6_1 = this.r;
+            v4_1.setBounds((v6_1 - v5_1), (v3_2 - v5_1), (v6_1 + v5_1), (v3_2 + v5_1));
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public void setVisibility(int p3)
+    {
+        int v0_0 = this.t;
+        if (v0_0 != 0) {
+            v0_0.cancel();
+            this.t = 0;
+        }
+        int v0_1 = this.u;
+        if (v0_1 != 0) {
+            v0_1.cancel();
+            this.u = 0;
+        }
+        this.setAlpha(1065353216);
+        super.setVisibility(p3);
+        return;
+    }
+}

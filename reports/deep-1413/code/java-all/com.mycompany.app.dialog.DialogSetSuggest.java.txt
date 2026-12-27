@@ -1,0 +1,62 @@
+package com.mycompany.app.dialog;
+public class DialogSetSuggest extends com.mycompany.app.view.MyDialogBottom {
+    public static final int[] a0;
+    public static final int[] b0;
+    public android.app.Activity S;
+    public android.content.Context T;
+    public com.mycompany.app.view.MyRecyclerView U;
+    public com.mycompany.app.view.MyLineText V;
+    public com.mycompany.app.setting.SettingListAdapter W;
+    public android.widget.PopupMenu X;
+    public int Y;
+    public int Z;
+
+    static DialogSetSuggest()
+    {
+        com.mycompany.app.dialog.DialogSetSuggest.a0 = new int[] {com.mycompany.app.soulbrowser.R$string.not_used, com.mycompany.app.soulbrowser.R$string.duckduckgo, com.mycompany.app.soulbrowser.R$string.google});
+        com.mycompany.app.dialog.DialogSetSuggest.b0 = new int[] {2, 1, 0});
+        return;
+    }
+
+    public DialogSetSuggest(com.mycompany.app.setting.SettingCustom p2)
+    {
+        super(p2);
+        super.S = p2;
+        super.T = super.getContext();
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_set_list, new com.mycompany.app.dialog.DialogSetSuggest$1(super));
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.T != null) {
+            com.mycompany.app.setting.SettingListAdapter v0_4 = this.X;
+            if (v0_4 != null) {
+                v0_4.dismiss();
+                this.X = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_5 = this.U;
+            if (v0_5 != null) {
+                v0_5.m0();
+                this.U = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_1 = this.V;
+            if (v0_1 != null) {
+                v0_1.q();
+                this.V = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_2 = this.W;
+            if (v0_2 != null) {
+                v0_2.w();
+                this.W = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+}

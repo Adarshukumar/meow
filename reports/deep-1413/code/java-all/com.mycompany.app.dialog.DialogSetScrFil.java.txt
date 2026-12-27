@@ -1,0 +1,165 @@
+package com.mycompany.app.dialog;
+public class DialogSetScrFil extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int h0;
+    public com.mycompany.app.main.MainActivity S;
+    public android.content.Context T;
+    public com.mycompany.app.dialog.DialogSeekAudio$DialogSeekListener U;
+    public com.mycompany.app.view.MyDialogLinear V;
+    public com.mycompany.app.view.MyRecyclerView W;
+    public android.widget.TextView X;
+    public com.mycompany.app.view.MyLineText Y;
+    public com.mycompany.app.setting.SettingListAdapter Z;
+    public android.widget.PopupMenu a0;
+    public com.mycompany.app.dialog.DialogEditIcon b0;
+    public com.mycompany.app.view.MyDialogBottom c0;
+    public int d0;
+    public int e0;
+    public int f0;
+    public float g0;
+
+    public DialogSetScrFil(com.mycompany.app.web.WebViewActivity p1, com.mycompany.app.dialog.DialogSeekAudio$DialogSeekListener p2)
+    {
+        super(p1);
+        super.S = p1;
+        super.T = super.getContext();
+        super.U = p2;
+        super.d0 = com.mycompany.app.pref.PrefEditor.w;
+        super.e0 = com.mycompany.app.pref.PrefEditor.x;
+        super.f0 = com.mycompany.app.pref.PrefEditor.y;
+        super.g0 = com.mycompany.app.pref.PrefEditor.z;
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_set_dark, new com.mycompany.app.dialog.DialogSetScrFil$1(super));
+        return;
+    }
+
+    public static boolean v(float p1, int p2, int p3)
+    {
+        if ((com.mycompany.app.pref.PrefEditor.x == p2) && ((com.mycompany.app.pref.PrefEditor.y == p3) && (Float.compare(com.mycompany.app.pref.PrefEditor.z, p1) == 0))) {
+            return 0;
+        } else {
+            return 1;
+        }
+    }
+
+    public final void dismiss()
+    {
+        com.mycompany.app.setting.SettingListAdapter v0_0 = 0;
+        this.c = 0;
+        if (this.T != null) {
+            float v2_2 = com.mycompany.app.pref.PrefEditor.w;
+            if (this.d0 != v2_2) {
+                this.d0 = v2_2;
+                v0_0 = 1;
+            }
+            if (!com.mycompany.app.dialog.DialogSetScrFil.v(this.g0, this.e0, this.f0)) {
+                if (v0_0 != null) {
+                    com.mycompany.app.setting.SettingListAdapter v0_2 = this.t();
+                    int v1_3 = this.U;
+                    if (v1_3 != 0) {
+                        v1_3.a(v0_2);
+                    }
+                }
+            } else {
+                this.x(this.g0, this.e0, this.f0);
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_3 = this.b0;
+            if (v0_3 != null) {
+                v0_3.dismiss();
+                this.b0 = 0;
+            }
+            this.u();
+            com.mycompany.app.setting.SettingListAdapter v0_4 = this.a0;
+            if (v0_4 != null) {
+                v0_4.dismiss();
+                this.a0 = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_5 = this.V;
+            if (v0_5 != null) {
+                v0_5.b();
+                this.V = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_6 = this.W;
+            if (v0_6 != null) {
+                v0_6.m0();
+                this.W = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_7 = this.Y;
+            if (v0_7 != null) {
+                v0_7.q();
+                this.Y = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_8 = this.Z;
+            if (v0_8 != null) {
+                v0_8.w();
+                this.Z = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.U = 0;
+            this.X = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final int t()
+    {
+        int v0_0 = this.d0;
+        if (v0_0 != 1) {
+            if ((v0_0 != 2) || ((!com.mycompany.app.main.MainApp.B1) || (!com.mycompany.app.main.MainApp.C1))) {
+                return 0;
+            } else {
+                return com.mycompany.app.pref.PrefEditor.A;
+            }
+        } else {
+            return com.mycompany.app.pref.PrefEditor.A;
+        }
+    }
+
+    public final void u()
+    {
+        int v0_0 = this.c0;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.c0 = 0;
+        }
+        return;
+    }
+
+    public final void w(boolean p5)
+    {
+        android.content.Context v1_0 = this.d0;
+        if (com.mycompany.app.pref.PrefEditor.w != v1_0) {
+            com.mycompany.app.pref.PrefEditor.w = v1_0;
+            if (!p5) {
+                com.mycompany.app.pref.PrefSet.i(this.T, 1, "mScrFilUse");
+            } else {
+                com.mycompany.app.pref.PrefSet.f(this.T, 1, v1_0, "mScrFilUse");
+            }
+        }
+        if (com.mycompany.app.dialog.DialogSetScrFil.v(this.g0, this.e0, this.f0)) {
+            this.e0 = com.mycompany.app.pref.PrefEditor.x;
+            this.f0 = com.mycompany.app.pref.PrefEditor.y;
+            this.g0 = com.mycompany.app.pref.PrefEditor.z;
+        }
+        if (p5) {
+            this.dismiss();
+        }
+        return;
+    }
+
+    public final void x(float p1, int p2, int p3)
+    {
+        com.mycompany.app.pref.PrefEditor.x = p2;
+        com.mycompany.app.pref.PrefEditor.y = p3;
+        com.mycompany.app.pref.PrefEditor.z = p1;
+        com.mycompany.app.pref.PrefEditor.A = com.mycompany.app.pref.PrefEditor.q(p3, p2);
+        com.mycompany.app.pref.PrefEditor v1_3 = com.mycompany.app.pref.PrefEditor.r(this.T);
+        v1_3.m(com.mycompany.app.pref.PrefEditor.x, "mScrFilAlpha");
+        v1_3.m(com.mycompany.app.pref.PrefEditor.y, "mScrFilColor");
+        v1_3.l(com.mycompany.app.pref.PrefEditor.z, "mScrFilPos");
+        v1_3.a();
+        return;
+    }
+}

@@ -1,0 +1,741 @@
+package com.mycompany.app.dialog;
+public class DialogBackupLoad extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int z0;
+    public android.content.Context S;
+    public com.mycompany.app.dialog.DialogSetFull$DialogApplyListener T;
+    public com.mycompany.app.gdrive.GdriveManager U;
+    public com.mycompany.app.view.MyDialogLinear V;
+    public androidx.core.widget.NestedScrollView W;
+    public com.mycompany.app.view.MyLineFrame X;
+    public android.widget.TextView Y;
+    public com.mycompany.app.view.MyButtonCheck Z;
+    public com.mycompany.app.view.MyLineFrame a0;
+    public android.widget.TextView b0;
+    public com.mycompany.app.view.MyButtonCheck c0;
+    public com.mycompany.app.view.MyLineFrame d0;
+    public android.widget.TextView e0;
+    public com.mycompany.app.view.MyButtonCheck f0;
+    public com.mycompany.app.view.MyLineFrame g0;
+    public android.widget.TextView h0;
+    public com.mycompany.app.view.MyButtonCheck i0;
+    public com.mycompany.app.view.MyLineFrame j0;
+    public android.widget.TextView k0;
+    public com.mycompany.app.view.MyButtonCheck l0;
+    public com.mycompany.app.view.MyRoundItem m0;
+    public android.widget.TextView n0;
+    public com.mycompany.app.view.MyButtonCheck o0;
+    public android.widget.TextView p0;
+    public android.widget.TextView q0;
+    public com.mycompany.app.dialog.DialogBackupLoad$DialogTask r0;
+    public boolean s0;
+    public String t0;
+    public String u0;
+    public String v0;
+    public boolean w0;
+    public boolean x0;
+    public boolean y0;
+
+    public DialogBackupLoad(android.app.Activity p1, String p2, com.mycompany.app.gdrive.GdriveManager p3, com.mycompany.app.dialog.DialogSetFull$DialogApplyListener p4)
+    {
+        super(p1);
+        super.S = super.getContext();
+        super.T = p4;
+        super.t0 = p2;
+        super.U = p3;
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_backup_layout, new com.mycompany.app.dialog.DialogBackupLoad$1(super));
+        return;
+    }
+
+    public static android.content.ContentValues A(android.content.ContentValues p2, android.content.Context p3, String p4, String p5, String p6)
+    {
+        if (p3 != null) {
+            if ((!android.text.TextUtils.isEmpty(p4)) && ((!android.text.TextUtils.isEmpty(p5)) && (!android.text.TextUtils.isEmpty(p6)))) {
+                if (!"s".equals(p5)) {
+                    if (!"b".equals(p5)) {
+                        if (!"i".equals(p5)) {
+                            if ("l".equals(p5)) {
+                                android.content.ContentValues v5_1 = com.mycompany.app.main.MainUtil.f6(p6);
+                                if (v5_1 != -1) {
+                                    if (p2 == null) {
+                                        p2 = new android.content.ContentValues();
+                                    }
+                                    p2.put(p4, Long.valueOf(v5_1));
+                                } else {
+                                    return p2;
+                                }
+                            }
+                        } else {
+                            Long v3_9 = com.mycompany.app.main.MainUtil.d6(p6);
+                            if (v3_9 != -1) {
+                                if (p2 == null) {
+                                    p2 = new android.content.ContentValues();
+                                }
+                                p2.put(p4, Integer.valueOf(v3_9));
+                            } else {
+                                return p2;
+                            }
+                        }
+                    } else {
+                        if (!p6.equals("null")) {
+                            Long v3_11 = com.mycompany.app.main.MainUtil.c0(p3, p6);
+                            if (com.mycompany.app.main.MainUtil.I5(v3_11)) {
+                                android.content.ContentValues v5_8 = new java.io.ByteArrayOutputStream();
+                                v3_11.compress(android.graphics.Bitmap$CompressFormat.PNG, 100, v5_8);
+                                if (p2 == null) {
+                                    p2 = new android.content.ContentValues();
+                                }
+                                p2.put(p4, v5_8.toByteArray());
+                                v5_8.close();
+                            } else {
+                                return p2;
+                            }
+                        } else {
+                            return p2;
+                        }
+                    }
+                } else {
+                    if (!p6.equals("null")) {
+                        if (p2 == null) {
+                            p2 = new android.content.ContentValues();
+                        }
+                        p2.put(p4, p6);
+                    } else {
+                        return p2;
+                    }
+                }
+            }
+            return p2;
+        } else {
+            return p2;
+        }
+    }
+
+    public static void t(com.mycompany.app.dialog.DialogBackupLoad p2, boolean p3)
+    {
+        com.mycompany.app.view.MyDialogLinear v2_1 = p2.V;
+        if (v2_1 != null) {
+            v2_1.e(0, com.mycompany.app.main.MainApp.Z0, p3, 0);
+        }
+        return;
+    }
+
+    public static boolean u(com.mycompany.app.dialog.DialogBackupLoad p9, int p10)
+    {
+        int v1 = 0;
+        if (com.mycompany.app.main.MainApp.I1) {
+            java.util.Iterator v0_2 = p9.S;
+            if (v0_2 != null) {
+                java.io.OutputStream v4 = 0;
+                int v2_3 = new com.mycompany.app.compress.CompressUtilZip(v0_2, p9.u0, 0);
+                v2_3.f = com.mycompany.app.main.MainConst.E;
+                v2_3.g = com.mycompany.app.main.MainUtil.s2(p10);
+                if ((v2_3.N()) && (v2_3.j != 0)) {
+                    if (android.text.TextUtils.isEmpty(p9.v0)) {
+                        p9.v0 = android.support.v4.media.a.p(new StringBuilder(), p9.u0, "2");
+                    }
+                    com.mycompany.app.compress.CompressUtilZip2 v10_10 = new java.io.File(p9.v0);
+                    com.mycompany.app.main.MainUtil.w(v10_10);
+                    if (v10_10.mkdirs()) {
+                        Exception v9_1 = p9.v0;
+                        if (!android.text.TextUtils.isEmpty(v2_3.b)) {
+                            com.mycompany.app.compress.CompressUtilZip2 v10_14 = v2_3.m;
+                            if (v10_14 != null) {
+                                java.util.Iterator v0_4 = v10_14.a;
+                                if (v0_4 != null) {
+                                    try {
+                                        java.util.Iterator v0_5 = v0_4.d();
+                                    } catch (java.util.Iterator v0_6) {
+                                        v0_6.printStackTrace();
+                                        v0_5 = 0;
+                                    }
+                                    if ((v0_5 != null) && (!v0_5.isEmpty())) {
+                                        java.util.Iterator v0_7 = v0_5.iterator();
+                                        int v2_2 = 0;
+                                        while (v0_7.hasNext()) {
+                                            net.lingala.zip4j.io.ZipInputStream v3_4 = ((net.lingala.zip4j.model.FileHeader) v0_7.next());
+                                            if (v3_4 != null) {
+                                                try {
+                                                    if (!v3_4.q) {
+                                                        int v5_2 = new StringBuilder();
+                                                        v5_2.append(v9_1);
+                                                        v5_2.append("/");
+                                                        v5_2.append(v3_4.p);
+                                                        net.lingala.zip4j.io.ZipInputStream v3_5 = v10_14.a.e(v3_4);
+                                                        v4 = com.mycompany.app.main.MainUtil.a1(v5_2.toString(), 0);
+                                                        byte[] v6_3 = new byte[8192];
+                                                        while(true) {
+                                                            int v7 = v3_5.read(v6_3, 0, 8192);
+                                                            if (v7 == -1) {
+                                                                break;
+                                                            }
+                                                            v4.write(v6_3, 0, v7);
+                                                        }
+                                                        v2_2 = 1;
+                                                    } else {
+                                                    }
+                                                } catch (net.lingala.zip4j.io.ZipInputStream v3_6) {
+                                                    v3_6.printStackTrace();
+                                                }
+                                            }
+                                        }
+                                        if (v4 != null) {
+                                            try {
+                                                v4.close();
+                                            } catch (Exception v9_2) {
+                                                v9_2.printStackTrace();
+                                            }
+                                        }
+                                        v1 = v2_2;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return v1;
+    }
+
+    public static java.util.ArrayList x()
+    {
+        java.util.ArrayList v0_1 = new java.util.ArrayList();
+        int v2 = 0;
+        String v3_2 = 0;
+        while (v3_2 < 18) {
+            com.mycompany.app.dialog.DialogBackupLoad$PrefName v4_2 = com.mycompany.app.dialog.DialogBackupSave.G0[v3_2];
+            com.nostra13.universalimageloader.cache.disc.naming.Md5FileNameGenerator v5_3 = new com.mycompany.app.dialog.DialogBackupLoad$PrefName();
+            v5_3.a = v4_2;
+            v5_3.b = new com.nostra13.universalimageloader.cache.disc.naming.Md5FileNameGenerator().a(v4_2);
+            v0_1.add(v5_3);
+            v3_2++;
+        }
+        while (v2 < 8) {
+            String v3_0 = com.mycompany.app.dialog.DialogBackupSave.H0[v2];
+            com.mycompany.app.dialog.DialogBackupLoad$PrefName v4_1 = new com.mycompany.app.dialog.DialogBackupLoad$PrefName();
+            v4_1.a = v3_0;
+            v4_1.b = new com.nostra13.universalimageloader.cache.disc.naming.Md5FileNameGenerator().a(v3_0);
+            v0_1.add(v4_1);
+            v2++;
+        }
+        return v0_1;
+    }
+
+    public final void B(android.content.Context p13, String p14, java.util.ArrayList p15)
+    {
+        if ((p13 != null) && ((!android.text.TextUtils.isEmpty(p14)) && (!p15.isEmpty()))) {
+            int v0_4 = new StringBuilder();
+            v0_4.append(p14);
+            v0_4.append(".db");
+            String v14_3 = this.w(p13, v0_4.toString());
+            if (v14_3 != null) {
+                java.util.Iterator v15_1 = p15.iterator();
+                int v2 = 0;
+                int v3_0 = 1;
+                while (v15_1.hasNext()) {
+                    Exception v4_2 = ((String) v15_1.next());
+                    if (!this.y()) {
+                        if (v4_2 != null) {
+                            Exception v4_3 = v4_2.split("##");
+                            if ((v4_3 != null) && ((v4_3.length != 0) && ((v4_3.length % 3) == 0))) {
+                                try {
+                                    int v6_5 = v4_3.length;
+                                    android.content.ContentValues v8 = 0;
+                                    int v7 = 0;
+                                } catch (Exception v4_5) {
+                                    v4_5.printStackTrace();
+                                }
+                                while (v7 < v6_5) {
+                                    if (!this.y()) {
+                                        v8 = com.mycompany.app.dialog.DialogBackupLoad.A(v8, p13, v4_3[v7], v4_3[(v7 + 1)], v4_3[(v7 + 2)]);
+                                        v7 += 3;
+                                    } else {
+                                        return;
+                                    }
+                                }
+                                if (v8 != null) {
+                                    if (v3_0 != 0) {
+                                        try {
+                                            com.mycompany.app.db.DbUtil.a(v14_3.a, v14_3.b, 0, 0);
+                                            v3_0 = 0;
+                                        } catch (Exception v4_5) {
+                                            v3_0 = 0;
+                                        }
+                                    }
+                                    com.mycompany.app.db.DbUtil.e(v14_3.a, v14_3.b, v8);
+                                    this.x0 = 1;
+                                    v2 = 1;
+                                }
+                            }
+                        }
+                    } else {
+                        return;
+                    }
+                }
+                if ((v14_3.c) && (v2 != 0)) {
+                    com.mycompany.app.db.book.DbBookTab.n(p13);
+                    com.mycompany.app.db.book.DbBookTabOld.b(p13, 0);
+                    com.mycompany.app.db.book.DbBookTabOld.b(p13, 1);
+                    com.mycompany.app.db.DbUtil.a(com.mycompany.app.db.book.DbBookTabOld.a(p13).getWritableDatabase(), "DbBookTab2_table", 0, 0);
+                }
+            } else {
+                return;
+            }
+        }
+        return;
+    }
+
+    public final void cancel()
+    {
+        this.z();
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.S != null) {
+            int v1_1 = this.r0;
+            if (v1_1 != 0) {
+                v1_1.c = 1;
+            }
+            this.r0 = 0;
+            this.v(0);
+            com.mycompany.app.view.MyButtonCheck v0_1 = this.V;
+            if (v0_1 != null) {
+                v0_1.b();
+                this.V = 0;
+            }
+            com.mycompany.app.view.MyButtonCheck v0_2 = this.X;
+            if (v0_2 != null) {
+                v0_2.a();
+                this.X = 0;
+            }
+            com.mycompany.app.view.MyButtonCheck v0_3 = this.Z;
+            if (v0_3 != null) {
+                v0_3.h();
+                this.Z = 0;
+            }
+            com.mycompany.app.view.MyButtonCheck v0_4 = this.a0;
+            if (v0_4 != null) {
+                v0_4.a();
+                this.a0 = 0;
+            }
+            com.mycompany.app.view.MyButtonCheck v0_5 = this.c0;
+            if (v0_5 != null) {
+                v0_5.h();
+                this.c0 = 0;
+            }
+            com.mycompany.app.view.MyButtonCheck v0_6 = this.d0;
+            if (v0_6 != null) {
+                v0_6.a();
+                this.d0 = 0;
+            }
+            com.mycompany.app.view.MyButtonCheck v0_7 = this.f0;
+            if (v0_7 != null) {
+                v0_7.h();
+                this.f0 = 0;
+            }
+            com.mycompany.app.view.MyButtonCheck v0_8 = this.g0;
+            if (v0_8 != null) {
+                v0_8.a();
+                this.g0 = 0;
+            }
+            com.mycompany.app.view.MyButtonCheck v0_9 = this.i0;
+            if (v0_9 != null) {
+                v0_9.h();
+                this.i0 = 0;
+            }
+            com.mycompany.app.view.MyButtonCheck v0_10 = this.j0;
+            if (v0_10 != null) {
+                v0_10.a();
+                this.j0 = 0;
+            }
+            com.mycompany.app.view.MyButtonCheck v0_11 = this.l0;
+            if (v0_11 != null) {
+                v0_11.h();
+                this.l0 = 0;
+            }
+            com.mycompany.app.view.MyButtonCheck v0_12 = this.m0;
+            if (v0_12 != null) {
+                v0_12.a();
+                this.m0 = 0;
+            }
+            com.mycompany.app.view.MyButtonCheck v0_13 = this.o0;
+            if (v0_13 != null) {
+                v0_13.h();
+                this.o0 = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.t0 = 0;
+            this.U = 0;
+            this.W = 0;
+            this.Y = 0;
+            this.b0 = 0;
+            this.e0 = 0;
+            this.h0 = 0;
+            this.k0 = 0;
+            this.n0 = 0;
+            this.p0 = 0;
+            this.q0 = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void v(boolean p4)
+    {
+        if ((!android.text.TextUtils.isEmpty(this.u0)) || (!android.text.TextUtils.isEmpty(this.v0))) {
+            String v0_4 = this.u0;
+            String v1 = this.v0;
+            this.u0 = 0;
+            this.v0 = 0;
+            if (p4 == null) {
+                this.k(new com.mycompany.app.dialog.DialogBackupLoad$15(v0_4, v1));
+                return;
+            } else {
+                if (!android.text.TextUtils.isEmpty(v0_4)) {
+                    new java.io.File(v0_4).delete();
+                }
+                com.mycompany.app.main.MainUtil.x(v1);
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final com.mycompany.app.dialog.DialogBackupLoad$DbItem w(android.content.Context p4, String p5)
+    {
+        com.mycompany.app.dialog.DialogBackupLoad$DbItem v0_0 = 0;
+        if ((p4 != null) && (!android.text.TextUtils.isEmpty(p5))) {
+            String v5_2;
+            android.database.sqlite.SQLiteDatabase v4_1;
+            int v2 = 0;
+            if (!"DbAdsCmd.db".equals(p5)) {
+                if (!"DbBookAds.db".equals(p5)) {
+                    if (!"DbBookAgent.db".equals(p5)) {
+                        if (!"DbBookBlock.db".equals(p5)) {
+                            if (!"DbBookFilter.db".equals(p5)) {
+                                if (!"DbBookGesture.db".equals(p5)) {
+                                    if (!"DbBookJava.db".equals(p5)) {
+                                        if (!"DbBookLink.db".equals(p5)) {
+                                            if (!"DbBookLocale.db".equals(p5)) {
+                                                if (!"DbBookMemo.db".equals(p5)) {
+                                                    if (!"DbBookOver.db".equals(p5)) {
+                                                        if (!"DbBookPop.db".equals(p5)) {
+                                                            if (!"DbBookRecent.db".equals(p5)) {
+                                                                if (!"DbBookSearch.db".equals(p5)) {
+                                                                    if (!"DbBookTmem.db".equals(p5)) {
+                                                                        if (!"DbBookTrans.db".equals(p5)) {
+                                                                            if (!"DbBookUser.db".equals(p5)) {
+                                                                                if (!"DbRecentLang.db".equals(p5)) {
+                                                                                    if (!"DbBookQuick.db".equals(p5)) {
+                                                                                        if (!"DbBookWeb.db".equals(p5)) {
+                                                                                            if (!"DbBookHistory.db".equals(p5)) {
+                                                                                                if (!"DbBookIcon.db".equals(p5)) {
+                                                                                                    if (!"DbBookTab2.db".equals(p5)) {
+                                                                                                        if (!"DbBookTab3.db".equals(p5)) {
+                                                                                                            if (!"DbTabState.db".equals(p5)) {
+                                                                                                                if (!"DbTabThumb.db".equals(p5)) {
+                                                                                                                    if (!"DbBookPass.db".equals(p5)) {
+                                                                                                                        v4_1 = 0;
+                                                                                                                        v5_2 = 0;
+                                                                                                                    } else {
+                                                                                                                        String v5_3 = this.o0;
+                                                                                                                        if ((v5_3 != null) && (v5_3.Q)) {
+                                                                                                                            v4_1 = com.mycompany.app.db.book.DbBookPass.d(p4).getWritableDatabase();
+                                                                                                                            v5_2 = "DbBookPass_table";
+                                                                                                                        } else {
+                                                                                                                            return 0;
+                                                                                                                        }
+                                                                                                                    }
+                                                                                                                } else {
+                                                                                                                    String v5_5 = this.l0;
+                                                                                                                    if ((v5_5 != null) && (v5_5.Q)) {
+                                                                                                                        v4_1 = com.mycompany.app.db.book.DbTabThumb.b(p4).getWritableDatabase();
+                                                                                                                        v5_2 = "DbTabThumb_table";
+                                                                                                                    } else {
+                                                                                                                        return 0;
+                                                                                                                    }
+                                                                                                                }
+                                                                                                            } else {
+                                                                                                                String v5_7 = this.l0;
+                                                                                                                if ((v5_7 != null) && (v5_7.Q)) {
+                                                                                                                    v4_1 = com.mycompany.app.db.book.DbTabState.b(p4).getWritableDatabase();
+                                                                                                                    v5_2 = "DbTabState_table";
+                                                                                                                } else {
+                                                                                                                    return 0;
+                                                                                                                }
+                                                                                                            }
+                                                                                                        } else {
+                                                                                                            String v5_9 = this.l0;
+                                                                                                            if ((v5_9 != null) && (v5_9.Q)) {
+                                                                                                                v4_1 = com.mycompany.app.db.book.DbBookTab.b(p4).getWritableDatabase();
+                                                                                                                v5_2 = "DbBookTab3_table";
+                                                                                                            } else {
+                                                                                                                return 0;
+                                                                                                            }
+                                                                                                        }
+                                                                                                    } else {
+                                                                                                        String v5_11 = this.l0;
+                                                                                                        if ((v5_11 != null) && (v5_11.Q)) {
+                                                                                                            v4_1 = com.mycompany.app.db.book.DbBookTabOld.a(p4).getWritableDatabase();
+                                                                                                            v5_2 = "DbBookTab2_table";
+                                                                                                            v2 = 1;
+                                                                                                        } else {
+                                                                                                            return 0;
+                                                                                                        }
+                                                                                                    }
+                                                                                                } else {
+                                                                                                    String v5_13 = this.i0;
+                                                                                                    if ((v5_13 == null) || (!v5_13.Q)) {
+                                                                                                        String v5_15 = this.l0;
+                                                                                                        if ((v5_15 == null) || (!v5_15.Q)) {
+                                                                                                            return 0;
+                                                                                                        }
+                                                                                                    }
+                                                                                                    v4_1 = com.mycompany.app.db.book.DbBookIcon.d(p4).getWritableDatabase();
+                                                                                                    v5_2 = "DbBookIcon_table";
+                                                                                                }
+                                                                                            } else {
+                                                                                                String v5_17 = this.i0;
+                                                                                                if ((v5_17 != null) && (v5_17.Q)) {
+                                                                                                    v4_1 = com.mycompany.app.db.book.DbBookHistory.b(p4).getWritableDatabase();
+                                                                                                    v5_2 = "DbBookHistory_table";
+                                                                                                } else {
+                                                                                                    return 0;
+                                                                                                }
+                                                                                            }
+                                                                                        } else {
+                                                                                            String v5_19 = this.f0;
+                                                                                            if ((v5_19 != null) && (v5_19.Q)) {
+                                                                                                v4_1 = com.mycompany.app.db.book.DbBookWeb.g(p4).getWritableDatabase();
+                                                                                                v5_2 = "DbBookWeb_table";
+                                                                                            } else {
+                                                                                                return 0;
+                                                                                            }
+                                                                                        }
+                                                                                    } else {
+                                                                                        String v5_21 = this.c0;
+                                                                                        if ((v5_21 != null) && (v5_21.Q)) {
+                                                                                            v4_1 = com.mycompany.app.db.book.DbBookQuick.g(p4).getWritableDatabase();
+                                                                                            v5_2 = "DbBookQuick_table";
+                                                                                        } else {
+                                                                                            return 0;
+                                                                                        }
+                                                                                    }
+                                                                                } else {
+                                                                                    String v5_23 = this.Z;
+                                                                                    if ((v5_23 != null) && (v5_23.Q)) {
+                                                                                        v4_1 = com.mycompany.app.db.book.DbRecentLang.d(p4).getWritableDatabase();
+                                                                                        v5_2 = "DbRecentLang_table";
+                                                                                    } else {
+                                                                                        return 0;
+                                                                                    }
+                                                                                }
+                                                                            } else {
+                                                                                String v5_25 = this.Z;
+                                                                                if ((v5_25 != null) && (v5_25.Q)) {
+                                                                                    v4_1 = com.mycompany.app.db.book.DbBookUser.b(p4).getWritableDatabase();
+                                                                                    v5_2 = "DbBookUser_table";
+                                                                                } else {
+                                                                                    return 0;
+                                                                                }
+                                                                            }
+                                                                        } else {
+                                                                            String v5_27 = this.Z;
+                                                                            if ((v5_27 != null) && (v5_27.Q)) {
+                                                                                v4_1 = com.mycompany.app.db.book.DbBookTrans.b(p4).getWritableDatabase();
+                                                                                v5_2 = "DbBookTrans_table";
+                                                                            } else {
+                                                                                return 0;
+                                                                            }
+                                                                        }
+                                                                    } else {
+                                                                        String v5_29 = this.Z;
+                                                                        if ((v5_29 != null) && (v5_29.Q)) {
+                                                                            v4_1 = com.mycompany.app.db.book.DbBookTmem.b(p4).getWritableDatabase();
+                                                                            v5_2 = "DbBookTmem_table";
+                                                                        } else {
+                                                                            return 0;
+                                                                        }
+                                                                    }
+                                                                } else {
+                                                                    String v5_31 = this.Z;
+                                                                    if ((v5_31 != null) && (v5_31.Q)) {
+                                                                        v4_1 = com.mycompany.app.db.book.DbBookSearch.g(p4).getWritableDatabase();
+                                                                        v5_2 = "DbBookSearch_table";
+                                                                    } else {
+                                                                        return 0;
+                                                                    }
+                                                                }
+                                                            } else {
+                                                                String v5_33 = this.Z;
+                                                                if ((v5_33 != null) && (v5_33.Q)) {
+                                                                    v4_1 = com.mycompany.app.db.book.DbBookRecent.d(p4).getWritableDatabase();
+                                                                    v5_2 = "DbBookRecent_table";
+                                                                } else {
+                                                                    return 0;
+                                                                }
+                                                            }
+                                                        } else {
+                                                            String v5_35 = this.Z;
+                                                            if ((v5_35 != null) && (v5_35.Q)) {
+                                                                v4_1 = com.mycompany.app.db.book.DbBookPop.b(p4).getWritableDatabase();
+                                                                v5_2 = "DbBookPop_table";
+                                                            } else {
+                                                                return 0;
+                                                            }
+                                                        }
+                                                    } else {
+                                                        String v5_37 = this.Z;
+                                                        if ((v5_37 != null) && (v5_37.Q)) {
+                                                            v4_1 = com.mycompany.app.db.book.DbBookOver.b(p4).getWritableDatabase();
+                                                            v5_2 = "DbBookOver_table";
+                                                        } else {
+                                                            return 0;
+                                                        }
+                                                    }
+                                                } else {
+                                                    String v5_39 = this.Z;
+                                                    if ((v5_39 != null) && (v5_39.Q)) {
+                                                        v4_1 = com.mycompany.app.db.book.DbBookMemo.b(p4).getWritableDatabase();
+                                                        v5_2 = "DbBookMemo_table";
+                                                    } else {
+                                                        return 0;
+                                                    }
+                                                }
+                                            } else {
+                                                String v5_41 = this.Z;
+                                                if ((v5_41 != null) && (v5_41.Q)) {
+                                                    v4_1 = com.mycompany.app.db.book.DbBookLocale.a(p4).getWritableDatabase();
+                                                    v5_2 = "DbBookLocale_table";
+                                                } else {
+                                                    return 0;
+                                                }
+                                            }
+                                        } else {
+                                            String v5_43 = this.Z;
+                                            if ((v5_43 != null) && (v5_43.Q)) {
+                                                v4_1 = com.mycompany.app.db.book.DbBookLink.a(p4).getWritableDatabase();
+                                                v5_2 = "DbBookLink_table";
+                                            } else {
+                                                return 0;
+                                            }
+                                        }
+                                    } else {
+                                        String v5_45 = this.Z;
+                                        if ((v5_45 != null) && (v5_45.Q)) {
+                                            v4_1 = com.mycompany.app.db.book.DbBookJava.a(p4).getWritableDatabase();
+                                            v5_2 = "DbBookJava_table";
+                                        } else {
+                                            return 0;
+                                        }
+                                    }
+                                } else {
+                                    String v5_47 = this.Z;
+                                    if ((v5_47 != null) && (v5_47.Q)) {
+                                        v4_1 = com.mycompany.app.db.book.DbBookGesture.a(p4).getWritableDatabase();
+                                        v5_2 = "DbBookGesture_table";
+                                    } else {
+                                        return 0;
+                                    }
+                                }
+                            } else {
+                                String v5_49 = this.Z;
+                                if ((v5_49 != null) && (v5_49.Q)) {
+                                    v4_1 = com.mycompany.app.db.book.DbBookFilter.g(p4).getWritableDatabase();
+                                    v5_2 = "DbBookFilter_table";
+                                } else {
+                                    return 0;
+                                }
+                            }
+                        } else {
+                            String v5_51 = this.Z;
+                            if ((v5_51 != null) && (v5_51.Q)) {
+                                v4_1 = com.mycompany.app.db.book.DbBookBlock.a(p4).getWritableDatabase();
+                                v5_2 = "DbBookBlock_table";
+                            } else {
+                                return 0;
+                            }
+                        }
+                    } else {
+                        String v5_53 = this.Z;
+                        if ((v5_53 != null) && (v5_53.Q)) {
+                            v4_1 = com.mycompany.app.db.book.DbBookAgent.a(p4).getWritableDatabase();
+                            v5_2 = "DbBookAgent_table";
+                        } else {
+                            return 0;
+                        }
+                    }
+                } else {
+                    String v5_55 = this.Z;
+                    if ((v5_55 != null) && (v5_55.Q)) {
+                        v4_1 = com.mycompany.app.db.book.DbBookAds.a(p4).getWritableDatabase();
+                        v5_2 = "DbBookAds_table";
+                    } else {
+                        return 0;
+                    }
+                }
+            } else {
+                String v5_57 = this.Z;
+                if ((v5_57 != null) && (v5_57.Q)) {
+                    v4_1 = com.mycompany.app.db.book.DbAdsCmd.a(p4).getWritableDatabase();
+                    v5_2 = "DbAdsCmd_table";
+                } else {
+                    return 0;
+                }
+            }
+            if ((v4_1 != null) && (v5_2 != null)) {
+                v0_0 = new com.mycompany.app.dialog.DialogBackupLoad$DbItem();
+                v0_0.a = v4_1;
+                v0_0.b = v5_2;
+                v0_0.c = v2;
+            }
+        }
+        return v0_0;
+    }
+
+    public final boolean y()
+    {
+        int v1 = 1;
+        if (!this.w0) {
+            boolean v0_1 = this.r0;
+            if ((!v0_1) || (!v0_1.c)) {
+                v1 = 0;
+            }
+            return v1;
+        } else {
+            return 1;
+        }
+    }
+
+    public final void z()
+    {
+        if ((this.q0 != null) && (this.r0 != null)) {
+            com.mycompany.app.dialog.DialogBackupLoad$DialogTask v1_1;
+            this.p0.setText(com.mycompany.app.soulbrowser.R$string.canceling);
+            this.q0.setEnabled(0);
+            if (!com.mycompany.app.main.MainApp.B1) {
+                v1_1 = -2434342;
+            } else {
+                v1_1 = -8355712;
+            }
+            this.q0.setTextColor(v1_1);
+            this.w0 = 1;
+            com.mycompany.app.dialog.DialogBackupLoad$DialogTask v1_2 = this.r0;
+            if (v1_2 != null) {
+                v1_2.c = 1;
+            }
+            this.r0 = 0;
+            return;
+        } else {
+            this.dismiss();
+            return;
+        }
+    }
+}

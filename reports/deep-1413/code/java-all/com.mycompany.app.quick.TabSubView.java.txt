@@ -1,0 +1,724 @@
+package com.mycompany.app.quick;
+public class TabSubView extends android.widget.FrameLayout {
+    public static final synthetic int B0;
+    public android.view.View A;
+    public int A0;
+    public android.view.View B;
+    public android.view.View C;
+    public android.widget.TextView D;
+    public com.mycompany.app.view.MyRecyclerView E;
+    public int F;
+    public int G;
+    public com.mycompany.app.web.WebTabAdapter H;
+    public com.mycompany.app.view.MyManagerGrid I;
+    public com.mycompany.app.view.MyManagerLinear J;
+    public com.mycompany.app.quick.TabDragHelper K;
+    public androidx.recyclerview.widget.ItemTouchHelper L;
+    public boolean M;
+    public com.mycompany.app.view.MyDialogBottom N;
+    public com.mycompany.app.view.MyDialogLinear O;
+    public com.mycompany.app.view.MyLineText P;
+    public boolean Q;
+    public int R;
+    public float S;
+    public float T;
+    public android.view.GestureDetector U;
+    public boolean V;
+    public com.mycompany.app.view.MySnackbar W;
+    public boolean a0;
+    public int b0;
+    public android.app.Activity c;
+    public boolean c0;
+    public boolean d0;
+    public android.view.View e0;
+    public int f0;
+    public android.graphics.Rect g0;
+    public android.graphics.drawable.BitmapDrawable h0;
+    public boolean i0;
+    public android.content.Context j;
+    public boolean j0;
+    public com.mycompany.app.quick.TabSubView$TabSubListener k;
+    public int k0;
+    public com.mycompany.app.web.WebNestFrame l;
+    public int l0;
+    public boolean m;
+    public int m0;
+    public int n;
+    public int n0;
+    public int o;
+    public int o0;
+    public int p;
+    public int p0;
+    public int q;
+    public int q0;
+    public java.util.List r;
+    public int r0;
+    public long s;
+    public int s0;
+    public int t;
+    public int t0;
+    public boolean u;
+    public int u0;
+    public android.widget.RelativeLayout v;
+    public int v0;
+    public android.widget.TextView w;
+    public java.util.List w0;
+    public com.mycompany.app.view.MyButtonCheck x;
+    public long x0;
+    public android.view.View y;
+    public int y0;
+    public android.view.View z;
+    public int z0;
+
+    public TabSubView(android.content.Context p1, android.util.AttributeSet p2)
+    {
+        super(p1, p2);
+        super.c0 = 1;
+        super.j = p1;
+        return;
+    }
+
+    public static int a(com.mycompany.app.quick.TabSubView p4, java.util.List p5, long p6)
+    {
+        p4.getClass();
+        int v4_1 = -1;
+        if ((p6 > 0) && ((p5 != null) && (!p5.isEmpty()))) {
+            java.util.Iterator v5_1 = p5.iterator();
+            int v0_1 = 0;
+            while (v5_1.hasNext()) {
+                long v1_2 = ((com.mycompany.app.web.WebTabAdapter$WebTabItem) v5_1.next());
+                if (v1_2 != 0) {
+                    if (p6 != v1_2.c) {
+                        v0_1++;
+                    } else {
+                        v4_1 = v0_1;
+                        break;
+                    }
+                }
+            }
+        }
+        return v4_1;
+    }
+
+    public static void b(com.mycompany.app.quick.TabSubView p17, java.util.List p18, long p19, int p21, int p22)
+    {
+        if (p17.E != null) {
+            if (!p17.m) {
+                p17.I = new com.mycompany.app.quick.TabSubView$11(p17, p17.G);
+            } else {
+                p17.J = new com.mycompany.app.quick.TabSubView$10(p17);
+            }
+            com.mycompany.app.view.MyRecyclerView v1_2 = new com.mycompany.app.web.WebTabAdapter;
+            v1_2(p17.j, p17.E, 1, 0, p18, p19, p21, p22, p17.G, p17.p, p17.u, p17.getGridManager());
+            p17.H = v1_2;
+            if (com.mycompany.app.pref.PrefSync.h == p17.u) {
+                int v3_2 = p17.l;
+                v1_2.z = p17.E;
+                v1_2.A = v3_2;
+            }
+            v1_2.w = new com.mycompany.app.quick.TabSubView$12(p17);
+            v1_2.x = new com.mycompany.app.quick.TabSubView$13(p17);
+            com.mycompany.app.view.MyRecyclerView v1_5 = new com.mycompany.app.quick.TabDragHelper(p17, 0, 0, new com.mycompany.app.quick.TabSubView$14(p17));
+            p17.K = v1_5;
+            com.mycompany.app.quick.TabSubView$16 v2_9 = new androidx.recyclerview.widget.ItemTouchHelper(v1_5);
+            p17.L = v2_9;
+            v2_9.i(p17.E);
+            p17.E.setSizeListener(new com.mycompany.app.quick.TabSubView$15(p17));
+            p17.E.setLayoutManager(p17.getGridManager());
+            p17.E.setAdapter(p17.H);
+            p17.E.post(new com.mycompany.app.quick.TabSubView$16(p17));
+        }
+        return;
+    }
+
+    public static synthetic androidx.recyclerview.widget.LinearLayoutManager c(com.mycompany.app.quick.TabSubView p0)
+    {
+        return p0.getGridManager();
+    }
+
+    public static synthetic void d(com.mycompany.app.quick.TabSubView p0, int p1)
+    {
+        p0.setItemRemoved(p1);
+        return;
+    }
+
+    private androidx.recyclerview.widget.LinearLayoutManager getGridManager()
+    {
+        if (!this.m) {
+            return this.I;
+        } else {
+            return this.J;
+        }
+    }
+
+    private void setEditView(boolean p7)
+    {
+        int v0_0 = this.H;
+        if (v0_0 != 0) {
+            if (p7 == null) {
+                this.post(new com.mycompany.app.quick.TabSubView$21(this));
+            } else {
+                android.widget.TextView v7_14 = v0_0.B();
+                int v0_1 = this.H.G();
+                if (this.w != null) {
+                    int v1_3;
+                    int v3_1;
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        this.x.k(com.mycompany.app.soulbrowser.R$drawable.baseline_check_box_black_24, com.mycompany.app.soulbrowser.R$drawable.outline_check_box_outline_blank_black_24);
+                        v1_3 = -14784824;
+                        v3_1 = -2434342;
+                    } else {
+                        this.x.k(com.mycompany.app.soulbrowser.R$drawable.baseline_check_box_dark_24, com.mycompany.app.soulbrowser.R$drawable.outline_check_box_outline_blank_dark_24);
+                        v1_3 = -328966;
+                        v3_1 = -8355712;
+                    }
+                    int v0_2;
+                    this.w.setText(com.mycompany.app.main.MainUtil.U2(v7_14, v0_1));
+                    if (v7_14 < v0_1) {
+                        v0_2 = 0;
+                    } else {
+                        v0_2 = 1;
+                    }
+                    this.x.l(v0_2, 0);
+                    if (v7_14 <= null) {
+                        this.D.setEnabled(0);
+                        this.D.setTextColor(v3_1);
+                    } else {
+                        this.D.setEnabled(1);
+                        this.D.setTextColor(v1_3);
+                    }
+                }
+                this.v.setVisibility(0);
+                this.D.setVisibility(0);
+                this.y.setVisibility(0);
+                this.z.setVisibility(0);
+                this.A.setVisibility(0);
+                this.B.setVisibility(0);
+                this.C.setVisibility(0);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    private void setItemRemoved(int p6)
+    {
+        this.e();
+        int v0_0 = this.H;
+        if (v0_0 != 0) {
+            int v2_1;
+            boolean v1 = com.mycompany.app.pref.PrefZone.z;
+            if (p6 != v0_0.m) {
+                v2_1 = 0;
+            } else {
+                v2_1 = 1;
+            }
+            this.M = v2_1;
+            if (v0_0.N(p6, v1)) {
+                com.mycompany.app.quick.TabSubView$TabSubListener v6_3 = this.H.j;
+                if ((v6_3 != null) && (v6_3.size() >= 2)) {
+                    this.k.i(this.q, v1, 0);
+                    return;
+                } else {
+                    this.k.i(this.q, 0, 1);
+                    return;
+                }
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void dispatchDraw(android.graphics.Canvas p2)
+    {
+        if (this.c0) {
+            super.dispatchDraw(p2);
+            int v0_1 = this.h0;
+            if (v0_1 != 0) {
+                v0_1.draw(p2);
+            }
+            int v0_2 = this.b0;
+            if (v0_2 != 0) {
+                p2.drawColor(v0_2);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final boolean dispatchTouchEvent(android.view.MotionEvent p11)
+    {
+        if (this.c0) {
+            int v0_22 = this.U;
+            if (v0_22 != 0) {
+                v0_22.onTouchEvent(p11);
+            }
+            this.s0 = ((int) p11.getX());
+            this.t0 = ((int) p11.getY());
+            int v0_18 = p11.getActionMasked();
+            if (v0_18 == 0) {
+                this.Q = 0;
+                this.R = -1;
+                this.S = p11.getX();
+                this.T = 0;
+            } else {
+                if (v0_18 != 1) {
+                    if (v0_18 == 2) {
+                        if (this.Q) {
+                            this.T = (p11.getX() - this.S);
+                        }
+                        int v0_26 = this.d0;
+                        if (v0_26 != 0) {
+                            int v6_3 = this.e0;
+                            if ((v6_3 != 0) && (v0_26 != 0)) {
+                                this.d0 = 0;
+                                this.p0 = v6_3.getWidth();
+                                int v0_28 = v6_3.getHeight();
+                                this.q0 = v0_28;
+                                if (com.mycompany.app.pref.PrefZone.w == 0) {
+                                    this.r0 = (this.p0 / 2);
+                                }
+                                int v0_29 = android.graphics.Bitmap.createBitmap(this.p0, v0_28, android.graphics.Bitmap$Config.ARGB_8888);
+                                v6_3.draw(new android.graphics.Canvas(v0_29));
+                                v6_3.setVisibility(4);
+                                this.h0 = new android.graphics.drawable.BitmapDrawable(this.getResources(), v0_29);
+                                android.graphics.drawable.BitmapDrawable v5_8 = (v6_3.getLeft() + this.l0);
+                                int v6_5 = (v6_3.getTop() + this.m0);
+                                this.u0 = (v5_8 - this.s0);
+                                this.v0 = (v6_5 - this.t0);
+                                int v0_39 = new android.graphics.Rect(v5_8, v6_5, (this.p0 + v5_8), (this.q0 + v6_5));
+                                this.g0 = v0_39;
+                                this.h0.setBounds(v0_39);
+                                this.invalidate();
+                                this.i0 = 1;
+                            }
+                        }
+                        if (!this.i0) {
+                            return super.dispatchTouchEvent(p11);
+                        } else {
+                            int v0_41 = this.g0;
+                            if (v0_41 == 0) {
+                                return super.dispatchTouchEvent(p11);
+                            } else {
+                                android.graphics.drawable.BitmapDrawable v5_11 = (this.s0 + this.u0);
+                                int v6_1 = (this.t0 + this.v0);
+                                int v7_2 = (this.p0 + v5_11);
+                                int v8_1 = (this.q0 + v6_1);
+                                v0_41.set(v5_11, v6_1, v7_2, v8_1);
+                                this.h0.setBounds(this.g0);
+                                this.invalidate();
+                                if (this.j0) {
+                                    return super.dispatchTouchEvent(p11);
+                                } else {
+                                    int v9_1 = this.r0;
+                                    if ((v7_2 >= (this.l0 + v9_1)) && ((v5_11 <= (this.n0 - v9_1)) && ((v8_1 >= (this.m0 + v9_1)) && (v6_1 <= (this.o0 - v9_1))))) {
+                                        return super.dispatchTouchEvent(p11);
+                                    } else {
+                                        this.j0 = 1;
+                                        if (this.E != null) {
+                                            this.k(-1, 0);
+                                            this.E.s0(this.n, this.o, 0, 0);
+                                            return super.dispatchTouchEvent(p11);
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    } else {
+                        if (v0_18 != 3) {
+                            return super.dispatchTouchEvent(p11);
+                        }
+                    }
+                }
+                if (this.j0) {
+                    this.j0 = 0;
+                    this.k0 = this.f0;
+                    int v0_17 = this.E;
+                    if ((v0_17 != 0) && (this.k != null)) {
+                        com.mycompany.app.quick.TabSubView$24 v1_2 = v0_17.U0;
+                        if (v1_2 != null) {
+                            v1_2.cancel();
+                            v0_17.U0 = 0;
+                        }
+                        this.E.post(new com.mycompany.app.quick.TabSubView$24(this));
+                    }
+                }
+            }
+            return super.dispatchTouchEvent(p11);
+        } else {
+            return 0;
+        }
+    }
+
+    public final void e()
+    {
+        com.mycompany.app.quick.TabSubView$TabSubListener v0 = this.k;
+        if (v0 != null) {
+            v0.h();
+        }
+        return;
+    }
+
+    public final void f()
+    {
+        if (this.E != null) {
+            this.k(-1, 0);
+            this.E.s0(this.n, this.o, 0, new com.mycompany.app.quick.TabSubView$9(this));
+            return;
+        } else {
+            com.mycompany.app.view.MyRecyclerView v0_1 = this.k;
+            if (v0_1 != null) {
+                v0_1.j();
+            }
+            return;
+        }
+    }
+
+    public final void g(com.mycompany.app.main.MainActivity p4, com.mycompany.app.web.WebNestFrame p5, int p6, int p7, int p8, int p9, java.util.List p10, long p11, int p13, boolean p14, com.mycompany.app.quick.TabSubView$TabSubListener p15)
+    {
+        if ((!com.mycompany.app.pref.PrefZone.x) || (com.mycompany.app.pref.PrefZone.w != 0)) {
+            int v0_2 = 0;
+        } else {
+            v0_2 = 1;
+        }
+        this.m = v0_2;
+        this.c = p4;
+        this.k = p15;
+        this.l = p5;
+        this.n = p6;
+        this.o = p7;
+        this.q = p9;
+        this.r = p10;
+        this.s = p11;
+        this.t = p13;
+        this.u = p14;
+        this.a0 = com.mycompany.app.main.MainApp.B1;
+        if (p10 != null) {
+            this.F = p10.size();
+        }
+        android.view.GestureDetector v4_48 = com.mycompany.app.pref.PrefZone.w;
+        if (v4_48 != 1) {
+            if (v4_48 != 2) {
+                if (!this.m) {
+                    this.p = Math.round((((float) (com.mycompany.app.main.MainApp.b1 * 2)) * 1067869798));
+                    android.view.GestureDetector v4_55 = this.F;
+                    if (v4_55 != null) {
+                        if (v4_55 >= p8) {
+                            this.G = p8;
+                        } else {
+                            this.G = v4_55;
+                        }
+                    } else {
+                        this.G = 1;
+                    }
+                } else {
+                    this.p = Math.round((((float) (com.mycompany.app.main.MainApp.b1 * 2)) * 1067869798));
+                    this.G = this.F;
+                }
+            } else {
+                this.p = Math.round(com.mycompany.app.main.MainUtil.E(this.j, 1113587712));
+                this.G = 1;
+            }
+        } else {
+            this.p = Math.round(com.mycompany.app.main.MainUtil.E(this.j, 1117782016));
+            this.G = 1;
+        }
+        this.v = ((android.widget.RelativeLayout) this.findViewById(com.mycompany.app.soulbrowser.R$id.header_view));
+        this.w = ((android.widget.TextView) this.findViewById(com.mycompany.app.soulbrowser.R$id.count_view));
+        this.x = ((com.mycompany.app.view.MyButtonCheck) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_check));
+        this.y = this.findViewById(com.mycompany.app.soulbrowser.R$id.shadow_view);
+        this.z = this.findViewById(com.mycompany.app.soulbrowser.R$id.round_top_1);
+        this.A = this.findViewById(com.mycompany.app.soulbrowser.R$id.round_top_2);
+        this.B = this.findViewById(com.mycompany.app.soulbrowser.R$id.round_bot_1);
+        this.C = this.findViewById(com.mycompany.app.soulbrowser.R$id.round_bot_2);
+        this.D = ((android.widget.TextView) this.findViewById(com.mycompany.app.soulbrowser.R$id.delete_view));
+        this.E = ((com.mycompany.app.view.MyRecyclerView) this.findViewById(com.mycompany.app.soulbrowser.R$id.grid_view));
+        if (!com.mycompany.app.main.MainApp.B1) {
+            this.v.setBackgroundColor(-460552);
+            this.w.setTextColor(-16777216);
+            this.z.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.round_top_left_g);
+            this.A.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.round_top_right_g);
+            this.B.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.round_bot_left_g);
+            this.C.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.round_bot_right_g);
+            this.D.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_list_back_gray);
+            this.E.o0(-16777216);
+            this.E.setBackgroundColor(-328966);
+        } else {
+            this.v.setBackgroundColor(-16777216);
+            this.w.setTextColor(-328966);
+            this.z.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.round_top_left_b);
+            this.A.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.round_top_right_b);
+            this.B.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.round_bot_left_b);
+            this.C.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.round_bot_right_b);
+            this.D.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_list_back_black);
+            this.E.o0(-5197648);
+            this.E.setBackgroundColor(-14606047);
+        }
+        android.view.GestureDetector v4_28 = this.v;
+        if (v4_28 != null) {
+            v4_28.setOutlineProvider(new com.mycompany.app.quick.TabSubView$8());
+            this.v.setClipToOutline(1);
+        }
+        android.content.Context v5_29;
+        this.v.setElevation(((float) com.mycompany.app.main.MainApp.w1));
+        this.y.setElevation(((float) com.mycompany.app.main.MainApp.w1));
+        this.z.setElevation(((float) com.mycompany.app.main.MainApp.w1));
+        this.A.setElevation(((float) com.mycompany.app.main.MainApp.w1));
+        this.E.setRoundSize(com.mycompany.app.main.MainApp.x1);
+        this.E.setElevation(((float) com.mycompany.app.main.MainApp.w1));
+        this.setOnClickListener(new com.mycompany.app.quick.TabSubView$1(this));
+        this.v.setOnClickListener(new com.mycompany.app.quick.TabSubView$2());
+        this.E.setOnClickListener(new com.mycompany.app.quick.TabSubView$3());
+        this.x.setOnClickListener(new com.mycompany.app.quick.TabSubView$4(this));
+        this.D.setEnabled(0);
+        if (!com.mycompany.app.main.MainApp.B1) {
+            v5_29 = -2434342;
+        } else {
+            v5_29 = -8355712;
+        }
+        this.D.setTextColor(v5_29);
+        this.D.setOnClickListener(new com.mycompany.app.quick.TabSubView$5(this));
+        this.U = new android.view.GestureDetector(this.j, new com.mycompany.app.quick.TabSubView$6(this));
+        return;
+    }
+
+    public final void h()
+    {
+        this.c0 = 0;
+        this.i();
+        com.mycompany.app.quick.TabDragHelper v0_5 = this.W;
+        if (v0_5 != null) {
+            v0_5.d();
+            this.W = 0;
+        }
+        this.e();
+        com.mycompany.app.quick.TabDragHelper v0_6 = this.N;
+        if (v0_6 != null) {
+            v0_6.dismiss();
+            this.N = 0;
+        }
+        com.mycompany.app.quick.TabDragHelper v0_1 = this.x;
+        if (v0_1 != null) {
+            v0_1.h();
+            this.x = 0;
+        }
+        com.mycompany.app.quick.TabDragHelper v0_2 = this.E;
+        if (v0_2 != null) {
+            v0_2.m0();
+            this.E = 0;
+        }
+        com.mycompany.app.quick.TabDragHelper v0_3 = this.H;
+        if (v0_3 != null) {
+            v0_3.L();
+            this.H = 0;
+        }
+        com.mycompany.app.quick.TabDragHelper v0_4 = this.K;
+        if (v0_4 != null) {
+            v0_4.p();
+            this.K = 0;
+        }
+        this.c = 0;
+        this.j = 0;
+        this.k = 0;
+        this.l = 0;
+        this.r = 0;
+        this.v = 0;
+        this.w = 0;
+        this.y = 0;
+        this.z = 0;
+        this.A = 0;
+        this.B = 0;
+        this.C = 0;
+        this.D = 0;
+        this.I = 0;
+        this.J = 0;
+        this.L = 0;
+        this.U = 0;
+        return;
+    }
+
+    public final void i()
+    {
+        android.view.View v0 = this.e0;
+        if (v0 != null) {
+            v0.setVisibility(0);
+            this.e0 = 0;
+        }
+        this.d0 = 0;
+        this.g0 = 0;
+        this.h0 = 0;
+        return;
+    }
+
+    public final void j()
+    {
+        if (this.D != null) {
+            android.widget.TextView v0_4 = this.H;
+            if (v0_4 != null) {
+                int v2 = -2434342;
+                int v5 = -14784824;
+                if (!v0_4.t) {
+                    if (v0_4.G() <= 0) {
+                        this.D.setEnabled(0);
+                        if (com.mycompany.app.main.MainApp.B1) {
+                            v2 = -8355712;
+                        }
+                        this.D.setTextColor(v2);
+                    } else {
+                        this.D.setEnabled(1);
+                        if (com.mycompany.app.main.MainApp.B1) {
+                            v5 = -328966;
+                        }
+                        this.D.setTextColor(v5);
+                    }
+                    return;
+                } else {
+                    if (v0_4.B() <= 0) {
+                        this.D.setEnabled(0);
+                        if (com.mycompany.app.main.MainApp.B1) {
+                            v2 = -8355712;
+                        }
+                        this.D.setTextColor(v2);
+                    } else {
+                        this.D.setEnabled(1);
+                        if (com.mycompany.app.main.MainApp.B1) {
+                            v5 = -328966;
+                        }
+                        this.D.setTextColor(v5);
+                    }
+                    return;
+                }
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void k(int p4, boolean p5)
+    {
+        com.mycompany.app.web.WebTabAdapter v0 = this.H;
+        if (v0 != null) {
+            if (p5 != v0.t) {
+                com.mycompany.app.quick.TabDragHelper v1_1 = this.K;
+                if (v1_1 != null) {
+                    v1_1.h = (p5 ^ 1);
+                }
+                v0.U(p4, p5);
+                this.setEditView(p5);
+                this.j();
+                android.widget.TextView v4_1 = this.D;
+                if (v4_1 != null) {
+                    if (p5 == 0) {
+                        v4_1.setText(com.mycompany.app.soulbrowser.R$string.delete_all);
+                    } else {
+                        v4_1.setText(com.mycompany.app.soulbrowser.R$string.delete);
+                    }
+                    return;
+                } else {
+                    return;
+                }
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void l()
+    {
+        this.j();
+        if (com.mycompany.app.pref.PrefZone.z) {
+            android.app.Activity v0_1 = this.W;
+            if (v0_1 != null) {
+                v0_1.d();
+                this.W = 0;
+            }
+            com.mycompany.app.view.MySnackbar v1_0 = new com.mycompany.app.view.MySnackbar(this.c);
+            this.W = v1_0;
+            v1_0.f(this, com.mycompany.app.soulbrowser.R$id.bottom_view, this.D, 0, com.mycompany.app.soulbrowser.R$string.undelete, 0, new com.mycompany.app.quick.TabSubView$18(this));
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void m(java.util.List p2, long p3, int p5)
+    {
+        if (this.H != null) {
+            com.mycompany.app.view.MyRecyclerView v0_1 = this.E;
+            if (v0_1 != null) {
+                this.w0 = p2;
+                this.x0 = p3;
+                this.y0 = p5;
+                v0_1.post(new com.mycompany.app.quick.TabSubView$17(this));
+            }
+        }
+        return;
+    }
+
+    public final void n()
+    {
+        if (this.E != null) {
+            this.post(new com.mycompany.app.quick.TabSubView$7(this));
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public void setDeleted(boolean p2)
+    {
+        if (this.N != null) {
+            if (p2 == 0) {
+                int v2_5 = this.O;
+                if (v2_5 != 0) {
+                    v2_5.e(0, 0, 0, 0);
+                    this.P.setClickable(1);
+                } else {
+                    return;
+                }
+            } else {
+                int v2_1 = this.H;
+                if (v2_1 != 0) {
+                    v2_1.e();
+                    int v2_2 = this.N;
+                    if (v2_2 != 0) {
+                        v2_2.dismiss();
+                        this.N = 0;
+                    }
+                    this.k(-1, 0);
+                    this.j();
+                } else {
+                    return;
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public void setDragPos(int p1)
+    {
+        this.f0 = p1;
+        return;
+    }
+
+    public void setFilterColor(int p2)
+    {
+        if (this.b0 != p2) {
+            this.b0 = p2;
+            this.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+}

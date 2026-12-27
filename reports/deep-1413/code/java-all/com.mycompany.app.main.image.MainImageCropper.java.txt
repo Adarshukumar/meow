@@ -1,0 +1,281 @@
+package com.mycompany.app.main.image;
+public class MainImageCropper extends com.mycompany.app.main.MainActivity {
+    public android.content.Context N0;
+    public String O0;
+    public String P0;
+    public String Q0;
+    public String R0;
+    public boolean S0;
+    public int T0;
+    public int U0;
+    public boolean V0;
+    public android.widget.RelativeLayout W0;
+    public com.mycompany.app.crop.CropImageView X0;
+    public com.mycompany.app.view.MyButtonImage Y0;
+    public android.widget.LinearLayout Z0;
+    public android.widget.TextView a1;
+    public com.mycompany.app.view.MyLineText b1;
+    public com.mycompany.app.view.MyCoverView c1;
+    public boolean d1;
+    public boolean e1;
+    public com.mycompany.app.dialog.DialogDownEdit f1;
+    public boolean g1;
+    public com.bumptech.glide.RequestManager h1;
+    public String i1;
+    public android.net.Uri j1;
+    public final com.mycompany.app.view.MyGlideTarget k1;
+    public String l1;
+    public final com.mycompany.app.view.MyGlideTarget m1;
+    public com.mycompany.app.view.MySnackbar n1;
+
+    public MainImageCropper()
+    {
+        this.k1 = new com.mycompany.app.main.image.MainImageCropper$6(this);
+        this.m1 = new com.mycompany.app.main.image.MainImageCropper$8(this);
+        return;
+    }
+
+    public final void a0(int p2, int p3, android.content.Intent p4)
+    {
+        com.mycompany.app.dialog.DialogDownEdit v0 = this.f1;
+        if (v0 != null) {
+            v0.u(p2, p3, p4);
+        }
+        return;
+    }
+
+    public final void finish()
+    {
+        if (!this.e1) {
+            super.finish();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void j0()
+    {
+        int v0_0 = this.f1;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.f1 = 0;
+            this.g1 = 0;
+            com.mycompany.app.main.MainUtil.c7(this, 0);
+        }
+        return;
+    }
+
+    public final void onBackPressed()
+    {
+        if (!this.e1) {
+            super.onBackPressed();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onConfigurationChanged(android.content.res.Configuration p2)
+    {
+        super.onConfigurationChanged(p2);
+        com.mycompany.app.dialog.DialogDownEdit v2_1 = this.f1;
+        if (v2_1 != null) {
+            v2_1.v(this.Z());
+        }
+        return;
+    }
+
+    public final void onCreate(android.os.Bundle p8)
+    {
+        IllegalArgumentException v8_25;
+        super.onCreate(p8);
+        this.N0 = this.getApplicationContext();
+        com.mycompany.app.main.MainUtil.N6(this);
+        this.O0 = this.getIntent().getStringExtra("EXTRA_PATH");
+        this.P0 = this.getIntent().getStringExtra("EXTRA_TYPE");
+        this.Q0 = this.getIntent().getStringExtra("EXTRA_REFERER");
+        if (!android.text.TextUtils.isEmpty(this.O0)) {
+            v8_25 = 0;
+        } else {
+            v8_25 = this.getIntent().getData();
+            if (v8_25 != null) {
+                this.P0 = this.getIntent().getType();
+                this.R0 = this.getIntent().getStringExtra("EXTRA_DST");
+                String v3_14 = this.getIntent().getBooleanExtra("EXTRA_ICON", 0);
+                this.S0 = v3_14;
+                if (v3_14 != null) {
+                    String v3_15 = com.mycompany.app.main.MainApp.a1;
+                    this.T0 = v3_15;
+                    this.U0 = v3_15;
+                    this.V0 = 1;
+                }
+            } else {
+                com.mycompany.app.main.MainUtil.x7(this, com.mycompany.app.soulbrowser.R$string.invalid_path);
+                this.finish();
+                return;
+            }
+        }
+        this.L0 = new com.mycompany.app.main.image.MainImageCropper$12();
+        this.g0();
+        this.d0(20, 0);
+        this.setContentView(com.mycompany.app.soulbrowser.R$layout.main_image_cropper);
+        this.W0 = ((android.widget.RelativeLayout) this.findViewById(com.mycompany.app.soulbrowser.R$id.main_layout));
+        this.X0 = ((com.mycompany.app.crop.CropImageView) this.findViewById(com.mycompany.app.soulbrowser.R$id.image_view));
+        this.Y0 = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_full));
+        this.Z0 = ((android.widget.LinearLayout) this.findViewById(com.mycompany.app.soulbrowser.R$id.button_view));
+        this.a1 = ((android.widget.TextView) this.findViewById(com.mycompany.app.soulbrowser.R$id.apply_view));
+        this.b1 = ((com.mycompany.app.view.MyLineText) this.findViewById(com.mycompany.app.soulbrowser.R$id.cancel_view));
+        this.c1 = ((com.mycompany.app.view.MyCoverView) this.findViewById(com.mycompany.app.soulbrowser.R$id.load_view));
+        this.initMainScreenOn(this.W0);
+        this.X0.setVisibility(0);
+        String v1_0 = this.O0;
+        String v3_2 = this.X0;
+        if (v3_2 != null) {
+            if (this.V0) {
+                v3_2.setFixedAspectRatio(1);
+                String v3_3 = this.X0;
+                boolean v4_1 = this.T0;
+                int v6 = this.U0;
+                v3_3.getClass();
+                if ((v4_1) || (v6 <= 0)) {
+                    throw new IllegalArgumentException("Cannot set aspect ratio value to a number less than or equal to 0.");
+                } else {
+                    v3_3.w = v4_1;
+                    v3_3.x = v6;
+                    if (v3_3.v) {
+                        v3_3.requestLayout();
+                    }
+                }
+            }
+            if (android.text.TextUtils.isEmpty(v1_0)) {
+                if (v8_25 == null) {
+                    this.d1 = 1;
+                    this.X0.setScaleType(android.widget.ImageView$ScaleType.CENTER_INSIDE);
+                    this.X0.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_error_dark_web_48);
+                    this.Y0.setOnClickListener(new com.mycompany.app.main.image.MainImageCropper$1(this));
+                    this.a1.setOnClickListener(new com.mycompany.app.main.image.MainImageCropper$2(this));
+                    this.b1.setOnClickListener(new com.mycompany.app.main.image.MainImageCropper$3(this));
+                    return;
+                } else {
+                    this.c1.j();
+                }
+            } else {
+                int v2_1;
+                this.c1.j();
+                if (android.text.TextUtils.isEmpty(this.P0)) {
+                    v2_1 = com.mycompany.app.compress.Compress.I(com.mycompany.app.main.MainUtil.Z3(v1_0, 0, 0));
+                } else {
+                    v2_1 = this.P0.startsWith("image/svg");
+                }
+                if (v2_1 != 0) {
+                    if (this.V0) {
+                        this.X0.setFixedAspectRatio(1);
+                        IllegalArgumentException v8_11 = this.X0;
+                        boolean v0_4 = this.T0;
+                        int v2_3 = this.U0;
+                        v8_11.getClass();
+                        if ((v0_4) || (v2_3 <= 0)) {
+                            throw new IllegalArgumentException("Cannot set aspect ratio value to a number less than or equal to 0.");
+                        } else {
+                            v8_11.w = v0_4;
+                            v8_11.x = v2_3;
+                            if (v8_11.v) {
+                                v8_11.requestLayout();
+                            }
+                        }
+                    }
+                    this.l1 = v1_0;
+                    this.b0(new com.mycompany.app.main.image.MainImageCropper$7(this));
+                    this.Y0.setOnClickListener(new com.mycompany.app.main.image.MainImageCropper$1(this));
+                    this.a1.setOnClickListener(new com.mycompany.app.main.image.MainImageCropper$2(this));
+                    this.b1.setOnClickListener(new com.mycompany.app.main.image.MainImageCropper$3(this));
+                    return;
+                }
+            }
+            this.i1 = v1_0;
+            this.j1 = v8_25;
+            this.b0(new com.mycompany.app.main.image.MainImageCropper$5(this));
+        }
+        this.Y0.setOnClickListener(new com.mycompany.app.main.image.MainImageCropper$1(this));
+        this.a1.setOnClickListener(new com.mycompany.app.main.image.MainImageCropper$2(this));
+        this.b1.setOnClickListener(new com.mycompany.app.main.image.MainImageCropper$3(this));
+        return;
+    }
+
+    public final void onDestroy()
+    {
+        super.onDestroy();
+        com.mycompany.app.view.MyCoverView v0_0 = this.X0;
+        if (v0_0 != null) {
+            v0_0.y = 0;
+            v0_0.c = 0;
+            v0_0.j = 0;
+            v0_0.k = 0;
+            v0_0.l = 0;
+            v0_0.s = 0;
+            v0_0.t = 0;
+            v0_0.u = 0;
+            this.X0 = 0;
+        }
+        com.mycompany.app.view.MyCoverView v0_1 = this.Y0;
+        if (v0_1 != null) {
+            v0_1.h();
+            this.Y0 = 0;
+        }
+        com.mycompany.app.view.MyCoverView v0_2 = this.b1;
+        if (v0_2 != null) {
+            v0_2.q();
+            this.b1 = 0;
+        }
+        com.mycompany.app.view.MyCoverView v0_3 = this.c1;
+        if (v0_3 != null) {
+            v0_3.g();
+            this.c1 = 0;
+        }
+        this.N0 = 0;
+        this.P0 = 0;
+        this.Q0 = 0;
+        this.R0 = 0;
+        this.W0 = 0;
+        this.Z0 = 0;
+        this.a1 = 0;
+        this.h1 = 0;
+        return;
+    }
+
+    public final void onPause()
+    {
+        super.onPause();
+        if (this.g1) {
+            com.mycompany.app.main.MainUtil.c7(this, 0);
+        }
+        if (this.isFinishing()) {
+            this.j0();
+            com.mycompany.app.main.MainApp.K1 = 0;
+        }
+        return;
+    }
+
+    public final void onResume()
+    {
+        super.onResume();
+        if (this.g1) {
+            com.mycompany.app.main.MainUtil.c7(this, 1);
+        }
+        android.os.Handler v0_2 = this.E0;
+        if (v0_2 != null) {
+            v0_2.post(new com.mycompany.app.main.image.MainImageCropper$4(this));
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onWindowFocusChanged(boolean p1)
+    {
+        super.onWindowFocusChanged(p1);
+        this.g0();
+        return;
+    }
+}

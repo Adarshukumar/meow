@@ -1,0 +1,8 @@
+package com.mycompany.app.glide;
+public class SvgTranscoder implements com.bumptech.glide.load.resource.transcode.ResourceTranscoder {
+
+    public final com.bumptech.glide.load.engine.Resource a(com.bumptech.glide.load.engine.Resource p1, com.bumptech.glide.load.Options p2)
+    {
+        return new com.bumptech.glide.load.resource.SimpleResource(new android.graphics.drawable.PictureDrawable(((com.caverock.androidsvg.SVG) p1.get()).e()));
+    }
+}

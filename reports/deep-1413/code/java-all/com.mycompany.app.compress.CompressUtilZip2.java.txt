@@ -1,0 +1,114 @@
+package com.mycompany.app.compress;
+public class CompressUtilZip2 {
+    public net.lingala.zip4j.core.ZipFile a;
+
+    public static boolean b(String p2)
+    {
+        if (!android.text.TextUtils.isEmpty(p2)) {
+            try {
+                return new net.lingala.zip4j.core.ZipFile(p2).f();
+            } catch (Exception v2_2) {
+                v2_2.printStackTrace();
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public static boolean d(String p4, String p5)
+    {
+        if (!android.text.TextUtils.isEmpty(p4)) {
+            net.lingala.zip4j.io.ZipInputStream v2 = 0;
+            try {
+                net.lingala.zip4j.core.ZipFile v3_1 = new net.lingala.zip4j.core.ZipFile(p4);
+                v3_1.i(p5);
+                Exception v4_1 = v3_1.d();
+            } catch (Exception v4_12) {
+                v4_12.printStackTrace();
+                if (v4_12.c != 5) {
+                    if (v2 != null) {
+                        try {
+                            v2.close();
+                        } catch (Exception v4_14) {
+                            v4_14.printStackTrace();
+                        }
+                    }
+                    return 1;
+                } else {
+                    if (0 != 0) {
+                        try {
+                            0.close();
+                        } catch (Exception v4_15) {
+                            v4_15.printStackTrace();
+                        }
+                    }
+                    return 0;
+                }
+                return 1;
+            } catch (Exception v4_8) {
+                v4_8.printStackTrace();
+                Exception v4_9 = v4_8.getMessage();
+                if (android.text.TextUtils.isEmpty(v4_9)) {
+                } else {
+                    if (!v4_9.contains(" - Wrong Password?")) {
+                    } else {
+                        if (0 != 0) {
+                            try {
+                                0.close();
+                            } catch (Exception v4_11) {
+                                v4_11.printStackTrace();
+                            }
+                        }
+                        return 0;
+                    }
+                }
+                return 1;
+            } catch (Exception v4_7) {
+                v4_7.printStackTrace();
+            }
+            if (v4_1 != null) {
+                if (!v4_1.isEmpty()) {
+                    v2 = v3_1.e(v3_1.c(((net.lingala.zip4j.model.FileHeader) v4_1.get(0)).p));
+                    String v5_2 = new byte[512];
+                    v2.read(v5_2, 0, 512);
+                } else {
+                }
+            }
+            return 1;
+        } else {
+            return 0;
+        }
+    }
+
+    public final java.util.ArrayList a()
+    {
+        Exception v0_0 = this.a;
+        if (v0_0 != null) {
+            try {
+                return v0_0.d();
+            } catch (Exception v0_2) {
+                v0_2.printStackTrace();
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final boolean c(String p3, String p4, String p5)
+    {
+        if (!android.text.TextUtils.isEmpty(p3)) {
+            this.a = new net.lingala.zip4j.core.ZipFile(p3);
+            if (!android.text.TextUtils.isEmpty(p4)) {
+                this.a.h(p4);
+            }
+            if (!android.text.TextUtils.isEmpty(p5)) {
+                this.a.i(p5);
+            }
+            return 1;
+        } else {
+            return 0;
+        }
+    }
+}

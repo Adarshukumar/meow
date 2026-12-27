@@ -1,0 +1,48 @@
+package com.mycompany.app.quick;
+public class MenuDragHelper extends androidx.recyclerview.widget.ItemTouchHelper$Callback {
+    public com.mycompany.app.quick.MenuDragHelper$MenuDragListener d;
+
+    public MenuDragHelper(com.mycompany.app.quick.MenuDragHelper$MenuDragListener p1)
+    {
+        this.d = p1;
+        return;
+    }
+
+    public final int f()
+    {
+        return androidx.recyclerview.widget.ItemTouchHelper$Callback.j(15, 0);
+    }
+
+    public final boolean h()
+    {
+        return 0;
+    }
+
+    public final boolean i()
+    {
+        return 0;
+    }
+
+    public final void l(androidx.recyclerview.widget.RecyclerView$ViewHolder p2, androidx.recyclerview.widget.RecyclerView$ViewHolder p3)
+    {
+        com.mycompany.app.quick.MenuDragHelper$MenuDragListener v0 = this.d;
+        if (v0 != null) {
+            v0.b(p2.c(), p3.c());
+        }
+        return;
+    }
+
+    public final void m(androidx.recyclerview.widget.RecyclerView$ViewHolder p1, int p2)
+    {
+        p1 = this.d;
+        if (p1 != null) {
+            p1.a(p2);
+        }
+        return;
+    }
+
+    public final void n()
+    {
+        return;
+    }
+}

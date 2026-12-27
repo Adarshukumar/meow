@@ -1,0 +1,278 @@
+package com.mycompany.app.db.book;
+public class DbBookFilter extends android.database.sqlite.SQLiteOpenHelper {
+    public static com.mycompany.app.db.book.DbBookFilter c;
+
+    public static StringBuilder a(android.content.Context p3, StringBuilder p4, int p5)
+    {
+        if ((p5 >= 0) && (p5 < 45)) {
+            String v0_1 = com.mycompany.app.dialog.DialogSetFilter.g0[p5];
+            com.mycompany.app.db.book.DbBookFilter.b(p3, v0_1[1], v0_1[0]);
+            if (p4 != null) {
+                p4.append("/");
+            } else {
+                p4 = new StringBuilder();
+            }
+            p4.append(p5);
+        }
+        return p4;
+    }
+
+    public static void b(android.content.Context p7, String p8, String p9)
+    {
+        String[] v4 = new String[] {p8});
+        Exception v7_3 = com.mycompany.app.db.book.DbBookFilter.g(p7).getWritableDatabase();
+        android.database.Cursor v6 = com.mycompany.app.db.DbUtil.g(v7_3, "DbBookFilter_table", 0, "_path=?", v4, 0);
+        if (v6 != null) {
+            if (v6.moveToFirst()) {
+                if (v6 != null) {
+                    v6.close();
+                }
+                return;
+            } else {
+            }
+        }
+        android.content.ContentValues v0_3 = new android.content.ContentValues();
+        v0_3.put("_path", p8);
+        v0_3.put("_title", p9);
+        v0_3.put("_time", Long.valueOf(System.currentTimeMillis()));
+        v0_3.put("_use", Integer.valueOf(1));
+        com.mycompany.app.db.DbUtil.e(v7_3, "DbBookFilter_table", v0_3);
+    }
+
+    public static long d(android.content.Context p11)
+    {
+        long v0 = 0;
+        if (p11 != null) {
+            try {
+                android.database.Cursor v10 = com.mycompany.app.db.DbUtil.g(com.mycompany.app.db.book.DbBookFilter.g(p11).getWritableDatabase(), "DbBookFilter_table", new String[] {"_path", "_time"}), "_use=?", new String[] {"1"}), 0);
+            } catch (Exception v11_1) {
+                v11_1.printStackTrace();
+                if (v10 != null) {
+                    v10.close();
+                }
+                return v0;
+            }
+            if ((v10 == null) || (!v10.moveToFirst())) {
+            } else {
+                int v2_1 = v10.getColumnIndex("_path");
+                long v4_3 = 0;
+                do {
+                    long v6_2;
+                    long v6_0 = v10.getString(v2_1);
+                    if (!"sb_user_filter_path".equals(v6_0)) {
+                        if (!com.mycompany.app.main.MainUri.q(v6_0)) {
+                            long v6_1 = com.mycompany.app.main.MainUtil.H3(p11, v6_0);
+                            if (!android.text.TextUtils.isEmpty(v6_1)) {
+                                v6_2 = new java.io.File(v6_1).lastModified();
+                                v4_3 += v6_2;
+                            } else {
+                            }
+                        } else {
+                            long v6_3 = com.mycompany.app.main.MainUri.e(p11, v6_0);
+                            if (v6_3 != 0) {
+                                v6_2 = v6_3.g();
+                            } else {
+                                v6_2 = 0;
+                            }
+                        }
+                    } else {
+                        v6_2 = v10.getLong(v10.getColumnIndex("_time"));
+                    }
+                } while(v10.moveToNext());
+                v0 = v4_3;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public static int e(String p3)
+    {
+        if (!"sb_user_filter_path".equals(p3)) {
+            if (android.webkit.URLUtil.isNetworkUrl(p3)) {
+                boolean v0_14 = com.mycompany.app.main.MainUtil.U1(p3);
+                if (!android.text.TextUtils.isEmpty(v0_14)) {
+                    p3 = v0_14;
+                }
+                boolean v0_4;
+                int v1_1 = 0;
+                if (!android.text.TextUtils.isEmpty(p3)) {
+                    v0_4 = p3.startsWith("https://raw.githubusercontent.com/AdguardTeam/");
+                } else {
+                    v0_4 = 0;
+                }
+                if (!v0_4) {
+                    while (v1_1 < 45) {
+                        if (!p3.equals(com.mycompany.app.dialog.DialogSetFilter.g0[v1_1][1])) {
+                            v1_1++;
+                        } else {
+                            return com.mycompany.app.soulbrowser.R$drawable.ic_adblock;
+                        }
+                    }
+                } else {
+                    while (v1_1 < 17) {
+                        if (!p3.equals(com.mycompany.app.dialog.DialogSetFilter.u(v1_1))) {
+                            v1_1++;
+                        } else {
+                            return com.mycompany.app.soulbrowser.R$drawable.ic_adguard;
+                        }
+                    }
+                }
+                return com.mycompany.app.soulbrowser.R$drawable.outline_public_black_24;
+            } else {
+                return com.mycompany.app.soulbrowser.R$drawable.outline_note_black_24;
+            }
+        } else {
+            return com.mycompany.app.soulbrowser.R$drawable.outline_verified_user_red_24;
+        }
+    }
+
+    public static com.mycompany.app.db.book.DbBookFilter g(android.content.Context p5)
+    {
+        if (com.mycompany.app.db.book.DbBookFilter.c == null) {
+            if (com.mycompany.app.db.book.DbBookFilter.c == null) {
+                com.mycompany.app.db.book.DbBookFilter.c = new com.mycompany.app.db.book.DbBookFilter(com.mycompany.app.main.MainUtil.Q(p5), "DbBookFilter.db", 0, 2);
+            }
+        }
+        return com.mycompany.app.db.book.DbBookFilter.c;
+    }
+
+    public static com.mycompany.app.main.MainItem$ChildItem h(android.content.Context p19, String p20, String p21)
+    {
+        if ((p19 != null) && (!android.text.TextUtils.isEmpty(p20))) {
+            String v5;
+            if (!"sb_user_filter_path".equals(p20)) {
+                v5 = p21;
+            } else {
+                v5 = p20;
+            }
+            long v6_4 = System.currentTimeMillis();
+            String[] v12 = new String[] {p20, p20});
+            int v8_3 = com.mycompany.app.db.book.DbBookFilter.g(p19).getWritableDatabase();
+            long v9_0 = com.mycompany.app.db.DbUtil.d(v8_3, "DbBookFilter_table", 0, "_path=?", v12);
+            int v14 = 1;
+            if (v9_0 != 0) {
+                String[] v10_1 = new android.content.ContentValues();
+                v10_1.put("_path", p20);
+                v10_1.put("_title", v5);
+                v10_1.put("_time", Long.valueOf(v6_4));
+                if (v9_0 != 1) {
+                    v10_1.put("_use", Integer.valueOf(1));
+                    com.mycompany.app.db.DbUtil.e(v8_3, "DbBookFilter_table", v10_1);
+                } else {
+                    com.mycompany.app.db.DbUtil.h(v8_3, "DbBookFilter_table", v10_1, "_path=?", v12);
+                }
+            }
+            try {
+                long v9_2;
+                Exception v0_26;
+                int v8_4 = com.mycompany.app.db.DbUtil.g(v8_3, "DbBookFilter_table", new String[] {"_id", "_time", "_use"}), "_path=?", v12, 0);
+                try {
+                    if ((v8_4 == 0) || (!v8_4.moveToFirst())) {
+                        v9_2 = 0;
+                        v0_26 = 0;
+                        if (v8_4 != 0) {
+                            v8_4.close();
+                        }
+                        if (v9_2 > 0) {
+                            int v8_1;
+                            com.mycompany.app.main.MainItem$ChildItem v3_9 = new com.mycompany.app.main.MainItem$ChildItem();
+                            v3_9.w = v9_2;
+                            v3_9.g = p20;
+                            v3_9.y = v6_4;
+                            v3_9.K = v0_26;
+                            v3_9.c = 0;
+                            Exception v0_28 = com.mycompany.app.db.book.DbBookFilter.e(p20);
+                            v3_9.u = v0_28;
+                            int v7 = com.mycompany.app.soulbrowser.R$drawable.outline_verified_user_red_24;
+                            if ((v0_28 != v7) && ((v0_28 != com.mycompany.app.soulbrowser.R$drawable.ic_adblock) && (v0_28 != com.mycompany.app.soulbrowser.R$drawable.ic_adguard))) {
+                                v8_1 = -460552;
+                            } else {
+                                v8_1 = 0;
+                            }
+                            v3_9.t = v8_1;
+                            if (v0_28 != v7) {
+                                if (v0_28 != com.mycompany.app.soulbrowser.R$drawable.ic_adblock) {
+                                    if (v0_28 != com.mycompany.app.soulbrowser.R$drawable.ic_adguard) {
+                                        if (v0_28 != com.mycompany.app.soulbrowser.R$drawable.outline_public_black_24) {
+                                            v14 = 4;
+                                        } else {
+                                            v14 = 3;
+                                        }
+                                    } else {
+                                        v14 = 2;
+                                    }
+                                }
+                            } else {
+                                v14 = 0;
+                            }
+                            v3_9.a = v14;
+                            v3_9.D = com.mycompany.app.main.MainUtil.r1(v3_9.y, 0, "yyyy.MM.dd");
+                            if (!"sb_user_filter_path".equals(p20)) {
+                                if (!com.mycompany.app.main.MainUri.q(p20)) {
+                                    v3_9.h = v5;
+                                    Exception v0_4 = com.mycompany.app.main.MainUtil.H3(p19, p20);
+                                    v3_9.x = v0_4;
+                                    if (!android.text.TextUtils.isEmpty(v0_4)) {
+                                        try {
+                                            Exception v0_8 = new java.io.File(v3_9.x).length();
+                                            v3_9.z = v0_8;
+                                            v3_9.E = com.mycompany.app.main.MainUtil.e1(v0_8);
+                                        } catch (Exception v0_10) {
+                                            v0_10.printStackTrace();
+                                        }
+                                    }
+                                } else {
+                                    v3_9.h = v5;
+                                    long v4_0 = com.mycompany.app.main.MainUtil.k1(p19, p20);
+                                    v3_9.z = v4_0;
+                                    if (v4_0 != -1234) {
+                                        v3_9.E = com.mycompany.app.main.MainUtil.e1(v4_0);
+                                    } else {
+                                        v3_9.D = p19.getString(com.mycompany.app.soulbrowser.R$string.permission_removed);
+                                    }
+                                }
+                            } else {
+                                v3_9.h = p19.getString(com.mycompany.app.soulbrowser.R$string.user_filter);
+                            }
+                            return v3_9;
+                        } else {
+                            return 0;
+                        }
+                    } else {
+                        v9_2 = v8_4.getLong(v8_4.getColumnIndex("_id"));
+                        try {
+                            v6_4 = v8_4.getLong(v8_4.getColumnIndex("_time"));
+                        } catch (Exception v0_21) {
+                            v0_21.printStackTrace();
+                        }
+                        if (v8_4.getInt(v8_4.getColumnIndex("_use")) != 1) {
+                        } else {
+                            v0_26 = 1;
+                        }
+                    }
+                } catch (Exception v0_21) {
+                    v9_2 = 0;
+                }
+            } catch (Exception v0_21) {
+                v9_2 = 0;
+                v8_4 = 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final void onCreate(android.database.sqlite.SQLiteDatabase p2)
+    {
+        p2.execSQL("CREATE TABLE DbBookFilter_table (_id INTEGER PRIMARY KEY, _path TEXT, _title TEXT, _time INTEGER, _use INTEGER, _rsv1 TEXT, _rsv2 TEXT, _rsv3 TEXT, _rsv4 INTEGER, _rsv5 INTEGER, _rsv6 INTEGER);");
+        return;
+    }
+
+    public final void onUpgrade(android.database.sqlite.SQLiteDatabase p1, int p2, int p3)
+    {
+        p1.execSQL("DROP TABLE IF EXISTS DbBookFilter_table");
+        p1.execSQL("CREATE TABLE DbBookFilter_table (_id INTEGER PRIMARY KEY, _path TEXT, _title TEXT, _time INTEGER, _use INTEGER, _rsv1 TEXT, _rsv2 TEXT, _rsv3 TEXT, _rsv4 INTEGER, _rsv5 INTEGER, _rsv6 INTEGER);");
+        return;
+    }
+}

@@ -1,0 +1,280 @@
+package com.mycompany.app.dialog;
+public class DialogSetBar extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int C0;
+    public final Runnable A0;
+    public final Runnable B0;
+    public final int S;
+    public final int T;
+    public final int U;
+    public com.mycompany.app.main.MainActivity V;
+    public android.content.Context W;
+    public final int X;
+    public com.mycompany.app.view.MyDialogLinear Y;
+    public android.widget.FrameLayout Z;
+    public com.mycompany.app.view.MyRoundImage a0;
+    public com.mycompany.app.view.MyBarView b0;
+    public android.widget.FrameLayout$LayoutParams c0;
+    public android.widget.TextView d0;
+    public android.widget.TextView e0;
+    public android.widget.SeekBar f0;
+    public com.mycompany.app.view.MyButtonImage g0;
+    public com.mycompany.app.view.MyButtonImage h0;
+    public android.widget.TextView i0;
+    public android.widget.TextView j0;
+    public android.widget.SeekBar k0;
+    public com.mycompany.app.view.MyButtonImage l0;
+    public com.mycompany.app.view.MyButtonImage m0;
+    public android.widget.TextView n0;
+    public com.mycompany.app.view.MyLineText o0;
+    public com.mycompany.app.view.MyDialogBottom p0;
+    public int q0;
+    public int r0;
+    public boolean s0;
+    public boolean t0;
+    public boolean u0;
+    public boolean v0;
+    public com.bumptech.glide.RequestManager w0;
+    public int[] x0;
+    public android.graphics.drawable.Drawable y0;
+    public float z0;
+
+    public DialogSetBar(com.mycompany.app.main.MainActivity p3, int p4, int[] p5)
+    {
+        super(p3);
+        super.A0 = new com.mycompany.app.dialog.DialogSetBar$12(super);
+        super.B0 = new com.mycompany.app.dialog.DialogSetBar$13(super);
+        super.V = p3;
+        super.W = super.getContext();
+        super.X = p4;
+        if (p4 != null) {
+            if (p4 != 1) {
+                super.q0 = com.mycompany.app.pref.PrefEditor.J;
+                super.r0 = Math.round(((((float) com.mycompany.app.pref.PrefPdf.w) * 1120403456) / ((float) com.mycompany.app.main.MainApp.S0)));
+            } else {
+                super.r0 = Math.round(((((float) com.mycompany.app.pref.PrefPdf.v) * 1120403456) / ((float) com.mycompany.app.main.MainApp.S0)));
+            }
+        } else {
+            super.r0 = Math.round(((((float) com.mycompany.app.pref.PrefPdf.u) * 1120403456) / ((float) com.mycompany.app.main.MainApp.S0)));
+        }
+        super.S = 90;
+        super.T = 50;
+        super.U = 200;
+        int v1 = super.q0;
+        if (v1 >= 0) {
+            if (v1 > 90) {
+                super.q0 = 90;
+            }
+        } else {
+            super.q0 = 0;
+        }
+        int v3_13 = super.r0;
+        if (v3_13 >= 50) {
+            if (v3_13 > 200) {
+                super.r0 = 200;
+            }
+        } else {
+            super.r0 = 50;
+        }
+        super.x0 = p5;
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_set_bar, new com.mycompany.app.dialog.DialogSetBar$1(super));
+        return;
+    }
+
+    public static void t(com.mycompany.app.dialog.DialogSetBar p4, int p5)
+    {
+        int v0_0 = p4.e0;
+        if (v0_0 != 0) {
+            if (p5 >= null) {
+                int v2_4 = p4.S;
+                if (p5 > v2_4) {
+                    p5 = v2_4;
+                }
+            } else {
+                p5 = 0;
+            }
+            if ((!p4.t0) && (p4.q0 != p5)) {
+                p4.t0 = 1;
+                p4.q0 = p5;
+                com.google.android.gms.internal.ads.a.v(new StringBuilder(), p4.q0, "%", v0_0);
+                android.widget.TextView v5_3 = p4.b0;
+                if (v5_3 != null) {
+                    int v0_2;
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        v0_2 = -1;
+                    } else {
+                        v0_2 = -16777216;
+                    }
+                    v5_3.setBackgroundColor(com.mycompany.app.pref.PrefEditor.q(v0_2, p4.q0));
+                }
+                if (!p4.s0) {
+                    p4.e0.postDelayed(p4.A0, 100);
+                } else {
+                    p4.s0 = 0;
+                    p4.t0 = 0;
+                }
+            }
+        }
+        return;
+    }
+
+    public static void u(com.mycompany.app.dialog.DialogSetBar p3, int p4)
+    {
+        long v0_0 = p3.j0;
+        if (v0_0 != 0) {
+            int v1_2 = p3.T;
+            if (p4 >= v1_2) {
+                v1_2 = p3.U;
+                if (p4 > v1_2) {
+                    p4 = v1_2;
+                }
+            }
+            if ((!p3.v0) && (p3.r0 != p4)) {
+                p3.v0 = 1;
+                p3.r0 = p4;
+                com.google.android.gms.internal.ads.a.v(new StringBuilder(), p3.r0, "%", v0_0);
+                android.widget.TextView v4_3 = p3.c0;
+                if (v4_3 != null) {
+                    v4_3.height = Math.round((((float) (p3.r0 * com.mycompany.app.main.MainApp.S0)) / 1120403456));
+                    p3.b0.requestLayout();
+                }
+                if (!p3.u0) {
+                    p3.j0.postDelayed(p3.B0, 100);
+                } else {
+                    p3.u0 = 0;
+                    p3.v0 = 0;
+                }
+            }
+        }
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.W != null) {
+            this.v();
+            com.mycompany.app.view.MyLineText v0_9 = this.Y;
+            if (v0_9 != null) {
+                v0_9.b();
+                this.Y = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_1 = this.a0;
+            if (v0_1 != null) {
+                v0_1.l();
+                this.a0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_2 = this.b0;
+            if (v0_2 != null) {
+                v0_2.c();
+                this.b0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_3 = this.g0;
+            if (v0_3 != null) {
+                v0_3.h();
+                this.g0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_5 = this.h0;
+            if (v0_5 != null) {
+                v0_5.h();
+                this.h0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_6 = this.l0;
+            if (v0_6 != null) {
+                v0_6.h();
+                this.l0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_7 = this.m0;
+            if (v0_7 != null) {
+                v0_7.h();
+                this.m0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_8 = this.o0;
+            if (v0_8 != null) {
+                v0_8.q();
+                this.o0 = 0;
+            }
+            this.V = 0;
+            this.W = 0;
+            this.Z = 0;
+            this.c0 = 0;
+            this.d0 = 0;
+            this.e0 = 0;
+            this.f0 = 0;
+            this.i0 = 0;
+            this.j0 = 0;
+            this.k0 = 0;
+            this.n0 = 0;
+            this.w0 = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void v()
+    {
+        int v0_0 = this.p0;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.p0 = 0;
+        }
+        return;
+    }
+
+    public final void w(boolean p7)
+    {
+        android.content.Context v0_1 = Math.round((((float) (this.r0 * com.mycompany.app.main.MainApp.S0)) / 1120403456));
+        String v1_2 = Math.round((((float) com.mycompany.app.main.MainApp.S0) / 1073741824));
+        if (v0_1 >= v1_2) {
+            v1_2 = (com.mycompany.app.main.MainApp.S0 * 2);
+            if (v0_1 > v1_2) {
+                v0_1 = v1_2;
+            }
+        }
+        String v1_4 = this.X;
+        if (v1_4 != null) {
+            if (v1_4 != 1) {
+                android.content.Context v4_0 = this.q0;
+                if (com.mycompany.app.pref.PrefEditor.J != v4_0) {
+                    com.mycompany.app.pref.PrefEditor.J = v4_0;
+                    if (!p7) {
+                        com.mycompany.app.pref.PrefSet.i(this.W, 1, "mBotAlpha");
+                    } else {
+                        com.mycompany.app.pref.PrefSet.f(this.W, 1, v4_0, "mBotAlpha");
+                    }
+                }
+                if (com.mycompany.app.pref.PrefPdf.w != v0_1) {
+                    com.mycompany.app.pref.PrefPdf.w = v0_1;
+                    if (!p7) {
+                        com.mycompany.app.pref.PrefSet.i(this.W, 7, "mBotHeight");
+                    } else {
+                        com.mycompany.app.pref.PrefSet.f(this.W, 7, v0_1, "mBotHeight");
+                    }
+                }
+            } else {
+                if (com.mycompany.app.pref.PrefPdf.v != v0_1) {
+                    com.mycompany.app.pref.PrefPdf.v = v0_1;
+                    if (!p7) {
+                        com.mycompany.app.pref.PrefSet.i(this.W, 7, "mTopHeight");
+                    } else {
+                        com.mycompany.app.pref.PrefSet.f(this.W, 7, v0_1, "mTopHeight");
+                    }
+                }
+            }
+        } else {
+            if (com.mycompany.app.pref.PrefPdf.u != v0_1) {
+                com.mycompany.app.pref.PrefPdf.u = v0_1;
+                if (!p7) {
+                    com.mycompany.app.pref.PrefSet.i(this.W, 7, "mMidHeight");
+                } else {
+                    com.mycompany.app.pref.PrefSet.f(this.W, 7, v0_1, "mMidHeight");
+                }
+            }
+        }
+        if (p7) {
+            this.dismiss();
+        }
+        return;
+    }
+}

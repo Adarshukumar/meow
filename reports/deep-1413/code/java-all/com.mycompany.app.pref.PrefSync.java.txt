@@ -1,0 +1,150 @@
+package com.mycompany.app.pref;
+public class PrefSync extends com.mycompany.app.pref.PrefCore {
+    public static String f;
+    public static boolean g;
+    public static boolean h;
+    public static int i;
+    public static int j;
+    public static int k;
+    public static int l;
+
+    public PrefSync(android.content.Context p2)
+    {
+        super(p2, "PrefSync");
+        return;
+    }
+
+    public static com.mycompany.app.pref.PrefSync q(android.content.Context p3, boolean p4)
+    {
+        com.mycompany.app.main.MainApp v0 = com.mycompany.app.main.MainApp.q(p3);
+        if (v0 != null) {
+            if ((p4 == null) && (android.text.TextUtils.isEmpty(com.mycompany.app.pref.PrefSync.f))) {
+                p4 = 1;
+            }
+            Class v1_5 = v0.Y;
+            if (v1_5 != null) {
+                if (!android.text.TextUtils.isEmpty(v1_5.c)) {
+                    if (p4 != null) {
+                        v0.Y.j();
+                    } else {
+                        if (v0.Y.i()) {
+                        }
+                    }
+                } else {
+                    try {
+                        v0.Y.h(p3, "PrefSync");
+                    } catch (com.mycompany.app.pref.PrefSync v3_1) {
+                        throw v3_1;
+                    }
+                }
+            } else {
+                if (v0.Y == null) {
+                    v0.Y = new com.mycompany.app.pref.PrefSync(p3);
+                    p4 = 0;
+                }
+            }
+            return v0.Y;
+        } else {
+            return new com.mycompany.app.pref.PrefSync(0);
+        }
+    }
+
+    public static void r(android.content.Context p1, boolean p2)
+    {
+        if (p1 != null) {
+            String v1_1 = com.mycompany.app.pref.PrefSync.q(p1, p2);
+            if (v1_1 != null) {
+                com.mycompany.app.pref.PrefSync.g = v1_1.c("mSplash", 1);
+                com.mycompany.app.pref.PrefSync.h = v1_1.c("mSecretMode", 0);
+                com.mycompany.app.pref.PrefSync.i = v1_1.e(0, "mNormalIndex");
+                String v1_2 = v1_1.e(0, "mSecretIndex");
+                com.mycompany.app.pref.PrefSync.j = v1_2;
+                com.mycompany.app.pref.PrefSync.k = com.mycompany.app.pref.PrefSync.i;
+                com.mycompany.app.pref.PrefSync.l = v1_2;
+                com.mycompany.app.pref.PrefSync.f = "PrefSync";
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public static void s(android.content.Context p2)
+    {
+        if (com.mycompany.app.pref.PrefSync.l != com.mycompany.app.pref.PrefSync.j) {
+            if (p2 != null) {
+                com.mycompany.app.pref.PrefSync v2_1 = com.mycompany.app.pref.PrefSync.q(p2, 0);
+                if (v2_1 != null) {
+                    int v0_2 = com.mycompany.app.pref.PrefSync.j;
+                    com.mycompany.app.pref.PrefSync.l = v0_2;
+                    v2_1.m(v0_2, "mSecretIndex");
+                    v2_1.a();
+                    return;
+                } else {
+                    return;
+                }
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public static void t(android.content.Context p2)
+    {
+        if (p2 != null) {
+            com.mycompany.app.pref.PrefSync v2_1 = com.mycompany.app.pref.PrefSync.q(p2, 0);
+            if (v2_1 != null) {
+                boolean v1_2 = com.mycompany.app.pref.PrefSync.i;
+                if (com.mycompany.app.pref.PrefSync.k != v1_2) {
+                    com.mycompany.app.pref.PrefSync.k = v1_2;
+                    v2_1.m(v1_2, "mNormalIndex");
+                }
+                boolean v1_0 = com.mycompany.app.pref.PrefSync.j;
+                if (com.mycompany.app.pref.PrefSync.l != v1_0) {
+                    com.mycompany.app.pref.PrefSync.l = v1_0;
+                    v2_1.m(v1_0, "mSecretIndex");
+                }
+                v2_1.k("mSecretMode", com.mycompany.app.pref.PrefSync.h);
+                v2_1.b();
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public static void u(android.content.Context p2)
+    {
+        if ((com.mycompany.app.pref.PrefSync.k != com.mycompany.app.pref.PrefSync.i) || (com.mycompany.app.pref.PrefSync.l != com.mycompany.app.pref.PrefSync.j)) {
+            if (p2 != null) {
+                com.mycompany.app.pref.PrefSync v2_1 = com.mycompany.app.pref.PrefSync.q(p2, 0);
+                if (v2_1 != null) {
+                    int v1_1 = com.mycompany.app.pref.PrefSync.i;
+                    if (com.mycompany.app.pref.PrefSync.k != v1_1) {
+                        com.mycompany.app.pref.PrefSync.k = v1_1;
+                        v2_1.m(v1_1, "mNormalIndex");
+                    }
+                    int v1_2 = com.mycompany.app.pref.PrefSync.j;
+                    if (com.mycompany.app.pref.PrefSync.l != v1_2) {
+                        com.mycompany.app.pref.PrefSync.l = v1_2;
+                        v2_1.m(v1_2, "mSecretIndex");
+                    }
+                    v2_1.b();
+                    return;
+                } else {
+                    return;
+                }
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+}

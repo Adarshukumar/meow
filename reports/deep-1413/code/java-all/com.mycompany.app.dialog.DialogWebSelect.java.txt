@@ -1,0 +1,62 @@
+package com.mycompany.app.dialog;
+public class DialogWebSelect extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int Y;
+    public android.content.Context S;
+    public com.mycompany.app.dialog.DialogWebSelect$WebSelectListener T;
+    public final int U;
+    public com.mycompany.app.view.MyDialogLinear V;
+    public com.mycompany.app.view.MyRecyclerView W;
+    public com.mycompany.app.main.MainSelectAdapter X;
+
+    public DialogWebSelect(com.mycompany.app.web.WebViewActivity p1, int p2, int p3, com.mycompany.app.dialog.DialogWebSelect$WebSelectListener p4)
+    {
+        super(p1, p2);
+        super.x = 0;
+        if (p2 != null) {
+            super.y = 1;
+        }
+        super.S = super.getContext();
+        super.T = p4;
+        super.U = p3;
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_set_list, new com.mycompany.app.dialog.DialogWebSelect$1(super));
+        return;
+    }
+
+    public final void cancel()
+    {
+        com.mycompany.app.dialog.DialogWebSelect$WebSelectListener v0 = this.T;
+        if (v0 != null) {
+            v0.b();
+        }
+        this.dismiss();
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.S != null) {
+            com.mycompany.app.main.MainSelectAdapter v0_3 = this.V;
+            if (v0_3 != null) {
+                v0_3.b();
+                this.V = 0;
+            }
+            com.mycompany.app.main.MainSelectAdapter v0_4 = this.W;
+            if (v0_4 != null) {
+                v0_4.m0();
+                this.W = 0;
+            }
+            com.mycompany.app.main.MainSelectAdapter v0_1 = this.X;
+            if (v0_1 != null) {
+                v0_1.t();
+                this.X = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+}

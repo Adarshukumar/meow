@@ -1,0 +1,601 @@
+package com.mycompany.app.dialog;
+public class DialogWebBookList extends com.mycompany.app.view.MyDialogNormal {
+    public static int S;
+    public com.mycompany.app.view.MyButtonText A;
+    public com.mycompany.app.view.MyLineText B;
+    public android.widget.TextView C;
+    public final String D;
+    public String E;
+    public final int F;
+    public final boolean G;
+    public java.util.ArrayList H;
+    public android.widget.PopupMenu I;
+    public com.mycompany.app.dialog.DialogWebBookEdit J;
+    public com.mycompany.app.dialog.DialogWebBookDir K;
+    public com.mycompany.app.dialog.DialogWebBookLoad L;
+    public com.mycompany.app.dialog.DialogWebBookSave M;
+    public boolean N;
+    public int O;
+    public com.mycompany.app.view.MyFadeFrame P;
+    public final int Q;
+    public final int R;
+    public com.mycompany.app.main.MainActivity u;
+    public android.content.Context v;
+    public com.mycompany.app.dialog.DialogWebBookList$BookListListener w;
+    public com.mycompany.app.dialog.DialogWebBookList$BookInfoListener x;
+    public com.mycompany.app.view.MyStatusRelative y;
+    public com.mycompany.app.main.MainListView2 z;
+
+    public DialogWebBookList(com.mycompany.app.main.MainActivity p4, String p5, java.util.List p6, int p7, com.mycompany.app.dialog.DialogWebBookList$BookListListener p8)
+    {
+        int v0_2;
+        if (!com.mycompany.app.main.MainApp.B1) {
+            v0_2 = com.mycompany.app.soulbrowser.R$style.DialogFullTheme;
+        } else {
+            v0_2 = com.mycompany.app.soulbrowser.R$style.DialogFullBlack;
+        }
+        int v0_3;
+        int v8_2;
+        super(p4, v0_2);
+        super.u = p4;
+        super.v = super.getContext();
+        super.E = p5;
+        super.F = p7;
+        super.w = p8;
+        super.O = 0;
+        com.mycompany.app.dialog.DialogWebBookList.S = 0;
+        if (p7 != null) {
+            if (p7 != 3) {
+                if (p7 == 6) {
+                    super.G = 1;
+                    v8_2 = com.mycompany.app.soulbrowser.R$string.save_location;
+                    v0_3 = com.mycompany.app.soulbrowser.R$string.apply;
+                    if ((p6 != null) && (!p6.isEmpty())) {
+                        if (p7 == 3) {
+                            String v4_4 = ((com.mycompany.app.main.MainItem$ChildItem) p6.get(0)).e;
+                            super.D = v4_4;
+                            if ((!android.text.TextUtils.isEmpty(v4_4)) && (!v4_4.equals("/"))) {
+                                super.D = v4_4.concat("/");
+                            } else {
+                                super.D = "/";
+                            }
+                        }
+                        super.H = new java.util.ArrayList();
+                        String v4_8 = p6.iterator();
+                        while (v4_8.hasNext()) {
+                            super.H.add(Long.valueOf(((com.mycompany.app.main.MainItem$ChildItem) v4_8.next()).w));
+                        }
+                    }
+                    super.Q = v8_2;
+                    super.R = v0_3;
+                    super.d(com.mycompany.app.soulbrowser.R$layout.dialog_list_web, new com.mycompany.app.dialog.DialogWebBookList$1(super));
+                }
+            } else {
+                super.G = 1;
+                v8_2 = com.mycompany.app.soulbrowser.R$string.move_to;
+                v0_3 = com.mycompany.app.soulbrowser.R$string.move;
+            }
+        } else {
+            super.G = 0;
+            v8_2 = com.mycompany.app.soulbrowser.R$string.bookmark;
+            v0_3 = 0;
+        }
+        return;
+    }
+
+    public static void g(com.mycompany.app.dialog.DialogWebBookList p4)
+    {
+        if ((p4.u != null) && (!p4.m())) {
+            p4.l();
+            com.mycompany.app.dialog.DialogWebBookList$19 v1_4 = p4.u;
+            com.mycompany.app.dialog.DialogWebBookDir$1 v2_2 = p4.E;
+            com.mycompany.app.dialog.DialogWebBookList$18 v3_0 = new com.mycompany.app.dialog.DialogWebBookList$18(p4);
+            com.mycompany.app.dialog.DialogWebBookDir v0_1 = new com.mycompany.app.dialog.DialogWebBookDir(v1_4);
+            v0_1.S = v0_1.getContext();
+            v0_1.X = v2_2;
+            v0_1.T = v3_0;
+            v0_1.d(com.mycompany.app.soulbrowser.R$layout.dialog_create_file, new com.mycompany.app.dialog.DialogWebBookDir$1(v0_1));
+            p4.K = v0_1;
+            v0_1.setOnDismissListener(new com.mycompany.app.dialog.DialogWebBookList$19(p4));
+        }
+        return;
+    }
+
+    public static void h(com.mycompany.app.dialog.DialogWebBookList p2, boolean p3)
+    {
+        p2.getClass();
+        if (p3 != 0) {
+            int v3_1 = android.webkit.MimeTypeMap.getSingleton().getMimeTypeFromExtension("html");
+            if (android.text.TextUtils.isEmpty(v3_1)) {
+                v3_1 = "*/*";
+            }
+            android.content.Intent v0_1 = new android.content.Intent("android.intent.action.OPEN_DOCUMENT");
+            v0_1.addCategory("android.intent.category.OPENABLE");
+            v0_1.setType(v3_1);
+            v0_1.addFlags(65);
+            p2.u.i0(9, v0_1);
+        } else {
+            int v3_4 = p2.A;
+            if (v3_4 != 0) {
+                v3_4.setClickable(0);
+                p2.f(new com.mycompany.app.dialog.DialogWebBookList$23(p2));
+            }
+        }
+        return;
+    }
+
+    public static void i(com.mycompany.app.dialog.DialogWebBookList p8, boolean p9)
+    {
+        if ((p8.u != null) && (!p8.m())) {
+            int v0_9 = p8.J;
+            String v1_1 = 0;
+            if (v0_9 != 0) {
+                v0_9.dismiss();
+                p8.J = 0;
+            }
+            int v0_1 = p8.x;
+            if (v0_1 != 0) {
+                String v5_0;
+                String v6;
+                if (p9 == null) {
+                    v5_0 = 0;
+                    v6 = 0;
+                } else {
+                    String v9_1 = v0_1.a();
+                    if (!android.text.TextUtils.isEmpty(v9_1)) {
+                        com.mycompany.app.dialog.DialogWebBookEdit v2_0 = com.mycompany.app.db.book.DbBookWeb.d(p8.v, v9_1);
+                        int v0_4 = v2_0 cmp 0;
+                        if (v0_4 <= 0) {
+                            v5_0 = v9_1;
+                            v6 = p8.x.getTitle();
+                        } else {
+                            com.mycompany.app.main.MainUtil.x7(p8.v, com.mycompany.app.soulbrowser.R$string.already_added);
+                            if (p8.z == null) {
+                                return;
+                            } else {
+                                String v9_6 = p8.v;
+                                if ((v9_6 != null) && (v0_4 > 0)) {
+                                    try {
+                                        String v9_9 = com.mycompany.app.db.DbUtil.f(com.mycompany.app.db.book.DbBookWeb.g(v9_6).getWritableDatabase(), "DbBookWeb_table", new String[] {"_dir"}), v2_0);
+                                        try {
+                                            if ((v9_9 == null) || (!v9_9.moveToFirst())) {
+                                                if (v9_9 != null) {
+                                                    v9_9.close();
+                                                }
+                                            } else {
+                                                v1_1 = v9_9.getString(v9_9.getColumnIndex("_dir"));
+                                            }
+                                        } catch (int v0_11) {
+                                            v0_11.printStackTrace();
+                                        }
+                                    } catch (int v0_11) {
+                                        v9_9 = 0;
+                                    }
+                                }
+                                if (android.text.TextUtils.isEmpty(v1_1)) {
+                                    return;
+                                } else {
+                                    p8.E = v1_1;
+                                    p8.p(v1_1);
+                                    String v9_12 = new java.util.ArrayList();
+                                    v9_12.add(Long.valueOf(v2_0));
+                                    p8.z.H(p8.E, p8.H, v9_12);
+                                    return;
+                                }
+                            }
+                        }
+                    } else {
+                        com.mycompany.app.main.MainUtil.x7(p8.v, com.mycompany.app.soulbrowser.R$string.invalid_url);
+                        return;
+                    }
+                }
+                boolean v4_2 = new com.mycompany.app.main.MainItem$ChildItem();
+                v4_2.e = p8.E;
+                String v9_3 = new com.mycompany.app.dialog.DialogWebBookEdit;
+                v9_3(p8.u, v4_2, v5_0, v6, new com.mycompany.app.dialog.DialogWebBookList$15(p8));
+                p8.J = v9_3;
+                v9_3.setOnDismissListener(new com.mycompany.app.dialog.DialogWebBookList$16(p8));
+            }
+        }
+        return;
+    }
+
+    public static void j(com.mycompany.app.dialog.DialogWebBookList p2, boolean p3)
+    {
+        if (p3 != 0) {
+            if (!com.mycompany.app.pref.PrefRead.p) {
+                p2.getClass();
+            } else {
+                if (!p2.G) {
+                    int v3_8 = p2.m;
+                    if (v3_8 != 0) {
+                        v3_8.post(new com.mycompany.app.dialog.DialogWebBookList$10(p2));
+                    }
+                }
+            }
+        } else {
+            int v3_2 = p2.P;
+            if ((v3_2 != 0) && (p2.y != null)) {
+                v3_2.d();
+                p2.y.removeView(p2.P);
+                p2.P = 0;
+                if (com.mycompany.app.pref.PrefRead.p) {
+                    com.mycompany.app.pref.PrefRead.p = 0;
+                    com.mycompany.app.pref.PrefSet.d(8, p2.v, "mGuideSort", 0);
+                }
+            }
+        }
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.v != null) {
+            com.mycompany.app.main.MainActivity v1_8 = this.I;
+            if (v1_8 != null) {
+                v1_8.dismiss();
+                this.I = 0;
+            }
+            com.mycompany.app.main.MainActivity v1_11 = this.J;
+            if (v1_11 != null) {
+                v1_11.dismiss();
+                this.J = 0;
+            }
+            this.l();
+            com.mycompany.app.main.MainActivity v1_0 = this.L;
+            if (v1_0 != null) {
+                v1_0.dismiss();
+                this.L = 0;
+            }
+            com.mycompany.app.main.MainActivity v1_1 = this.M;
+            if (v1_1 != null) {
+                v1_1.dismiss();
+                this.M = 0;
+            }
+            com.mycompany.app.main.MainActivity v1_3 = this.z;
+            if (v1_3 != null) {
+                if (this.F == 0) {
+                    v1_3.p();
+                }
+                this.z.l(1);
+                this.z.k();
+                this.z = 0;
+            }
+            com.mycompany.app.main.MainActivity v1_6 = this.A;
+            if (v1_6 != null) {
+                v1_6.s();
+                this.A = 0;
+            }
+            com.mycompany.app.main.MainActivity v1_7 = this.B;
+            if (v1_7 != null) {
+                v1_7.q();
+                this.B = 0;
+            }
+            com.mycompany.app.main.MainActivity v1_9 = this.P;
+            if (v1_9 != null) {
+                v1_9.d();
+                this.P = 0;
+            }
+            com.mycompany.app.main.MainActivity v1_10 = this.u;
+            if (v1_10 != null) {
+                v1_10.c0(0, 0);
+                this.u = 0;
+            }
+            this.v = 0;
+            this.w = 0;
+            this.x = 0;
+            this.y = 0;
+            this.C = 0;
+            this.H = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final boolean dispatchTouchEvent(android.view.MotionEvent p5)
+    {
+        if (this.c) {
+            com.mycompany.app.view.MyScrollBar v0_2 = this.z;
+            if (v0_2 != null) {
+                if ((!v0_2.t0) && (!v0_2.u0)) {
+                    if (p5 == null) {
+                        v0_2.getClass();
+                    } else {
+                        if (v0_2.D != null) {
+                            int v2_1 = p5.getActionMasked();
+                            if ((v2_1 == 1) || (v2_1 == 3)) {
+                                v0_2.D.d();
+                            }
+                        }
+                    }
+                    try {
+                        return super.dispatchTouchEvent(p5);
+                    } catch (Exception v5_2) {
+                        v5_2.printStackTrace();
+                        return 0;
+                    }
+                } else {
+                    return 1;
+                }
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final boolean k(int p5, int p6, android.content.Intent p7)
+    {
+        com.mycompany.app.dialog.DialogWebBookList$20 v0_0 = this.M;
+        if ((v0_0 == null) || (p5 != 20)) {
+            if (p5 != 9) {
+                return 0;
+            } else {
+                if ((p6 == -1) && (p7 != null)) {
+                    com.mycompany.app.dialog.DialogWebBookLoad v5_2 = p7.getData();
+                    if (v5_2 != null) {
+                        com.mycompany.app.dialog.DialogWebBookList$21 v6_2 = v5_2.toString();
+                        if (!android.text.TextUtils.isEmpty(v6_2)) {
+                            com.mycompany.app.dialog.DialogWebBookLoad$1 v7_4 = com.mycompany.app.main.MainUtil.U0(com.mycompany.app.main.MainUri.k(this.v, v6_2));
+                            if ((!android.text.TextUtils.isEmpty(v7_4)) && (v7_4.equals("html"))) {
+                                com.mycompany.app.main.MainUtil.R6(this.v, v5_2);
+                                if ((this.u != null) && (!this.m())) {
+                                    com.mycompany.app.dialog.DialogWebBookLoad v5_5 = this.L;
+                                    if (v5_5 != null) {
+                                        v5_5.dismiss();
+                                        this.L = 0;
+                                    }
+                                    com.mycompany.app.dialog.DialogWebBookLoad$1 v7_7 = this.u;
+                                    com.mycompany.app.dialog.DialogWebBookList$20 v0_4 = new com.mycompany.app.dialog.DialogWebBookList$20(this);
+                                    com.mycompany.app.dialog.DialogWebBookLoad v5_8 = new com.mycompany.app.dialog.DialogWebBookLoad(v7_7);
+                                    v5_8.S = v5_8.getContext();
+                                    v5_8.T = v0_4;
+                                    v5_8.w0 = v6_2;
+                                    v5_8.d(com.mycompany.app.soulbrowser.R$layout.dialog_load_html, new com.mycompany.app.dialog.DialogWebBookLoad$1(v5_8));
+                                    this.L = v5_8;
+                                    v5_8.setOnDismissListener(new com.mycompany.app.dialog.DialogWebBookList$21(this));
+                                }
+                            } else {
+                                com.mycompany.app.main.MainUtil.x7(this.v, com.mycompany.app.soulbrowser.R$string.invalid_file);
+                                return 1;
+                            }
+                        } else {
+                            com.mycompany.app.main.MainUtil.x7(this.v, com.mycompany.app.soulbrowser.R$string.invalid_file);
+                            return 1;
+                        }
+                    } else {
+                        com.mycompany.app.main.MainUtil.x7(this.v, com.mycompany.app.soulbrowser.R$string.invalid_file);
+                        return 1;
+                    }
+                }
+                return 1;
+            }
+        } else {
+            if ((p6 == -1) && (p7 != null)) {
+                com.mycompany.app.dialog.DialogWebBookLoad v5_12 = p7.getData();
+                if (v5_12 != null) {
+                    com.mycompany.app.dialog.DialogWebBookList$21 v6_9 = com.mycompany.app.main.MainUri.a(v5_12);
+                    if (!android.text.TextUtils.isEmpty(v6_9)) {
+                        if ((!android.text.TextUtils.isEmpty(v6_9)) && (!v6_9.equals(com.mycompany.app.pref.PrefPath.o))) {
+                            com.mycompany.app.pref.PrefPath.o = v6_9;
+                            v0_0.k(new com.mycompany.app.dialog.DialogWebBookSave$6(v0_0));
+                        }
+                        com.mycompany.app.main.MainUtil.R6(v0_0.T, v5_12);
+                    } else {
+                        com.mycompany.app.main.MainUtil.x7(v0_0.T, com.mycompany.app.soulbrowser.R$string.invalid_path);
+                    }
+                } else {
+                    com.mycompany.app.main.MainUtil.x7(v0_0.T, com.mycompany.app.soulbrowser.R$string.invalid_path);
+                }
+            }
+            return 1;
+        }
+    }
+
+    public final void l()
+    {
+        int v0_0 = this.K;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.K = 0;
+        }
+        return;
+    }
+
+    public final boolean m()
+    {
+        if (this.J == null) {
+            if (this.K == null) {
+                if (this.L == null) {
+                    if (this.M == null) {
+                        return 0;
+                    } else {
+                        return 1;
+                    }
+                } else {
+                    return 1;
+                }
+            } else {
+                return 1;
+            }
+        } else {
+            return 1;
+        }
+    }
+
+    public final void n(android.content.res.Configuration p5)
+    {
+        int v0_0 = this.z;
+        if (v0_0 != 0) {
+            if (v0_0.v(p5)) {
+                com.mycompany.app.view.MyLineText v5_11 = this.y;
+                if (v5_11 != null) {
+                    int v3_1;
+                    int v2_0 = this.getWindow();
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        v3_1 = -460552;
+                    } else {
+                        v3_1 = -16777216;
+                    }
+                    v5_11.b(v2_0, v3_1);
+                }
+                com.mycompany.app.view.MyLineText v5_1 = this.B;
+                if (v5_1 != null) {
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        v5_1.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal_gray);
+                        this.C.setTextColor(-16777216);
+                        this.C.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal_gray);
+                    } else {
+                        v5_1.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal_dark);
+                        this.C.setTextColor(-328966);
+                        this.C.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal_dark);
+                    }
+                    if (this.F != 3) {
+                        int v3_9;
+                        if (!com.mycompany.app.main.MainApp.B1) {
+                            v3_9 = -14784824;
+                        } else {
+                            v3_9 = -328966;
+                        }
+                        this.B.setTextColor(v3_9);
+                    } else {
+                        this.p(this.E);
+                    }
+                }
+                com.mycompany.app.view.MyLineText v5_10 = this.A;
+                if (v5_10 != null) {
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        v5_10.setTextColor(-16777216);
+                        this.A.t(-460552, 553648128);
+                    } else {
+                        v5_10.setTextColor(-328966);
+                        this.A.t(-15198184, -12632257);
+                    }
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void o(boolean p3)
+    {
+        com.mycompany.app.main.MainListView2 v0 = this.z;
+        if (v0 != null) {
+            v0.m(p3, 0);
+        }
+        return;
+    }
+
+    public final void onBackPressed()
+    {
+        if (!this.G) {
+            com.mycompany.app.main.MainListView2 v0_5 = this.z;
+            if ((v0_5 != null) && (v0_5.j())) {
+                return;
+            }
+        }
+        if (!android.text.TextUtils.isEmpty(this.E)) {
+            String v1_0 = "/";
+            if (!"/".equals(this.E)) {
+                if (this.z != null) {
+                    com.mycompany.app.main.MainListView2 v0_4 = this.E;
+                    if ((!android.text.TextUtils.isEmpty(v0_4)) && (!"/".equals(v0_4))) {
+                        v1_0 = com.mycompany.app.main.MainUtil.b1(0, v0_4);
+                    }
+                    this.E = v1_0;
+                    this.p(v1_0);
+                    this.z.G(this.E, this.H);
+                    return;
+                } else {
+                    return;
+                }
+            }
+        }
+        this.dismiss();
+        return;
+    }
+
+    public final void onWindowFocusChanged(boolean p6)
+    {
+        super.onWindowFocusChanged(p6);
+        if (!this.G) {
+            if (p6 == null) {
+                this.N = 1;
+            } else {
+                if (this.N) {
+                    this.N = 0;
+                    String v2_0 = com.mycompany.app.dialog.DialogWebBookList.S;
+                    if (this.O != v2_0) {
+                        this.O = v2_0;
+                        com.mycompany.app.list.ListTask v6_2 = this.z;
+                        if (v6_2 != null) {
+                            com.mycompany.app.list.ListTask v6_3 = v6_2.s0;
+                            if (android.text.TextUtils.isEmpty(v6_3)) {
+                                com.mycompany.app.list.ListTask v6_4 = this.z;
+                                String v2_2 = this.E;
+                                java.util.ArrayList v3 = this.H;
+                                if (v6_4.R != null) {
+                                    v6_4.C(v2_2);
+                                    v6_4.R.m(v2_2, v3, 0, 1);
+                                }
+                            } else {
+                                this.E = v6_3;
+                                this.p(v6_3);
+                            }
+                        }
+                    }
+                }
+            }
+            com.mycompany.app.list.ListTask v6_6 = this.z;
+            if (v6_6 != null) {
+                v6_6.s0 = 0;
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void p(String p3)
+    {
+        if (this.F == 3) {
+            if (this.B != null) {
+                String v1_1 = "/";
+                if ((!android.text.TextUtils.isEmpty(p3)) && (!p3.equals("/"))) {
+                    v1_1 = p3.concat("/");
+                }
+                com.mycompany.app.view.MyLineText v3_1 = this.D;
+                if ((!android.text.TextUtils.isEmpty(v3_1)) && (!v3_1.equals(v1_1))) {
+                    int v0_5;
+                    this.B.setEnabled(1);
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        v0_5 = -14784824;
+                    } else {
+                        v0_5 = -328966;
+                    }
+                    this.B.setTextColor(v0_5);
+                } else {
+                    int v0_9;
+                    this.B.setEnabled(0);
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        v0_9 = -2434342;
+                    } else {
+                        v0_9 = -8355712;
+                    }
+                    this.B.setTextColor(v0_9);
+                }
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+}

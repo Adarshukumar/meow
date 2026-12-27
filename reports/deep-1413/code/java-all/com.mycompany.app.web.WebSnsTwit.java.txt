@@ -1,0 +1,64 @@
+package com.mycompany.app.web;
+public class WebSnsTwit {
+    public com.mycompany.app.main.MainActivity a;
+    public android.content.Context b;
+    public com.mycompany.app.web.WebSnsTask$SnsTaskListener c;
+    public android.view.ViewGroup d;
+    public android.webkit.WebView e;
+    public String f;
+    public String g;
+    public String h;
+    public String i;
+    public String j;
+    public boolean k;
+    public boolean l;
+    public String m;
+    public java.util.Map n;
+    public String o;
+    public String p;
+
+    public static void a(com.mycompany.app.web.WebSnsTwit p1, String p2)
+    {
+        if (p1.e != null) {
+            if (!com.mycompany.app.main.MainUtil.h5(p2)) {
+                if (!p1.k) {
+                    p1.k = 1;
+                    android.webkit.WebView v2_7 = p1.e;
+                    if (v2_7 != null) {
+                        v2_7.post(new com.mycompany.app.web.WebSnsTwit$5(p1));
+                    }
+                }
+            } else {
+                if (p1.k) {
+                    p1.k = 0;
+                    android.webkit.WebView v2_3 = p1.e;
+                    if (v2_3 != null) {
+                        v2_3.post(new com.mycompany.app.web.WebSnsTwit$4(p1));
+                    }
+                }
+            }
+        }
+        return;
+    }
+
+    public final void b()
+    {
+        android.webkit.WebView v0 = this.e;
+        if (v0 != null) {
+            com.mycompany.app.main.MainUtil.l6(v0);
+            this.e = 0;
+        }
+        this.a = 0;
+        this.b = 0;
+        this.c = 0;
+        this.d = 0;
+        this.f = 0;
+        this.g = 0;
+        this.h = 0;
+        this.i = 0;
+        this.j = 0;
+        this.m = 0;
+        this.n = 0;
+        return;
+    }
+}

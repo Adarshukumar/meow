@@ -1,0 +1,296 @@
+package com.mycompany.app.view;
+public class MyEditAuto extends androidx.appcompat.widget.AppCompatAutoCompleteTextView {
+    public java.util.concurrent.ExecutorService A;
+    public String B;
+    public int C;
+    public String D;
+    public int E;
+    public String F;
+    public int G;
+    public String H;
+    public int I;
+    public boolean m;
+    public com.mycompany.app.view.MyEditAuto$OnBackPressedListener n;
+    public java.util.List o;
+    public String p;
+    public boolean q;
+    public String r;
+    public android.graphics.Paint s;
+    public android.graphics.Rect t;
+    public int u;
+    public int v;
+    public int w;
+    public int x;
+    public int y;
+    public int z;
+
+    public MyEditAuto(android.content.Context p1, android.util.AttributeSet p2)
+    {
+        super(p1, p2);
+        super.m = 1;
+        com.mycompany.app.main.MainUtil.G4(super);
+        return;
+    }
+
+    public static void a(com.mycompany.app.view.MyEditAuto p5)
+    {
+        com.mycompany.app.view.MyEditAuto$2 v0_0 = p5.D;
+        int v1 = p5.E;
+        p5.D = 0;
+        if ((p5.m) && ((p5.C == v1) && (com.mycompany.app.main.MainUtil.V4(p5.B, v0_0)))) {
+            void v5_1 = p5.setTextAppend(0);
+            v5_1.F = v0_0;
+            v5_1.G = v1;
+            v5_1.post(new com.mycompany.app.view.MyEditAuto$2(v5_1));
+        }
+        return;
+    }
+
+    public static synthetic void b(com.mycompany.app.view.MyEditAuto p0, String p1)
+    {
+        p0.setTextAppend(p1);
+        return;
+    }
+
+    private void setTextAppend(String p6)
+    {
+        if ((!android.text.TextUtils.isEmpty(p6)) && (!android.text.TextUtils.isEmpty(this.p))) {
+            android.graphics.Rect v0_7 = this.getPaint();
+            if (v0_7 != null) {
+                if (this.s == null) {
+                    int v1_2 = new android.graphics.Paint();
+                    this.s = v1_2;
+                    v1_2.setAntiAlias(1);
+                    this.s.setColor(-2137994503);
+                }
+                if (this.t == null) {
+                    this.t = new android.graphics.Rect();
+                }
+                int v1_7 = this.p;
+                v0_7.getTextBounds(v1_7, 0, v1_7.length(), this.t);
+                int v1_9 = this.t.right;
+                if (!p6.equals(this.r)) {
+                    this.r = p6;
+                    if (v0_7.getColor() != this.getCurrentTextColor()) {
+                        v0_7.setColor(this.getCurrentTextColor());
+                    }
+                    v0_7.getTextBounds(p6, 0, p6.length(), this.t);
+                    this.u = this.t.right;
+                }
+                int v6_3 = this.t;
+                v6_3.left = v1_9;
+                v6_3.right = this.u;
+                if (this.v == 0) {
+                    this.v = (com.mycompany.app.main.MainApp.w1 - com.mycompany.app.main.MainApp.y1);
+                }
+                int v6_9 = Math.round(((v0_7.ascent() + v0_7.descent()) / 1073741824));
+                this.w = v6_9;
+                android.graphics.Rect v0_6 = this.t;
+                if (v0_6 != null) {
+                    int v1_12 = this.z;
+                    if (v1_12 != 0) {
+                        int v2_8 = this.v;
+                        v0_6.top = (v1_12 - v2_8);
+                        v0_6.bottom = (v2_8 + v1_12);
+                        this.x = (v1_12 - v6_9);
+                    }
+                }
+                this.postInvalidate();
+                return;
+            } else {
+                return;
+            }
+        } else {
+            if (this.r != null) {
+                this.r = 0;
+                this.postInvalidate();
+            }
+            return;
+        }
+    }
+
+    public final void c()
+    {
+        this.o = 0;
+        this.p = 0;
+        this.setTextAppend(0);
+        return;
+    }
+
+    public final void d(int p1, String p2)
+    {
+        this.p = p2;
+        this.B = p2;
+        this.C = p1;
+        this.D = p2;
+        this.E = p1;
+        this.post(new com.mycompany.app.view.MyEditAuto$1(this));
+        return;
+    }
+
+    public final boolean dispatchTouchEvent(android.view.MotionEvent p3)
+    {
+        if (p3.getActionMasked() == 0) {
+            String v0_1 = this.r;
+            if (v0_1 != null) {
+                this.d(-1, v0_1);
+            }
+        }
+        try {
+            return super.dispatchTouchEvent(p3);
+        } catch (int v3_1) {
+            v3_1.printStackTrace();
+            return 1;
+        }
+    }
+
+    public String getAutoText()
+    {
+        if (android.text.TextUtils.isEmpty(this.r)) {
+            return com.mycompany.app.main.MainUtil.v6(com.mycompany.app.main.MainUtil.N0(this, 0));
+        } else {
+            return com.mycompany.app.main.MainUtil.v6(this.r);
+        }
+    }
+
+    public String getSelected()
+    {
+        String v0_1 = com.mycompany.app.main.MainUtil.N0(this, 0);
+        if (!android.text.TextUtils.isEmpty(v0_1)) {
+            int v1_1 = this.getSelectionStart();
+            int v2 = this.getSelectionEnd();
+            if ((v1_1 >= 0) && ((v1_1 < v2) && (v2 <= v0_1.length()))) {
+                v0_1 = v0_1.substring(v1_1, v2);
+            }
+            return v0_1;
+        } else {
+            return 0;
+        }
+    }
+
+    public final void onDraw(android.graphics.Canvas p5)
+    {
+        if (this.r != null) {
+            Exception v0_2 = this.s;
+            if (v0_2 != null) {
+                float v1_0 = this.t;
+                if (v1_0 != 0) {
+                    try {
+                        p5.drawRect(v1_0, v0_2);
+                        p5.drawText(this.r, 0, ((float) this.x), this.getPaint());
+                        return;
+                    } catch (Exception v0_1) {
+                        v0_1.printStackTrace();
+                    }
+                }
+            }
+        }
+        super.onDraw(p5);
+        return;
+    }
+
+    public final boolean onKeyPreIme(int p2, android.view.KeyEvent p3)
+    {
+        if (p2 == 4) {
+            com.mycompany.app.view.MyEditAuto$OnBackPressedListener v0_1 = this.n;
+            if (v0_1 != null) {
+                int v2_1;
+                if (p3.getAction() != 1) {
+                    v2_1 = 0;
+                } else {
+                    v2_1 = 1;
+                }
+                v0_1.a(v2_1);
+                return 1;
+            }
+        }
+        return super.onKeyPreIme(p2, p3);
+    }
+
+    public final void onSizeChanged(int p1, int p2, int p3, int p4)
+    {
+        super.onSizeChanged(p1, p2, p3, p4);
+        int v1_4 = Math.round((((float) p2) / 1073741824));
+        this.z = v1_4;
+        int v2_3 = this.t;
+        if ((v2_3 != 0) && (v1_4 != 0)) {
+            int v3_1 = this.v;
+            v2_3.top = (v1_4 - v3_1);
+            v2_3.bottom = (v3_1 + v1_4);
+            this.x = (v1_4 - this.w);
+        }
+        return;
+    }
+
+    public void setAutoComp(android.text.Editable p4)
+    {
+        java.util.concurrent.ExecutorService v0_0 = this.o;
+        if ((v0_0 != null) && (!v0_0.isEmpty())) {
+            Exception v4_4;
+            if (p4 == null) {
+                v4_4 = 0;
+            } else {
+                v4_4 = p4.toString();
+            }
+            if (!android.text.TextUtils.isEmpty(v4_4)) {
+                if (this.p == null) {
+                    this.p = "";
+                }
+                if (v4_4.length() >= this.p.length()) {
+                    if (!v4_4.equals(this.p)) {
+                        this.p = v4_4;
+                        Exception v4_2 = new com.mycompany.app.view.MyEditAuto$4(this);
+                        java.util.concurrent.ExecutorService v0_4 = this.A;
+                        if (v0_4 == null) {
+                            v0_4 = com.mycompany.app.main.MainApp.j(this.getContext());
+                            if (v0_4 != null) {
+                                this.A = v0_4;
+                            } else {
+                                return;
+                            }
+                        }
+                        try {
+                            v0_4.execute(v4_2);
+                        } catch (Exception v4_3) {
+                            v4_3.printStackTrace();
+                        }
+                    } else {
+                        return;
+                    }
+                } else {
+                    this.p = v4_4;
+                    this.setTextAppend(0);
+                    return;
+                }
+            } else {
+                this.p = "";
+                this.setTextAppend(0);
+                return;
+            }
+        }
+        return;
+    }
+
+    public void setAutoList(java.util.List p1)
+    {
+        this.o = p1;
+        return;
+    }
+
+    public void setOnBackPressedListener(com.mycompany.app.view.MyEditAuto$OnBackPressedListener p1)
+    {
+        this.n = p1;
+        return;
+    }
+
+    public void setTextColor(int p2)
+    {
+        if (this.y != p2) {
+            this.y = p2;
+            super.setTextColor(p2);
+            return;
+        } else {
+            return;
+        }
+    }
+}

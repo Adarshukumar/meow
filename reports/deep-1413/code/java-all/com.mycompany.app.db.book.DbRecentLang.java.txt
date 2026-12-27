@@ -1,0 +1,189 @@
+package com.mycompany.app.db.book;
+public class DbRecentLang extends android.database.sqlite.SQLiteOpenHelper {
+    public static com.mycompany.app.db.book.DbRecentLang c;
+
+    public static void a(android.content.Context p11, int p12)
+    {
+        if (p11 != null) {
+            String v0_0 = com.mycompany.app.db.book.DbRecentLang.e(p12);
+            if (v0_0 != -1) {
+                if (v0_0 != null) {
+                    try {
+                        String v0_4;
+                        android.database.Cursor v10 = com.mycompany.app.db.DbUtil.g(com.mycompany.app.db.book.DbRecentLang.d(p11).getWritableDatabase(), "DbRecentLang_table", new String[] {"_time"}), "_type=?", new String[] {Integer.toString(p12)}), "_time DESC");
+                    } catch (String v0_3) {
+                        v0_3.printStackTrace();
+                        v0_4 = 0;
+                        if (v10 != null) {
+                            v10.close();
+                        }
+                        if (v0_4 > 0) {
+                            com.mycompany.app.db.DbUtil.a(com.mycompany.app.db.book.DbRecentLang.d(p11).getWritableDatabase(), "DbRecentLang_table", "_type=? AND _time<?", new String[] {Integer.toString(p12), Long.toString(v0_4)}));
+                            return;
+                        } else {
+                            return;
+                        }
+                    }
+                    if ((v10 == null) || ((v10.getCount() <= v0_0) || (!v10.moveToPosition((v0_0 - 1))))) {
+                    } else {
+                        v0_4 = v10.getLong(v10.getColumnIndex("_time"));
+                    }
+                } else {
+                    com.mycompany.app.db.book.DbRecentLang.g(p11, p12);
+                    return;
+                }
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public static java.io.File b(android.content.Context p13, String p14)
+    {
+        if ((p13 != null) && (!android.text.TextUtils.isEmpty(p14))) {
+            int v4_1 = 0;
+            try {
+                java.io.OutputStream v9_1;
+                java.io.BufferedWriter v8_1;
+                java.io.File v13_2 = com.mycompany.app.db.DbUtil.g(com.mycompany.app.db.book.DbRecentLang.d(p13).getWritableDatabase(), "DbRecentLang_table", 0, 0, 0, 0);
+                try {
+                    if ((v13_2 == null) || (!v13_2.moveToFirst())) {
+                        v8_1 = 0;
+                        v9_1 = 0;
+                        if (v13_2 != null) {
+                            v13_2.close();
+                        }
+                        if (v8_1 != null) {
+                            try {
+                                v8_1.close();
+                            } catch (java.io.File v13_3) {
+                                v13_3.printStackTrace();
+                            }
+                        }
+                        if (v9_1 != null) {
+                            try {
+                                v9_1.close();
+                            } catch (java.io.File v13_4) {
+                                v13_4.printStackTrace();
+                            }
+                        }
+                        if (v4_1 != 0) {
+                            return new java.io.File(p14);
+                        } else {
+                            java.io.File v13_8 = new java.io.File(p14);
+                            if (v13_8.exists()) {
+                                v13_8.delete();
+                            }
+                            return 0;
+                        }
+                    } else {
+                        int v5_2 = v13_2.getColumnIndex("_type");
+                        int v6_1 = v13_2.getColumnIndex("_lang");
+                        int v7_1 = v13_2.getColumnIndex("_time");
+                        v8_1 = 0;
+                        v9_1 = 0;
+                        do {
+                            if (v8_1 == null) {
+                                try {
+                                    v9_1 = com.mycompany.app.main.MainUtil.a1(p14, 0);
+                                    v8_1 = new java.io.BufferedWriter(new java.io.OutputStreamWriter(v9_1, java.nio.charset.StandardCharsets.UTF_8));
+                                } catch (int v10_3) {
+                                    v10_3.printStackTrace();
+                                }
+                                if (v8_1 == null) {
+                                }
+                            }
+                            if (com.mycompany.app.main.MainUtil.Z(v8_1)) {
+                                if (com.mycompany.app.main.MainUtil.Y(v8_1, "_type", v13_2.getInt(v5_2))) {
+                                    if (com.mycompany.app.main.MainUtil.b0(v8_1, "_lang", v13_2.getString(v6_1))) {
+                                        if (com.mycompany.app.main.MainUtil.a0(v8_1, "_time", v13_2.getLong(v7_1))) {
+                                        }
+                                    } else {
+                                    }
+                                } else {
+                                }
+                            } else {
+                            }
+                        } while(
+    public static com.mycompany.app.db.book.DbRecentLang d(android.content.Context p5)
+    {
+        if (com.mycompany.app.db.book.DbRecentLang.c == null) {
+            if (com.mycompany.app.db.book.DbRecentLang.c == null) {
+                com.mycompany.app.db.book.DbRecentLang.c = new com.mycompany.app.db.book.DbRecentLang(com.mycompany.app.main.MainUtil.Q(p5), "DbRecentLang.db", 0, 1);
+            }
+        }
+        return com.mycompany.app.db.book.DbRecentLang.c;
+    }
+
+    public static int e(int p1)
+    {
+        if (p1 != 0) {
+            if (p1 != 1) {
+                return com.mycompany.app.pref.PrefZtwo.Y;
+            } else {
+                return com.mycompany.app.pref.PrefZtwo.X;
+            }
+        } else {
+            return com.mycompany.app.pref.PrefZtwo.W;
+        }
+    }
+
+    public static void g(android.content.Context p2, int p3)
+    {
+        if (p2 != null) {
+            com.mycompany.app.db.DbUtil.a(com.mycompany.app.db.book.DbRecentLang.d(p2).getWritableDatabase(), "DbRecentLang_table", "_type=?", new String[] {Integer.toString(p3)}));
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public static void h(android.content.Context p8, int p9, String p10)
+    {
+        if ((com.mycompany.app.db.book.DbRecentLang.e(p9) != 0) && ((p8 != null) && (!android.text.TextUtils.isEmpty(p10)))) {
+            long v0_1 = new String[] {Integer.toString(p9), p10});
+            android.database.sqlite.SQLiteDatabase v1_1 = com.mycompany.app.db.book.DbRecentLang.d(p8).getWritableDatabase();
+            String v3_1 = com.mycompany.app.db.DbUtil.d(v1_1, "DbRecentLang_table", 0, "_type=? AND _lang=?", v0_1);
+            if (v3_1 != null) {
+                android.content.ContentValues v5_1 = new android.content.ContentValues();
+                v5_1.put("_time", Long.valueOf(System.currentTimeMillis()));
+                if (v3_1 != 1) {
+                    v5_1.put("_type", Integer.valueOf(p9));
+                    v5_1.put("_lang", p10);
+                    if (com.mycompany.app.db.DbUtil.e(v1_1, "DbRecentLang_table", v5_1) != 0) {
+                        com.mycompany.app.db.book.DbRecentLang.a(p8, p9);
+                    }
+                } else {
+                    com.mycompany.app.db.DbUtil.h(v1_1, "DbRecentLang_table", v5_1, "_type=? AND _lang=?", v0_1);
+                }
+            }
+        }
+        return;
+    }
+
+    public static void i(int p1, android.content.Context p2, String p3, String p4)
+    {
+        android.content.Context v2_1 = com.mycompany.app.main.MainUtil.Q(p2);
+        if (v2_1 != null) {
+            com.mycompany.app.main.MainApp.H(v2_1, new com.mycompany.app.db.book.DbRecentLang$1(p1, v2_1, p3, p4));
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onCreate(android.database.sqlite.SQLiteDatabase p2)
+    {
+        p2.execSQL("CREATE TABLE DbRecentLang_table (_id INTEGER PRIMARY KEY, _type INTEGER, _lang TEXT, _time INTEGER, _rsv1 TEXT, _rsv2 TEXT, _rsv3 TEXT, _rsv4 INTEGER, _rsv5 INTEGER, _rsv6 INTEGER);");
+        return;
+    }
+
+    public final void onUpgrade(android.database.sqlite.SQLiteDatabase p1, int p2, int p3)
+    {
+        p1.execSQL("DROP TABLE IF EXISTS DbRecentLang_table");
+        p1.execSQL("CREATE TABLE DbRecentLang_table (_id INTEGER PRIMARY KEY, _type INTEGER, _lang TEXT, _time INTEGER, _rsv1 TEXT, _rsv2 TEXT, _rsv3 TEXT, _rsv4 INTEGER, _rsv5 INTEGER, _rsv6 INTEGER);");
+        return;
+    }
+}

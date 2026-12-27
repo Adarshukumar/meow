@@ -1,0 +1,603 @@
+package com.mycompany.app.widget;
+public class WidgetSearchActivity extends com.mycompany.app.main.MainActivity {
+    public static final synthetic int o1;
+    public android.content.Context N0;
+    public android.content.Intent O0;
+    public boolean P0;
+    public boolean Q0;
+    public boolean R0;
+    public boolean S0;
+    public android.widget.FrameLayout T0;
+    public com.mycompany.app.view.MyAddrView U0;
+    public com.mycompany.app.view.MyIconView V0;
+    public com.mycompany.app.view.MyIconView W0;
+    public com.mycompany.app.view.MyIconView X0;
+    public com.mycompany.app.view.MyIconView Y0;
+    public com.mycompany.app.view.MyEditAuto Z0;
+    public int a1;
+    public int b1;
+    public com.mycompany.app.web.WebSearchAdapter c1;
+    public com.mycompany.app.widget.WidgetSearchActivity$SearchTask d1;
+    public com.mycompany.app.view.MyDialogBottom e1;
+    public boolean f1;
+    public com.mycompany.app.web.WebClipView g1;
+    public com.mycompany.app.view.MyPopupMenu h1;
+    public android.widget.PopupMenu i1;
+    public boolean j1;
+    public String k1;
+    public boolean l1;
+    public com.mycompany.app.view.MyAddrView m1;
+    public com.mycompany.app.web.WebClipView n1;
+
+    public WidgetSearchActivity()
+    {
+        return;
+    }
+
+    public static void j0(com.mycompany.app.widget.WidgetSearchActivity p4, android.content.Intent p5, boolean p6)
+    {
+        int v0_0 = p4.getResources();
+        com.mycompany.app.main.MainApp.v(p4.N0, v0_0);
+        int v1_1 = 0;
+        if (p6 == null) {
+            p4.j1 = com.mycompany.app.main.MainApp.B1;
+            com.mycompany.app.main.MainApp.B1 = com.mycompany.app.main.MainUtil.K4(v0_0, 1);
+            com.mycompany.app.main.MainApp.C1 = com.mycompany.app.main.MainUtil.K4(v0_0, 0);
+        } else {
+            com.mycompany.app.main.MainApp.B1 = com.mycompany.app.main.MainUtil.K4(v0_0, 1);
+            com.mycompany.app.main.MainApp.C1 = com.mycompany.app.main.MainUtil.K4(v0_0, 0);
+            p4.j1 = com.mycompany.app.main.MainApp.B1;
+        }
+        if (p5 != 0) {
+            p4.P0 = p5.getBooleanExtra("EXTRA_LOCK", 0);
+            p4.Q0 = p5.getBooleanExtra("EXTRA_VOICE", 0);
+            if ((p4.P0) || (com.mycompany.app.main.MainUtil.X5())) {
+                int v5_5 = com.mycompany.app.main.MainApp.q(p4.getApplicationContext());
+                if (v5_5 != 0) {
+                    v5_5.u = 1;
+                }
+            }
+        }
+        if ((!p4.P0) && (com.mycompany.app.main.MainUtil.X5())) {
+            p4.l1 = 1;
+            androidx.core.app.ActivityCompat.n(p4);
+            int v5_9 = com.mycompany.app.main.MainUtil.Z1(p4.N0, com.mycompany.app.pref.PrefSecret.p);
+            v5_9.putExtra("EXTRA_TYPE", 4);
+            v5_9.putExtra("EXTRA_VOICE", p4.Q0);
+            p4.startActivity(v5_9);
+        } else {
+            com.mycompany.app.widget.WidgetSearchActivity$3 v6_7;
+            int v5_11 = com.mycompany.app.main.MainUtil.S1(com.mycompany.app.pref.PrefMain.x);
+            if (v5_11 == 0) {
+                v6_7 = 0;
+            } else {
+                v6_7 = v5_11.length;
+            }
+            int v5_12;
+            if (v6_7 != null) {
+                int v0_6 = 0;
+                while (v0_6 < v6_7) {
+                    if (v5_11[v0_6] != 1) {
+                        v0_6++;
+                    } else {
+                        v5_12 = 1;
+                    }
+                }
+                v5_12 = 0;
+            }
+            p4.S0 = v5_12;
+            if (v5_12 == 0) {
+                com.mycompany.app.widget.WidgetSearchActivity$3 v6_9;
+                int v5_14 = com.mycompany.app.main.MainUtil.S1(com.mycompany.app.pref.PrefMain.w);
+                if (v5_14 == 0) {
+                    v6_9 = 0;
+                } else {
+                    v6_9 = v5_14.length;
+                }
+                if (v6_9 != null) {
+                    int v0_7 = 0;
+                    while (v0_7 < v6_9) {
+                        if (v5_14[v0_7] != 1) {
+                            v0_7++;
+                        } else {
+                            v1_1 = 1;
+                            break;
+                        }
+                    }
+                }
+                p4.R0 = v1_1;
+            }
+            int v5_15 = p4.E0;
+            if (v5_15 != 0) {
+                v5_15.post(new com.mycompany.app.widget.WidgetSearchActivity$3(p4));
+            }
+        }
+        return;
+    }
+
+    public static void k0(com.mycompany.app.widget.WidgetSearchActivity p0, boolean p1, int p2, boolean p3)
+    {
+        if (p3 == null) {
+            com.mycompany.app.widget.WidgetSearchActivity$19 v3_1 = p0.g1;
+            if (v3_1 != null) {
+                v3_1.setInvisible(p1);
+            }
+        }
+        if (p2 >= 0) {
+            com.mycompany.app.view.MyEditAuto v1_1 = p0.Z0;
+            if (v1_1 != null) {
+                v1_1.post(new com.mycompany.app.widget.WidgetSearchActivity$19(p0, p2));
+            }
+        } else {
+            p0.getClass();
+        }
+        return;
+    }
+
+    public final void a0(int p4, int p5, android.content.Intent p6)
+    {
+        if (p4 == 17) {
+            this.l1 = 0;
+            if ((p5 == -1) && (p6 != null)) {
+                String v4_9 = p6.getStringExtra("EXTRA_PATH");
+                if (!android.text.TextUtils.isEmpty(v4_9)) {
+                    this.q0(v4_9);
+                } else {
+                    com.mycompany.app.main.MainUtil.x7(this, com.mycompany.app.soulbrowser.R$string.invalid_url);
+                }
+            }
+        } else {
+            if (p4 == 18) {
+                this.l1 = 0;
+                if ((p5 == -1) && (p6 != null)) {
+                    String v4_3 = p6.getStringArrayListExtra("android.speech.extra.RESULTS");
+                    if ((v4_3 != null) && (!v4_3.isEmpty())) {
+                        String v4_5 = ((String) v4_3.get(0));
+                        if (!android.text.TextUtils.isEmpty(v4_5)) {
+                            this.p0(com.mycompany.app.main.MainUtil.e3(v4_5));
+                            return;
+                        }
+                    }
+                    com.mycompany.app.main.MainUtil.x7(this, com.mycompany.app.soulbrowser.R$string.fail);
+                }
+            }
+        }
+        return;
+    }
+
+    public final void l0()
+    {
+        com.mycompany.app.view.MyEditAuto v0_0 = this.d1;
+        if (v0_0 != null) {
+            v0_0.c = 1;
+        }
+        this.d1 = 0;
+        com.mycompany.app.web.WebSearchAdapter v1_1 = this.c1;
+        if (v1_1 != null) {
+            v1_1.d();
+            this.c1 = 0;
+        }
+        if (com.mycompany.app.pref.PrefZtwo.x) {
+            com.mycompany.app.view.MyEditAuto v0_2 = this.Z0;
+            if (v0_2 != null) {
+                v0_2.c();
+            }
+        }
+        return;
+    }
+
+    public final void m0()
+    {
+        this.l1 = 1;
+        try {
+            android.content.Intent v1_1 = new android.content.Intent("android.speech.action.RECOGNIZE_SPEECH");
+            v1_1.putExtra("android.speech.extra.LANGUAGE_MODEL", "web_search");
+            int v2_0 = com.mycompany.app.main.MainUtil.W1(com.mycompany.app.main.MainApp.z1);
+        } catch (android.content.ActivityNotFoundException) {
+            this.l1 = 0;
+            com.mycompany.app.main.MainUtil.x7(this, com.mycompany.app.soulbrowser.R$string.apps_none);
+            return;
+        } catch (android.content.ActivityNotFoundException) {
+            this.l1 = 0;
+            com.mycompany.app.main.MainUtil.x7(this, com.mycompany.app.soulbrowser.R$string.not_supported);
+            return;
+        }
+        if (!android.text.TextUtils.isEmpty(v2_0)) {
+            v1_1.putExtra("android.speech.extra.LANGUAGE", v2_0);
+        }
+        this.d0(18, v1_1);
+        return;
+    }
+
+    public final void n0()
+    {
+        int v0_0 = this.e1;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.e1 = 0;
+        }
+        return;
+    }
+
+    public final boolean o0()
+    {
+        int v1 = 1;
+        if (this.a1 != 1) {
+            v1 = 0;
+        }
+        return v1;
+    }
+
+    public final void onConfigurationChanged(android.content.res.Configuration p2)
+    {
+        super.onConfigurationChanged(p2);
+        this.j1 = com.mycompany.app.main.MainApp.B1;
+        com.mycompany.app.main.MainApp.B1 = com.mycompany.app.main.MainUtil.L4(1, p2);
+        com.mycompany.app.main.MainApp.C1 = com.mycompany.app.main.MainUtil.L4(0, p2);
+        boolean v0_1 = com.mycompany.app.main.MainApp.B1;
+        if (this.j1 != v0_1) {
+            this.j1 = v0_1;
+            this.x0();
+            this.u0();
+            com.mycompany.app.web.WebSearchAdapter v2_2 = this.c1;
+            if (v2_2 != null) {
+                v2_2.notifyDataSetChanged();
+            }
+        }
+        return;
+    }
+
+    public final void onCreate(android.os.Bundle p3)
+    {
+        super.onCreate(p3);
+        androidx.core.splashscreen.SplashScreen.a(this);
+        this.N0 = this.getApplicationContext();
+        this.d0(17, 0);
+        this.d0(18, 0);
+        com.mycompany.app.widget.WidgetSearchActivity$1 v3_2 = new android.widget.FrameLayout(this.N0);
+        this.T0 = v3_2;
+        this.setContentView(v3_2, new android.view.ViewGroup$LayoutParams(-1, -1));
+        this.x0();
+        this.initMainScreenOn(this.T0);
+        this.b0(new com.mycompany.app.widget.WidgetSearchActivity$1(this));
+        return;
+    }
+
+    public final void onDestroy()
+    {
+        super.onDestroy();
+        this.n0();
+        this.h1 = 0;
+        com.mycompany.app.web.WebClipView v1_5 = this.i1;
+        if (v1_5 != null) {
+            v1_5.dismiss();
+            this.i1 = 0;
+        }
+        this.l0();
+        com.mycompany.app.web.WebClipView v1_7 = this.U0;
+        if (v1_7 != null) {
+            v1_7.b();
+            this.U0 = 0;
+        }
+        com.mycompany.app.web.WebClipView v1_0 = this.V0;
+        if (v1_0 != null) {
+            v1_0.f();
+            this.V0 = 0;
+        }
+        com.mycompany.app.web.WebClipView v1_1 = this.W0;
+        if (v1_1 != null) {
+            v1_1.f();
+            this.W0 = 0;
+        }
+        com.mycompany.app.web.WebClipView v1_2 = this.X0;
+        if (v1_2 != null) {
+            v1_2.f();
+            this.X0 = 0;
+        }
+        com.mycompany.app.web.WebClipView v1_3 = this.Y0;
+        if (v1_3 != null) {
+            v1_3.f();
+            this.Y0 = 0;
+        }
+        com.mycompany.app.web.WebClipView v1_4 = this.Z0;
+        if (v1_4 != null) {
+            v1_4.m = 0;
+            v1_4.n = 0;
+            v1_4.o = 0;
+            v1_4.p = 0;
+            v1_4.r = 0;
+            v1_4.s = 0;
+            v1_4.t = 0;
+            v1_4.A = 0;
+            this.Z0 = 0;
+        }
+        com.mycompany.app.web.WebClipView v1_6 = this.g1;
+        if (v1_6 != null) {
+            v1_6.b();
+            this.g1 = 0;
+        }
+        this.N0 = 0;
+        this.T0 = 0;
+        this.k1 = 0;
+        return;
+    }
+
+    public final void onNewIntent(android.content.Intent p1)
+    {
+        super.onNewIntent(p1);
+        this.O0 = p1;
+        this.b0(new com.mycompany.app.widget.WidgetSearchActivity$2(this));
+        return;
+    }
+
+    public final void onPause()
+    {
+        super.onPause();
+        this.j1 = com.mycompany.app.main.MainApp.B1;
+        this.k1 = com.mycompany.app.pref.PrefMain.A;
+        if (!this.l1) {
+            androidx.core.app.ActivityCompat.n(this);
+        }
+        return;
+    }
+
+    public final void onResume()
+    {
+        super.onResume();
+        if (!com.mycompany.app.main.MainApp.F1) {
+            com.mycompany.app.main.MainApp.v(this.N0, this.getResources());
+        }
+        if (!com.mycompany.app.main.MainUtil.V4(this.k1, com.mycompany.app.pref.PrefMain.A)) {
+            this.k1 = 0;
+            if (this.U0 != null) {
+                com.mycompany.app.web.WebSearchAdapter v0_4 = com.mycompany.app.main.MainUtil.r0(0, 0);
+                boolean v2_0 = com.mycompany.app.main.MainUtil.H1(v0_4, 0);
+                this.U0.a(com.mycompany.app.main.MainUtil.S1(com.mycompany.app.pref.PrefMain.A));
+                this.U0.d(v0_4, v2_0);
+            }
+        }
+        com.mycompany.app.web.WebSearchAdapter v0_5 = this.g1;
+        if (v0_5 != null) {
+            v0_5.a();
+        }
+        this.v0();
+        this.s0();
+        boolean v2_1 = com.mycompany.app.main.MainApp.B1;
+        if (this.j1 != v2_1) {
+            this.j1 = v2_1;
+            this.x0();
+            this.u0();
+            com.mycompany.app.web.WebSearchAdapter v0_8 = this.g1;
+            if (v0_8 != null) {
+                v0_8.setColor(0);
+            }
+            com.mycompany.app.web.WebSearchAdapter v0_9 = this.c1;
+            if (v0_9 != null) {
+                v0_9.notifyDataSetChanged();
+            }
+        }
+        com.mycompany.app.web.WebSearchAdapter v0_10 = this.c1;
+        if (v0_10 != null) {
+            int v1_2 = (this.o0() ^ 1);
+            if (v0_10.w != v1_2) {
+                v0_10.w = v1_2;
+                v0_10.x = -1;
+                v0_10.notifyDataSetChanged();
+            }
+        }
+        return;
+    }
+
+    public final void p0(String p3)
+    {
+        this.l1 = 1;
+        androidx.core.app.ActivityCompat.n(this);
+        android.content.Intent v0_2 = com.mycompany.app.main.MainUtil.V3(this.getApplicationContext());
+        v0_2.putExtra("EXTRA_PATH", p3);
+        this.startActivity(v0_2);
+        return;
+    }
+
+    public final void q0(String p2)
+    {
+        if (!android.text.TextUtils.isEmpty(p2)) {
+            this.p0(com.mycompany.app.main.MainUtil.Y3(this.N0, p2));
+        }
+        return;
+    }
+
+    public final boolean r0(android.widget.FrameLayout$LayoutParams p6)
+    {
+        if (p6 != 0) {
+            int v1_0;
+            int v2_0;
+            int v3;
+            if (!this.o0()) {
+                int v1_2 = com.mycompany.app.pref.PrefPdf.w;
+                int v2_2 = com.mycompany.app.main.MainApp.S0;
+                if (v1_2 < v2_2) {
+                    v1_2 = v2_2;
+                }
+                v2_0 = v1_2;
+                v1_0 = 0;
+                v3 = 80;
+            } else {
+                v1_0 = com.mycompany.app.pref.PrefPdf.v;
+                int v2_1 = com.mycompany.app.main.MainApp.S0;
+                if (v1_0 < v2_1) {
+                    v1_0 = v2_1;
+                }
+                v2_0 = 0;
+                v3 = 48;
+            }
+            if ((p6.topMargin == v1_0) && ((p6.bottomMargin == v2_0) && (p6.gravity == v3))) {
+                return 0;
+            } else {
+                p6.topMargin = v1_0;
+                p6.bottomMargin = v2_0;
+                p6.gravity = v3;
+                return 1;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final void s0()
+    {
+        com.mycompany.app.web.WebClipView v0_0 = this.g1;
+        if ((v0_0 != null) && (this.r0(((android.widget.FrameLayout$LayoutParams) v0_0.getLayoutParams())))) {
+            this.g1.requestLayout();
+        }
+        return;
+    }
+
+    public final void t0(boolean p4)
+    {
+        com.mycompany.app.web.WebClipView v0 = this.g1;
+        if (v0 != null) {
+            v0.f(p4, 0, (this.o0() ^ 1), 0);
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void u0()
+    {
+        if (this.U0 != null) {
+            boolean v6 = this.o0();
+            int v7 = com.mycompany.app.main.MainUtil.r0(0, 0);
+            if (this.b1 == v7) {
+                int v1_13 = this.U0;
+                if (v6 != v1_13.l) {
+                    v1_13.c(v7, 0, 0, 1, v6);
+                }
+            } else {
+                this.b1 = v7;
+                int v8 = com.mycompany.app.main.MainUtil.H1(v7, 0);
+                this.U0.d(v7, v8);
+                this.U0.c(v7, 0, 0, 1, v6);
+                this.Z0.setTextColor(com.mycompany.app.view.MyIconView.e(v7, 0));
+                this.Z0.setHintTextColor(com.mycompany.app.view.MyIconView.e(v7, 1));
+                if (v7 != 0) {
+                    this.W0.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_cancel_dark_18);
+                    this.X0.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_content_copy_dark_18);
+                    this.Y0.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_delete_dark_20);
+                } else {
+                    this.W0.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_cancel_black_18);
+                    this.X0.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_content_copy_black_18);
+                    this.Y0.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_delete_black_20);
+                }
+                this.W0.setMaxAlpha(1065353216);
+                this.X0.setMaxAlpha(1065353216);
+                this.Y0.setMaxAlpha(1065353216);
+                this.V0.setBgPreColor(v8);
+                this.W0.setBgPreColor(v8);
+                this.X0.setBgPreColor(v8);
+                this.Y0.setBgPreColor(v8);
+            }
+            this.V0.p();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void v0()
+    {
+        if ((this.U0 != null) && (this.T0 != null)) {
+            com.mycompany.app.view.MyAddrView v0_5 = this.a1;
+            if (!this.S0) {
+                if (!this.R0) {
+                    if ((android.text.TextUtils.isEmpty(com.mycompany.app.pref.PrefMain.x) ^ 1) == 0) {
+                        this.a1 = 1;
+                    } else {
+                        this.a1 = 2;
+                    }
+                } else {
+                    this.a1 = 1;
+                }
+            } else {
+                this.a1 = 2;
+            }
+            com.mycompany.app.view.MyAddrView v2_0;
+            android.widget.FrameLayout v1_4;
+            if (!this.o0()) {
+                v1_4 = com.mycompany.app.pref.PrefPdf.w;
+                v2_0 = 80;
+            } else {
+                v1_4 = com.mycompany.app.pref.PrefPdf.v;
+                v2_0 = 48;
+            }
+            int v3_0 = com.mycompany.app.main.MainApp.S0;
+            if (v1_4 < v3_0) {
+                v1_4 = v3_0;
+            }
+            if (v0_5 != null) {
+                com.mycompany.app.view.MyAddrView v0_4 = ((android.widget.FrameLayout$LayoutParams) this.U0.getLayoutParams());
+                if (v0_4 != null) {
+                    if ((v0_4.height != v1_4) || (v0_4.gravity != v2_0)) {
+                        v0_4.height = v1_4;
+                        v0_4.gravity = v2_0;
+                        this.U0.requestLayout();
+                    }
+                } else {
+                    return;
+                }
+            } else {
+                com.mycompany.app.view.MyAddrView v0_8 = new android.widget.FrameLayout$LayoutParams(-1, v1_4);
+                v0_8.height = v1_4;
+                v0_8.gravity = v2_0;
+                this.T0.addView(this.U0, v0_8);
+                return;
+            }
+        }
+        return;
+    }
+
+    public final void w0(boolean p3)
+    {
+        int v0_0 = this.U0;
+        if (v0_0 != 0) {
+            v0_0.e(p3);
+            if (p3 == null) {
+                this.W0.setVisibility(0);
+                this.X0.setVisibility(0);
+                if (!com.mycompany.app.db.book.DbBookRecent.i()) {
+                    this.Y0.setVisibility(8);
+                } else {
+                    this.Y0.setVisibility(0);
+                }
+            } else {
+                this.W0.setVisibility(8);
+                this.X0.setVisibility(8);
+                this.Y0.setVisibility(8);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void x0()
+    {
+        android.os.Handler v0_0 = this.T0;
+        if (v0_0 != null) {
+            if (!com.mycompany.app.main.MainApp.B1) {
+                v0_0.setBackgroundColor(-1);
+            } else {
+                v0_0.setBackgroundColor(-16777216);
+            }
+            android.os.Handler v0_1 = this.E0;
+            if (v0_1 != null) {
+                v0_1.post(new com.mycompany.app.widget.WidgetSearchActivity$15(this));
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+}

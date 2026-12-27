@@ -1,0 +1,427 @@
+package com.mycompany.app.zoom;
+public class ZoomVideoAttacher implements android.view.View$OnTouchListener, com.mycompany.app.zoom.ZoomGestureDetector$OnGestureListener, android.view.GestureDetector$OnDoubleTapListener {
+    public final float[] A;
+    public ref.WeakReference c;
+    public android.view.GestureDetector j;
+    public com.mycompany.app.zoom.ZoomGestureDetector k;
+    public com.mycompany.app.zoom.ZoomVideoAttacher$VideoAttacherListener l;
+    public int m;
+    public int n;
+    public int o;
+    public int p;
+    public boolean q;
+    public boolean r;
+    public boolean s;
+    public boolean t;
+    public boolean u;
+    public com.mycompany.app.zoom.ZoomVideoAttacher$FlingRunnable v;
+    public final android.graphics.Matrix w;
+    public final android.graphics.Matrix x;
+    public final android.graphics.Matrix y;
+    public final android.graphics.RectF z;
+
+    public ZoomVideoAttacher(android.view.TextureView p4, com.mycompany.app.zoom.ZoomVideoAttacher$VideoAttacherListener p5)
+    {
+        this.w = new android.graphics.Matrix();
+        this.x = new android.graphics.Matrix();
+        this.y = new android.graphics.Matrix();
+        this.z = new android.graphics.RectF();
+        com.mycompany.app.zoom.ZoomGestureDetector$FroyoDetector v0_4 = new float[9];
+        this.A = v0_4;
+        this.c = new ref.WeakReference(p4);
+        p4.setOnTouchListener(this);
+        com.mycompany.app.zoom.ZoomGestureDetector$FroyoDetector v0_9 = new android.view.GestureDetector(p4.getContext(), new com.mycompany.app.zoom.ZoomVideoAttacher$1());
+        this.j = v0_9;
+        v0_9.setOnDoubleTapListener(this);
+        com.mycompany.app.zoom.ZoomGestureDetector$FroyoDetector v0_11 = new com.mycompany.app.zoom.ZoomGestureDetector$FroyoDetector(p4.getContext());
+        v0_11.a = this;
+        this.k = v0_11;
+        this.l = p5;
+        return;
+    }
+
+    public final void a(float p4, float p5, float p6)
+    {
+        if ((this.m != 0) && (this.n != 0)) {
+            if (this.i() != null) {
+                float v0_4 = this.h();
+                android.graphics.Matrix v1 = this.y;
+                if (v0_4 <= 1120403456) {
+                    if (v0_4 > 1008981770) {
+                        v1.postScale(p4, p4, p5, p6);
+                        this.d();
+                    }
+                } else {
+                    v1.postScale(1063675494, 1063675494, p5, p6);
+                    this.d();
+                }
+            } else {
+                return;
+            }
+        }
+        return;
+    }
+
+    public final void b(float p2, float p3)
+    {
+        if (this.i() != null) {
+            this.y.postTranslate(p2, p3);
+            this.d();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void c(float p17, float p18)
+    {
+        android.view.TextureView v1 = this.i();
+        if (v1 != null) {
+            com.mycompany.app.zoom.ZoomScroller$ZoomOverScroller v2_3 = new com.mycompany.app.zoom.ZoomVideoAttacher$FlingRunnable(this, v1.getContext());
+            this.v = v2_3;
+            int v3_0 = v1.getWidth();
+            int v4_0 = v1.getHeight();
+            int v8 = Math.round(p17);
+            int v9 = Math.round(p18);
+            this.e();
+            android.widget.OverScroller v5_1 = this.g(this.f());
+            if (v5_1 != null) {
+                int v3_2;
+                int v10_2;
+                int v6_2 = Math.round((- v5_1.left));
+                int v7_2 = Math.round((- v5_1.top));
+                int v3_1 = ((float) v3_0);
+                if (v3_1 >= v5_1.width()) {
+                    v3_2 = v6_2;
+                    v10_2 = v3_2;
+                } else {
+                    v3_2 = Math.round((v5_1.width() - v3_1));
+                    v10_2 = 0;
+                }
+                int v13;
+                int v12_2;
+                int v4_1 = ((float) v4_0);
+                if (v4_1 >= v5_1.height()) {
+                    v12_2 = v7_2;
+                    v13 = v12_2;
+                } else {
+                    v13 = Math.round((v5_1.height() - v4_1));
+                    v12_2 = 0;
+                }
+                v2_3.j = v6_2;
+                v2_3.k = v7_2;
+                if ((v6_2 != v3_2) || (v7_2 != v13)) {
+                    this.u = 1;
+                    ((com.mycompany.app.zoom.ZoomScroller$ZoomOverScroller) v2_3.c).a.fling(v6_2, v7_2, v8, v9, v10_2, v3_2, v12_2, v13, 0, 0);
+                }
+            }
+            v1.post(this.v);
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void d()
+    {
+        this.e();
+        android.graphics.RectF v0_1 = this.f();
+        com.mycompany.app.zoom.ZoomVideoAttacher$VideoAttacherListener v1_0 = this.i();
+        if (v1_0 != null) {
+            v1_0.setTransform(v0_1);
+            v1_0.invalidate();
+            com.mycompany.app.zoom.ZoomVideoAttacher$VideoAttacherListener v1_1 = this.l;
+            if (v1_1 != null) {
+                v1_1.K(this.g(v0_1));
+            }
+        }
+        return;
+    }
+
+    public final void e()
+    {
+        android.graphics.Matrix v0_0 = this.i();
+        if (v0_0 != null) {
+            float v1_2 = this.g(this.f());
+            if (v1_2 != 0) {
+                int v4_2;
+                float v2_1;
+                float v2_5 = v1_2.width();
+                float v3_0 = v1_2.height();
+                int v4_0 = v0_0.getWidth();
+                android.graphics.Matrix v0_1 = v0_0.getHeight();
+                int v4_1 = ((float) v4_0);
+                float v6 = 0;
+                if (v2_5 > v4_1) {
+                    float v2_0 = v1_2.left;
+                    if (v2_0 <= 0) {
+                        v2_1 = v1_2.right;
+                        if (v2_1 >= v4_1) {
+                            v4_2 = 0;
+                        } else {
+                            v4_2 = (v4_1 - v2_1);
+                        }
+                    } else {
+                        v4_2 = (- v2_0);
+                    }
+                } else {
+                    v4_1 = ((v4_1 - v2_5) / 1073741824);
+                    v2_1 = v1_2.left;
+                }
+                float v1_0;
+                android.graphics.Matrix v0_2 = ((float) v0_1);
+                if (v3_0 > v0_2) {
+                    float v2_3 = v1_2.top;
+                    if (v2_3 <= 0) {
+                        v1_0 = v1_2.bottom;
+                        if (v1_0 < v0_2) {
+                            v6 = (v0_2 - v1_0);
+                        }
+                    } else {
+                        v6 = (- v2_3);
+                    }
+                } else {
+                    v0_2 = ((v0_2 - v3_0) / 1073741824);
+                    v1_0 = v1_2.top;
+                }
+                this.y.postTranslate(v4_2, v6);
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final android.graphics.Matrix f()
+    {
+        android.graphics.Matrix v0 = this.x;
+        v0.set(this.w);
+        v0.postConcat(this.y);
+        return v0;
+    }
+
+    public final android.graphics.RectF g(android.graphics.Matrix p5)
+    {
+        android.graphics.RectF v1 = 0;
+        if ((this.m != 0) && (this.n != 0)) {
+            float v0_4 = this.i();
+            if (v0_4 != 0) {
+                v1 = this.z;
+                v1.set(0, 0, ((float) v0_4.getWidth()), ((float) v0_4.getHeight()));
+                p5.mapRect(v1);
+            } else {
+                return 0;
+            }
+        }
+        return v1;
+    }
+
+    public final float h()
+    {
+        float[] v1 = this.A;
+        this.y.getValues(v1);
+        return v1[0];
+    }
+
+    public final android.view.TextureView i()
+    {
+        int v0_1;
+        int v0_0 = this.c;
+        if (v0_0 == 0) {
+            v0_1 = 0;
+        } else {
+            v0_1 = ((android.view.TextureView) v0_0.get());
+        }
+        if (v0_1 == 0) {
+            this.j();
+        }
+        return v0_1;
+    }
+
+    public final void j()
+    {
+        android.view.TextureView v0_0 = this.c;
+        if (v0_0 != null) {
+            android.view.TextureView v0_2 = ((android.view.TextureView) v0_0.get());
+            if (v0_2 != null) {
+                v0_2.setOnTouchListener(0);
+            }
+            this.c = 0;
+        }
+        this.j = 0;
+        this.k = 0;
+        this.l = 0;
+        return;
+    }
+
+    public final void k(int p6, int p7, int p8, boolean p9)
+    {
+        if ((p8 % 180) != 0) {
+            p7 = p6;
+            p6 = p7;
+        }
+        if ((p6 != null) && (p7 != 0)) {
+            int v1_2 = this.i();
+            if (v1_2 != 0) {
+                int v2_0 = v1_2.getWidth();
+                int v1_0 = v1_2.getHeight();
+                if ((v2_0 != 0) && (v1_0 != 0)) {
+                    if ((p9 != 0) || ((p6 != this.m) || ((p7 != this.n) || ((v2_0 != this.o) || (v1_0 != this.p))))) {
+                        this.m = p6;
+                        this.n = p7;
+                        this.o = v2_0;
+                        this.p = v1_0;
+                        int v9_6 = (((float) p6) / ((float) v2_0));
+                        float v0_3 = (((float) p7) / ((float) v1_0));
+                        android.graphics.Matrix v3_1 = this.w;
+                        v3_1.reset();
+                        v3_1.postScale(v9_6, v0_3);
+                        v3_1.postTranslate((((float) (v2_0 - p6)) / 1073741824), (((float) (v1_0 - p7)) / 1073741824));
+                        v3_1.postRotate(((float) p8));
+                        this.y.reset();
+                        this.d();
+                        return;
+                    } else {
+                        return;
+                    }
+                } else {
+                    this.p = 0;
+                    this.o = 0;
+                    this.n = 0;
+                    this.m = 0;
+                    this.d();
+                    return;
+                }
+            } else {
+                this.p = 0;
+                this.o = 0;
+                this.n = 0;
+                this.m = 0;
+                this.d();
+                return;
+            }
+        } else {
+            this.p = 0;
+            this.o = 0;
+            this.n = 0;
+            this.m = 0;
+            this.d();
+            return;
+        }
+    }
+
+    public final boolean onDoubleTap(android.view.MotionEvent p10)
+    {
+        if (this.i() != null) {
+            if (!this.q) {
+                int v6;
+                if (this.h() >= 1073741824) {
+                    v6 = 1065353216;
+                } else {
+                    v6 = 1073741824;
+                }
+                float v7 = p10.getX();
+                float v8 = p10.getY();
+                if ((this.m != 0) && (this.n != 0)) {
+                    android.view.TextureView v10_3 = this.i();
+                    if (v10_3 != null) {
+                        this.t = 1;
+                        com.mycompany.app.zoom.ZoomVideoAttacher$AnimatedZoomRunnable v0_1 = new com.mycompany.app.zoom.ZoomVideoAttacher$AnimatedZoomRunnable;
+                        v0_1(this, this.h(), v6, v7, v8);
+                        v10_3.post(v0_1);
+                    }
+                }
+            }
+            return 1;
+        } else {
+            return 1;
+        }
+    }
+
+    public final boolean onDoubleTapEvent(android.view.MotionEvent p1)
+    {
+        return 0;
+    }
+
+    public final boolean onSingleTapConfirmed(android.view.MotionEvent p1)
+    {
+        int v1_2;
+        int v1_0 = this.l;
+        if ((v1_0 == 0) || (!v1_0.f())) {
+            v1_2 = 0;
+        } else {
+            v1_2 = 1;
+        }
+        return v1_2;
+    }
+
+    public final boolean onTouch(android.view.View p11, android.view.MotionEvent p12)
+    {
+        int v0_0 = 0;
+        if (p11 != null) {
+            boolean v1_2 = p12.getActionMasked();
+            if (!v1_2) {
+                com.mycompany.app.zoom.ZoomVideoAttacher$VideoAttacherListener v11_15 = this.l;
+                if ((v11_15 == null) || (!v11_15.h())) {
+                    this.r = 1;
+                }
+                this.s = 0;
+                this.u = 0;
+                com.mycompany.app.zoom.ZoomVideoAttacher$VideoAttacherListener v11_2 = this.v;
+                if (v11_2 != null) {
+                    ((com.mycompany.app.zoom.ZoomScroller$ZoomOverScroller) v11_2.c).a.forceFinished(1);
+                    this.v = 0;
+                }
+            } else {
+                if ((v1_2 == 1) || (v1_2 == 3)) {
+                    this.r = 0;
+                    if (this.h() < 1065353216) {
+                        this.e();
+                        boolean v1_4 = this.g(this.f());
+                        if (v1_4) {
+                            int v0_1 = new com.mycompany.app.zoom.ZoomVideoAttacher$AnimatedZoomRunnable;
+                            v0_1(this, this.h(), 1065353216, v1_4.centerX(), v1_4.centerY());
+                            p11.post(v0_1);
+                            v0_0 = 1;
+                        }
+                    }
+                } else {
+                    if (v1_2 == 5) {
+                        com.mycompany.app.zoom.ZoomVideoAttacher$VideoAttacherListener v11_8 = this.l;
+                        if ((v11_8 == null) || (!v11_8.h())) {
+                            this.s = 1;
+                        }
+                    }
+                }
+            }
+            com.mycompany.app.zoom.ZoomVideoAttacher$VideoAttacherListener v11_10 = this.l;
+            if ((v11_10 != null) && (v11_10.h())) {
+                v0_0 = 1;
+            } else {
+                com.mycompany.app.zoom.ZoomVideoAttacher$VideoAttacherListener v11_12 = this.j;
+                if ((v11_12 != null) && (v11_12.onTouchEvent(p12))) {
+                    v0_0 = 1;
+                }
+                com.mycompany.app.zoom.ZoomVideoAttacher$VideoAttacherListener v11_14 = this.k;
+                if (v11_14 != null) {
+                    v11_14.a(p12);
+                }
+            }
+            com.mycompany.app.zoom.ZoomVideoAttacher$VideoAttacherListener v11_16 = this.l;
+            if (v11_16 != null) {
+                if ((!this.s) && ((!this.t) && (!this.u))) {
+                    v11_16.u(p12);
+                } else {
+                    if ((p12.getActionMasked() == 1) || (p12.getActionMasked() == 3)) {
+                        this.l.m();
+                    }
+                }
+            }
+            return v0_0;
+        } else {
+            return 0;
+        }
+    }
+}

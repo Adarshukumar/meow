@@ -1,0 +1,153 @@
+package com.mycompany.app.main;
+public class MenuListAdapter extends androidx.recyclerview.widget.RecyclerView$Adapter {
+    public int[] c;
+    public com.mycompany.app.main.MenuIconAdapter$MenuListener d;
+    public int e;
+
+    public MenuListAdapter(int[] p1, com.mycompany.app.main.MenuIconAdapter$MenuListener p2)
+    {
+        this.c = p1;
+        this.d = p2;
+        return;
+    }
+
+    public final int b()
+    {
+        int v0_0 = this.e;
+        if (v0_0 == 0) {
+            int v0_1 = this.c;
+            if (v0_1 != 0) {
+                return v0_1.length;
+            } else {
+                return 0;
+            }
+        } else {
+            return v0_0;
+        }
+    }
+
+    public final long c(int p3)
+    {
+        long v0_0 = this.c;
+        if ((v0_0 != 0) && ((p3 >= 0) && (p3 < v0_0.length))) {
+            return ((long) v0_0[p3]);
+        } else {
+            return -1;
+        }
+    }
+
+    public final int d(int p4)
+    {
+        int v0_0 = com.mycompany.app.pref.PrefMain.s;
+        if (v0_0 == 0) {
+            v0_0 = 5;
+        }
+        int v0_2;
+        if ((p4 % v0_0) != 0) {
+            if ((((p4 + 1) % v0_0) != 0) || (p4 >= (this.b() - 1))) {
+                v0_2 = 0;
+            } else {
+                v0_2 = 4;
+            }
+        } else {
+            if (p4 <= 0) {
+            } else {
+                v0_2 = 2;
+            }
+        }
+        int v1_0 = this.c;
+        if ((v1_0 != 0) && ((p4 >= 0) && ((p4 < v1_0.length) && (v1_0[p4] == 68)))) {
+            v0_2 |= 8;
+        }
+        return v0_2;
+    }
+
+    public final void l(androidx.recyclerview.widget.RecyclerView$ViewHolder p8, int p9)
+    {
+        android.widget.ImageView v0_0 = ((com.mycompany.app.main.MenuListAdapter$ListHolder) p8).a;
+        if (v0_0 != null) {
+            int v9_1;
+            int v1_1 = this.c;
+            if ((v1_1 != 0) && ((p9 >= 0) && (p9 < v1_1.length))) {
+                v9_1 = v1_1[p9];
+            } else {
+                v9_1 = -1;
+            }
+            if ((v9_1 >= 0) && ((v9_1 < 73) && (v9_1 != 0))) {
+                v0_0.setVisibility(0);
+                android.widget.ImageView v0_1 = ((com.mycompany.app.main.MenuListAdapter$ListHolder) p8).u;
+                android.widget.TextView v4 = ((com.mycompany.app.main.MenuListAdapter$ListHolder) p8).v;
+                android.widget.FrameLayout v5 = ((com.mycompany.app.main.MenuListAdapter$ListHolder) p8).t;
+                if (v9_1 != 68) {
+                    v0_1.setVisibility(0);
+                    v4.setVisibility(0);
+                    v5.setTag(((com.mycompany.app.main.MenuListAdapter$ListHolder) p8));
+                    v5.setOnClickListener(new com.mycompany.app.main.MenuListAdapter$1(this));
+                    v5.setOnLongClickListener(new com.mycompany.app.main.MenuListAdapter$2(this));
+                    v0_1.setBackgroundResource(com.mycompany.app.main.MainUtil.b2(v9_1, com.mycompany.app.main.MainUtil.r0(0, 0)));
+                    v0_1.setAlpha(1065353216);
+                    v4.setText(com.mycompany.app.main.MainUtil.c2(v9_1));
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        v5.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_list_back);
+                        v4.setTextColor(-16777216);
+                    } else {
+                        v5.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_list_back_dark);
+                        v4.setTextColor(-328966);
+                    }
+                } else {
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        v5.setBackgroundColor(-1);
+                    } else {
+                        v5.setBackgroundColor(-14606047);
+                    }
+                    v0_1.setVisibility(8);
+                    v4.setVisibility(8);
+                }
+            } else {
+                v0_0.setVisibility(8);
+            }
+        }
+        return;
+    }
+
+    public final androidx.recyclerview.widget.RecyclerView$ViewHolder m(androidx.recyclerview.widget.RecyclerView p9, int p10)
+    {
+        com.mycompany.app.main.MenuListAdapter$ListHolder v0_3;
+        if (com.mycompany.app.pref.PrefMain.r != 1) {
+            v0_3 = com.mycompany.app.soulbrowser.R$layout.web_menu_item;
+        } else {
+            v0_3 = com.mycompany.app.soulbrowser.R$layout.web_menu_large_item;
+        }
+        com.mycompany.app.main.MenuListAdapter$4 v9_1 = com.mycompany.app.main.MainApp.o(p9.getContext()).inflate(v0_3, p9, 0);
+        com.mycompany.app.main.MenuListAdapter$ListHolder v0_2 = new com.mycompany.app.main.MenuListAdapter$ListHolder(v9_1);
+        android.widget.FrameLayout v2_2 = ((android.widget.FrameLayout) v9_1.findViewById(com.mycompany.app.soulbrowser.R$id.item_frame));
+        v0_2.t = v2_2;
+        v0_2.u = ((android.widget.ImageView) v9_1.findViewById(com.mycompany.app.soulbrowser.R$id.item_icon));
+        v0_2.v = ((android.widget.TextView) v9_1.findViewById(com.mycompany.app.soulbrowser.R$id.item_name));
+        if (v2_2 != null) {
+            if ((p10 & 2) != 2) {
+                if ((p10 & 4) == 4) {
+                    int v3_11;
+                    if ((p10 & 8) != 8) {
+                        v3_11 = ((int) com.mycompany.app.main.MainUtil.E(v9_1.getContext(), 1112539136));
+                    } else {
+                        v3_11 = (com.mycompany.app.main.MainApp.w1 * 2);
+                    }
+                    v9_1.setLayoutParams(new android.view.ViewGroup$LayoutParams(-1, (v3_11 + com.mycompany.app.main.MainApp.w1)));
+                    v2_2.setOutlineProvider(new com.mycompany.app.main.MenuListAdapter$4());
+                    v2_2.setClipToOutline(1);
+                }
+            } else {
+                v2_2.setOutlineProvider(new com.mycompany.app.main.MenuListAdapter$3());
+                v2_2.setClipToOutline(1);
+            }
+            if ((p10 & 8) == 8) {
+                com.mycompany.app.main.MenuListAdapter$4 v9_7 = v2_2.getLayoutParams();
+                if (v9_7 != null) {
+                    v9_7.height = (com.mycompany.app.main.MainApp.w1 * 2);
+                }
+            }
+        }
+        return v0_2;
+    }
+}

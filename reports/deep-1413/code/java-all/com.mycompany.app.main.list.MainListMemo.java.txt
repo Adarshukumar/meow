@@ -1,0 +1,172 @@
+package com.mycompany.app.main.list;
+public class MainListMemo extends com.mycompany.app.setting.CastActivity {
+    public static final synthetic int o1;
+    public boolean j1;
+    public com.mycompany.app.view.MyStatusRelative k1;
+    public com.mycompany.app.main.MainListView2 l1;
+    public com.mycompany.app.dialog.DialogEditMemo m1;
+    public com.mycompany.app.view.MyFadeFrame n1;
+
+    public MainListMemo()
+    {
+        return;
+    }
+
+    public static void s0(com.mycompany.app.main.list.MainListMemo p2, boolean p3)
+    {
+        if (p3 != 0) {
+            if (com.mycompany.app.pref.PrefRead.q) {
+                int v3_6 = p2.E0;
+                if (v3_6 != 0) {
+                    v3_6.post(new com.mycompany.app.main.list.MainListMemo$2(p2));
+                }
+            } else {
+                p2.getClass();
+            }
+        } else {
+            int v3_7 = p2.n1;
+            if ((v3_7 != 0) && (p2.k1 != null)) {
+                v3_7.d();
+                p2.k1.removeView(p2.n1);
+                p2.n1 = 0;
+                if (com.mycompany.app.pref.PrefRead.q) {
+                    com.mycompany.app.pref.PrefRead.q = 0;
+                    com.mycompany.app.pref.PrefSet.d(8, p2.N0, "mGuideMemo", 0);
+                }
+            }
+        }
+        return;
+    }
+
+    public final boolean dispatchTouchEvent(android.view.MotionEvent p4)
+    {
+        com.mycompany.app.view.MyScrollBar v0_0 = this.l1;
+        if (v0_0 != null) {
+            if ((!v0_0.t0) && (!v0_0.u0)) {
+                if (!p4) {
+                    v0_0.getClass();
+                } else {
+                    if (v0_0.D != null) {
+                        int v1_0 = p4.getActionMasked();
+                        if ((v1_0 == 1) || (v1_0 == 3)) {
+                            v0_0.D.d();
+                        }
+                    }
+                }
+                return super.dispatchTouchEvent(p4);
+            } else {
+                return 1;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final void onBackPressed()
+    {
+        boolean v0_0 = this.l1;
+        if ((!v0_0) || (!v0_0.j())) {
+            super.onBackPressed();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onConfigurationChanged(android.content.res.Configuration p3)
+    {
+        super.onConfigurationChanged(p3);
+        android.view.Window v0_0 = this.l1;
+        if (v0_0 != null) {
+            if (v0_0.v(p3)) {
+                com.mycompany.app.view.MyStatusRelative v3_2 = this.k1;
+                if (v3_2 != null) {
+                    int v1_1;
+                    android.view.Window v0_1 = this.getWindow();
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        v1_1 = -460552;
+                    } else {
+                        v1_1 = -16777216;
+                    }
+                    v3_2.b(v0_1, v1_1);
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onCreate(android.os.Bundle p4)
+    {
+        super.onCreate(p4);
+        this.j1 = 1;
+        com.mycompany.app.main.MainUtil.N6(this);
+        this.setContentView(com.mycompany.app.soulbrowser.R$layout.main_list_memo);
+        int v0_7 = ((com.mycompany.app.view.MyStatusRelative) this.findViewById(com.mycompany.app.soulbrowser.R$id.main_layout));
+        this.k1 = v0_7;
+        v0_7.setWindow(this.getWindow());
+        this.initMainScreenOn(this.k1);
+        int v0_2 = new com.mycompany.app.main.MainListView$ListViewConfig();
+        v0_2.a = 36;
+        v0_2.b = 1;
+        v0_2.e = this.k1;
+        v0_2.f = com.mycompany.app.soulbrowser.R$string.memo_title;
+        v0_2.g = com.mycompany.app.main.MainApp.V0;
+        v0_2.h = 1;
+        v0_2.i = 1;
+        v0_2.j = 1;
+        v0_2.k = 1;
+        com.mycompany.app.main.MainListView2 v4_3 = new com.mycompany.app.main.MainListView2(this, this.N0, v0_2, new com.mycompany.app.main.list.MainListMemo$1(this));
+        this.l1 = v4_3;
+        v4_3.G(0, 0);
+        return;
+    }
+
+    public final void onDestroy()
+    {
+        super.onDestroy();
+        com.mycompany.app.view.MyFadeFrame v0_0 = this.l1;
+        if (v0_0 != null) {
+            v0_0.k();
+            this.l1 = 0;
+        }
+        com.mycompany.app.view.MyFadeFrame v0_1 = this.n1;
+        if (v0_1 != null) {
+            v0_1.d();
+            this.n1 = 0;
+        }
+        this.k1 = 0;
+        return;
+    }
+
+    public final void onPause()
+    {
+        int v0_0 = this.isFinishing();
+        super.onPause();
+        com.mycompany.app.main.MainListView2 v1 = this.l1;
+        if (v1 != null) {
+            v1.l(v0_0);
+        }
+        if (v0_0 != 0) {
+            int v0_2 = this.m1;
+            if (v0_2 != 0) {
+                v0_2.dismiss();
+                this.m1 = 0;
+            }
+        }
+        return;
+    }
+
+    public final void onResume()
+    {
+        super.onResume();
+        int v0_1 = (this.j1 ^ 1);
+        this.j1 = 0;
+        com.mycompany.app.main.MainListView2 v1_1 = this.l1;
+        if (v1_1 != null) {
+            v1_1.m(v0_1, v0_1);
+        }
+        return;
+    }
+}

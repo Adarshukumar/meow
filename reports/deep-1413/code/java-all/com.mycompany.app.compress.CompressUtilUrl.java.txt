@@ -1,0 +1,223 @@
+package com.mycompany.app.compress;
+public class CompressUtilUrl extends com.mycompany.app.compress.Compress {
+    public java.util.List l;
+
+    public final void M()
+    {
+        int v0_0 = 0;
+        this.j = 0;
+        this.l = 0;
+        int v1_6 = com.mycompany.app.pref.PrefAlbum.h;
+        if (v1_6 != 0) {
+            if (v1_6 != 126) {
+                int v0_2 = com.mycompany.app.data.DataUrl.b(this.a).a;
+                if ((v0_2 != 0) && (!v0_2.isEmpty())) {
+                    int v1_4 = com.mycompany.app.pref.PrefAlbum.h;
+                    java.util.ArrayList v2_1 = new java.util.ArrayList();
+                    String v3_3 = new java.util.ArrayList(v0_2);
+                    int v0_3 = this.e;
+                    if (v0_3 != 1) {
+                        if (v0_3 != 2) {
+                            int v0_4 = v3_3.iterator();
+                            while (v0_4.hasNext()) {
+                                String v3_6 = ((String) v0_4.next());
+                                int v7_0 = com.mycompany.app.main.MainUtil.G3(v3_6, 1);
+                                if (!android.text.TextUtils.isEmpty(v7_0)) {
+                                    if (!v7_0.equals("jpg")) {
+                                        if (!v7_0.equals("png")) {
+                                            if (!v7_0.equals("gif")) {
+                                                if (!v7_0.equals("webp")) {
+                                                    if ((v1_4 & 32) == 32) {
+                                                        v2_1.add(v3_6);
+                                                    }
+                                                } else {
+                                                    if ((v1_4 & 16) == 16) {
+                                                        v2_1.add(v3_6);
+                                                    }
+                                                }
+                                            } else {
+                                                if ((v1_4 & 8) == 8) {
+                                                    v2_1.add(v3_6);
+                                                }
+                                            }
+                                        } else {
+                                            if ((v1_4 & 4) == 4) {
+                                                v2_1.add(v3_6);
+                                            }
+                                        }
+                                    } else {
+                                        if ((v1_4 & 2) == 2) {
+                                            v2_1.add(v3_6);
+                                        }
+                                    }
+                                } else {
+                                    if ((v1_4 & 64) == 64) {
+                                        v2_1.add(v3_6);
+                                    }
+                                }
+                            }
+                        } else {
+                            int v0_5 = v3_3.iterator();
+                            while (v0_5.hasNext()) {
+                                String v3_8 = v0_5.next();
+                                if ((v1_4 & 16) == 16) {
+                                    v2_1.add(((String) v3_8));
+                                }
+                            }
+                        }
+                    } else {
+                        int v0_7 = v3_3.iterator();
+                        while (v0_7.hasNext()) {
+                            String v3_0 = v0_7.next();
+                            if ((v1_4 & 2) == 2) {
+                                v2_1.add(((String) v3_0));
+                            }
+                        }
+                    }
+                    if (!v2_1.isEmpty()) {
+                        this.l = v2_1;
+                        this.j = v2_1.size();
+                    }
+                }
+            } else {
+                int v1_2 = com.mycompany.app.data.DataUrl.b(this.a).a;
+                this.l = v1_2;
+                if (v1_2 != 0) {
+                    v0_0 = v1_2.size();
+                }
+                this.j = v0_0;
+            }
+        }
+        return;
+    }
+
+    public final int R()
+    {
+        return this.j;
+    }
+
+    public final void S(int p2, String p3)
+    {
+        java.util.List v0_0 = this.l;
+        if ((v0_0 != null) && ((p2 >= 0) && (p2 < v0_0.size()))) {
+            this.l.set(p2, p3);
+        }
+        return;
+    }
+
+    public final void T(int p2, String p3, String p4)
+    {
+        java.util.List v0_0 = this.l;
+        if ((v0_0 != null) && ((p2 >= null) && (p2 < v0_0.size()))) {
+            this.l.set(p2, p4);
+            com.mycompany.app.data.DataUrl.b(this.a).c(p3, p4);
+        }
+        return;
+    }
+
+    public final void a()
+    {
+        super.a();
+        this.l = 0;
+        return;
+    }
+
+    public final int i()
+    {
+        return this.j;
+    }
+
+    public final int j(String p3)
+    {
+        if (!android.text.TextUtils.isEmpty(p3)) {
+            java.util.List v0_1 = this.l;
+            if ((v0_1 != null) && (!v0_1.isEmpty())) {
+                return this.l.indexOf(p3);
+            } else {
+                return -1;
+            }
+        } else {
+            return -1;
+        }
+    }
+
+    public final com.mycompany.app.main.MainItem$ChildItem k(int p1)
+    {
+        return 0;
+    }
+
+    public final java.util.List l()
+    {
+        return 0;
+    }
+
+    public final int m(String p3)
+    {
+        if (!android.text.TextUtils.isEmpty(p3)) {
+            java.util.List v0_1 = this.l;
+            if ((v0_1 != null) && (!v0_1.isEmpty())) {
+                return this.l.indexOf(p3);
+            } else {
+                return -1;
+            }
+        } else {
+            return -1;
+        }
+    }
+
+    public final String n(int p2)
+    {
+        String v2_1;
+        java.util.List v0_0 = this.l;
+        if ((v0_0 == null) || ((p2 < null) || (p2 >= v0_0.size()))) {
+            v2_1 = 0;
+        } else {
+            v2_1 = ((String) this.l.get(p2));
+        }
+        if (v2_1 == null) {
+            v2_1 = this.b;
+        }
+        return v2_1;
+    }
+
+    public final android.graphics.Bitmap p(int p6)
+    {
+        android.graphics.Bitmap v1 = 0;
+        if (this.a != null) {
+            android.graphics.BitmapFactory$Options v0_4 = this.l;
+            if ((v0_4 != null) && ((p6 >= null) && (p6 < v0_4.size()))) {
+                android.graphics.Bitmap v6_2 = ((String) this.l.get(p6));
+                if (!android.text.TextUtils.isEmpty(v6_2)) {
+                    android.graphics.BitmapFactory$Options v0_3 = new android.graphics.BitmapFactory$Options();
+                    v0_3.inSampleSize = 4;
+                    int v2_1 = this.a;
+                    if (v2_1 != 0) {
+                        try {
+                            int v2_2 = new com.nostra13.universalimageloader.core.download.BaseImageDownloader(v2_1).b(0, v6_2, this.c);
+                        } catch (int v2_4) {
+                            v2_4.printStackTrace();
+                            v2_2 = 0;
+                        } catch (int v2_3) {
+                            v2_3.printStackTrace();
+                        }
+                        if (v2_2 != 0) {
+                            android.graphics.Bitmap v6_5;
+                            if (!com.mycompany.app.compress.Compress.I(com.mycompany.app.main.MainUtil.Z3(v6_2, 0, 0))) {
+                                v6_5 = com.mycompany.app.main.BitmapUtil.f(v2_2, v0_3);
+                            } else {
+                                v6_5 = com.mycompany.app.main.MainUtil.o3(v2_2);
+                            }
+                            v1 = v6_5;
+                            com.nostra13.universalimageloader.utils.IoUtils.a(v2_2);
+                        }
+                    }
+                } else {
+                    return 0;
+                }
+            }
+            return v1;
+        } else {
+            return 0;
+        }
+    }
+}

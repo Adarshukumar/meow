@@ -1,0 +1,105 @@
+package com.mycompany.app.list.book;
+public class ListBookOver extends com.mycompany.app.list.ListTask {
+    public android.content.Context a;
+    public boolean b;
+    public com.mycompany.app.list.ListTask$ListTaskListener c;
+    public com.mycompany.app.list.book.ListBookOver$ListTask d;
+    public boolean e;
+    public String f;
+
+    public static void p(com.mycompany.app.list.book.ListBookOver p1, java.util.List p2, String p3, int p4, int p5, int p6)
+    {
+        if (p2 != null) {
+            com.mycompany.app.main.MainItem$GroupItem v1_1 = new com.mycompany.app.main.MainItem$GroupItem();
+            v1_1.d = p2.size();
+            int v0_0 = 0;
+            v1_1.a = 0;
+            v1_1.b = p3;
+            v1_1.c = p4;
+            v1_1.e = (p6 - p4);
+            v1_1.f = p5;
+            if (p5 == p4) {
+                v0_0 = 1;
+            }
+            v1_1.g = v0_0;
+            p2.add(v1_1);
+        }
+        return;
+    }
+
+    public static void q(com.mycompany.app.main.MainItem$ChildItem p2)
+    {
+        if (com.mycompany.app.pref.PrefList.S == 6) {
+            String v0_7 = p2.E;
+            p2.j = v0_7;
+            p2.k = v0_7;
+            if (!android.text.TextUtils.isEmpty(v0_7)) {
+                p2.k = p2.k.toLowerCase(java.util.Locale.US);
+            }
+        }
+        if ((com.mycompany.app.pref.PrefList.T == 0) && (!android.text.TextUtils.isEmpty(p2.h))) {
+            p2.l = p2.h.toLowerCase(java.util.Locale.US);
+        }
+        return;
+    }
+
+    public final void a()
+    {
+        int v0_0 = this.d;
+        if (v0_0 != 0) {
+            v0_0.c = 1;
+        }
+        this.d = 0;
+        return;
+    }
+
+    public final boolean d()
+    {
+        return 1;
+    }
+
+    public final void i(boolean p2, boolean p3, boolean p4)
+    {
+        this.a();
+        com.mycompany.app.list.book.ListBookOver$ListTask v2_1 = new com.mycompany.app.list.book.ListBookOver$ListTask(this, -1, 0);
+        this.d = v2_1;
+        v2_1.b(this.a);
+        return;
+    }
+
+    public final void j(String p4)
+    {
+        this.a();
+        this.e = 1;
+        this.f = p4;
+        com.mycompany.app.list.book.ListBookOver$ListTask v4_2 = new com.mycompany.app.list.book.ListBookOver$ListTask(this, -1, 0);
+        this.d = v4_2;
+        v4_2.b(this.a);
+        return;
+    }
+
+    public final void k(long p2, boolean p4)
+    {
+        this.a();
+        com.mycompany.app.list.book.ListBookOver$ListTask v4_1 = new com.mycompany.app.list.book.ListBookOver$ListTask(this, p2, 0);
+        this.d = v4_1;
+        v4_1.b(this.a);
+        return;
+    }
+
+    public final void l(String p3, boolean p4, boolean p5)
+    {
+        this.a();
+        com.mycompany.app.list.book.ListBookOver$ListTask v4_1 = new com.mycompany.app.list.book.ListBookOver$ListTask(this, -1, p3);
+        this.d = v4_1;
+        v4_1.b(this.a);
+        return;
+    }
+
+    public final void n()
+    {
+        this.e = 0;
+        this.f = 0;
+        return;
+    }
+}

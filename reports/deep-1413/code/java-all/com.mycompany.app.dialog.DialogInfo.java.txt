@@ -1,0 +1,208 @@
+package com.mycompany.app.dialog;
+public class DialogInfo extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int l0;
+    public com.mycompany.app.main.MainActivity S;
+    public android.content.Context T;
+    public final int U;
+    public com.mycompany.app.main.MainItem$ChildItem V;
+    public final boolean W;
+    public com.mycompany.app.view.MyDialogLinear X;
+    public android.widget.FrameLayout Y;
+    public com.mycompany.app.view.MyRoundImage Z;
+    public com.mycompany.app.view.MyRoundImage a0;
+    public android.widget.ImageView b0;
+    public com.mycompany.app.view.MyCoverView c0;
+    public com.mycompany.app.main.MainListLoader d0;
+    public com.bumptech.glide.load.model.GlideUrl e0;
+    public com.bumptech.glide.RequestManager f0;
+    public android.graphics.drawable.Drawable g0;
+    public boolean h0;
+    public final com.bumptech.glide.request.RequestListener i0;
+    public final com.bumptech.glide.request.RequestListener j0;
+    public final com.bumptech.glide.request.RequestListener k0;
+
+    public DialogInfo(com.mycompany.app.main.MainActivity p2, int p3, com.mycompany.app.main.MainItem$ChildItem p4)
+    {
+        super(p2);
+        super.i0 = new com.mycompany.app.dialog.DialogInfo$5(super);
+        super.j0 = new com.mycompany.app.dialog.DialogInfo$7(super);
+        super.k0 = new com.mycompany.app.dialog.DialogInfo$9(super);
+        super.S = p2;
+        super.T = super.getContext();
+        super.U = p3;
+        super.V = p4;
+        if ((p3 != 17) && ((p3 != 18) && ((p3 != 19) && ((p3 != 20) && ((p3 != 21) && ((p3 != 22) && ((p3 != 23) && ((p3 != 26) && ((p3 != 27) && ((p3 != 28) && ((p3 != 29) && ((p3 != 34) && (p3 != 35))))))))))))) {
+            if ((p3 == 24) && (android.webkit.URLUtil.isNetworkUrl(p4.g))) {
+                super.W = 1;
+            }
+        } else {
+            super.W = 1;
+        }
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_info, new com.mycompany.app.dialog.DialogInfo$1(super));
+        return;
+    }
+
+    public static void t(com.mycompany.app.dialog.DialogInfo p6)
+    {
+        int v0_0 = p6.g0;
+        if ((v0_0 != 0) && ((p6.a0 != null) && (p6.Y != null))) {
+            try {
+                int v0_4 = v0_0.getIntrinsicWidth();
+                float v1_0 = p6.g0.getIntrinsicHeight();
+            } catch (com.mycompany.app.view.MyRoundImage v6_2) {
+                v6_2.printStackTrace();
+            }
+            if (v0_4 > 0) {
+                if (v1_0 > 0) {
+                    android.widget.FrameLayout$LayoutParams v2_2 = ((android.widget.FrameLayout$LayoutParams) p6.a0.getLayoutParams());
+                    if (v2_2 != null) {
+                        int v3 = v2_2.height;
+                        if (v3 > 0) {
+                            int v4_2 = (p6.Y.getWidth() - (com.mycompany.app.main.MainApp.w1 * 2));
+                            if (v4_2 > 0) {
+                                int v0_3 = Math.round((((float) v3) * (((float) v0_4) / ((float) v1_0))));
+                                if (v0_3 <= v4_2) {
+                                    v4_2 = v0_3;
+                                } else {
+                                }
+                                v2_2.width = v4_2;
+                                p6.a0.setLayoutParams(v2_2);
+                            } else {
+                            }
+                        } else {
+                        }
+                    } else {
+                    }
+                } else {
+                }
+            }
+        }
+        return;
+    }
+
+    public static void u(com.mycompany.app.dialog.DialogInfo p4)
+    {
+        if (p4.Z != null) {
+            com.mycompany.app.dialog.DialogInfo$6 v0_6 = p4.V;
+            if (v0_6 != null) {
+                if (!android.text.TextUtils.isEmpty(v0_6.h)) {
+                    p4.Z.o(v0_6.t, v0_6.u);
+                    p4.Z.setVisibility(0);
+                    p4.Y.setVisibility(0);
+                    String v1_0 = 0;
+                    if (!com.mycompany.app.compress.Compress.I(com.mycompany.app.main.MainUtil.Z3(p4.V.h, 0, 0))) {
+                        p4.b0.setVisibility(4);
+                        com.mycompany.app.dialog.DialogInfo$6 v0_11 = p4.V.h;
+                        if (!p4.h0) {
+                            v1_0 = v0_11;
+                        }
+                        p4.e0 = com.mycompany.app.main.MainUtil.t1(p4.T, v0_11, v1_0);
+                        p4.k(new com.mycompany.app.dialog.DialogInfo$6(p4));
+                    } else {
+                        p4.w();
+                    }
+                } else {
+                    p4.Z.o(v0_6.t, v0_6.u);
+                    p4.Z.setVisibility(0);
+                    p4.Y.setVisibility(0);
+                }
+            }
+        }
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.T != null) {
+            if (this.f0 != null) {
+                this.f0 = 0;
+            }
+            com.mycompany.app.main.MainListLoader v0_7 = this.X;
+            if (v0_7 != null) {
+                v0_7.b();
+                this.X = 0;
+            }
+            com.mycompany.app.main.MainListLoader v0_1 = this.Z;
+            if (v0_1 != null) {
+                v0_1.l();
+                this.Z = 0;
+            }
+            com.mycompany.app.main.MainListLoader v0_2 = this.a0;
+            if (v0_2 != null) {
+                v0_2.l();
+                this.a0 = 0;
+            }
+            com.mycompany.app.main.MainListLoader v0_4 = this.c0;
+            if (v0_4 != null) {
+                v0_4.g();
+                this.c0 = 0;
+            }
+            com.mycompany.app.main.MainListLoader v0_5 = this.d0;
+            if (v0_5 != null) {
+                v0_5.e();
+                this.d0 = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.V = 0;
+            this.Y = 0;
+            this.b0 = 0;
+            this.e0 = 0;
+            this.g0 = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void v(android.graphics.Bitmap p5)
+    {
+        if (com.mycompany.app.main.MainUtil.I5(p5)) {
+            android.widget.FrameLayout$LayoutParams v0_1 = this.Z;
+            if (v0_1 != null) {
+                android.widget.FrameLayout$LayoutParams v0_3 = ((android.widget.FrameLayout$LayoutParams) v0_1.getLayoutParams());
+                if (v0_3 != null) {
+                    float v2_0 = this.U;
+                    if ((!this.W) && ((v2_0 != 31) || (this.V.a != 8))) {
+                        int v1_5 = Math.round(com.mycompany.app.main.MainUtil.E(this.T, 1124859904));
+                        v0_3.height = v1_5;
+                        v0_3.width = Math.round(((((float) p5.getWidth()) / ((float) p5.getHeight())) * ((float) v1_5)));
+                    } else {
+                        if (v2_0 != 34) {
+                            this.Z.setIconSmall(1);
+                        } else {
+                            this.Z.setScaleType(android.widget.ImageView$ScaleType.FIT_CENTER);
+                        }
+                        int v5_7 = com.mycompany.app.main.MainApp.a1;
+                        v0_3.height = v5_7;
+                        v0_3.width = v5_7;
+                    }
+                    return;
+                } else {
+                    return;
+                }
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void w()
+    {
+        String v1_2;
+        this.b0.setVisibility(4);
+        com.mycompany.app.dialog.DialogInfo$8 v0_5 = this.V.h;
+        if (!this.h0) {
+            v1_2 = v0_5;
+        } else {
+            v1_2 = 0;
+        }
+        this.e0 = com.mycompany.app.main.MainUtil.t1(this.T, v0_5, v1_2);
+        this.k(new com.mycompany.app.dialog.DialogInfo$8(this));
+        return;
+    }
+}

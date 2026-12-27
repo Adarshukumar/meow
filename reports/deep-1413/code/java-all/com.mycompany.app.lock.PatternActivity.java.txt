@@ -1,0 +1,336 @@
+package com.mycompany.app.lock;
+public class PatternActivity extends com.mycompany.app.main.MainActivity {
+    public static final synthetic int g1;
+    public android.content.Context N0;
+    public android.view.View O0;
+    public com.mycompany.app.lock.PatternActivity$SystemRunnable P0;
+    public com.mycompany.app.view.MyStatusRelative Q0;
+    public android.widget.ImageView R0;
+    public android.widget.TextView S0;
+    public com.mycompany.app.lock.PatternLock T0;
+    public com.mycompany.app.view.MyButtonText U0;
+    public com.mycompany.app.view.MyLineText V0;
+    public android.widget.TextView W0;
+    public int X0;
+    public int Y0;
+    public String Z0;
+    public boolean a1;
+    public boolean b1;
+    public boolean c1;
+    public String d1;
+    public boolean e1;
+    public com.mycompany.app.dialog.DialogLockReset f1;
+
+    public PatternActivity()
+    {
+        return;
+    }
+
+    public static void j0(com.mycompany.app.lock.PatternActivity p3)
+    {
+        p3.getClass();
+        androidx.core.app.ActivityCompat.n(p3);
+        android.content.Intent v0_1 = new android.content.Intent(p3.getApplicationContext(), com.mycompany.app.widget.WidgetSearchActivity);
+        v0_1.putExtra("EXTRA_LOCK", 1);
+        v0_1.putExtra("EXTRA_VOICE", p3.a1);
+        p3.startActivity(v0_1);
+        return;
+    }
+
+    public static void k0(com.mycompany.app.lock.PatternActivity p3)
+    {
+        if (p3.f1 == null) {
+            p3.m0();
+            com.mycompany.app.dialog.DialogLockReset v0_2 = new com.mycompany.app.dialog.DialogLockReset(p3, p3.X0, new com.mycompany.app.lock.PatternActivity$9(p3));
+            p3.f1 = v0_2;
+            v0_2.setOnDismissListener(new com.mycompany.app.lock.PatternActivity$10(p3));
+        }
+        return;
+    }
+
+    public final void l0(android.content.Intent p4)
+    {
+        if (p4) {
+            this.X0 = p4.getIntExtra("EXTRA_PASS", 0);
+            String v0_8 = p4.getIntExtra("EXTRA_TYPE", 0);
+            this.Y0 = v0_8;
+            if (v0_8 != null) {
+                this.Z0 = 0;
+            } else {
+                this.Z0 = p4.getStringExtra("EXTRA_PATH");
+            }
+            if (this.Y0 != 4) {
+                this.a1 = 0;
+            } else {
+                this.a1 = p4.getBooleanExtra("EXTRA_VOICE", 0);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void m0()
+    {
+        int v0_0 = this.f1;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.f1 = 0;
+        }
+        return;
+    }
+
+    public final void n0()
+    {
+        com.mycompany.app.view.MyButtonText v0_0 = this.T0;
+        if (v0_0 != null) {
+            this.b1 = 0;
+            this.c1 = 0;
+            this.d1 = 0;
+            v0_0.k();
+            com.mycompany.app.view.MyButtonText v0_26 = this.Y0;
+            if (v0_26 != 1) {
+                if (v0_26 != 2) {
+                    if (v0_26 != 3) {
+                        this.U0.setVisibility(0);
+                        this.V0.setVisibility(8);
+                        this.W0.setVisibility(8);
+                        this.S0.setText(0);
+                        if (!com.mycompany.app.pref.PrefSecret.r) {
+                            this.U0.setText(com.mycompany.app.soulbrowser.R$string.secret_reset);
+                        } else {
+                            this.U0.setText(com.mycompany.app.soulbrowser.R$string.normal_start);
+                        }
+                        this.U0.setOnClickListener(new com.mycompany.app.lock.PatternActivity$8(this));
+                    } else {
+                        this.U0.setVisibility(0);
+                        this.V0.setVisibility(8);
+                        this.W0.setVisibility(8);
+                        this.S0.setText(0);
+                        this.U0.setText(com.mycompany.app.soulbrowser.R$string.cancel);
+                        this.U0.setOnClickListener(new com.mycompany.app.lock.PatternActivity$7(this));
+                    }
+                } else {
+                    this.U0.setVisibility(0);
+                    this.V0.setVisibility(8);
+                    this.W0.setVisibility(8);
+                    this.S0.setText(0);
+                    this.U0.setText(com.mycompany.app.soulbrowser.R$string.secret_reset);
+                    this.U0.setOnClickListener(new com.mycompany.app.lock.PatternActivity$6(this));
+                }
+            } else {
+                this.U0.setVisibility(8);
+                this.V0.setVisibility(0);
+                this.W0.setVisibility(0);
+                this.o0(0);
+                this.V0.setOnClickListener(new com.mycompany.app.lock.PatternActivity$4(this));
+                this.W0.setOnClickListener(new com.mycompany.app.lock.PatternActivity$5(this));
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void o0(boolean p9)
+    {
+        if (this.S0 != null) {
+            int v1 = -14784824;
+            int v4 = -2434342;
+            if (!android.text.TextUtils.isEmpty(this.d1)) {
+                int v7_1;
+                this.V0.setEnabled(1);
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    v7_1 = -14784824;
+                } else {
+                    v7_1 = -328966;
+                }
+                this.V0.setTextColor(v7_1);
+            } else {
+                int v7_3;
+                this.b1 = 0;
+                this.V0.setEnabled(0);
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    v7_3 = -2434342;
+                } else {
+                    v7_3 = -8355712;
+                }
+                this.V0.setTextColor(v7_3);
+            }
+            this.e1 = p9;
+            if (p9 == null) {
+                if (!this.b1) {
+                    this.S0.setText(com.mycompany.app.soulbrowser.R$string.input);
+                    this.W0.setText(com.mycompany.app.soulbrowser.R$string.continue_input);
+                } else {
+                    if (!this.c1) {
+                        this.S0.setText(com.mycompany.app.soulbrowser.R$string.reinput);
+                        this.W0.setText(com.mycompany.app.soulbrowser.R$string.continue_input);
+                    } else {
+                        this.S0.setText(0);
+                        this.W0.setText(com.mycompany.app.soulbrowser.R$string.apply);
+                    }
+                }
+                if (!this.c1) {
+                    this.W0.setEnabled(0);
+                    if (com.mycompany.app.main.MainApp.B1) {
+                        v4 = -8355712;
+                    }
+                    this.W0.setTextColor(v4);
+                } else {
+                    this.W0.setEnabled(1);
+                    if (com.mycompany.app.main.MainApp.B1) {
+                        v1 = -328966;
+                    }
+                    this.W0.setTextColor(v1);
+                }
+                return;
+            } else {
+                this.S0.setText(com.mycompany.app.soulbrowser.R$string.wrong_input);
+                this.W0.setEnabled(0);
+                if (com.mycompany.app.main.MainApp.B1) {
+                    v4 = -8355712;
+                }
+                this.W0.setTextColor(v4);
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void onBackPressed()
+    {
+        if (this.Y0 != 0) {
+            super.onBackPressed();
+        } else {
+            this.moveTaskToBack(1);
+        }
+        return;
+    }
+
+    public final void onCreate(android.os.Bundle p3)
+    {
+        super.onCreate(p3);
+        com.mycompany.app.main.MainUtil.U6(this);
+        this.N0 = this.getApplicationContext();
+        this.l0(this.getIntent());
+        this.L0 = new com.mycompany.app.lock.PatternActivity$11();
+        if ((this.Y0 == 3) && (this.getWindow() != null)) {
+            this.g0();
+            if (android.os.Build$VERSION.SDK_INT < 30) {
+                java.util.ArrayList v3_11 = this.X();
+                this.O0 = v3_11;
+                if (v3_11 != null) {
+                    this.P0 = new com.mycompany.app.lock.PatternActivity$SystemRunnable(this);
+                    v3_11.setOnSystemUiVisibilityChangeListener(new com.mycompany.app.lock.PatternActivity$1(this));
+                }
+            }
+        }
+        int v1_2;
+        this.setContentView(com.mycompany.app.soulbrowser.R$layout.lock_pattern_layout);
+        this.Q0 = ((com.mycompany.app.view.MyStatusRelative) this.findViewById(com.mycompany.app.soulbrowser.R$id.main_layout));
+        this.R0 = ((android.widget.ImageView) this.findViewById(com.mycompany.app.soulbrowser.R$id.image_view));
+        this.S0 = ((android.widget.TextView) this.findViewById(com.mycompany.app.soulbrowser.R$id.text_view));
+        this.T0 = ((com.mycompany.app.lock.PatternLock) this.findViewById(com.mycompany.app.soulbrowser.R$id.edit_view));
+        this.U0 = ((com.mycompany.app.view.MyButtonText) this.findViewById(com.mycompany.app.soulbrowser.R$id.normal_view));
+        this.V0 = ((com.mycompany.app.view.MyLineText) this.findViewById(com.mycompany.app.soulbrowser.R$id.retry_view));
+        this.W0 = ((android.widget.TextView) this.findViewById(com.mycompany.app.soulbrowser.R$id.apply_view));
+        java.util.ArrayList v3_36 = this.Q0;
+        com.mycompany.app.lock.PatternActivity$2 v0_12 = this.getWindow();
+        if (!com.mycompany.app.main.MainApp.B1) {
+            v1_2 = -460552;
+        } else {
+            v1_2 = -14606047;
+        }
+        v3_36.b(v0_12, v1_2);
+        this.initMainScreenOn(this.Q0);
+        if (!com.mycompany.app.main.MainApp.B1) {
+            this.R0.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.outline_lock_black_84);
+            this.S0.setTextColor(-16777216);
+            this.U0.setTextColor(-16777216);
+            this.U0.t(-2039584, -3092272);
+            this.V0.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal_gray);
+            this.W0.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal_gray);
+        } else {
+            this.R0.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.outline_lock_dark_84);
+            this.S0.setTextColor(-328966);
+            this.U0.setTextColor(-328966);
+            this.U0.t(-15198184, -12632257);
+            this.V0.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal_dark);
+            this.W0.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal_dark);
+        }
+        this.T0.y.add(new com.mycompany.app.lock.PatternActivity$2(this));
+        this.n0();
+        return;
+    }
+
+    public final void onDestroy()
+    {
+        super.onDestroy();
+        com.mycompany.app.view.MyLineText v0_0 = this.O0;
+        if (v0_0 != null) {
+            com.mycompany.app.lock.PatternActivity$SystemRunnable v2 = this.P0;
+            if (v2 != null) {
+                v0_0.removeCallbacks(v2);
+            }
+            this.O0 = 0;
+        }
+        this.P0 = 0;
+        com.mycompany.app.view.MyLineText v0_2 = this.U0;
+        if (v0_2 != null) {
+            v0_2.s();
+            this.U0 = 0;
+        }
+        com.mycompany.app.view.MyLineText v0_1 = this.V0;
+        if (v0_1 != null) {
+            v0_1.q();
+            this.V0 = 0;
+        }
+        this.Q0 = 0;
+        this.R0 = 0;
+        this.S0 = 0;
+        this.T0 = 0;
+        this.W0 = 0;
+        this.d1 = 0;
+        this.Z0 = 0;
+        return;
+    }
+
+    public final void onNewIntent(android.content.Intent p1)
+    {
+        super.onNewIntent(p1);
+        this.l0(p1);
+        this.n0();
+        return;
+    }
+
+    public final void onPause()
+    {
+        super.onPause();
+        this.m0();
+        this.finish();
+        return;
+    }
+
+    public final void onResume()
+    {
+        super.onResume();
+        android.os.Handler v0 = this.E0;
+        if (v0 != null) {
+            v0.post(new com.mycompany.app.lock.PatternActivity$3(this));
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onWindowFocusChanged(boolean p2)
+    {
+        super.onWindowFocusChanged(p2);
+        if ((this.Y0 == 3) && (android.os.Build$VERSION.SDK_INT < 30)) {
+            this.g0();
+        }
+        return;
+    }
+}

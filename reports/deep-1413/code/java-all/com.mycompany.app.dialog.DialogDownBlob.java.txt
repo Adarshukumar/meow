@@ -1,0 +1,186 @@
+package com.mycompany.app.dialog;
+public class DialogDownBlob extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int p0;
+    public android.content.Context S;
+    public com.mycompany.app.dialog.DialogDownBlob$DialogBlobListener T;
+    public com.mycompany.app.view.MyDialogLinear U;
+    public com.mycompany.app.view.MyRoundImage V;
+    public android.widget.TextView W;
+    public com.mycompany.app.view.MyLineFrame X;
+    public android.widget.TextView Y;
+    public com.mycompany.app.view.MyProgressBar Z;
+    public com.mycompany.app.view.MyLineText a0;
+    public android.webkit.WebView b0;
+    public com.mycompany.app.main.MainDownSvc$DownItem c0;
+    public String d0;
+    public String e0;
+    public long f0;
+    public java.io.OutputStream g0;
+    public com.mycompany.app.dialog.DialogDownBlob$BlobItem[] h0;
+    public int i0;
+    public int j0;
+    public long k0;
+    public int l0;
+    public int m0;
+    public boolean n0;
+    public boolean o0;
+
+    public DialogDownBlob(com.mycompany.app.main.MainActivity p1, android.webkit.WebView p2, com.mycompany.app.main.MainDownSvc$DownItem p3, com.mycompany.app.dialog.DialogDownBlob$DialogBlobListener p4)
+    {
+        super(p1);
+        super.S = super.getContext();
+        super.T = p4;
+        super.b0 = p2;
+        super.c0 = p3;
+        super.d0 = p3.l;
+        super.e0 = p3.n.f;
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_delete_book, new com.mycompany.app.dialog.DialogDownBlob$1(super));
+        return;
+    }
+
+    public static void t(com.mycompany.app.dialog.DialogDownBlob p5)
+    {
+        if (p5.Y != null) {
+            String v1_1 = p5.l0;
+            if (p5.m0 > v1_1) {
+                p5.m0 = v1_1;
+            }
+            com.mycompany.app.view.MyProgressBar v0_1 = ((long) (p5.m0 * p5.j0));
+            StringBuilder v2_0 = p5.k0;
+            if (v0_1 > v2_0) {
+                v0_1 = v2_0;
+            }
+            StringBuilder v2_2 = new StringBuilder();
+            com.mycompany.app.main.MainDownSvc.j(v2_2, v0_1);
+            v2_2.append(" / ");
+            com.mycompany.app.main.MainDownSvc.j(v2_2, p5.k0);
+            p5.Y.setText(v2_2.toString());
+            p5.Z.setProgress(((float) p5.m0));
+        }
+        return;
+    }
+
+    public final void cancel()
+    {
+        this.u();
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.S != null) {
+            com.mycompany.app.view.MyLineText v0_7 = this.g0;
+            if (v0_7 != null) {
+                try {
+                    v0_7.close();
+                } catch (com.mycompany.app.view.MyLineText v0_8) {
+                    v0_8.printStackTrace();
+                }
+                this.g0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_1 = this.U;
+            if (v0_1 != null) {
+                v0_1.b();
+                this.U = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_2 = this.V;
+            if (v0_2 != null) {
+                v0_2.l();
+                this.V = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_3 = this.X;
+            if (v0_3 != null) {
+                v0_3.a();
+                this.X = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_5 = this.Z;
+            if (v0_5 != null) {
+                v0_5.d();
+                this.Z = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_6 = this.a0;
+            if (v0_6 != null) {
+                v0_6.q();
+                this.a0 = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.W = 0;
+            this.Y = 0;
+            this.b0 = 0;
+            this.c0 = 0;
+            this.d0 = 0;
+            this.e0 = 0;
+            this.h0 = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void u()
+    {
+        if (!this.o0) {
+            this.o0 = 1;
+            com.mycompany.app.main.MainUtil.G(this.b0, "var sbblb=document.getElementById(\'sb_down_blob\');if(sbblb){document.body.removeChild(sbblb);}if(xhr){xhr.abort();xhr=null;}", 1);
+        }
+        com.mycompany.app.view.MyLineText v0_5 = this.U;
+        if ((v0_5 != null) && (this.n0)) {
+            int v1_3;
+            v0_5.e(0, 0, 1, 0);
+            this.a0.setEnabled(0);
+            this.a0.setText(com.mycompany.app.soulbrowser.R$string.canceling);
+            if (!com.mycompany.app.main.MainApp.B1) {
+                v1_3 = -2434342;
+            } else {
+                v1_3 = -8355712;
+            }
+            this.a0.setTextColor(v1_3);
+            return;
+        } else {
+            this.dismiss();
+            return;
+        }
+    }
+
+    public final void v(int p5, int p6, int p7, String p8)
+    {
+        if (this.U != null) {
+            this.i0 = (this.i0 + 1);
+            if (this.h0 == null) {
+                com.mycompany.app.dialog.DialogDownBlob$4 v0_7 = 2097152;
+                if (2097152 > p6) {
+                    v0_7 = p6;
+                }
+                int v1 = (p6 / v0_7);
+                if ((p6 % v0_7) != 0) {
+                    v1++;
+                }
+                this.j0 = v0_7;
+                this.k0 = ((long) p6);
+                this.l0 = v1;
+                android.os.Handler v6_1 = new com.mycompany.app.dialog.DialogDownBlob$BlobItem[v1];
+                this.h0 = v6_1;
+                android.os.Handler v6_2 = 0;
+                while (v6_2 < v1) {
+                    this.h0[v6_2] = new com.mycompany.app.dialog.DialogDownBlob$BlobItem();
+                    v6_2++;
+                }
+                this.m.post(new com.mycompany.app.dialog.DialogDownBlob$4(this));
+            }
+            android.os.Handler v6_5 = this.h0[p7];
+            v6_5.a = p8;
+            v6_5.b = p5;
+            if (!this.n0) {
+                this.k(new com.mycompany.app.dialog.DialogDownBlob$5(this));
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+}

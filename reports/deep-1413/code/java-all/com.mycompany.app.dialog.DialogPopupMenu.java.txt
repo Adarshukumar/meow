@@ -1,0 +1,145 @@
+package com.mycompany.app.dialog;
+public class DialogPopupMenu extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int m0;
+    public com.mycompany.app.main.MainActivity S;
+    public android.content.Context T;
+    public com.mycompany.app.dialog.DialogPopupMenu$PopupMenuListener U;
+    public final boolean V;
+    public com.mycompany.app.view.MyAdFrame W;
+    public com.mycompany.app.view.MyAdNative X;
+    public boolean Y;
+    public com.mycompany.app.view.MyDialogLinear Z;
+    public com.mycompany.app.view.MyLineFrame a0;
+    public com.mycompany.app.view.MyRoundImage b0;
+    public android.widget.TextView c0;
+    public com.mycompany.app.view.MyRecyclerView d0;
+    public com.mycompany.app.main.MainSelectAdapter e0;
+    public String f0;
+    public String g0;
+    public String h0;
+    public boolean i0;
+    public final boolean j0;
+    public com.mycompany.app.main.MainListLoader k0;
+    public final boolean l0;
+
+    public DialogPopupMenu(com.mycompany.app.main.MainActivity p2, int p3, String p4, String p5, boolean p6, boolean p7, boolean p8, com.mycompany.app.dialog.DialogPopupMenu$PopupMenuListener p9)
+    {
+        super(p2, p3);
+        super.x = 0;
+        if (p3 != null) {
+            super.y = 1;
+        }
+        super.S = p2;
+        super.T = super.getContext();
+        super.f0 = p4;
+        super.g0 = p5;
+        super.j0 = p7;
+        super.U = p9;
+        super.V = p8;
+        super.l0 = p6;
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_popup_menu, new com.mycompany.app.dialog.DialogPopupMenu$1(super));
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        com.mycompany.app.main.MainSelectAdapter v0_4 = this.T;
+        if (v0_4 != null) {
+            com.mycompany.app.view.MyAdFrame v1 = this.W;
+            if (v1 != null) {
+                v1.j = 0;
+                this.W = 0;
+            }
+            this.X = 0;
+            com.mycompany.app.main.MainApp.g(v0_4);
+            com.mycompany.app.main.MainSelectAdapter v0_1 = this.k0;
+            if (v0_1 != null) {
+                v0_1.e();
+                this.k0 = 0;
+            }
+            com.mycompany.app.main.MainSelectAdapter v0_2 = this.Z;
+            if (v0_2 != null) {
+                v0_2.b();
+                this.Z = 0;
+            }
+            com.mycompany.app.main.MainSelectAdapter v0_3 = this.a0;
+            if (v0_3 != null) {
+                v0_3.a();
+                this.a0 = 0;
+            }
+            com.mycompany.app.main.MainSelectAdapter v0_5 = this.b0;
+            if (v0_5 != null) {
+                v0_5.l();
+                this.b0 = 0;
+            }
+            com.mycompany.app.main.MainSelectAdapter v0_6 = this.d0;
+            if (v0_6 != null) {
+                v0_6.m0();
+                this.d0 = 0;
+            }
+            com.mycompany.app.main.MainSelectAdapter v0_7 = this.e0;
+            if (v0_7 != null) {
+                v0_7.t();
+                this.e0 = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.U = 0;
+            this.c0 = 0;
+            this.f0 = 0;
+            this.g0 = 0;
+            this.h0 = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void t(boolean p2)
+    {
+        if (this.W != null) {
+            if (p2 != null) {
+                p2 = this.j();
+            }
+            if (p2 != null) {
+                com.mycompany.app.view.MyAdFrame v2_3 = this.X;
+                if (v2_3 != null) {
+                    v2_3.setVisibility(8);
+                }
+                this.W.setVisibility(8);
+            } else {
+                com.mycompany.app.view.MyAdFrame v2_5 = this.X;
+                if ((v2_5 != null) && (v2_5.l())) {
+                    com.mycompany.app.view.MyAdFrame v2_1 = this.X;
+                    if (v2_1 != null) {
+                        v2_1.setVisibility(0);
+                    }
+                    this.W.setVisibility(0);
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void u()
+    {
+        if (this.W != null) {
+            boolean v0_4 = this.X;
+            if (v0_4) {
+                if (v0_4.l()) {
+                    this.W.a(this.X);
+                    this.X.setDarkMode(1);
+                    this.t(this.i());
+                } else {
+                    this.t(this.i());
+                    return;
+                }
+            }
+        }
+        return;
+    }
+}

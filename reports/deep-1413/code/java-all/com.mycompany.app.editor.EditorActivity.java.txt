@@ -1,0 +1,656 @@
+package com.mycompany.app.editor;
+public class EditorActivity extends com.mycompany.app.main.MainActivity {
+    public static final synthetic int R1;
+    public com.mycompany.app.dialog.DialogEditorErase A1;
+    public com.mycompany.app.dialog.DialogEditorText B1;
+    public com.mycompany.app.dialog.DialogEditorEmoji C1;
+    public com.mycompany.app.dialog.DialogSaveConfirm D1;
+    public com.mycompany.app.dialog.DialogDownEdit E1;
+    public boolean F1;
+    public com.bumptech.glide.RequestManager G1;
+    public String H1;
+    public android.net.Uri I1;
+    public String J1;
+    public boolean K1;
+    public final com.mycompany.app.view.MyGlideTarget L1;
+    public String M1;
+    public android.content.Context N0;
+    public android.net.Uri N1;
+    public String O0;
+    public String O1;
+    public String P0;
+    public boolean P1;
+    public String Q0;
+    public final com.mycompany.app.view.MyGlideTarget Q1;
+    public android.view.View R0;
+    public com.mycompany.app.editor.EditorActivity$SystemRunnable S0;
+    public android.widget.RelativeLayout T0;
+    public com.mycompany.app.view.MyButtonRelative U0;
+    public com.mycompany.app.view.MyButtonRelative V0;
+    public android.widget.FrameLayout W0;
+    public com.mycompany.app.editor.core.PhotoEditorView X0;
+    public com.mycompany.app.view.MyButtonCheck Y0;
+    public android.widget.LinearLayout Z0;
+    public com.mycompany.app.view.MyButtonImage a1;
+    public com.mycompany.app.view.MyButtonImage b1;
+    public com.mycompany.app.view.MyButtonImage c1;
+    public com.mycompany.app.view.MyButtonImage d1;
+    public com.mycompany.app.view.MyButtonCheck e1;
+    public android.widget.LinearLayout f1;
+    public com.mycompany.app.view.MyButtonImage g1;
+    public com.mycompany.app.view.MyButtonImage h1;
+    public com.mycompany.app.view.MyButtonImage i1;
+    public com.mycompany.app.view.MyFadeFrame j1;
+    public com.mycompany.app.view.MyButtonCheck k1;
+    public android.widget.LinearLayout l1;
+    public com.mycompany.app.view.MyButtonCheck m1;
+    public com.mycompany.app.view.MyButtonCheck n1;
+    public com.mycompany.app.view.MyButtonImage o1;
+    public com.mycompany.app.view.MyButtonImage p1;
+    public com.mycompany.app.view.MyButtonImage q1;
+    public com.mycompany.app.view.MyButtonImage r1;
+    public com.mycompany.app.view.MyRecyclerView s1;
+    public com.mycompany.app.view.MyCoverView t1;
+    public com.mycompany.app.editor.core.PhotoEditor u1;
+    public com.mycompany.app.editor.EditorEffectAdapter v1;
+    public android.net.Uri w1;
+    public boolean x1;
+    public com.mycompany.app.view.MyDialogBottom y1;
+    public com.mycompany.app.dialog.DialogEditorPen z1;
+
+    public EditorActivity()
+    {
+        this.L1 = new com.mycompany.app.editor.EditorActivity$24(this);
+        this.Q1 = new com.mycompany.app.editor.EditorActivity$26(this);
+        return;
+    }
+
+    public static void j0(com.mycompany.app.editor.EditorActivity p2, android.view.View p3, String p4, int p5)
+    {
+        if (!p2.o0()) {
+            com.mycompany.app.dialog.DialogEditorText v0_2 = p2.B1;
+            if (v0_2 != null) {
+                v0_2.dismiss();
+                p2.B1 = 0;
+            }
+            com.mycompany.app.dialog.DialogEditorText v0_1 = new com.mycompany.app.dialog.DialogEditorText(p2, p4, p5, new com.mycompany.app.editor.EditorActivity$34(p2, p3));
+            p2.B1 = v0_1;
+            v0_1.setOnDismissListener(new com.mycompany.app.editor.EditorActivity$35(p2));
+        }
+        return;
+    }
+
+    public static void k0(com.mycompany.app.editor.EditorActivity p2, boolean p3, boolean p4)
+    {
+        if (p2.u1 != null) {
+            p2.q0(0);
+            p2.u1.f(new com.mycompany.app.editor.EditorActivity$27(p2, p3, p4));
+        }
+        return;
+    }
+
+    public final void a0(int p3, int p4, android.content.Intent p5)
+    {
+        int v0_0 = this.E1;
+        if ((v0_0 == 0) || (!v0_0.u(p3, p4, p5))) {
+            if ((p3 == 9) && (this.u1 != null)) {
+                int v3_1 = this.w1;
+                this.w1 = 0;
+                if (p4 == -1) {
+                    String v4_1;
+                    if (p5 != 0) {
+                        v4_1 = p5.getData();
+                    } else {
+                        v4_1 = 0;
+                    }
+                    if (v4_1 != null) {
+                        v3_1 = v4_1;
+                    }
+                    if (v3_1 != 0) {
+                        String v4_3;
+                        com.mycompany.app.main.MainUtil.R6(this.N0, v3_1);
+                        if (p5 != 0) {
+                            v4_3 = p5.getType();
+                        } else {
+                            v4_3 = 0;
+                        }
+                        this.p0(0, v3_1, v4_3, 0);
+                    } else {
+                        com.mycompany.app.main.MainUtil.x7(this, com.mycompany.app.soulbrowser.R$string.invalid_path);
+                        return;
+                    }
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void finish()
+    {
+        if (!this.x1) {
+            super.finish();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void l0()
+    {
+        int v0_0 = this.E1;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.E1 = 0;
+            this.F1 = 0;
+            com.mycompany.app.main.MainUtil.c7(this, 0);
+        }
+        return;
+    }
+
+    public final void m0()
+    {
+        int v0_0 = this.y1;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.y1 = 0;
+            this.F1 = 0;
+            com.mycompany.app.main.MainUtil.c7(this, 0);
+        }
+        return;
+    }
+
+    public final void n0()
+    {
+        int v0_0 = this.D1;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.D1 = 0;
+            this.F1 = 0;
+            com.mycompany.app.main.MainUtil.c7(this, 0);
+        }
+        return;
+    }
+
+    public final boolean o0()
+    {
+        if (this.y1 == null) {
+            if (this.z1 == null) {
+                if (this.A1 == null) {
+                    if (this.B1 == null) {
+                        if (this.C1 == null) {
+                            if (this.D1 == null) {
+                                if (this.E1 == null) {
+                                    return 0;
+                                } else {
+                                    return 1;
+                                }
+                            } else {
+                                return 1;
+                            }
+                        } else {
+                            return 1;
+                        }
+                    } else {
+                        return 1;
+                    }
+                } else {
+                    return 1;
+                }
+            } else {
+                return 1;
+            }
+        } else {
+            return 1;
+        }
+    }
+
+    public final void onBackPressed()
+    {
+        if (!this.x1) {
+            com.mycompany.app.dialog.DialogSaveConfirm v0_5 = this.W0;
+            if ((v0_5 == null) || (v0_5.getVisibility() != 0)) {
+                super.onBackPressed();
+                return;
+            } else {
+                if (!this.o0()) {
+                    this.n0();
+                    this.F1 = 1;
+                    com.mycompany.app.main.MainUtil.c7(this, 1);
+                    com.mycompany.app.dialog.DialogSaveConfirm v0_4 = new com.mycompany.app.dialog.DialogSaveConfirm(this, new com.mycompany.app.editor.EditorActivity$38(this));
+                    this.D1 = v0_4;
+                    v0_4.setOnDismissListener(new com.mycompany.app.editor.EditorActivity$39(this));
+                }
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void onConfigurationChanged(android.content.res.Configuration p2)
+    {
+        super.onConfigurationChanged(p2);
+        com.mycompany.app.dialog.DialogDownEdit v2_1 = this.E1;
+        if (v2_1 != null) {
+            v2_1.v(this.Z());
+        }
+        return;
+    }
+
+    public final void onCreate(android.os.Bundle p6)
+    {
+        super.onCreate(p6);
+        this.N0 = this.getApplicationContext();
+        android.view.View v6_122 = this.getIntent().getData();
+        if (v6_122 == null) {
+            this.O0 = this.getIntent().getStringExtra("EXTRA_PATH");
+            this.P0 = this.getIntent().getStringExtra("EXTRA_TYPE");
+            this.Q0 = this.getIntent().getStringExtra("EXTRA_REFERER");
+        } else {
+            this.O0 = v6_122.toString();
+            this.P0 = this.getIntent().getType();
+        }
+        android.view.View v6_113 = com.mycompany.app.pref.PrefRead.H;
+        if ((v6_113 < 1) || (v6_113 > 40)) {
+            com.mycompany.app.pref.PrefRead.H = 10;
+        }
+        android.view.View v6_114 = com.mycompany.app.pref.PrefRead.I;
+        if ((v6_114 < null) || (v6_114 > 90)) {
+            com.mycompany.app.pref.PrefRead.I = 0;
+        }
+        android.view.View v6_115 = com.mycompany.app.pref.PrefRead.L;
+        if ((v6_115 < 1) || (v6_115 > 40)) {
+            com.mycompany.app.pref.PrefRead.L = 10;
+        }
+        this.L0 = new com.mycompany.app.editor.EditorActivity$43();
+        android.view.View v6_119 = this.getWindow();
+        if (v6_119 != null) {
+            if (v6_119.getNavigationBarColor() != -16777216) {
+                v6_119.setNavigationBarColor(-16777216);
+            }
+            this.g0();
+            if (android.os.Build$VERSION.SDK_INT < 30) {
+                android.view.View v6_121 = this.X();
+                this.R0 = v6_121;
+                if (v6_121 != null) {
+                    this.S0 = new com.mycompany.app.editor.EditorActivity$SystemRunnable(this);
+                    v6_121.setOnSystemUiVisibilityChangeListener(new com.mycompany.app.editor.EditorActivity$1(this));
+                }
+            }
+        }
+        this.d0(9, 0);
+        this.d0(20, 0);
+        this.setContentView(com.mycompany.app.soulbrowser.R$layout.editor_layout);
+        this.T0 = ((android.widget.RelativeLayout) this.findViewById(com.mycompany.app.soulbrowser.R$id.add_frame));
+        this.U0 = ((com.mycompany.app.view.MyButtonRelative) this.findViewById(com.mycompany.app.soulbrowser.R$id.add_image));
+        this.V0 = ((com.mycompany.app.view.MyButtonRelative) this.findViewById(com.mycompany.app.soulbrowser.R$id.add_camera));
+        this.W0 = ((android.widget.FrameLayout) this.findViewById(com.mycompany.app.soulbrowser.R$id.edit_frame));
+        this.X0 = ((com.mycompany.app.editor.core.PhotoEditorView) this.findViewById(com.mycompany.app.soulbrowser.R$id.edit_view));
+        this.Y0 = ((com.mycompany.app.view.MyButtonCheck) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_door_1));
+        this.Z0 = ((android.widget.LinearLayout) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_view_1));
+        this.a1 = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_image));
+        this.b1 = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_camera));
+        this.c1 = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_save));
+        this.d1 = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_share));
+        this.e1 = ((com.mycompany.app.view.MyButtonCheck) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_door_2));
+        this.f1 = ((android.widget.LinearLayout) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_view_2));
+        this.g1 = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_undo));
+        this.h1 = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_redo));
+        this.i1 = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_reset));
+        this.j1 = ((com.mycompany.app.view.MyFadeFrame) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_frame));
+        this.k1 = ((com.mycompany.app.view.MyButtonCheck) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_door_3));
+        this.l1 = ((android.widget.LinearLayout) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_view_3));
+        this.m1 = ((com.mycompany.app.view.MyButtonCheck) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_pen));
+        this.n1 = ((com.mycompany.app.view.MyButtonCheck) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_erase));
+        this.o1 = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_text));
+        this.p1 = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_emoji));
+        this.q1 = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_effect));
+        this.r1 = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.effect_door));
+        this.s1 = ((com.mycompany.app.view.MyRecyclerView) this.findViewById(com.mycompany.app.soulbrowser.R$id.effect_list));
+        this.t1 = ((com.mycompany.app.view.MyCoverView) this.findViewById(com.mycompany.app.soulbrowser.R$id.load_view));
+        this.initMainScreenOn(this.T0);
+        this.p0(this.O0, 0, this.P0, 1);
+        this.U0.setOnClickListener(new com.mycompany.app.editor.EditorActivity$2(this));
+        this.V0.setOnClickListener(new com.mycompany.app.editor.EditorActivity$3(this));
+        this.Y0.setOnClickListener(new com.mycompany.app.editor.EditorActivity$4(this));
+        this.a1.setOnClickListener(new com.mycompany.app.editor.EditorActivity$5(this));
+        this.b1.setOnClickListener(new com.mycompany.app.editor.EditorActivity$6(this));
+        this.c1.setOnClickListener(new com.mycompany.app.editor.EditorActivity$7(this));
+        this.d1.setOnClickListener(new com.mycompany.app.editor.EditorActivity$8(this));
+        this.e1.setOnClickListener(new com.mycompany.app.editor.EditorActivity$9(this));
+        this.g1.setEnabled(0);
+        this.g1.setOnClickListener(new com.mycompany.app.editor.EditorActivity$10(this));
+        this.h1.setEnabled(0);
+        this.h1.setOnClickListener(new com.mycompany.app.editor.EditorActivity$11(this));
+        this.i1.setOnClickListener(new com.mycompany.app.editor.EditorActivity$12(this));
+        this.k1.setOnClickListener(new com.mycompany.app.editor.EditorActivity$13(this));
+        this.m1.l(1, 0);
+        this.m1.setOnClickListener(new com.mycompany.app.editor.EditorActivity$14(this));
+        this.n1.setOnClickListener(new com.mycompany.app.editor.EditorActivity$15(this));
+        this.o1.setOnClickListener(new com.mycompany.app.editor.EditorActivity$16(this));
+        this.p1.setOnClickListener(new com.mycompany.app.editor.EditorActivity$17(this));
+        this.q1.setOnClickListener(new com.mycompany.app.editor.EditorActivity$18(this));
+        this.r1.setOnClickListener(new com.mycompany.app.editor.EditorActivity$19(this));
+        com.mycompany.app.editor.EditorActivity$1 v0_39 = this.s1;
+        com.mycompany.app.editor.EditorActivity$21 v1_2 = new com.mycompany.app.editor.EditorActivity$20(this);
+        android.view.View v6_104 = new com.mycompany.app.editor.EditorEffectAdapter();
+        v6_104.c = this;
+        v6_104.e = v0_39;
+        v6_104.d = v1_2;
+        v6_104.f = 0;
+        this.v1 = v6_104;
+        if (android.os.Build$VERSION.SDK_INT < 31) {
+            this.s1.setOverScrollMode(2);
+        }
+        this.s1.setLayoutManager(new com.mycompany.app.view.MyManagerLinear(0));
+        this.s1.setAdapter(this.v1);
+        this.u1 = new com.mycompany.app.editor.core.PhotoEditor(this, this.X0, new com.mycompany.app.editor.EditorActivity$21(this));
+        return;
+    }
+
+    public final void onDestroy()
+    {
+        super.onDestroy();
+        com.mycompany.app.editor.EditorEffectAdapter v0_0 = this.R0;
+        if (v0_0 != null) {
+            com.mycompany.app.editor.core.PhotoEffectView v2_2 = this.S0;
+            if (v2_2 != null) {
+                v0_0.removeCallbacks(v2_2);
+            }
+            this.R0 = 0;
+        }
+        this.S0 = 0;
+        com.mycompany.app.editor.EditorEffectAdapter v0_20 = this.U0;
+        if (v0_20 != null) {
+            v0_20.c();
+            this.U0 = 0;
+        }
+        com.mycompany.app.editor.EditorEffectAdapter v0_6 = this.V0;
+        if (v0_6 != null) {
+            v0_6.c();
+            this.V0 = 0;
+        }
+        com.mycompany.app.editor.EditorEffectAdapter v0_7 = this.X0;
+        if (v0_7 != null) {
+            com.mycompany.app.editor.core.PhotoEffectView v2_0 = v0_7.n;
+            if (v2_0 != null) {
+                v2_0.c = 0;
+                v2_0.j = 0;
+                v2_0.p = 0;
+                v2_0.q = 0;
+                v2_0.r = 0;
+                v2_0.s = 0;
+                v0_7.n = 0;
+            }
+            com.mycompany.app.editor.core.PhotoEffectView v2_1 = v0_7.m;
+            if (v2_1 != null) {
+                android.media.effect.Effect v3 = v2_1.p;
+                if (v3 != null) {
+                    v3.release();
+                    v2_1.p = 0;
+                }
+                v2_1.c = 0;
+                v2_1.j = 0;
+                v2_1.l = 0;
+                v2_1.o = 0;
+                v2_1.r = 0;
+                v0_7.m = 0;
+            }
+            v0_7.l = 0;
+            v0_7.p = 0;
+            this.X0 = 0;
+        }
+        com.mycompany.app.editor.EditorEffectAdapter v0_8 = this.Y0;
+        if (v0_8 != null) {
+            v0_8.h();
+            this.Y0 = 0;
+        }
+        com.mycompany.app.editor.EditorEffectAdapter v0_9 = this.a1;
+        if (v0_9 != null) {
+            v0_9.h();
+            this.a1 = 0;
+        }
+        com.mycompany.app.editor.EditorEffectAdapter v0_10 = this.b1;
+        if (v0_10 != null) {
+            v0_10.h();
+            this.b1 = 0;
+        }
+        com.mycompany.app.editor.EditorEffectAdapter v0_11 = this.c1;
+        if (v0_11 != null) {
+            v0_11.h();
+            this.c1 = 0;
+        }
+        com.mycompany.app.editor.EditorEffectAdapter v0_12 = this.e1;
+        if (v0_12 != null) {
+            v0_12.h();
+            this.e1 = 0;
+        }
+        com.mycompany.app.editor.EditorEffectAdapter v0_13 = this.g1;
+        if (v0_13 != null) {
+            v0_13.h();
+            this.g1 = 0;
+        }
+        com.mycompany.app.editor.EditorEffectAdapter v0_14 = this.h1;
+        if (v0_14 != null) {
+            v0_14.h();
+            this.h1 = 0;
+        }
+        com.mycompany.app.editor.EditorEffectAdapter v0_15 = this.i1;
+        if (v0_15 != null) {
+            v0_15.h();
+            this.i1 = 0;
+        }
+        com.mycompany.app.editor.EditorEffectAdapter v0_16 = this.j1;
+        if (v0_16 != null) {
+            v0_16.d();
+            this.j1 = 0;
+        }
+        com.mycompany.app.editor.EditorEffectAdapter v0_17 = this.k1;
+        if (v0_17 != null) {
+            v0_17.h();
+            this.k1 = 0;
+        }
+        com.mycompany.app.editor.EditorEffectAdapter v0_18 = this.m1;
+        if (v0_18 != null) {
+            v0_18.h();
+            this.m1 = 0;
+        }
+        com.mycompany.app.editor.EditorEffectAdapter v0_19 = this.n1;
+        if (v0_19 != null) {
+            v0_19.h();
+            this.n1 = 0;
+        }
+        com.mycompany.app.editor.EditorEffectAdapter v0_21 = this.o1;
+        if (v0_21 != null) {
+            v0_21.h();
+            this.o1 = 0;
+        }
+        com.mycompany.app.editor.EditorEffectAdapter v0_22 = this.p1;
+        if (v0_22 != null) {
+            v0_22.h();
+            this.p1 = 0;
+        }
+        com.mycompany.app.editor.EditorEffectAdapter v0_23 = this.q1;
+        if (v0_23 != null) {
+            v0_23.h();
+            this.q1 = 0;
+        }
+        com.mycompany.app.editor.EditorEffectAdapter v0_1 = this.r1;
+        if (v0_1 != null) {
+            v0_1.h();
+            this.r1 = 0;
+        }
+        com.mycompany.app.editor.EditorEffectAdapter v0_2 = this.s1;
+        if (v0_2 != null) {
+            v0_2.m0();
+            this.s1 = 0;
+        }
+        com.mycompany.app.editor.EditorEffectAdapter v0_3 = this.t1;
+        if (v0_3 != null) {
+            v0_3.g();
+            this.t1 = 0;
+        }
+        com.mycompany.app.editor.EditorEffectAdapter v0_4 = this.u1;
+        if (v0_4 != null) {
+            v0_4.c = 0;
+            v0_4.a = 0;
+            v0_4.d = 0;
+            v0_4.e = 0;
+            v0_4.f = 0;
+            v0_4.g = 0;
+            v0_4.h = 0;
+            v0_4.b = 0;
+            this.u1 = 0;
+        }
+        com.mycompany.app.editor.EditorEffectAdapter v0_5 = this.v1;
+        if (v0_5 != null) {
+            v0_5.c = 0;
+            v0_5.d = 0;
+            v0_5.e = 0;
+            v0_5.g = 0;
+            this.v1 = 0;
+        }
+        this.N0 = 0;
+        this.O0 = 0;
+        this.P0 = 0;
+        this.Q0 = 0;
+        this.T0 = 0;
+        this.W0 = 0;
+        this.Z0 = 0;
+        this.f1 = 0;
+        this.l1 = 0;
+        this.w1 = 0;
+        this.G1 = 0;
+        return;
+    }
+
+    public final void onPause()
+    {
+        super.onPause();
+        if (this.F1) {
+            com.mycompany.app.main.MainUtil.c7(this, 0);
+        }
+        if (this.isFinishing()) {
+            this.m0();
+            com.mycompany.app.dialog.DialogEditorEmoji v0_6 = this.z1;
+            if (v0_6 != null) {
+                v0_6.dismiss();
+                this.z1 = 0;
+            }
+            com.mycompany.app.dialog.DialogEditorEmoji v0_1 = this.A1;
+            if (v0_1 != null) {
+                v0_1.dismiss();
+                this.A1 = 0;
+            }
+            com.mycompany.app.dialog.DialogEditorEmoji v0_2 = this.B1;
+            if (v0_2 != null) {
+                v0_2.dismiss();
+                this.B1 = 0;
+            }
+            com.mycompany.app.dialog.DialogEditorEmoji v0_3 = this.C1;
+            if (v0_3 != null) {
+                v0_3.dismiss();
+                this.C1 = 0;
+            }
+            this.n0();
+            this.l0();
+            com.mycompany.app.main.MainApp.K1 = 0;
+        }
+        return;
+    }
+
+    public final void onRequestPermissionsResult(int p1, String[] p2, int[] p3)
+    {
+        super.onRequestPermissionsResult(p1, p2, p3);
+        if ((p3 != null) && ((p3.length > 0) && (p3[0] == 0))) {
+            this.w1 = com.mycompany.app.main.MainUtil.i4(this, 0, 9);
+        }
+        return;
+    }
+
+    public final void onResume()
+    {
+        super.onResume();
+        android.os.Handler v0_0 = this.t1;
+        if ((v0_0 != null) && (v0_0.isActivated())) {
+            this.t1.setActivated(0);
+            this.t1.d(0);
+        }
+        if (this.F1) {
+            com.mycompany.app.main.MainUtil.c7(this, 1);
+        }
+        android.os.Handler v0_3 = this.E0;
+        if (v0_3 != null) {
+            v0_3.post(new com.mycompany.app.editor.EditorActivity$22(this));
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onWindowFocusChanged(boolean p2)
+    {
+        super.onWindowFocusChanged(p2);
+        if (android.os.Build$VERSION.SDK_INT < 30) {
+            this.g0();
+        }
+        return;
+    }
+
+    public final void p0(String p4, android.net.Uri p5, String p6, boolean p7)
+    {
+        if (this.T0 != null) {
+            if (android.text.TextUtils.isEmpty(p4)) {
+                if (p5 != null) {
+                    this.q0(0);
+                    this.H1 = p4;
+                    this.I1 = p5;
+                    this.J1 = p6;
+                    this.K1 = p7;
+                    this.b0(new com.mycompany.app.editor.EditorActivity$23(this));
+                }
+            } else {
+                if (p7) {
+                    this.T0.setVisibility(8);
+                }
+                boolean v0_5;
+                this.q0(0);
+                if (android.text.TextUtils.isEmpty(this.P0)) {
+                    v0_5 = com.mycompany.app.compress.Compress.I(com.mycompany.app.main.MainUtil.Z3(p4, 0, 0));
+                } else {
+                    v0_5 = this.P0.startsWith("image/svg");
+                }
+                if (!v0_5) {
+                } else {
+                    String v6_1 = this.P0;
+                    this.M1 = p4;
+                    this.N1 = p5;
+                    this.O1 = v6_1;
+                    this.P1 = p7;
+                    this.b0(new com.mycompany.app.editor.EditorActivity$25(this));
+                    return;
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void q0(boolean p4)
+    {
+        com.mycompany.app.editor.EditorActivity$42 v0_0 = this.t1;
+        if (v0_0 != null) {
+            v0_0.setActivated(p4);
+            this.t1.j();
+            if (p4 != null) {
+                this.t1.postDelayed(new com.mycompany.app.editor.EditorActivity$42(this), 1500);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+}

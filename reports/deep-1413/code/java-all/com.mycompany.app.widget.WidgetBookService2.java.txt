@@ -1,0 +1,20 @@
+package com.mycompany.app.widget;
+public class WidgetBookService2 extends com.mycompany.app.widget.WidgetBookService {
+
+    public WidgetBookService2()
+    {
+        return;
+    }
+
+    public final android.os.IBinder onBind(android.content.Intent p2)
+    {
+        this.c = 1;
+        return super.onBind(p2);
+    }
+
+    public final android.widget.RemoteViewsService$RemoteViewsFactory onGetViewFactory(android.content.Intent p2)
+    {
+        this.c = 1;
+        return super.onGetViewFactory(p2);
+    }
+}

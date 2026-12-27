@@ -1,0 +1,88 @@
+package com.mycompany.app.dialog;
+public class DialogNewsSearch extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int c0;
+    public android.content.Context S;
+    public com.mycompany.app.dialog.DialogEditText$EditTextListener T;
+    public android.view.View U;
+    public com.mycompany.app.view.MyDialogLinear V;
+    public android.widget.TextView W;
+    public android.widget.AutoCompleteTextView X;
+    public android.view.View Y;
+    public com.mycompany.app.view.MyLineText Z;
+    public boolean a0;
+    public com.mycompany.app.web.WebSearchAdapter b0;
+
+    public DialogNewsSearch(com.mycompany.app.web.WebViewActivity p1, com.mycompany.app.view.MyWebCoord p2, com.mycompany.app.dialog.DialogEditText$EditTextListener p3)
+    {
+        super(p1);
+        super.S = super.getContext();
+        super.T = p3;
+        super.U = p2;
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_news_search, new com.mycompany.app.dialog.DialogNewsSearch$1(super));
+        return;
+    }
+
+    public static void t(com.mycompany.app.dialog.DialogNewsSearch p2, boolean p3, int p4)
+    {
+        android.widget.AutoCompleteTextView v0 = p2.X;
+        if ((v0 != null) && (p2.T != null)) {
+            String v3_2;
+            if (p3 == null) {
+                v3_2 = com.mycompany.app.main.MainUtil.N0(v0, 1);
+            } else {
+                String v3_6 = p2.b0;
+                if (v3_6 != null) {
+                    String v3_1 = v3_6.b(p4);
+                    if ((v3_1 != null) && (v3_1.b == 0)) {
+                        v3_2 = v3_1.f;
+                    } else {
+                        return;
+                    }
+                }
+            }
+            if (!android.text.TextUtils.isEmpty(v3_2)) {
+                try {
+                    String v3_3 = java.net.URLEncoder.encode(v3_2, "UTF-8");
+                } catch (Exception v4_4) {
+                    v4_4.printStackTrace();
+                }
+                p2.T.a(v3_3);
+            } else {
+                com.mycompany.app.main.MainUtil.x7(p2.S, com.mycompany.app.soulbrowser.R$string.empty);
+            }
+        }
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.S != null) {
+            com.mycompany.app.web.WebSearchAdapter v0_3 = this.V;
+            if (v0_3 != null) {
+                v0_3.b();
+                this.V = 0;
+            }
+            com.mycompany.app.web.WebSearchAdapter v0_4 = this.Z;
+            if (v0_4 != null) {
+                v0_4.q();
+                this.Z = 0;
+            }
+            com.mycompany.app.web.WebSearchAdapter v0_1 = this.b0;
+            if (v0_1 != null) {
+                v0_1.d();
+                this.b0 = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.U = 0;
+            this.W = 0;
+            this.X = 0;
+            this.Y = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+}

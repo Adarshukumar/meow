@@ -1,0 +1,38 @@
+package com.mycompany.app.db.book;
+public class DbBookPage extends android.database.sqlite.SQLiteOpenHelper {
+    public static com.mycompany.app.db.book.DbBookPage c;
+
+    public static com.mycompany.app.db.book.DbBookPage a(android.content.Context p5)
+    {
+        if (com.mycompany.app.db.book.DbBookPage.c == null) {
+            if (com.mycompany.app.db.book.DbBookPage.c == null) {
+                com.mycompany.app.db.book.DbBookPage.c = new com.mycompany.app.db.book.DbBookPage(com.mycompany.app.main.MainUtil.Q(p5), "DbBookPage.db", 0, 3);
+            }
+        }
+        return com.mycompany.app.db.book.DbBookPage.c;
+    }
+
+    public static void b(long p3, android.content.Context p5, String p6, boolean p7)
+    {
+        if ((p5 != null) && (p3 > 0)) {
+            if ((p7) && (!android.text.TextUtils.isEmpty(p6))) {
+                com.mycompany.app.main.MainUtil.z(p5, p6);
+            }
+            com.mycompany.app.db.DbUtil.b(com.mycompany.app.db.book.DbBookPage.a(p5).getWritableDatabase(), "DbBookPage_table", p3);
+        }
+        return;
+    }
+
+    public final void onCreate(android.database.sqlite.SQLiteDatabase p2)
+    {
+        p2.execSQL("CREATE TABLE DbBookPage_table (_id INTEGER PRIMARY KEY, _secret INTEGER, _dir TEXT, _dname TEXT, _path TEXT, _name TEXT, _url TEXT, _icon BLOB, _time INTEGER, _size INTEGER, _rsv1 TEXT, _rsv2 TEXT, _rsv3 TEXT, _rsv4 INTEGER, _rsv5 INTEGER, _rsv6 INTEGER);");
+        return;
+    }
+
+    public final void onUpgrade(android.database.sqlite.SQLiteDatabase p1, int p2, int p3)
+    {
+        p1.execSQL("DROP TABLE IF EXISTS DbBookPage_table");
+        p1.execSQL("CREATE TABLE DbBookPage_table (_id INTEGER PRIMARY KEY, _secret INTEGER, _dir TEXT, _dname TEXT, _path TEXT, _name TEXT, _url TEXT, _icon BLOB, _time INTEGER, _size INTEGER, _rsv1 TEXT, _rsv2 TEXT, _rsv3 TEXT, _rsv4 INTEGER, _rsv5 INTEGER, _rsv6 INTEGER);");
+        return;
+    }
+}

@@ -1,0 +1,2633 @@
+package com.mycompany.app.main;
+public class MainDownSvc {
+    public static int L;
+    public long A;
+    public androidx.core.app.NotificationCompat$Builder B;
+    public com.mycompany.app.main.MainDownSvc$EventReceiver C;
+    public long D;
+    public int E;
+    public String F;
+    public String G;
+    public String H;
+    public String I;
+    public java.util.concurrent.ExecutorService J;
+    public long K;
+    public final Object a;
+    public final Object b;
+    public final android.content.Context c;
+    public com.mycompany.app.main.MainDownSvcOld d;
+    public com.mycompany.app.main.MainDownSvcNew e;
+    public android.app.job.JobParameters f;
+    public boolean g;
+    public boolean h;
+    public boolean i;
+    public android.os.Handler j;
+    public com.mycompany.app.main.MainDownSvc$DownListListener k;
+    public java.util.ArrayList l;
+    public java.util.ArrayList m;
+    public java.util.ArrayList n;
+    public boolean o;
+    public long p;
+    public boolean q;
+    public boolean r;
+    public java.util.List s;
+    public String t;
+    public int u;
+    public int v;
+    public int w;
+    public int x;
+    public int y;
+    public long z;
+
+    public MainDownSvc(android.content.Context p2)
+    {
+        this.a = new Object();
+        this.b = new Object();
+        this.c = p2;
+        return;
+    }
+
+    public static void J(int p1, android.app.Notification p2)
+    {
+        if (p2 != null) {
+            if (p1 != 1) {
+                if (p1 != 2) {
+                    p2.flags = ((p2.flags & -33) | 16);
+                } else {
+                    p2.flags = (p2.flags & -49);
+                }
+            } else {
+                p2.flags = ((p2.flags | 32) & -17);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public static String a(com.mycompany.app.main.MainDownSvc p20, com.mycompany.app.main.MainDownSvc$DownItem p21, boolean p22)
+    {
+        String v4_0;
+        long v3_0 = p20.c;
+        if (p21 != null) {
+            long v0_17 = new java.io.File(p21.m).listFiles();
+            if ((v0_17 != 0) && (v0_17.length != 0)) {
+                String v5_2;
+                if (!p22) {
+                    v5_2 = "vf";
+                } else {
+                    v5_2 = "af";
+                }
+                long v6_0 = v0_17.length;
+                int v8_1 = 0;
+                java.util.ArrayList v9_1 = 0;
+                while (v8_1 < v6_0) {
+                    int v12_0 = v0_17[v8_1];
+                    long v13_2 = v12_0.getName();
+                    if ((!android.text.TextUtils.isEmpty(v13_2)) && ((v13_2.endsWith(v5_2)) && (v12_0.length() != 0))) {
+                        if (v9_1 == null) {
+                            v9_1 = new java.util.ArrayList();
+                        }
+                        com.mycompany.app.main.MainItem$ChildItem v10_1 = new com.mycompany.app.main.MainItem$ChildItem();
+                        v10_1.g = v12_0.getPath();
+                        v10_1.h = v13_2;
+                        v9_1.add(v10_1);
+                    }
+                    v8_1++;
+                }
+                if ((v9_1 != null) && (!v9_1.isEmpty())) {
+                    com.mycompany.app.main.MainUtil.m(v9_1, new com.mycompany.app.main.MainDownSvc$SortDown());
+                    String v5_1 = ((com.mycompany.app.main.MainItem$ChildItem) v9_1.get(0)).g;
+                    long v6_1 = new java.io.File(v5_1).length();
+                    int v8_0 = 1;
+                    p21.J = 1;
+                    p21.r = System.currentTimeMillis();
+                    p21.t = 0;
+                    p21.s = v6_1;
+                    p21.o = p21.p;
+                    p21.p = v6_1;
+                    try {
+                        long v0_9 = com.mycompany.app.main.MainUtil.I2(v3_0, v5_1, 1);
+                    } catch (long v0_10) {
+                        v0_10.printStackTrace();
+                        v0_9 = 0;
+                    }
+                    if (v0_9 != 0) {
+                        int v12_4 = v9_1.size();
+                        while (v8_0 < v12_4) {
+                            long v13_5 = ((com.mycompany.app.main.MainItem$ChildItem) v9_1.get(v8_0)).g;
+                            long v14_5 = new java.io.File(v13_5).length();
+                            if (com.mycompany.app.main.MainUtil.U5(v3_0, v0_9, v13_5)) {
+                                v6_1 += v14_5;
+                                com.mycompany.app.main.MainUtil.z(v3_0, v13_5);
+                                long v13_6 = System.currentTimeMillis();
+                                String v16_3 = v5_1;
+                                String v4_1 = p21.t;
+                                if ((v4_1 == 0) || ((v13_6 - v4_1) > 1000)) {
+                                    p21.t = v13_6;
+                                    p21.p = v6_1;
+                                    String v4_3 = p21.o;
+                                    if ((v4_3 != 0) && (v4_3 < v6_1)) {
+                                        p21.o = v6_1;
+                                    }
+                                    p20.R(p21);
+                                    p20.C(p21);
+                                }
+                                v8_0++;
+                                v5_1 = v16_3;
+                            } else {
+                                try {
+                                    v0_9.close();
+                                } catch (long v0_0) {
+                                    v0_0.printStackTrace();
+                                }
+                                v4_0 = 0;
+                            }
+                        }
+                        String v16_1 = v5_1;
+                        try {
+                            v0_9.close();
+                        } catch (long v0_11) {
+                            v0_11.printStackTrace();
+                        }
+                        String v2_2 = v16_1;
+                        long v3_1 = new java.io.File(v2_2).length();
+                        p21.p = v3_1;
+                        String v5_4 = p21.o;
+                        if ((v5_4 != 0) && (v5_4 < v3_1)) {
+                            p21.o = v3_1;
+                        }
+                        v4_0 = v2_2;
+                    }
+                }
+            }
+        }
+        return v4_0;
+    }
+
+    public static boolean b(com.mycompany.app.main.MainDownSvc p31, com.mycompany.app.main.MainDownSvc$DownItem p32, String p33, String p34)
+    {
+        java.io.File v5_3 = p31.c;
+        int v6_9 = 0;
+        if (p32 != null) {
+            try {
+                android.content.Context v0_14 = new StringBuilder();
+                v0_14.append(com.mycompany.app.main.MainUtil.H0(v5_3, p32.l));
+                v0_14.append(".mp4");
+                int v9_7 = v0_14.toString();
+                try {
+                    android.media.MediaMuxer v10_1 = new android.media.MediaMuxer(v9_7, 0);
+                    long v11_10 = new android.media.MediaExtractor();
+                    v11_10.setDataSource(p33);
+                    v11_10.selectTrack(0);
+                    android.content.Context v0_5 = v11_10.getTrackFormat(0);
+                    int v12_2 = v10_1.addTrack(v0_5);
+                    android.media.MediaExtractor v13_1 = new android.media.MediaExtractor();
+                    v13_1.setDataSource(p34);
+                    v13_1.selectTrack(0);
+                    long v14_10 = v13_1.getTrackFormat(0);
+                    int v15 = v10_1.addTrack(v14_10);
+                    try {
+                        int v6_11 = (v0_5.getInteger("height") * v0_5.getInteger("width"));
+                        try {
+                            android.content.Context v0_12;
+                            if (v14_10.getInteger("is-adts") != 1) {
+                                v0_12 = 0;
+                            } else {
+                                v0_12 = 1;
+                            }
+                        } catch (android.content.Context v0_11) {
+                            v0_11.printStackTrace();
+                        }
+                        int v6_13 = java.nio.ByteBuffer.allocate(Math.max(230400, v6_11));
+                        boolean v7_9 = new android.media.MediaCodec$BufferInfo();
+                        p32.J = 1;
+                        android.content.Context v16_1 = v9_7;
+                        p32.r = System.currentTimeMillis();
+                        p32.t = 0;
+                        p32.s = 0;
+                        p32.o = (new java.io.File(p33).length() + new java.io.File(p34).length());
+                        p32.p = 0;
+                        v10_1.start();
+                        v11_10.seekTo(0, 2);
+                        int v8_6 = 0;
+                        int v9_4 = 0;
+                        while(true) {
+                            int v9_6;
+                            int v8_2;
+                            v7_9.offset = v9_4;
+                            long v14_16 = v11_10.readSampleData(v6_13, v9_4);
+                            v7_9.size = v14_16;
+                            if (v14_16 >= 0) {
+                                v7_9.presentationTimeUs = v11_10.getSampleTime();
+                                v7_9.flags = 1;
+                                v8_2 = 2;
+                                v10_1.writeSampleData(v12_2, v6_13, v7_9);
+                                if (!v11_10.advance()) {
+                                    break;
+                                }
+                                int v17_0 = v15;
+                                long v14_1 = (p32.p + ((long) v7_9.size));
+                                p32.p = v14_1;
+                                int v8_4 = p32.o;
+                                if ((v8_4 != 0) && (v8_4 < v14_1)) {
+                                    p32.o = v14_1;
+                                }
+                                int v8_5 = System.currentTimeMillis();
+                                long v14_2 = p32.t;
+                                if ((v14_2 == 0) || ((v8_5 - v14_2) > 1000)) {
+                                    p32.t = v8_5;
+                                    p31.R(p32);
+                                    p31.C(p32);
+                                }
+                                v15 = v17_0;
+                                v8_6 = 1;
+                                v9_4 = 0;
+                            } else {
+                                v9_6 = v8_6;
+                                v8_2 = 2;
+                            }
+                            v11_10.release();
+                            v13_1.seekTo(0, v8_2);
+                            int v8_7 = 0;
+                            while (v9_6 != 0) {
+                                if (v0_12 == null) {
+                                    v7_9.offset = 0;
+                                    v7_9.size = v13_1.readSampleData(v6_13, 0);
+                                } else {
+                                    v7_9.offset = 7;
+                                    v7_9.size = (v13_1.readSampleData(v6_13, 0) - 7);
+                                }
+                                if (v7_9.size >= 0) {
+                                    v7_9.presentationTimeUs = v13_1.getSampleTime();
+                                    v7_9.flags = 1;
+                                    v10_1.writeSampleData(v15, v6_13, v7_9);
+                                    if (v13_1.advance()) {
+                                        int v17_2 = v15;
+                                        long v11_7 = (p32.p + ((long) v7_9.size));
+                                        p32.p = v11_7;
+                                        long v14_5 = p32.o;
+                                        if ((v14_5 != 0) && (v14_5 < v11_7)) {
+                                            p32.o = v11_7;
+                                        }
+                                        long v11_8 = System.currentTimeMillis();
+                                        long v14_6 = p32.t;
+                                        if ((v14_6 == 0) || ((v11_8 - v14_6) > 1000)) {
+                                            p32.t = v11_8;
+                                            p31.R(p32);
+                                            p31.C(p32);
+                                        }
+                                        v15 = v17_2;
+                                        v8_7 = 1;
+                                    } else {
+                                        long v14_8 = 1;
+                                    }
+                                } else {
+                                    break;
+                                }
+                                long v14_9;
+                                v13_1.release();
+                                v10_1.stop();
+                                v10_1.release();
+                                if ((v9_6 == 0) || (v14_8 == 0)) {
+                                    v14_9 = 0;
+                                } else {
+                                    v14_9 = 1;
+                                }
+                                int v9_8 = v14_9;
+                                android.content.Context v0_2 = v16_1;
+                                android.content.Context v0_4;
+                                if (v9_8 == 0) {
+                                    if (!android.text.TextUtils.isEmpty(v0_2)) {
+                                        new java.io.File(v0_2).delete();
+                                    }
+                                    v0_4 = p31.w(p32, p33, p32.l, 1);
+                                    long v24_4 = com.mycompany.app.main.MainUtil.d1(v5_3, p34);
+                                    String v3_2 = new StringBuilder();
+                                    v3_2.append(com.mycompany.app.main.MainUtil.h1(p32.n.f));
+                                    v3_2.append(".aac");
+                                    String v3_4 = com.mycompany.app.main.MainUri.c(v5_3, com.mycompany.app.pref.PrefPath.s(v5_3), 0, v3_2.toString());
+                                    if (v3_4 != null) {
+                                        com.mycompany.app.main.MainUtil.W5(v5_3, p34, v3_4.e);
+                                        com.mycompany.app.db.book.DbBookDown.x(p31.c, 3, 6, p32.f, p32.g, v3_4, v24_4, v24_4, 0, p32.a, p31.D, 0);
+                                        com.mycompany.app.db.book.DbBookSub.d(0, v5_3, p32.l, v3_4.e);
+                                        p32.N = 1;
+                                    }
+                                } else {
+                                    if (!android.text.TextUtils.isEmpty(p33)) {
+                                        new java.io.File(p33).delete();
+                                    }
+                                    if (!android.text.TextUtils.isEmpty(p34)) {
+                                        new java.io.File(p34).delete();
+                                    }
+                                    v0_4 = p31.w(p32, v0_2, p32.l, 1);
+                                }
+                                v6_9 = v0_4;
+                            }
+                            v14_8 = v8_7;
+                        }
+                        v9_6 = 1;
+                    } catch (android.content.Context v0_8) {
+                        v0_8.printStackTrace();
+                        v6_11 = 0;
+                    } catch (android.content.Context v0_1) {
+                        v0_1.printStackTrace();
+                        v0_2 = v9_7;
+                        v9_8 = 0;
+                    }
+                } catch (android.content.Context v0_1) {
+                } catch (android.content.Context v0_0) {
+                    v0_0.printStackTrace();
+                }
+            } catch (android.content.Context v0_1) {
+                v9_7 = 0;
+            } catch (android.content.Context v0_0) {
+                v9_7 = 0;
+            }
+        }
+        return v6_9;
+    }
+
+    public static void c(com.mycompany.app.main.MainDownSvc p5, com.mycompany.app.main.MainDownSvc$DownItem p6, String p7)
+    {
+        android.content.Context v0 = p5.c;
+        if ((v0 != null) && (p6 != null)) {
+            if (p6.c != 2) {
+                android.content.Intent v1_2 = new android.content.Intent("com.mycompany.app.soulbrowser.ACTION_DOWN_COMPLETE");
+                v1_2.putExtra("EXTRA_ID", p6.b);
+                v1_2.putExtra("EXTRA_STATUS", p6.c);
+                v1_2.putExtra("EXTRA_TYPE", p7);
+                v1_2.putExtra("secretMode", p6.a);
+                v1_2.setPackage(p5.l());
+                v0.sendBroadcast(v1_2);
+            }
+            com.mycompany.app.main.MainDownSvc$DownListListener v5_1 = p5.k;
+            if (v5_1 != null) {
+                v5_1.c(p6);
+            }
+        }
+        return;
+    }
+
+    public static void d(com.mycompany.app.main.MainDownSvc p9, com.mycompany.app.main.MainDownSvc$DownItem p10)
+    {
+        try {
+            if (p10 != 0) {
+                if (p9.l != null) {
+                    java.util.ArrayList v1_2 = new java.util.ArrayList(p9.l);
+                    int v2_0 = v1_2.size();
+                    java.util.Iterator v3 = v1_2.iterator();
+                    while (v3.hasNext()) {
+                        long v4_2 = ((com.mycompany.app.main.MainDownSvc$DownItem) v3.next());
+                        if (v4_2 != 0) {
+                            if (v4_2.b == p10.b) {
+                                v3.remove();
+                                v2_0--;
+                                break;
+                            } else {
+                            }
+                        }
+                    }
+                    if ((v2_0 <= 0) || (v1_2.size() <= 0)) {
+                        p9.l = 0;
+                        p9.M();
+                    } else {
+                        p9.l = v1_2;
+                        p9.g();
+                    }
+                }
+            } else {
+                p9.getClass();
+            }
+        } catch (Exception v9_2) {
+            throw v9_2;
+        }
+        return;
+    }
+
+    public static void j(StringBuilder p8, long p9)
+    {
+        if ((p9 / 1024) != 0) {
+            if ((p9 / 1048576) != 0) {
+                if ((p9 / 1073741824) != 0) {
+                    Object[] v10_1 = new Object[1];
+                    v10_1[0] = Float.valueOf((((float) p9) / 1317011456));
+                    p8.append(String.format(java.util.Locale.US, "%.1f", v10_1));
+                    p8.append(" GB");
+                    return;
+                } else {
+                    Object[] v10_3 = new Object[1];
+                    v10_3[0] = Float.valueOf((((float) p9) / 1233125376));
+                    p8.append(String.format(java.util.Locale.US, "%.1f", v10_3));
+                    p8.append(" MB");
+                    return;
+                }
+            } else {
+                Object[] v10_5 = new Object[1];
+                v10_5[0] = Float.valueOf((((float) p9) / 1149239296));
+                p8.append(String.format(java.util.Locale.US, "%.1f", v10_5));
+                p8.append(" KB");
+                return;
+            }
+        } else {
+            p8.append(p9);
+            p8.append(".0 B");
+            return;
+        }
+    }
+
+    public static String k(String p1)
+    {
+        return android.support.v4.media.a.k(p1, "f");
+    }
+
+    public static int p(String p4)
+    {
+        if (!android.text.TextUtils.isEmpty(p4)) {
+            if (!p4.startsWith("m3u8:")) {
+                if (!p4.startsWith("reddit:")) {
+                    if ((!p4.startsWith("https://v.redd.it/")) || (!p4.contains("DASHPlaylist.mpd"))) {
+                        if ((!p4.startsWith("https://www.redditmedia.com/mediaembed/")) && (!p4.startsWith("https://cdn.embedly.com/widgets/media.html"))) {
+                            if (!p4.startsWith("kakao1:")) {
+                                if (!p4.startsWith("kakao2:")) {
+                                    if (!p4.startsWith("dzen1:")) {
+                                        if (!p4.startsWith("dzen2:")) {
+                                            if (!p4.startsWith("vimeo1:")) {
+                                                if (!p4.startsWith("vimeo2:")) {
+                                                    if (!p4.startsWith("tsfile:")) {
+                                                        if (!p4.startsWith("alfile:")) {
+                                                            if ((android.text.TextUtils.isEmpty(p4)) || ((!p4.startsWith("https://yadongplay.com")) || (p4.lastIndexOf("html") <= 22))) {
+                                                                String v0_34 = 0;
+                                                            } else {
+                                                                v0_34 = 1;
+                                                            }
+                                                            if (v0_34 == null) {
+                                                                if (!p4.startsWith("izle:")) {
+                                                                    if (!p4.startsWith("torrent:")) {
+                                                                        if (!p4.startsWith("blob:")) {
+                                                                            if (!p4.startsWith("mix:")) {
+                                                                                if (!p4.endsWith(".m3u8")) {
+                                                                                    if (!p4.endsWith(".html")) {
+                                                                                        if (!"m3u8".equalsIgnoreCase(com.mycompany.app.main.MainUtil.R0(p4, 0))) {
+                                                                                            return 0;
+                                                                                        } else {
+                                                                                            return 1;
+                                                                                        }
+                                                                                    } else {
+                                                                                        return 1;
+                                                                                    }
+                                                                                } else {
+                                                                                    return 1;
+                                                                                }
+                                                                            } else {
+                                                                                return 15;
+                                                                            }
+                                                                        } else {
+                                                                            return 14;
+                                                                        }
+                                                                    } else {
+                                                                        return 13;
+                                                                    }
+                                                                } else {
+                                                                    return 1;
+                                                                }
+                                                            } else {
+                                                                return 1;
+                                                            }
+                                                        } else {
+                                                            return 12;
+                                                        }
+                                                    } else {
+                                                        return 11;
+                                                    }
+                                                } else {
+                                                    return 10;
+                                                }
+                                            } else {
+                                                return 9;
+                                            }
+                                        } else {
+                                            return 8;
+                                        }
+                                    } else {
+                                        return 7;
+                                    }
+                                } else {
+                                    return 6;
+                                }
+                            } else {
+                                return 5;
+                            }
+                        } else {
+                            return 3;
+                        }
+                    } else {
+                        return 3;
+                    }
+                } else {
+                    return 4;
+                }
+            } else {
+                return 2;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public static int r()
+    {
+        int v0_2 = ((com.mycompany.app.main.MainDownSvc.L + 1) % 2147483638);
+        com.mycompany.app.main.MainDownSvc.L = v0_2;
+        if (v0_2 < 11) {
+            com.mycompany.app.main.MainDownSvc.L = 11;
+        }
+        return com.mycompany.app.main.MainDownSvc.L;
+    }
+
+    public static boolean v(String p4)
+    {
+        int v0 = 1;
+        int v1_1 = com.mycompany.app.main.MainUtil.C1(p4, 1);
+        if (!android.text.TextUtils.isEmpty(v1_1)) {
+            int v1_3 = (v1_1.length() + 1);
+            if (v1_3 < p4.length()) {
+                if (p4.indexOf("live", v1_3) == -1) {
+                    v0 = 0;
+                }
+                return v0;
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final void A(com.mycompany.app.main.MainDownSvc$DownItem p17, com.mycompany.app.main.MainDownSvc$M3u8Item p18, com.mycompany.app.main.MainDownSvc$ParseItem p19, java.util.List p20)
+    {
+        if ((p17 != null) && ((!android.text.TextUtils.isEmpty(p17.f)) && (!android.text.TextUtils.isEmpty(p17.l)))) {
+            String v1_5 = this.c;
+            if (v1_5 != null) {
+                if ((p20 != null) && (!p20.isEmpty())) {
+                    p17.w = p20.size();
+                    String v2_6 = p17.I;
+                    java.util.ArrayList v3_2 = 0;
+                    if (v2_6 != 1) {
+                        if (v2_6 != 2) {
+                            if (v2_6 != 4) {
+                                if (v2_6 != 6) {
+                                    if (v2_6 != 8) {
+                                        if ((v2_6 == 10) && (p18 != null)) {
+                                            v3_2 = com.mycompany.app.down.DownParseVimeo.d(p18.j, p18.f, 0, 1);
+                                        }
+                                    } else {
+                                        if (p18 != null) {
+                                            v3_2 = com.mycompany.app.down.DownParseDzen.c(this.c, p18.a, p17.g, p18.h, p18.c, p17, 0);
+                                        }
+                                    }
+                                } else {
+                                    if (p18 != null) {
+                                        v3_2 = com.mycompany.app.down.DownParseKakao.c(this.c, p18.a, p17.g, p18.h, p18.c, p17, 0);
+                                    }
+                                }
+                            } else {
+                                if (p18 != null) {
+                                    v3_2 = com.mycompany.app.down.DownParseReddit.b(p18.c);
+                                }
+                            }
+                        } else {
+                            if ((p18 != null) && (!android.text.TextUtils.isEmpty(p18.c))) {
+                                String v12 = com.mycompany.app.down.DownParseM3u8.n(p18.a);
+                                String v10_1 = new com.mycompany.app.down.DownParseM3u8(v1_5);
+                                String v11_0 = p18.a;
+                                String v13_0 = p17.g;
+                                com.mycompany.app.main.MainDownSvc$14 v14_0 = p18.c;
+                                com.mycompany.app.main.MainDownSvc$14 v15 = new com.mycompany.app.main.MainDownSvc$14;
+                                v15(this, v10_1, p17, p18, v12, p20);
+                                v10_1.m(0, v11_0, v13_0, v12, v14_0, v15);
+                                return;
+                            }
+                        }
+                    } else {
+                        int v6_0;
+                        com.google.gson.JsonObject v0_0;
+                        boolean v4_0;
+                        if (p19 == null) {
+                            v4_0 = 0;
+                            v0_0 = 0;
+                            v6_0 = 0;
+                        } else {
+                            v4_0 = p19.a;
+                            v6_0 = p19.b;
+                            v0_0 = p19.c;
+                        }
+                        if (v6_0 == 0) {
+                            if ((v0_0 != null) && (p20.size() == 1)) {
+                                com.google.gson.JsonObject v0_3 = ((String) p20.get(0));
+                                if ((!android.text.TextUtils.isEmpty(v0_3)) && (v0_3.endsWith("_mp4_hd.audio.mp4"))) {
+                                    p20.set(0, v0_3.replace("_mp4_hd.audio.mp4", "_mp4_hd.mp4"));
+                                    v3_2 = new java.util.ArrayList();
+                                    v3_2.add(v0_3);
+                                }
+                            }
+                        } else {
+                            com.google.gson.JsonObject v0_5 = android.support.v4.media.a.k(v4_0, "a1");
+                            String v2_1 = com.mycompany.app.main.MainUtil.J5(v1_5, v0_5, p17.g);
+                            if (v2_1 == null) {
+                                v0_5 = android.support.v4.media.a.k(v4_0, "a2");
+                                v2_1 = com.mycompany.app.main.MainUtil.J5(v1_5, v0_5, p17.g);
+                            }
+                            if (v2_1 != null) {
+                                String v2_3 = com.mycompany.app.down.DownParseM3u8.n(v0_5);
+                                java.util.ArrayList v3_4 = new com.mycompany.app.down.DownParseM3u8(v1_5);
+                                v3_4.k(v0_5, p17.g, v2_3, new com.mycompany.app.main.MainDownSvc$13(this, v3_4, p17, p20));
+                                return;
+                            }
+                        }
+                    }
+                    this.B(p17, p20, v3_2);
+                    return;
+                } else {
+                    p17.c = 5;
+                    this.x(p17);
+                }
+            } else {
+                return;
+            }
+        }
+        return;
+    }
+
+    public final void B(com.mycompany.app.main.MainDownSvc$DownItem p25, java.util.List p26, java.util.List p27)
+    {
+        if ((p25 != null) && ((!android.text.TextUtils.isEmpty(p25.f)) && (!android.text.TextUtils.isEmpty(p25.l)))) {
+            com.mycompany.app.main.MainDownSvc$26 v1_1 = this.c;
+            if (v1_1 != null) {
+                int v6_3;
+                long v2_3 = p25.o;
+                int v4_1 = p25.u;
+                if (p27 == null) {
+                    v6_3 = 0;
+                } else {
+                    v6_3 = p27.size();
+                }
+                p25.x = v6_3;
+                if (v6_3 > 0) {
+                    p26.addAll(p27);
+                }
+                int v6_4 = p26.size();
+                p25.v = v6_4;
+                if (p25.u < 2) {
+                    p25.u = 1;
+                }
+                if (p25.u > v6_4) {
+                    p25.u = v6_4;
+                }
+                com.mycompany.app.main.MainDownSvc$15 v7_4 = p25.u;
+                int v12_1 = (v6_4 / v7_4);
+                int v6_5 = (v6_4 % v7_4);
+                if (v6_5 != 0) {
+                    v12_1++;
+                }
+                if ((v12_1 != 0) || (v6_5 != 0)) {
+                    int v6_7 = this.i(p25.l);
+                    p25.m = v6_7;
+                    if (!android.text.TextUtils.isEmpty(v6_7)) {
+                        if (p25.o == 0) {
+                            p25.o = (com.mycompany.app.main.MainUtil.v0(v1_1, ((String) p26.get((p25.w / 2))), p25.g) * ((long) com.mycompany.app.main.MainDownSvc$DownItem v9.w));
+                            int v6_16 = p25.x;
+                            if (v6_16 > 0) {
+                                int v6_19 = com.mycompany.app.main.MainUtil.v0(v1_1, ((String) p25), p25.g);
+                                p25.E = v6_19;
+                                p25.o = ((v6_19 * ((long) p25.x)) + p25.o);
+                            }
+                        }
+                        int v6_22 = p25.o;
+                        if ((v6_22 != v2_3) || (p25.u != v4_1)) {
+                            com.mycompany.app.db.book.DbBookDown.p(this.c, p25.b, v6_22, p25.u);
+                        }
+                        p25.y = 0;
+                        p25.z = 0;
+                        p25.C = 0;
+                        p25.D = 0;
+                        p25.p = 0;
+                        p25.r = System.currentTimeMillis();
+                        p25.t = 0;
+                        this.R(p25);
+                        p25.L = 0;
+                        if (p25.c == 1) {
+                            com.mycompany.app.main.MainDownSvc$16 v0_6;
+                            long v2_2;
+                            int v10_0 = com.mycompany.app.main.MainUtil.x0(p25.v);
+                            com.mycompany.app.main.MainDownSvc$15 v11_1 = new com.mycompany.app.main.MainDownSvc$15(this);
+                            com.mycompany.app.main.MainDownSvc$16 v0_2 = p25.h;
+                            if ((v0_2 == null) || (v0_2.isEmpty())) {
+                                v2_2 = 0;
+                                v0_6 = 0;
+                            } else {
+                                com.mycompany.app.main.MainDownSvc$16 v0_5 = com.mycompany.app.down.DownSaveSplit.c(0, p25.h);
+                                if (v0_5 == null) {
+                                } else {
+                                    v2_2 = com.mycompany.app.down.DownSaveSplit.d(v1_1, v0_5.b, p25.g);
+                                    if (v2_2 == 0) {
+                                    } else {
+                                        v0_5.c = v2_2;
+                                        v0_6 = v0_5.b;
+                                    }
+                                }
+                            }
+                            java.util.List v3_1 = p25.j;
+                            if ((v3_1 != null) && (!v3_1.isEmpty())) {
+                                java.util.List v3_4 = com.mycompany.app.down.DownSaveSplit.c(0, p25.j);
+                                if (v3_4 != null) {
+                                    if (!com.mycompany.app.main.MainUtil.V4(v3_4.b, v0_6)) {
+                                        com.mycompany.app.main.MainDownSvc$16 v0_9 = com.mycompany.app.down.DownSaveSplit.d(v1_1, v3_4.b, p25.g);
+                                        if (v0_9 != null) {
+                                            v3_4.c = v0_9;
+                                        }
+                                    } else {
+                                        v3_4.c = v2_2;
+                                    }
+                                }
+                            }
+                            int v13_0 = p25.u;
+                            int v14 = 0;
+                            while ((v14 < v13_0) && (p25.c == 1)) {
+                                int v6_1 = new com.mycompany.app.main.MainDownSvc$16;
+                                int v16 = v12_1;
+                                int v12_0 = v6_1;
+                                v6_1(this, p25, p26, v12_1, v14, v10_0, v11_1);
+                                this.y(v12_0);
+                                v14++;
+                                v12_1 = v16;
+                            }
+                            com.mycompany.app.main.MainDownSvc$16 v0_12 = this.j;
+                            if (v0_12 != null) {
+                                v0_12.postDelayed(new com.mycompany.app.main.MainDownSvc$26(this, p25), 1000);
+                            }
+                        } else {
+                            return;
+                        }
+                    } else {
+                        p25.c = 4;
+                        this.x(p25);
+                        return;
+                    }
+                } else {
+                    p25.c = 4;
+                    this.x(p25);
+                    return;
+                }
+            } else {
+                return;
+            }
+        }
+        return;
+    }
+
+    public final void C(com.mycompany.app.main.MainDownSvc$DownItem p2)
+    {
+        com.mycompany.app.main.MainDownSvc$DownListListener v0 = this.k;
+        if ((v0 != null) && (p2 != null)) {
+            v0.e(p2);
+        }
+        return;
+    }
+
+    public final void D(int p2, long p3)
+    {
+        com.mycompany.app.main.MainDownSvc$DownListListener v0 = this.k;
+        if (v0 != null) {
+            v0.b(p2, p3);
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void E(boolean p2)
+    {
+        com.mycompany.app.main.MainDownSvc$DownListListener v0 = this.k;
+        if (v0 != null) {
+            v0.f(p2);
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void F(int p18, long p19)
+    {
+        android.app.Notification v0_27 = p19 cmp 0;
+        if ((v0_27 != null) && (p18 != 0)) {
+            long v7_3 = this.c;
+            if (v7_3 != 0) {
+                com.mycompany.app.main.MainDownSvc$DownItem v9_0 = 0;
+                if (v0_27 > null) {
+                    try {
+                        long v7_1 = com.mycompany.app.db.DbUtil.f(com.mycompany.app.db.book.DbBookDown.b(v7_3).getWritableDatabase(), "DbBookDown_table", 0, p19);
+                        try {
+                            if ((v7_1 == 0) || (!v7_1.moveToFirst())) {
+                                v9_0 = 0;
+                                if (v7_1 != 0) {
+                                    try {
+                                        v7_1.close();
+                                    } catch (android.app.Notification v0_11) {
+                                        v0_11.printStackTrace();
+                                    }
+                                }
+                            } else {
+                                android.app.Notification v0_26 = v7_1.getColumnIndex("_id");
+                                int v10_1 = v7_1.getColumnIndex("_secret");
+                                int v11_1 = v7_1.getColumnIndex("_status");
+                                int v12_1 = v7_1.getColumnIndex("_type");
+                                int v13_1 = v7_1.getColumnIndex("_url");
+                                int v14_1 = v7_1.getColumnIndex("_rsv1");
+                                String v15_1 = v7_1.getColumnIndex("_dir");
+                                com.mycompany.app.main.MainDownSvc$DownItem v9_4 = v7_1.getColumnIndex("_dname");
+                                long v5_4 = v7_1.getColumnIndex("_path");
+                                int v6_1 = v7_1.getColumnIndex("_name");
+                                long v8_2 = v7_1.getColumnIndex("_size");
+                                int v3_14 = v7_1.getColumnIndex("_read");
+                                int v4_2 = v7_1.getColumnIndex("_fast");
+                                int v2_5 = new com.mycompany.app.main.MainUri$UriItem();
+                                v2_5.c = v7_1.getString(v15_1);
+                                v2_5.d = v7_1.getString(v9_4);
+                                v2_5.e = v7_1.getString(v5_4);
+                                v2_5.f = v7_1.getString(v6_1);
+                                v2_5.h = v7_1.getLong(v8_2);
+                                long v5_9 = new com.mycompany.app.main.MainDownSvc$DownItem();
+                                try {
+                                    int v6_3;
+                                    v5_9.n = v2_5;
+                                } catch (android.app.Notification v0_23) {
+                                    com.mycompany.app.main.MainDownSvc$DownItem v16 = v5_9;
+                                    com.mycompany.app.main.MainDownSvc$DownItem v9_2 = v7_1;
+                                    v0_23.printStackTrace();
+                                    v7_1 = v9_2;
+                                    v9_0 = v16;
+                                }
+                                if (v7_1.getInt(v10_1) != 1) {
+                                    v6_3 = 0;
+                                } else {
+                                    v6_3 = 1;
+                                }
+                                v5_9.a = v6_3;
+                                com.mycompany.app.main.MainDownSvc$DownItem v9_1 = v7_1.getLong(v0_26);
+                                v5_9.b = v9_1;
+                                v5_9.G = (((int) v9_1) + 1);
+                                v5_9.c = v7_1.getInt(v11_1);
+                                v5_9.e = v7_1.getInt(v12_1);
+                                v5_9.f = v7_1.getString(v13_1);
+                                v5_9.g = v7_1.getString(v14_1);
+                                v5_9.l = v2_5.e;
+                                v5_9.o = v2_5.h;
+                                v5_9.p = v7_1.getLong(v3_14);
+                                v5_9.I = com.mycompany.app.main.MainDownSvc.p(v5_9.f);
+                                v5_9.u = v7_1.getInt(v4_2);
+                                v5_9.K = 0;
+                                v9_0 = v5_9;
+                            }
+                        } catch (android.app.Notification v0_23) {
+                            v9_2 = v7_1;
+                            v16 = 0;
+                        }
+                    } catch (android.app.Notification v0_23) {
+                        v9_2 = 0;
+                    }
+                }
+                if (v9_0 != null) {
+                    android.app.Notification v0_12 = this.l;
+                    if (v0_12 != null) {
+                        android.app.Notification v0_13 = v0_12.iterator();
+                        while (v0_13.hasNext()) {
+                            int v3_10 = ((com.mycompany.app.main.MainDownSvc$DownItem) v0_13.next());
+                            if ((v3_10 != 0) && (v3_10.b == v9_0.b)) {
+                                return;
+                            }
+                        }
+                    }
+                    if (this.l == null) {
+                        this.l = new java.util.ArrayList();
+                    }
+                    this.l.add(v9_0);
+                    this.p = 0;
+                    if (p18 != 2) {
+                        this.K(p19, 0);
+                    } else {
+                        this.L(p19);
+                    }
+                    this.O(v9_0);
+                    android.app.Notification v0_20 = v9_0.Q;
+                    if (v0_20 != null) {
+                        android.app.Notification v0_21 = v0_20.b();
+                        com.mycompany.app.main.MainDownSvc.J(v9_0.c, v0_21);
+                        this.e(v9_0);
+                        int v3_7 = com.mycompany.app.main.MainApp.r(this.c);
+                        if (v3_7 != 0) {
+                            v3_7.notify(v9_0.G, v0_21);
+                        }
+                        this.E(0);
+                        return;
+                    } else {
+                        return;
+                    }
+                } else {
+                    return;
+                }
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void G(long p8, boolean p10)
+    {
+        if (this.c != null) {
+            long v1_1 = this.l;
+            if ((v1_1 != 0) && (!v1_1.isEmpty())) {
+                long v1_0 = this.l.iterator();
+                while (v1_0.hasNext()) {
+                    com.mycompany.app.main.MainDownSvc$DownItem v2_2 = ((com.mycompany.app.main.MainDownSvc$DownItem) v1_0.next());
+                    if (v2_2 != null) {
+                        if (v2_2.b == p8) {
+                            if (p10 == null) {
+                                v2_2.c = 6;
+                            } else {
+                                v2_2.c = 3;
+                            }
+                            int v8_3 = v2_2.P;
+                            if (v8_3 != 0) {
+                                v8_3.d();
+                            }
+                            this.t(v2_2);
+                            int v8_5 = new java.util.ArrayList(this.l);
+                            int v9_1 = v8_5.size();
+                            java.util.Iterator v10_1 = v8_5.iterator();
+                            while (v10_1.hasNext()) {
+                                long v1_4 = ((com.mycompany.app.main.MainDownSvc$DownItem) v10_1.next());
+                                if (v1_4 != 0) {
+                                    if (v1_4.b == v2_2.b) {
+                                        v10_1.remove();
+                                        v9_1--;
+                                        break;
+                                    } else {
+                                    }
+                                }
+                            }
+                            if ((v9_1 <= 0) || (v8_5.size() <= 0)) {
+                                this.l = 0;
+                                this.M();
+                                break;
+                            } else {
+                                this.l = v8_5;
+                                this.g();
+                                break;
+                            }
+                        } else {
+                        }
+                    }
+                }
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void H()
+    {
+        if (this.g) {
+            this.g = 0;
+            Exception v1_7 = this.c;
+            if (v1_7 != null) {
+                java.util.Iterator v3_6 = this.C;
+                if (v3_6 != null) {
+                    try {
+                        v1_7.unregisterReceiver(v3_6);
+                        this.C = 0;
+                    } catch (Exception v1_0) {
+                        v1_0.printStackTrace();
+                    }
+                }
+            }
+            if ((android.os.Build$VERSION.SDK_INT < 34) && (this.q)) {
+                this.q = 0;
+                Exception v1_4 = com.mycompany.app.main.MainApp.r(this.c);
+                if (v1_4 != null) {
+                    v1_4.cancel(2147483646);
+                }
+            }
+            if (this.c != null) {
+                try {
+                    android.app.NotificationManager v4_0;
+                } catch (Exception v1_6) {
+                    v4_0 = 0;
+                    v1_6.printStackTrace();
+                    try {
+                    } catch (Exception v1_8) {
+                        v1_8.printStackTrace();
+                    }
+                    java.util.Iterator v3_5 = this.n;
+                    this.n = 0;
+                    if ((v3_5 != null) && (!v3_5.isEmpty())) {
+                        if (v4_0 == null) {
+                            v4_0 = com.mycompany.app.main.MainApp.r(this.c);
+                        }
+                        if (v4_0 != null) {
+                            java.util.Iterator v3_7 = v3_5.iterator();
+                            while (v3_7.hasNext()) {
+                                int v5_7 = ((com.mycompany.app.main.MainDownSvc$DownItem) v3_7.next());
+                                if (v5_7 != 0) {
+                                    v4_0.cancel(v5_7.G);
+                                } else {
+                                }
+                            }
+                        }
+                    }
+                }
+                java.util.Iterator v3_2 = this.m;
+                this.m = 0;
+                if ((v3_2 == null) || (v3_2.isEmpty())) {
+                    v4_0 = 0;
+                } else {
+                    v4_0 = com.mycompany.app.main.MainApp.r(this.c);
+                    if (v4_0 != null) {
+                        java.util.Iterator v3_4 = v3_2.iterator();
+                        while (v3_4.hasNext()) {
+                            int v5_2 = ((com.mycompany.app.main.MainDownSvc$DownItem) v3_4.next());
+                            if (v5_2 != 0) {
+                                android.app.Notification v6_0 = v5_2.Q;
+                                if (v6_0 != null) {
+                                    android.app.Notification v6_1 = v6_0.b();
+                                    if (v6_1 != null) {
+                                        v4_0.notify(v5_2.G, v6_1);
+                                    } else {
+                                    }
+                                } else {
+                                }
+                            } else {
+                            }
+                        }
+                    }
+                }
+            }
+            Exception v1_10 = com.mycompany.app.main.MainApp.q(this.c);
+            if (v1_10 != null) {
+                v1_10.x = 0;
+                v1_10.y = 0;
+                v1_10.z = 0;
+                android.os.Handler v0_3 = v1_10.H;
+                if (v0_3 != null) {
+                    v0_3.d();
+                }
+            }
+            com.mycompany.app.main.MainUtil.n6(this.j);
+            this.j = 0;
+            this.k = 0;
+            this.l = 0;
+            this.F = 0;
+            this.G = 0;
+            this.H = 0;
+            this.I = 0;
+            this.J = 0;
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void I(boolean p15)
+    {
+        if (!this.o) {
+            com.mycompany.app.main.MainDownSvc$DownItem v3_0;
+            java.util.Iterator v0_1 = this.l;
+            this.l = 0;
+            if ((v0_1 == null) || (v0_1.isEmpty())) {
+                v3_0 = 0;
+            } else {
+                v3_0 = 1;
+            }
+            if ((v3_0 != null) || (this.r)) {
+                if (this.c != null) {
+                    this.o = 1;
+                    this.Q();
+                    if (v3_0 != null) {
+                        java.util.Iterator v0_2 = v0_1.iterator();
+                        while (v0_2.hasNext()) {
+                            com.mycompany.app.main.MainDownSvc$DownItem v3_3 = ((com.mycompany.app.main.MainDownSvc$DownItem) v0_2.next());
+                            if (v3_3 != null) {
+                                android.content.Context v5_0 = v3_3.c;
+                                if (v5_0 != 1) {
+                                    if ((v5_0 == 2) && (v3_3.K)) {
+                                        v3_3.H = 1;
+                                        com.mycompany.app.db.book.DbBookDown.n(this.c, v3_3.b, 0, 0, 1);
+                                    }
+                                } else {
+                                    v3_3.H = 1;
+                                    if (p15 == null) {
+                                        v3_3.c = 2;
+                                        android.content.Context v5_2 = v3_3.P;
+                                        if (v5_2 != null) {
+                                            v5_2.b();
+                                        }
+                                        com.mycompany.app.db.book.DbBookDown.n(this.c, v3_3.b, v3_3.o, v3_3.p, 1);
+                                    } else {
+                                        v3_3.c = 6;
+                                        android.content.Context v5_5 = v3_3.P;
+                                        if (v5_5 != null) {
+                                            v5_5.d();
+                                        }
+                                        long v8_1 = v3_3.l;
+                                        com.mycompany.app.db.book.DbBookDown.j(v3_3.b, this.c, v8_1, com.mycompany.app.main.MainUtil.X3(v8_1), 1);
+                                        com.mycompany.app.main.MainUtil.x(v3_3.m);
+                                    }
+                                }
+                                this.t(v3_3);
+                                v3_3.H = 0;
+                            } else {
+                            }
+                        }
+                    }
+                    this.E(1);
+                    this.M();
+                    this.o = 0;
+                    return;
+                } else {
+                    return;
+                }
+            } else {
+                this.M();
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void K(long p17, boolean p19)
+    {
+        try {
+            int v0_3 = this.l;
+        } catch (int v0_15) {
+            throw v0_15;
+        }
+        if (v0_3 != 0) {
+            if (!v0_3.isEmpty()) {
+                android.content.Context v2_8 = System.currentTimeMillis();
+                if ((v2_8 - this.p) >= 500) {
+                    this.p = v2_8;
+                    int v0_2 = this.l.iterator();
+                    do {
+                        int v13 = 0;
+                        if (v0_2.hasNext()) {
+                            com.mycompany.app.main.MainDownSvc$DownItem v15_1 = ((com.mycompany.app.main.MainDownSvc$DownItem) v0_2.next());
+                        }
+                        if ((v13 == 0) && (!p19)) {
+                            this.F(1, p17);
+                        }
+                        return;
+                    } while(v15_1 == null);
+                    if (v15_1.b == p17) {
+                        if (v15_1.H) {
+                            int v0_13 = this.j;
+                            if (v0_13 != 0) {
+                                v0_13.post(new com.mycompany.app.main.MainDownSvc$22(this));
+                            }
+                        } else {
+                            if (!v15_1.J) {
+                                if (!p19) {
+                                    android.content.Context v2_3 = this.c;
+                                    if (v15_1.c == 2) {
+                                        v15_1.H = 1;
+                                        v15_1.c = 1;
+                                        v15_1.K = 0;
+                                        com.mycompany.app.db.book.DbBookDown.n(v2_3, p17, v15_1.o, v15_1.p, p19);
+                                        this.D(v15_1.c, p17);
+                                        this.y(new com.mycompany.app.main.MainDownSvc$7(com.mycompany.app.main.MainDownSvc v1, v15_1));
+                                    }
+                                } else {
+                                    if (v15_1.c == 1) {
+                                        v15_1.H = 1;
+                                        v15_1.c = 2;
+                                        int v0_10 = v15_1.P;
+                                        if (v0_10 != 0) {
+                                            v0_10.b();
+                                        }
+                                        com.mycompany.app.db.book.DbBookDown.n(this.c, p17, v15_1.o, v15_1.p, p19);
+                                        this.D(v15_1.c, p17);
+                                        this.R(v15_1);
+                                    }
+                                }
+                                v15_1.H = 0;
+                            } else {
+                            }
+                        }
+                        v13 = 1;
+                    } else {
+                    }
+                } else {
+                    return;
+                }
+            } else {
+            }
+        }
+        return;
+    }
+
+    public final void L(long p14)
+    {
+        try {
+            Object v1_0 = this.l;
+        } catch (Throwable v14_2) {
+            throw v14_2;
+        }
+        if (v1_0 != null) {
+            if (!v1_0.isEmpty()) {
+                com.mycompany.app.main.MainDownSvc$7 v0_9 = System.currentTimeMillis();
+                if ((v0_9 - this.p) >= 500) {
+                    this.p = v0_9;
+                    com.mycompany.app.main.MainDownSvc$7 v0_1 = this.l.iterator();
+                    do {
+                        int v3 = 0;
+                        if (v0_1.hasNext()) {
+                            com.mycompany.app.main.MainDownSvc$25 v2_2 = ((com.mycompany.app.main.MainDownSvc$DownItem) v0_1.next());
+                        }
+                        if (v3 == 0) {
+                            this.F(2, p14);
+                        }
+                        return;
+                    } while(v2_2 == null);
+                    if (v2_2.b == p14) {
+                        if (!v2_2.H) {
+                            if (v2_2.c != 1) {
+                                v2_2.H = 1;
+                                v2_2.c = 1;
+                                v2_2.K = 0;
+                                com.mycompany.app.db.book.DbBookDown.n(this.c, p14, v2_2.o, v2_2.p, 0);
+                                this.D(v2_2.c, p14);
+                                this.y(new com.mycompany.app.main.MainDownSvc$7(this, v2_2));
+                            }
+                            v2_2.H = 0;
+                        } else {
+                            com.mycompany.app.main.MainDownSvc$7 v0_7 = this.j;
+                            if (v0_7 != null) {
+                                v0_7.post(new com.mycompany.app.main.MainDownSvc$25(this));
+                            }
+                        }
+                        v3 = 1;
+                    } else {
+                    }
+                } else {
+                    return;
+                }
+            } else {
+            }
+        }
+        return;
+    }
+
+    public final void M()
+    {
+        if ((this.l == null) && (!this.r)) {
+            if (!this.h) {
+                if (!this.i) {
+                    this.i = 1;
+                    this.y(new com.mycompany.app.main.MainDownSvc$2(this));
+                } else {
+                    return;
+                }
+            } else {
+                this.i = 0;
+                return;
+            }
+        }
+        return;
+    }
+
+    public final void N()
+    {
+        if (android.os.Build$VERSION.SDK_INT < 24) {
+            if (this.c != null) {
+                this.s();
+                java.util.Iterator v0_6 = this.l;
+                if ((v0_6 != null) && (!v0_6.isEmpty())) {
+                    java.util.Iterator v0_3 = this.l.iterator();
+                    while (v0_3.hasNext()) {
+                        boolean v3_2 = ((com.mycompany.app.main.MainDownSvc$DownItem) v0_3.next());
+                        if (v3_2) {
+                            if (v3_2.c == 1) {
+                                v3_2.c = 2;
+                                com.mycompany.app.db.book.DbBookDown.x(this.c, 2, v3_2.e, v3_2.f, v3_2.g, v3_2.n, v3_2.o, v3_2.p, 0, v3_2.a, this.D, 0);
+                            }
+                        } else {
+                        }
+                    }
+                }
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void O(com.mycompany.app.main.MainDownSvc$DownItem p19)
+    {
+        androidx.core.app.NotificationCompat$Action v2_17 = this.c;
+        if ((v2_17 != null) && ((p19 != null) && ((p19.n != null) && (p19.G > 0)))) {
+            if (!android.text.TextUtils.isEmpty(p19.l)) {
+                android.app.NotificationManager v3_1 = com.mycompany.app.main.MainApp.r(v2_17);
+                if (v3_1 != null) {
+                    androidx.core.app.NotificationCompat$Builder v4_6 = new android.content.Intent(v2_17, com.mycompany.app.main.list.MainListDown);
+                    v4_6.putExtra("EXTRA_ID", p19.b);
+                    v4_6.addFlags(268435456);
+                    androidx.core.app.NotificationCompat$Builder v4_12 = android.app.PendingIntent.getActivity(v2_17, com.mycompany.app.main.MainDownSvc.r(), v4_6, com.mycompany.app.main.MainUtil.P2());
+                    boolean v5_12 = p19.c;
+                    p19.d = v5_12;
+                    if (v5_12 != 2) {
+                        if ((v5_12 != 4) && (v5_12 != 5)) {
+                            if (!p19.L) {
+                                String v6_8;
+                                long v12 = p19.o;
+                                if ((v12 != 0) || (p19.p <= 0)) {
+                                    v6_8 = 0;
+                                } else {
+                                    v6_8 = 1;
+                                }
+                                String v6_9;
+                                p19.M = v6_8;
+                                boolean v5_16 = p19.n.f;
+                                if (v6_8 != null) {
+                                    v6_9 = 0;
+                                } else {
+                                    v6_9 = ((((float) p19.p) * 1120403456) / ((float) v12));
+                                }
+                                androidx.core.app.NotificationCompat$Builder v7_6 = new androidx.core.app.NotificationCompat$Builder(v2_17, "Download");
+                                v7_6.u.icon = com.mycompany.app.soulbrowser.R$drawable.ic_download;
+                                v7_6.e = androidx.core.app.NotificationCompat$Builder.c(v5_16);
+                                v7_6.f = androidx.core.app.NotificationCompat$Builder.c("");
+                                v7_6.f(100, Math.round(v6_9), p19.M);
+                                v7_6.g = v4_12;
+                                v7_6.i = 1;
+                                v7_6.o = "com.mycompany.app.soulbrowser.NOTI_GROUP_DOWN";
+                                v7_6.a(this.h(p19));
+                                v7_6.a(this.m(p19));
+                                p19.Q = v7_6;
+                            } else {
+                                boolean v5_19 = new androidx.core.app.NotificationCompat$Builder(v2_17, "Download");
+                                v5_19.u.icon = com.mycompany.app.soulbrowser.R$drawable.ic_download;
+                                v5_19.e = androidx.core.app.NotificationCompat$Builder.c(p19.n.f);
+                                v5_19.f = androidx.core.app.NotificationCompat$Builder.c("");
+                                v5_19.f(100, 0, 1);
+                                v5_19.g = v4_12;
+                                v5_19.i = 1;
+                                v5_19.o = "com.mycompany.app.soulbrowser.NOTI_GROUP_DOWN";
+                                v5_19.a(this.h(p19));
+                                v5_19.a(this.m(p19));
+                                p19.Q = v5_19;
+                            }
+                        } else {
+                            boolean v5_2;
+                            if (v5_12 != 5) {
+                                if (!com.mycompany.app.main.MainDownSvc.v(p19.f)) {
+                                    v5_2 = com.mycompany.app.soulbrowser.R$string.server_error;
+                                } else {
+                                    v5_2 = com.mycompany.app.soulbrowser.R$string.live_fail;
+                                }
+                            } else {
+                                v5_2 = com.mycompany.app.soulbrowser.R$string.invalid_url;
+                            }
+                            androidx.core.app.NotificationCompat$Builder v7_1 = new androidx.core.app.NotificationCompat$Builder(v2_17, "Download");
+                            v7_1.u.icon = com.mycompany.app.soulbrowser.R$drawable.outline_error_noti_white_24;
+                            v7_1.e = androidx.core.app.NotificationCompat$Builder.c(p19.n.f);
+                            v7_1.f = androidx.core.app.NotificationCompat$Builder.c(this.q(v5_2));
+                            v7_1.g = v4_12;
+                            v7_1.i = 1;
+                            v7_1.o = "com.mycompany.app.soulbrowser.NOTI_GROUP_DOWN";
+                            v7_1.a(this.h(p19));
+                            v7_1.a(this.n(p19));
+                            p19.Q = v7_1;
+                            androidx.core.app.NotificationCompat$Action v2_4 = com.mycompany.app.main.MainUtil.n3(v2_17, com.mycompany.app.soulbrowser.R$drawable.baseline_error_gray_24);
+                            if (com.mycompany.app.main.MainUtil.I5(v2_4)) {
+                                p19.Q.e(v2_4);
+                            }
+                        }
+                    } else {
+                        androidx.core.app.NotificationCompat$Action v2_10;
+                        boolean v5_6 = new androidx.core.app.NotificationCompat$Builder(v2_17, "Download");
+                        v5_6.u.icon = com.mycompany.app.soulbrowser.R$drawable.baseline_file_download_white_24;
+                        v5_6.e = androidx.core.app.NotificationCompat$Builder.c(p19.n.f);
+                        if (!p19.K) {
+                            v2_10 = com.mycompany.app.soulbrowser.R$string.paused;
+                        } else {
+                            v2_10 = com.mycompany.app.soulbrowser.R$string.reserved;
+                        }
+                        v5_6.f = androidx.core.app.NotificationCompat$Builder.c(this.q(v2_10));
+                        v5_6.g = v4_12;
+                        v5_6.i = 1;
+                        v5_6.o = "com.mycompany.app.soulbrowser.NOTI_GROUP_DOWN";
+                        v5_6.a(this.h(p19));
+                        v5_6.a(this.m(p19));
+                        p19.Q = v5_6;
+                    }
+                    androidx.core.app.NotificationCompat$Action v2_16 = p19.Q.b();
+                    com.mycompany.app.main.MainDownSvc.J(p19.c, v2_16);
+                    if (android.os.Build$VERSION.SDK_INT >= 26) {
+                        com.bumptech.glide.load.resource.bitmap.a.m();
+                        com.bumptech.glide.load.resource.bitmap.a.p(v3_1, com.google.api.client.util.store.a.a(this.q(com.mycompany.app.soulbrowser.R$string.download)));
+                    }
+                    this.e(p19);
+                    v3_1.notify(p19.G, v2_16);
+                    this.f();
+                } else {
+                    return;
+                }
+            } else {
+                return;
+            }
+        }
+        return;
+    }
+
+    public final void P(java.util.List p17, boolean p18)
+    {
+        if ((p17 != null) && (!p17.isEmpty())) {
+            com.mycompany.app.main.MainDownSvc$28 v0_14 = this.c;
+            if (v0_14 != null) {
+                if (this.j != null) {
+                    com.mycompany.app.main.MainDownSvc v1_0 = this.t;
+                    if (android.text.TextUtils.isEmpty(v1_0)) {
+                        v1_0 = com.mycompany.app.main.MainUtil.l0(v0_14);
+                        if (!android.text.TextUtils.isEmpty(v1_0)) {
+                            if (new java.io.File(v1_0).mkdir()) {
+                                this.t = v1_0;
+                            } else {
+                                return;
+                            }
+                        } else {
+                            return;
+                        }
+                    }
+                    String v10 = v1_0;
+                    this.r = 1;
+                    java.util.List v2_6 = this.v;
+                    this.x = v2_6;
+                    this.y = this.w;
+                    this.A = 0;
+                    if (v2_6 == null) {
+                        java.util.List v2_7 = com.mycompany.app.main.MainApp.r(v0_14);
+                        if (v2_7 != null) {
+                            if (this.B != null) {
+                                v2_7.cancel(2147483644);
+                            }
+                            if (this.u < 0) {
+                                this.u = 0;
+                            }
+                            int v6_2 = this.u;
+                            if (this.v > v6_2) {
+                                this.v = v6_2;
+                            }
+                            if (this.w > v6_2) {
+                                this.w = v6_2;
+                            }
+                            android.app.Notification v4_7 = new android.content.Intent(v0_14, com.mycompany.app.main.list.MainListDown);
+                            v4_7.addFlags(268435456);
+                            android.app.Notification v4_8 = android.app.PendingIntent.getActivity(v0_14, com.mycompany.app.main.MainDownSvc.r(), v4_7, com.mycompany.app.main.MainUtil.P2());
+                            int v6_7 = new android.content.Intent("com.mycompany.app.soulbrowser.ACTION_IMAGE_CANCEL");
+                            v6_7.setPackage(this.l());
+                            boolean v7_6 = new androidx.core.app.NotificationCompat$Action(com.mycompany.app.soulbrowser.R$drawable.outline_close_black_24, this.q(com.mycompany.app.soulbrowser.R$string.cancel), android.app.PendingIntent.getBroadcast(v0_14, com.mycompany.app.main.MainDownSvc.r(), v6_7, com.mycompany.app.main.MainUtil.P2()));
+                            int v6_10 = new StringBuilder();
+                            v6_10.append(this.v);
+                            v6_10.append(" / ");
+                            v6_10.append(this.u);
+                            v6_10.append(" - ");
+                            v6_10.append(this.q(com.mycompany.app.soulbrowser.R$string.down_image));
+                            int v8_10 = new StringBuilder();
+                            v8_10.append(this.q(com.mycompany.app.soulbrowser.R$string.success));
+                            v8_10.append(" (");
+                            v8_10.append((this.v - this.w));
+                            v8_10.append(")  ");
+                            v8_10.append(this.q(com.mycompany.app.soulbrowser.R$string.fail));
+                            v8_10.append(" (");
+                            v8_10.append(this.w);
+                            v8_10.append(")");
+                            androidx.core.app.NotificationCompat$Builder v11_4 = new androidx.core.app.NotificationCompat$Builder(v0_14, "Download");
+                            v11_4.u.icon = com.mycompany.app.soulbrowser.R$drawable.ic_download;
+                            v11_4.e = androidx.core.app.NotificationCompat$Builder.c(v6_10.toString());
+                            v11_4.f = androidx.core.app.NotificationCompat$Builder.c(v8_10.toString());
+                            v11_4.f(this.u, this.v, 0);
+                            v11_4.g = v4_8;
+                            v11_4.i = 1;
+                            v11_4.o = "com.mycompany.app.soulbrowser.NOTI_GROUP_DOWN";
+                            v11_4.a(v7_6);
+                            this.B = v11_4;
+                            com.mycompany.app.main.MainDownSvc$28 v0_7 = v11_4.b();
+                            com.mycompany.app.main.MainDownSvc.J(1, v0_7);
+                            if (android.os.Build$VERSION.SDK_INT >= 26) {
+                                com.bumptech.glide.load.resource.bitmap.a.m();
+                                com.bumptech.glide.load.resource.bitmap.a.p(v2_7, com.google.api.client.util.store.a.a(this.q(com.mycompany.app.soulbrowser.R$string.download)));
+                            }
+                            v2_7.notify(2147483644, v0_7);
+                            this.z = System.currentTimeMillis();
+                        }
+                    }
+                    androidx.core.app.NotificationCompat$Builder v11_5;
+                    com.mycompany.app.main.MainDownSvc$28 v0_9 = p17.size();
+                    if (10 <= v0_9) {
+                        v11_5 = 10;
+                    } else {
+                        v11_5 = v0_9;
+                    }
+                    com.mycompany.app.main.MainDownSvc v1_6 = (v0_9 / v11_5);
+                    if ((v0_9 % v11_5) != 0) {
+                        v1_6++;
+                    }
+                    android.app.Notification v12_7 = v1_6;
+                    int v13_2 = new com.mycompany.app.main.MainDownSvc$27(this);
+                    int v14 = 0;
+                    while (v14 < v11_5) {
+                        if (this.r) {
+                            com.mycompany.app.main.MainDownSvc$28 v15 = new com.mycompany.app.main.MainDownSvc$28;
+                            v15(this, p17, v10, v12_7, v11_5, v14, p18, v13_2);
+                            this.y(v15);
+                            v14++;
+                        } else {
+                            return;
+                        }
+                    }
+                } else {
+                    return;
+                }
+            } else {
+                return;
+            }
+        }
+        return;
+    }
+
+    public final void Q()
+    {
+        android.app.NotificationManager v0_0 = this.c;
+        if (v0_0 != null) {
+            this.r = 0;
+            this.s = 0;
+            this.u = 0;
+            this.v = 0;
+            this.w = 0;
+            this.x = 0;
+            this.y = 0;
+            int v1_0 = this.t;
+            this.t = 0;
+            com.mycompany.app.main.MainUtil.x(v1_0);
+            if (this.B != null) {
+                this.B = 0;
+                android.app.NotificationManager v0_1 = com.mycompany.app.main.MainApp.r(v0_0);
+                if (v0_1 != null) {
+                    v0_1.cancel(2147483644);
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void R(com.mycompany.app.main.MainDownSvc$DownItem p29)
+    {
+        android.app.NotificationManager v2_0 = this.c;
+        if ((v2_0 != null) && ((p29 != null) && ((p29.n != null) && (p29.Q != null)))) {
+            String v10_3 = p29.c;
+            if (v10_3 != 6) {
+                android.app.PendingIntent v6_16;
+                String v10_6 = Math.max(p29.p, p29.q);
+                int v12_1 = p29.o;
+                long v17 = v12_1 cmp 0;
+                if ((v17 != 0) || (v10_6 <= 0)) {
+                    v6_16 = 0;
+                } else {
+                    v6_16 = 1;
+                }
+                if ((!p29.L) && ((p29.d == p29.c) && (p29.M == v6_16))) {
+                    long v14_8 = 0;
+                } else {
+                    v14_8 = 1;
+                }
+                androidx.core.app.NotificationCompat$Builder v15_3 = p29.c;
+                p29.d = v15_3;
+                p29.M = v6_16;
+                p29.L = 0;
+                if ((v15_3 != 1) && (v15_3 != 7)) {
+                    if (v15_3 != 2) {
+                        if (v15_3 != 3) {
+                            String v3_61;
+                            if (v15_3 == 4) {
+                                v3_61 = 5;
+                            } else {
+                                v3_61 = 5;
+                                if (v15_3 != 5) {
+                                    String v3_59 = p29.Q.b();
+                                    com.mycompany.app.main.MainDownSvc.J(p29.c, v3_59);
+                                    this.e(p29);
+                                    android.app.NotificationManager v2_1 = com.mycompany.app.main.MainApp.r(v2_0);
+                                    if (v2_1 != null) {
+                                        v2_1.notify(p29.G, v3_59);
+                                    }
+                                    return;
+                                }
+                            }
+                            if (v14_8 != 0) {
+                                String v3_67;
+                                if (v15_3 != v3_61) {
+                                    if (!com.mycompany.app.main.MainDownSvc.v(p29.f)) {
+                                        v3_67 = com.mycompany.app.soulbrowser.R$string.server_error;
+                                    } else {
+                                        v3_67 = com.mycompany.app.soulbrowser.R$string.live_fail;
+                                    }
+                                } else {
+                                    v3_67 = com.mycompany.app.soulbrowser.R$string.invalid_url;
+                                }
+                                android.app.PendingIntent v6_33 = new android.content.Intent(v2_0, com.mycompany.app.main.list.MainListDown);
+                                v6_33.putExtra("EXTRA_ID", p29.b);
+                                v6_33.addFlags(268435456);
+                                android.app.PendingIntent v6_34 = android.app.PendingIntent.getActivity(v2_0, com.mycompany.app.main.MainDownSvc.r(), v6_33, com.mycompany.app.main.MainUtil.P2());
+                                String v7_47 = new androidx.core.app.NotificationCompat$Builder(v2_0, "Download");
+                                v7_47.u.icon = com.mycompany.app.soulbrowser.R$drawable.outline_error_noti_white_24;
+                                v7_47.e = androidx.core.app.NotificationCompat$Builder.c(p29.n.f);
+                                v7_47.f = androidx.core.app.NotificationCompat$Builder.c(this.q(v3_67));
+                                v7_47.f(0, 0, 0);
+                                v7_47.g = v6_34;
+                                v7_47.i = 1;
+                                v7_47.o = "com.mycompany.app.soulbrowser.NOTI_GROUP_DOWN";
+                                v7_47.a(this.h(p29));
+                                v7_47.a(this.n(p29));
+                                p29.Q = v7_47;
+                                String v3_3 = com.mycompany.app.main.MainUtil.n3(v2_0, com.mycompany.app.soulbrowser.R$drawable.baseline_error_gray_24);
+                                if (com.mycompany.app.main.MainUtil.I5(v3_3)) {
+                                    p29.Q.e(v3_3);
+                                }
+                            } else {
+                                return;
+                            }
+                        } else {
+                            if (v14_8 != 0) {
+                                String v3_5 = p29.n.f;
+                                if (v17 > 0) {
+                                    android.app.PendingIntent v6_1 = new StringBuilder();
+                                    com.mycompany.app.main.MainDownSvc.j(v6_1, p29.o);
+                                    v6_1.append("  ");
+                                    v6_1.append(v3_5);
+                                    v3_5 = v6_1.toString();
+                                }
+                                android.app.PendingIntent v6_4;
+                                if (!p29.O) {
+                                    v6_4 = new android.content.Intent(v2_0, com.mycompany.app.main.MainLauncher);
+                                    v6_4.putExtra("EXTRA_NOTI", p29.l);
+                                    String v7_4 = com.mycompany.app.main.MainUtil.m2(p29.n.f);
+                                    if (!android.text.TextUtils.isEmpty(v7_4)) {
+                                        v6_4.putExtra("EXTRA_TYPE", v7_4);
+                                    }
+                                    v6_4.addFlags(536870912);
+                                } else {
+                                    v6_4 = new android.content.Intent(v2_0, com.mycompany.app.main.list.MainListDown);
+                                    v6_4.putExtra("EXTRA_ID", p29.b);
+                                    v6_4.addFlags(268435456);
+                                }
+                                android.app.PendingIntent v6_6 = android.app.PendingIntent.getActivity(v2_0, com.mycompany.app.main.MainDownSvc.r(), v6_4, com.mycompany.app.main.MainUtil.P2());
+                                String v7_9 = new androidx.core.app.NotificationCompat$Builder(v2_0, "Download");
+                                v7_9.u.icon = com.mycompany.app.soulbrowser.R$drawable.outline_download_done_noti_white_24;
+                                v7_9.e = androidx.core.app.NotificationCompat$Builder.c(v3_5);
+                                v7_9.f = androidx.core.app.NotificationCompat$Builder.c(this.q(com.mycompany.app.soulbrowser.R$string.down_complete));
+                                v7_9.f(0, 0, 0);
+                                v7_9.g = v6_6;
+                                v7_9.i = 1;
+                                v7_9.o = "com.mycompany.app.soulbrowser.NOTI_GROUP_DOWN";
+                                p29.Q = v7_9;
+                                String v3_12 = com.mycompany.app.main.MainUtil.n3(v2_0, com.mycompany.app.soulbrowser.R$drawable.baseline_offline_pin_gray_24);
+                                if (com.mycompany.app.main.MainUtil.I5(v3_12)) {
+                                    p29.Q.e(v3_12);
+                                }
+                            } else {
+                                return;
+                            }
+                        }
+                    } else {
+                        if (v14_8 != 0) {
+                            String v13_1 = p29.n.f;
+                            if (v6_16 != null) {
+                                if ((v10_6 - p29.s) > 0) {
+                                    String v3_15 = new StringBuilder();
+                                    com.mycompany.app.main.MainDownSvc.j(v3_15, v10_6);
+                                    v3_15.append("  ");
+                                    v3_15.append(v13_1);
+                                    v13_1 = v3_15.toString();
+                                }
+                            } else {
+                                if ((v10_6 - p29.s) > 0) {
+                                    android.app.PendingIntent v6_9 = new StringBuilder();
+                                    com.mycompany.app.main.MainDownSvc.j(v6_9, v10_6);
+                                    v6_9.append(" / ");
+                                    com.mycompany.app.main.MainDownSvc.j(v6_9, p29.o);
+                                    v6_9.append("  ");
+                                    v6_9.append(v13_1);
+                                    v13_1 = v6_9.toString();
+                                }
+                            }
+                            String v3_17 = new android.content.Intent(v2_0, com.mycompany.app.main.list.MainListDown);
+                            v3_17.putExtra("EXTRA_ID", p29.b);
+                            v3_17.addFlags(268435456);
+                            String v3_18 = android.app.PendingIntent.getActivity(v2_0, com.mycompany.app.main.MainDownSvc.r(), v3_17, com.mycompany.app.main.MainUtil.P2());
+                            android.app.PendingIntent v6_13 = new androidx.core.app.NotificationCompat$Builder(v2_0, "Download");
+                            v6_13.u.icon = com.mycompany.app.soulbrowser.R$drawable.baseline_file_download_white_24;
+                            v6_13.e = androidx.core.app.NotificationCompat$Builder.c(v13_1);
+                            v6_13.f = androidx.core.app.NotificationCompat$Builder.c(this.q(com.mycompany.app.soulbrowser.R$string.paused));
+                            v6_13.f(0, 0, 0);
+                            v6_13.g = v3_18;
+                            v6_13.i = 1;
+                            v6_13.o = "com.mycompany.app.soulbrowser.NOTI_GROUP_DOWN";
+                            v6_13.a(this.h(p29));
+                            v6_13.a(this.m(p29));
+                            p29.Q = v6_13;
+                        } else {
+                            return;
+                        }
+                    }
+                } else {
+                    int v21;
+                    android.app.PendingIntent v25;
+                    int v12_2;
+                    long v22_0;
+                    androidx.core.app.NotificationCompat$Builder v15_0;
+                    String v13_3 = p29.n.f;
+                    if (v6_16 != null) {
+                        v22_0 = "com.mycompany.app.soulbrowser.NOTI_GROUP_DOWN";
+                        v21 = "Download";
+                        v25 = "EXTRA_ID";
+                        v15_0 = com.mycompany.app.main.list.MainListDown;
+                        String v7_12 = v10_6;
+                        if ((v7_12 - p29.s) > 0) {
+                            String v4_6 = new StringBuilder();
+                            com.mycompany.app.main.MainDownSvc.j(v4_6, v7_12);
+                            v4_6.append("  ");
+                            v4_6.append(v13_3);
+                            v13_3 = v4_6.toString();
+                        }
+                        v12_2 = 0;
+                    } else {
+                        androidx.core.app.NotificationCompat$Builder v15_1 = v10_6;
+                        v12_2 = ((((float) v10_6) * 1120403456) / ((float) v12_1));
+                        if ((v15_1 - p29.s) <= 0) {
+                            v22_0 = "com.mycompany.app.soulbrowser.NOTI_GROUP_DOWN";
+                            v21 = "Download";
+                            v25 = "EXTRA_ID";
+                            v15_0 = com.mycompany.app.main.list.MainListDown;
+                        } else {
+                            String v9_5 = (System.currentTimeMillis() - p29.r);
+                            v22_0 = "com.mycompany.app.soulbrowser.NOTI_GROUP_DOWN";
+                            v21 = "Download";
+                            String v4_8 = p29.s;
+                            String v4_11 = ((long) (((float) ((p29.o - v4_8) * v9_5)) / ((float) (v15_1 - v4_8))));
+                            android.app.PendingIntent v6_24 = new StringBuilder();
+                            if (!p29.J) {
+                                v15_0 = com.mycompany.app.main.list.MainListDown;
+                                com.mycompany.app.main.MainDownSvc.j(v6_24, v15_1);
+                                v6_24.append(" / ");
+                                com.mycompany.app.main.MainDownSvc.j(v6_24, p29.o);
+                            } else {
+                                if (android.text.TextUtils.isEmpty(this.I)) {
+                                    this.I = this.q(com.mycompany.app.soulbrowser.R$string.finishing);
+                                }
+                                v6_24.append(this.I);
+                                v15_0 = com.mycompany.app.main.list.MainListDown;
+                            }
+                            String v3_32;
+                            v6_24.append(" (");
+                            String v4_12 = (v4_11 - v9_5);
+                            if (v4_12 > 0) {
+                                String v9_6 = (v4_12 / 1000);
+                                if (v9_6 != 0) {
+                                    String v7_18 = (v4_12 / 60000);
+                                    if (v7_18 != 0) {
+                                        v25 = "EXTRA_ID";
+                                        v3_32 = v12_2;
+                                        String v11_2 = (v4_12 / 3600000);
+                                        if (v11_2 != 0) {
+                                            if ((v4_12 / 86400000) != 0) {
+                                                if (android.text.TextUtils.isEmpty(this.F)) {
+                                                    this.F = this.q(com.mycompany.app.soulbrowser.R$string.time_h);
+                                                }
+                                                if (v11_2 > 999) {
+                                                    v11_2 = 999;
+                                                }
+                                                v6_24.append(v11_2);
+                                                v6_24.append(this.F);
+                                            } else {
+                                                if (android.text.TextUtils.isEmpty(this.F)) {
+                                                    this.F = this.q(com.mycompany.app.soulbrowser.R$string.time_h);
+                                                }
+                                                if (android.text.TextUtils.isEmpty(this.G)) {
+                                                    this.G = this.q(com.mycompany.app.soulbrowser.R$string.time_m);
+                                                }
+                                                String v4_19 = (v4_12 % 3600000);
+                                                v6_24.append(v11_2);
+                                                v6_24.append(this.F);
+                                                v6_24.append(" ");
+                                                v6_24.append((v4_19 / 60000));
+                                                v6_24.append(this.G);
+                                            }
+                                        } else {
+                                            if (android.text.TextUtils.isEmpty(this.G)) {
+                                                this.G = this.q(com.mycompany.app.soulbrowser.R$string.time_m);
+                                            }
+                                            if (android.text.TextUtils.isEmpty(this.H)) {
+                                                this.H = this.q(com.mycompany.app.soulbrowser.R$string.time_s);
+                                            }
+                                            String v4_22 = (v4_12 % 60000);
+                                            v6_24.append(v7_18);
+                                            v6_24.append(this.G);
+                                            v6_24.append(" ");
+                                            v6_24.append((v4_22 / 1000));
+                                            v6_24.append(this.H);
+                                        }
+                                    } else {
+                                        if (android.text.TextUtils.isEmpty(this.H)) {
+                                            this.H = this.q(com.mycompany.app.soulbrowser.R$string.time_s);
+                                        }
+                                        v6_24.append(v9_6);
+                                        v6_24.append(this.H);
+                                        v25 = "EXTRA_ID";
+                                        v3_32 = v12_2;
+                                    }
+                                } else {
+                                    if (android.text.TextUtils.isEmpty(this.H)) {
+                                        this.H = this.q(com.mycompany.app.soulbrowser.R$string.time_s);
+                                    }
+                                    v6_24.append("1");
+                                    v6_24.append(this.H);
+                                }
+                            } else {
+                                if (android.text.TextUtils.isEmpty(this.H)) {
+                                    this.H = this.q(com.mycompany.app.soulbrowser.R$string.time_s);
+                                }
+                                v6_24.append("0");
+                                v6_24.append(this.H);
+                            }
+                            v13_3 = android.support.v4.media.a.p(v6_24, ")  ", v13_3);
+                            v12_2 = v3_32;
+                        }
+                    }
+                    if (v14_8 == 0) {
+                        CharSequence v5_8 = p29.Q;
+                        v5_8.getClass();
+                        v5_8.e = androidx.core.app.NotificationCompat$Builder.c(v13_3);
+                        v5_8.f = androidx.core.app.NotificationCompat$Builder.c("");
+                        v5_8.f(100, Math.round(v12_2), p29.M);
+                    } else {
+                        CharSequence v5_10 = new android.content.Intent(v2_0, v15_0);
+                        v5_10.putExtra(v25, p29.b);
+                        v5_10.addFlags(268435456);
+                        CharSequence v5_11 = android.app.PendingIntent.getActivity(v2_0, com.mycompany.app.main.MainDownSvc.r(), v5_10, com.mycompany.app.main.MainUtil.P2());
+                        android.app.PendingIntent v6_31 = new androidx.core.app.NotificationCompat$Builder(v2_0, v21);
+                        v6_31.u.icon = com.mycompany.app.soulbrowser.R$drawable.ic_download;
+                        v6_31.e = androidx.core.app.NotificationCompat$Builder.c(v13_3);
+                        v6_31.f = androidx.core.app.NotificationCompat$Builder.c("");
+                        v6_31.f(100, Math.round(v12_2), p29.M);
+                        v6_31.g = v5_11;
+                        v6_31.i = 1;
+                        v6_31.o = v22_0;
+                        v6_31.a(this.h(p29));
+                        v6_31.a(this.m(p29));
+                        p29.Q = v6_31;
+                    }
+                    this.f();
+                }
+            } else {
+                p29.d = v10_3;
+                this.t(p29);
+                return;
+            }
+        } else {
+            if ((p29 != null) && ((p29.c == 5) && (v2_0 != null))) {
+                String v4_33 = com.mycompany.app.main.MainApp.r(v2_0);
+                if (v4_33 != null) {
+                    CharSequence v5_14;
+                    CharSequence v5_13 = p29.n;
+                    if (v5_13 == null) {
+                        v5_14 = 0;
+                    } else {
+                        v5_14 = v5_13.f;
+                    }
+                    if (android.text.TextUtils.isEmpty(v5_14)) {
+                        v5_14 = this.q(com.mycompany.app.soulbrowser.R$string.down_fail);
+                    }
+                    String v10_25;
+                    if (p29.c != 5) {
+                        if (!com.mycompany.app.main.MainDownSvc.v(p29.f)) {
+                            v10_25 = com.mycompany.app.soulbrowser.R$string.server_error;
+                        } else {
+                            v10_25 = com.mycompany.app.soulbrowser.R$string.live_fail;
+                        }
+                    } else {
+                        v10_25 = com.mycompany.app.soulbrowser.R$string.invalid_url;
+                    }
+                    String v11_5 = new android.content.Intent(v2_0, com.mycompany.app.main.list.MainListDown);
+                    v11_5.putExtra("EXTRA_ID", p29.b);
+                    v11_5.addFlags(268435456);
+                    String v7_43 = android.app.PendingIntent.getActivity(v2_0, com.mycompany.app.main.MainDownSvc.r(), v11_5, com.mycompany.app.main.MainUtil.P2());
+                    android.app.Notification v8_10 = new androidx.core.app.NotificationCompat$Builder(v2_0, "Download");
+                    v8_10.u.icon = com.mycompany.app.soulbrowser.R$drawable.outline_error_noti_white_24;
+                    v8_10.e = androidx.core.app.NotificationCompat$Builder.c(v5_14);
+                    v8_10.f = androidx.core.app.NotificationCompat$Builder.c(this.q(v10_25));
+                    v8_10.g = v7_43;
+                    v8_10.i = 1;
+                    v8_10.o = "com.mycompany.app.soulbrowser.NOTI_GROUP_DOWN";
+                    android.app.NotificationManager v2_2 = com.mycompany.app.main.MainUtil.n3(v2_0, com.mycompany.app.soulbrowser.R$drawable.baseline_error_gray_24);
+                    if (com.mycompany.app.main.MainUtil.I5(v2_2)) {
+                        v8_10.e(v2_2);
+                    }
+                    android.app.NotificationManager v2_3 = v8_10.b();
+                    com.mycompany.app.main.MainDownSvc.J(p29.c, v2_3);
+                    if (android.os.Build$VERSION.SDK_INT >= 26) {
+                        com.bumptech.glide.load.resource.bitmap.a.m();
+                        com.bumptech.glide.load.resource.bitmap.a.p(v4_33, com.google.api.client.util.store.a.a(this.q(com.mycompany.app.soulbrowser.R$string.download)));
+                    }
+                    v4_33.notify(2147483645, v2_3);
+                }
+            }
+            return;
+        }
+    }
+
+    public final void e(com.mycompany.app.main.MainDownSvc$DownItem p3)
+    {
+        if (p3 != null) {
+            try {
+            } catch (Throwable v3_2) {
+                v3_2.printStackTrace();
+                return;
+            }
+            java.util.ArrayList v1_1 = this.m;
+            if (v1_1 != null) {
+                if (v1_1.contains(p3)) {
+                    return;
+                }
+            } else {
+                this.m = new java.util.ArrayList();
+            }
+            this.m.add(p3);
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void f()
+    {
+        if (android.os.Build$VERSION.SDK_INT >= 34) {
+            if ((this.e != null) && (this.f != null)) {
+                long v4_1 = 0;
+                long v6_0 = this.u;
+                if (v6_0 > 0) {
+                    v4_1 = (((long) v6_0) * 10485760);
+                }
+                long v6_1 = this.l;
+                if ((v6_1 == 0) || (v6_1.isEmpty())) {
+                    long v6_4 = this.K;
+                    if (v4_1 > v6_4) {
+                        if ((v6_4 <= 104857600) || ((v4_1 - v6_4) >= 10485760)) {
+                            try {
+                                androidx.privacysandbox.ads.adservices.topics.a.n(this.e, this.f, v4_1);
+                                this.K = v4_1;
+                            } catch (Exception v0_4) {
+                                v0_4.printStackTrace();
+                            }
+                        } else {
+                            return;
+                        }
+                    } else {
+                        return;
+                    }
+                } else {
+                    long v6_2 = v6_1.iterator();
+                    while (v6_2.hasNext()) {
+                        long v7_3 = ((com.mycompany.app.main.MainDownSvc$DownItem) v6_2.next());
+                        if (v7_3 != 0) {
+                            long v7_4;
+                            if (!v7_3.M) {
+                                v7_4 = v7_3.o;
+                            } else {
+                                v7_4 = v7_3.p;
+                            }
+                            long v7_6;
+                            long v9_3;
+                            if (v7_4 <= 1073741824) {
+                                if (v7_4 <= 536870912) {
+                                    v7_6 = Math.max((v7_4 * 8), 104857600);
+                                } else {
+                                    v9_3 = 4;
+                                    v7_6 = (v7_4 * v9_3);
+                                }
+                            } else {
+                                v9_3 = 2;
+                            }
+                            v4_1 += v7_6;
+                        } else {
+                        }
+                    }
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void g()
+    {
+        if (this.E > 0) {
+            try {
+                Object v1_1 = this.l;
+            } catch (Object v1_2) {
+                throw v1_2;
+            }
+            if (v1_1 != null) {
+                if (!v1_1.isEmpty()) {
+                    if (this.c != null) {
+                        if (this.o(0) < this.E) {
+                            int v2_2 = this.l.iterator();
+                            while (v2_2.hasNext()) {
+                                com.mycompany.app.main.MainDownSvc$DownItem v3_2 = ((com.mycompany.app.main.MainDownSvc$DownItem) v2_2.next());
+                                if (v3_2 != null) {
+                                    long v4_0 = this.c;
+                                    if ((v3_2.c == 2) && (v3_2.K)) {
+                                        v3_2.c = 1;
+                                        v3_2.K = 0;
+                                        com.mycompany.app.db.book.DbBookDown.n(v4_0, v3_2.b, v3_2.o, v3_2.p, 0);
+                                        this.D(v3_2.c, v3_2.b);
+                                        this.y(new com.mycompany.app.main.MainDownSvc$7(this, v3_2));
+                                        break;
+                                    }
+                                } else {
+                                }
+                            }
+                        }
+                        return;
+                    } else {
+                        return;
+                    }
+                } else {
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final androidx.core.app.NotificationCompat$Action h(com.mycompany.app.main.MainDownSvc$DownItem p9)
+    {
+        android.app.PendingIntent v0_0 = this.c;
+        if ((v0_0 != null) && (p9 != null)) {
+            androidx.core.app.NotificationCompat$Action v1_0;
+            long vtmp1 = Math.max(p9.p, p9.q);
+            if ((p9.o != 0) || (vtmp1 <= 0)) {
+                v1_0 = 0;
+            } else {
+                v1_0 = 1;
+            }
+            String v9_2;
+            p9.M = v1_0;
+            androidx.core.app.NotificationCompat$Action v1_2 = new android.content.Intent("com.mycompany.app.soulbrowser.ACTION_DOWN_CANCEL");
+            v1_2.putExtra("EXTRA_ID", p9.b);
+            v1_2.putExtra("EXTRA_PATH", p9.l);
+            v1_2.putExtra("EXTRA_STOP", p9.M);
+            v1_2.setPackage(this.l());
+            android.app.PendingIntent v0_1 = android.app.PendingIntent.getBroadcast(v0_0, com.mycompany.app.main.MainDownSvc.r(), v1_2, com.mycompany.app.main.MainUtil.P2());
+            if (!p9.M) {
+                v9_2 = com.mycompany.app.soulbrowser.R$string.cancel;
+            } else {
+                v9_2 = com.mycompany.app.soulbrowser.R$string.stop;
+            }
+            return new androidx.core.app.NotificationCompat$Action(com.mycompany.app.soulbrowser.R$drawable.outline_close_black_24, this.q(v9_2), v0_1);
+        } else {
+            return 0;
+        }
+    }
+
+    public final String i(String p4)
+    {
+        String v4_1 = com.mycompany.app.main.MainUtil.H0(this.c, p4);
+        if (!android.text.TextUtils.isEmpty(v4_1)) {
+            boolean v0_4 = new java.io.File(v4_1);
+            if ((v0_4.isDirectory()) || (v0_4.mkdir())) {
+                return v4_1;
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final String l()
+    {
+        String v0_0 = this.c;
+        if (v0_0 != null) {
+            return v0_0.getPackageName();
+        } else {
+            return 0;
+        }
+    }
+
+    public final androidx.core.app.NotificationCompat$Action m(com.mycompany.app.main.MainDownSvc$DownItem p8)
+    {
+        androidx.core.app.NotificationCompat$Action v0_0 = this.c;
+        if ((v0_0 != null) && (p8 != null)) {
+            if (p8.c != 2) {
+                String v1_0 = new android.content.Intent("com.mycompany.app.soulbrowser.ACTION_DOWN_PAUSE");
+                v1_0.putExtra("EXTRA_ID", p8.b);
+                v1_0.putExtra("pause", 1);
+                v1_0.setPackage(this.l());
+                return new androidx.core.app.NotificationCompat$Action(com.mycompany.app.soulbrowser.R$drawable.baseline_pause_black_24, this.q(com.mycompany.app.soulbrowser.R$string.pause), android.app.PendingIntent.getBroadcast(v0_0, com.mycompany.app.main.MainDownSvc.r(), v1_0, com.mycompany.app.main.MainUtil.P2()));
+            } else {
+                String v1_4;
+                if (!p8.K) {
+                    v1_4 = com.mycompany.app.soulbrowser.R$string.resume;
+                } else {
+                    v1_4 = com.mycompany.app.soulbrowser.R$string.start;
+                }
+                int v2_4 = new android.content.Intent("com.mycompany.app.soulbrowser.ACTION_DOWN_PAUSE");
+                v2_4.putExtra("EXTRA_ID", p8.b);
+                v2_4.putExtra("pause", 0);
+                v2_4.setPackage(this.l());
+                return new androidx.core.app.NotificationCompat$Action(com.mycompany.app.soulbrowser.R$drawable.baseline_play_arrow_black_24, this.q(v1_4), android.app.PendingIntent.getBroadcast(v0_0, com.mycompany.app.main.MainDownSvc.r(), v2_4, com.mycompany.app.main.MainUtil.P2()));
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final androidx.core.app.NotificationCompat$Action n(com.mycompany.app.main.MainDownSvc$DownItem p6)
+    {
+        androidx.core.app.NotificationCompat$Action v0_0 = this.c;
+        if ((v0_0 != null) && (p6 != null)) {
+            int v1_2 = new android.content.Intent("com.mycompany.app.soulbrowser.ACTION_DOWN_RETRY");
+            v1_2.putExtra("EXTRA_ID", p6.b);
+            v1_2.setPackage(this.l());
+            return new androidx.core.app.NotificationCompat$Action(com.mycompany.app.soulbrowser.R$drawable.baseline_play_arrow_black_24, this.q(com.mycompany.app.soulbrowser.R$string.retry), android.app.PendingIntent.getBroadcast(v0_0, com.mycompany.app.main.MainDownSvc.r(), v1_2, com.mycompany.app.main.MainUtil.P2()));
+        } else {
+            return 0;
+        }
+    }
+
+    public final int o(boolean p7)
+    {
+        java.util.Iterator v1_0 = this.l;
+        int v2 = 0;
+        if (v1_0 != null) {
+            if (!v1_0.isEmpty()) {
+                java.util.Iterator v1_3 = this.l.iterator();
+                while (v1_3.hasNext()) {
+                    int v3_2 = ((com.mycompany.app.main.MainDownSvc$DownItem) v1_3.next());
+                    if (v3_2 != 0) {
+                        if ((v3_2.c == 1) && ((p7 == null) || (v3_2.e == 4))) {
+                            v2++;
+                        }
+                    } else {
+                    }
+                }
+                return v2;
+            } else {
+            }
+        }
+        return 0;
+    }
+
+    public final String q(int p2)
+    {
+        android.content.Context v0 = this.c;
+        if (v0 != null) {
+            return v0.getString(p2);
+        } else {
+            return 0;
+        }
+    }
+
+    public final void s()
+    {
+        this.r = 0;
+        this.s = 0;
+        int v2_0 = this.t;
+        this.t = 0;
+        com.mycompany.app.main.MainUtil.x(v2_0);
+        int v2_1 = this.c;
+        if (v2_1 != 0) {
+            if (this.B != null) {
+                this.B = 0;
+                if (this.u < 0) {
+                    this.u = 0;
+                }
+                android.app.Notification v3_0 = this.u;
+                if (this.v > v3_0) {
+                    this.v = v3_0;
+                }
+                if (this.w > v3_0) {
+                    this.w = v3_0;
+                }
+                int v1_5 = new android.content.Intent(v2_1, com.mycompany.app.main.list.MainListDown);
+                v1_5.addFlags(268435456);
+                int v1_6 = android.app.PendingIntent.getActivity(v2_1, com.mycompany.app.main.MainDownSvc.r(), v1_5, com.mycompany.app.main.MainUtil.P2());
+                android.app.Notification v3_5 = new StringBuilder();
+                v3_5.append(this.q(com.mycompany.app.soulbrowser.R$string.success));
+                v3_5.append(" (");
+                v3_5.append((this.v - this.w));
+                v3_5.append(")  ");
+                v3_5.append(this.q(com.mycompany.app.soulbrowser.R$string.fail));
+                v3_5.append(" (");
+                v3_5.append(this.w);
+                v3_5.append(")");
+                this.u = 0;
+                this.v = 0;
+                this.w = 0;
+                this.x = 0;
+                this.y = 0;
+                androidx.core.app.NotificationCompat$Builder v4_7 = new androidx.core.app.NotificationCompat$Builder(v2_1, "Download");
+                v4_7.u.icon = com.mycompany.app.soulbrowser.R$drawable.outline_download_done_noti_white_24;
+                v4_7.e = androidx.core.app.NotificationCompat$Builder.c(this.q(com.mycompany.app.soulbrowser.R$string.down_image));
+                v4_7.f = androidx.core.app.NotificationCompat$Builder.c(v3_5.toString());
+                v4_7.f(0, 0, 0);
+                v4_7.g = v1_6;
+                v4_7.i = 1;
+                v4_7.o = "com.mycompany.app.soulbrowser.NOTI_GROUP_DOWN";
+                android.app.Notification v3_9 = v4_7.b();
+                com.mycompany.app.main.MainDownSvc.J(0, v3_9);
+                android.app.NotificationManager v0_1 = com.mycompany.app.main.MainApp.r(v2_1);
+                if (v0_1 != null) {
+                    v0_1.notify(2147483644, v3_9);
+                }
+                this.E(1);
+                this.M();
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void t(com.mycompany.app.main.MainDownSvc$DownItem p3)
+    {
+        if ((this.c != null) && ((p3 != 0) && (p3.Q != null))) {
+            p3.Q = 0;
+            try {
+            } catch (android.app.NotificationManager v0_1) {
+                v0_1.printStackTrace();
+                try {
+                } catch (android.app.NotificationManager v0_3) {
+                    v0_3.printStackTrace();
+                    android.app.NotificationManager v0_5 = com.mycompany.app.main.MainApp.r(this.c);
+                    if (v0_5 != null) {
+                        v0_5.cancel(p3.G);
+                    }
+                }
+                java.util.ArrayList v1_3 = this.n;
+                if (v1_3 != null) {
+                    if (v1_3.contains(p3)) {
+                    }
+                } else {
+                    this.n = new java.util.ArrayList();
+                }
+                this.n.add(p3);
+            }
+            java.util.ArrayList v1_9 = this.m;
+            if ((v1_9 != null) && (!v1_9.isEmpty())) {
+                this.m.remove(p3);
+            }
+        }
+        return;
+    }
+
+    public final boolean u(String p4, boolean p5)
+    {
+        if (!android.text.TextUtils.isEmpty(p4)) {
+            java.util.Iterator v1_1 = this.l;
+            if ((v1_1 != null) && (!v1_1.isEmpty())) {
+                java.util.Iterator v1_0 = this.l.iterator();
+                while (v1_0.hasNext()) {
+                    boolean v2_2 = ((com.mycompany.app.main.MainDownSvc$DownItem) v1_0.next());
+                    if (v2_2) {
+                        if (p4.equals(v2_2.l)) {
+                            return 1;
+                        }
+                    } else {
+                    }
+                }
+            }
+            return com.mycompany.app.db.book.DbBookDown.g(this.c, p4, p5);
+        } else {
+            return 0;
+        }
+    }
+
+    public final boolean w(com.mycompany.app.main.MainDownSvc$DownItem p19, String p20, String p21, boolean p22)
+    {
+        Exception v3_4 = this.c;
+        int v4 = 0;
+        if ((v3_4 != null) && ((p19 != null) && ((!android.text.TextUtils.isEmpty(p20)) && (!android.text.TextUtils.isEmpty(p21))))) {
+            java.io.OutputStream v5_1 = 0;
+            try {
+                java.io.OutputStream v6 = com.mycompany.app.main.MainUtil.Y0(p20);
+            } catch (java.io.File v0_1) {
+                Exception v3_0 = v0_1;
+                java.io.File v0_2 = 0;
+                v3_0.printStackTrace();
+                v6 = v5_1;
+                v5_1 = v0_2;
+                if (v5_1 != null) {
+                    try {
+                        v5_1.close();
+                    } catch (java.io.File v0_4) {
+                        v0_4.printStackTrace();
+                    }
+                }
+                if (v6 != null) {
+                    try {
+                        v6.close();
+                    } catch (java.io.File v0_5) {
+                        v0_5.printStackTrace();
+                    }
+                }
+                if (v4 != 0) {
+                    new java.io.File(p20).delete();
+                }
+            }
+            v5_1 = v3_4.getContentResolver().openOutputStream(android.net.Uri.parse(p21));
+            long v7_1 = new java.io.File(p20).length();
+            Exception v3_5 = com.mycompany.app.main.MainUri.d(v7_1);
+            int v9 = v3_5.length;
+            if (p22) {
+                p19.J = 1;
+                p19.r = System.currentTimeMillis();
+                p19.t = 0;
+                p19.s = 0;
+                p19.o = v7_1;
+                p19.p = 0;
+            }
+            while(true) {
+                long v7_2 = v6.read(v3_5, 0, v9);
+                if (v7_2 == -1) {
+                    break;
+                }
+                v5_1.write(v3_5, 0, v7_2);
+                long v13_2 = (p19.p + ((long) v7_2));
+                p19.p = v13_2;
+                long v7_4 = p19.o;
+                if ((v7_4 != 0) && (v7_4 < v13_2)) {
+                    p19.o = v13_2;
+                }
+                long v7_5 = System.currentTimeMillis();
+                long v13_3 = p19.t;
+                if ((v13_3 == 0) || ((v7_5 - v13_3) > 1000)) {
+                    p19.t = v7_5;
+                    this.R(p19);
+                    this.C(p19);
+                }
+            }
+            v4 = 1;
+        }
+        return v4;
+    }
+
+    public final void x(com.mycompany.app.main.MainDownSvc$DownItem p26)
+    {
+        if (p26 != null) {
+            p26.L = 0;
+            String v2_6 = this.c;
+            if (v2_6 != null) {
+                String v3_3 = this.j;
+                if (v3_3 != null) {
+                    int v4_20 = p26.c;
+                    if (v4_20 != 6) {
+                        if ((v4_20 == 3) || (v4_20 == 5)) {
+                            int v10_0 = com.mycompany.app.main.MainUtil.d1(v2_6, p26.l);
+                            p26.o = v10_0;
+                            p26.p = v10_0;
+                            if (v10_0 != 0) {
+                                if (p26.c == 5) {
+                                    p26.c = 3;
+                                }
+                            } else {
+                                if ((p26.I != 0) || ((android.text.TextUtils.isEmpty(p26.f)) || ((!p26.f.startsWith("http://")) || (p26.f.length() <= 7)))) {
+                                    if (p26.c == 3) {
+                                        p26.c = 4;
+                                    }
+                                    com.mycompany.app.main.MainUtil.z(v2_6, p26.l);
+                                } else {
+                                    String v2_3 = new StringBuilder("https://");
+                                    v2_3.append(p26.f.substring(7));
+                                    p26.f = v2_3.toString();
+                                    p26.c = 1;
+                                    this.z(p26);
+                                    return;
+                                }
+                            }
+                        }
+                        if ((p26.e == 4) && (p26.c == 3)) {
+                            int v4_15 = com.mycompany.app.main.MainUtil.I0(v2_6, p26);
+                            if (v4_15 != 0) {
+                                String v13_0 = p26.l;
+                                com.mycompany.app.db.book.DbBookDown.j(p26.b, this.c, v13_0, com.mycompany.app.main.MainUtil.X3(v13_0), 1);
+                                p26.n = v4_15;
+                                p26.l = v4_15.e;
+                                p26.N = 1;
+                            }
+                        }
+                        com.mycompany.app.db.book.DbBookDown.x(this.c, p26.c, p26.e, p26.f, p26.g, p26.n, p26.o, p26.p, 0, p26.a, this.D, 0);
+                        if (p26.c == 3) {
+                            int v4_19 = p26.n;
+                            if (v4_19 != 0) {
+                                int v5_1 = p26.e;
+                                if ((v5_1 != 4) && ((v5_1 != 5) && (v5_1 != 6))) {
+                                    int v5_3 = com.mycompany.app.data.DataUtil.d(v4_19.f);
+                                    if ((v5_3 == 1) || ((v5_3 == 2) || (v5_3 == 3))) {
+                                        com.mycompany.app.data.DataUtil.a(v2_6, v5_3, v4_19);
+                                    }
+                                }
+                            }
+                        }
+                        v3_3.postDelayed(new com.mycompany.app.main.MainDownSvc$19(this, p26), 200);
+                        return;
+                    } else {
+                        this.t(p26);
+                        return;
+                    }
+                } else {
+                    return;
+                }
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void y(Runnable p2)
+    {
+        java.util.concurrent.ExecutorService v0_0 = this.J;
+        if (v0_0 == null) {
+            v0_0 = com.mycompany.app.main.MainApp.j(this.c);
+            if (v0_0 != null) {
+                this.J = v0_0;
+            } else {
+                return;
+            }
+        }
+        try {
+            v0_0.execute(p2);
+        } catch (Exception v2_1) {
+            v2_1.printStackTrace();
+        }
+        return;
+    }
+
+    public final void z(com.mycompany.app.main.MainDownSvc$DownItem p22)
+    {
+        if ((p22 != null) && ((!android.text.TextUtils.isEmpty(p22.f)) && (!android.text.TextUtils.isEmpty(p22.l)))) {
+            android.os.Handler v0_1 = this.c;
+            if (v0_1 != null) {
+                if (this.j != null) {
+                    com.mycompany.app.main.MainDownSvc$26 v1_7;
+                    int v4_2;
+                    long v2_0 = 1;
+                    if (p22.I != 15) {
+                        v1_7 = p22.f;
+                        v4_2 = 0;
+                    } else {
+                        v1_7 = com.mycompany.app.main.MainUtil.K0(p22.f, 0);
+                        v4_2 = com.mycompany.app.main.MainUtil.K0(p22.f, 1);
+                    }
+                    long v16;
+                    com.mycompany.app.main.MainDownSvc$8 v10_0 = v1_7;
+                    int v11 = v4_2;
+                    int v4_4 = p22.o;
+                    com.mycompany.app.main.MainDownSvc$26 v1_9 = p22.u;
+                    if (v4_4 != 0) {
+                        v16 = v4_4;
+                    } else {
+                        long v14_0 = com.mycompany.app.main.MainUtil.v0(v0_1, v10_0, p22.g);
+                        p22.A = v14_0;
+                        p22.o = v14_0;
+                        if (android.text.TextUtils.isEmpty(v11)) {
+                        } else {
+                            long v14_1 = com.mycompany.app.main.MainUtil.v0(v0_1, v11, p22.g);
+                            p22.B = v14_1;
+                            v16 = v4_4;
+                            p22.o = (p22.o + v14_1);
+                        }
+                    }
+                    if (p22.u < 2) {
+                        p22.u = 1;
+                    }
+                    int v5_0;
+                    String v18;
+                    if (p22.u >= 2) {
+                        int v5_4;
+                        String v3_6 = com.mycompany.app.main.MainUtil.C1(v10_0, 1);
+                        if ((android.text.TextUtils.isEmpty(v3_6)) || (!v3_6.endsWith("fbcdn.net"))) {
+                            v5_4 = 1048576;
+                        } else {
+                            v5_4 = 4194304;
+                        }
+                        long v14_3 = (p22.A - v5_4);
+                        if (v14_3 <= 0) {
+                            v18 = v10_0;
+                            v5_0 = 0;
+                            p22.F = v5_0;
+                            if ((p22.u < 2) || (v5_0 == 0)) {
+                                p22.u = 1;
+                            }
+                            p22.v = p22.u;
+                            android.os.Handler v0_6 = this.i(p22.l);
+                            p22.m = v0_6;
+                            if (!android.text.TextUtils.isEmpty(v0_6)) {
+                                int v4_0 = p22.o;
+                                if ((v4_0 != v16) || (p22.u != v1_9)) {
+                                    com.mycompany.app.db.book.DbBookDown.p(this.c, p22.b, v4_0, p22.u);
+                                }
+                                p22.p = 0;
+                                p22.r = System.currentTimeMillis();
+                                p22.t = 0;
+                                if ((p22.q <= 0) || (p22.Q == null)) {
+                                    this.O(p22);
+                                } else {
+                                    this.R(p22);
+                                }
+                                int v9_0 = com.mycompany.app.main.MainUtil.x0(p22.v);
+                                com.mycompany.app.main.MainDownSvc$8 v10_2 = new com.mycompany.app.main.MainDownSvc$8(this);
+                                int v12_0 = 0;
+                                while (v12_0 < p22.v) {
+                                    com.mycompany.app.main.MainDownSvc$9 v13 = new com.mycompany.app.main.MainDownSvc$9;
+                                    v13(this, p22, v18, v12_0, v9_0, v10_2);
+                                    this.y(v13);
+                                    v12_0++;
+                                }
+                                if (p22.I == 15) {
+                                    this.y(new com.mycompany.app.main.MainDownSvc$10(this, p22, v11, v10_2));
+                                }
+                                android.os.Handler v0_18 = this.j;
+                                if (v0_18 != null) {
+                                    v0_18.postDelayed(new com.mycompany.app.main.MainDownSvc$26(this, p22), 1000);
+                                }
+                            } else {
+                                p22.c = 4;
+                                this.x(p22);
+                                return;
+                            }
+                            return;
+                        }
+                        while(true) {
+                            String v3_9 = p22.u;
+                            android.os.Handler v0_24 = (v3_9 - 1);
+                            v18 = v10_0;
+                            if (v14_3 >= (((long) v0_24) * v5_4)) {
+                                break;
+                            }
+                            p22.u = v0_24;
+                            if (v0_24 >= 2) {
+                                v10_0 = v18;
+                            }
+                        }
+                        if (v3_9 >= 2) {
+                            v5_0 = (p22.A / ((long) v3_9));
+                            long v19_1 = (v5_0 % 1024);
+                            if (v19_1 != 0) {
+                                v5_0 = ((1024 - v19_1) + v5_0);
+                            }
+                            while (v14_3 < (((long) (p22.u - v2_0)) * v5_0)) {
+                                v5_0 -= 1024;
+                                if (v5_0 >= 0) {
+                                    v2_0 = 1;
+                                }
+                            }
+                            if (v5_0 < 0) {
+                            }
+                        }
+                    }
+                } else {
+                    return;
+                }
+            } else {
+                return;
+            }
+        }
+        return;
+    }
+}

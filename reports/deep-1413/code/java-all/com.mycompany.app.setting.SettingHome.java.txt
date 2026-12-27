@@ -1,0 +1,414 @@
+package com.mycompany.app.setting;
+public class SettingHome extends com.mycompany.app.setting.SettingActivity {
+    public static final synthetic int l2;
+    public com.mycompany.app.main.MainSelectAdapter D1;
+    public com.mycompany.app.view.MyButtonImage E1;
+    public com.mycompany.app.view.MyRoundRelative F1;
+    public com.mycompany.app.view.MyEditText G1;
+    public com.mycompany.app.view.MyButtonImage H1;
+    public com.mycompany.app.view.MyButtonImage I1;
+    public com.mycompany.app.view.MyLineText J1;
+    public android.widget.TextView K1;
+    public com.google.android.material.tabs.TabLayout L1;
+    public com.mycompany.app.view.MyViewPager M1;
+    public android.view.View N1;
+    public com.mycompany.app.view.MyRecyclerView O1;
+    public android.widget.ImageView P1;
+    public com.mycompany.app.view.MyButtonText Q1;
+    public com.mycompany.app.view.MyCoverView R1;
+    public com.mycompany.app.view.MyManagerLinear S1;
+    public com.mycompany.app.quick.QuickAddAdapter T1;
+    public com.mycompany.app.setting.SettingHome$BookTask U1;
+    public boolean V1;
+    public android.view.View W1;
+    public com.mycompany.app.view.MyRecyclerView X1;
+    public android.widget.ImageView Y1;
+    public com.mycompany.app.view.MyButtonText Z1;
+    public com.mycompany.app.view.MyCoverView a2;
+    public com.mycompany.app.view.MyManagerLinear b2;
+    public com.mycompany.app.quick.QuickAddAdapter c2;
+    public com.mycompany.app.setting.SettingHome$HistTask d2;
+    public android.widget.PopupMenu e2;
+    public boolean f2;
+    public int g2;
+    public String h2;
+    public boolean i2;
+    public android.view.View j2;
+    public android.view.View k2;
+
+    public SettingHome()
+    {
+        return;
+    }
+
+    public static void D0(com.mycompany.app.setting.SettingHome p4)
+    {
+        android.content.Intent v0_0 = p4.G1;
+        if (v0_0 != null) {
+            android.content.Intent v0_3 = com.mycompany.app.main.MainUtil.N0(v0_0, 1);
+            if (!android.text.TextUtils.isEmpty(v0_3)) {
+                String v2_5 = p4.g2;
+                if (v2_5 != 1) {
+                    if (v2_5 != 2) {
+                        if (!v0_3.equals(com.mycompany.app.pref.PrefWeb.j)) {
+                            com.mycompany.app.pref.PrefWeb.j = v0_3;
+                            com.mycompany.app.pref.PrefSet.c(14, p4.N0, "mTabPage", v0_3);
+                            android.content.Intent v0_2 = new android.content.Intent();
+                            v0_2.putExtra("EXTRA_TYPE", p4.g2);
+                            p4.setResult(-1, v0_2);
+                        }
+                    } else {
+                        if (!v0_3.equals(com.mycompany.app.pref.PrefWeb.i)) {
+                            com.mycompany.app.pref.PrefWeb.i = v0_3;
+                            com.mycompany.app.pref.PrefSet.c(14, p4.N0, "mStartPage", v0_3);
+                        }
+                    }
+                } else {
+                    if (!v0_3.equals(com.mycompany.app.pref.PrefWeb.h)) {
+                        com.mycompany.app.pref.PrefWeb.h = v0_3;
+                        com.mycompany.app.pref.PrefSet.c(14, p4.N0, "mHomePage3", v0_3);
+                    }
+                }
+                p4.finish();
+            } else {
+                com.mycompany.app.main.MainUtil.w6(p4.G1);
+                com.mycompany.app.main.MainUtil.x7(p4, com.mycompany.app.soulbrowser.R$string.input_url);
+            }
+        }
+        return;
+    }
+
+    public final void E0(String p3, boolean p4, boolean p5)
+    {
+        com.mycompany.app.setting.SettingHome$BookTask v0_0 = this.U1;
+        if (v0_0 != null) {
+            v0_0.c = 1;
+        }
+        this.U1 = 0;
+        com.mycompany.app.setting.SettingHome$BookTask v0_3 = new com.mycompany.app.setting.SettingHome$BookTask(this, p3, p4, p5);
+        this.U1 = v0_3;
+        v0_3.b(this.N0);
+        return;
+    }
+
+    public final void onConfigurationChanged(android.content.res.Configuration p6)
+    {
+        super.onConfigurationChanged(p6);
+        int v0_4 = com.mycompany.app.main.MainApp.B1;
+        if (this.i2 != v0_4) {
+            this.i2 = v0_4;
+            com.mycompany.app.view.MyButtonText v6_28 = this.r1;
+            if (v6_28 != null) {
+                if (v0_4 == 0) {
+                    v6_28.setBackgroundColor(-1);
+                    this.E1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_done_black_24);
+                    this.G1.setTextColor(-16777216);
+                    this.H1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_cancel_black_18);
+                    this.I1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_more_vert_black_24);
+                    this.J1.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal_gray);
+                    this.K1.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal_gray);
+                    this.L1.setSelectedTabIndicatorColor(-5854742);
+                    com.mycompany.app.view.MyButtonText v6_22 = this.O1;
+                    if (v6_22 != null) {
+                        v6_22.setBackgroundColor(-1);
+                    }
+                    com.mycompany.app.view.MyButtonText v6_23 = this.X1;
+                    if (v6_23 == null) {
+                        this.G1.d();
+                        if (this.F1 == null) {
+                            this.F1 = ((com.mycompany.app.view.MyRoundRelative) this.findViewById(com.mycompany.app.soulbrowser.R$id.edit_frame));
+                        }
+                        this.F1.a();
+                        com.mycompany.app.view.MyButtonText v6_40 = this.M1;
+                        if (v6_40 != null) {
+                            if (v6_40.getCurrentItem() != 0) {
+                                if (!com.mycompany.app.main.MainApp.B1) {
+                                    this.J1.setTextColor(-10395295);
+                                    this.K1.setTextColor(-14784824);
+                                } else {
+                                    this.J1.setTextColor(-6184543);
+                                    this.K1.setTextColor(-328966);
+                                }
+                            } else {
+                                if (!com.mycompany.app.main.MainApp.B1) {
+                                    this.J1.setTextColor(-14784824);
+                                    this.K1.setTextColor(-10395295);
+                                } else {
+                                    this.J1.setTextColor(-328966);
+                                    this.K1.setTextColor(-6184543);
+                                }
+                            }
+                            com.mycompany.app.view.MyButtonText v6_4 = this.D1;
+                            if (v6_4 != null) {
+                                v6_4.e();
+                            }
+                            com.mycompany.app.view.MyButtonText v6_5 = this.T1;
+                            if (v6_5 != null) {
+                                v6_5.e();
+                            }
+                            com.mycompany.app.view.MyButtonText v6_6 = this.c2;
+                            if (v6_6 != null) {
+                                v6_6.e();
+                            }
+                            com.mycompany.app.view.MyButtonText v6_7 = this.Q1;
+                            if (v6_7 != null) {
+                                if (!com.mycompany.app.main.MainApp.B1) {
+                                    v6_7.setTextColor(-16777216);
+                                    this.Q1.t(-460552, 553648128);
+                                    this.Z1.setTextColor(-16777216);
+                                    this.Z1.t(-460552, 553648128);
+                                } else {
+                                    v6_7.setTextColor(-328966);
+                                    this.Q1.t(-15198184, -12632257);
+                                    this.Z1.setTextColor(-328966);
+                                    this.Z1.t(-15198184, -12632257);
+                                }
+                            }
+                        } else {
+                            return;
+                        }
+                    } else {
+                        v6_23.setBackgroundColor(-1);
+                    }
+                } else {
+                    v6_28.setBackgroundColor(-14606047);
+                    this.E1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_done_dark_24);
+                    this.G1.setTextColor(-328966);
+                    this.H1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_cancel_dark_18);
+                    this.I1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_more_vert_dark_24);
+                    this.J1.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal_dark);
+                    this.K1.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal_dark);
+                    this.L1.setSelectedTabIndicatorColor(-5197648);
+                    com.mycompany.app.view.MyButtonText v6_32 = this.O1;
+                    if (v6_32 != null) {
+                        v6_32.setBackgroundColor(-14606047);
+                    }
+                    com.mycompany.app.view.MyButtonText v6_33 = this.X1;
+                    if (v6_33 == null) {
+                    } else {
+                        v6_33.setBackgroundColor(-14606047);
+                    }
+                }
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void onCreate(android.os.Bundle p6)
+    {
+        androidx.asynclayoutinflater.view.AsyncLayoutInflater v6_34;
+        super.onCreate(p6);
+        this.i2 = com.mycompany.app.main.MainApp.B1;
+        this.g2 = this.getIntent().getIntExtra("EXTRA_TYPE", 1);
+        androidx.asynclayoutinflater.view.AsyncLayoutInflater v6_16 = this.getIntent().getStringExtra("EXTRA_PATH");
+        this.h2 = v6_16;
+        this.h2 = com.mycompany.app.main.MainUtil.o6(v6_16);
+        androidx.asynclayoutinflater.view.AsyncLayoutInflater v6_27 = this.g2;
+        if (v6_27 != 1) {
+            if (v6_27 != 2) {
+                v6_34 = com.mycompany.app.soulbrowser.R$string.new_url;
+            } else {
+                v6_34 = com.mycompany.app.soulbrowser.R$string.start_page;
+            }
+        } else {
+            v6_34 = com.mycompany.app.soulbrowser.R$string.home_page;
+        }
+        this.A0(com.mycompany.app.soulbrowser.R$layout.setting_home, v6_34);
+        this.E1 = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_apply));
+        this.G1 = ((com.mycompany.app.view.MyEditText) this.findViewById(com.mycompany.app.soulbrowser.R$id.url_text));
+        this.H1 = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_clear));
+        this.I1 = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_more));
+        this.J1 = ((com.mycompany.app.view.MyLineText) this.findViewById(com.mycompany.app.soulbrowser.R$id.select_book));
+        this.K1 = ((android.widget.TextView) this.findViewById(com.mycompany.app.soulbrowser.R$id.select_hist));
+        this.L1 = ((com.google.android.material.tabs.TabLayout) this.findViewById(com.mycompany.app.soulbrowser.R$id.tab_view));
+        this.M1 = ((com.mycompany.app.view.MyViewPager) this.findViewById(com.mycompany.app.soulbrowser.R$id.page_view));
+        androidx.asynclayoutinflater.view.AsyncLayoutInflater v6_60 = this.l1;
+        if (v6_60 != null) {
+            v6_60.setFocusable(1);
+            this.l1.setFocusableInTouchMode(1);
+        }
+        if (!com.mycompany.app.main.MainApp.B1) {
+            this.r1.setBackgroundColor(-1);
+            this.E1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_done_black_24);
+            this.G1.setTextColor(-16777216);
+            this.H1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_cancel_black_18);
+            this.I1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_more_vert_black_24);
+            this.J1.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal_gray);
+            this.K1.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal_gray);
+            this.J1.setTextColor(-14784824);
+            this.K1.setTextColor(-10395295);
+            this.L1.setSelectedTabIndicatorColor(-5854742);
+        } else {
+            this.r1.setBackgroundColor(-14606047);
+            this.E1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_done_dark_24);
+            this.G1.setTextColor(-328966);
+            this.H1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_cancel_dark_18);
+            this.I1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_more_vert_dark_24);
+            this.J1.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal_dark);
+            this.K1.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal_dark);
+            this.J1.setTextColor(-328966);
+            this.K1.setTextColor(-6184543);
+            this.L1.setSelectedTabIndicatorColor(-5197648);
+        }
+        androidx.asynclayoutinflater.view.AsyncLayoutInflater v6_17;
+        this.E1.setOnClickListener(new com.mycompany.app.setting.SettingHome$1(this));
+        androidx.asynclayoutinflater.view.AsyncLayoutInflater v6_15 = this.g2;
+        if (v6_15 != 1) {
+            if (v6_15 != 2) {
+                v6_17 = com.mycompany.app.pref.PrefWeb.j;
+            } else {
+                v6_17 = com.mycompany.app.pref.PrefWeb.i;
+            }
+            if ("..home_link".equals(v6_17)) {
+                v6_17 = com.mycompany.app.pref.PrefWeb.h;
+            }
+        } else {
+            v6_17 = com.mycompany.app.pref.PrefWeb.h;
+        }
+        if (!android.text.TextUtils.isEmpty(v6_17)) {
+            v6_17 = v6_17.trim();
+        }
+        if ((this.g2 != 2) && (android.text.TextUtils.isEmpty(v6_17))) {
+            v6_17 = "file:///android_asset/shortcut.html";
+        }
+        if (!android.text.TextUtils.isEmpty(v6_17)) {
+            this.G1.setText(v6_17);
+            this.H1.setVisibility(0);
+            this.I1.setVisibility(8);
+        }
+        this.G1.setSelectAllOnFocus(1);
+        this.G1.addTextChangedListener(new com.mycompany.app.setting.SettingHome$2(this));
+        this.G1.setOnEditorActionListener(new com.mycompany.app.setting.SettingHome$3(this));
+        this.H1.setOnClickListener(new com.mycompany.app.setting.SettingHome$4(this));
+        this.I1.setOnClickListener(new com.mycompany.app.setting.SettingHome$5(this));
+        androidx.asynclayoutinflater.view.AsyncLayoutInflater v6_28 = new java.util.ArrayList();
+        v6_28.add(new com.mycompany.app.main.MainSelectAdapter$MainSelectItem(0, com.mycompany.app.soulbrowser.R$string.soul_home));
+        v6_28.add(new com.mycompany.app.main.MainSelectAdapter$MainSelectItem(1, com.mycompany.app.soulbrowser.R$string.current_page));
+        v6_28.add(new com.mycompany.app.main.MainSelectAdapter$MainSelectItem(2, com.mycompany.app.soulbrowser.R$string.blank_page));
+        int v0_3 = new com.mycompany.app.main.MainSelectAdapter(v6_28, new com.mycompany.app.setting.SettingHome$6(this));
+        this.D1 = v0_3;
+        this.r1.setAdapter(v0_3);
+        this.J1.setOnClickListener(new com.mycompany.app.setting.SettingHome$7(this));
+        this.K1.setOnClickListener(new com.mycompany.app.setting.SettingHome$8(this));
+        new androidx.asynclayoutinflater.view.AsyncLayoutInflater(this).a(com.mycompany.app.soulbrowser.R$layout.quick_add_list, 0, new com.mycompany.app.setting.SettingHome$9(this));
+        return;
+    }
+
+    public final void onDestroy()
+    {
+        super.onDestroy();
+        com.mycompany.app.quick.QuickAddAdapter v0_0 = this.D1;
+        if (v0_0 != null) {
+            v0_0.t();
+            this.D1 = 0;
+        }
+        com.mycompany.app.quick.QuickAddAdapter v0_14 = this.E1;
+        if (v0_14 != null) {
+            v0_14.h();
+            this.E1 = 0;
+        }
+        com.mycompany.app.quick.QuickAddAdapter v0_1 = this.F1;
+        if (v0_1 != null) {
+            v0_1.j = 0;
+            v0_1.k = 0;
+            this.F1 = 0;
+        }
+        com.mycompany.app.quick.QuickAddAdapter v0_2 = this.G1;
+        if (v0_2 != null) {
+            v0_2.c();
+            this.G1 = 0;
+        }
+        com.mycompany.app.quick.QuickAddAdapter v0_3 = this.H1;
+        if (v0_3 != null) {
+            v0_3.h();
+            this.H1 = 0;
+        }
+        com.mycompany.app.quick.QuickAddAdapter v0_4 = this.I1;
+        if (v0_4 != null) {
+            v0_4.h();
+            this.I1 = 0;
+        }
+        com.mycompany.app.quick.QuickAddAdapter v0_5 = this.J1;
+        if (v0_5 != null) {
+            v0_5.q();
+            this.J1 = 0;
+        }
+        com.mycompany.app.quick.QuickAddAdapter v0_6 = this.O1;
+        if (v0_6 != null) {
+            v0_6.m0();
+            this.O1 = 0;
+        }
+        com.mycompany.app.quick.QuickAddAdapter v0_7 = this.Q1;
+        if (v0_7 != null) {
+            v0_7.s();
+            this.Q1 = 0;
+        }
+        com.mycompany.app.quick.QuickAddAdapter v0_8 = this.R1;
+        if (v0_8 != null) {
+            v0_8.g();
+            this.R1 = 0;
+        }
+        com.mycompany.app.quick.QuickAddAdapter v0_9 = this.X1;
+        if (v0_9 != null) {
+            v0_9.m0();
+            this.X1 = 0;
+        }
+        com.mycompany.app.quick.QuickAddAdapter v0_10 = this.Z1;
+        if (v0_10 != null) {
+            v0_10.s();
+            this.Z1 = 0;
+        }
+        com.mycompany.app.quick.QuickAddAdapter v0_11 = this.a2;
+        if (v0_11 != null) {
+            v0_11.g();
+            this.a2 = 0;
+        }
+        com.mycompany.app.quick.QuickAddAdapter v0_12 = this.T1;
+        if (v0_12 != null) {
+            v0_12.t();
+            this.T1 = 0;
+        }
+        com.mycompany.app.quick.QuickAddAdapter v0_13 = this.c2;
+        if (v0_13 != null) {
+            v0_13.t();
+            this.c2 = 0;
+        }
+        this.K1 = 0;
+        this.L1 = 0;
+        this.M1 = 0;
+        this.N1 = 0;
+        this.P1 = 0;
+        this.W1 = 0;
+        this.Y1 = 0;
+        this.S1 = 0;
+        this.b2 = 0;
+        return;
+    }
+
+    public final void onPause()
+    {
+        super.onPause();
+        if (this.isFinishing()) {
+            com.mycompany.app.setting.SettingHome$HistTask v0_2 = this.e2;
+            if (v0_2 != null) {
+                v0_2.dismiss();
+                this.e2 = 0;
+            }
+            com.mycompany.app.setting.SettingHome$HistTask v0_3 = this.U1;
+            if (v0_3 != null) {
+                v0_3.c = 1;
+            }
+            this.U1 = 0;
+            com.mycompany.app.setting.SettingHome$HistTask v0_0 = this.d2;
+            if (v0_0 != null) {
+                v0_0.c = 1;
+            }
+            this.d2 = 0;
+        }
+        return;
+    }
+}

@@ -1,0 +1,237 @@
+package com.mycompany.app.view;
+public class MyLineFrame extends android.widget.FrameLayout {
+    public boolean c;
+    public boolean j;
+    public boolean k;
+    public boolean l;
+    public final boolean m;
+    public final boolean n;
+    public int o;
+    public float p;
+    public android.graphics.Paint q;
+    public float r;
+    public boolean s;
+
+    public MyLineFrame(android.content.Context p5, android.util.AttributeSet p6)
+    {
+        super(p5, p6);
+        super.c = 1;
+        super.s = com.mycompany.app.main.MainApp.B1;
+        if (p6 != null) {
+            android.content.res.TypedArray v6_1 = p5.obtainStyledAttributes(p6, com.mycompany.app.soulbrowser.R$styleable.MyLine);
+            float v2_0 = 0;
+            super.k = v6_1.getBoolean(com.mycompany.app.soulbrowser.R$styleable.MyLine_lineUp, 0);
+            super.l = v6_1.getBoolean(com.mycompany.app.soulbrowser.R$styleable.MyLine_lineDn, 0);
+            super.m = v6_1.getBoolean(com.mycompany.app.soulbrowser.R$styleable.MyLine_lineLt, 0);
+            super.n = v6_1.getBoolean(com.mycompany.app.soulbrowser.R$styleable.MyLine_lineRt, 0);
+            super.o = v6_1.getDimensionPixelSize(com.mycompany.app.soulbrowser.R$styleable.MyLine_linePad, 0);
+            android.graphics.Paint$Style v1_10 = super.m;
+            if (((v1_10 != null) || (super.n)) && ((v1_10 != super.n) && (com.mycompany.app.main.MainUtil.t5(p5)))) {
+                super.m = 1;
+                super.n = 1;
+            }
+            if ((super.k) || ((super.l) || ((super.m) || (super.n)))) {
+                v2_0 = 1;
+            }
+            super.j = v2_0;
+            if (v2_0 != 0) {
+                int v5_7 = v6_1.getColor(com.mycompany.app.soulbrowser.R$styleable.MyLine_lineColor, -2434342);
+                float v2_3 = ((float) v6_1.getDimensionPixelSize(com.mycompany.app.soulbrowser.R$styleable.MyLine_lineSize, 1));
+                if ((v5_7 != 0) && (v2_3 != 0)) {
+                    if ((com.mycompany.app.main.MainApp.B1) && (v5_7 == -2434342)) {
+                        v5_7 = -12632257;
+                    }
+                    super.p = (v2_3 / 1073741824);
+                    android.graphics.Paint$Style v1_16 = new android.graphics.Paint();
+                    super.q = v1_16;
+                    v1_16.setAntiAlias(1);
+                    super.q.setStyle(android.graphics.Paint$Style.STROKE);
+                    super.q.setColor(v5_7);
+                    super.q.setStrokeWidth(v2_3);
+                }
+            }
+            v6_1.recycle();
+        }
+        return;
+    }
+
+    public final void a()
+    {
+        this.c = 0;
+        this.q = 0;
+        return;
+    }
+
+    public final void b()
+    {
+        android.graphics.Paint v0 = this.q;
+        if (v0 != null) {
+            boolean v2 = com.mycompany.app.main.MainApp.B1;
+            if (this.s != v2) {
+                int v1_1;
+                this.s = v2;
+                if (!v2) {
+                    v1_1 = -2434342;
+                } else {
+                    v1_1 = -12632257;
+                }
+                v0.setColor(v1_1);
+                this.invalidate();
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void dispatchDraw(android.graphics.Canvas p10)
+    {
+        if (this.c) {
+            float v0_3 = this.r;
+            if (v0_3 < 0) {
+                p10.translate(0, v0_3);
+            }
+            super.dispatchDraw(p10);
+            if ((this.j) && (this.q != null)) {
+                float v0_2 = this.getWidth();
+                int v1_0 = this.getHeight();
+                if (this.k) {
+                    float v2_1 = this.o;
+                    float v7_0 = this.p;
+                    p10.drawLine(((float) v2_1), v7_0, ((float) (v0_2 - v2_1)), v7_0, this.q);
+                }
+                if (this.l) {
+                    float v2_4 = this.o;
+                    android.graphics.Canvas v3_1 = ((float) v1_0);
+                    int v5_1 = this.p;
+                    p10.drawLine(((float) v2_4), (v3_1 - v5_1), ((float) (v0_2 - v2_4)), (v3_1 - v5_1), this.q);
+                }
+                if (this.m) {
+                    float v6_3 = this.p;
+                    p10.drawLine(v6_3, 0, v6_3, ((float) v1_0), this.q);
+                }
+                if (this.n) {
+                    float v0_4 = ((float) v0_2);
+                    float v2_10 = this.p;
+                    p10.drawLine((v0_4 - v2_10), 0, (v0_4 - v2_10), ((float) v1_0), this.q);
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void invalidate()
+    {
+        if (this.c) {
+            super.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public void setDrawLine(boolean p2)
+    {
+        if (this.j != p2) {
+            this.j = p2;
+            this.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public void setLineColor(int p2)
+    {
+        android.graphics.Paint v0 = this.q;
+        if (v0 != null) {
+            v0.setColor(p2);
+            this.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public void setLineDn(boolean p3)
+    {
+        if (this.l != p3) {
+            this.l = p3;
+            if ((p3 != null) && (!this.j)) {
+                int v0_1;
+                this.j = 1;
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    v0_1 = -2434342;
+                } else {
+                    v0_1 = -12632257;
+                }
+                this.p = 1056964608;
+                if (this.q == null) {
+                    android.graphics.Paint$Style v1_3 = new android.graphics.Paint();
+                    this.q = v1_3;
+                    v1_3.setAntiAlias(1);
+                    this.q.setStyle(android.graphics.Paint$Style.STROKE);
+                }
+                this.q.setColor(v0_1);
+                this.q.setStrokeWidth(1065353216);
+            }
+            this.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public void setLinePad(int p2)
+    {
+        if (this.o != p2) {
+            this.o = p2;
+            this.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public void setLineUp(boolean p3)
+    {
+        if (this.k != p3) {
+            this.k = p3;
+            if ((p3 != null) && (!this.j)) {
+                int v0_1;
+                this.j = 1;
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    v0_1 = -2434342;
+                } else {
+                    v0_1 = -12632257;
+                }
+                this.p = 1056964608;
+                if (this.q == null) {
+                    android.graphics.Paint$Style v1_3 = new android.graphics.Paint();
+                    this.q = v1_3;
+                    v1_3.setAntiAlias(1);
+                    this.q.setStyle(android.graphics.Paint$Style.STROKE);
+                }
+                this.q.setColor(v0_1);
+                this.q.setStrokeWidth(1065353216);
+            }
+            this.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public void setTransY(float p2)
+    {
+        if (Float.compare(this.r, p2) != 0) {
+            this.r = p2;
+            this.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+}

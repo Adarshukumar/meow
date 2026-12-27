@@ -1,0 +1,93 @@
+package com.mycompany.app.dialog;
+public class DialogSetItem extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int i0;
+    public android.content.Context S;
+    public com.mycompany.app.main.MainSelectAdapter$MainSelectListener T;
+    public int[] U;
+    public int[] V;
+    public final int W;
+    public final boolean X;
+    public android.widget.EditText Y;
+    public com.mycompany.app.view.MyButtonImage Z;
+    public com.mycompany.app.view.MyRoundView a0;
+    public com.mycompany.app.view.MyRecyclerView b0;
+    public com.mycompany.app.view.MyLineText c0;
+    public com.mycompany.app.dialog.DialogSetItem$DialogTask d0;
+    public java.util.List e0;
+    public com.mycompany.app.main.MainSelectAdapter f0;
+    public com.mycompany.app.view.MyManagerLinear g0;
+    public boolean h0;
+
+    public DialogSetItem(android.app.Activity p1, int p2, int[] p3, int[] p4, com.mycompany.app.main.MainSelectAdapter$MainSelectListener p5)
+    {
+        super(p1);
+        super.S = super.getContext();
+        super.T = p5;
+        super.U = p3;
+        super.V = p4;
+        super.W = p2;
+        super.X = com.mycompany.app.main.MainUtil.r5();
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_set_item, new com.mycompany.app.dialog.DialogSetItem$1(super));
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.S != null) {
+            int v0_2 = this.d0;
+            if (v0_2 != 0) {
+                v0_2.c = 1;
+            }
+            this.d0 = 0;
+            com.mycompany.app.main.MainSelectAdapter v1_0 = this.Z;
+            if (v1_0 != null) {
+                v1_0.h();
+                this.Z = 0;
+            }
+            com.mycompany.app.main.MainSelectAdapter v1_1 = this.a0;
+            if (v1_1 != null) {
+                v1_1.a();
+                this.a0 = 0;
+            }
+            com.mycompany.app.main.MainSelectAdapter v1_2 = this.b0;
+            if (v1_2 != null) {
+                v1_2.m0();
+                this.b0 = 0;
+            }
+            com.mycompany.app.main.MainSelectAdapter v1_3 = this.c0;
+            if (v1_3 != null) {
+                v1_3.q();
+                this.c0 = 0;
+            }
+            com.mycompany.app.main.MainSelectAdapter v1_4 = this.f0;
+            if (v1_4 != null) {
+                v1_4.t();
+                this.f0 = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.U = 0;
+            this.V = 0;
+            this.Y = 0;
+            this.g0 = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void t(String p3)
+    {
+        com.mycompany.app.dialog.DialogSetItem$DialogTask v0_0 = this.d0;
+        if (v0_0 != null) {
+            v0_0.c = 1;
+        }
+        this.d0 = 0;
+        com.mycompany.app.dialog.DialogSetItem$DialogTask v0_3 = new com.mycompany.app.dialog.DialogSetItem$DialogTask(this, p3);
+        this.d0 = v0_3;
+        v0_3.b(this.S);
+        return;
+    }
+}

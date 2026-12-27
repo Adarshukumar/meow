@@ -1,0 +1,587 @@
+package com.mycompany.app.dialog;
+public class DialogUpdateFilter extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int s0;
+    public android.content.Context S;
+    public com.mycompany.app.dialog.DialogSetFull$DialogApplyListener T;
+    public java.util.List U;
+    public com.mycompany.app.view.MyLineRelative V;
+    public android.widget.TextView W;
+    public android.widget.TextView X;
+    public android.widget.RelativeLayout Y;
+    public android.widget.FrameLayout Z;
+    public android.widget.TextView a0;
+    public com.mycompany.app.view.MyProgressBar b0;
+    public long c0;
+    public long d0;
+    public android.widget.TextView e0;
+    public com.mycompany.app.view.MyCoverView f0;
+    public com.mycompany.app.view.MyLineText g0;
+    public android.widget.TextView h0;
+    public com.mycompany.app.dialog.DialogUpdateFilter$DialogTask i0;
+    public int j0;
+    public boolean k0;
+    public boolean l0;
+    public boolean m0;
+    public boolean n0;
+    public java.net.HttpURLConnection o0;
+    public java.io.InputStream p0;
+    public java.io.OutputStream q0;
+    public boolean r0;
+
+    public DialogUpdateFilter(com.mycompany.app.main.MainActivity p1, java.util.List p2, String p3, String p4, com.mycompany.app.dialog.DialogSetFull$DialogApplyListener p5)
+    {
+        super(p1);
+        super.S = super.getContext();
+        super.T = p5;
+        if (!android.text.TextUtils.isEmpty(p3)) {
+            int v1_5 = new com.mycompany.app.main.MainItem$ChildItem();
+            v1_5.g = p3;
+            v1_5.h = p4;
+            p2 = new java.util.ArrayList();
+            p2.add(v1_5);
+        }
+        super.U = p2;
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_update_filter, new com.mycompany.app.dialog.DialogUpdateFilter$1(super));
+        return;
+    }
+
+    public static void t(com.mycompany.app.dialog.DialogUpdateFilter p3)
+    {
+        if (p3.S != null) {
+            com.mycompany.app.dialog.DialogUpdateFilter$DialogTask v0_7 = (p3.j0 + 1);
+            p3.j0 = v0_7;
+            int v2_0 = p3.U;
+            if ((v2_0 == 0) || (v0_7 >= v2_0.size())) {
+                com.mycompany.app.main.MainUtil.x7(p3.S, com.mycompany.app.soulbrowser.R$string.success);
+                p3.dismiss();
+            } else {
+                com.mycompany.app.dialog.DialogUpdateFilter$DialogTask v0_2 = p3.i0;
+                if (v0_2 != null) {
+                    v0_2.c = 1;
+                }
+                p3.i0 = 0;
+                com.mycompany.app.dialog.DialogUpdateFilter$DialogTask v0_6 = new com.mycompany.app.dialog.DialogUpdateFilter$DialogTask(p3);
+                p3.i0 = v0_6;
+                v0_6.b(p3.S);
+            }
+        }
+        return;
+    }
+
+    public final void cancel()
+    {
+        this.v();
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.S != null) {
+            this.x(0);
+            int v0_1 = this.i0;
+            if (v0_1 != 0) {
+                v0_1.c = 1;
+            }
+            this.i0 = 0;
+            com.mycompany.app.view.MyLineText v1_0 = this.T;
+            if (v1_0 != null) {
+                if (this.n0) {
+                    v1_0.a();
+                }
+                this.T = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_1 = this.V;
+            if (v1_1 != null) {
+                v1_1.a();
+                this.V = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_3 = this.b0;
+            if (v1_3 != null) {
+                v1_3.d();
+                this.b0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_4 = this.f0;
+            if (v1_4 != null) {
+                v1_4.g();
+                this.f0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_5 = this.g0;
+            if (v1_5 != null) {
+                v1_5.q();
+                this.g0 = 0;
+            }
+            this.S = 0;
+            this.U = 0;
+            this.W = 0;
+            this.X = 0;
+            this.Y = 0;
+            this.Z = 0;
+            this.a0 = 0;
+            this.e0 = 0;
+            this.h0 = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final boolean u()
+    {
+        int v1 = 1;
+        if (!this.m0) {
+            boolean v0_1 = this.i0;
+            if ((!v0_1) || (!v0_1.c)) {
+                v1 = 0;
+            }
+            return v1;
+        } else {
+            return 1;
+        }
+    }
+
+    public final void v()
+    {
+        int v0_0 = this.h0;
+        if ((v0_0 != 0) && (this.i0 != null)) {
+            int v2_1;
+            v0_0.setEnabled(0);
+            this.h0.setText(com.mycompany.app.soulbrowser.R$string.canceling);
+            if (!com.mycompany.app.main.MainApp.B1) {
+                v2_1 = -2434342;
+            } else {
+                v2_1 = -8355712;
+            }
+            this.h0.setTextColor(v2_1);
+            this.m0 = 1;
+            this.x(0);
+            com.mycompany.app.dialog.DialogUpdateFilter$DialogTask v1_0 = this.i0;
+            if (v1_0 != null) {
+                v1_0.c = 1;
+            }
+            this.i0 = 0;
+            return;
+        } else {
+            this.dismiss();
+            return;
+        }
+    }
+
+    public final boolean w(android.content.Context p29, String p30, String p31)
+    {
+        this.x(1);
+        int v12_1 = 0;
+        if (p29 != null) {
+            Exception v0_10 = com.mycompany.app.main.MainUtil.F3(p29, p30, 0, 0, 0, 0, com.mycompany.app.main.MainUtil.G2(p29));
+            this.o0 = v0_10;
+            if (v0_10 != null) {
+                String v13_1 = com.mycompany.app.main.MainUtil.l0(p29);
+                if (!android.text.TextUtils.isEmpty(v13_1)) {
+                    int v14_0 = 500;
+                    long v6_4 = 1024;
+                    Exception v0_1;
+                    com.mycompany.app.main.MainUtil.z(p29, v13_1);
+                    this.o0.setDoInput(1);
+                    this.o0.connect();
+                    if (android.os.Build$VERSION.SDK_INT < 24) {
+                        this.c0 = ((long) this.o0.getContentLength());
+                    } else {
+                        this.c0 = com.google.common.primitives.a.a(this.o0);
+                    }
+                    if (this.c0 < 0) {
+                        this.c0 = 0;
+                    }
+                    this.d0 = 0;
+                    this.p0 = this.o0.getInputStream();
+                    this.q0 = com.mycompany.app.main.MainUtil.a1(v13_1, 0);
+                    Exception v0_60 = new byte[1024];
+                    int v2_28 = 0;
+                    while (!this.u()) {
+                        long v7_10 = this.p0.read(v0_60, v12_1, v6_4);
+                        if ((v7_10 == -1) || (this.u())) {
+                            break;
+                        }
+                        this.q0.write(v0_60, v12_1, v7_10);
+                        boolean v17_6 = v13_1;
+                        try {
+                            this.d0 = (this.d0 + ((long) v7_10));
+                            long v6_12 = System.currentTimeMillis();
+                        } catch (Exception v0_61) {
+                            v0_61.printStackTrace();
+                            v0_1 = 0;
+                            long v4_0;
+                            if (v0_1 == null) {
+                                v4_0 = v17_6;
+                            } else {
+                                int v12_0 = com.mycompany.app.main.MainUtil.H3(p29, p31);
+                                if (!com.mycompany.app.dialog.DialogSetFilter.x(p31)) {
+                                    v4_0 = v17_6;
+                                    v0_1 = com.mycompany.app.main.MainUtil.q(p29, v4_0, v12_0);
+                                } else {
+                                    boolean v10_0;
+                                    if (!android.text.TextUtils.isEmpty(p31)) {
+                                        v10_0 = p31.startsWith("https://cdn.jsdelivr.net/gh/");
+                                    } else {
+                                        v10_0 = 0;
+                                    }
+                                    int v18_0;
+                                    this.x(1);
+                                    if (!android.text.TextUtils.isEmpty(v17_6)) {
+                                        try {
+                                            String v3_0 = com.mycompany.app.main.MainUtil.Y0(v17_6);
+                                            try {
+                                                long v6_2 = new java.io.BufferedReader(new java.io.InputStreamReader(v3_0, java.nio.charset.StandardCharsets.UTF_8));
+                                                Exception v0_9 = 0;
+                                                long v7_2 = 0;
+                                                v18_0 = 0;
+                                            } catch (Exception v0_6) {
+                                                v6_2 = 0;
+                                                v7_2 = 0;
+                                                v18_0 = 0;
+                                                v0_6.printStackTrace();
+                                                if (v6_2 != 0) {
+                                                    try {
+                                                        v6_2.close();
+                                                    } catch (Exception v0_13) {
+                                                        v0_13.printStackTrace();
+                                                    }
+                                                }
+                                                if (v3_0 != null) {
+                                                    try {
+                                                        v3_0.close();
+                                                    } catch (Exception v0_14) {
+                                                        v0_14.printStackTrace();
+                                                    }
+                                                }
+                                                if (v7_2 == 0) {
+                                                    v18_0 = 0;
+                                                }
+                                            }
+                                            while(true) {
+                                                long v19_0 = v6_2.readLine();
+                                                if (v19_0 == 0) {
+                                                } else {
+                                                    if (this.u()) {
+                                                        break;
+                                                    }
+                                                    int v2_1 = v19_0.trim();
+                                                    if (!android.text.TextUtils.isEmpty(v2_1)) {
+                                                        if (!v2_1.startsWith("!#if")) {
+                                                            if (!v2_1.startsWith("!#endif")) {
+                                                                if (v0_9 == null) {
+                                                                    if (v2_1.startsWith("!#include ")) {
+                                                                        v7_2 = 1;
+                                                                    }
+                                                                    long v4_7;
+                                                                    if (v18_0 != 0) {
+                                                                        v4_7 = v18_0;
+                                                                    } else {
+                                                                        v4_7 = new java.util.ArrayList();
+                                                                    }
+                                                                    try {
+                                                                        v4_7.add(v2_1);
+                                                                        v18_0 = v4_7;
+                                                                    } catch (Exception v0_6) {
+                                                                        v18_0 = v4_7;
+                                                                    }
+                                                                } else {
+                                                                }
+                                                            } else {
+                                                                v0_9 = 0;
+                                                            }
+                                                        } else {
+                                                            v0_9 = (v2_1.contains("android") ^ 1);
+                                                        }
+                                                    } else {
+                                                    }
+                                                }
+                                            }
+                                        } catch (Exception v0_6) {
+                                            v3_0 = 0;
+                                        }
+                                    }
+                                    if ((v18_0 != 0) && (!v18_0.isEmpty())) {
+                                        boolean v17_5;
+                                        long v7_3 = v17_6;
+                                        long v6_3 = android.support.v4.media.a.k(v7_3, "kr1");
+                                        Exception v0_18 = new StringBuilder();
+                                        v0_18.append(v7_3);
+                                        v0_18.append("kr2");
+                                        com.mycompany.app.dialog.DialogUpdateFilter$6 v5_0 = v0_18.toString();
+                                        com.mycompany.app.main.MainUtil.z(p29, v6_3);
+                                        com.mycompany.app.main.MainUtil.z(p29, v5_0);
+                                        if (!v18_0.isEmpty()) {
+                                            try {
+                                                String v3_2 = com.mycompany.app.main.MainUtil.a1(v6_3, 0);
+                                                try {
+                                                    int v2_8 = new java.io.BufferedWriter(new java.io.OutputStreamWriter(v3_2, java.nio.charset.StandardCharsets.UTF_8));
+                                                    try {
+                                                        Exception v0_26 = v18_0.iterator();
+                                                        long v4_9 = 0;
+                                                        try {
+                                                            while (v0_26.hasNext()) {
+                                                                long v8_1 = ((String) v0_26.next());
+                                                                if (!this.u()) {
+                                                                    if (!android.text.TextUtils.isEmpty(v8_1)) {
+                                                                        if (!v8_1.startsWith("!#include ")) {
+                                                                            v2_8.write(v8_1);
+                                                                            v2_8.write("\n");
+                                                                            v4_9 = 1;
+                                                                        }
+                                                                    } else {
+                                                                    }
+                                                                } else {
+                                                                    break;
+                                                                }
+                                                            }
+                                                        } catch (Exception v0_27) {
+                                                            String v3_3 = v0_27;
+                                                            Exception v0_21 = v2_8;
+                                                            int v2_6 = v3_2;
+                                                            v3_3.printStackTrace();
+                                                            v3_2 = v2_6;
+                                                            v2_8 = v0_21;
+                                                        }
+                                                        if (v2_8 != 0) {
+                                                            try {
+                                                                v2_8.close();
+                                                            } catch (Exception v0_28) {
+                                                                v0_28.printStackTrace();
+                                                            }
+                                                        }
+                                                        if (v3_2 != null) {
+                                                            try {
+                                                                v3_2.close();
+                                                            } catch (Exception v0_29) {
+                                                                v0_29.printStackTrace();
+                                                            }
+                                                        }
+                                                        v17_5 = v4_9;
+                                                    } catch (Exception v0_27) {
+                                                        v4_9 = 0;
+                                                    }
+                                                } catch (Exception v0_25) {
+                                                    v2_6 = v3_2;
+                                                    v4_9 = 0;
+                                                    v3_3 = v0_25;
+                                                    v0_21 = 0;
+                                                }
+                                            } catch (Exception v0_20) {
+                                                v3_3 = v0_20;
+                                                v0_21 = 0;
+                                                v2_6 = 0;
+                                                v4_9 = 0;
+                                            }
+                                        } else {
+                                            v17_5 = 0;
+                                        }
+                                        this.r0 = 1;
+                                        int v18_1 = v18_0.iterator();
+                                        int v21 = 0;
+                                        while (v18_1.hasNext()) {
+                                            String v3_8;
+                                            int v26_1;
+                                            long v22_1;
+                                            String v25_1;
+                                            Exception v0_33 = ((String) v18_1.next());
+                                            if ((!android.text.TextUtils.isEmpty(v0_33)) && (v0_33.startsWith("!#include "))) {
+                                                Exception v0_34 = v0_33.substring(10);
+                                                if (!android.text.TextUtils.isEmpty(v0_34)) {
+                                                    Exception v0_36 = v0_34.trim();
+                                                    if (!android.text.TextUtils.isEmpty(v0_36)) {
+                                                        this.x(1);
+                                                        int v2_18 = new StringBuilder();
+                                                        if (!v10_0) {
+                                                            v2_18.append("https://raw.githubusercontent.com/List-KR/List-KR/master/");
+                                                        } else {
+                                                            v2_18.append("https://cdn.jsdelivr.net/gh/List-KR/List-KR@master/");
+                                                        }
+                                                        v2_18.append(v0_36);
+                                                        String v24 = v5_0;
+                                                        v25_1 = v6_3;
+                                                        v26_1 = v7_3;
+                                                        int v15 = -1;
+                                                        Exception v0_39 = com.mycompany.app.main.MainUtil.F3(p29, v2_18.toString(), 0, 0, 0, 0, com.mycompany.app.main.MainUtil.G2(p29));
+                                                        this.o0 = v0_39;
+                                                        if (v0_39 != null) {
+                                                            v0_39.setDoInput(1);
+                                                            this.o0.connect();
+                                                            if (android.os.Build$VERSION.SDK_INT < 24) {
+                                                                this.c0 = ((long) this.o0.getContentLength());
+                                                            } else {
+                                                                this.c0 = com.google.common.primitives.a.a(this.o0);
+                                                            }
+                                                            if (this.c0 < 0) {
+                                                                this.c0 = 0;
+                                                            }
+                                                            this.d0 = 0;
+                                                            this.p0 = this.o0.getInputStream();
+                                                            if (this.q0 != null) {
+                                                                v3_8 = v24;
+                                                            } else {
+                                                                v3_8 = v24;
+                                                                try {
+                                                                    this.q0 = com.mycompany.app.main.MainUtil.a1(v3_8, 0);
+                                                                } catch (Exception v0_47) {
+                                                                    v22_1 = 500;
+                                                                    v0_47.printStackTrace();
+                                                                    Exception v0_55 = 0;
+                                                                    this.x(1);
+                                                                    if (v0_55 != null) {
+                                                                        v21 = 1;
+                                                                    }
+                                                                    v5_0 = v3_8;
+                                                                    v14_0 = v22_1;
+                                                                    v6_3 = v25_1;
+                                                                    v7_3 = v26_1;
+                                                                }
+                                                                Exception v0_53 = new byte[1024];
+                                                                long v4_15 = 0;
+                                                                while (!this.u()) {
+                                                                    long v6_8 = this.p0.read(v0_53, 0, 1024);
+                                                                    if ((v6_8 == v15) || (this.u())) {
+                                                                        break;
+                                                                    }
+                                                                    this.q0.write(v0_53, 0, v6_8);
+                                                                    this.d0 = (this.d0 + ((long) v6_8));
+                                                                    long v6_9 = System.currentTimeMillis();
+                                                                    if (v4_15 == 0) {
+                                                                        v22_1 = 500;
+                                                                        try {
+                                                                            long v4_16 = this.b0;
+                                                                        } catch (Exception v0_47) {
+                                                                        }
+                                                                        if (v4_16 != 0) {
+                                                                            v4_16.post(new com.mycompany.app.dialog.DialogUpdateFilter$6(this));
+                                                                            v4_15 = v6_9;
+                                                                        } else {
+                                                                            v0_55 = 1;
+                                                                        }
+                                                                    } else {
+                                                                        v22_1 = 500;
+                                                                        if ((v6_9 - v4_15) > 500) {
+                                                                        }
+                                                                    }
+                                                                    v15 = -1;
+                                                                }
+                                                                v22_1 = 500;
+                                                            }
+                                                            try {
+                                                            } catch (Exception v0_47) {
+                                                            }
+                                                        } else {
+                                                            v3_8 = v24;
+                                                            int v14 = 0;
+                                                            v22_1 = 500;
+                                                        }
+                                                    } else {
+                                                        v3_8 = v5_0;
+                                                        v25_1 = v6_3;
+                                                        v26_1 = v7_3;
+                                                        v22_1 = v14_0;
+                                                        v14 = 0;
+                                                    }
+                                                }
+                                            }
+                                        }
+                                        int v2_11;
+                                        String v3_4 = v5_0;
+                                        String v25_0 = v6_3;
+                                        int v26_0 = v7_3;
+                                        this.r0 = 0;
+                                        this.x(1);
+                                        if (v21 == 0) {
+                                            v2_11 = v25_0;
+                                            v4_0 = v26_0;
+                                            v0_1 = com.mycompany.app.main.MainUtil.q(p29, v4_0, v12_0);
+                                        } else {
+                                            v2_11 = v25_0;
+                                            if (v17_5) {
+                                                v17_5 = com.mycompany.app.main.MainUtil.V5(p29, v2_11, v3_4);
+                                            }
+                                            if (!v17_5) {
+                                                v0_1 = com.mycompany.app.main.MainUtil.q(p29, v3_4, v12_0);
+                                            } else {
+                                                v0_1 = com.mycompany.app.main.MainUtil.q(p29, v2_11, v12_0);
+                                            }
+                                            v4_0 = v26_0;
+                                        }
+                                        com.mycompany.app.main.MainUtil.z(p29, v2_11);
+                                        com.mycompany.app.main.MainUtil.z(p29, v3_4);
+                                    } else {
+                                        v4_0 = v17_6;
+                                        v0_1 = com.mycompany.app.main.MainUtil.q(p29, v4_0, v12_0);
+                                    }
+                                }
+                            }
+                            com.mycompany.app.main.MainUtil.z(p29, v4_0);
+                            this.x(1);
+                            return v0_1;
+                        }
+                        if ((v2_28 == 0) || ((v6_12 - v2_28) > 500)) {
+                            int v2_29 = this.b0;
+                            if (v2_29 != 0) {
+                                v2_29.post(new com.mycompany.app.dialog.DialogUpdateFilter$4(this));
+                                v2_28 = v6_12;
+                            } else {
+                                v0_1 = 1;
+                            }
+                        }
+                        v13_1 = v17_6;
+                        v6_4 = 1024;
+                        v12_1 = 0;
+                    }
+                    v17_6 = v13_1;
+                } else {
+                    return 0;
+                }
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final void x(boolean p3)
+    {
+        if (!this.r0) {
+            com.mycompany.app.dialog.DialogUpdateFilter$5 v0_4 = this.q0;
+            if (v0_4 != null) {
+                try {
+                    v0_4.close();
+                } catch (com.mycompany.app.dialog.DialogUpdateFilter$5 v0_5) {
+                    v0_5.printStackTrace();
+                }
+                this.q0 = 0;
+            }
+        }
+        com.mycompany.app.dialog.DialogUpdateFilter$5 v0_6 = this.p0;
+        if (v0_6 != null) {
+            try {
+                v0_6.close();
+            } catch (com.mycompany.app.dialog.DialogUpdateFilter$5 v0_1) {
+                v0_1.printStackTrace();
+            }
+            this.p0 = 0;
+        }
+        if (p3 == null) {
+            java.net.HttpURLConnection v3_1 = this.o0;
+            this.o0 = 0;
+            if (v3_1 != null) {
+                this.k(new com.mycompany.app.dialog.DialogUpdateFilter$5(v3_1));
+                return;
+            } else {
+                return;
+            }
+        } else {
+            java.net.HttpURLConnection v3_2 = this.o0;
+            if (v3_2 != null) {
+                v3_2.disconnect();
+                this.o0 = 0;
+            }
+            return;
+        }
+    }
+}

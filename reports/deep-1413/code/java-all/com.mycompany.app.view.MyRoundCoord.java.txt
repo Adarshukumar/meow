@@ -1,0 +1,46 @@
+package com.mycompany.app.view;
+public class MyRoundCoord extends androidx.coordinatorlayout.widget.CoordinatorLayout {
+    public final boolean G;
+    public final int H;
+    public int I;
+
+    public MyRoundCoord(android.app.Activity p2)
+    {
+        super(p2, 0);
+        super.G = 1;
+        super.H = com.mycompany.app.main.MainApp.f1;
+        super.setOutlineProvider(new com.mycompany.app.view.MyRoundCoord$1(super));
+        super.setClipToOutline(1);
+        return;
+    }
+
+    public final void dispatchDraw(android.graphics.Canvas p2)
+    {
+        if (this.G) {
+            int v0_1 = this.I;
+            if (v0_1 != 0) {
+                p2.drawColor(v0_1);
+            }
+            super.dispatchDraw(p2);
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void invalidate()
+    {
+        if (this.G) {
+            super.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public void setBackColor(int p1)
+    {
+        this.I = p1;
+        return;
+    }
+}

@@ -1,0 +1,206 @@
+package com.mycompany.app.main.list;
+public class MainListAgent extends com.mycompany.app.setting.CastActivity {
+    public boolean j1;
+    public boolean k1;
+    public com.mycompany.app.view.MyStatusRelative l1;
+    public com.mycompany.app.view.MyRecyclerView m1;
+    public com.mycompany.app.main.MainSelectAdapter n1;
+    public com.mycompany.app.main.MainListView o1;
+    public int p1;
+
+    public MainListAgent()
+    {
+        return;
+    }
+
+    public static void s0(com.mycompany.app.main.list.MainListAgent p0, int p1, String p2, boolean p3)
+    {
+        p0.getClass();
+        if (!p3) {
+            android.content.Context v1_4 = (p1 + 100);
+            if ((com.mycompany.app.pref.PrefZtwo.l != v1_4) || (!com.mycompany.app.main.MainUtil.V4(com.mycompany.app.pref.PrefZtwo.m, p2))) {
+                com.mycompany.app.pref.PrefZtwo.l = v1_4;
+                com.mycompany.app.pref.PrefZtwo.m = p2;
+                com.mycompany.app.pref.PrefZtwo.s(p0.N0);
+            }
+        } else {
+            if (com.mycompany.app.pref.PrefZtwo.l != p1) {
+                com.mycompany.app.pref.PrefZtwo.l = p1;
+                com.mycompany.app.pref.PrefZtwo.m = 0;
+                com.mycompany.app.pref.PrefZtwo.s(p0.N0);
+            }
+        }
+        p0.finish();
+        return;
+    }
+
+    public final boolean dispatchTouchEvent(android.view.MotionEvent p2)
+    {
+        com.mycompany.app.main.MainListView v0 = this.o1;
+        if (v0 != null) {
+            v0.m(p2);
+        }
+        return super.dispatchTouchEvent(p2);
+    }
+
+    public final void finish()
+    {
+        if (this.k1) {
+            int v1_1 = com.mycompany.app.pref.PrefZtwo.l;
+            if (this.p1 != v1_1) {
+                this.p1 = v1_1;
+                android.content.Intent v0_3 = new android.content.Intent();
+                v0_3.putExtra("EXTRA_TYPE", 42);
+                this.setResult(-1, v0_3);
+            }
+        }
+        super.finish();
+        return;
+    }
+
+    public final void onBackPressed()
+    {
+        boolean v0_0 = this.o1;
+        if ((!v0_0) || (!v0_0.G())) {
+            super.onBackPressed();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onConfigurationChanged(android.content.res.Configuration p3)
+    {
+        super.onConfigurationChanged(p3);
+        int v0_0 = this.o1;
+        if (v0_0 != 0) {
+            if (v0_0.T(p3)) {
+                com.mycompany.app.main.MainSelectAdapter v3_4 = this.l1;
+                if (v3_4 != null) {
+                    int v1_1;
+                    int v0_4 = this.getWindow();
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        v1_1 = -460552;
+                    } else {
+                        v1_1 = -16777216;
+                    }
+                    v3_4.b(v0_4, v1_1);
+                }
+                com.mycompany.app.main.MainSelectAdapter v3_1 = this.m1;
+                if (v3_1 != null) {
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        v3_1.setBackgroundColor(-1);
+                    } else {
+                        v3_1.setBackgroundColor(-14606047);
+                    }
+                    this.n1.e();
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onCreate(android.os.Bundle p10)
+    {
+        super.onCreate(p10);
+        com.mycompany.app.main.MainListView v10_1 = 1;
+        this.j1 = 1;
+        this.k1 = this.getIntent().getBooleanExtra("EXTRA_POPUP", 0);
+        this.p1 = com.mycompany.app.pref.PrefZtwo.l;
+        com.mycompany.app.main.MainUtil.N6(this);
+        this.setContentView(com.mycompany.app.soulbrowser.R$layout.main_list_agent);
+        this.l1 = ((com.mycompany.app.view.MyStatusRelative) this.findViewById(com.mycompany.app.soulbrowser.R$id.main_layout));
+        this.m1 = ((com.mycompany.app.view.MyRecyclerView) this.findViewById(com.mycompany.app.soulbrowser.R$id.default_view));
+        this.l1.setWindow(this.getWindow());
+        this.initMainScreenOn(this.l1);
+        if (!com.mycompany.app.main.MainApp.B1) {
+            this.m1.setBackgroundColor(-1);
+        } else {
+            this.m1.setBackgroundColor(-14606047);
+        }
+        this.m1.setLayoutManager(new com.mycompany.app.view.MyManagerLinear(1));
+        java.util.ArrayList v4_1 = new java.util.ArrayList();
+        com.mycompany.app.main.list.MainListAgent$2 v3_0 = com.mycompany.app.main.MainConst.A;
+        v4_1.add(new com.mycompany.app.main.MainSelectAdapter$MainSelectItem(0, com.mycompany.app.soulbrowser.R$drawable.outline_public_black_24, v3_0[0], "S"));
+        v4_1.add(new com.mycompany.app.main.MainSelectAdapter$MainSelectItem(v10_1, com.mycompany.app.soulbrowser.R$drawable.outline_public_black_24, v3_0[v10_1], "A"));
+        v4_1.add(new com.mycompany.app.main.MainSelectAdapter$MainSelectItem(2, com.mycompany.app.soulbrowser.R$drawable.outline_public_black_24, v3_0[2], "I"));
+        v4_1.add(new com.mycompany.app.main.MainSelectAdapter$MainSelectItem(3, com.mycompany.app.soulbrowser.R$drawable.outline_public_black_24, v3_0[3], "I"));
+        java.util.Iterator v0_26 = new com.mycompany.app.main.MainSelectAdapter;
+        v0_26(v4_1, com.mycompany.app.pref.PrefZtwo.l, 2, 1, new com.mycompany.app.main.list.MainListAgent$1(this));
+        this.n1 = v0_26;
+        this.m1.setAdapter(v0_26);
+        java.util.Iterator v0_29 = new com.mycompany.app.main.MainListView$ListViewConfig();
+        v0_29.a = 35;
+        v0_29.b = 1;
+        v0_29.e = this.l1;
+        v0_29.f = com.mycompany.app.soulbrowser.R$string.user_agent;
+        v0_29.g = 0;
+        v0_29.h = 1;
+        v0_29.i = 1;
+        v0_29.j = 1;
+        v0_29.k = 1;
+        this.o1 = new com.mycompany.app.main.MainListView(this, this.N0, v0_29, new com.mycompany.app.main.list.MainListAgent$2(this));
+        java.util.Iterator v0_1 = com.mycompany.app.pref.PrefZtwo.l;
+        if (v0_1 < 4) {
+            com.mycompany.app.main.MainSelectAdapter v1_2 = this.n1;
+            com.mycompany.app.main.MainSelectAdapter$MainSelectItem v2_0 = v1_2.c;
+            if (v2_0 != null) {
+                v1_2.e = v0_1;
+                java.util.Iterator v0_2 = v2_0.iterator();
+                while (v0_2.hasNext()) {
+                    ((com.mycompany.app.main.MainSelectAdapter$MainSelectItem) v0_2.next()).i = 1;
+                }
+                v1_2.e();
+            }
+        }
+        this.o1.E(0);
+        return;
+    }
+
+    public final void onDestroy()
+    {
+        super.onDestroy();
+        com.mycompany.app.main.MainListView v0_0 = this.m1;
+        if (v0_0 != null) {
+            v0_0.m0();
+            this.m1 = 0;
+        }
+        com.mycompany.app.main.MainListView v0_2 = this.n1;
+        if (v0_2 != null) {
+            v0_2.t();
+            this.n1 = 0;
+        }
+        com.mycompany.app.main.MainListView v0_1 = this.o1;
+        if (v0_1 != null) {
+            v0_1.H();
+            this.o1 = 0;
+        }
+        this.l1 = 0;
+        return;
+    }
+
+    public final void onPause()
+    {
+        boolean v0 = this.isFinishing();
+        super.onPause();
+        com.mycompany.app.main.MainListView v1 = this.o1;
+        if (v1 != null) {
+            v1.J(v0);
+        }
+        return;
+    }
+
+    public final void onResume()
+    {
+        super.onResume();
+        int v0_1 = (this.j1 ^ 1);
+        this.j1 = 0;
+        com.mycompany.app.main.MainListView v1_1 = this.o1;
+        if (v1_1 != null) {
+            v1_1.K(v0_1, v0_1);
+        }
+        return;
+    }
+}

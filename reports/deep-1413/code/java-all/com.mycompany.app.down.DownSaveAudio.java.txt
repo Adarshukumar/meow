@@ -1,0 +1,399 @@
+package com.mycompany.app.down;
+public class DownSaveAudio {
+
+    public static void a(android.content.Context p26, com.mycompany.app.main.MainDownSvc$DownItem p27, String p28, int p29, int p30, boolean p31, com.mycompany.app.main.MainDownSvc$DownSaveListener p32)
+    {
+        if ((p27 != null) && (p32 != null)) {
+            if ((!android.text.TextUtils.isEmpty(p28)) && (!android.text.TextUtils.isEmpty(p27.l))) {
+                int v4_0 = p27.B;
+                long v1_3 = android.support.v4.media.a.t(p27.m, "/");
+                v1_3.append(com.mycompany.app.main.MainUtil.q1(0, 1));
+                v1_3.append("a");
+                long v1_1 = v1_3.toString();
+                int v7_3 = com.mycompany.app.main.MainDownSvc.k(v1_1);
+                android.content.Context v9_2 = new java.io.File(v7_3).length();
+                if (v9_2 <= 0) {
+                    byte[] v14_1 = com.mycompany.app.main.MainUtil.d1(p26, v1_1);
+                    String v19 = v7_3;
+                    if (!p31) {
+                        p27.p = (p27.p + v14_1);
+                    }
+                    int v6_8 = p27.o;
+                    long v20 = v4_0;
+                    if (v6_8 != 0) {
+                        String v3_5 = p27.p;
+                        if (v6_8 < v3_5) {
+                            p27.o = v3_5;
+                        }
+                    }
+                    if (p27.p > p27.q) {
+                        p27.q = 0;
+                    }
+                    String v3_7 = v20 cmp 0;
+                    if ((v3_7 <= null) || (v14_1 < v20)) {
+                        int v4_8 = v19;
+                        int v5_1 = p27.c;
+                        long v22 = v14_1;
+                        int v6_10 = com.mycompany.app.main.MainUtil.E3(-1, -1, p26, p28, p27.g, 0);
+                        if (v6_10 != 0) {
+                            int v7_9;
+                            byte[] v14_3 = v22;
+                            if (v14_3 <= 0) {
+                                v7_9 = 0;
+                            } else {
+                                v7_9 = 1;
+                            }
+                            long v17_0 = 0;
+                            if (v7_9 == 0) {
+                                try {
+                                    int v13_1;
+                                    int v23;
+                                    int v16_2;
+                                    int v7_0;
+                                    long v24;
+                                    int v15_0;
+                                    v6_10.setDoInput(1);
+                                    v6_10.connect();
+                                    int v0_1 = com.mycompany.app.main.MainUtil.g3(v6_10.getResponseCode());
+                                } catch (int v0_2) {
+                                    v24 = v1_1;
+                                    v1_1 = 0;
+                                    int v16_0 = p29;
+                                    v15_0 = p30;
+                                    v23 = 0;
+                                    int v18_0 = 0;
+                                    v0_2.printStackTrace();
+                                    v13_1 = v18_0;
+                                    v5_1 = 4;
+                                    v7_0 = 0;
+                                }
+                                if (v0_1 != 1) {
+                                    if (v0_1 != 2) {
+                                        try {
+                                            int v13_0 = v6_10.getInputStream();
+                                            try {
+                                                v7_0 = com.mycompany.app.main.MainUtil.a1(v1_1, v7_9);
+                                                int v0_3 = 1024;
+                                                try {
+                                                    byte[] v14_0 = new byte[1024];
+                                                    v15_0 = p30;
+                                                    v18_0 = 0;
+                                                    try {
+                                                        while (p27.c == 1) {
+                                                            long v11_1 = v13_0.read(v14_0, 0, v0_3);
+                                                            if (v11_1 == -1) {
+                                                                break;
+                                                            }
+                                                            long v12_1 = v1_1;
+                                                            int v30_1 = v11_1;
+                                                            try {
+                                                                int v10_3 = (p27.p + ((long) v11_1));
+                                                                p27.p = v10_3;
+                                                                int v0_6 = p27.o;
+                                                            } catch (int v0_4) {
+                                                                v24 = v12_1;
+                                                                v23 = v13_0;
+                                                                v1_1 = 0;
+                                                                int v16_1 = 0;
+                                                                v18_0 = 1;
+                                                                try {
+                                                                    v0_4.printStackTrace();
+                                                                    v15_0 = v16_1;
+                                                                    try {
+                                                                        v17_0 = v7_0;
+                                                                        v13_1 = v18_0;
+                                                                        v7_0 = 0;
+                                                                    } catch (int v0_2) {
+                                                                        v17_0 = v7_0;
+                                                                        v16_0 = 0;
+                                                                    }
+                                                                    if (p27.c == 1) {
+                                                                        v16_2 = 1;
+                                                                        v16_0 = v1_1;
+                                                                        v1_1 = v16_2;
+                                                                        if (v17_0 != 0) {
+                                                                            try {
+                                                                                v17_0.close();
+                                                                            } catch (int v0_18) {
+                                                                                v0_18.printStackTrace();
+                                                                            }
+                                                                        }
+                                                                        if (v23 != 0) {
+                                                                            try {
+                                                                                v23.close();
+                                                                            } catch (int v0_19) {
+                                                                                v0_19.printStackTrace();
+                                                                            }
+                                                                        }
+                                                                        v6_10.disconnect();
+                                                                        if (v1_1 != 0) {
+                                                                            new java.io.File(v24).renameTo(new java.io.File(v4_8));
+                                                                        }
+                                                                        if (p27.c == 1) {
+                                                                            if (v5_1 != 2) {
+                                                                                if (v5_1 != 4) {
+                                                                                    p32.e(p27);
+                                                                                } else {
+                                                                                    com.mycompany.app.down.DownSaveAudio.b(p26, p27, p28, v16_0, v15_0, v7_0, v13_1, p32);
+                                                                                }
+                                                                            } else {
+                                                                                p32.c(p27);
+                                                                            }
+                                                                            return;
+                                                                        } else {
+                                                                            return;
+                                                                        }
+                                                                        return;
+                                                                    }
+                                                                } catch (int v0_2) {
+                                                                    v17_0 = v7_0;
+                                                                    v15_0 = v16_1;
+                                                                }
+                                                            } catch (int v0_2) {
+                                                                v24 = v12_1;
+                                                                v23 = v13_0;
+                                                                v1_1 = 0;
+                                                                v17_0 = v7_0;
+                                                                v15_0 = 0;
+                                                                v16_0 = 0;
+                                                                v18_0 = 1;
+                                                            }
+                                                            if ((v0_6 == 0) || (v0_6 >= v10_3)) {
+                                                                int v0_7 = p27.q;
+                                                                v24 = v12_1;
+                                                                v23 = v13_0;
+                                                                v12_1 = 0;
+                                                                if (v0_7 > 0) {
+                                                                    int v0_8 = (v0_7 + ((long) (v30_1 / 10)));
+                                                                    p27.q = v0_8;
+                                                                    if (v10_3 <= v0_8) {
+                                                                        int v10_4 = p27.o;
+                                                                        if (v0_8 > v10_4) {
+                                                                            p27.q = v10_4;
+                                                                        }
+                                                                    } else {
+                                                                        p27.q = 0;
+                                                                    }
+                                                                }
+                                                                v1_1 = 0;
+                                                                try {
+                                                                    v7_0.write(v14_0, 0, v30_1);
+                                                                    int v10_6 = System.currentTimeMillis();
+                                                                    long v12_5 = p27.t;
+                                                                } catch (int v0_4) {
+                                                                } catch (int v0_2) {
+                                                                }
+                                                                if ((v12_5 == 0) || ((v10_6 - v12_5) > 1000)) {
+                                                                    p27.t = v10_6;
+                                                                    if (p27.c == 1) {
+                                                                        p32.d(p27);
+                                                                    }
+                                                                }
+                                                                v13_0 = v23;
+                                                                v1_1 = v24;
+                                                                v0_3 = 1024;
+                                                                v15_0 = 0;
+                                                                v18_0 = 1;
+                                                            } else {
+                                                                try {
+                                                                    p27.o = v10_3;
+                                                                } catch (int v0_2) {
+                                                                    v17_0 = v7_0;
+                                                                    v24 = v12_1;
+                                                                    v23 = v13_0;
+                                                                }
+                                                            }
+                                                            v1_1 = 0;
+                                                        }
+                                                    } catch (int v0_4) {
+                                                        v24 = v1_1;
+                                                        v23 = v13_0;
+                                                        v1_1 = 0;
+                                                        v16_1 = v15_0;
+                                                    } catch (int v0_2) {
+                                                        v24 = v1_1;
+                                                        v23 = v13_0;
+                                                        v1_1 = 0;
+                                                    }
+                                                    v24 = v1_1;
+                                                    v23 = v13_0;
+                                                    v1_1 = 0;
+                                                } catch (int v0_2) {
+                                                    v24 = v1_1;
+                                                    v23 = v13_0;
+                                                    v1_1 = 0;
+                                                    v15_0 = p30;
+                                                    v17_0 = v7_0;
+                                                    v16_0 = 0;
+                                                }
+                                            } catch (int v0_2) {
+                                                v24 = v1_1;
+                                                v23 = v13_0;
+                                                v1_1 = 0;
+                                                v15_0 = p30;
+                                            }
+                                        } catch (int v0_2) {
+                                            v24 = v1_1;
+                                            v1_1 = 0;
+                                            v15_0 = p30;
+                                            v23 = 0;
+                                        }
+                                    } else {
+                                        try {
+                                            int v0_16 = v6_10.getHeaderField("Location");
+                                            try {
+                                                if ((!android.webkit.URLUtil.isNetworkUrl(v0_16)) || (v0_16.equals(p28))) {
+                                                    v7_0 = 0;
+                                                } else {
+                                                    v7_0 = v0_16;
+                                                }
+                                            } catch (int v0_2) {
+                                                v15_0 = p30;
+                                                v24 = v1_1;
+                                                v23 = 0;
+                                                v1_1 = 0;
+                                            }
+                                            v15_0 = p30;
+                                            v24 = v1_1;
+                                            v23 = 0;
+                                            v1_1 = 0;
+                                            v5_1 = 4;
+                                            v13_1 = 0;
+                                        } catch (int v0_2) {
+                                        }
+                                    }
+                                    v16_2 = 0;
+                                } else {
+                                    v15_0 = p30;
+                                    v24 = v1_1;
+                                    v23 = 0;
+                                    v5_1 = 4;
+                                    v7_0 = 0;
+                                    v13_1 = 0;
+                                    v16_2 = 0;
+                                    v1_1 = (p29 + 1);
+                                }
+                            } else {
+                                int v13_7 = new StringBuilder("bytes=");
+                                v13_7.append(v14_3);
+                                v13_7.append("-");
+                                if (v3_7 > null) {
+                                    v13_7.append((v20 - 1));
+                                }
+                                v6_10.setRequestProperty("Accept-Ranges", "bytes");
+                                v6_10.setRequestProperty("Range", v13_7.toString());
+                            }
+                        } else {
+                            if (p27.c == 1) {
+                                com.mycompany.app.down.DownSaveAudio.b(p26, p27, p28, 0, p30, 0, 0, p32);
+                                return;
+                            } else {
+                                return;
+                            }
+                        }
+                    } else {
+                        new java.io.File(v1_1).renameTo(new java.io.File(v19));
+                        if (p27.c == 1) {
+                            p32.e(p27);
+                        }
+                        return;
+                    }
+                } else {
+                    if (!p31) {
+                        p27.p = (p27.p + v9_2);
+                    }
+                    int v0_29 = p27.o;
+                    if (v0_29 != 0) {
+                        int v4_5 = p27.p;
+                        if (v0_29 < v4_5) {
+                            p27.o = v4_5;
+                        }
+                    }
+                    if (p27.p > p27.q) {
+                        p27.q = 0;
+                    }
+                    if (p27.c == 1) {
+                        p32.e(p27);
+                    }
+                    return;
+                }
+            } else {
+                if (p27.c == 1) {
+                    p32.b(p27);
+                } else {
+                    return;
+                }
+            }
+        }
+        return;
+    }
+
+    public static void b(android.content.Context p14, com.mycompany.app.main.MainDownSvc$DownItem p15, String p16, int p17, int p18, String p19, boolean p20, com.mycompany.app.main.MainDownSvc$DownSaveListener p21)
+    {
+        com.mycompany.app.down.DownSaveAudio$1 v1_0 = p18;
+        if ((p15 != null) && (p21 != null)) {
+            String v7;
+            com.mycompany.app.down.DownSaveAudio$2 v10_0;
+            android.content.Context v4_5;
+            android.content.Context v4_3;
+            if (p17 <= 0) {
+                if (android.text.TextUtils.isEmpty(p19)) {
+                    if ((p20) || (android.text.TextUtils.isEmpty(p15.g))) {
+                        if (p18 >= com.mycompany.app.pref.PrefZone.e0) {
+                            p21.b(p15);
+                            return;
+                        } else {
+                            v1_0 = (p18 + 1);
+                            v4_3 = 2000;
+                            v7 = p16;
+                            v10_0 = v4_3;
+                            v4_5 = v1_0;
+                            if (v10_0 != 0) {
+                                android.os.Handler v12 = p21.a();
+                                if (v12 != null) {
+                                    try {
+                                        com.mycompany.app.down.DownSaveAudio$1 v13 = new com.mycompany.app.down.DownSaveAudio$1;
+                                        v13(p17, v4_5, p14, p15, p21, v7);
+                                        v12.postDelayed(v13, v10_0);
+                                    } catch (OutOfMemoryError v0_1) {
+                                        v0_1.printStackTrace();
+                                        p21.b(p15);
+                                    }
+                                    return;
+                                } else {
+                                    p21.b(p15);
+                                    return;
+                                }
+                            } else {
+                                try {
+                                    com.mycompany.app.down.DownSaveAudio$2 v10_1 = new com.mycompany.app.down.DownSaveAudio$2;
+                                    v10_1(p17, v4_5, p14, p15, p21, v7);
+                                    com.mycompany.app.main.MainApp.H(p14, v10_1);
+                                } catch (OutOfMemoryError v0_2) {
+                                    v0_2.printStackTrace();
+                                    p21.b(p15);
+                                }
+                                return;
+                            }
+                        }
+                    } else {
+                        p15.g = 0;
+                        v7 = p16;
+                    }
+                } else {
+                    v7 = p19;
+                }
+                v4_5 = p18;
+                v10_0 = 0;
+            } else {
+                if (p17 >= 360) {
+                    p21.c(p15);
+                    return;
+                } else {
+                    v4_3 = 10000;
+                }
+            }
+        }
+        return;
+    }
+}

@@ -1,0 +1,428 @@
+package com.mycompany.app.lock;
+public class PassActivity extends com.mycompany.app.main.MainActivity {
+    public static final synthetic int h1;
+    public android.content.Context N0;
+    public android.view.View O0;
+    public com.mycompany.app.lock.PassActivity$SystemRunnable P0;
+    public com.mycompany.app.view.MyStatusRelative Q0;
+    public android.widget.ImageView R0;
+    public android.widget.TextView S0;
+    public com.mycompany.app.view.MyButtonRelative T0;
+    public android.widget.EditText U0;
+    public android.view.View V0;
+    public com.mycompany.app.view.MyButtonImage W0;
+    public com.mycompany.app.view.MyButtonText X0;
+    public com.mycompany.app.view.MyLineText Y0;
+    public android.widget.TextView Z0;
+    public int a1;
+    public int b1;
+    public String c1;
+    public boolean d1;
+    public boolean e1;
+    public String f1;
+    public com.mycompany.app.dialog.DialogLockReset g1;
+
+    public PassActivity()
+    {
+        return;
+    }
+
+    public static void j0(com.mycompany.app.lock.PassActivity p3)
+    {
+        if (p3.g1 == null) {
+            p3.n0();
+            com.mycompany.app.dialog.DialogLockReset v0_2 = new com.mycompany.app.dialog.DialogLockReset(p3, p3.a1, new com.mycompany.app.lock.PassActivity$12(p3));
+            p3.g1 = v0_2;
+            v0_2.setOnDismissListener(new com.mycompany.app.lock.PassActivity$13(p3));
+        }
+        return;
+    }
+
+    public static void k0(com.mycompany.app.lock.PassActivity p9)
+    {
+        android.content.Context v0_0 = p9.U0;
+        if (v0_0 != null) {
+            android.content.Context v0_13 = com.mycompany.app.main.MainUtil.N0(v0_0, 0);
+            if (!android.text.TextUtils.isEmpty(v0_13)) {
+                if (p9.b1 != 1) {
+                    String v1_1;
+                    String v1_0 = p9.a1;
+                    if (v1_0 != 1) {
+                        if (v1_0 != 2) {
+                            if (v1_0 != 3) {
+                                v1_1 = com.mycompany.app.pref.PrefSecret.q;
+                            } else {
+                                v1_1 = com.mycompany.app.pref.PrefSecret.B;
+                            }
+                        } else {
+                            v1_1 = com.mycompany.app.pref.PrefSecret.z;
+                        }
+                    } else {
+                        v1_1 = com.mycompany.app.pref.PrefSecret.x;
+                    }
+                    if (v0_13.equals(v1_1)) {
+                        if (p9.b1 != 4) {
+                            if (android.text.TextUtils.isEmpty(p9.c1)) {
+                                p9.setResult(-1);
+                                p9.finish();
+                            } else {
+                                android.content.Context v0_12 = com.mycompany.app.main.MainUtil.V3(p9.getApplicationContext());
+                                v0_12.putExtra("EXTRA_PATH", p9.c1);
+                                p9.startActivity(v0_12);
+                            }
+                        } else {
+                            p9.m0();
+                        }
+                    } else {
+                        p9.U0.selectAll();
+                        p9.S0.setText(com.mycompany.app.soulbrowser.R$string.wrong_input);
+                    }
+                } else {
+                    if (v0_13.length() >= 4) {
+                        int v5_3;
+                        p9.Y0.setEnabled(1);
+                        if (!com.mycompany.app.main.MainApp.B1) {
+                            v5_3 = -14784824;
+                        } else {
+                            v5_3 = -328966;
+                        }
+                        p9.Y0.setTextColor(v5_3);
+                        int v5_0 = -2434342;
+                        if (p9.e1) {
+                            if (v0_13.equals(p9.f1)) {
+                                android.content.Context v0_17 = p9.a1;
+                                if (v0_17 != 1) {
+                                    if (v0_17 != 2) {
+                                        if (v0_17 != 3) {
+                                            com.mycompany.app.pref.PrefSecret.p = 3;
+                                            com.mycompany.app.pref.PrefSecret.q = p9.f1;
+                                            com.mycompany.app.pref.PrefSecret.t(p9.N0);
+                                        } else {
+                                            com.mycompany.app.pref.PrefSecret.A = 3;
+                                            com.mycompany.app.pref.PrefSecret.B = p9.f1;
+                                            com.mycompany.app.pref.PrefSecret.v(p9.N0);
+                                        }
+                                    } else {
+                                        com.mycompany.app.pref.PrefSecret.y = 3;
+                                        com.mycompany.app.pref.PrefSecret.z = p9.f1;
+                                        com.mycompany.app.pref.PrefSecret.s(p9.N0);
+                                    }
+                                } else {
+                                    com.mycompany.app.pref.PrefSecret.w = 3;
+                                    com.mycompany.app.pref.PrefSecret.x = p9.f1;
+                                    com.mycompany.app.pref.PrefSecret.u(p9.N0);
+                                }
+                                p9.setResult(-1);
+                                p9.finish();
+                            } else {
+                                p9.U0.selectAll();
+                                p9.S0.setText(com.mycompany.app.soulbrowser.R$string.wrong_input);
+                                p9.Z0.setEnabled(0);
+                                if (com.mycompany.app.main.MainApp.B1) {
+                                    v5_0 = -8355712;
+                                }
+                                p9.Z0.setTextColor(v5_0);
+                            }
+                        } else {
+                            p9.e1 = 1;
+                            p9.f1 = v0_13;
+                            p9.U0.setText(0);
+                            p9.S0.setText(com.mycompany.app.soulbrowser.R$string.reinput);
+                            p9.Z0.setText(com.mycompany.app.soulbrowser.R$string.apply);
+                            p9.Z0.setEnabled(0);
+                            if (com.mycompany.app.main.MainApp.B1) {
+                                v5_0 = -8355712;
+                            }
+                            p9.Z0.setTextColor(v5_0);
+                        }
+                    }
+                }
+            }
+        }
+        return;
+    }
+
+    public final void l0(android.content.Intent p4)
+    {
+        if (p4) {
+            this.a1 = p4.getIntExtra("EXTRA_PASS", 0);
+            String v0_8 = p4.getIntExtra("EXTRA_TYPE", 0);
+            this.b1 = v0_8;
+            if (v0_8 != null) {
+                this.c1 = 0;
+            } else {
+                this.c1 = p4.getStringExtra("EXTRA_PATH");
+            }
+            if (this.b1 != 4) {
+                this.d1 = 0;
+            } else {
+                this.d1 = p4.getBooleanExtra("EXTRA_VOICE", 0);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void m0()
+    {
+        androidx.core.app.ActivityCompat.n(this);
+        android.content.Intent v0_1 = new android.content.Intent(this.getApplicationContext(), com.mycompany.app.widget.WidgetSearchActivity);
+        v0_1.putExtra("EXTRA_LOCK", 1);
+        v0_1.putExtra("EXTRA_VOICE", this.d1);
+        this.startActivity(v0_1);
+        return;
+    }
+
+    public final void n0()
+    {
+        int v0_0 = this.g1;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.g1 = 0;
+        }
+        return;
+    }
+
+    public final void o0()
+    {
+        com.mycompany.app.view.MyButtonText v0_0 = this.U0;
+        if (v0_0 != null) {
+            this.e1 = 0;
+            this.f1 = 0;
+            v0_0.setText(0);
+            com.mycompany.app.view.MyButtonText v0_27 = this.b1;
+            if (v0_27 != 1) {
+                if (v0_27 != 2) {
+                    if (v0_27 != 3) {
+                        this.X0.setVisibility(0);
+                        this.Y0.setVisibility(8);
+                        this.Z0.setVisibility(8);
+                        this.U0.setHint(0);
+                        this.S0.setText(0);
+                        if (!com.mycompany.app.pref.PrefSecret.r) {
+                            this.X0.setText(com.mycompany.app.soulbrowser.R$string.secret_reset);
+                        } else {
+                            this.X0.setText(com.mycompany.app.soulbrowser.R$string.normal_start);
+                        }
+                        this.X0.setOnClickListener(new com.mycompany.app.lock.PassActivity$10(this));
+                    } else {
+                        this.X0.setVisibility(0);
+                        this.Y0.setVisibility(8);
+                        this.Z0.setVisibility(8);
+                        this.U0.setHint(0);
+                        this.S0.setText(0);
+                        this.X0.setText(com.mycompany.app.soulbrowser.R$string.cancel);
+                        this.X0.setOnClickListener(new com.mycompany.app.lock.PassActivity$9(this));
+                    }
+                } else {
+                    this.X0.setVisibility(0);
+                    this.Y0.setVisibility(8);
+                    this.Z0.setVisibility(8);
+                    this.U0.setHint(0);
+                    this.S0.setText(0);
+                    this.X0.setText(com.mycompany.app.soulbrowser.R$string.secret_reset);
+                    this.X0.setOnClickListener(new com.mycompany.app.lock.PassActivity$8(this));
+                }
+            } else {
+                int v2_2;
+                this.X0.setVisibility(8);
+                this.Y0.setVisibility(0);
+                this.Z0.setVisibility(0);
+                this.U0.setHint(com.mycompany.app.soulbrowser.R$string.pass_hint);
+                this.S0.setText(0);
+                this.Y0.setEnabled(0);
+                int v3_0 = -2434342;
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    v2_2 = -2434342;
+                } else {
+                    v2_2 = -8355712;
+                }
+                this.Y0.setTextColor(v2_2);
+                this.Z0.setText(com.mycompany.app.soulbrowser.R$string.continue_input);
+                this.Z0.setEnabled(0);
+                if (com.mycompany.app.main.MainApp.B1) {
+                    v3_0 = -8355712;
+                }
+                this.Z0.setTextColor(v3_0);
+                this.Y0.setOnClickListener(new com.mycompany.app.lock.PassActivity$6(this));
+                this.Z0.setOnClickListener(new com.mycompany.app.lock.PassActivity$7(this));
+            }
+            this.U0.post(new com.mycompany.app.lock.PassActivity$11(this));
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onBackPressed()
+    {
+        if (this.b1 != 0) {
+            super.onBackPressed();
+        } else {
+            this.moveTaskToBack(1);
+        }
+        return;
+    }
+
+    public final void onCreate(android.os.Bundle p3)
+    {
+        super.onCreate(p3);
+        com.mycompany.app.main.MainUtil.U6(this);
+        this.N0 = this.getApplicationContext();
+        this.l0(this.getIntent());
+        this.L0 = new com.mycompany.app.lock.PassActivity$14();
+        if ((this.b1 == 3) && (this.getWindow() != null)) {
+            this.g0();
+            if (android.os.Build$VERSION.SDK_INT < 30) {
+                com.mycompany.app.view.MyButtonImage v3_30 = this.X();
+                this.O0 = v3_30;
+                if (v3_30 != null) {
+                    this.P0 = new com.mycompany.app.lock.PassActivity$SystemRunnable(this);
+                    v3_30.setOnSystemUiVisibilityChangeListener(new com.mycompany.app.lock.PassActivity$1(this));
+                }
+            }
+        }
+        int v1_5;
+        this.setContentView(com.mycompany.app.soulbrowser.R$layout.lock_pass_layout);
+        this.Q0 = ((com.mycompany.app.view.MyStatusRelative) this.findViewById(com.mycompany.app.soulbrowser.R$id.main_layout));
+        this.R0 = ((android.widget.ImageView) this.findViewById(com.mycompany.app.soulbrowser.R$id.image_view));
+        this.S0 = ((android.widget.TextView) this.findViewById(com.mycompany.app.soulbrowser.R$id.text_view));
+        this.T0 = ((com.mycompany.app.view.MyButtonRelative) this.findViewById(com.mycompany.app.soulbrowser.R$id.edit_frame));
+        this.U0 = ((android.widget.EditText) this.findViewById(com.mycompany.app.soulbrowser.R$id.edit_view));
+        this.X0 = ((com.mycompany.app.view.MyButtonText) this.findViewById(com.mycompany.app.soulbrowser.R$id.normal_view));
+        this.Y0 = ((com.mycompany.app.view.MyLineText) this.findViewById(com.mycompany.app.soulbrowser.R$id.retry_view));
+        this.Z0 = ((android.widget.TextView) this.findViewById(com.mycompany.app.soulbrowser.R$id.apply_view));
+        com.mycompany.app.view.MyButtonImage v3_58 = this.Q0;
+        com.mycompany.app.lock.PassActivity$4 v0_25 = this.getWindow();
+        if (!com.mycompany.app.main.MainApp.B1) {
+            v1_5 = -460552;
+        } else {
+            v1_5 = -14606047;
+        }
+        v3_58.b(v0_25, v1_5);
+        this.initMainScreenOn(this.Q0);
+        if (!com.mycompany.app.main.MainApp.B1) {
+            this.R0.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.outline_lock_black_84);
+            this.S0.setTextColor(-16777216);
+            this.T0.setBgNorColor(-1);
+            this.U0.setTextColor(-16777216);
+            this.X0.setTextColor(-16777216);
+            this.X0.t(-2039584, -3092272);
+            this.Y0.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal_gray);
+            this.Z0.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal_gray);
+        } else {
+            this.R0.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.outline_lock_dark_84);
+            this.S0.setTextColor(-328966);
+            this.T0.setBgNorColor(-16777216);
+            this.U0.setTextColor(-328966);
+            this.X0.setTextColor(-328966);
+            this.X0.t(-15198184, -12632257);
+            this.Y0.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal_dark);
+            this.Z0.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal_dark);
+        }
+        this.U0.setInputType(129);
+        this.U0.setTransformationMethod(android.text.method.PasswordTransformationMethod.getInstance());
+        this.U0.addTextChangedListener(new com.mycompany.app.lock.PassActivity$2(this));
+        this.U0.setOnEditorActionListener(new com.mycompany.app.lock.PassActivity$3(this));
+        if (this.b1 != 1) {
+            this.V0 = this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_dummy);
+            com.mycompany.app.view.MyButtonImage v3_22 = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_apply));
+            this.W0 = v3_22;
+            if (!com.mycompany.app.main.MainApp.B1) {
+                v3_22.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_done_black_24);
+            } else {
+                v3_22.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_done_dark_24);
+            }
+            this.V0.setVisibility(0);
+            this.W0.setVisibility(0);
+            this.W0.setEnabled(0);
+            if (!com.mycompany.app.main.MainApp.B1) {
+                this.W0.setAlpha(1045220557);
+            }
+            this.W0.setOnClickListener(new com.mycompany.app.lock.PassActivity$4(this));
+        }
+        this.o0();
+        return;
+    }
+
+    public final void onDestroy()
+    {
+        super.onDestroy();
+        com.mycompany.app.view.MyLineText v0_0 = this.O0;
+        if (v0_0 != null) {
+            com.mycompany.app.lock.PassActivity$SystemRunnable v2 = this.P0;
+            if (v2 != null) {
+                v0_0.removeCallbacks(v2);
+            }
+            this.O0 = 0;
+        }
+        this.P0 = 0;
+        com.mycompany.app.view.MyLineText v0_4 = this.T0;
+        if (v0_4 != null) {
+            v0_4.c();
+            this.T0 = 0;
+        }
+        com.mycompany.app.view.MyLineText v0_1 = this.W0;
+        if (v0_1 != null) {
+            v0_1.h();
+            this.W0 = 0;
+        }
+        com.mycompany.app.view.MyLineText v0_2 = this.X0;
+        if (v0_2 != null) {
+            v0_2.s();
+            this.X0 = 0;
+        }
+        com.mycompany.app.view.MyLineText v0_3 = this.Y0;
+        if (v0_3 != null) {
+            v0_3.q();
+            this.Y0 = 0;
+        }
+        this.Q0 = 0;
+        this.R0 = 0;
+        this.S0 = 0;
+        this.U0 = 0;
+        this.V0 = 0;
+        this.Z0 = 0;
+        this.f1 = 0;
+        this.c1 = 0;
+        return;
+    }
+
+    public final void onNewIntent(android.content.Intent p1)
+    {
+        super.onNewIntent(p1);
+        this.l0(p1);
+        this.o0();
+        return;
+    }
+
+    public final void onPause()
+    {
+        super.onPause();
+        this.n0();
+        this.finish();
+        return;
+    }
+
+    public final void onResume()
+    {
+        super.onResume();
+        android.os.Handler v0 = this.E0;
+        if (v0 != null) {
+            v0.post(new com.mycompany.app.lock.PassActivity$5(this));
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onWindowFocusChanged(boolean p2)
+    {
+        super.onWindowFocusChanged(p2);
+        if ((this.b1 == 3) && (android.os.Build$VERSION.SDK_INT < 30)) {
+            this.g0();
+        }
+        return;
+    }
+}

@@ -1,0 +1,160 @@
+package com.mycompany.app.dialog;
+public class DialogDeleteBook extends com.mycompany.app.view.MyDialogBottom {
+    public android.content.Context S;
+    public com.mycompany.app.dialog.DialogDeleteBook$DeleteBookListener T;
+    public final int U;
+    public java.util.List V;
+    public final boolean W;
+    public final boolean X;
+    public com.mycompany.app.view.MyDialogLinear Y;
+    public com.mycompany.app.view.MyRoundImage Z;
+    public android.widget.TextView a0;
+    public com.mycompany.app.view.MyLineFrame b0;
+    public android.widget.TextView c0;
+    public com.mycompany.app.view.MyProgressBar d0;
+    public com.mycompany.app.view.MyLineText e0;
+    public com.mycompany.app.dialog.DialogDeleteBook$DialogTask f0;
+    public com.mycompany.app.main.MainListLoader g0;
+    public com.nostra13.universalimageloader.core.DisplayImageOptions h0;
+    public boolean i0;
+    public boolean j0;
+    public com.mycompany.app.web.WebClean k0;
+    public String l0;
+
+    public DialogDeleteBook(com.mycompany.app.main.MainActivity p1, int p2, java.util.List p3, String p4, boolean p5, boolean p6, com.mycompany.app.dialog.DialogDeleteBook$DeleteBookListener p7)
+    {
+        super(p1);
+        if ((p3 != 0) && (!p3.isEmpty())) {
+            int v1_4 = super.getContext();
+            super.S = v1_4;
+            super.T = p7;
+            super.U = p2;
+            super.V = p3;
+            super.W = p5;
+            super.X = p6;
+            if (p2 == 23) {
+                super.k0 = com.mycompany.app.main.MainApp.w(v1_4, 0);
+            }
+            super.l0 = p4;
+            super.d(com.mycompany.app.soulbrowser.R$layout.dialog_delete_book, new com.mycompany.app.dialog.DialogDeleteBook$1(super));
+        }
+        return;
+    }
+
+    public final void cancel()
+    {
+        this.t();
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.S != null) {
+            int v0_2 = this.f0;
+            if (v0_2 != 0) {
+                v0_2.c = 1;
+            }
+            this.f0 = 0;
+            com.mycompany.app.view.MyLineText v1_0 = this.g0;
+            if (v1_0 != null) {
+                v1_0.e();
+                this.g0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_1 = this.Y;
+            if (v1_1 != null) {
+                v1_1.b();
+                this.Y = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_2 = this.Z;
+            if (v1_2 != null) {
+                v1_2.l();
+                this.Z = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_3 = this.b0;
+            if (v1_3 != null) {
+                v1_3.a();
+                this.b0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_4 = this.d0;
+            if (v1_4 != null) {
+                v1_4.d();
+                this.d0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_5 = this.e0;
+            if (v1_5 != null) {
+                v1_5.q();
+                this.e0 = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.V = 0;
+            this.a0 = 0;
+            this.c0 = 0;
+            this.h0 = 0;
+            this.k0 = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void t()
+    {
+        int v0_0 = this.Y;
+        if ((v0_0 != 0) && (this.f0 != null)) {
+            int v1_2;
+            v0_0.e(0, 0, 1, 0);
+            this.e0.setEnabled(0);
+            this.e0.setActivated(1);
+            this.e0.setText(com.mycompany.app.soulbrowser.R$string.canceling);
+            if (!com.mycompany.app.main.MainApp.B1) {
+                v1_2 = -2434342;
+            } else {
+                v1_2 = -8355712;
+            }
+            this.e0.setTextColor(v1_2);
+            int v0_3 = this.f0;
+            if (v0_3 != 0) {
+                v0_3.c = 1;
+            }
+            this.f0 = 0;
+            return;
+        } else {
+            this.dismiss();
+            return;
+        }
+    }
+
+    public final void u()
+    {
+        com.mycompany.app.view.MyRoundImage v0_0 = this.Z;
+        if (v0_0 != null) {
+            int v3 = this.U;
+            if ((v3 != 17) && ((v3 != 18) && ((v3 != 19) && ((v3 != 20) && ((v3 != 21) && ((v3 != 22) && ((v3 != 23) && ((v3 != 26) && ((v3 != 27) && ((v3 != 28) && ((v3 != 29) && ((v3 != 34) && (v3 != 35))))))))))))) {
+                if (v3 == 31) {
+                    com.mycompany.app.view.MyRoundImage v0_2 = this.V;
+                    if ((v0_2 != null) && (!v0_2.isEmpty())) {
+                        com.mycompany.app.view.MyRoundImage v0_6 = ((com.mycompany.app.main.MainItem$ChildItem) this.V.get(0));
+                        if (v0_6 != null) {
+                            if (v0_6.a == 8) {
+                                this.Z.setIconSmall(1);
+                            }
+                        } else {
+                            return;
+                        }
+                    }
+                    return;
+                } else {
+                    return;
+                }
+            } else {
+                v0_0.setIconSmall(1);
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+}

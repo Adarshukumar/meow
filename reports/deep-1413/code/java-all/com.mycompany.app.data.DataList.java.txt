@@ -1,0 +1,187 @@
+package com.mycompany.app.data;
+public abstract class DataList {
+    public java.util.List a;
+    public java.util.List b;
+    public java.util.ArrayList c;
+
+    public final void a(android.content.Context p2, com.mycompany.app.main.MainUri$UriItem p3)
+    {
+        if (p3 != null) {
+            String v2_1 = this.h(p2, p3);
+            if ((v2_1 != null) && (!android.text.TextUtils.isEmpty(v2_1.g))) {
+                if (this.a == null) {
+                    this.a = new java.util.ArrayList();
+                }
+                java.util.List v3_3 = this.b;
+                if (v3_3 != null) {
+                    if (v3_3.contains(v2_1.g)) {
+                        return;
+                    }
+                } else {
+                    this.b = new java.util.ArrayList();
+                }
+                this.a.add(v2_1);
+                this.b.add(v2_1.g);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void b(com.mycompany.app.main.MainUri$UriItem p2)
+    {
+        if (this.c == null) {
+            this.c = new java.util.ArrayList();
+        }
+        this.c.add(p2);
+        return;
+    }
+
+    public final void c(String p2)
+    {
+        if (!android.text.TextUtils.isEmpty(p2)) {
+            java.util.List v0_7 = this.b;
+            if ((v0_7 != null) && (!v0_7.isEmpty())) {
+                int v2_1 = this.b.indexOf(p2);
+                if (v2_1 >= 0) {
+                    java.util.List v0_1 = this.a;
+                    if ((v0_1 != null) && (v2_1 < v0_1.size())) {
+                        this.a.remove(v2_1);
+                    }
+                    java.util.List v0_4 = this.b;
+                    if ((v0_4 != null) && (v2_1 < v0_4.size())) {
+                        this.b.remove(v2_1);
+                    }
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final int d()
+    {
+        int v0_0 = this.b;
+        if (v0_0 != 0) {
+            return v0_0.size();
+        } else {
+            return 0;
+        }
+    }
+
+    public final int e(String p3)
+    {
+        if (!android.text.TextUtils.isEmpty(p3)) {
+            java.util.List v0_1 = this.b;
+            if ((v0_1 != null) && (!v0_1.isEmpty())) {
+                return this.b.indexOf(p3);
+            } else {
+                return -1;
+            }
+        } else {
+            return -1;
+        }
+    }
+
+    public final com.mycompany.app.main.MainItem$ChildItem f(int p2)
+    {
+        java.util.List v0_0 = this.a;
+        if ((v0_0 != null) && ((p2 >= null) && (p2 < v0_0.size()))) {
+            return ((com.mycompany.app.main.MainItem$ChildItem) this.a.get(p2));
+        } else {
+            return 0;
+        }
+    }
+
+    public final com.mycompany.app.main.MainItem$ChildItem g(String p3)
+    {
+        if (!android.text.TextUtils.isEmpty(p3)) {
+            java.util.List v0_4 = this.b;
+            if ((v0_4 != null) && (!v0_4.isEmpty())) {
+                com.mycompany.app.main.MainItem$ChildItem v3_1 = this.b.indexOf(p3);
+                if (v3_1 >= null) {
+                    java.util.List v0_1 = this.a;
+                    if ((v0_1 != null) && (v3_1 < v0_1.size())) {
+                        return ((com.mycompany.app.main.MainItem$ChildItem) this.a.get(v3_1));
+                    }
+                }
+            }
+            return 0;
+        } else {
+            return 0;
+        }
+    }
+
+    public abstract com.mycompany.app.main.MainItem$ChildItem h(android.content.Context p0, com.mycompany.app.main.MainUri$UriItem p1);
+
+    public final boolean i(String p3)
+    {
+        if (!android.text.TextUtils.isEmpty(p3)) {
+            java.util.List v0_1 = this.b;
+            if ((v0_1 != null) && (!v0_1.isEmpty())) {
+                return this.b.contains(p3);
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final void j()
+    {
+        this.a = 0;
+        this.b = 0;
+        return;
+    }
+
+    public final void k(android.content.Context p2, boolean p3)
+    {
+        com.mycompany.app.data.DataSearch v2_1 = com.mycompany.app.data.DataSearch.a(p2);
+        if (v2_1 != null) {
+            if (p3 == null) {
+                this.a = 0;
+                this.b = 0;
+            } else {
+                this.a = v2_1.a;
+                this.b = v2_1.b;
+            }
+            v2_1.a = 0;
+            v2_1.b = 0;
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void l(String p3, String p4, String p5, int p6)
+    {
+        if ((!android.text.TextUtils.isEmpty(p3)) && (!android.text.TextUtils.isEmpty(p4))) {
+            com.mycompany.app.main.MainItem$ChildItem v0_10 = this.a;
+            if ((v0_10 != null) && (!v0_10.isEmpty())) {
+                com.mycompany.app.main.MainItem$ChildItem v0_1 = this.b;
+                if ((v0_1 != null) && (!v0_1.isEmpty())) {
+                    int v3_1 = this.b.indexOf(p3);
+                    if ((v3_1 >= 0) && (v3_1 < this.a.size())) {
+                        boolean v6_1;
+                        com.mycompany.app.main.MainItem$ChildItem v0_8 = ((com.mycompany.app.main.MainItem$ChildItem) this.a.get(v3_1));
+                        v0_8.g = p4;
+                        if (p6 != 1) {
+                            v6_1 = p5;
+                        } else {
+                            v6_1 = com.mycompany.app.main.MainUtil.h1(p5);
+                        }
+                        v0_8.h = v6_1;
+                        if (!android.text.TextUtils.isEmpty(v0_8.v)) {
+                            v0_8.v = com.mycompany.app.main.MainUtil.V0(p5);
+                        }
+                        this.b.set(v3_1, p4);
+                    }
+                }
+            }
+        }
+        return;
+    }
+}

@@ -1,0 +1,151 @@
+package com.mycompany.app.dialog;
+public class DialogSeekText extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int l0;
+    public final int S;
+    public final int T;
+    public android.app.Activity U;
+    public android.content.Context V;
+    public com.mycompany.app.dialog.DialogSeekAudio$DialogSeekListener W;
+    public com.mycompany.app.view.MyDialogLinear X;
+    public android.widget.TextView Y;
+    public android.widget.TextView Z;
+    public android.widget.SeekBar a0;
+    public com.mycompany.app.view.MyButtonImage b0;
+    public com.mycompany.app.view.MyButtonImage c0;
+    public android.widget.TextView d0;
+    public com.mycompany.app.view.MyLineText e0;
+    public com.mycompany.app.view.MyDialogBottom f0;
+    public int g0;
+    public int h0;
+    public boolean i0;
+    public boolean j0;
+    public final Runnable k0;
+
+    public DialogSeekText(com.mycompany.app.main.MainActivity p2, com.mycompany.app.dialog.DialogSeekAudio$DialogSeekListener p3)
+    {
+        super(p2);
+        super.k0 = new com.mycompany.app.dialog.DialogSeekText$7(super);
+        super.U = p2;
+        super.V = super.getContext();
+        super.W = p3;
+        int v2_3 = com.mycompany.app.pref.PrefRead.j;
+        super.h0 = v2_3;
+        super.g0 = v2_3;
+        super.S = 50;
+        super.T = 500;
+        if (v2_3 >= 50) {
+            if (v2_3 > 500) {
+                super.h0 = 500;
+            }
+        } else {
+            super.h0 = 50;
+        }
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_seek_simple, new com.mycompany.app.dialog.DialogSeekText$1(super));
+        return;
+    }
+
+    public static void t(com.mycompany.app.dialog.DialogSeekText p3, int p4)
+    {
+        long v0_0 = p3.Z;
+        if (v0_0 != 0) {
+            int v1_2 = p3.S;
+            if (p4 >= v1_2) {
+                v1_2 = p3.T;
+                if (p4 > v1_2) {
+                    p4 = v1_2;
+                }
+            }
+            if ((!p3.j0) && (p3.h0 != p4)) {
+                p3.j0 = 1;
+                p3.h0 = p4;
+                com.google.android.gms.internal.ads.a.v(new StringBuilder(), p3.h0, "%", v0_0);
+                android.widget.TextView v4_3 = p3.W;
+                if (v4_3 != null) {
+                    v4_3.a(p3.h0);
+                }
+                if (!p3.i0) {
+                    p3.Z.postDelayed(p3.k0, 100);
+                } else {
+                    p3.i0 = 0;
+                    p3.j0 = 0;
+                }
+            }
+        }
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.V != null) {
+            int v1_1 = this.g0;
+            if (this.h0 != v1_1) {
+                this.h0 = v1_1;
+                com.mycompany.app.view.MyLineText v0_7 = this.W;
+                if (v0_7 != null) {
+                    v0_7.a(v1_1);
+                }
+            }
+            this.u();
+            com.mycompany.app.view.MyLineText v0_1 = this.X;
+            if (v0_1 != null) {
+                v0_1.b();
+                this.X = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_2 = this.b0;
+            if (v0_2 != null) {
+                v0_2.h();
+                this.b0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_4 = this.c0;
+            if (v0_4 != null) {
+                v0_4.h();
+                this.c0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_5 = this.e0;
+            if (v0_5 != null) {
+                v0_5.q();
+                this.e0 = 0;
+            }
+            this.U = 0;
+            this.V = 0;
+            this.W = 0;
+            this.Y = 0;
+            this.Z = 0;
+            this.a0 = 0;
+            this.d0 = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void u()
+    {
+        int v0_0 = this.f0;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.f0 = 0;
+        }
+        return;
+    }
+
+    public final void v(boolean p5)
+    {
+        android.content.Context v1_0 = this.h0;
+        if (com.mycompany.app.pref.PrefRead.j != v1_0) {
+            com.mycompany.app.pref.PrefRead.j = v1_0;
+            if (!p5) {
+                com.mycompany.app.pref.PrefSet.i(this.V, 8, "mTextSize");
+            } else {
+                com.mycompany.app.pref.PrefSet.f(this.V, 8, v1_0, "mTextSize");
+            }
+        }
+        this.g0 = this.h0;
+        if (p5) {
+            this.dismiss();
+        }
+        return;
+    }
+}

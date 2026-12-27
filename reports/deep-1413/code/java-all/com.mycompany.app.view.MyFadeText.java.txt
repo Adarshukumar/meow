@@ -1,0 +1,297 @@
+package com.mycompany.app.view;
+public class MyFadeText extends androidx.appcompat.widget.AppCompatTextView {
+    public com.mycompany.app.view.MyFadeListener A;
+    public boolean p;
+    public int q;
+    public int r;
+    public android.animation.ValueAnimator s;
+    public android.animation.ValueAnimator t;
+    public com.mycompany.app.view.MyFadeText$EventHandler u;
+    public boolean v;
+    public boolean w;
+    public boolean x;
+    public boolean y;
+    public boolean z;
+
+    public MyFadeText(android.content.Context p2, android.util.AttributeSet p3)
+    {
+        super(p2, p3);
+        super.p = 1;
+        super.q = 400;
+        super.r = 3000;
+        super.v = 0;
+        super.w = 0;
+        super.x = 0;
+        super.y = 0;
+        if (p3) {
+            com.mycompany.app.view.MyFadeText$EventHandler v2_1 = p2.obtainStyledAttributes(p3, com.mycompany.app.soulbrowser.R$styleable.MyFadeView);
+            super.q = v2_1.getInteger(com.mycompany.app.soulbrowser.R$styleable.MyFadeView_animTime, super.q);
+            super.r = v2_1.getInteger(com.mycompany.app.soulbrowser.R$styleable.MyFadeView_showTime, super.r);
+            super.v = v2_1.getBoolean(com.mycompany.app.soulbrowser.R$styleable.MyFadeView_touchable, super.v);
+            super.w = v2_1.getBoolean(com.mycompany.app.soulbrowser.R$styleable.MyFadeView_autoHide, super.w);
+            super.x = v2_1.getBoolean(com.mycompany.app.soulbrowser.R$styleable.MyFadeView_blocking, super.x);
+            super.y = v2_1.getBoolean(com.mycompany.app.soulbrowser.R$styleable.MyFadeView_invisible, super.y);
+            v2_1.recycle();
+        }
+        if (super.w) {
+            super.u = new com.mycompany.app.view.MyFadeText$EventHandler(super);
+        }
+        return;
+    }
+
+    public static synthetic void q(com.mycompany.app.view.MyFadeText p0, int p1)
+    {
+        p0.setOnlyVisibility(p1);
+        return;
+    }
+
+    private void setOnlyVisibility(int p1)
+    {
+        super.setVisibility(p1);
+        return;
+    }
+
+    public final boolean dispatchTouchEvent(android.view.MotionEvent p5)
+    {
+        if (this.v) {
+            com.mycompany.app.view.MyFadeText$EventHandler v0_5 = p5.getActionMasked();
+            if (v0_5 != null) {
+                if ((v0_5 == 1) || (v0_5 == 3)) {
+                    this.z = 0;
+                    com.mycompany.app.view.MyFadeText$EventHandler v0_1 = this.u;
+                    if (v0_1 != null) {
+                        v0_1.removeMessages(0);
+                        if (this.w) {
+                            this.u.sendEmptyMessageDelayed(0, ((long) this.r));
+                        }
+                    }
+                }
+            } else {
+                this.z = 1;
+                com.mycompany.app.view.MyFadeText$EventHandler v0_4 = this.u;
+                if (v0_4 != null) {
+                    v0_4.removeMessages(0);
+                }
+            }
+            return super.dispatchTouchEvent(p5);
+        } else {
+            return super.dispatchTouchEvent(p5);
+        }
+    }
+
+    public final void invalidate()
+    {
+        if (this.p) {
+            super.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onDetachedFromWindow()
+    {
+        android.animation.ValueAnimator v0_0 = this.s;
+        if (v0_0 != null) {
+            v0_0.cancel();
+            this.s = 0;
+        }
+        android.animation.ValueAnimator v0_1 = this.t;
+        if (v0_1 != null) {
+            v0_1.cancel();
+            this.t = 0;
+        }
+        super.onDetachedFromWindow();
+        return;
+    }
+
+    public final void r()
+    {
+        android.animation.ValueAnimator v0_0 = this.u;
+        if (v0_0 != null) {
+            v0_0.removeMessages(0);
+        }
+        if (((this.t == null) && ((this.s == null) || (!this.x))) && (this.getVisibility() == 0)) {
+            this.z = 0;
+            android.animation.ValueAnimator v0_2 = this.getAlpha();
+            long v2_1 = new float[2];
+            v2_1[0] = v0_2;
+            v2_1[1] = 0;
+            com.mycompany.app.view.MyFadeText$4 v1_2 = android.animation.ValueAnimator.ofFloat(v2_1);
+            this.t = v1_2;
+            v1_2.setDuration(((long) (v0_2 * ((float) this.q))));
+            this.t.addUpdateListener(new com.mycompany.app.view.MyFadeText$3(this));
+            this.t.addListener(new com.mycompany.app.view.MyFadeText$4(this));
+            android.animation.ValueAnimator v0_6 = this.s;
+            if (v0_6 != null) {
+                v0_6.cancel();
+                this.s = 0;
+            }
+            this.t.start();
+        }
+        return;
+    }
+
+    public final void s()
+    {
+        android.animation.ValueAnimator v0_0 = this.u;
+        if (v0_0 != null) {
+            v0_0.removeMessages(0);
+        }
+        if ((this.s == null) && ((this.t == null) || ((!this.w) || (!this.x)))) {
+            if ((this.getVisibility() != 0) || (this.t != null)) {
+                android.animation.ValueAnimator v0_5;
+                if (this.getVisibility() != 0) {
+                    v0_5 = 0;
+                } else {
+                    v0_5 = this.getAlpha();
+                }
+                com.mycompany.app.view.MyFadeText$2 v1_2;
+                this.setOnlyVisibility(0);
+                long v2_1 = new float[2];
+                v2_1[0] = v0_5;
+                if (!this.isEnabled()) {
+                    v1_2 = 1056964608;
+                } else {
+                    v1_2 = 1065353216;
+                }
+                v2_1[1] = v1_2;
+                com.mycompany.app.view.MyFadeText$2 v1_3 = android.animation.ValueAnimator.ofFloat(v2_1);
+                this.s = v1_3;
+                v1_3.setDuration(((long) ((1065353216 - v0_5) * ((float) this.q))));
+                this.s.addUpdateListener(new com.mycompany.app.view.MyFadeText$1(this));
+                this.s.addListener(new com.mycompany.app.view.MyFadeText$2(this));
+                android.animation.ValueAnimator v0_11 = this.t;
+                if (v0_11 != null) {
+                    v0_11.cancel();
+                    this.t = 0;
+                }
+                this.s.start();
+            } else {
+                android.animation.ValueAnimator v0_14 = this.u;
+                if (v0_14 != null) {
+                    v0_14.removeMessages(0);
+                    if ((this.w) && (!this.z)) {
+                        this.u.sendEmptyMessageDelayed(0, ((long) this.r));
+                    }
+                }
+            }
+        }
+        return;
+    }
+
+    public void setAnimTime(int p1)
+    {
+        this.q = p1;
+        return;
+    }
+
+    public void setAutoHide(boolean p4)
+    {
+        if (this.w != p4) {
+            this.w = p4;
+            if (p4 != null) {
+                if (this.u == null) {
+                    this.u = new com.mycompany.app.view.MyFadeText$EventHandler(this);
+                }
+                if ((this.getVisibility() == 0) && (this.t == null)) {
+                    this.u.removeMessages(0);
+                    this.u.sendEmptyMessageDelayed(0, ((long) this.r));
+                }
+                return;
+            } else {
+                com.mycompany.app.view.MyFadeText$EventHandler v4_5 = this.u;
+                if (v4_5 != null) {
+                    v4_5.removeMessages(0);
+                    this.u = 0;
+                }
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public void setBlocking(boolean p1)
+    {
+        this.x = p1;
+        return;
+    }
+
+    public void setEnabled(boolean p1)
+    {
+        int v1_1;
+        super.setEnabled(p1);
+        if (p1 == 0) {
+            v1_1 = 1056964608;
+        } else {
+            v1_1 = 1065353216;
+        }
+        this.setAlpha(v1_1);
+        return;
+    }
+
+    public void setInvisible(boolean p1)
+    {
+        this.y = p1;
+        return;
+    }
+
+    public void setListener(com.mycompany.app.view.MyFadeListener p1)
+    {
+        this.A = p1;
+        return;
+    }
+
+    public void setShowTime(int p1)
+    {
+        this.r = p1;
+        return;
+    }
+
+    public void setTouchable(boolean p1)
+    {
+        this.v = p1;
+        return;
+    }
+
+    public void setVisibility(int p4)
+    {
+        com.mycompany.app.view.MyFadeListener v0_0 = this.s;
+        if (v0_0 != null) {
+            v0_0.cancel();
+            this.s = 0;
+        }
+        com.mycompany.app.view.MyFadeListener v0_5 = this.t;
+        if (v0_5 != null) {
+            v0_5.cancel();
+            this.t = 0;
+        }
+        com.mycompany.app.view.MyFadeListener v0_6 = this.u;
+        if (v0_6 != null) {
+            v0_6.removeMessages(0);
+        }
+        com.mycompany.app.view.MyFadeListener v0_2;
+        if (!this.isEnabled()) {
+            v0_2 = 1056964608;
+        } else {
+            v0_2 = 1065353216;
+        }
+        this.setAlpha(v0_2);
+        if (this.getVisibility() != p4) {
+            this.z = 0;
+            com.mycompany.app.view.MyFadeListener v0_4 = this.A;
+            if (v0_4 != null) {
+                int v2;
+                if (p4 != 0) {
+                    v2 = 0;
+                } else {
+                    v2 = 1;
+                }
+                v0_4.b(v2, 0);
+            }
+        }
+        super.setVisibility(p4);
+        return;
+    }
+}

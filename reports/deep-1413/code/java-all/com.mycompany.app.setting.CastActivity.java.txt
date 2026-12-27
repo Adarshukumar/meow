@@ -1,0 +1,373 @@
+package com.mycompany.app.setting;
+public class CastActivity extends com.mycompany.app.main.MainActivity {
+    public static final synthetic int i1;
+    public android.content.Context N0;
+    public boolean O0;
+    public int P0;
+    public boolean Q0;
+    public android.view.View R0;
+    public com.mycompany.app.setting.CastActivity$MyCastListener S0;
+    public com.mycompany.app.setting.CastActivity$MyCastCheckListener T0;
+    public java.util.concurrent.ExecutorService U0;
+    public com.google.android.gms.cast.framework.CastContext V0;
+    public com.google.android.gms.cast.framework.CastSession W0;
+    public com.mycompany.app.setting.CastActivity$MyStateListener X0;
+    public com.mycompany.app.setting.CastActivity$MySessionListener Y0;
+    public boolean Z0;
+    public boolean a1;
+    public android.widget.FrameLayout b1;
+    public com.mycompany.app.wview.WebCastView c1;
+    public androidx.mediarouter.app.MediaRouteButton d1;
+    public android.widget.FrameLayout e1;
+    public android.view.View f1;
+    public com.google.android.gms.cast.framework.IntroductoryOverlay g1;
+    public com.mycompany.app.dialog.DialogListBook h1;
+
+    public final void j0()
+    {
+        if (com.mycompany.app.pref.PrefMain.n) {
+            if (this.b1 == null) {
+                try {
+                    android.os.Handler v0_33 = this.S().C(com.mycompany.app.soulbrowser.R$id.cast_mini_controller);
+                } catch (android.os.Handler v0_3) {
+                    v0_3.printStackTrace();
+                    android.os.Handler v0_11 = this.R0;
+                    if (v0_11 == null) {
+                        this.b1 = ((android.widget.FrameLayout) this.findViewById(com.mycompany.app.soulbrowser.R$id.cast_frame_icon));
+                        this.e1 = ((android.widget.FrameLayout) this.findViewById(com.mycompany.app.soulbrowser.R$id.cast_frame_ctrl));
+                    } else {
+                        this.b1 = ((android.widget.FrameLayout) v0_11.findViewById(com.mycompany.app.soulbrowser.R$id.cast_frame_icon));
+                        this.e1 = ((android.widget.FrameLayout) this.R0.findViewById(com.mycompany.app.soulbrowser.R$id.cast_frame_ctrl));
+                    }
+                    android.os.Handler v0_25 = this.getLayoutInflater();
+                    int v2_6 = ((com.mycompany.app.wview.WebCastView) v0_25.inflate(com.mycompany.app.soulbrowser.R$layout.cast_icon_layout, this.b1, 0));
+                    this.c1 = v2_6;
+                    this.d1 = ((androidx.mediarouter.app.MediaRouteButton) v2_6.findViewById(com.mycompany.app.soulbrowser.R$id.media_route_button));
+                    this.f1 = v0_25.inflate(com.mycompany.app.soulbrowser.R$layout.cast_mini_control, this.e1, 0);
+                }
+                if (v0_33 == null) {
+                } else {
+                    int v2_1 = this.S().d();
+                    v2_1.g(v0_33);
+                    v2_1.e();
+                }
+            }
+            android.os.Handler v0_28 = this.c1;
+            if ((v0_28 != null) && ((this.d1 != null) && (this.f1 != null))) {
+                v0_28.setAvailListener(new com.mycompany.app.setting.CastActivity$4(this));
+                android.os.Handler v0_29 = this.h1;
+                if (v0_29 == null) {
+                    if (!this.a1) {
+                        this.a1 = 1;
+                        android.os.Handler v0_32;
+                        if (this.P0 != 1) {
+                            v0_32 = com.mycompany.app.main.MainApp.V0;
+                            com.mycompany.app.main.MainUtil.s6(this.c1);
+                            this.b1.removeAllViewsInLayout();
+                            this.b1.addView(this.c1, com.mycompany.app.main.MainApp.Z0, v0_32);
+                            this.b1.setVisibility(0);
+                            com.mycompany.app.main.MainUtil.s6(this.f1);
+                            this.e1.removeAllViewsInLayout();
+                            this.e1.addView(this.f1, -1, -2);
+                            this.e1.setVisibility(0);
+                            this.p0();
+                            this.r0();
+                            android.os.Handler v0_2 = this.g1;
+                            if (v0_2 != null) {
+                                v0_2.remove();
+                                this.g1 = 0;
+                            }
+                            if (this.d1 != null) {
+                                android.os.Handler v0_5 = this.E0;
+                                if (v0_5 != null) {
+                                    v0_5.post(new com.mycompany.app.setting.CastActivity$8(this));
+                                } else {
+                                }
+                            } else {
+                            }
+                        } else {
+                            v0_32 = com.mycompany.app.main.MainApp.Z0;
+                        }
+                        return;
+                    } else {
+                        return;
+                    }
+                } else {
+                    this.a1 = 0;
+                    com.mycompany.app.setting.CastActivity$8 v1_2 = this.c1;
+                    android.view.View v3_0 = this.d1;
+                    int v4_1 = this.f1;
+                    if ((v1_2 != null) && ((v3_0 != null) && (v4_1 != 0))) {
+                        android.os.Handler v0_7 = v0_29.A;
+                        if (v0_7 != null) {
+                            v0_7.g(v1_2, v3_0, v4_1);
+                        }
+                    }
+                    android.os.Handler v0_8 = this.g1;
+                    if (v0_8 != null) {
+                        v0_8.remove();
+                        this.g1 = 0;
+                    }
+                    if (this.d1 != null) {
+                        android.os.Handler v0_10 = this.E0;
+                        if (v0_10 != null) {
+                            v0_10.post(new com.mycompany.app.setting.CastActivity$8(this));
+                        }
+                    }
+                    return;
+                }
+            } else {
+                this.o0();
+                return;
+            }
+        } else {
+            this.o0();
+            return;
+        }
+    }
+
+    public final void k0(com.mycompany.app.video.VideoControl p1, com.mycompany.app.setting.CastActivity$MyCastListener p2)
+    {
+        this.R0 = p1;
+        this.S0 = p2;
+        if (com.mycompany.app.pref.PrefMain.n) {
+            if (this.V0 == null) {
+                if (this.U0 != null) {
+                    com.google.android.gms.cast.framework.CastContext.g(this.N0, this.U0).b(new com.mycompany.app.setting.CastActivity$2(this));
+                } else {
+                    this.U0 = java.util.concurrent.Executors.newSingleThreadExecutor();
+                }
+                return;
+            } else {
+                com.google.android.gms.tasks.Task v1_5 = this.E0;
+                if (v1_5 != null) {
+                    v1_5.post(new com.mycompany.app.setting.CastActivity$3(this));
+                }
+                return;
+            }
+        } else {
+            this.n0();
+            this.o0();
+            this.m0();
+            return;
+        }
+    }
+
+    public final void l0()
+    {
+        if (this.d1 != null) {
+            android.os.Handler v0_1 = this.E0;
+            if (v0_1 != null) {
+                v0_1.post(new com.mycompany.app.setting.CastActivity$7(this));
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void m0()
+    {
+        int v0_0 = this.T0;
+        if (v0_0 != 0) {
+            v0_0.a();
+            this.T0 = 0;
+        }
+        return;
+    }
+
+    public final void n0()
+    {
+        Exception v0_0 = this.V0;
+        Exception v1_0 = this.X0;
+        com.mycompany.app.setting.CastActivity$MySessionListener v2 = this.Y0;
+        this.V0 = 0;
+        this.W0 = 0;
+        this.X0 = 0;
+        this.Y0 = 0;
+        if (v0_0 != null) {
+            if (v1_0 != null) {
+                try {
+                    v0_0.h(v1_0);
+                } catch (Exception v1_1) {
+                    v1_1.printStackTrace();
+                }
+            }
+            if (v2 != null) {
+                try {
+                    v0_0.e().e(v2);
+                } catch (Exception v0_2) {
+                    v0_2.printStackTrace();
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void o0()
+    {
+        Exception v0_0 = this.h1;
+        if (v0_0 != null) {
+            Exception v0_4 = v0_0.A;
+            if (v0_4 != null) {
+                v0_4.M();
+            }
+        }
+        this.Z0 = 0;
+        this.a1 = 0;
+        Exception v0_12 = this.b1;
+        if (v0_12 != null) {
+            try {
+                v0_12.removeAllViewsInLayout();
+            } catch (Exception v0_1) {
+                v0_1.printStackTrace();
+            }
+            this.b1.setVisibility(4);
+            this.b1.requestLayout();
+            this.b1 = 0;
+        }
+        Exception v0_5 = this.e1;
+        if (v0_5 != null) {
+            try {
+                v0_5.removeAllViewsInLayout();
+            } catch (Exception v0_6) {
+                v0_6.printStackTrace();
+            }
+            this.e1.setVisibility(8);
+            this.e1 = 0;
+        }
+        this.c1 = 0;
+        this.d1 = 0;
+        this.f1 = 0;
+        try {
+            Exception v0_9 = this.S().C(com.mycompany.app.soulbrowser.R$id.cast_mini_controller);
+        } catch (Exception v0_10) {
+            v0_10.printStackTrace();
+            return;
+        }
+        if (v0_9 == null) {
+            return;
+        } else {
+            androidx.fragment.app.FragmentTransaction v1_2 = this.S().d();
+            v1_2.g(v0_9);
+            v1_2.e();
+            return;
+        }
+    }
+
+    public void onCreate(android.os.Bundle p1)
+    {
+        super.onCreate(p1);
+        this.N0 = this.getApplicationContext();
+        return;
+    }
+
+    public void onDestroy()
+    {
+        super.onDestroy();
+        this.N0 = 0;
+        this.R0 = 0;
+        this.S0 = 0;
+        this.U0 = 0;
+        this.V0 = 0;
+        this.W0 = 0;
+        this.b1 = 0;
+        this.c1 = 0;
+        this.d1 = 0;
+        this.e1 = 0;
+        this.f1 = 0;
+        this.g1 = 0;
+        this.h1 = 0;
+        return;
+    }
+
+    public void onPause()
+    {
+        this.O0 = 1;
+        this.n0();
+        super.onPause();
+        if (this.isFinishing()) {
+            com.mycompany.app.main.MainApp.K1 = 0;
+        }
+        this.m0();
+        return;
+    }
+
+    public void onResume()
+    {
+        this.O0 = 0;
+        if (this.P0 != 1) {
+            this.k0(0, 0);
+        }
+        super.onResume();
+        android.os.Handler v0_3 = this.E0;
+        if (v0_3 != null) {
+            v0_3.post(new com.mycompany.app.setting.CastActivity$1(this));
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void p0()
+    {
+        android.content.Context v0_0 = this.b1;
+        if ((v0_0 != null) && (this.d1 != null)) {
+            int v3 = -16777216;
+            if (this.P0 != 1) {
+                androidx.mediarouter.app.MediaRouteButton v1_0;
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    v1_0 = -460552;
+                } else {
+                    v1_0 = -16777216;
+                }
+                v0_0.setBackgroundColor(v1_0);
+            } else {
+                v0_0.setBackgroundColor(-1593835520);
+            }
+            if (this.P0 != 0) {
+                v3 = -1;
+            } else {
+                if (com.mycompany.app.main.MainApp.B1) {
+                    v3 = -328966;
+                }
+            }
+            com.mycompany.app.main.MainUtil.C6(v3, this.N0, this.d1);
+        }
+        return;
+    }
+
+    public final void q0(com.mycompany.app.dialog.DialogListBook p1)
+    {
+        this.h1 = p1;
+        if (this.d1 != null) {
+            this.j0();
+        }
+        return;
+    }
+
+    public final void r0()
+    {
+        android.os.Handler v0_0 = this.d1;
+        if (v0_0 != null) {
+            try {
+                com.google.android.gms.cast.framework.CastButtonFactory.a(this.N0, v0_0);
+            } catch (android.os.Handler v0_1) {
+                v0_1.printStackTrace();
+            }
+            android.os.Handler v0_2 = this.E0;
+            if (v0_2 != null) {
+                v0_2.post(new com.mycompany.app.setting.CastActivity$5(this));
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+}

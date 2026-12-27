@@ -1,0 +1,180 @@
+package com.mycompany.app.subtitle;
+public class FormatTTML {
+
+    public static void a(com.mycompany.app.subtitle.Caption p6, java.util.ArrayList p7)
+    {
+        if (p7.size() != 0) {
+            java.util.List v7_2 = ((java.util.List) p7.get(0));
+            if (v7_2 != null) {
+                if (p6.a.a < p6.b.a) {
+                    com.mycompany.app.subtitle.SubtitleItem v0_1 = v7_2.size();
+                    if (v0_1 > null) {
+                        com.mycompany.app.subtitle.SubtitleItem v0_4 = ((com.mycompany.app.subtitle.SubtitleItem) v7_2.get((v0_1 - 1)));
+                        if ((v0_4 != null) && (v0_4.a == ((long) p6.a.a))) {
+                            v0_4.b = p6.c;
+                            v7_2.add(new com.mycompany.app.subtitle.SubtitleItem(((long) p6.b.a), 0));
+                            return;
+                        }
+                    }
+                    v7_2.add(new com.mycompany.app.subtitle.SubtitleItem(((long) p6.a.a), p6.c));
+                }
+                v7_2.add(new com.mycompany.app.subtitle.SubtitleItem(((long) p6.b.a), 0));
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public static java.util.ArrayList b(java.io.InputStream p16, com.mycompany.app.subtitle.Subtitle$SubtitleListener p17)
+    {
+        if (p16 != null) {
+            java.util.ArrayList v3_1 = new java.util.ArrayList();
+            v3_1.add(new java.util.ArrayList());
+            java.util.ArrayList v4_0 = new java.util.ArrayList();
+            org.w3c.dom.Document v5_2 = javax.xml.parsers.DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(p16);
+            v5_2.getDocumentElement().normalize();
+            org.w3c.dom.NodeList v6_2 = v5_2.getElementsByTagName("p");
+            int v8 = 0;
+            while (v8 < v6_2.getLength()) {
+                if (!p17.a()) {
+                    com.mycompany.app.subtitle.Caption v9_3 = new com.mycompany.app.subtitle.Caption();
+                    v9_3.c = "";
+                    Integer v10_2 = v6_2.item(v8);
+                    com.mycompany.app.subtitle.Time v11_4 = v10_2.getAttributes();
+                    int v12_1 = v11_4.getNamedItem("begin");
+                    v9_3.a = new com.mycompany.app.subtitle.Time(0, 0);
+                    v9_3.b = new com.mycompany.app.subtitle.Time(0, 0);
+                    if (v12_1 != 0) {
+                        v9_3.a.a = com.mycompany.app.subtitle.FormatTTML.c(v12_1.getNodeValue(), v5_2);
+                    }
+                    int v12_8;
+                    int v12_5 = v11_4.getNamedItem("end");
+                    if (v12_5 == 0) {
+                        int v12_7 = v11_4.getNamedItem("dur");
+                        if (v12_7 == 0) {
+                            v12_8 = 0;
+                        } else {
+                            v9_3.b.a = (v9_3.a.a + com.mycompany.app.subtitle.FormatTTML.c(v12_7.getNodeValue(), v5_2));
+                            v12_8 = 1;
+                        }
+                    } else {
+                        v9_3.b.a = com.mycompany.app.subtitle.FormatTTML.c(v12_5.getNodeValue(), v5_2);
+                    }
+                    v11_4.getNamedItem("style");
+                    Integer v10_3 = v10_2.getChildNodes();
+                    com.mycompany.app.subtitle.Time v11_3 = 0;
+                    while (v11_3 < v10_3.getLength()) {
+                        if (!v10_3.item(v11_3).getNodeName().equals("#text")) {
+                            if (v10_3.item(v11_3).getNodeName().equals("br")) {
+                                String v13_7 = new StringBuilder();
+                                v13_7.append(v9_3.c);
+                                v13_7.append("<br />");
+                                v9_3.c = v13_7.toString();
+                            }
+                        } else {
+                            String v13_10 = new StringBuilder();
+                            v13_10.append(v9_3.c);
+                            v13_10.append(v10_3.item(v11_3).getTextContent().trim());
+                            v9_3.c = v13_10.toString();
+                        }
+                        v11_3++;
+                    }
+                    if (!v9_3.c.replaceAll("<br />", "").trim().isEmpty()) {
+                        if (v12_8 != 0) {
+                            Integer v10_1 = v9_3.a.a;
+                            while (v4_0.contains(Integer.valueOf(v10_1))) {
+                                v10_1++;
+                            }
+                            v9_3.a.a = v10_1;
+                            v4_0.add(Integer.valueOf(v10_1));
+                            com.mycompany.app.subtitle.FormatTTML.a(v9_3, v3_1);
+                        }
+                    } else {
+                    }
+                    v8++;
+                } else {
+                    break;
+                }
+            }
+            try {
+                p16.close();
+            } catch (Exception v0_2) {
+                v0_2.printStackTrace();
+            }
+            return v3_1;
+        } else {
+            return 0;
+        }
+    }
+
+    public static int c(String p10, org.w3c.dom.Document p11)
+    {
+        int v4 = 0;
+        if (!p10.contains(":")) {
+            int v0_3 = p10.substring((p10.length() - 1));
+            int v10_34;
+            double v5_0 = Double.parseDouble(p10.substring(0, (p10.length() - 1)).replace(44, 46).trim());
+            if (!v0_3.equalsIgnoreCase("h")) {
+                if (!v0_3.equalsIgnoreCase("m")) {
+                    if (!v0_3.equalsIgnoreCase("s")) {
+                        if (!v0_3.equalsIgnoreCase("ms")) {
+                            int v10_29;
+                            if (!v0_3.equalsIgnoreCase("f")) {
+                                if (!v0_3.equalsIgnoreCase("t")) {
+                                    return v4;
+                                } else {
+                                    int v10_27 = p11.getElementsByTagName("ttp:tickRate").item(0);
+                                    if (v10_27 == 0) {
+                                        return v4;
+                                    } else {
+                                        v10_29 = Integer.parseInt(v10_27.getNodeValue());
+                                    }
+                                }
+                            } else {
+                                int v10_31 = p11.getElementsByTagName("ttp:frameRate").item(0);
+                                if (v10_31 == 0) {
+                                    return v4;
+                                } else {
+                                    v10_29 = Integer.parseInt(v10_31.getNodeValue());
+                                }
+                            }
+                            v5_0 = ((v5_0 * 4652007308841189376) / ((double) v10_29));
+                        } else {
+                        }
+                    } else {
+                        v5_0 *= 4652007308841189376;
+                    }
+                } else {
+                    v10_34 = 4678479150791524352;
+                    v5_0 *= v10_34;
+                }
+            } else {
+                v10_34 = 4704985352480227328;
+            }
+            v4 = ((int) v5_0);
+        } else {
+            int v10_36 = p10.split(":");
+            if (v10_36.length != 3) {
+                if (v10_36.length == 4) {
+                    float v11_1;
+                    float v11_7 = p11.getElementsByTagName("ttp:frameRate").item(0);
+                    try {
+                        if (v11_7 == 0) {
+                            v11_1 = 25;
+                        } else {
+                            v11_1 = Integer.parseInt(v11_7.getNodeValue());
+                        }
+                    } catch (NumberFormatException) {
+                    }
+                    v4 = (((Integer.parseInt(v10_36[2]) * 1000) + ((Integer.parseInt(v10_36[1]) * 60000) + (Integer.parseInt(v10_36[0]) * 3600000))) + ((int) ((Float.parseFloat(v10_36[3]) * 1148846080) / ((float) v11_1))));
+                }
+            } else {
+                v4 = (((Integer.parseInt(v10_36[1]) * 60000) + (Integer.parseInt(v10_36[0]) * 3600000)) + ((int) (Float.parseFloat(v10_36[2]) * 1148846080)));
+            }
+        }
+        return v4;
+    }
+}

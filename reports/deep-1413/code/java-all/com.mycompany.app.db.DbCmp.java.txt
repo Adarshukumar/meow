@@ -1,0 +1,134 @@
+package com.mycompany.app.db;
+public class DbCmp extends android.database.sqlite.SQLiteOpenHelper {
+    public static com.mycompany.app.db.DbCmp c;
+
+    public static com.mycompany.app.main.MainItem$ChildItem a(android.content.Context p10, String p11)
+    {
+        com.mycompany.app.main.MainItem$ChildItem v0_0 = 0;
+        if ((p10 != 0) && (!android.text.TextUtils.isEmpty(p11))) {
+            try {
+                int v10_1 = com.mycompany.app.db.DbUtil.g(com.mycompany.app.db.DbCmp.b(p10).getWritableDatabase(), "DbCmp_table", 0, "_path=?", new String[] {p11}), 0);
+                try {
+                    if ((v10_1 == 0) || (!v10_1.moveToFirst())) {
+                        if (v10_1 != 0) {
+                            v10_1.close();
+                        }
+                    } else {
+                        int v1_2 = v10_1.getColumnIndex("_dir");
+                        int v2_2 = v10_1.getColumnIndex("_dname");
+                        int v3_2 = v10_1.getColumnIndex("_name");
+                        int v4_2 = v10_1.getColumnIndex("_time");
+                        int v5_2 = v10_1.getColumnIndex("_size");
+                        int v6_1 = v10_1.getColumnIndex("_count");
+                        int v7_2 = v10_1.getColumnIndex("_index");
+                        int v8_1 = v10_1.getColumnIndex("_page");
+                        com.mycompany.app.main.MainItem$ChildItem v9_1 = new com.mycompany.app.main.MainItem$ChildItem();
+                        try {
+                            v9_1.e = v10_1.getString(v1_2);
+                            v9_1.f = v10_1.getString(v2_2);
+                            v9_1.g = p11;
+                            v9_1.h = v10_1.getString(v3_2);
+                            v9_1.y = v10_1.getLong(v4_2);
+                            v9_1.z = v10_1.getLong(v5_2);
+                            v9_1.q = ((int) v10_1.getLong(v6_1));
+                            v9_1.r = ((int) v10_1.getLong(v7_2));
+                            v9_1.s = v10_1.getInt(v8_1);
+                            v0_0 = v9_1;
+                        } catch (Exception v11_1) {
+                            v0_0 = v9_1;
+                            v11_1.printStackTrace();
+                        }
+                    }
+                } catch (Exception v11_1) {
+                }
+            } catch (Exception v11_1) {
+                v10_1 = 0;
+            }
+        }
+        return v0_0;
+    }
+
+    public static com.mycompany.app.db.DbCmp b(android.content.Context p5)
+    {
+        if (com.mycompany.app.db.DbCmp.c == null) {
+            if (com.mycompany.app.db.DbCmp.c == null) {
+                com.mycompany.app.db.DbCmp.c = new com.mycompany.app.db.DbCmp(com.mycompany.app.main.MainUtil.Q(p5), "DbCmp.db", 0, 2);
+            }
+        }
+        return com.mycompany.app.db.DbCmp.c;
+    }
+
+    public static void d(android.content.Context p8, com.mycompany.app.main.MainUri$UriItem p9)
+    {
+        if ((p8 != null) && ((p9 != null) && (!android.text.TextUtils.isEmpty(p9.e)))) {
+            long v5_2 = new String[] {p9.e});
+            android.database.sqlite.SQLiteDatabase v7 = com.mycompany.app.db.DbCmp.b(p8).getWritableDatabase();
+            android.database.Cursor v0_1 = com.mycompany.app.db.DbUtil.g(v7, "DbCmp_table", 0, "_path=?", v5_2, 0);
+            if (v0_1 != null) {
+                if (v0_1.moveToFirst()) {
+                    if (v0_1 != null) {
+                        v0_1.close();
+                    }
+                    return;
+                } else {
+                }
+            }
+            if (p9.g == 0) {
+                p9.g = System.currentTimeMillis();
+            }
+            if (p9.h == 0) {
+                p9.h = com.mycompany.app.main.MainUtil.d1(p8, p9.e);
+            }
+            android.content.ContentValues v8_3 = new android.content.ContentValues();
+            v8_3.put("_dir", p9.c);
+            v8_3.put("_dname", p9.d);
+            v8_3.put("_path", p9.e);
+            v8_3.put("_name", p9.f);
+            v8_3.put("_time", Long.valueOf(p9.g));
+            v8_3.put("_size", Long.valueOf(p9.h));
+            v8_3.put("_count", Integer.valueOf(0));
+            v8_3.put("_index", Integer.valueOf(0));
+            v8_3.put("_page", Integer.valueOf(0));
+            com.mycompany.app.db.DbUtil.e(v7, "DbCmp_table", v8_3);
+        }
+        return;
+    }
+
+    public static void e(android.content.Context p2, String p3)
+    {
+        if ((p2 != null) && (!android.text.TextUtils.isEmpty(p3))) {
+            com.mycompany.app.db.DbUtil.a(com.mycompany.app.db.DbCmp.b(p2).getWritableDatabase(), "DbCmp_table", "_path=?", new String[] {p3}));
+        }
+        return;
+    }
+
+    public static void g(android.content.Context p9, String p10, long p11, long p13, int p15)
+    {
+        if (!android.text.TextUtils.isEmpty(p10)) {
+            android.content.Context v9_1 = com.mycompany.app.main.MainUtil.Q(p9);
+            if (v9_1 != null) {
+                com.mycompany.app.db.DbCmp$1 v0_1 = new com.mycompany.app.db.DbCmp$1;
+                v0_1(v9_1, p10, p11, p13, p15);
+                com.mycompany.app.main.MainApp.H(v9_1, v0_1);
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void onCreate(android.database.sqlite.SQLiteDatabase p2)
+    {
+        p2.execSQL("CREATE TABLE DbCmp_table (_id INTEGER PRIMARY KEY, _dir TEXT, _dname TEXT, _path TEXT, _name TEXT, _time INTEGER, _size INTEGER, _count INTEGER, _index INTEGER, _page INTEGER, _rsv1 TEXT, _rsv2 TEXT, _rsv3 TEXT, _rsv4 INTEGER, _rsv5 INTEGER, _rsv6 INTEGER);");
+        return;
+    }
+
+    public final void onUpgrade(android.database.sqlite.SQLiteDatabase p1, int p2, int p3)
+    {
+        p1.execSQL("DROP TABLE IF EXISTS DbCmp_table");
+        p1.execSQL("CREATE TABLE DbCmp_table (_id INTEGER PRIMARY KEY, _dir TEXT, _dname TEXT, _path TEXT, _name TEXT, _time INTEGER, _size INTEGER, _count INTEGER, _index INTEGER, _page INTEGER, _rsv1 TEXT, _rsv2 TEXT, _rsv3 TEXT, _rsv4 INTEGER, _rsv5 INTEGER, _rsv6 INTEGER);");
+        return;
+    }
+}

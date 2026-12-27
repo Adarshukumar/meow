@@ -1,0 +1,84 @@
+package com.mycompany.app.subtitle;
+public class FormatPSB {
+
+    public static void a(com.mycompany.app.subtitle.Caption p6, java.util.ArrayList p7)
+    {
+        if (p7.size() != 0) {
+            java.util.List v7_2 = ((java.util.List) p7.get(0));
+            if (v7_2 != null) {
+                if (p6.a.a < p6.b.a) {
+                    com.mycompany.app.subtitle.SubtitleItem v0_1 = v7_2.size();
+                    if (v0_1 > null) {
+                        com.mycompany.app.subtitle.SubtitleItem v0_4 = ((com.mycompany.app.subtitle.SubtitleItem) v7_2.get((v0_1 - 1)));
+                        if ((v0_4 != null) && (v0_4.a == ((long) p6.a.a))) {
+                            v0_4.b = p6.c;
+                            v7_2.add(new com.mycompany.app.subtitle.SubtitleItem(((long) p6.b.a), 0));
+                            return;
+                        }
+                    }
+                    v7_2.add(new com.mycompany.app.subtitle.SubtitleItem(((long) p6.a.a), p6.c));
+                }
+                v7_2.add(new com.mycompany.app.subtitle.SubtitleItem(((long) p6.b.a), 0));
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public static com.mycompany.app.subtitle.Caption b(String p10)
+    {
+        if (!android.text.TextUtils.isEmpty(p10)) {
+            if (p10.charAt(0) == 123) {
+                if ((p10.length() < 18) || ((p10.charAt(8) != 125) || ((p10.charAt(9) != 123) || (p10.charAt(17) != 125)))) {
+                    com.mycompany.app.subtitle.Caption v6_1 = p10.indexOf("}");
+                    if (v6_1 != -1) {
+                        if (p10.length() > (v6_1 + 2)) {
+                            int v8_2 = (v6_1 + 1);
+                            if (p10.charAt(v8_2) == 123) {
+                                com.mycompany.app.subtitle.Time v2_0 = p10.substring(1, v6_1);
+                                String v10_1 = p10.substring(v8_2, p10.length());
+                                int v0_5 = v10_1.indexOf("}");
+                                if (v0_5 != -1) {
+                                    int v1_1 = v10_1.substring(1, v0_5);
+                                    com.mycompany.app.subtitle.Caption v6_4 = new com.mycompany.app.subtitle.Caption();
+                                    v6_4.a = new com.mycompany.app.subtitle.Time(1, v2_0);
+                                    v6_4.b = new com.mycompany.app.subtitle.Time(1, v1_1);
+                                    int v0_7 = (v0_5 + 1);
+                                    if (v10_1.length() > v0_7) {
+                                        v6_4.c = v10_1.substring(v0_7, v10_1.length()).replace("|", "<br />");
+                                    }
+                                    return v6_4;
+                                } else {
+                                    return 0;
+                                }
+                            } else {
+                                return 0;
+                            }
+                        } else {
+                            return 0;
+                        }
+                    } else {
+                        return 0;
+                    }
+                } else {
+                    int v0_8 = p10.substring(1, 8);
+                    int v1_5 = p10.substring(10, 17);
+                    com.mycompany.app.subtitle.Time v2_5 = new com.mycompany.app.subtitle.Caption();
+                    v2_5.a = new com.mycompany.app.subtitle.Time(1, v0_8);
+                    v2_5.b = new com.mycompany.app.subtitle.Time(1, v1_5);
+                    if (p10.length() > 18) {
+                        v2_5.c = p10.substring(18, p10.length()).replace("|", "<br />");
+                    }
+                    return v2_5;
+                }
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+}

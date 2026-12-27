@@ -1,0 +1,187 @@
+package com.mycompany.app.dialog;
+public class DialogGreeting extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int x0;
+    public com.mycompany.app.main.MainActivity S;
+    public android.content.Context T;
+    public com.mycompany.app.dialog.DialogWebView$DialogWebListener U;
+    public com.mycompany.app.view.MyDialogRelative V;
+    public android.widget.ImageView W;
+    public android.widget.TextView X;
+    public android.widget.FrameLayout Y;
+    public com.mycompany.app.web.WebNestView Z;
+    public com.mycompany.app.view.MyProgressBar a0;
+    public android.view.View b0;
+    public com.mycompany.app.view.MyLineFrame c0;
+    public boolean d0;
+    public com.mycompany.app.web.WebTransControl e0;
+    public boolean f0;
+    public String g0;
+    public int h0;
+    public boolean i0;
+    public String j0;
+    public String k0;
+    public String l0;
+    public String m0;
+    public int n0;
+    public int o0;
+    public com.mycompany.app.dialog.DialogTransLang p0;
+    public com.mycompany.app.dialog.DialogWebView q0;
+    public int r0;
+    public final Runnable s0;
+    public String t0;
+    public String u0;
+    public String v0;
+    public boolean w0;
+
+    public DialogGreeting(com.mycompany.app.setting.SettingPay p2, com.mycompany.app.dialog.DialogWebView$DialogWebListener p3)
+    {
+        super(p2);
+        super.s0 = new com.mycompany.app.dialog.DialogGreeting$7(super);
+        super.S = p2;
+        super.T = super.getContext();
+        super.U = p3;
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_greeting, new com.mycompany.app.dialog.DialogGreeting$1(super));
+        return;
+    }
+
+    public static void t(com.mycompany.app.dialog.DialogGreeting p1, String p2)
+    {
+        if (p1.Z != null) {
+            if (!com.mycompany.app.main.MainUtil.h5(p2)) {
+                if (!p1.d0) {
+                    p1.d0 = 1;
+                    com.mycompany.app.web.WebNestView v2_7 = p1.Z;
+                    if (v2_7 != null) {
+                        v2_7.post(new com.mycompany.app.dialog.DialogGreeting$9(p1));
+                    }
+                }
+            } else {
+                if (p1.d0) {
+                    p1.d0 = 0;
+                    com.mycompany.app.web.WebNestView v2_3 = p1.Z;
+                    if (v2_3 != null) {
+                        v2_3.post(new com.mycompany.app.dialog.DialogGreeting$8(p1));
+                    }
+                }
+            }
+        }
+        return;
+    }
+
+    public static void u(com.mycompany.app.dialog.DialogGreeting p8, String p9)
+    {
+        if ((p8.S != null) && (p8.p0 == null)) {
+            com.mycompany.app.dialog.DialogWebView v0_3 = p8.q0;
+            if (v0_3 == null) {
+                if (v0_3 != null) {
+                    v0_3.dismiss();
+                    p8.q0 = 0;
+                }
+                com.mycompany.app.dialog.DialogWebView v0_1 = new com.mycompany.app.dialog.DialogWebView;
+                v0_1(p8.S, p9, p9, 0, 2, new com.mycompany.app.dialog.DialogGreeting$20(p8));
+                p8.q0 = v0_1;
+                v0_1.setOnDismissListener(new com.mycompany.app.dialog.DialogGreeting$21(p8));
+            }
+        }
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.T != null) {
+            this.v();
+            com.mycompany.app.web.WebTransControl v0_7 = this.q0;
+            if (v0_7 != null) {
+                v0_7.dismiss();
+                this.q0 = 0;
+            }
+            com.mycompany.app.web.WebTransControl v0_1 = this.Z;
+            if (v0_1 != null) {
+                com.mycompany.app.main.MainUtil.l6(v0_1);
+                this.Z = 0;
+            }
+            com.mycompany.app.web.WebTransControl v0_2 = this.V;
+            if (v0_2 != null) {
+                v0_2.c();
+                this.V = 0;
+            }
+            com.mycompany.app.web.WebTransControl v0_3 = this.a0;
+            if (v0_3 != null) {
+                v0_3.d();
+                this.a0 = 0;
+            }
+            com.mycompany.app.web.WebTransControl v0_5 = this.c0;
+            if (v0_5 != null) {
+                v0_5.a();
+                this.c0 = 0;
+            }
+            com.mycompany.app.web.WebTransControl v0_6 = this.e0;
+            if (v0_6 != null) {
+                v0_6.b();
+                this.e0 = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.U = 0;
+            this.W = 0;
+            this.X = 0;
+            this.Y = 0;
+            this.c0 = 0;
+            this.b0 = 0;
+            this.g0 = 0;
+            this.j0 = 0;
+            this.k0 = 0;
+            this.l0 = 0;
+            this.m0 = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void v()
+    {
+        int v0_0 = this.p0;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.p0 = 0;
+        }
+        return;
+    }
+
+    public final void w(int p4)
+    {
+        this.r0 = p4;
+        com.mycompany.app.view.MyProgressBar v0_0 = this.a0;
+        if (v0_0 != null) {
+            com.mycompany.app.view.MyProgressBar v0_8 = Math.round(v0_0.getProgress());
+            if ((p4 != 100) || (v0_8 != 100)) {
+                int v1_0 = this.a0;
+                if (!v1_0.F) {
+                    if (v0_8 < p4) {
+                        v1_0.setProgress(((float) (v0_8 + 3)));
+                        Runnable v4_2 = this.s0;
+                        if (v4_2 != null) {
+                            this.a0.post(v4_2);
+                        }
+                        return;
+                    } else {
+                        return;
+                    }
+                } else {
+                    v1_0.setProgress(0);
+                    this.a0.setSkipDraw(0);
+                    this.w(Math.max(p4, 50));
+                    return;
+                }
+            } else {
+                this.a0.setSkipDraw(1);
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+}

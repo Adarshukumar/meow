@@ -1,0 +1,855 @@
+package com.mycompany.app.main;
+public class MainListAdapter2 extends androidx.recyclerview.widget.RecyclerView$Adapter {
+    public android.content.Context c;
+    public int d;
+    public com.mycompany.app.view.MyRecyclerView e;
+    public java.util.List f;
+    public boolean[] g;
+    public int h;
+    public int i;
+    public int j;
+    public int k;
+    public boolean l;
+    public boolean m;
+    public String n;
+    public com.mycompany.app.main.MainListLoader o;
+    public com.mycompany.app.main.MainListAdapter2$List2Listener p;
+    public com.mycompany.app.main.MainListAdapter$ListMoreListener q;
+    public String r;
+    public int s;
+
+    public final boolean A()
+    {
+        int v0_0 = this.f;
+        int v1 = 0;
+        if (v0_0 != 0) {
+            if (this.h == ((v0_0.size() - this.i) - this.j)) {
+                v1 = 1;
+            }
+            return v1;
+        } else {
+            return 0;
+        }
+    }
+
+    public final boolean B(int p3)
+    {
+        java.util.List v0_0 = this.f;
+        int v1 = 1;
+        if ((v0_0 != null) && ((p3 >= 0) && (p3 < v0_0.size()))) {
+            int v3_1 = ((com.mycompany.app.main.MainItem$ChildItem) this.f.get(p3));
+            if ((v3_1 != 0) && (v3_1.b == 0)) {
+                v1 = 0;
+            }
+        }
+        return v1;
+    }
+
+    public final boolean C(int p6, int p7)
+    {
+        java.util.ArrayList v0_0 = this.f;
+        int v1 = 0;
+        if (v0_0 != null) {
+            int v2_2 = this.i;
+            if ((p6 >= v2_2) && (p7 >= v2_2)) {
+                java.util.ArrayList v0_9 = (v0_0.size() - this.j);
+                if ((p6 < v0_9) && (p7 < v0_9)) {
+                    java.util.ArrayList v0_1 = this.w(p6);
+                    if (v0_1 != null) {
+                        this.f.remove(p6);
+                        this.f.add(p7, v0_1);
+                        if ((this.h > 0) && (!this.A())) {
+                            java.util.ArrayList v0_4 = this.g;
+                            if ((v0_4 != null) && (v0_4.length > 0)) {
+                                java.util.ArrayList v0_7 = new java.util.ArrayList();
+                                int v2_4 = this.g.length;
+                                boolean[] v3_0 = 0;
+                                while (v3_0 < v2_4) {
+                                    v0_7.add(Boolean.valueOf(this.g[v3_0]));
+                                    v3_0++;
+                                }
+                                v0_7.remove(p6);
+                                v0_7.add(p7, Boolean.valueOf(this.g[p6]));
+                                while (v1 < v2_4) {
+                                    this.g[v1] = ((Boolean) v0_7.get(v1)).booleanValue();
+                                    v1++;
+                                }
+                            }
+                        }
+                        return 1;
+                    } else {
+                        return 0;
+                    }
+                }
+            }
+            return 0;
+        } else {
+            return 0;
+        }
+    }
+
+    public final void D(int p7, boolean p8)
+    {
+        int v0_0 = this.f;
+        if ((v0_0 != 0) && ((p7 >= 0) && (p7 < v0_0.size()))) {
+            int v0_14 = this.g;
+            if ((v0_14 != 0) && ((p7 >= 0) && (p7 < v0_14.length))) {
+                int v0_3 = ((com.mycompany.app.main.MainItem$ChildItem) this.f.get(p7));
+                if ((v0_3 != 0) && (v0_3.b == 0)) {
+                    int v0_5 = this.g;
+                    if (v0_5[p7] != p8) {
+                        v0_5[p7] = p8;
+                        if (!p8) {
+                            int v0_6 = this.h;
+                            if (v0_6 > 0) {
+                                this.h = (v0_6 - 1);
+                            }
+                        } else {
+                            if (this.h < this.f.size()) {
+                                this.h = (this.h + 1);
+                            }
+                        }
+                        int v0_11 = this.e;
+                        if (v0_11 != 0) {
+                            int v0_12 = v0_11.getChildCount();
+                            com.mycompany.app.main.MainListAdapter2$MainListHolder v1_3 = 0;
+                            int v2 = 0;
+                            android.view.View v3_0 = 0;
+                            while (v2 < v0_12) {
+                                v3_0 = this.e.getChildAt(v2);
+                                if (v3_0 != null) {
+                                    com.mycompany.app.main.MainListAdapter2$MainListHolder v4_0 = v3_0.getTag();
+                                    if ((v4_0 != null) && ((v4_0 instanceof com.mycompany.app.main.MainListAdapter2$MainListHolder))) {
+                                        com.mycompany.app.main.MainListAdapter2$MainListHolder v4_1 = ((com.mycompany.app.main.MainListAdapter2$MainListHolder) v4_0);
+                                        if (v4_1.G == p7) {
+                                            v1_3 = v4_1;
+                                            break;
+                                        }
+                                    }
+                                }
+                                v2++;
+                            }
+                            this.s(v3_0, v1_3, p8);
+                        }
+                    } else {
+                        return;
+                    }
+                }
+            }
+        }
+        return;
+    }
+
+    public final void E(boolean p6)
+    {
+        if (this.e != null) {
+            int v0_6 = this.f;
+            if ((v0_6 != 0) && (v0_6.size() != 0)) {
+                int v1 = 0;
+                if (this.l) {
+                    int v0_1 = this.g;
+                    if (v0_1 != 0) {
+                        int v0_2;
+                        com.mycompany.app.main.MainUtil.b(v0_1, p6);
+                        if (!p6) {
+                            v0_2 = 0;
+                        } else {
+                            v0_2 = ((this.f.size() - this.i) - this.j);
+                        }
+                        if (v0_2 != this.h) {
+                            this.h = v0_2;
+                        } else {
+                            return;
+                        }
+                    } else {
+                        return;
+                    }
+                }
+                int v0_8 = this.e.getChildCount();
+                while (v1 < v0_8) {
+                    int v2_4 = this.e.getChildAt(v1);
+                    if (v2_4 != 0) {
+                        com.mycompany.app.main.MainListAdapter2$MainListHolder v3_0 = v2_4.getTag();
+                        if ((v3_0 != null) && ((v3_0 instanceof com.mycompany.app.main.MainListAdapter2$MainListHolder))) {
+                            this.s(v2_4, ((com.mycompany.app.main.MainListAdapter2$MainListHolder) v3_0), p6);
+                        }
+                    }
+                    v1++;
+                }
+            }
+        }
+        return;
+    }
+
+    public final void F(int p7)
+    {
+        int v0_0 = this.e;
+        if (v0_0 != 0) {
+            this.k = p7;
+            int v7_1 = v0_0.getChildCount();
+            int v1 = 0;
+            while (v1 < v7_1) {
+                com.mycompany.app.main.MainListAdapter2$7 v2_0 = this.e.getChildAt(v1);
+                if (v2_0 != null) {
+                    com.mycompany.app.main.MainListAdapter2$7 v2_1 = v2_0.getTag();
+                    if ((v2_1 != null) && ((v2_1 instanceof com.mycompany.app.main.MainListAdapter2$MainListHolder))) {
+                        com.mycompany.app.main.MainListAdapter2$7 v2_2 = ((com.mycompany.app.main.MainListAdapter2$MainListHolder) v2_1);
+                        int v3_1 = v2_2.A;
+                        if (v3_1 != 0) {
+                            if ((v2_2.G != this.k) || (!com.mycompany.app.pref.PrefUtil.b(this.d))) {
+                                int v5_1 = -16777216;
+                                if (!this.m) {
+                                    if (com.mycompany.app.main.MainApp.B1) {
+                                        v5_1 = -328966;
+                                    }
+                                    v3_1.setTextColor(v5_1);
+                                } else {
+                                    if (com.mycompany.app.main.MainApp.B1) {
+                                        v5_1 = -6184543;
+                                    }
+                                    v3_1.setTextColor(v5_1);
+                                }
+                            } else {
+                                v3_1.setTextColor(-769226);
+                            }
+                            if (this.q != null) {
+                                com.mycompany.app.view.MyButtonImage v4_7 = v2_2.E;
+                                if (!this.l) {
+                                    v4_7.setVisibility(0);
+                                } else {
+                                    v4_7.setVisibility(4);
+                                }
+                                v4_7.setTag(Integer.valueOf(v2_2.G));
+                                v4_7.setOnClickListener(new com.mycompany.app.main.MainListAdapter2$7(this));
+                            }
+                        }
+                    }
+                }
+                v1++;
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void G()
+    {
+        int v0_0 = this.e;
+        if (v0_0 != 0) {
+            int v0_1 = v0_0.getChildCount();
+            int v1 = 0;
+            while (v1 < v0_1) {
+                int v2_4 = this.e.getChildAt(v1);
+                if (v2_4 != 0) {
+                    int v2_0 = v2_4.getTag();
+                    if ((v2_0 != 0) && ((v2_0 instanceof com.mycompany.app.main.MainListAdapter2$MainListHolder))) {
+                        int v2_1 = ((com.mycompany.app.main.MainListAdapter2$MainListHolder) v2_0);
+                        com.mycompany.app.view.MySelectView v3_1 = v2_1.v;
+                        if (v3_1 != null) {
+                            if (!v2_1.H) {
+                                v3_1.a();
+                            } else {
+                                v3_1.c(v2_1.G);
+                            }
+                        }
+                    }
+                }
+                v1++;
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void H(int p5)
+    {
+        int v0_0 = this.e;
+        if (v0_0 != 0) {
+            int v0_1 = v0_0.getChildCount();
+            int v1 = 0;
+            while (v1 < v0_1) {
+                int v2_4 = this.e.getChildAt(v1);
+                if (v2_4 != 0) {
+                    int v2_0 = v2_4.getTag();
+                    if ((v2_0 != 0) && ((v2_0 instanceof com.mycompany.app.main.MainListAdapter2$MainListHolder))) {
+                        int v2_1 = ((com.mycompany.app.main.MainListAdapter2$MainListHolder) v2_0);
+                        com.mycompany.app.view.MySelectView v3_1 = v2_1.v;
+                        if (v3_1 != null) {
+                            if (v2_1.G != p5) {
+                                v3_1.a();
+                            } else {
+                                v3_1.c(p5);
+                            }
+                        }
+                    }
+                }
+                v1++;
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void I()
+    {
+        com.mycompany.app.view.MyRecyclerView v0_0 = this.c;
+        if (v0_0 != null) {
+            com.mycompany.app.main.MainListAdapter2$9 v1_2 = this.f;
+            if ((v1_2 != null) && (!v1_2.isEmpty())) {
+                int v4_0 = 0;
+                if (this.d != 36) {
+                    com.mycompany.app.main.MainListAdapter2$9 v1_1 = this.f.iterator();
+                    int v3_0 = 0;
+                    while (v1_1.hasNext()) {
+                        com.mycompany.app.main.MainItem$ChildItem v5_2 = ((com.mycompany.app.main.MainItem$ChildItem) v1_1.next());
+                        if (v5_2.H != v4_0) {
+                            v5_2.H = v4_0;
+                            v5_2.n = ((long) v4_0);
+                            com.mycompany.app.db.book.DbBookWeb.B(v0_0, v5_2, v4_0);
+                            v3_0 = 1;
+                        }
+                        v4_0++;
+                    }
+                    v4_0 = v3_0;
+                } else {
+                    com.mycompany.app.main.MainListAdapter2$9 v1_4 = this.f.iterator();
+                    int v3_1 = 0;
+                    while (v1_4.hasNext()) {
+                        com.mycompany.app.main.MainItem$ChildItem v5_5 = ((com.mycompany.app.main.MainItem$ChildItem) v1_4.next());
+                        if (v5_5.H != v3_1) {
+                            v5_5.H = v3_1;
+                            v5_5.n = ((long) v3_1);
+                            com.mycompany.app.db.book.DbBookMemo.e(v0_0, v5_5.w, v3_1);
+                            v4_0 = 1;
+                        }
+                        v3_1++;
+                    }
+                }
+                if (v4_0 != 0) {
+                    com.mycompany.app.view.MyRecyclerView v0_1 = this.e;
+                    if (v0_1 != null) {
+                        v0_1.post(new com.mycompany.app.main.MainListAdapter2$9(this));
+                    }
+                }
+            }
+        }
+        return;
+    }
+
+    public final int b()
+    {
+        int v0_0 = this.s;
+        if (v0_0 == 0) {
+            int v0_1 = this.f;
+            if (v0_1 != 0) {
+                return v0_1.size();
+            } else {
+                return 0;
+            }
+        } else {
+            return v0_0;
+        }
+    }
+
+    public final long c(int p3)
+    {
+        return 0;
+    }
+
+    public final int d(int p1)
+    {
+        int v1_1 = this.w(p1);
+        if (v1_1 != 0) {
+            return v1_1.b;
+        } else {
+            return 0;
+        }
+    }
+
+    public final void l(androidx.recyclerview.widget.RecyclerView$ViewHolder p21, int p22)
+    {
+        int v3_2 = ((com.mycompany.app.main.MainListAdapter2$MainListHolder) p21).a;
+        if (v3_2 != 0) {
+            v3_2.setTag(((com.mycompany.app.main.MainListAdapter2$MainListHolder) p21));
+            v3_2.setOnClickListener(new com.mycompany.app.main.MainListAdapter2$2(this));
+            int v4_0 = ((com.mycompany.app.main.MainListAdapter2$MainListHolder) p21).u;
+            if (v4_0 != 0) {
+                android.widget.TextView v9 = ((com.mycompany.app.main.MainListAdapter2$MainListHolder) p21).B;
+                com.mycompany.app.view.MyButtonImage v10 = ((com.mycompany.app.main.MainListAdapter2$MainListHolder) p21).E;
+                android.widget.TextView v11 = ((com.mycompany.app.main.MainListAdapter2$MainListHolder) p21).C;
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    v9.setTextColor(-10395295);
+                    v11.setTextColor(-10395295);
+                    v10.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_more_vert_black_24);
+                } else {
+                    v9.setTextColor(-6184543);
+                    v11.setTextColor(-6184543);
+                    v10.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_more_vert_dark_24);
+                }
+                com.mycompany.app.main.MainItem$ChildItem v8_4 = this.f;
+                com.mycompany.app.view.MySelectView v13 = ((com.mycompany.app.main.MainListAdapter2$MainListHolder) p21).v;
+                if (v8_4 != null) {
+                    if ((p22 >= 0) && (p22 < v8_4.size())) {
+                        com.mycompany.app.main.MainItem$ChildItem v8_8 = ((com.mycompany.app.main.MainItem$ChildItem) this.f.get(p22));
+                        if (v8_8 != null) {
+                            boolean v14_2 = v8_8.b;
+                            ((com.mycompany.app.main.MainListAdapter2$MainListHolder) p21).F = v14_2;
+                            String v12_12 = ((com.mycompany.app.main.MainListAdapter2$MainListHolder) p21).D;
+                            int v5_10 = ((com.mycompany.app.main.MainListAdapter2$MainListHolder) p21).z;
+                            android.view.View v15_1 = ((com.mycompany.app.main.MainListAdapter2$MainListHolder) p21).w;
+                            int v7_8 = ((com.mycompany.app.main.MainListAdapter2$MainListHolder) p21).y;
+                            String v6_10 = ((com.mycompany.app.main.MainListAdapter2$MainListHolder) p21).x;
+                            com.mycompany.app.main.MainListAdapter2$6 v1_41 = ((com.mycompany.app.main.MainListAdapter2$MainListHolder) p21).A;
+                            int v17 = -16777216;
+                            if (v14_2 != 1) {
+                                com.mycompany.app.main.MainListAdapter2$6 v1_44;
+                                v3_2.setOnLongClickListener(new com.mycompany.app.main.MainListAdapter2$4(this));
+                                int v3_5 = v1_41;
+                                ((com.mycompany.app.main.MainListAdapter2$MainListHolder) p21).G = p22;
+                                ((com.mycompany.app.main.MainListAdapter2$MainListHolder) p21).H = v8_8.J;
+                                boolean v14_6 = this.z(p22);
+                                if ((v13.getVisibility() != 0) || (v13.getChildPos() == ((com.mycompany.app.main.MainListAdapter2$MainListHolder) p21).G)) {
+                                    v1_44 = 8;
+                                } else {
+                                    v1_44 = 8;
+                                    v13.setVisibility(8);
+                                }
+                                android.widget.TextView$BufferType v2_0;
+                                v15_1.setVisibility(0);
+                                v5_10.setVisibility(0);
+                                v3_5.setVisibility(0);
+                                v9.setVisibility(v1_44);
+                                v11.setVisibility(v1_44);
+                                v10.setVisibility(v1_44);
+                                v12_12.setOnTouchListener(new com.mycompany.app.main.MainListAdapter2$5(this));
+                                if (!v14_6) {
+                                    v2_0 = 0;
+                                    v6_10.setVisibility(4);
+                                    v6_10.setActivated(0);
+                                    v7_8.setScaleX(1065353216);
+                                    v7_8.setVisibility(0);
+                                } else {
+                                    com.mycompany.app.main.MainListAdapter2$6 v1_1;
+                                    v6_10.setScaleX(1065353216);
+                                    if (!com.mycompany.app.main.MainApp.B1) {
+                                        v1_1 = com.mycompany.app.soulbrowser.R$drawable.baseline_check_circle_black_24;
+                                    } else {
+                                        v1_1 = com.mycompany.app.soulbrowser.R$drawable.baseline_check_circle_dark_24;
+                                    }
+                                    v2_0 = 0;
+                                    v6_10.o(0, v1_1);
+                                    v6_10.setVisibility(0);
+                                    v6_10.setActivated(1);
+                                    v7_8.setVisibility(4);
+                                }
+                                com.mycompany.app.main.MainListAdapter2$6 v1_4 = this.d;
+                                if ((v7_8 != 0) && (this.o != null)) {
+                                    if (!v8_8.i) {
+                                        android.widget.TextView$BufferType v2_1 = v8_8.c;
+                                        if ((v2_1 == 1) || ((v2_1 == 2) || ((v2_1 == 3) || ((v2_1 == 4) || ((v2_1 == 5) || ((v2_1 == 6) || (v2_1 == 11))))))) {
+                                            int v5_4;
+                                            String v12_6 = new com.mycompany.app.main.MainItem$ChildItem();
+                                            if (v2_1 != 11) {
+                                                v5_4 = v7_8;
+                                                v12_6 = v8_8;
+                                            } else {
+                                                v12_6.a = v1_4;
+                                                v12_6.c = v2_1;
+                                                android.widget.TextView$BufferType v2_2 = v8_8.x;
+                                                v12_6.g = v2_2;
+                                                v12_6.x = v2_2;
+                                                v5_4 = v7_8;
+                                                v12_6.w = v8_8.w;
+                                                v12_6.H = v8_8.H;
+                                                v12_6.t = v8_8.t;
+                                                v12_6.u = v8_8.u;
+                                            }
+                                            if (!android.text.TextUtils.isEmpty(v12_6.g)) {
+                                                android.widget.TextView$BufferType v2_8 = com.mycompany.app.main.MainListLoader.b(v12_6);
+                                                if (!com.mycompany.app.main.MainUtil.I5(v2_8)) {
+                                                    v5_4.p(v8_8.t, v8_8.u, v8_8.h);
+                                                    this.o.d(v4_0, v12_6);
+                                                } else {
+                                                    if (v12_6.c == 4) {
+                                                        v5_4.setBackColor(-460552);
+                                                    }
+                                                    v5_4.r(v12_6.g, 0);
+                                                    v5_4.setImageBitmap(v2_8);
+                                                }
+                                            } else {
+                                                v5_4.p(v8_8.t, v8_8.u, v8_8.h);
+                                            }
+                                        } else {
+                                            v7_8.o(v8_8.t, v8_8.u);
+                                        }
+                                    } else {
+                                        v7_8.o(v2_0, v8_8.u);
+                                    }
+                                }
+                                if ((!this.m) || (android.text.TextUtils.isEmpty(this.n))) {
+                                    v3_5.setText(v8_8.h);
+                                    String v6_9 = 0;
+                                    int v19 = 0;
+                                } else {
+                                    if (!com.mycompany.app.main.MainApp.B1) {
+                                        v6_9 = -769226;
+                                    } else {
+                                        v6_9 = -1;
+                                    }
+                                    v3_5.setText(com.mycompany.app.main.MainUtil.T5(v8_8.h, v6_9, 0, this.n), android.widget.TextView$BufferType.SPANNABLE);
+                                    v19 = 1;
+                                }
+                                v3_5.setSingleLine(com.mycompany.app.pref.PrefUtil.c(v1_4));
+                                if ((p22 != this.k) || (!com.mycompany.app.pref.PrefUtil.b(v1_4))) {
+                                    if (!this.m) {
+                                        android.widget.TextView$BufferType v2_26;
+                                        if (!com.mycompany.app.main.MainApp.B1) {
+                                            v2_26 = -16777216;
+                                        } else {
+                                            v2_26 = -328966;
+                                        }
+                                        v3_5.setTextColor(v2_26);
+                                    } else {
+                                        String v12_9;
+                                        if (!com.mycompany.app.main.MainApp.B1) {
+                                            v12_9 = -16777216;
+                                        } else {
+                                            v12_9 = -6184543;
+                                        }
+                                        v3_5.setTextColor(v12_9);
+                                    }
+                                } else {
+                                    v3_5.setTextColor(-769226);
+                                }
+                                if (android.text.TextUtils.isEmpty(v8_8.D)) {
+                                    android.widget.TextView$BufferType v2_30 = v8_8.y;
+                                    if (v2_30 != -1) {
+                                        v8_8.D = com.mycompany.app.main.MainUtil.r1(v2_30, this.r, "yyyy.MM.dd");
+                                    }
+                                }
+                                int v3_0;
+                                if (!com.mycompany.app.pref.PrefUtil.a(v1_4)) {
+                                    v3_0 = 0;
+                                } else {
+                                    if (!android.text.TextUtils.isEmpty(v8_8.D)) {
+                                        if (v8_8.u != com.mycompany.app.soulbrowser.R$drawable.outline_folder_black_24) {
+                                            v9.setText(v8_8.D);
+                                        } else {
+                                            v9.setText(v8_8.D);
+                                        }
+                                        v9.setVisibility(0);
+                                    }
+                                    if (android.text.TextUtils.isEmpty(v8_8.E)) {
+                                    } else {
+                                        if (v8_8.u != com.mycompany.app.soulbrowser.R$drawable.outline_folder_black_24) {
+                                            if (v19 == 0) {
+                                                v3_0 = 0;
+                                                v11.setText(v8_8.E);
+                                            } else {
+                                                v3_0 = 0;
+                                                v11.setText(com.mycompany.app.main.MainUtil.T5(v8_8.E, v6_9, 0, this.n), android.widget.TextView$BufferType.SPANNABLE);
+                                            }
+                                        } else {
+                                            v11.setText(v8_8.E);
+                                            v3_0 = 0;
+                                        }
+                                        v11.setVisibility(v3_0);
+                                    }
+                                }
+                                if (this.q != null) {
+                                    if (!this.l) {
+                                        v10.setVisibility(v3_0);
+                                    } else {
+                                        v10.setVisibility(4);
+                                    }
+                                    v10.setTag(Integer.valueOf(p22));
+                                    v10.setOnClickListener(new com.mycompany.app.main.MainListAdapter2$6(this));
+                                }
+                                com.mycompany.app.main.MainListAdapter2$6 v1_26;
+                                if (!com.mycompany.app.main.MainApp.B1) {
+                                    v1_26 = com.mycompany.app.soulbrowser.R$drawable.selector_list_book;
+                                } else {
+                                    v1_26 = com.mycompany.app.soulbrowser.R$drawable.selector_list_book_dark;
+                                }
+                                v4_0.setBackgroundResource(v1_26);
+                                v4_0.setActivated(v14_6);
+                            } else {
+                                android.widget.TextView$BufferType v2_45;
+                                ((com.mycompany.app.main.MainListAdapter2$MainListHolder) p21).G = -1;
+                                ((com.mycompany.app.main.MainListAdapter2$MainListHolder) p21).H = 0;
+                                v13.setVisibility(8);
+                                v15_1.setVisibility(0);
+                                v5_10.setVisibility(0);
+                                v1_41.setVisibility(0);
+                                v9.setVisibility(8);
+                                v11.setVisibility(8);
+                                v10.setVisibility(8);
+                                v12_12.setOnTouchListener(new com.mycompany.app.main.MainListAdapter2$3());
+                                v6_10.setVisibility(4);
+                                v6_10.setActivated(0);
+                                v7_8.setScaleX(1065353216);
+                                v7_8.setVisibility(0);
+                                v7_8.o(0, v8_8.u);
+                                v1_41.setText(v8_8.h);
+                                if (!com.mycompany.app.main.MainApp.B1) {
+                                    v2_45 = -16777216;
+                                } else {
+                                    v2_45 = -328966;
+                                }
+                                com.mycompany.app.main.MainListAdapter2$6 v1_28;
+                                v1_41.setTextColor(v2_45);
+                                if (!com.mycompany.app.main.MainApp.B1) {
+                                    v1_28 = com.mycompany.app.soulbrowser.R$drawable.selector_list_book;
+                                } else {
+                                    v1_28 = com.mycompany.app.soulbrowser.R$drawable.selector_list_book_dark;
+                                }
+                                v4_0.setBackgroundResource(v1_28);
+                                v4_0.setActivated(0);
+                            }
+                        } else {
+                            ((com.mycompany.app.main.MainListAdapter2$MainListHolder) p21).G = -1;
+                            ((com.mycompany.app.main.MainListAdapter2$MainListHolder) p21).H = 0;
+                            v13.setVisibility(8);
+                            v4_0.setBackground(0);
+                            v4_0.setActivated(0);
+                        }
+                    } else {
+                        ((com.mycompany.app.main.MainListAdapter2$MainListHolder) p21).G = -1;
+                        ((com.mycompany.app.main.MainListAdapter2$MainListHolder) p21).H = 0;
+                        v13.setVisibility(8);
+                        v4_0.setBackground(0);
+                        v4_0.setActivated(0);
+                    }
+                } else {
+                    ((com.mycompany.app.main.MainListAdapter2$MainListHolder) p21).G = -1;
+                    ((com.mycompany.app.main.MainListAdapter2$MainListHolder) p21).H = 0;
+                    v13.setVisibility(8);
+                    v4_0.setBackground(0);
+                    v4_0.setActivated(0);
+                }
+            } else {
+                if ((v3_2 instanceof android.widget.ImageView)) {
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        ((android.widget.ImageView) v3_2).setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_list_footer_black_24);
+                    } else {
+                        ((android.widget.ImageView) v3_2).setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_list_footer_dark_24);
+                    }
+                }
+                ((com.mycompany.app.main.MainListAdapter2$MainListHolder) p21).G = -1;
+                ((com.mycompany.app.main.MainListAdapter2$MainListHolder) p21).H = 0;
+                if (this.y() <= 20) {
+                    v3_2.setVisibility(4);
+                } else {
+                    com.mycompany.app.main.MainListAdapter2$6 v1_40;
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        v1_40 = com.mycompany.app.soulbrowser.R$drawable.selector_list_book;
+                    } else {
+                        v1_40 = com.mycompany.app.soulbrowser.R$drawable.selector_list_book_dark;
+                    }
+                    v3_2.setBackgroundResource(v1_40);
+                    v3_2.setActivated(0);
+                    v3_2.setVisibility(0);
+                }
+            }
+        }
+        return;
+    }
+
+    public final androidx.recyclerview.widget.RecyclerView$ViewHolder m(androidx.recyclerview.widget.RecyclerView p4, int p5)
+    {
+        com.mycompany.app.main.MainListAdapter2$MainListHolder v4_1;
+        if (p5 != 2) {
+            v4_1 = new com.mycompany.app.main.MainListAdapter2$MainListHolder(com.mycompany.app.main.MainApp.o(p4.getContext()).inflate(com.mycompany.app.soulbrowser.R$layout.main_list_item_web, p4, 0), p5);
+        } else {
+            com.mycompany.app.main.MainListAdapter2$MainListHolder v0_4 = new android.widget.ImageView(p4.getContext());
+            v0_4.setScaleType(android.widget.ImageView$ScaleType.CENTER_INSIDE);
+            v0_4.setLayoutParams(new android.view.ViewGroup$LayoutParams(-1, com.mycompany.app.main.MainApp.b1));
+            v4_1 = new com.mycompany.app.main.MainListAdapter2$MainListHolder(v0_4, p5);
+        }
+        return v4_1;
+    }
+
+    public final void s(android.view.View p4, com.mycompany.app.main.MainListAdapter2$MainListHolder p5, boolean p6)
+    {
+        if ((p4 != null) && (p5 != 0)) {
+            if (p5.F == 0) {
+                android.animation.AnimatorSet v0_2 = p5.x;
+                if (v0_2 != null) {
+                    if (p6 != p4.isActivated()) {
+                        com.mycompany.app.main.MainListAdapter2$8 v1_0;
+                        if (!com.mycompany.app.main.MainApp.B1) {
+                            v1_0 = com.mycompany.app.soulbrowser.R$drawable.baseline_check_circle_black_24;
+                        } else {
+                            v1_0 = com.mycompany.app.soulbrowser.R$drawable.baseline_check_circle_dark_24;
+                        }
+                        android.animation.AnimatorSet v0_0;
+                        v0_2.o(0, v1_0);
+                        com.mycompany.app.main.MainListAdapter2$8 v1_1 = p5.y;
+                        if (!p6) {
+                            v0_0 = com.mycompany.app.main.MainUtil.J(v0_2, v1_1);
+                        } else {
+                            v0_0 = com.mycompany.app.main.MainUtil.J(v1_1, v0_2);
+                        }
+                        if (v0_0 != null) {
+                            v0_0.addListener(new com.mycompany.app.main.MainListAdapter2$8(this, p4, p5));
+                        }
+                        int v5_2;
+                        if (!com.mycompany.app.main.MainApp.B1) {
+                            v5_2 = com.mycompany.app.soulbrowser.R$drawable.selector_list_book;
+                        } else {
+                            v5_2 = com.mycompany.app.soulbrowser.R$drawable.selector_list_book_dark;
+                        }
+                        p4.setBackgroundResource(v5_2);
+                        p4.setActivated(p6);
+                    } else {
+                        return;
+                    }
+                } else {
+                    return;
+                }
+            } else {
+                return;
+            }
+        }
+        return;
+    }
+
+    public final int t(String p6)
+    {
+        if (!android.text.TextUtils.isEmpty(p6)) {
+            java.util.Iterator v0_2 = this.f;
+            if ((v0_2 != null) && (!v0_2.isEmpty())) {
+                java.util.Iterator v0_1 = this.f.iterator();
+                while (v0_1.hasNext()) {
+                    com.mycompany.app.main.MainItem$ChildItem v2_2 = ((com.mycompany.app.main.MainItem$ChildItem) v0_1.next());
+                    if ((v2_2 != null) && (v2_2.b == 0)) {
+                        boolean v3_2 = new StringBuilder();
+                        v3_2.append(v2_2.g);
+                        v3_2.append("/");
+                        if (p6.startsWith(v3_2.toString())) {
+                            return v2_2.H;
+                        }
+                    }
+                }
+            }
+            return -1;
+        } else {
+            return -1;
+        }
+    }
+
+    public final java.util.ArrayList u()
+    {
+        java.util.ArrayList v0_0 = this.f;
+        if (v0_0 != null) {
+            Long v2_3 = this.g;
+            if ((v2_3 == null) || ((v2_3.length != v0_0.size()) || (this.h <= 0))) {
+                return 0;
+            } else {
+                java.util.ArrayList v0_2 = new java.util.ArrayList();
+                if (!this.A()) {
+                    int v1_2 = this.i;
+                    Long v2_2 = (this.f.size() - this.j);
+                    while (v1_2 < v2_2) {
+                        Long v3_3 = ((com.mycompany.app.main.MainItem$ChildItem) this.f.get(v1_2));
+                        if ((v3_3 != null) && ((v3_3.b == 0) && (this.g[v1_2]))) {
+                            v0_2.add(Long.valueOf(v3_3.w));
+                        }
+                        v1_2++;
+                    }
+                    return v0_2;
+                } else {
+                    int v1_4 = this.f.iterator();
+                    while (v1_4.hasNext()) {
+                        Long v2_6 = ((com.mycompany.app.main.MainItem$ChildItem) v1_4.next());
+                        if ((v2_6 != null) && (v2_6.b == 0)) {
+                            v0_2.add(Long.valueOf(v2_6.w));
+                        }
+                    }
+                    return v0_2;
+                }
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final java.util.List v()
+    {
+        java.util.ArrayList v0_0 = this.f;
+        if (v0_0 != null) {
+            int v2_3 = this.g;
+            if ((v2_3 == 0) || ((v2_3.length != v0_0.size()) || (this.h <= 0))) {
+                return 0;
+            } else {
+                if (!this.A()) {
+                    java.util.ArrayList v0_3 = new java.util.ArrayList();
+                    int v1_1 = this.i;
+                    int v2_2 = (this.f.size() - this.j);
+                    while (v1_1 < v2_2) {
+                        com.mycompany.app.main.MainItem$ChildItem v3_3 = ((com.mycompany.app.main.MainItem$ChildItem) this.f.get(v1_1));
+                        if ((v3_3 != null) && ((v3_3.b == 0) && (this.g[v1_1]))) {
+                            v0_3.add(v3_3);
+                        }
+                        v1_1++;
+                    }
+                    return v0_3;
+                } else {
+                    java.util.ArrayList v0_4 = this.i;
+                    if ((v0_4 <= null) && (this.j <= 0)) {
+                        return new java.util.ArrayList(this.f);
+                    } else {
+                        int v1_4 = this.f;
+                        return v1_4.subList(v0_4, (v1_4.size() - this.j));
+                    }
+                }
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final com.mycompany.app.main.MainItem$ChildItem w(int p2)
+    {
+        java.util.List v0_0 = this.f;
+        if ((v0_0 != null) && ((p2 >= null) && (p2 < v0_0.size()))) {
+            return ((com.mycompany.app.main.MainItem$ChildItem) this.f.get(p2));
+        } else {
+            return 0;
+        }
+    }
+
+    public final int x(int p2)
+    {
+        if (this.e != null) {
+            int v0_1 = this.f;
+            if ((v0_1 != 0) && ((p2 >= 0) && (p2 < v0_1.size()))) {
+                return (p2 + 1);
+            }
+        }
+        return -1;
+    }
+
+    public final int y()
+    {
+        int v0_0 = this.f;
+        if (v0_0 != 0) {
+            return ((v0_0.size() - this.i) - this.j);
+        } else {
+            return 0;
+        }
+    }
+
+    public final boolean z(int p4)
+    {
+        boolean[] v0 = this.g;
+        if ((v0 != null) && ((p4 >= this.i) && (p4 < (v0.length - this.j)))) {
+            return v0[p4];
+        } else {
+            return 0;
+        }
+    }
+}

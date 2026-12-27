@@ -1,0 +1,91 @@
+package com.mycompany.app.dialog;
+public class DialogCastGuide extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int X;
+    public android.content.Context S;
+    public final int T;
+    public com.mycompany.app.view.MyDialogLinear U;
+    public com.mycompany.app.view.MyRecyclerView V;
+    public com.mycompany.app.main.MenuIconAdapter W;
+
+    public DialogCastGuide(com.mycompany.app.main.MainActivity p1, int p2)
+    {
+        super(p1);
+        super.S = super.getContext();
+        super.T = p2;
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_guide_cast, new com.mycompany.app.dialog.DialogCastGuide$1(super));
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.S != null) {
+            com.mycompany.app.main.MenuIconAdapter v0_3 = this.U;
+            if (v0_3 != null) {
+                v0_3.b();
+                this.U = 0;
+            }
+            com.mycompany.app.main.MenuIconAdapter v0_4 = this.V;
+            if (v0_4 != null) {
+                v0_4.m0();
+                this.V = 0;
+            }
+            com.mycompany.app.main.MenuIconAdapter v0_1 = this.W;
+            if (v0_1 != null) {
+                v0_1.z();
+                this.W = 0;
+            }
+            this.S = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final int t(int p2)
+    {
+        return Math.round(com.mycompany.app.main.MainUtil.E(this.S, ((float) p2)));
+    }
+
+    public final void u(android.widget.FrameLayout p7, int p8, String p9, int p10)
+    {
+        android.widget.FrameLayout v0_1 = new android.widget.FrameLayout(this.S);
+        int v1_4 = new com.mycompany.app.view.MyCircleView(this.S);
+        androidx.appcompat.widget.AppCompatTextView v3_2 = this.S;
+        int v2_5 = new com.mycompany.app.view.MyRoundImage(v3_2);
+        v2_5.f(v3_2, 0);
+        androidx.appcompat.widget.AppCompatTextView v3_1 = new androidx.appcompat.widget.AppCompatTextView(this.S, 0);
+        if (!com.mycompany.app.main.MainApp.B1) {
+            v3_1.setTextColor(-16777216);
+        } else {
+            v3_1.setTextColor(-328966);
+        }
+        android.widget.FrameLayout$LayoutParams v4_4;
+        if (!com.mycompany.app.main.MainApp.B1) {
+            v4_4 = -592138;
+        } else {
+            v4_4 = -14606047;
+        }
+        v1_4.setColor(v4_4);
+        v2_5.setImageResource(p10);
+        v3_1.setTextSize(1, 1094713344);
+        v3_1.setGravity(1);
+        v3_1.setText(p9);
+        android.widget.FrameLayout$LayoutParams v4_7 = new android.widget.FrameLayout$LayoutParams(this.t(40), this.t(40));
+        v4_7.gravity = 1;
+        v0_1.addView(v1_4, v4_7);
+        int v1_3 = new android.widget.FrameLayout$LayoutParams(this.t(24), this.t(24));
+        v1_3.topMargin = this.t(8);
+        v1_3.gravity = 1;
+        v0_1.addView(v2_5, v1_3);
+        android.widget.FrameLayout$LayoutParams v9_8 = new android.widget.FrameLayout$LayoutParams(-1, -2);
+        v9_8.topMargin = this.t(44);
+        v0_1.addView(v3_1, v9_8);
+        android.widget.FrameLayout$LayoutParams v9_10 = new android.widget.FrameLayout$LayoutParams(this.t(64), -2);
+        v9_10.topMargin = this.t(44);
+        v9_10.setMarginStart((this.t(72) * p8));
+        p7.addView(v0_1, v9_10);
+        return;
+    }
+}

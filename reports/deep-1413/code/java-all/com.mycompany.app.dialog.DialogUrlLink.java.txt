@@ -1,0 +1,585 @@
+package com.mycompany.app.dialog;
+public class DialogUrlLink extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int J0;
+    public com.mycompany.app.dialog.DialogSetPopup A0;
+    public int B0;
+    public boolean C0;
+    public String D0;
+    public android.widget.PopupMenu E0;
+    public final int F0;
+    public final com.bumptech.glide.request.RequestListener G0;
+    public final com.bumptech.glide.request.RequestListener H0;
+    public final com.mycompany.app.view.MyGlideTarget I0;
+    public com.mycompany.app.main.MainActivity S;
+    public android.content.Context T;
+    public String U;
+    public String V;
+    public String W;
+    public String X;
+    public String Y;
+    public boolean Z;
+    public boolean a0;
+    public final boolean b0;
+    public boolean c0;
+    public boolean d0;
+    public boolean e0;
+    public int f0;
+    public int g0;
+    public com.mycompany.app.dialog.DialogUrlLink$UrlLinkListener h0;
+    public com.mycompany.app.view.MyDialogLinear i0;
+    public com.mycompany.app.view.MyRoundImage j0;
+    public com.mycompany.app.view.MyRoundImage k0;
+    public android.widget.TextView l0;
+    public com.mycompany.app.view.MyButtonImage m0;
+    public com.mycompany.app.view.MyLineLinear n0;
+    public com.mycompany.app.view.MyLineText o0;
+    public android.widget.TextView p0;
+    public com.google.android.material.tabs.TabLayout q0;
+    public com.mycompany.app.view.MyViewPager r0;
+    public com.mycompany.app.view.MyRecyclerView s0;
+    public com.mycompany.app.main.MainLinkAdapter t0;
+    public com.mycompany.app.view.MyRecyclerView u0;
+    public com.mycompany.app.main.MainLinkAdapter v0;
+    public com.mycompany.app.main.MainListLoader w0;
+    public com.bumptech.glide.RequestManager x0;
+    public boolean y0;
+    public com.mycompany.app.dialog.DialogUrlLink$ShareTask z0;
+
+    public DialogUrlLink(com.mycompany.app.main.MainActivity p1, int p2, String p3, String p4, boolean p5, String p6, String p7, int p8, com.mycompany.app.dialog.DialogUrlLink$UrlLinkListener p9)
+    {
+        super(p1, p2);
+        super.G0 = new com.mycompany.app.dialog.DialogUrlLink$15(super);
+        super.H0 = new com.mycompany.app.dialog.DialogUrlLink$17(super);
+        super.I0 = new com.mycompany.app.dialog.DialogUrlLink$24(super);
+        if ((p8 != 4) && (p8 != 9)) {
+            super.x = 0;
+        }
+        super.y = 1;
+        super.S = p1;
+        super.T = super.getContext();
+        super.U = p3;
+        super.V = p4;
+        super.b0 = p5;
+        super.W = p6;
+        super.X = p7;
+        super.h0 = p9;
+        int v1_2 = com.mycompany.app.pref.PrefZone.D;
+        super.d0 = v1_2;
+        super.e0 = v1_2;
+        super.F0 = p8;
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_url_link, new com.mycompany.app.dialog.DialogUrlLink$1(super));
+        return;
+    }
+
+    public static void t(com.mycompany.app.dialog.DialogUrlLink p5)
+    {
+        int v0_0 = p5.r0;
+        if (v0_0 != 0) {
+            int v2_2 = p5.d0;
+            if (p5.e0 != v2_2) {
+                p5.e0 = v2_2;
+                if (v2_2 == 0) {
+                    if (p5.s0 != null) {
+                        if (v0_0.getHeight() >= (p5.f0 * com.mycompany.app.main.MainApp.Z0)) {
+                            if (p5.s0.getPaddingBottom() != 0) {
+                                p5.s0.setPadding(0, 0, 0, 0);
+                            }
+                        } else {
+                            if (p5.u0.getPaddingBottom() != 0) {
+                                p5.u0.setPadding(0, 0, 0, 0);
+                            }
+                            if (p5.s0.getPaddingBottom() != 1) {
+                                p5.s0.setPadding(0, 0, 0, 1);
+                            }
+                        }
+                    }
+                } else {
+                    if (p5.u0 != null) {
+                        if (v0_0.getHeight() >= (p5.g0 * com.mycompany.app.main.MainApp.Z0)) {
+                            if (p5.u0.getPaddingBottom() != 0) {
+                                p5.u0.setPadding(0, 0, 0, 0);
+                            }
+                        } else {
+                            if (p5.s0.getPaddingBottom() != 0) {
+                                p5.s0.setPadding(0, 0, 0, 0);
+                            }
+                            if (p5.u0.getPaddingBottom() != 1) {
+                                p5.u0.setPadding(0, 0, 0, 1);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return;
+    }
+
+    public static void u(com.mycompany.app.dialog.DialogUrlLink p7, android.view.View p8, int p9, boolean p10)
+    {
+        com.mycompany.app.dialog.DialogUrlLink$UrlLinkListener v0 = p7.h0;
+        if (v0 != null) {
+            int v1_0 = p7.i0;
+            if ((v1_0 != 0) && ((v1_0.j == null) || (!v1_0.k))) {
+                if (p10 != 0) {
+                    if (p9 == 4) {
+                        if ((p7.b0) || (android.text.TextUtils.isEmpty(v0.c()))) {
+                            p7.w(1);
+                        } else {
+                            p7.D(p8, p9);
+                        }
+                    } else {
+                        if (p9 != 6) {
+                            if (p9 == 9) {
+                                p7.C();
+                                return;
+                            } else {
+                                if (p9 != 10) {
+                                    v0.b(p9, 0, p7.V, p7.W, 0, p7.b0);
+                                    return;
+                                }
+                            }
+                        }
+                        p7.D(p8, p9);
+                    }
+                } else {
+                    v0.a(p9, p7.U, p7.W);
+                }
+            }
+        }
+        return;
+    }
+
+    public static void v(com.mycompany.app.dialog.DialogUrlLink p3)
+    {
+        com.mycompany.app.dialog.DialogUrlLink$16 v0_0 = p3.k0;
+        if (v0_0 != null) {
+            v0_0.o(-460552, com.mycompany.app.soulbrowser.R$drawable.outline_image_black_24);
+            if (!android.text.TextUtils.isEmpty(p3.V)) {
+                if (!com.mycompany.app.compress.Compress.I(com.mycompany.app.main.MainUtil.Z3(p3.V, 0, 0))) {
+                    p3.k(new com.mycompany.app.dialog.DialogUrlLink$14(p3));
+                } else {
+                    if ((p3.k0 != null) && (!android.text.TextUtils.isEmpty(p3.V))) {
+                        p3.k(new com.mycompany.app.dialog.DialogUrlLink$16(p3));
+                    }
+                }
+            }
+        }
+        return;
+    }
+
+    public final void A(String p4)
+    {
+        if (this.l0 != null) {
+            int v0_2 = com.mycompany.app.main.MainUtil.B0(p4);
+            if (!android.text.TextUtils.isEmpty(v0_2)) {
+                this.l0.setText(v0_2);
+            } else {
+                this.l0.setText(p4);
+            }
+            String v1_0 = com.mycompany.app.main.MainUtil.B1(p4, 1);
+            this.Y = v1_0;
+            if (!android.text.TextUtils.isEmpty(v1_0)) {
+                if ((this.Y.length() <= 2) || (!this.Y.startsWith(".", 1))) {
+                    if ((this.Y.length() > 4) && (this.Y.startsWith("www."))) {
+                        this.Y = this.Y.substring(4);
+                    }
+                } else {
+                    this.Y = this.Y.substring(2);
+                }
+            } else {
+                this.Y = p4;
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void B()
+    {
+        if (this.i0 != null) {
+            com.mycompany.app.view.MyViewPager v0_4 = this.r0;
+            if (v0_4 != null) {
+                v0_4.removeAllViews();
+                this.i0.removeView(this.r0);
+            }
+            com.mycompany.app.view.MyViewPager v0_1 = new com.mycompany.app.view.MyViewPager(this.T);
+            v0_1.y();
+            this.r0 = v0_1;
+            com.mycompany.app.main.MainUtil.L6(v0_1);
+            this.r0.setWrapType(2);
+            com.mycompany.app.view.MyViewPager v0_3 = this.r0;
+            int v2_2 = ((int) com.mycompany.app.main.MainUtil.E(this.T, 1123287040));
+            v0_3.m0 = this.S;
+            v0_3.n0 = v2_2;
+            this.r0.setAdapter(new com.mycompany.app.dialog.DialogUrlLink$ViewPagerAdapter(this));
+            this.r0.b(new com.mycompany.app.dialog.DialogUrlLink$18(this, this.q0));
+            if (com.mycompany.app.main.MainUtil.t5(this.T)) {
+                this.r0.setRotationY(1127481344);
+                com.mycompany.app.view.MyViewPager v0_10 = this.s0;
+                if (v0_10 != null) {
+                    v0_10.setRotationY(1127481344);
+                }
+                com.mycompany.app.view.MyViewPager v0_11 = this.u0;
+                if (v0_11 != null) {
+                    v0_11.setRotationY(1127481344);
+                }
+            }
+            this.i0.addView(this.r0, -1, -2);
+            com.mycompany.app.dialog.DialogUrlLink$19 v1_8 = 0;
+            if (!this.d0) {
+                if (this.f0 < this.g0) {
+                    v1_8 = 1;
+                }
+                this.r0.setCurrentMin(v1_8);
+            } else {
+                int v3_4;
+                if (this.g0 >= this.f0) {
+                    v3_4 = 0;
+                } else {
+                    v3_4 = 1;
+                }
+                this.r0.setCurrentMin(v3_4);
+                this.r0.w(1, 0);
+            }
+            this.r0.post(new com.mycompany.app.dialog.DialogUrlLink$19(this));
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void C()
+    {
+        if (!android.text.TextUtils.isEmpty(this.V)) {
+            com.mycompany.app.dialog.DialogUrlLink$22 v0_8 = this.i0;
+            if (v0_8 != null) {
+                v0_8.e(0, 0, 1, 0);
+            }
+            if (!com.mycompany.app.compress.Compress.I(com.mycompany.app.main.MainUtil.Z3(this.V, 0, 0))) {
+                this.k(new com.mycompany.app.dialog.DialogUrlLink$22(this));
+                return;
+            } else {
+                this.k(new com.mycompany.app.dialog.DialogUrlLink$23(this));
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void D(android.view.View p5, int p6)
+    {
+        int v0_0 = this.E0;
+        if (v0_0 == 0) {
+            if (v0_0 != 0) {
+                v0_0.dismiss();
+                this.E0 = 0;
+            }
+            if ((this.S != null) && (p5 != null)) {
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    this.E0 = new android.widget.PopupMenu(this.S, p5);
+                } else {
+                    this.E0 = new android.widget.PopupMenu(new android.view.ContextThemeWrapper(this.S, com.mycompany.app.soulbrowser.R$style.MenuThemeDark), p5);
+                }
+                if (android.os.Build$VERSION.SDK_INT >= 23) {
+                    com.google.android.gms.internal.ads.g.D(this.E0);
+                }
+                android.os.Handler v5_4 = this.E0.getMenu();
+                if (p6 != 4) {
+                    if (p6 != 6) {
+                        if (p6 != 10) {
+                            return;
+                        } else {
+                            v5_4.add(0, 0, 0, com.mycompany.app.soulbrowser.R$string.soul_home);
+                            v5_4.add(0, 1, 0, com.mycompany.app.soulbrowser.R$string.phone_home);
+                        }
+                    } else {
+                        v5_4.add(0, 0, 0, com.mycompany.app.soulbrowser.R$string.google);
+                        v5_4.add(0, 1, 0, com.mycompany.app.soulbrowser.R$string.bing);
+                        v5_4.add(0, 2, 0, com.mycompany.app.soulbrowser.R$string.yandex);
+                    }
+                } else {
+                    v5_4.add(0, 0, 0, com.mycompany.app.soulbrowser.R$string.image);
+                    v5_4.add(0, 1, 0, com.mycompany.app.soulbrowser.R$string.video);
+                }
+                this.E0.setOnMenuItemClickListener(new com.mycompany.app.dialog.DialogUrlLink$28(this, p6));
+                this.E0.setOnDismissListener(new com.mycompany.app.dialog.DialogUrlLink$29(this));
+                android.os.Handler v5_7 = this.m;
+                if (v5_7 != null) {
+                    v5_7.post(new com.mycompany.app.dialog.DialogUrlLink$30(this));
+                } else {
+                    return;
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void E()
+    {
+        if ((!this.c0) && (this.v0 != null)) {
+            com.mycompany.app.view.MyRecyclerView v0_2 = this.u0;
+            if (v0_2 != null) {
+                v0_2.post(new com.mycompany.app.dialog.DialogUrlLink$21(this));
+            }
+        }
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        com.mycompany.app.main.MainLinkAdapter v0_3 = this.T;
+        if (v0_3 != null) {
+            int v2_1 = this.d0;
+            if (com.mycompany.app.pref.PrefZone.D != v2_1) {
+                com.mycompany.app.pref.PrefZone.D = v2_1;
+                com.mycompany.app.pref.PrefSet.d(15, v0_3, "mLinkImage", v2_1);
+            }
+            com.mycompany.app.main.MainLinkAdapter v0_1 = this.A0;
+            if (v0_1 != null) {
+                v0_1.dismiss();
+                this.A0 = 0;
+            }
+            com.mycompany.app.main.MainLinkAdapter v0_2 = this.E0;
+            if (v0_2 != null) {
+                v0_2.dismiss();
+                this.E0 = 0;
+            }
+            com.mycompany.app.main.MainLinkAdapter v0_4 = this.z0;
+            if (v0_4 != null) {
+                v0_4.c = 1;
+            }
+            this.z0 = 0;
+            com.mycompany.app.main.MainLinkAdapter v0_5 = this.w0;
+            if (v0_5 != null) {
+                v0_5.e();
+                this.w0 = 0;
+            }
+            if (this.x0 != null) {
+                this.x0 = 0;
+            }
+            com.mycompany.app.main.MainLinkAdapter v0_7 = this.i0;
+            if (v0_7 != null) {
+                v0_7.b();
+                this.i0 = 0;
+            }
+            com.mycompany.app.main.MainLinkAdapter v0_8 = this.j0;
+            if (v0_8 != null) {
+                v0_8.l();
+                this.j0 = 0;
+            }
+            com.mycompany.app.main.MainLinkAdapter v0_9 = this.k0;
+            if (v0_9 != null) {
+                v0_9.l();
+                this.k0 = 0;
+            }
+            com.mycompany.app.main.MainLinkAdapter v0_10 = this.m0;
+            if (v0_10 != null) {
+                v0_10.h();
+                this.m0 = 0;
+            }
+            com.mycompany.app.main.MainLinkAdapter v0_11 = this.n0;
+            if (v0_11 != null) {
+                v0_11.a();
+                this.n0 = 0;
+            }
+            com.mycompany.app.main.MainLinkAdapter v0_12 = this.o0;
+            if (v0_12 != null) {
+                v0_12.q();
+                this.o0 = 0;
+            }
+            com.mycompany.app.main.MainLinkAdapter v0_13 = this.r0;
+            if (v0_13 != null) {
+                v0_13.m0 = 0;
+                this.r0 = 0;
+            }
+            com.mycompany.app.main.MainLinkAdapter v0_14 = this.s0;
+            if (v0_14 != null) {
+                v0_14.m0();
+                this.s0 = 0;
+            }
+            com.mycompany.app.main.MainLinkAdapter v0_15 = this.t0;
+            if (v0_15 != null) {
+                v0_15.f = v0_15.b();
+                v0_15.c = 0;
+                v0_15.d = 0;
+                v0_15.e = 0;
+                this.t0 = 0;
+            }
+            com.mycompany.app.main.MainLinkAdapter v0_16 = this.u0;
+            if (v0_16 != null) {
+                v0_16.m0();
+                this.u0 = 0;
+            }
+            com.mycompany.app.main.MainLinkAdapter v0_17 = this.v0;
+            if (v0_17 != null) {
+                v0_17.f = v0_17.b();
+                v0_17.c = 0;
+                v0_17.d = 0;
+                v0_17.e = 0;
+                this.v0 = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.U = 0;
+            this.V = 0;
+            this.W = 0;
+            this.X = 0;
+            this.Y = 0;
+            this.l0 = 0;
+            this.p0 = 0;
+            this.q0 = 0;
+            this.h0 = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void w(boolean p9)
+    {
+        if (!android.text.TextUtils.isEmpty(this.V)) {
+            this.C0 = p9;
+            boolean v7 = this.b0;
+            if (v7) {
+                this.B0 = 2;
+            }
+            com.mycompany.app.dialog.DialogUrlLink$UrlLinkListener v1_1 = this.B0;
+            if (v1_1 == null) {
+                this.B0 = 1;
+                if (p9 != null) {
+                    com.mycompany.app.view.MyDialogLinear v9_1 = this.i0;
+                    if (v9_1 != null) {
+                        v9_1.e(0, 0, 1, 0);
+                    }
+                }
+                this.k(new com.mycompany.app.dialog.DialogUrlLink$20(this));
+                return;
+            } else {
+                if (p9 != null) {
+                    if (v1_1 != 1) {
+                        if (v1_1 == 2) {
+                            this.C0 = 0;
+                            if (this.i0 != null) {
+                                com.mycompany.app.dialog.DialogUrlLink$UrlLinkListener v1_0 = this.h0;
+                                if (v1_0 != null) {
+                                    v1_0.b(4, 0, this.V, this.W, this.D0, v7);
+                                }
+                            }
+                        }
+                    } else {
+                        com.mycompany.app.view.MyDialogLinear v9_5 = this.i0;
+                        if (v9_5 != null) {
+                            v9_5.e(0, 0, 1, 0);
+                        }
+                    }
+                }
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final java.util.ArrayList x(boolean p8)
+    {
+        int v0 = 0;
+        int[] v1 = com.mycompany.app.main.MainUtil.T2(p8, 0);
+        java.util.ArrayList v2_1 = new java.util.ArrayList();
+        if (p8 == 0) {
+            while (v0 < 11) {
+                int v8_1 = v1[v0];
+                com.mycompany.app.main.MainLinkAdapter$MainLinkItem v5_1 = com.mycompany.app.dialog.DialogSetPopup.e0[v8_1];
+                if ((com.mycompany.app.pref.PrefZone.Y & v5_1) == v5_1) {
+                    if ((!com.mycompany.app.pref.PrefSync.h) || (v8_1 != 6)) {
+                        int v4_6;
+                        if (!com.mycompany.app.main.MainApp.B1) {
+                            v4_6 = com.mycompany.app.main.MainConst.e[v8_1];
+                        } else {
+                            v4_6 = com.mycompany.app.main.MainConst.f[v8_1];
+                        }
+                        v2_1.add(new com.mycompany.app.main.MainLinkAdapter$MainLinkItem(v8_1, v4_6, com.mycompany.app.main.MainConst.d[v8_1]));
+                    } else {
+                        int v4_9;
+                        if (!com.mycompany.app.main.MainApp.B1) {
+                            v4_9 = com.mycompany.app.soulbrowser.R$drawable.outline_mood_black_24;
+                        } else {
+                            v4_9 = com.mycompany.app.soulbrowser.R$drawable.outline_mood_dark_24;
+                        }
+                        v2_1.add(new com.mycompany.app.main.MainLinkAdapter$MainLinkItem(v8_1, v4_9, com.mycompany.app.soulbrowser.R$string.normal_tab));
+                    }
+                }
+                v0++;
+            }
+            this.f0 = v2_1.size();
+        } else {
+            while (v0 < 11) {
+                int v8_3 = v1[v0];
+                com.mycompany.app.main.MainLinkAdapter$MainLinkItem v5_7 = com.mycompany.app.dialog.DialogSetPopup.f0[v8_3];
+                if ((com.mycompany.app.pref.PrefZone.Z & v5_7) == v5_7) {
+                    int v4_14;
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        v4_14 = com.mycompany.app.main.MainConst.i[v8_3];
+                    } else {
+                        v4_14 = com.mycompany.app.main.MainConst.j[v8_3];
+                    }
+                    if ((v8_3 != 4) || ((!this.b0) && (android.text.TextUtils.isEmpty(this.h0.c())))) {
+                        v2_1.add(new com.mycompany.app.main.MainLinkAdapter$MainLinkItem(v8_3, v4_14, com.mycompany.app.main.MainConst.h[v8_3]));
+                    } else {
+                        int v6_5 = this.y(v8_3);
+                        com.mycompany.app.main.MainLinkAdapter$MainLinkItem v5_16 = new com.mycompany.app.main.MainLinkAdapter$MainLinkItem();
+                        v5_16.a = v8_3;
+                        v5_16.b = v4_14;
+                        v5_16.d = v6_5;
+                        v2_1.add(v5_16);
+                    }
+                }
+                v0++;
+            }
+            this.g0 = v2_1.size();
+        }
+        return v2_1;
+    }
+
+    public final String y(int p4)
+    {
+        if (this.T != null) {
+            this.c0 = 1;
+            StringBuilder v0_3 = new StringBuilder();
+            com.google.android.gms.internal.ads.a.o(this.T, com.mycompany.app.main.MainConst.h[p4], v0_3, " (");
+            v0_3.append(this.T.getString(com.mycompany.app.soulbrowser.R$string.video));
+            v0_3.append(")");
+            return v0_3.toString();
+        } else {
+            return 0;
+        }
+    }
+
+    public final void z(boolean p4)
+    {
+        com.mycompany.app.dialog.DialogUrlLink$12 v0_0 = this.j0;
+        if ((v0_0 != null) && (this.k0 != null)) {
+            if (p4 == null) {
+                v0_0.setVisibility(0);
+                this.k0.setVisibility(8);
+                this.A(this.U);
+            } else {
+                v0_0.setVisibility(8);
+                this.k0.setVisibility(0);
+                this.A(this.V);
+            }
+            android.os.Handler v4_4 = this.m;
+            if (v4_4 != null) {
+                v4_4.post(new com.mycompany.app.dialog.DialogUrlLink$12(this));
+            } else {
+                return;
+            }
+        }
+        return;
+    }
+}

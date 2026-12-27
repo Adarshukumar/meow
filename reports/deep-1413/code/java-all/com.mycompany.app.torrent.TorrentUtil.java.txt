@@ -1,0 +1,38 @@
+package com.mycompany.app.torrent;
+public class TorrentUtil {
+    public static com.mycompany.app.torrent.TorrentUtil b;
+    public java.util.HashMap a;
+
+    public static com.mycompany.app.torrent.TorrentUtil b()
+    {
+        if (com.mycompany.app.torrent.TorrentUtil.b == null) {
+            if (com.mycompany.app.torrent.TorrentUtil.b == null) {
+                com.mycompany.app.torrent.TorrentUtil.b = new com.mycompany.app.torrent.TorrentUtil();
+            }
+        }
+        return com.mycompany.app.torrent.TorrentUtil.b;
+    }
+
+    public final com.frostwire.jlibtorrent.TorrentInfo a(String p3)
+    {
+        int v0_0 = 0;
+        try {
+            int v1_0 = this.a;
+        } catch (Exception v3_1) {
+            v3_1.printStackTrace();
+            int v1_1 = v0_0;
+            return v1_1;
+        }
+        if (v1_0 != 0) {
+            v1_1 = ((com.frostwire.jlibtorrent.TorrentInfo) v1_0.get(p3));
+            try {
+                this.a.remove(p3);
+            } catch (Exception v3_1) {
+                v0_0 = v1_1;
+            }
+            return v1_1;
+        } else {
+            return 0;
+        }
+    }
+}

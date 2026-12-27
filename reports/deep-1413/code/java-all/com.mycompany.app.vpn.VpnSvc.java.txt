@@ -1,0 +1,220 @@
+package com.mycompany.app.vpn;
+public class VpnSvc extends android.net.VpnService implements protect.Protector {
+    public com.mycompany.app.vpn.VpnSvc$VpnSvcListener c;
+    public android.os.Handler j;
+    public com.mycompany.app.vpn.VpnAdapter k;
+    public int l;
+    public boolean m;
+    public java.util.concurrent.ExecutorService n;
+
+    public VpnSvc()
+    {
+        return;
+    }
+
+    public static void a(com.mycompany.app.vpn.VpnSvc p2)
+    {
+        p2.d(1);
+        int v0_6 = p2.k;
+        if (v0_6 != 0) {
+            v0_6.a();
+            p2.k = 0;
+        }
+        try {
+            if (android.net.VpnService.prepare(p2.getApplicationContext()) != null) {
+                p2.d(0);
+            } else {
+                int v0_5 = new com.mycompany.app.vpn.VpnAdapter(p2);
+                p2.k = v0_5;
+                try {
+                    if (!v0_5.b()) {
+                        p2.e();
+                    } else {
+                        p2.d(2);
+                    }
+                } catch (Throwable v2_1) {
+                    throw v2_1;
+                }
+            }
+        } catch (int v0_2) {
+            v0_2.printStackTrace();
+        }
+        return;
+    }
+
+    public final void b()
+    {
+        Exception v0_1 = new com.mycompany.app.vpn.VpnSvc$2(this);
+        java.util.concurrent.ExecutorService v1_0 = this.n;
+        if (v1_0 != null) {
+            try {
+                v1_0.execute(v0_1);
+            } catch (Exception v0_2) {
+                v0_2.printStackTrace();
+            }
+        } else {
+            v1_0 = com.mycompany.app.main.MainApp.j(this.getApplicationContext());
+            if (v1_0 != null) {
+                this.n = v1_0;
+            }
+        }
+        return;
+    }
+
+    public final void c()
+    {
+        if (this.m) {
+            this.m = 0;
+            int v0_3 = this.getApplicationContext();
+            if (v0_3 != 0) {
+                int v0_4 = com.mycompany.app.main.MainApp.r(v0_3);
+                if (v0_4 != 0) {
+                    v0_4.cancel(2147483641);
+                }
+                if (android.os.Build$VERSION.SDK_INT >= 23) {
+                    android.support.v4.media.session.b.h(this);
+                }
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void d(int p6)
+    {
+        if (this.l != p6) {
+            this.l = p6;
+            if ((p6 != 1) && (p6 != 2)) {
+                this.c();
+            } else {
+                if (!this.m) {
+                    android.net.Network v6_1 = this.getApplicationContext();
+                    if (v6_1 != null) {
+                        int v1_1 = com.mycompany.app.main.MainApp.r(v6_1);
+                        if (v1_1 != 0) {
+                            this.m = 1;
+                            android.app.Notification v2_1 = new android.content.Intent(v6_1, com.mycompany.app.setting.SettingVpn);
+                            v2_1.addFlags(268435456);
+                            android.app.Notification v2_2 = android.app.PendingIntent.getActivity(v6_1, 6, v2_1, com.mycompany.app.main.MainUtil.P2());
+                            int v3_4 = new androidx.core.app.NotificationCompat$Builder(v6_1, "DNS");
+                            v3_4.u.icon = com.mycompany.app.soulbrowser.R$drawable.outline_vpn_key_noti_white_24;
+                            v3_4.e = androidx.core.app.NotificationCompat$Builder.c(this.getResources().getText(com.mycompany.app.soulbrowser.R$string.vpn_active));
+                            v3_4.g = v2_2;
+                            v3_4.i = 1;
+                            v3_4.r = -1;
+                            v3_4.o = "com.mycompany.app.soulbrowser.NOTI_GROUP_VPN";
+                            android.net.Network v6_8 = android.os.Build$VERSION.SDK_INT;
+                            if (v6_8 >= 26) {
+                                com.bumptech.glide.load.resource.bitmap.a.m();
+                                com.bumptech.glide.load.resource.bitmap.a.p(v1_1, com.mycompany.app.main.a.D(this.getString(com.mycompany.app.soulbrowser.R$string.vpn)));
+                            }
+                            android.app.Notification v2_7 = v3_4.b();
+                            v2_7.flags = ((v2_7.flags | 32) & -17);
+                            if (v6_8 < 34) {
+                                if (v6_8 < 24) {
+                                    v1_1.notify(2147483641, v2_7);
+                                } else {
+                                    this.startForeground(2147483641, v2_7);
+                                }
+                            } else {
+                                com.google.android.gms.internal.ads.f.u(this, v2_7);
+                            }
+                            if (v6_8 >= 23) {
+                                android.net.Network[] v0_1 = new android.net.Network[1];
+                                v0_1[0] = androidx.webkit.internal.a.i(((android.net.ConnectivityManager) com.mycompany.app.video.a.a(this)));
+                                android.support.v4.media.session.b.i(this, v0_1);
+                            }
+                        }
+                    }
+                }
+            }
+            android.net.Network v6_13 = this.c;
+            if (v6_13 != null) {
+                v6_13.a(this.l);
+            }
+            if (this.l == 0) {
+                this.stopSelf();
+                android.net.Network v6_15 = this.j;
+                if (v6_15 != null) {
+                    v6_15.post(new com.mycompany.app.vpn.VpnSvc$3(this));
+                } else {
+                    return;
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void e()
+    {
+        int v0_0 = this.l;
+        if ((v0_0 != 3) && (v0_0 != 0)) {
+            this.d(3);
+            int v0_2 = this.k;
+            if (v0_2 != 0) {
+                v0_2.a();
+                this.k = 0;
+            }
+            this.d(0);
+            return;
+        } else {
+            com.mycompany.app.vpn.VpnSvc$VpnSvcListener v1_1 = this.c;
+            if (v1_1 != null) {
+                v1_1.a(v0_0);
+            }
+            return;
+        }
+    }
+
+    public final String getResolvers()
+    {
+        return "";
+    }
+
+    public final android.os.IBinder onBind(android.content.Intent p1)
+    {
+        return 0;
+    }
+
+    public final void onCreate()
+    {
+        this.j = new android.os.Handler(android.os.Looper.getMainLooper());
+        return;
+    }
+
+    public final void onDestroy()
+    {
+        this.e();
+        this.n = 0;
+        com.mycompany.app.main.MainApp v0_2 = com.mycompany.app.main.MainApp.q(this.getApplicationContext());
+        if (v0_2 != null) {
+            v0_2.E();
+        }
+        super.onDestroy();
+        return;
+    }
+
+    public final int onStartCommand(android.content.Intent p3, int p4, int p5)
+    {
+        Exception v0_1 = new com.mycompany.app.vpn.VpnSvc$1(this);
+        java.util.concurrent.ExecutorService v1_0 = this.n;
+        if (v1_0 != null) {
+            try {
+                v1_0.execute(v0_1);
+            } catch (Exception v0_2) {
+                v0_2.printStackTrace();
+            }
+        } else {
+            v1_0 = com.mycompany.app.main.MainApp.j(this.getApplicationContext());
+            if (v1_0 != null) {
+                this.n = v1_0;
+            }
+        }
+        return super.onStartCommand(p3, p4, p5);
+    }
+}

@@ -1,0 +1,738 @@
+package com.mycompany.app.down;
+public class DownSaveSplit {
+
+    public static void a(android.content.Context p28, com.mycompany.app.main.MainDownSvc$DownItem p29, String p30, int p31, int p32, boolean p33, boolean p34, int p35, int p36, boolean p37, com.mycompany.app.main.MainDownSvc$DownSaveListener p38)
+    {
+        if ((p29 != null) && (p38 != null)) {
+            if ((!android.text.TextUtils.isEmpty(p30)) && (!android.text.TextUtils.isEmpty(p29.l))) {
+                java.io.OutputStream v1_6;
+                if (!p33) {
+                    java.io.OutputStream v1_5 = android.support.v4.media.a.t(p29.m, "/");
+                    v1_5.append(com.mycompany.app.main.MainUtil.q1(p31, p32));
+                    v1_5.append("v");
+                    v1_6 = v1_5.toString();
+                } else {
+                    java.io.OutputStream v1_7 = android.support.v4.media.a.t(p29.m, "/");
+                    v1_7.append(com.mycompany.app.main.MainUtil.q1(p31, p32));
+                    v1_7.append("a");
+                    v1_6 = v1_7.toString();
+                }
+                String v13_5 = v1_6;
+                java.io.OutputStream v1_14 = new java.io.File(com.mycompany.app.main.MainDownSvc.k(v13_5)).length();
+                if (v1_14 <= 0) {
+                    int v5_11 = com.mycompany.app.main.MainUtil.d1(p28, v13_5);
+                    if (p37 == null) {
+                        p29.p = (p29.p + v5_11);
+                    }
+                    java.io.OutputStream v1_20 = p29.o;
+                    if (v1_20 != 0) {
+                        int v3_32 = p29.p;
+                        if (v1_20 < v3_32) {
+                            p29.o = v3_32;
+                        }
+                    }
+                    if ((p34) || (v5_11 <= 0)) {
+                        long v16_2 = 0;
+                    } else {
+                        java.io.OutputStream v1_24 = com.mycompany.app.main.MainUtil.v0(p28, p30, p29.g);
+                        if ((v1_24 <= 0) || (v5_11 < v1_24)) {
+                            v16_2 = v1_24;
+                        } else {
+                            new java.io.File(v13_5).renameTo(new java.io.File(com.mycompany.app.main.MainDownSvc.k(v13_5)));
+                            if (!p33) {
+                                p29.C = (p29.C + v5_11);
+                                p29.y = (p29.y + 1);
+                            } else {
+                                p29.D = (p29.D + v5_11);
+                                p29.z = (p29.z + 1);
+                            }
+                            p29.o = com.mycompany.app.down.DownSaveSplit.f(p29);
+                            return;
+                        }
+                    }
+                    java.io.OutputStream v1_11;
+                    Exception v0_30;
+                    int v12_3;
+                    int v11_4;
+                    java.io.OutputStream v4_8 = p29.c;
+                    java.io.OutputStream v18 = 0;
+                    Exception v19 = 0;
+                    int v20 = 0;
+                    if (!p34) {
+                        int v2_2;
+                        int v11_1;
+                        if (!p33) {
+                            int v2_37 = p29.h;
+                            if ((v2_37 == 0) || (v2_37.isEmpty())) {
+                                v11_1 = 0;
+                            } else {
+                                int v11_9;
+                                int v3_36 = p29.g;
+                                int v2_40 = com.mycompany.app.down.DownSaveSplit.c(p31, p29.h);
+                                if (v2_40 != 0) {
+                                    v11_9 = v2_40.c;
+                                    if (v11_9 == 0) {
+                                        int v3_37 = com.mycompany.app.down.DownSaveSplit.d(p28, v2_40.b, v3_36);
+                                        if (v3_37 != 0) {
+                                            v2_40.c = v3_37;
+                                        }
+                                        v11_9 = v2_40.c;
+                                    }
+                                } else {
+                                    v11_9 = 0;
+                                }
+                                v2_2 = com.mycompany.app.down.DownSaveSplit.b(v11_9, com.mycompany.app.down.DownSaveSplit.e(p31, p29.i));
+                                v11_1 = v2_2;
+                            }
+                        } else {
+                            int v2_3 = p29.j;
+                            if ((v2_3 == 0) || (v2_3.isEmpty())) {
+                            } else {
+                                int v12_0;
+                                int v2_6 = (p31 - p29.w);
+                                int v11_2 = p29.g;
+                                int v3_1 = com.mycompany.app.down.DownSaveSplit.c(v2_6, p29.j);
+                                if (v3_1 != 0) {
+                                    v12_0 = v3_1.c;
+                                    if (v12_0 == 0) {
+                                        int v11_3 = com.mycompany.app.down.DownSaveSplit.d(p28, v3_1.b, v11_2);
+                                        if (v11_3 != 0) {
+                                            v3_1.c = v11_3;
+                                        }
+                                        v12_0 = v3_1.c;
+                                    }
+                                } else {
+                                    v12_0 = 0;
+                                }
+                                v2_2 = com.mycompany.app.down.DownSaveSplit.b(v12_0, com.mycompany.app.down.DownSaveSplit.e(v2_6, p29.k));
+                            }
+                        }
+                        java.io.OutputStream v21 = v4_8;
+                        long v24_0 = v5_11;
+                        java.io.OutputStream v1_3 = com.mycompany.app.main.MainUtil.E3(-1, -1, p28, p30, p29.g, 0);
+                        if (v1_3 != null) {
+                            java.io.OutputStream v4_2;
+                            int v2_10 = v24_0;
+                            if (v2_10 <= 0) {
+                                v4_2 = 0;
+                            } else {
+                                v4_2 = 1;
+                            }
+                            java.io.OutputStream v4_4;
+                            int v23_1;
+                            if (v4_2 == null) {
+                                try {
+                                    int v2_11;
+                                    String v17;
+                                    int v5_7;
+                                    int v6_2;
+                                    v1_3.setDoInput(1);
+                                    v1_3.connect();
+                                    Exception v0_6 = com.mycompany.app.main.MainUtil.g3(v1_3.getResponseCode());
+                                } catch (Exception v0_4) {
+                                    v12_3 = p38;
+                                    v17 = v13_5;
+                                    int v23_0 = p35;
+                                    v2_11 = p36;
+                                    v6_2 = 0;
+                                    v0_4.printStackTrace();
+                                    v5_7 = v23_0;
+                                    v4_4 = 4;
+                                    v23_1 = 0;
+                                }
+                                if (v0_6 != 1) {
+                                    if (v0_6 != 2) {
+                                        try {
+                                            v6_2 = v1_3.getInputStream();
+                                            try {
+                                                java.io.OutputStream v4_3 = com.mycompany.app.main.MainUtil.I2(p28, v13_5, v4_2);
+                                                int v12_4 = 1024;
+                                                try {
+                                                    byte[] v14_1 = new byte[1024];
+                                                    long v15 = v2_10;
+                                                    v2_11 = p36;
+                                                    try {
+                                                        while (p29.c == 1) {
+                                                            int v5_6 = v6_2.read(v14_1, 0, v12_4);
+                                                            if (v5_6 == -1) {
+                                                                break;
+                                                            }
+                                                            v17 = v13_5;
+                                                            int v12_5 = ((long) v5_6);
+                                                            v15 += v12_5;
+                                                            java.io.OutputStream v37_1 = v4_3;
+                                                            try {
+                                                                int v3_8 = (p29.p + v12_5);
+                                                                p29.p = v3_8;
+                                                                int v12_6 = p29.o;
+                                                            } catch (Exception v0_8) {
+                                                                v4_3 = v37_1;
+                                                                v12_3 = p38;
+                                                                v2_11 = 0;
+                                                                v20 = 1;
+                                                                try {
+                                                                    v0_8.printStackTrace();
+                                                                } catch (Exception v0_4) {
+                                                                    v18 = v4_3;
+                                                                }
+                                                                if (v11_1 == 0) {
+                                                                    v5_7 = 0;
+                                                                } else {
+                                                                    try {
+                                                                        Exception v0_17 = v11_1.doFinal();
+                                                                        v5_7 = 0;
+                                                                        try {
+                                                                            v4_3.write(v0_17, 0, v0_17.length);
+                                                                        } catch (Exception v0_18) {
+                                                                            v0_18.printStackTrace();
+                                                                        }
+                                                                    } catch (Exception v0_18) {
+                                                                        v5_7 = 0;
+                                                                    }
+                                                                }
+                                                                if (p29.c != 1) {
+                                                                    v18 = v4_3;
+                                                                    v4_4 = v21;
+                                                                } else {
+                                                                    if (!p33) {
+                                                                        p29.C = (p29.C + v15);
+                                                                        p29.y = (p29.y + 1);
+                                                                    } else {
+                                                                        p29.D = (p29.D + v15);
+                                                                        p29.z = (p29.z + 1);
+                                                                    }
+                                                                    p29.o = com.mycompany.app.down.DownSaveSplit.f(p29);
+                                                                    v18 = v4_3;
+                                                                    v4_4 = v21;
+                                                                    v23_1 = 1;
+                                                                    if (v18 != null) {
+                                                                        try {
+                                                                            v18.close();
+                                                                        } catch (Exception v0_27) {
+                                                                            v0_27.printStackTrace();
+                                                                        }
+                                                                    }
+                                                                    if (v6_2 != 0) {
+                                                                        try {
+                                                                            v6_2.close();
+                                                                        } catch (Exception v0_28) {
+                                                                            v0_28.printStackTrace();
+                                                                        }
+                                                                    }
+                                                                    v1_3.disconnect();
+                                                                    if (v23_1 != 0) {
+                                                                        new java.io.File(v17).renameTo(new java.io.File(com.mycompany.app.main.MainDownSvc.k(v17)));
+                                                                    }
+                                                                    v11_4 = v2_11;
+                                                                    v1_11 = v4_4;
+                                                                    v0_30 = v5_7;
+                                                                    if (p29.c == 1) {
+                                                                        if (v1_11 != 2) {
+                                                                            if (v1_11 == 4) {
+                                                                                com.mycompany.app.down.DownSaveSplit.g(p28, p29, p30, p31, p32, p33, p34, v0_30, v11_4, v19, v20, p38);
+                                                                            }
+                                                                        } else {
+                                                                            v12_3.c(p29);
+                                                                        }
+                                                                        return;
+                                                                    } else {
+                                                                        return;
+                                                                    }
+                                                                    return;
+                                                                }
+                                                            } catch (Exception v0_4) {
+                                                                v4_3 = v37_1;
+                                                                v12_3 = p38;
+                                                                v18 = v4_3;
+                                                                v2_11 = 0;
+                                                                v20 = 1;
+                                                            }
+                                                            if ((v12_6 != 0) && (v12_6 < v3_8)) {
+                                                                try {
+                                                                    p29.o = v3_8;
+                                                                } catch (Exception v0_4) {
+                                                                    v18 = v37_1;
+                                                                    v12_3 = p38;
+                                                                }
+                                                                if (v11_1 == 0) {
+                                                                    v4_3 = v37_1;
+                                                                    v4_3.write(v14_1, 0, v5_6);
+                                                                } else {
+                                                                    v2_11 = 0;
+                                                                    try {
+                                                                        Exception v0_12 = v11_1.update(v14_1, 0, v5_6);
+                                                                        v4_3 = v37_1;
+                                                                        try {
+                                                                            v4_3.write(v0_12, 0, v0_12.length);
+                                                                        } catch (Exception v0_13) {
+                                                                            try {
+                                                                                v0_13.printStackTrace();
+                                                                                v4_3.write(v14_1, 0, v5_6);
+                                                                            } catch (Exception v0_8) {
+                                                                                v12_3 = p38;
+                                                                            } catch (Exception v0_4) {
+                                                                                v12_3 = p38;
+                                                                                v18 = v4_3;
+                                                                            }
+                                                                        }
+                                                                    } catch (Exception v0_13) {
+                                                                        v4_3 = v37_1;
+                                                                    }
+                                                                }
+                                                                int v2_16 = System.currentTimeMillis();
+                                                                int v12_7 = p29.t;
+                                                                if (v12_7 == 0) {
+                                                                    p29.t = v2_16;
+                                                                    if (p29.c != 1) {
+                                                                    } else {
+                                                                        v12_3 = p38;
+                                                                        try {
+                                                                            p38.d(p29);
+                                                                        } catch (Exception v0_8) {
+                                                                        } catch (Exception v0_4) {
+                                                                        }
+                                                                    }
+                                                                } else {
+                                                                    if ((v2_16 - v12_7) <= 1000) {
+                                                                    } else {
+                                                                    }
+                                                                }
+                                                                v13_5 = v17;
+                                                                v2_11 = 0;
+                                                                v12_4 = 1024;
+                                                                v20 = 1;
+                                                            }
+                                                            try {
+                                                            } catch (Exception v0_8) {
+                                                            } catch (Exception v0_4) {
+                                                            }
+                                                        }
+                                                    } catch (Exception v0_8) {
+                                                        v12_3 = p38;
+                                                        v17 = v13_5;
+                                                    } catch (Exception v0_4) {
+                                                        v12_3 = p38;
+                                                        v17 = v13_5;
+                                                        v18 = v4_3;
+                                                    }
+                                                    v12_3 = p38;
+                                                    v17 = v13_5;
+                                                } catch (Exception v0_4) {
+                                                    v12_3 = p38;
+                                                    v17 = v13_5;
+                                                    v2_11 = p36;
+                                                }
+                                            } catch (Exception v0_4) {
+                                                v12_3 = p38;
+                                                v17 = v13_5;
+                                                v2_11 = p36;
+                                            }
+                                        } catch (Exception v0_4) {
+                                            v12_3 = p38;
+                                            v17 = v13_5;
+                                            v2_11 = p36;
+                                            v6_2 = 0;
+                                        }
+                                    } else {
+                                        try {
+                                            Exception v0_25 = v1_3.getHeaderField("Location");
+                                        } catch (Exception v0_4) {
+                                            v2_11 = p36;
+                                            v12_3 = p38;
+                                            v17 = v13_5;
+                                            v6_2 = 0;
+                                        }
+                                        if ((android.webkit.URLUtil.isNetworkUrl(v0_25)) && (!v0_25.equals(p30))) {
+                                            v19 = v0_25;
+                                        }
+                                        v2_11 = p36;
+                                        v12_3 = p38;
+                                        v17 = v13_5;
+                                        v6_2 = 0;
+                                        v4_4 = 4;
+                                        v5_7 = 0;
+                                    }
+                                    v23_0 = 0;
+                                } else {
+                                    v2_11 = p36;
+                                    v12_3 = p38;
+                                    v5_7 = (p35 + 1);
+                                    v17 = v13_5;
+                                    v6_2 = 0;
+                                }
+                            } else {
+                                int v5_2 = new StringBuilder("bytes=");
+                                v5_2.append(v2_10);
+                                v5_2.append("-");
+                                if (v16_2 > 0) {
+                                    v5_2.append((v16_2 - 1));
+                                }
+                                v1_3.setRequestProperty("Accept-Ranges", "bytes");
+                                v1_3.setRequestProperty("Range", v5_2.toString());
+                            }
+                        } else {
+                            if (p29.c == 1) {
+                                com.mycompany.app.down.DownSaveSplit.g(p28, p29, p30, p31, p32, p33, p34, 0, p36, 0, 0, p38);
+                                return;
+                            } else {
+                                return;
+                            }
+                            return;
+                        }
+                    } else {
+                        if ((!android.text.TextUtils.isEmpty(p30)) && (!android.text.TextUtils.isEmpty(v13_5))) {
+                            Exception v0_35 = p29.c;
+                            try {
+                                java.io.OutputStream v4_6 = com.mycompany.app.main.MainUtil.a1(v13_5, 0);
+                            } catch (Exception v0_36) {
+                                v0_36.printStackTrace();
+                                v4_6 = v18;
+                                v1_11 = 4;
+                                int v2_28 = 0;
+                                if (v4_6 != null) {
+                                    try {
+                                        v4_6.close();
+                                    } catch (Exception v0_37) {
+                                        v0_37.printStackTrace();
+                                    }
+                                }
+                                if (v2_28 != 0) {
+                                    new java.io.File(v13_5).renameTo(new java.io.File(com.mycompany.app.main.MainDownSvc.k(v13_5)));
+                                }
+                            }
+                            int v5_9 = android.util.Base64.decode(p30, 2);
+                            int v6_4 = v5_9.length;
+                            int v2_27 = (p29.p + ((long) v6_4));
+                            p29.p = v2_27;
+                            int v11_7 = p29.o;
+                            if ((v11_7 != 0) && (v11_7 < v2_27)) {
+                                p29.o = v2_27;
+                            }
+                            v4_6.write(v5_9, 0, v6_4);
+                            v1_11 = v0_35;
+                            v2_28 = 1;
+                        } else {
+                            v1_11 = 4;
+                        }
+                        v0_30 = p35;
+                        v11_4 = p36;
+                        v12_3 = p38;
+                    }
+                } else {
+                    if (p37 == null) {
+                        p29.p = (p29.p + v1_14);
+                    }
+                    if (!p33) {
+                        p29.C = (p29.C + v1_14);
+                        p29.y = (p29.y + 1);
+                    } else {
+                        p29.D = (p29.D + v1_14);
+                        p29.z = (p29.z + 1);
+                    }
+                    p29.o = com.mycompany.app.down.DownSaveSplit.f(p29);
+                    return;
+                }
+            } else {
+                if (p29.c == 1) {
+                    p38.b(p29);
+                } else {
+                    return;
+                }
+            }
+        }
+        return;
+    }
+
+    public static javax.crypto.Cipher b(byte[] p4, byte[] p5)
+    {
+        if (p4 != null) {
+            if (p5 == 0) {
+                p5 = new byte[16];
+            }
+            try {
+                javax.crypto.Cipher v1_1 = javax.crypto.Cipher.getInstance("AES/CBC/PKCS5Padding");
+                v1_1.init(2, new javax.crypto.spec.SecretKeySpec(p4, "AES"), new javax.crypto.spec.IvParameterSpec(p5));
+                return v1_1;
+            } catch (Exception v4_3) {
+                v4_3.printStackTrace();
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public static com.mycompany.app.main.MainDownSvc$EncItem c(int p3, java.util.List p4)
+    {
+        if ((p4 != null) && ((p3 >= null) && (p3 < p4.size()))) {
+            com.mycompany.app.main.MainDownSvc$EncItem v1_2 = ((com.mycompany.app.main.MainDownSvc$EncItem) p4.get(p3));
+            if (v1_2 != null) {
+                if (android.text.TextUtils.isEmpty(v1_2.b)) {
+                    int v2_2 = v1_2.a;
+                    if (p3 != v2_2) {
+                        if ((v2_2 >= 0) && (v2_2 < p4.size())) {
+                            return ((com.mycompany.app.main.MainDownSvc$EncItem) p4.get(v2_2));
+                        }
+                    } else {
+                        return v1_2;
+                    }
+                } else {
+                    return v1_2;
+                }
+            } else {
+                return 0;
+            }
+        }
+        return 0;
+    }
+
+    public static byte[] d(android.content.Context p6, String p7, String p8)
+    {
+        int v6_2 = com.mycompany.app.main.MainUtil.E3(-1, -1, p6, p7, p8, 0);
+        byte[] v7_4 = 0;
+        if (v6_2 != 0) {
+            try {
+                v6_2.setDoInput(1);
+                v6_2.connect();
+                Exception v8_2 = v6_2.getInputStream();
+                try {
+                    Exception v1_0 = new java.io.ByteArrayOutputStream();
+                    try {
+                        byte[] v3_0 = new byte[1024];
+                        try {
+                            while(true) {
+                                int v4_0 = v8_2.read(v3_0, 0, 1024);
+                                v1_0.write(v3_0, 0, v4_0);
+                            }
+                            byte[] v2_4 = v1_0.toByteArray();
+                            if (v1_0 != null) {
+                                try {
+                                    v1_0.close();
+                                } catch (Exception v1_3) {
+                                    v1_3.printStackTrace();
+                                }
+                            }
+                            if (v8_2 != null) {
+                                try {
+                                    v8_2.close();
+                                } catch (Exception v8_3) {
+                                    v8_3.printStackTrace();
+                                }
+                            }
+                            v6_2.disconnect();
+                            if (v2_4 != null) {
+                                int v6_1 = v2_4.length;
+                                if (v6_1 != 0) {
+                                    byte[] v7_1 = (v6_1 % 16);
+                                    if (v7_1 != null) {
+                                        v7_4 = new byte[((16 - v7_1) + v6_1)];
+                                        System.arraycopy(v2_4, 0, v7_4, 0, v6_1);
+                                    } else {
+                                        v7_4 = v2_4;
+                                    }
+                                }
+                            }
+                            return v7_4;
+                        } catch (byte[] v2_2) {
+                            v2_2.printStackTrace();
+                        }
+                        if (v4_0 != -1) {
+                        }
+                    } catch (byte[] v2_0) {
+                        v2_0.printStackTrace();
+                        v2_4 = 0;
+                    }
+                } catch (byte[] v2_0) {
+                    v1_0 = 0;
+                }
+            } catch (byte[] v2_0) {
+                v8_2 = 0;
+                v1_0 = 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public static byte[] e(int p6, java.util.List p7)
+    {
+        byte[] v6_1 = com.mycompany.app.down.DownSaveSplit.c(p6, p7);
+        byte[] v7_1 = 0;
+        if (v6_1 != null) {
+            byte[] v0_2 = v6_1.c;
+            if (v0_2 == null) {
+                byte[] v0_0 = v6_1.b;
+                if (!android.text.TextUtils.isEmpty(v0_0)) {
+                    if ((v0_0.startsWith("0x")) || (v0_0.startsWith("0X"))) {
+                        v0_0 = v0_0.substring(2);
+                        if (android.text.TextUtils.isEmpty(v0_0)) {
+                            if (v7_1 != null) {
+                                v6_1.c = v7_1;
+                            }
+                            return v6_1.c;
+                        }
+                    }
+                    try {
+                        byte[] v0_1;
+                        if (!android.text.TextUtils.isEmpty(v0_0)) {
+                            try {
+                                v0_1 = new java.math.BigInteger(v0_0, 16).toByteArray();
+                            } catch (byte[] v0_3) {
+                                v0_3.printStackTrace();
+                                v0_1 = 0;
+                            }
+                            if (v0_1 != null) {
+                                int v1_8 = v0_1.length;
+                                if (v1_8 >= 2) {
+                                    if (v0_1[0] == 0) {
+                                        int v1_9 = (v1_8 - 1);
+                                        byte[] v5 = new byte[v1_9];
+                                        System.arraycopy(v0_1, 1, v5, 0, v1_9);
+                                        v0_1 = v5;
+                                    } else {
+                                    }
+                                } else {
+                                }
+                            } else {
+                            }
+                        }
+                    } catch (byte[] v0_4) {
+                        v0_4.printStackTrace();
+                    }
+                    if (v0_1 != null) {
+                        int v1_10 = v0_1.length;
+                        if (v1_10 != 0) {
+                            byte[] v2_3 = (v1_10 % 16);
+                            if (v2_3 != null) {
+                                byte[] v2_4 = new byte[((16 - v2_3) + v1_10)];
+                                System.arraycopy(v0_1, 0, v2_4, 0, v1_10);
+                                v7_1 = v2_4;
+                            } else {
+                                v7_1 = v0_1;
+                            }
+                        } else {
+                        }
+                    } else {
+                    }
+                }
+            } else {
+                return v0_2;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public static long f(com.mycompany.app.main.MainDownSvc$DownItem p9)
+    {
+        if (p9 != 0) {
+            long v2_3 = p9.y;
+            if (v2_3 >= 1) {
+                float v3_3 = p9.w;
+                if (v2_3 > v3_3) {
+                    v2_3 = v3_3;
+                }
+            } else {
+                v2_3 = 1;
+            }
+            long v5_0;
+            long v2_2 = (((long) (((float) p9.C) / ((float) v2_3))) * ((long) p9.w));
+            int v4_2 = p9.x;
+            if (v4_2 <= 0) {
+                v5_0 = 0;
+            } else {
+                long v5_2;
+                long v5_1 = p9.z;
+                if (v5_1 <= 0) {
+                    v5_2 = p9.E;
+                } else {
+                    if (v5_1 > v4_2) {
+                        v5_1 = v4_2;
+                    }
+                    v5_2 = ((long) (((float) p9.D) / ((float) v5_1)));
+                }
+                v5_0 = (v5_2 * ((long) v4_2));
+            }
+            long v7_1 = p9.o;
+            if (v7_1 != 0) {
+                return ((long) (((float) ((v7_1 + v2_2) + v5_0)) / 1073741824));
+            } else {
+                return (v2_2 + v5_0);
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public static void g(android.content.Context p16, com.mycompany.app.main.MainDownSvc$DownItem p17, String p18, int p19, int p20, boolean p21, boolean p22, int p23, int p24, String p25, boolean p26, com.mycompany.app.main.MainDownSvc$DownSaveListener p27)
+    {
+        com.mycompany.app.main.MainDownSvc$DownItem v1_1 = p24;
+        if ((p17 != null) && (p27 != null)) {
+            String v9;
+            com.mycompany.app.down.DownSaveSplit$2 v14_0;
+            int v5;
+            int v4_3;
+            if (p23 <= 0) {
+                if (android.text.TextUtils.isEmpty(p25)) {
+                    if ((p26) || (android.text.TextUtils.isEmpty(p17.g))) {
+                        if (p24 >= com.mycompany.app.pref.PrefZone.e0) {
+                            p27.b(p17);
+                            return;
+                        } else {
+                            v1_1 = (p24 + 1);
+                            v4_3 = 2000;
+                            v9 = p18;
+                            v14_0 = v4_3;
+                            v5 = v1_1;
+                            if (v14_0 != 0) {
+                                boolean v11_0 = p27.a();
+                                if (v11_0) {
+                                    try {
+                                        boolean v10_0 = new com.mycompany.app.down.DownSaveSplit$1;
+                                        OutOfMemoryError v0_1 = v10_0;
+                                        android.os.Handler v12_1 = v11_0;
+                                        v10_0(p19, p20, p23, v5, p16, p17, p27, v9, p21, p22);
+                                        v12_1.postDelayed(v0_1, v14_0);
+                                    } catch (OutOfMemoryError v0_2) {
+                                        v0_2.printStackTrace();
+                                        p27.b(p17);
+                                    }
+                                    return;
+                                } else {
+                                    p27.b(p17);
+                                    return;
+                                }
+                            } else {
+                                try {
+                                    com.mycompany.app.down.DownSaveSplit$2 v14_1 = new com.mycompany.app.down.DownSaveSplit$2;
+                                    v14_1(p19, p20, p23, v5, p16, p17, p27, v9, p21, p22);
+                                    com.mycompany.app.main.MainApp.H(p16, v14_1);
+                                } catch (OutOfMemoryError v0_3) {
+                                    v0_3.printStackTrace();
+                                    p27.b(p17);
+                                }
+                                return;
+                            }
+                            return;
+                        }
+                    } else {
+                        p17.g = 0;
+                        v9 = p18;
+                    }
+                } else {
+                    v9 = p25;
+                }
+                v5 = p24;
+                v14_0 = 0;
+            } else {
+                if (p23 >= 360) {
+                    p27.c(p17);
+                    return;
+                } else {
+                    v4_3 = 10000;
+                }
+            }
+        }
+        return;
+    }
+}

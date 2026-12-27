@@ -1,0 +1,293 @@
+package com.mycompany.app.web;
+public class WebHmgLoad extends com.mycompany.app.web.WebLoadWrap {
+    public android.content.Context a;
+    public com.mycompany.app.web.WebLoadWrap$EmgLoadListener b;
+    public android.view.ViewGroup c;
+    public com.mycompany.app.web.WebNestView d;
+    public String e;
+    public final boolean f;
+    public int g;
+    public int h;
+    public boolean i;
+    public com.mycompany.app.web.WebHmgTask j;
+    public boolean k;
+    public android.util.SparseIntArray l;
+
+    public WebHmgLoad(com.mycompany.app.main.MainActivity p2, android.view.ViewGroup p3, String p4, boolean p5, com.mycompany.app.web.WebLoadWrap$EmgLoadListener p6)
+    {
+        if ((p2 != null) && (p3 != null)) {
+            this.a = p2.getApplicationContext();
+            this.b = p6;
+            this.c = p3;
+            this.e = p4;
+            this.f = p5;
+            this.g = -1234;
+            this.i = 1;
+            com.mycompany.app.web.WebHmgLoad$2 v3_4 = new com.mycompany.app.web.WebNestView(p2);
+            this.d = v3_4;
+            v3_4.setVisibility(4);
+            this.c.addView(this.d, 0, new android.view.ViewGroup$LayoutParams(-1, -1));
+            this.j = new com.mycompany.app.web.WebHmgTask(this.a, this.d, com.mycompany.app.main.MainUtil.w1(this.e), new com.mycompany.app.web.WebHmgLoad$6(this));
+            this.c.post(new com.mycompany.app.web.WebHmgLoad$2(this));
+        }
+        return;
+    }
+
+    public static void d(com.mycompany.app.web.WebHmgLoad p1, String p2)
+    {
+        if (p1.d != null) {
+            if (!com.mycompany.app.main.MainUtil.h5(p2)) {
+                if (!p1.k) {
+                    p1.k = 1;
+                    com.mycompany.app.web.WebNestView v2_7 = p1.d;
+                    if (v2_7 != null) {
+                        v2_7.post(new com.mycompany.app.web.WebHmgLoad$4(p1));
+                    }
+                }
+            } else {
+                if (p1.k) {
+                    p1.k = 0;
+                    com.mycompany.app.web.WebNestView v2_3 = p1.d;
+                    if (v2_3 != null) {
+                        v2_3.post(new com.mycompany.app.web.WebHmgLoad$3(p1));
+                    }
+                }
+            }
+        }
+        return;
+    }
+
+    public final void b()
+    {
+        com.mycompany.app.web.WebNestView v0_0 = this.j;
+        if (v0_0 != null) {
+            v0_0.g();
+            this.j = 0;
+        }
+        this.a = 0;
+        this.b = 0;
+        this.e = 0;
+        com.mycompany.app.web.WebNestView v0_1 = this.d;
+        if (v0_1 != null) {
+            com.mycompany.app.main.MainUtil.l6(v0_1);
+            this.d = 0;
+        }
+        this.c = 0;
+        return;
+    }
+
+    public final void c(int p5)
+    {
+        if ((!this.i) && ((this.j != null) && (this.d != null))) {
+            this.g = p5;
+            com.mycompany.app.web.WebHmgLoad$9 v0_1 = com.mycompany.app.data.DataUrl.b(this.a).a;
+            if ((v0_1 != null) && (!v0_1.isEmpty())) {
+                long v1_3 = com.mycompany.app.data.DataUrl.b(this.a).b;
+                if ((v1_3 != 0) && (!v1_3.isEmpty())) {
+                    String v2_1 = v1_3.size();
+                    if (v2_1 == v0_1.size()) {
+                        if ((p5 >= null) && (p5 < v2_1)) {
+                            if (!this.e()) {
+                                String v2_4 = new StringBuilder();
+                                v2_4.append(p5);
+                                v2_4.append(".webp");
+                                v0_1.set(p5, v2_4.toString());
+                                com.mycompany.app.web.WebNestView v5_2 = ((String) v1_3.get(p5));
+                                if (android.webkit.URLUtil.isNetworkUrl(v5_2)) {
+                                    this.e = v5_2;
+                                    com.mycompany.app.web.WebNestView v5_3 = this.d;
+                                    if (v5_3 != null) {
+                                        v5_3.postDelayed(new com.mycompany.app.web.WebHmgLoad$9(this), 200);
+                                        return;
+                                    } else {
+                                        return;
+                                    }
+                                } else {
+                                    com.mycompany.app.web.WebNestView v5_4 = this.b;
+                                    if (v5_4 != null) {
+                                        v5_4.a();
+                                    }
+                                    return;
+                                }
+                            } else {
+                                com.mycompany.app.web.WebNestView v5_5 = this.b;
+                                if (v5_5 != null) {
+                                    v5_5.a();
+                                }
+                                return;
+                            }
+                        } else {
+                            com.mycompany.app.web.WebNestView v5_6 = this.b;
+                            if (v5_6 != null) {
+                                v5_6.a();
+                            }
+                            return;
+                        }
+                    } else {
+                        com.mycompany.app.web.WebNestView v5_7 = this.b;
+                        if (v5_7 != null) {
+                            v5_7.a();
+                        }
+                        return;
+                    }
+                } else {
+                    com.mycompany.app.web.WebNestView v5_8 = this.b;
+                    if (v5_8 != null) {
+                        v5_8.a();
+                    }
+                    return;
+                }
+            } else {
+                com.mycompany.app.web.WebNestView v5_9 = this.b;
+                if (v5_9 != null) {
+                    v5_9.a();
+                }
+            }
+        }
+        return;
+    }
+
+    public final boolean e()
+    {
+        int v0_0 = this.l;
+        if (v0_0 != 0) {
+            int v0_5 = v0_0.get(this.g, -1);
+            if (v0_5 != -1) {
+                if (v0_5 >= 10) {
+                    return 1;
+                } else {
+                    this.l.put(this.g, (v0_5 + 1));
+                    return 0;
+                }
+            } else {
+                this.l.put(this.g, 1);
+                return 0;
+            }
+        } else {
+            int v0_4 = new android.util.SparseIntArray();
+            this.l = v0_4;
+            v0_4.put(this.g, 1);
+            return 0;
+        }
+    }
+
+    public final void f(java.util.List p10, java.util.List p11, int p12)
+    {
+        if (this.d != null) {
+            if ((p10 != null) && (!p10.isEmpty())) {
+                if ((p11 != null) && (!p11.isEmpty())) {
+                    int v0_3 = p11.size();
+                    if (v0_3 == p10.size()) {
+                        if ((p12 >= 0) && (p12 < v0_3)) {
+                            int v4_2 = ((String) p10.get(p12));
+                            if (!android.text.TextUtils.isEmpty(v4_2)) {
+                                this.b.b(p12, v4_2);
+                            }
+                        }
+                        int v4_3 = (p12 + 1);
+                        if ((v4_3 >= 0) && (v4_3 < v0_3)) {
+                            int v5_4 = ((String) p10.get(v4_3));
+                            if (!android.text.TextUtils.isEmpty(v5_4)) {
+                                this.b.b(v4_3, v5_4);
+                            }
+                        }
+                        int v4_4 = p10.iterator();
+                        int v5_0 = 0;
+                        while (v4_4.hasNext()) {
+                            if (android.webkit.URLUtil.isNetworkUrl(((String) v4_4.next()))) {
+                                v5_0++;
+                            }
+                        }
+                        if (v5_0 != v0_3) {
+                            int v7_0;
+                            int v4_5 = p11.size();
+                            if (v4_5 == p10.size()) {
+                                v7_0 = p12;
+                                int v5_6 = 0;
+                                while (v5_6 < v4_5) {
+                                    v5_6++;
+                                    if (!this.f) {
+                                        v7_0 = (((v7_0 - 1) + v4_5) % v4_5);
+                                    } else {
+                                        v7_0 = ((v7_0 + 1) % v4_5);
+                                    }
+                                    if ((v7_0 == p12) || ((v7_0 < 0) || (v7_0 >= v4_5))) {
+                                        break;
+                                    }
+                                    if ((android.webkit.URLUtil.isNetworkUrl(((String) p11.get(v7_0)))) && (!android.webkit.URLUtil.isNetworkUrl(((String) p10.get(v7_0))))) {
+                                    }
+                                }
+                                v7_0 = -1;
+                            }
+                            if (v7_0 != -1) {
+                                if ((v7_0 < 0) || (v7_0 >= v0_3)) {
+                                    int v0_5 = 0;
+                                } else {
+                                    v0_5 = ((String) p11.get(v7_0));
+                                }
+                                if (android.webkit.URLUtil.isNetworkUrl(v0_5)) {
+                                    this.e = v0_5;
+                                    this.g = v7_0;
+                                }
+                                if (!this.e()) {
+                                    com.mycompany.app.web.WebNestView v10_6 = this.d;
+                                    if (v10_6 != null) {
+                                        v10_6.postDelayed(new com.mycompany.app.web.WebHmgLoad$8(this), 200);
+                                        return;
+                                    } else {
+                                        return;
+                                    }
+                                } else {
+                                    int v0_2 = this.g;
+                                    StringBuilder v1_2 = new StringBuilder("https://");
+                                    v1_2.append(p12);
+                                    v1_2.append(".webp");
+                                    p10.set(v0_2, v1_2.toString());
+                                    this.f(p10, p11, this.g);
+                                    return;
+                                }
+                            } else {
+                                this.i = 0;
+                                com.mycompany.app.web.WebNestView v10_1 = this.b;
+                                if (v10_1 != null) {
+                                    v10_1.a();
+                                }
+                                return;
+                            }
+                        } else {
+                            this.i = 0;
+                            com.mycompany.app.web.WebNestView v10_2 = this.b;
+                            if (v10_2 != null) {
+                                v10_2.a();
+                            }
+                            return;
+                        }
+                    } else {
+                        this.i = 0;
+                        com.mycompany.app.web.WebNestView v10_3 = this.b;
+                        if (v10_3 != null) {
+                            v10_3.a();
+                        }
+                        return;
+                    }
+                } else {
+                    this.i = 0;
+                    com.mycompany.app.web.WebNestView v10_4 = this.b;
+                    if (v10_4 != null) {
+                        v10_4.a();
+                    }
+                    return;
+                }
+            } else {
+                com.mycompany.app.web.WebNestView v10_5 = this.d;
+                if (v10_5 != null) {
+                    v10_5.postDelayed(new com.mycompany.app.web.WebHmgLoad$7(this), 200);
+                }
+                return;
+            }
+        } else {
+            this.i = 0;
+            return;
+        }
+    }
+}

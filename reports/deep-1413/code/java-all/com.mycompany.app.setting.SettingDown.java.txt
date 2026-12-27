@@ -1,0 +1,279 @@
+package com.mycompany.app.setting;
+public class SettingDown extends com.mycompany.app.setting.SettingActivity {
+    public static final synthetic int Q1;
+    public String D1;
+    public String E1;
+    public String F1;
+    public boolean G1;
+    public java.util.List H1;
+    public String I1;
+    public android.widget.PopupMenu J1;
+    public android.widget.PopupMenu K1;
+    public android.widget.PopupMenu L1;
+    public com.mycompany.app.dialog.DialogSeekSimple M1;
+    public com.mycompany.app.dialog.DialogSetDown N1;
+    public com.mycompany.app.view.MyDialogBottom O1;
+    public int P1;
+
+    public SettingDown()
+    {
+        return;
+    }
+
+    public static boolean D0(android.content.Context p5)
+    {
+        int v0_0 = 0;
+        if (p5 != null) {
+            int v2 = 1;
+            if ((!android.text.TextUtils.isEmpty(com.mycompany.app.pref.PrefAlbum.B)) || ((!android.text.TextUtils.isEmpty(com.mycompany.app.pref.PrefAlbum.C)) || (!android.text.TextUtils.isEmpty(com.mycompany.app.pref.PrefAlbum.D)))) {
+                com.mycompany.app.pref.PrefAlbum.B = "";
+                com.mycompany.app.pref.PrefAlbum.C = "";
+                com.mycompany.app.pref.PrefAlbum.D = "";
+                int v0_1 = com.mycompany.app.pref.PrefAlbum.q(p5, 0);
+                v0_1.p("mDappName2");
+                v0_1.p("mDappPkg2");
+                v0_1.p("mDappCls2");
+                v0_1.b();
+                v0_0 = 1;
+            }
+            if (com.mycompany.app.pref.PrefZone.d0 != 10) {
+                com.mycompany.app.pref.PrefZone.d0 = 10;
+                com.mycompany.app.pref.PrefSet.j(p5, 15, "mMultiDown");
+                v0_0 = 1;
+            }
+            if (com.mycompany.app.pref.PrefZone.e0 != 10) {
+                com.mycompany.app.pref.PrefZone.e0 = 10;
+                com.mycompany.app.pref.PrefSet.j(p5, 15, "mRetryDown");
+                v0_0 = 1;
+            }
+            if (com.mycompany.app.pref.PrefWeb.Q == 2) {
+                v2 = v0_0;
+            } else {
+                com.mycompany.app.pref.PrefWeb.Q = 2;
+                com.mycompany.app.pref.PrefSet.j(p5, 14, "mDownLimit");
+            }
+            return v2;
+        } else {
+            return 0;
+        }
+    }
+
+    public final String E0(int p2)
+    {
+        if (p2 > null) {
+            if (p2 != 1) {
+                return android.support.v4.media.a.f("", p2);
+            } else {
+                return this.getString(com.mycompany.app.soulbrowser.R$string.not_allow);
+            }
+        } else {
+            return this.getString(com.mycompany.app.soulbrowser.R$string.history_none);
+        }
+    }
+
+    public final void F0()
+    {
+        int v0_0 = this.O1;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.O1 = 0;
+        }
+        return;
+    }
+
+    public final void G0()
+    {
+        if (this.N0 != null) {
+            if (android.text.TextUtils.isEmpty(com.mycompany.app.pref.PrefPath.o)) {
+                this.E1 = this.getString(com.mycompany.app.soulbrowser.R$string.not_selected);
+            } else {
+                this.E1 = this.I1;
+            }
+            if (this.t1 != null) {
+                if (!com.mycompany.app.main.MainUtil.V4(this.F1, this.E1)) {
+                    String v0_5 = this.E1;
+                    this.F1 = v0_5;
+                    this.t1.D(2, v0_5);
+                }
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void H0(int p5)
+    {
+        int v0_0 = this.M1;
+        if ((v0_0 == 0) && ((this.N1 == null) && (this.O1 == null))) {
+            if (v0_0 != 0) {
+                v0_0.dismiss();
+                this.M1 = 0;
+            }
+            int v1_1;
+            int v0_1 = 4;
+            if (p5 != 4) {
+                if (p5 != 5) {
+                    v1_1 = com.mycompany.app.pref.PrefWeb.Q;
+                } else {
+                    v1_1 = com.mycompany.app.pref.PrefZone.e0;
+                    v0_1 = 3;
+                }
+            } else {
+                v1_1 = com.mycompany.app.pref.PrefZone.d0;
+                v0_1 = 1;
+            }
+            com.mycompany.app.dialog.DialogSeekSimple v2_1 = new com.mycompany.app.dialog.DialogSeekSimple(this, v0_1, v1_1, new com.mycompany.app.setting.SettingDown$15(this, p5));
+            this.M1 = v2_1;
+            v2_1.setOnDismissListener(new com.mycompany.app.setting.SettingDown$16(this));
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void a0(int p2, int p3, android.content.Intent p4)
+    {
+        if ((p2 == 20) && ((p3 == -1) && (p4))) {
+            int v2_4 = p4.getData();
+            if (v2_4 != 0) {
+                com.mycompany.app.setting.SettingDown$5 v3_5 = com.mycompany.app.main.MainUri.a(v2_4);
+                if (!android.text.TextUtils.isEmpty(v3_5)) {
+                    if ((!android.text.TextUtils.isEmpty(v3_5)) && (!v3_5.equals(com.mycompany.app.pref.PrefPath.o))) {
+                        com.mycompany.app.pref.PrefPath.o = v3_5;
+                        this.b0(new com.mycompany.app.setting.SettingDown$5(this));
+                    }
+                    this.G1 = 1;
+                    com.mycompany.app.main.MainUtil.R6(this.N0, v2_4);
+                } else {
+                    com.mycompany.app.main.MainUtil.x7(this, com.mycompany.app.soulbrowser.R$string.invalid_path);
+                    return;
+                }
+            } else {
+                com.mycompany.app.main.MainUtil.x7(this, com.mycompany.app.soulbrowser.R$string.invalid_path);
+                return;
+            }
+        }
+        return;
+    }
+
+    public final void onCreate(android.os.Bundle p5)
+    {
+        super.onCreate(p5);
+        this.D1 = this.getIntent().getStringExtra("EXTRA_PATH");
+        this.d0(20, 0);
+        this.A0(com.mycompany.app.soulbrowser.R$layout.setting_list, com.mycompany.app.soulbrowser.R$string.down_set);
+        this.u1 = com.mycompany.app.main.MainApp.x1;
+        this.z0(4, new com.mycompany.app.setting.SettingDown$1(this));
+        this.y0(0, new com.mycompany.app.setting.SettingDown$2(this));
+        this.G0();
+        this.G1 = 1;
+        com.mycompany.app.setting.SettingDown$4 v5_10 = new com.mycompany.app.setting.SettingListAdapter(((java.util.ArrayList) this.s0()), 0, this.s1, new com.mycompany.app.setting.SettingDown$3(this));
+        this.t1 = v5_10;
+        this.r1.setAdapter(v5_10);
+        this.B0();
+        this.b0(new com.mycompany.app.setting.SettingDown$4(this));
+        return;
+    }
+
+    public final void onDestroy()
+    {
+        super.onDestroy();
+        this.D1 = 0;
+        this.E1 = 0;
+        this.F1 = 0;
+        this.H1 = 0;
+        this.I1 = 0;
+        return;
+    }
+
+    public final void onPause()
+    {
+        super.onPause();
+        if (!this.isFinishing()) {
+            this.F1 = this.E1;
+        } else {
+            android.widget.PopupMenu v0_6 = this.M1;
+            if (v0_6 != null) {
+                v0_6.dismiss();
+                this.M1 = 0;
+            }
+            android.widget.PopupMenu v0_0 = this.N1;
+            if (v0_0 != null) {
+                v0_0.dismiss();
+                this.N1 = 0;
+            }
+            this.F0();
+            android.widget.PopupMenu v0_1 = this.J1;
+            if (v0_1 != null) {
+                v0_1.dismiss();
+                this.J1 = 0;
+            }
+            android.widget.PopupMenu v0_3 = this.K1;
+            if (v0_3 != null) {
+                v0_3.dismiss();
+                this.K1 = 0;
+            }
+            android.widget.PopupMenu v0_4 = this.L1;
+            if (v0_4 != null) {
+                v0_4.dismiss();
+                this.L1 = 0;
+            }
+        }
+        return;
+    }
+
+    public final void onResume()
+    {
+        super.onResume();
+        if (!this.G1) {
+            this.G0();
+        }
+        this.G1 = 0;
+        return;
+    }
+
+    public final java.util.List s0()
+    {
+        java.util.ArrayList v1_7;
+        if (android.text.TextUtils.isEmpty(com.mycompany.app.pref.PrefAlbum.B)) {
+            v1_7 = this.getString(com.mycompany.app.soulbrowser.R$string.default_title);
+        } else {
+            v1_7 = com.mycompany.app.pref.PrefAlbum.B;
+        }
+        int v5_1 = v1_7;
+        java.util.ArrayList v1_2 = new StringBuilder();
+        v1_2.append(this.getString(com.mycompany.app.soulbrowser.R$string.down_expire_1));
+        v1_2.append("\n");
+        v1_2.append(this.getString(com.mycompany.app.soulbrowser.R$string.down_limit_info));
+        String v10 = v1_2.toString();
+        java.util.ArrayList v1_4 = new java.util.ArrayList();
+        v1_4.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(0, 1));
+        int v8_0 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v8_0(1, com.mycompany.app.soulbrowser.R$string.down_manager, v5_1, 0, 1);
+        v1_4.add(v8_0);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v2_9 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v2_9(2, com.mycompany.app.soulbrowser.R$string.down_location, this.E1, 0, 2);
+        v1_4.add(v2_9);
+        v1_4.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(3, 0));
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v2_12 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v2_12(4, com.mycompany.app.soulbrowser.R$string.fast_down, android.support.v4.media.a.f("x", com.mycompany.app.pref.PrefZone.d0), com.mycompany.app.soulbrowser.R$string.not_support_site, 1);
+        v1_4.add(v2_12);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v2_13 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v2_13(5, com.mycompany.app.soulbrowser.R$string.retry_count, android.support.v4.media.a.f("", com.mycompany.app.pref.PrefZone.e0), com.mycompany.app.soulbrowser.R$string.retry_count_info, 0);
+        v1_4.add(v2_13);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v2_14 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v2_14(6, com.mycompany.app.soulbrowser.R$string.down_limit, this.E0(com.mycompany.app.pref.PrefWeb.Q), v10, 0, 0, 2);
+        v1_4.add(v2_14);
+        v1_4.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(7, 0));
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v2_17 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v2_17(8, com.mycompany.app.soulbrowser.R$string.report_site, 0, com.mycompany.app.soulbrowser.R$string.report_down, 1);
+        v1_4.add(v2_17);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v2_0 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v2_0(9, com.mycompany.app.soulbrowser.R$string.video_down_guide_3, 0, 1, 2);
+        com.mycompany.app.dialog.a.w(v1_4, v2_0, 10, 0);
+        return v1_4;
+    }
+}

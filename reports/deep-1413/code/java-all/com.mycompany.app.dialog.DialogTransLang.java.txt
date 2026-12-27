@@ -1,0 +1,229 @@
+package com.mycompany.app.dialog;
+public class DialogTransLang extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int y0;
+    public com.mycompany.app.main.MainActivity S;
+    public android.content.Context T;
+    public com.mycompany.app.dialog.DialogTransLang$TransLangListener U;
+    public com.mycompany.app.dialog.DialogTransLang$TransNotiListener V;
+    public final boolean W;
+    public final int X;
+    public String Y;
+    public int Z;
+    public int a0;
+    public final boolean b0;
+    public com.mycompany.app.view.MyDialogRelative c0;
+    public android.widget.EditText d0;
+    public com.mycompany.app.view.MyButtonImage e0;
+    public com.mycompany.app.view.MyRoundView f0;
+    public com.mycompany.app.view.MyButtonImage g0;
+    public com.mycompany.app.view.MyRecyclerView h0;
+    public com.mycompany.app.view.MyLineText i0;
+    public android.webkit.WebView j0;
+    public boolean k0;
+    public boolean l0;
+    public String m0;
+    public String n0;
+    public com.mycompany.app.dialog.DialogTransLang$DialogTask o0;
+    public java.util.List p0;
+    public com.mycompany.app.main.MainLangAdapter q0;
+    public com.mycompany.app.view.MyManagerLinear r0;
+    public boolean s0;
+    public boolean t0;
+    public com.mycompany.app.view.MyDialogBottom u0;
+    public boolean v0;
+    public String w0;
+    public String x0;
+
+    public DialogTransLang(com.mycompany.app.main.MainActivity p1, boolean p2, com.mycompany.app.dialog.DialogTransLang$TransLangListener p3)
+    {
+        int v1_7;
+        super(p1);
+        super.S = p1;
+        super.T = super.getContext();
+        super.U = p3;
+        super.W = p2;
+        if (p2 == null) {
+            v1_7 = com.mycompany.app.pref.PrefAlbum.t;
+        } else {
+            v1_7 = com.mycompany.app.pref.PrefZtwo.K;
+        }
+        super.Y = v1_7;
+        super.Z = -1;
+        super.a0 = -1;
+        super.b0 = com.mycompany.app.main.MainUtil.r5();
+        if (p2 == null) {
+            super.X = 2;
+        } else {
+            super.X = 1;
+        }
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_set_item, new com.mycompany.app.dialog.DialogTransLang$1(super));
+        return;
+    }
+
+    public static void t(com.mycompany.app.dialog.DialogTransLang p1, String p2)
+    {
+        if (p1.j0 != null) {
+            if (!com.mycompany.app.main.MainUtil.h5(p2)) {
+                if (!p1.l0) {
+                    p1.l0 = 1;
+                    android.webkit.WebView v2_7 = p1.j0;
+                    if (v2_7 != null) {
+                        v2_7.post(new com.mycompany.app.dialog.DialogTransLang$11(p1));
+                    }
+                }
+            } else {
+                if (p1.l0) {
+                    p1.l0 = 0;
+                    android.webkit.WebView v2_3 = p1.j0;
+                    if (v2_3 != null) {
+                        v2_3.post(new com.mycompany.app.dialog.DialogTransLang$10(p1));
+                    }
+                }
+            }
+        }
+        return;
+    }
+
+    public static void u(com.mycompany.app.dialog.DialogTransLang p3)
+    {
+        if (p3.c0 != null) {
+            int v0_5 = p3.j0;
+            if (v0_5 != 0) {
+                com.mycompany.app.main.MainUtil.l6(v0_5);
+                p3.j0 = 0;
+            }
+            p3.d0.setEnabled(1);
+            p3.c0.f(0);
+            if (!com.mycompany.app.data.DataTrans.a(p3.T).b()) {
+                com.mycompany.app.main.MainUtil.x7(p3.T, com.mycompany.app.soulbrowser.R$string.fail);
+            } else {
+                p3.v(0);
+            }
+        }
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.T != null) {
+            this.w();
+            int v0_2 = this.o0;
+            if (v0_2 != 0) {
+                v0_2.c = 1;
+            }
+            this.o0 = 0;
+            com.mycompany.app.main.MainLangAdapter v1_0 = this.c0;
+            if (v1_0 != null) {
+                v1_0.c();
+                this.c0 = 0;
+            }
+            com.mycompany.app.main.MainLangAdapter v1_1 = this.e0;
+            if (v1_1 != null) {
+                v1_1.h();
+                this.e0 = 0;
+            }
+            com.mycompany.app.main.MainLangAdapter v1_2 = this.f0;
+            if (v1_2 != null) {
+                v1_2.a();
+                this.f0 = 0;
+            }
+            com.mycompany.app.main.MainLangAdapter v1_3 = this.g0;
+            if (v1_3 != null) {
+                v1_3.h();
+                this.g0 = 0;
+            }
+            com.mycompany.app.main.MainLangAdapter v1_4 = this.h0;
+            if (v1_4 != null) {
+                v1_4.m0();
+                this.h0 = 0;
+            }
+            com.mycompany.app.main.MainLangAdapter v1_5 = this.i0;
+            if (v1_5 != null) {
+                v1_5.q();
+                this.i0 = 0;
+            }
+            com.mycompany.app.main.MainLangAdapter v1_6 = this.j0;
+            if (v1_6 != null) {
+                com.mycompany.app.main.MainUtil.l6(v1_6);
+                this.j0 = 0;
+            }
+            com.mycompany.app.main.MainLangAdapter v1_7 = this.q0;
+            if (v1_7 != null) {
+                v1_7.p = v1_7.b();
+                v1_7.c = 0;
+                v1_7.e = 0;
+                v1_7.f = 0;
+                v1_7.h = 0;
+                v1_7.i = 0;
+                com.mycompany.app.main.MainUtil.n6(v1_7.m);
+                v1_7.m = 0;
+                this.q0 = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.U = 0;
+            this.V = 0;
+            this.Y = 0;
+            this.d0 = 0;
+            this.m0 = 0;
+            this.n0 = 0;
+            this.p0 = 0;
+            this.r0 = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void v(String p3)
+    {
+        com.mycompany.app.dialog.DialogTransLang$DialogTask v0_0 = this.o0;
+        if (v0_0 != null) {
+            v0_0.c = 1;
+        }
+        this.o0 = 0;
+        com.mycompany.app.dialog.DialogTransLang$DialogTask v0_3 = new com.mycompany.app.dialog.DialogTransLang$DialogTask(this, p3);
+        this.o0 = v0_3;
+        v0_3.b(this.T);
+        return;
+    }
+
+    public final void w()
+    {
+        int v0_0 = this.u0;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.u0 = 0;
+        }
+        return;
+    }
+
+    public final void x(boolean p5)
+    {
+        this.s0 = p5;
+        java.util.List v0_0 = this.e0;
+        if (v0_0 != null) {
+            if (p5 == null) {
+                v0_0.setVisibility(8);
+                com.mycompany.app.view.MyButtonImage v5_5 = this.q0;
+                java.util.List v0_1 = 0;
+                if ((v5_5 != null) && (com.mycompany.app.db.book.DbRecentLang.e(v5_5.d) != 0)) {
+                    v0_1 = v5_5.e;
+                }
+                if ((v0_1 == null) || (v0_1.isEmpty())) {
+                    this.g0.setVisibility(8);
+                } else {
+                    this.g0.setVisibility(0);
+                }
+            } else {
+                v0_0.setVisibility(0);
+                this.g0.setVisibility(8);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+}

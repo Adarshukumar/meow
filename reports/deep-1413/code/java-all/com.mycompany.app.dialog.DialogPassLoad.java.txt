@@ -1,0 +1,175 @@
+package com.mycompany.app.dialog;
+public class DialogPassLoad extends com.mycompany.app.view.MyDialogBottom {
+    public android.content.Context S;
+    public android.widget.TextView T;
+    public android.widget.LinearLayout U;
+    public com.mycompany.app.view.MyRoundImage V;
+    public android.widget.TextView W;
+    public android.widget.TextView X;
+    public android.widget.TextView Y;
+    public android.widget.TextView Z;
+    public android.widget.TextView a0;
+    public com.mycompany.app.view.MyButtonCheck b0;
+    public android.widget.TextView c0;
+    public android.widget.TextView d0;
+    public com.mycompany.app.view.MyButtonCheck e0;
+    public android.widget.FrameLayout f0;
+    public com.mycompany.app.view.MyButtonCheck g0;
+    public android.widget.TextView h0;
+    public com.mycompany.app.view.MyCoverView i0;
+    public com.mycompany.app.view.MyLineText j0;
+    public android.widget.TextView k0;
+    public com.mycompany.app.dialog.DialogPassLoad$DialogTask l0;
+    public int m0;
+    public boolean n0;
+    public java.util.List o0;
+    public com.mycompany.app.main.MainItem$ChildItem p0;
+    public com.mycompany.app.main.MainItem$ChildItem q0;
+    public boolean r0;
+    public boolean s0;
+    public String t0;
+
+    public DialogPassLoad(com.mycompany.app.main.MainActivity p1, String p2)
+    {
+        super(p1);
+        super.S = super.getContext();
+        super.t0 = p2;
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_load_pass, new com.mycompany.app.dialog.DialogPassLoad$1(super));
+        return;
+    }
+
+    public static String u(int p2, java.util.ArrayList p3)
+    {
+        if (p2 < p3.size()) {
+            String v2_3 = ((String) p3.get(p2));
+            if (!android.text.TextUtils.isEmpty(v2_3)) {
+                return v2_3.trim();
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final void cancel()
+    {
+        this.w();
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.S != null) {
+            int v0_2 = this.l0;
+            if (v0_2 != 0) {
+                v0_2.c = 1;
+            }
+            this.l0 = 0;
+            com.mycompany.app.view.MyLineText v1_0 = this.V;
+            if (v1_0 != null) {
+                v1_0.l();
+                this.V = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_1 = this.b0;
+            if (v1_1 != null) {
+                v1_1.h();
+                this.b0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_2 = this.e0;
+            if (v1_2 != null) {
+                v1_2.h();
+                this.e0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_3 = this.g0;
+            if (v1_3 != null) {
+                v1_3.h();
+                this.g0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_4 = this.i0;
+            if (v1_4 != null) {
+                v1_4.g();
+                this.i0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_5 = this.j0;
+            if (v1_5 != null) {
+                v1_5.q();
+                this.j0 = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.U = 0;
+            this.W = 0;
+            this.X = 0;
+            this.Y = 0;
+            this.Z = 0;
+            this.a0 = 0;
+            this.c0 = 0;
+            this.d0 = 0;
+            this.f0 = 0;
+            this.h0 = 0;
+            this.k0 = 0;
+            this.o0 = 0;
+            this.p0 = 0;
+            this.q0 = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void t(String p3)
+    {
+        com.mycompany.app.dialog.DialogPassLoad$DialogTask v0_0 = this.l0;
+        if (v0_0 != null) {
+            v0_0.c = 1;
+        }
+        this.l0 = 0;
+        com.mycompany.app.dialog.DialogPassLoad$DialogTask v0_3 = new com.mycompany.app.dialog.DialogPassLoad$DialogTask(this, p3);
+        this.l0 = v0_3;
+        v0_3.b(this.S);
+        return;
+    }
+
+    public final boolean v()
+    {
+        int v1 = 1;
+        if (!this.s0) {
+            boolean v0_1 = this.l0;
+            if ((!v0_1) || (!v0_1.c)) {
+                v1 = 0;
+            }
+            return v1;
+        } else {
+            return 1;
+        }
+    }
+
+    public final void w()
+    {
+        int v0_0 = this.k0;
+        if ((v0_0 != 0) && (this.l0 != null)) {
+            com.mycompany.app.dialog.DialogPassLoad$DialogTask v1_1;
+            v0_0.setEnabled(0);
+            this.k0.setText(com.mycompany.app.soulbrowser.R$string.canceling);
+            if (!com.mycompany.app.main.MainApp.B1) {
+                v1_1 = -2434342;
+            } else {
+                v1_1 = -8355712;
+            }
+            this.k0.setTextColor(v1_1);
+            this.s0 = 1;
+            com.mycompany.app.dialog.DialogPassLoad$DialogTask v1_2 = this.l0;
+            if (v1_2 != null) {
+                v1_2.c = 1;
+            }
+            this.l0 = 0;
+            return;
+        } else {
+            this.dismiss();
+            return;
+        }
+    }
+}

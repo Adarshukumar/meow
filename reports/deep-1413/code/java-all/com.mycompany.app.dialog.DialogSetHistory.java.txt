@@ -1,0 +1,143 @@
+package com.mycompany.app.dialog;
+public class DialogSetHistory extends com.mycompany.app.view.MyDialogBottom {
+    public static final int[] f0;
+    public static final int[] g0;
+    public static final int[] h0;
+    public static final int[] i0;
+    public android.content.Context S;
+    public com.mycompany.app.dialog.DialogSetHistory$SetHistoryListener T;
+    public com.mycompany.app.view.MyDialogLinear U;
+    public com.mycompany.app.view.MyLineRelative[] V;
+    public android.widget.TextView[] W;
+    public com.mycompany.app.view.MyButtonCheck[] X;
+    public android.widget.TextView Y;
+    public android.widget.TextView Z;
+    public android.widget.TextView a0;
+    public com.mycompany.app.view.MyLineText b0;
+    public com.mycompany.app.dialog.DialogSetHistory$DialogTask c0;
+    public boolean d0;
+    public int e0;
+
+    static DialogSetHistory()
+    {
+        int[] v0_1 = new int[7];
+        v0_1 = {0, 1, 7, 30, 183, 365, -1};
+        com.mycompany.app.dialog.DialogSetHistory.f0 = v0_1;
+        int v3 = com.mycompany.app.soulbrowser.R$id.item_frame_3;
+        int v5 = com.mycompany.app.soulbrowser.R$id.item_frame_5;
+        com.mycompany.app.dialog.DialogSetHistory.g0 = new int[] {com.mycompany.app.soulbrowser.R$id.item_frame_1, com.mycompany.app.soulbrowser.R$id.item_frame_7});
+        v3 = com.mycompany.app.soulbrowser.R$id.item_title_3;
+        v5 = com.mycompany.app.soulbrowser.R$id.item_title_5;
+        com.mycompany.app.dialog.DialogSetHistory.h0 = new int[] {com.mycompany.app.soulbrowser.R$id.item_title_1, com.mycompany.app.soulbrowser.R$id.item_title_7});
+        v3 = com.mycompany.app.soulbrowser.R$id.item_check_3;
+        v5 = com.mycompany.app.soulbrowser.R$id.item_check_5;
+        com.mycompany.app.dialog.DialogSetHistory.i0 = new int[] {com.mycompany.app.soulbrowser.R$id.item_check_1, com.mycompany.app.soulbrowser.R$id.item_check_7});
+        return;
+    }
+
+    public DialogSetHistory(com.mycompany.app.main.MainActivity p1, com.mycompany.app.dialog.DialogSetHistory$SetHistoryListener p2)
+    {
+        super(p1);
+        super.S = super.getContext();
+        super.T = p2;
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_set_history, new com.mycompany.app.dialog.DialogSetHistory$1(super));
+        return;
+    }
+
+    public final void cancel()
+    {
+        this.t();
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.S != null) {
+            int v0_2 = this.c0;
+            if (v0_2 != 0) {
+                v0_2.c = 1;
+            }
+            this.c0 = 0;
+            com.mycompany.app.view.MyLineText v1_0 = this.U;
+            if (v1_0 != null) {
+                v1_0.b();
+                this.U = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_1 = this.b0;
+            if (v1_1 != null) {
+                v1_1.q();
+                this.b0 = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.V = 0;
+            this.W = 0;
+            this.X = 0;
+            this.Y = 0;
+            this.Z = 0;
+            this.a0 = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void t()
+    {
+        int v0_0 = this.U;
+        if ((v0_0 != 0) && (this.c0 != null)) {
+            int v1_2;
+            v0_0.e(0, 0, 1, 0);
+            this.b0.setEnabled(0);
+            this.b0.setActivated(1);
+            this.b0.setText(com.mycompany.app.soulbrowser.R$string.canceling);
+            if (!com.mycompany.app.main.MainApp.B1) {
+                v1_2 = -2434342;
+            } else {
+                v1_2 = -8355712;
+            }
+            this.b0.setTextColor(v1_2);
+            int v0_3 = this.c0;
+            if (v0_3 != 0) {
+                v0_3.c = 1;
+            }
+            this.c0 = 0;
+            return;
+        } else {
+            this.dismiss();
+            return;
+        }
+    }
+
+    public final void u(int p4, boolean p5)
+    {
+        android.widget.TextView v0 = this.Y;
+        if (v0 != null) {
+            if ((p5 == 0) || (this.e0 != p4)) {
+                this.e0 = p4;
+                if (p4 != null) {
+                    if (p4 != -1) {
+                        v0.setVisibility(4);
+                        this.Z.setVisibility(0);
+                        this.a0.setVisibility(4);
+                    } else {
+                        v0.setVisibility(4);
+                        this.Z.setVisibility(4);
+                        this.a0.setVisibility(0);
+                    }
+                } else {
+                    v0.setVisibility(0);
+                    this.Z.setVisibility(4);
+                    this.a0.setVisibility(4);
+                }
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+}

@@ -1,0 +1,199 @@
+package com.mycompany.app.dialog;
+public class DialogFileRename extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int f0;
+    public android.content.Context S;
+    public final int T;
+    public com.mycompany.app.main.MainItem$ChildItem U;
+    public final boolean V;
+    public com.mycompany.app.dialog.DialogFileRename$FileRenameListener W;
+    public com.mycompany.app.view.MyDialogLinear X;
+    public com.mycompany.app.view.MyRoundImage Y;
+    public android.widget.TextView Z;
+    public com.mycompany.app.view.MyEditText a0;
+    public com.mycompany.app.view.MyLineText b0;
+    public com.mycompany.app.dialog.DialogFileRename$DialogTask c0;
+    public com.mycompany.app.main.MainListLoader d0;
+    public boolean e0;
+
+    public DialogFileRename(com.mycompany.app.main.MainActivity p1, int p2, com.mycompany.app.main.MainItem$ChildItem p3, com.mycompany.app.dialog.DialogFileRename$FileRenameListener p4)
+    {
+        super(p1);
+        if ((p3 != 0) && (!android.text.TextUtils.isEmpty(p3.g))) {
+            super.S = super.getContext();
+            super.T = p2;
+            super.U = p3;
+            super.W = p4;
+            if (p2 != 1) {
+                if ((p2 == 31) && (p3.a == 8)) {
+                    super.V = 1;
+                }
+            } else {
+                super.V = 1;
+            }
+            super.d(com.mycompany.app.soulbrowser.R$layout.dialog_create_file, new com.mycompany.app.dialog.DialogFileRename$1(super));
+        }
+        return;
+    }
+
+    public static void t(com.mycompany.app.dialog.DialogFileRename p5)
+    {
+        if (p5.U != null) {
+            int v0_1 = p5.a0;
+            if (v0_1 != 0) {
+                int v0_3 = com.mycompany.app.main.MainUtil.N0(v0_1, 1);
+                if (!android.text.TextUtils.isEmpty(v0_3)) {
+                    String v2_0 = v0_3.getBytes();
+                    if ((v2_0 == null) || (v2_0.length <= 200)) {
+                        String v2_3 = p5.U.h;
+                        if (!p5.V) {
+                            if ("mht".equalsIgnoreCase(com.mycompany.app.main.MainUtil.T0(v0_3))) {
+                                com.mycompany.app.main.MainUtil.x7(p5.S, com.mycompany.app.soulbrowser.R$string.noti_invalid);
+                                return;
+                            }
+                        } else {
+                            String v2_5;
+                            if (p5.T != 1) {
+                                v2_5 = ".mht";
+                            } else {
+                                v2_5 = ".album";
+                            }
+                            v0_3 = com.mycompany.app.main.MainUtil.I3(v0_3, v2_5);
+                            if (!android.text.TextUtils.isEmpty(v0_3)) {
+                                v2_3 = android.support.v4.media.a.p(new StringBuilder(), p5.U.h, v2_5);
+                            } else {
+                                com.mycompany.app.main.MainUtil.x7(p5.S, com.mycompany.app.soulbrowser.R$string.input_name);
+                                return;
+                            }
+                        }
+                        if (!v0_3.equalsIgnoreCase(v2_3)) {
+                            int v0_4 = com.mycompany.app.main.MainUtil.d3(v0_3);
+                            String v2_7 = p5.c0;
+                            if (v2_7 != null) {
+                                v2_7.c = 1;
+                            }
+                            p5.c0 = 0;
+                            com.mycompany.app.dialog.DialogFileRename$DialogTask v1_3 = new com.mycompany.app.dialog.DialogFileRename$DialogTask(p5, v0_4);
+                            p5.c0 = v1_3;
+                            v1_3.b(p5.S);
+                        } else {
+                            com.mycompany.app.main.MainUtil.x7(p5.S, com.mycompany.app.soulbrowser.R$string.same_name);
+                        }
+                    } else {
+                        com.mycompany.app.main.MainUtil.x7(p5.S, com.mycompany.app.soulbrowser.R$string.long_name);
+                    }
+                } else {
+                    com.mycompany.app.main.MainUtil.x7(p5.S, com.mycompany.app.soulbrowser.R$string.input_name);
+                }
+            }
+        }
+        return;
+    }
+
+    public static void u(com.mycompany.app.dialog.DialogFileRename p4, boolean p5)
+    {
+        boolean v0_0 = p4.X;
+        if (v0_0) {
+            int v1 = -328966;
+            if (p5 == null) {
+                v0_0.e(0, 0, 0, 0);
+                p4.b0.setText(com.mycompany.app.soulbrowser.R$string.rename);
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    v1 = -14784824;
+                }
+                p4.b0.setTextColor(v1);
+                p4.b0.setActivated(0);
+                p4.a0.setEnabled(1);
+                p4.setCanceledOnTouchOutside(1);
+            } else {
+                p4.setCanceledOnTouchOutside(0);
+                p4.X.e(0, 0, 1, 0);
+                p4.b0.setActivated(1);
+                p4.b0.setText(com.mycompany.app.soulbrowser.R$string.cancel);
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    v1 = -16777216;
+                }
+                p4.b0.setTextColor(v1);
+                p4.a0.setEnabled(0);
+            }
+        }
+        return;
+    }
+
+    public final void cancel()
+    {
+        this.v();
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.S != null) {
+            int v0_2 = this.c0;
+            if (v0_2 != 0) {
+                v0_2.c = 1;
+            }
+            this.c0 = 0;
+            com.mycompany.app.view.MyLineText v1_0 = this.d0;
+            if (v1_0 != null) {
+                v1_0.e();
+                this.d0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_1 = this.X;
+            if (v1_1 != null) {
+                v1_1.b();
+                this.X = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_2 = this.Y;
+            if (v1_2 != null) {
+                v1_2.l();
+                this.Y = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_3 = this.a0;
+            if (v1_3 != null) {
+                v1_3.c();
+                this.a0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_4 = this.b0;
+            if (v1_4 != null) {
+                v1_4.q();
+                this.b0 = 0;
+            }
+            this.S = 0;
+            this.U = 0;
+            this.W = 0;
+            this.Z = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void v()
+    {
+        int v0_0 = this.X;
+        if ((v0_0 != 0) && (this.c0 != null)) {
+            int v1_2;
+            v0_0.e(0, 0, 1, 0);
+            this.b0.setEnabled(0);
+            this.b0.setActivated(1);
+            this.b0.setText(com.mycompany.app.soulbrowser.R$string.canceling);
+            if (!com.mycompany.app.main.MainApp.B1) {
+                v1_2 = -2434342;
+            } else {
+                v1_2 = -8355712;
+            }
+            this.b0.setTextColor(v1_2);
+            int v0_3 = this.c0;
+            if (v0_3 != 0) {
+                v0_3.c = 1;
+            }
+            this.c0 = 0;
+            return;
+        } else {
+            this.dismiss();
+            return;
+        }
+    }
+}

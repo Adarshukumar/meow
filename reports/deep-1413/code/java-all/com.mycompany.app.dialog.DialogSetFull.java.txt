@@ -1,0 +1,180 @@
+package com.mycompany.app.dialog;
+public class DialogSetFull extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int p0;
+    public final int S;
+    public com.mycompany.app.main.MainActivity T;
+    public android.content.Context U;
+    public com.mycompany.app.dialog.DialogSetFull$DialogApplyListener V;
+    public android.view.View W;
+    public com.mycompany.app.view.MyButtonRelative X;
+    public android.widget.ImageView Y;
+    public com.mycompany.app.view.MyLineImage Z;
+    public com.mycompany.app.view.MyLineImage a0;
+    public com.mycompany.app.view.MyLineImage b0;
+    public com.mycompany.app.view.MyLineImage c0;
+    public android.view.View d0;
+    public com.mycompany.app.view.MyRecyclerView e0;
+    public com.mycompany.app.view.MyLineText f0;
+    public com.mycompany.app.setting.SettingListAdapter g0;
+    public boolean h0;
+    public boolean i0;
+    public boolean j0;
+    public boolean k0;
+    public boolean l0;
+    public int m0;
+    public com.bumptech.glide.RequestManager n0;
+    public final Runnable o0;
+
+    public DialogSetFull(com.mycompany.app.main.MainActivity p2, com.mycompany.app.dialog.DialogSetFull$DialogApplyListener p3)
+    {
+        super(p2);
+        super.o0 = new com.mycompany.app.dialog.DialogSetFull$5(super);
+        super.T = p2;
+        super.U = super.getContext();
+        super.V = p3;
+        super.h0 = com.mycompany.app.pref.PrefWeb.p;
+        super.i0 = com.mycompany.app.pref.PrefWeb.q;
+        super.j0 = com.mycompany.app.pref.PrefWeb.r;
+        super.k0 = com.mycompany.app.pref.PrefWeb.s;
+        super.S = (com.mycompany.app.main.MainApp.w1 + com.mycompany.app.main.MainApp.y1);
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_set_full, new com.mycompany.app.dialog.DialogSetFull$1(super));
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.U != null) {
+            com.mycompany.app.setting.SettingListAdapter v0_8 = this.X;
+            if (v0_8 != null) {
+                v0_8.c();
+                this.X = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_9 = this.Z;
+            if (v0_9 != null) {
+                v0_9.a();
+                this.Z = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_1 = this.a0;
+            if (v0_1 != null) {
+                v0_1.a();
+                this.a0 = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_2 = this.b0;
+            if (v0_2 != null) {
+                v0_2.a();
+                this.b0 = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_4 = this.c0;
+            if (v0_4 != null) {
+                v0_4.a();
+                this.c0 = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_5 = this.e0;
+            if (v0_5 != null) {
+                v0_5.m0();
+                this.e0 = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_6 = this.f0;
+            if (v0_6 != null) {
+                v0_6.q();
+                this.f0 = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_7 = this.g0;
+            if (v0_7 != null) {
+                v0_7.w();
+                this.g0 = 0;
+            }
+            this.T = 0;
+            this.U = 0;
+            this.V = 0;
+            this.W = 0;
+            this.Y = 0;
+            this.d0 = 0;
+            this.n0 = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void t(boolean p2)
+    {
+        if (this.W != null) {
+            if (p2 != null) {
+                p2 = this.j();
+            }
+            if (p2 == null) {
+                this.W.setVisibility(0);
+                this.d0.setVisibility(0);
+            } else {
+                this.W.setVisibility(8);
+                this.d0.setVisibility(8);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void u(boolean p5)
+    {
+        android.widget.ImageView v0_0 = this.Y;
+        if (v0_0 != null) {
+            int v2_0 = this.S;
+            if (!this.l0) {
+                long v1_24 = (this.m0 + 1);
+                this.m0 = v1_24;
+                if (v1_24 >= v2_0) {
+                    this.m0 = v2_0;
+                    this.l0 = 1;
+                }
+            } else {
+                long v1_1 = (this.m0 - 1);
+                this.m0 = v1_1;
+                if (v1_1 <= 0) {
+                    this.m0 = 0;
+                    this.l0 = 0;
+                }
+            }
+            if (!this.h0) {
+                v0_0.setTranslationY(((float) this.m0));
+                if (!this.j0) {
+                    this.b0.setTranslationY(((float) (this.m0 - v2_0)));
+                } else {
+                    this.b0.setTranslationY(0);
+                }
+            } else {
+                v0_0.setTranslationY(((float) (this.m0 + v2_0)));
+                if (!this.j0) {
+                    this.b0.setTranslationY(((float) this.m0));
+                } else {
+                    this.b0.setTranslationY(((float) v2_0));
+                }
+            }
+            if (!this.i0) {
+                if (!this.k0) {
+                    this.c0.setTranslationY(((float) (v2_0 - this.m0)));
+                } else {
+                    this.c0.setTranslationY(0);
+                }
+            } else {
+                if (!this.k0) {
+                    this.c0.setTranslationY(((float) (- this.m0)));
+                } else {
+                    this.c0.setTranslationY(((float) (- v2_0)));
+                }
+            }
+            if (p5 != null) {
+                Runnable v5_1 = this.o0;
+                if (v5_1 != null) {
+                    this.Y.postDelayed(v5_1, 20);
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+}

@@ -1,0 +1,54 @@
+package com.mycompany.app.torrent;
+public class Torrent implements com.frostwire.jlibtorrent.AlertListener {
+    public com.frostwire.jlibtorrent.TorrentHandle a;
+    public com.mycompany.app.torrent.TorrentStream$TorrentListener b;
+    public int c;
+
+    public final void a(com.frostwire.jlibtorrent.alerts.Alert p10)
+    {
+        float v10_3 = p10.type().ordinal();
+        com.mycompany.app.torrent.TorrentStream$TorrentListener v0 = this.b;
+        if (v10_3 == 0) {
+            if (this.c != 2) {
+                this.c = 2;
+                if (v0 != null) {
+                    v0.b(this);
+                }
+            }
+        } else {
+            if (v10_3 == 12) {
+                float v10_2 = this.a;
+                if ((v10_2 != 0) && (this.c != 2)) {
+                    float v1_0 = System.currentTimeMillis();
+                    if ((v1_0 - v10_2.b) >= 500) {
+                        long v5_1;
+                        v10_2.b = v1_0;
+                        com.frostwire.jlibtorrent.swig.status_flags_t v7_1 = com.frostwire.jlibtorrent.TorrentHandle.d;
+                        com.frostwire.jlibtorrent.swig.torrent_handle v4 = v10_2.a;
+                        v4.getClass();
+                        if (v7_1 != null) {
+                            v5_1 = v7_1.a;
+                        } else {
+                            v5_1 = 0;
+                        }
+                        v10_2.c = new com.frostwire.jlibtorrent.TorrentStatus(new com.frostwire.jlibtorrent.swig.torrent_status(com.frostwire.jlibtorrent.swig.libtorrent_jni.torrent_handle_status__SWIG_0(v4.a, v4, v5_1, v7_1)));
+                    }
+                    float v10_4 = v10_2.c;
+                    if (v10_4 != 0) {
+                        float v10_5 = v10_4.c;
+                        float v10_6 = com.frostwire.jlibtorrent.swig.libtorrent_jni.torrent_status_progress_get(v10_5.a, v10_5);
+                        if ((v10_6 > 0) && (v0 != null)) {
+                            v0.e(this, v10_6);
+                        }
+                    }
+                }
+            }
+        }
+        return;
+    }
+
+    public final int[] b()
+    {
+        return new int[] {com.frostwire.jlibtorrent.alerts.AlertType.l.c, com.frostwire.jlibtorrent.alerts.AlertType.j.c});
+    }
+}

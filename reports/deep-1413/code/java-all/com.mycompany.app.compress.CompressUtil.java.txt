@@ -1,0 +1,211 @@
+package com.mycompany.app.compress;
+public class CompressUtil {
+    public static final java.util.ArrayList a;
+
+    static CompressUtil()
+    {
+        com.mycompany.app.compress.CompressUtil.a = new java.util.ArrayList();
+        return;
+    }
+
+    public static void a(android.content.Context p1)
+    {
+        if (p1 != null) {
+            com.mycompany.app.main.MainApp.H(p1, new com.mycompany.app.compress.CompressUtil$1(p1));
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public static com.mycompany.app.compress.Compress$SortItem b(String p6)
+    {
+        if (!android.text.TextUtils.isEmpty(p6)) {
+            com.mycompany.app.compress.Compress$SortItem v0_2 = new com.mycompany.app.compress.Compress$SortItem();
+            while (p6.endsWith("/")) {
+                if (p6.length() > 1) {
+                    p6 = com.google.android.gms.internal.ads.a.l(p6, 1, 0);
+                } else {
+                    v0_2.a = p6;
+                    v0_2.b = 0;
+                    v0_2.c = p6;
+                    return v0_2;
+                }
+            }
+            int v2_0 = p6.lastIndexOf("/");
+            if (v2_0 != -1) {
+                int v3_1 = (v2_0 + 1);
+                if (v3_1 < p6.length()) {
+                    v0_2.a = p6;
+                    v0_2.b = p6.substring(0, v2_0);
+                    v0_2.c = p6.substring(v3_1);
+                    return v0_2;
+                }
+            }
+            v0_2.a = p6;
+            v0_2.b = 0;
+            v0_2.c = p6;
+            return v0_2;
+        } else {
+            return 0;
+        }
+    }
+
+    public static String c(android.content.Context p8, String p9)
+    {
+        if (com.mycompany.app.main.MainUri.q(p9)) {
+            String v0_4 = com.mycompany.app.main.MainUri.i(p8, p9);
+            try {
+                if (new java.io.File(v0_4).canRead()) {
+                    return v0_4;
+                }
+            } catch (String v0_1) {
+                v0_1.printStackTrace();
+            }
+            String v0_3 = com.mycompany.app.main.MainUtil.j0(p8, ".viewer");
+            try {
+                int v1_1 = new java.io.File(v0_3);
+            } catch (int v1_2) {
+                v1_2.printStackTrace();
+                int v1_5 = new com.nostra13.universalimageloader.cache.disc.naming.Md5FileNameGenerator().a(p9);
+                String v3 = android.support.v4.media.a.D(v0_3, "/", v1_5);
+                java.util.ArrayList v6 = com.mycompany.app.compress.CompressUtil.a;
+                if (!v6.contains(v1_5)) {
+                    v6.add(v1_5);
+                    if (v6.size() <= 10) {
+                        if (!com.mycompany.app.main.MainUri.b(p8, p9, v3, 1, 0)) {
+                            String v0_14 = 0;
+                            if ((!android.text.TextUtils.isEmpty(p9)) && (p9.startsWith("content://"))) {
+                                try {
+                                    Exception v8_6 = java.net.URLDecoder.decode(p9, "UTF-8");
+                                    int v1_13 = v8_6.indexOf("file://", 10);
+                                } catch (Exception v8_7) {
+                                    v8_7.printStackTrace();
+                                }
+                                if (v1_13 != -1) {
+                                    v0_14 = v8_6.substring(v1_13);
+                                } else {
+                                }
+                            }
+                            if (!com.mycompany.app.main.MainUtil.r(v0_14, v3)) {
+                                return p9;
+                            } else {
+                                return v3;
+                            }
+                        } else {
+                            return v3;
+                        }
+                    } else {
+                        int v1_8 = new StringBuilder();
+                        v1_8.append(v0_3);
+                        v1_8.append("/");
+                        v1_8.append(((String) v6.get(0)));
+                        new java.io.File(v1_8.toString()).delete();
+                        v6.remove(0);
+                    }
+                } else {
+                    if (!new java.io.File(v3).exists()) {
+                    } else {
+                        return v3;
+                    }
+                }
+            }
+            if (v1_1.exists()) {
+            } else {
+                v1_1.mkdirs();
+            }
+        } else {
+            return p9;
+        }
+    }
+
+    public static byte[] d(java.io.InputStream p5, int p6)
+    {
+        byte[] v0 = 0;
+        if (p5 != null) {
+            byte[] v1 = new byte[p6];
+            String v2_1 = 0;
+            while (p6 > null) {
+                StringBuilder v3_2 = p5.read(v1, v2_1, p6);
+                if (v3_2 == -1) {
+                    break;
+                }
+                v2_1 += v3_2;
+                p6 -= v3_2;
+            }
+            if (p6 != null) {
+                StringBuilder v3_1 = new StringBuilder();
+                v3_1.append("size = ");
+                v3_1.append(p6);
+                android.util.Log.e("CompressUtil", v3_1.toString());
+            }
+            v0 = v1;
+            try {
+                p5.close();
+            } catch (Exception v5_1) {
+                v5_1.printStackTrace();
+            }
+            return v0;
+        } else {
+            return 0;
+        }
+    }
+
+    public static boolean e(android.content.Context p16, net.lingala.zip4j.io.ZipInputStream p17, String p18, String p19, long p20, com.mycompany.app.compress.CompressUtil$CompressListener p22)
+    {
+        int v8 = 0;
+        if ((!android.text.TextUtils.isEmpty(p18)) && (!android.text.TextUtils.isEmpty(p19))) {
+            long v2_0 = 0;
+            if (p20 != 0) {
+                long v1_1 = com.mycompany.app.main.MainUri.c(p16, p18, 0, p19);
+                if (v1_1 != 0) {
+                    try {
+                        java.io.OutputStream v4_1 = p16.getContentResolver().openOutputStream(v1_1.b);
+                    } catch (com.mycompany.app.compress.CompressUtil$CompressListener v0_2) {
+                        v0_2.printStackTrace();
+                    }
+                    java.io.OutputStream v10 = v4_1;
+                    if (p22 != null) {
+                        p22.c(p19);
+                    }
+                    if ((p22 == null) || (!p22.isCancelled())) {
+                        if (v10 != null) {
+                            byte[] v12 = new byte[8192];
+                            while(true) {
+                                com.mycompany.app.compress.CompressUtil$CompressListener v0_4 = p17.read(v12, 0, 8192);
+                                if (v0_4 == -1) {
+                                    v8 = 1;
+                                } else {
+                                    if ((p22 != null) && (p22.isCancelled())) {
+                                        break;
+                                    }
+                                    v10.write(v12, 0, v0_4);
+                                    long v14 = (v2_0 + ((long) v0_4));
+                                    if (p22 != null) {
+                                        p22.b(p20, v14, p19);
+                                    }
+                                    v2_0 = v14;
+                                }
+                            }
+                        }
+                    }
+                    if (v10 != null) {
+                        try {
+                            v10.close();
+                        } catch (com.mycompany.app.compress.CompressUtil$CompressListener v0_8) {
+                            v0_8.printStackTrace();
+                        }
+                    }
+                } else {
+                    return 0;
+                }
+            } else {
+                if (com.mycompany.app.main.MainUri.c(p16, p18, 0, p19) != null) {
+                    v8 = 1;
+                }
+                return v8;
+            }
+        }
+        return v8;
+    }
+}

@@ -1,0 +1,588 @@
+package com.mycompany.app.list.book;
+public class ListBookDown extends com.mycompany.app.list.ListTask {
+    public android.content.Context a;
+    public boolean b;
+    public com.mycompany.app.list.ListTask$ListTaskListener c;
+    public com.mycompany.app.list.book.ListBookDown$ListTask d;
+    public boolean e;
+    public String f;
+
+    public static java.util.ArrayList p(com.mycompany.app.list.book.ListBookDown p42, android.content.Context p43)
+    {
+        java.util.ArrayList v10_4;
+        long v1_0 = p43;
+        if ((p43 != null) && ((!com.mycompany.app.pref.PrefSync.h) || (com.mycompany.app.pref.PrefSecret.j != 0))) {
+            long v14_1;
+            com.mycompany.app.main.MainItem$ChildItem v13_2 = new java.util.ArrayList();
+            long v0_6 = com.mycompany.app.pref.PrefSync.h;
+            if (v0_6 == 0) {
+                v14_1 = 0;
+            } else {
+                v14_1 = com.mycompany.app.pref.PrefSecret.j;
+                if (v14_1 <= 0) {
+                }
+            }
+            long v0_20;
+            int v11_1 = new String[2];
+            if (v0_6 == 0) {
+                v0_20 = "0";
+            } else {
+                v0_20 = "1";
+            }
+            v11_1[0] = v0_20;
+            v11_1[1] = Long.toString(v14_1);
+            try {
+                String[] v26;
+                String v18_0;
+                String v27;
+                int v28;
+                String v21_0;
+                java.util.ArrayList v2_1;
+                int v30;
+                String v17_1;
+                java.util.ArrayList v32;
+                int v29;
+                long v19_0;
+                int v11_4 = com.mycompany.app.db.DbUtil.g(com.mycompany.app.db.book.DbBookDown.b(p43).getWritableDatabase(), "DbBookDown_table", 0, "_secret=? AND _time>?", v11_1, 0);
+                try {
+                    if ((v11_4 == 0) || (!v11_4.moveToFirst())) {
+                        v32 = "_time";
+                        v30 = "_size";
+                        v29 = "_name";
+                        v28 = "_path";
+                        v27 = "_dname";
+                        v26 = "_dir";
+                        v21_0 = "_url";
+                        v18_0 = "_id";
+                        v17_1 = "0";
+                        v2_1 = v13_2;
+                        v19_0 = v14_1;
+                        if (v11_4 != 0) {
+                            v11_4.close();
+                        }
+                        if (!p42.t()) {
+                            String v12_1;
+                            int v7_1 = new String[2];
+                            if (!com.mycompany.app.pref.PrefSync.h) {
+                                v12_1 = v17_1;
+                            } else {
+                                v12_1 = "1";
+                            }
+                            v7_1[0] = v12_1;
+                            v7_1[1] = Long.toString(v19_0);
+                            try {
+                                int v3_5 = com.mycompany.app.db.DbUtil.g(com.mycompany.app.db.book.DbBookPage.a(p43).getWritableDatabase(), "DbBookPage_table", 0, "_secret=? AND _time>?", v7_1, 0);
+                                try {
+                                    if ((v3_5 == 0) || (!v3_5.moveToFirst())) {
+                                        if (v3_5 != 0) {
+                                            v3_5.close();
+                                        }
+                                        if (!p42.t()) {
+                                            v10_4 = v2_1;
+                                        } else {
+                                            v10_4 = 0;
+                                        }
+                                    } else {
+                                        long v4_4 = v3_5.getColumnIndex(v18_0);
+                                        java.util.ArrayList v5_5 = v3_5.getColumnIndex(v26);
+                                        com.mycompany.app.main.MainItem$ChildItem v6_4 = v3_5.getColumnIndex(v27);
+                                        int v7_3 = v3_5.getColumnIndex(v28);
+                                        int v8_3 = v3_5.getColumnIndex(v29);
+                                        int v9_2 = v3_5.getColumnIndex(v21_0);
+                                        java.util.ArrayList v10_3 = v3_5.getColumnIndex(v32);
+                                        int v11_3 = v3_5.getColumnIndex(v30);
+                                        do {
+                                            long v0_40 = v3_5.getString(v7_3);
+                                            if (!android.text.TextUtils.isEmpty(v0_40)) {
+                                                String v12_3 = v3_5.getString(v8_3);
+                                                if (android.text.TextUtils.isEmpty(v12_3)) {
+                                                    v12_3 = com.mycompany.app.main.MainUtil.Z0(v1_0, v0_40);
+                                                }
+                                                com.mycompany.app.main.MainItem$ChildItem v13_6 = new com.mycompany.app.main.MainItem$ChildItem();
+                                                v13_6.a = 8;
+                                                v13_6.w = v3_5.getLong(v4_4);
+                                                v13_6.d = 3;
+                                                v13_6.e = v3_5.getString(v5_5);
+                                                v13_6.f = v3_5.getString(v6_4);
+                                                v13_6.g = v0_40;
+                                                v13_6.h = com.mycompany.app.main.MainUtil.h1(v12_3);
+                                                v13_6.o = v3_5.getString(v9_2);
+                                                v13_6.x = com.mycompany.app.main.MainUtil.X3(v0_40);
+                                                v13_6.y = v3_5.getLong(v10_3);
+                                                v13_6.z = v3_5.getLong(v11_3);
+                                                v13_6.c = 11;
+                                                v13_6.t = -460552;
+                                                v13_6.u = com.mycompany.app.soulbrowser.R$drawable.outline_public_black_24;
+                                                v2_1.add(v13_6);
+                                            } else {
+                                            }
+                                        } while((!p42.t()) && (v3_5.moveToNext()));
+                                    }
+                                } catch (long v0_38) {
+                                    v0_38.printStackTrace();
+                                }
+                            } catch (long v0_38) {
+                                v3_5 = 0;
+                            }
+                        }
+                        return v10_4;
+                    } else {
+                        java.util.ArrayList v10_5 = v11_4.getColumnIndex("_id");
+                        v17_1 = "0";
+                        try {
+                            String v12_6 = v11_4.getColumnIndex("_status");
+                            v18_0 = "_id";
+                            try {
+                                int v9_0 = v11_4.getColumnIndex("_type");
+                                v19_0 = v14_1;
+                                try {
+                                    long v14_0 = v11_4.getColumnIndex("_url");
+                                    String v15_0 = v11_4.getColumnIndex("_rsv1");
+                                    v21_0 = "_url";
+                                    try {
+                                        int v8_0 = v11_4.getColumnIndex("_dir");
+                                        v26 = "_dir";
+                                        try {
+                                            int v7_0 = v11_4.getColumnIndex("_dname");
+                                            v27 = "_dname";
+                                            try {
+                                                com.mycompany.app.main.MainItem$ChildItem v6_0 = v11_4.getColumnIndex("_path");
+                                                v28 = "_path";
+                                                try {
+                                                    java.util.ArrayList v5_0 = v11_4.getColumnIndex("_name");
+                                                    v29 = "_name";
+                                                    try {
+                                                        long v4_0 = v11_4.getColumnIndex("_size");
+                                                        v30 = "_size";
+                                                        try {
+                                                            int v3_0 = v11_4.getColumnIndex("_read");
+                                                            java.util.ArrayList v31 = v13_2;
+                                                            try {
+                                                                com.mycompany.app.main.MainItem$ChildItem v13_3 = v11_4.getColumnIndex("_time");
+                                                                v32 = "_time";
+                                                                try {
+                                                                    long v33 = v11_4.getColumnIndex("_fast");
+                                                                    v2_1 = v11_4.getColumnIndex("_rsv4");
+                                                                    int v34 = 1;
+                                                                    java.util.List v35 = 0;
+                                                                    try {
+                                                                        while(true) {
+                                                                            int v41;
+                                                                            java.util.ArrayList v38;
+                                                                            int v36_3;
+                                                                            long v40;
+                                                                            java.util.ArrayList v39;
+                                                                            long v0_8 = v11_4.getString(v6_0);
+                                                                            v31 = v2_1;
+                                                                            v2_1 = v5_0;
+                                                                            v6_0 = v36_3;
+                                                                            v5_0 = v38;
+                                                                            v33 = v39;
+                                                                            v4_0 = v40;
+                                                                            v3_0 = v41;
+                                                                        }
+                                                                    } catch (long v0_1) {
+                                                                        v0_1.printStackTrace();
+                                                                    }
+                                                                    if (!android.text.TextUtils.isEmpty(v0_8)) {
+                                                                        int v36_1 = v11_4.getString(v5_0);
+                                                                        if (android.text.TextUtils.isEmpty(v36_1)) {
+                                                                            v36_1 = com.mycompany.app.main.MainUtil.Z0(v1_0, v0_8);
+                                                                        }
+                                                                        Exception v37_1 = v36_1;
+                                                                        int v36_2 = v11_4.getInt(v9_0);
+                                                                        if (v36_2 == 0) {
+                                                                            v36_2 = com.mycompany.app.main.MainUtil.M0(v37_1);
+                                                                        }
+                                                                        v38 = v5_0;
+                                                                        java.util.ArrayList v5_1 = v36_2;
+                                                                        v36_3 = v6_0;
+                                                                        try {
+                                                                            v6_0 = new com.mycompany.app.main.MainItem$ChildItem();
+                                                                            v6_0.a = v5_1;
+                                                                            v5_0 = v2_1;
+                                                                            try {
+                                                                                java.util.ArrayList v2_3;
+                                                                                v6_0.w = v11_4.getLong(v10_5);
+                                                                                v6_0.d = v11_4.getInt(v12_6);
+                                                                                v6_0.o = v11_4.getString(v14_0);
+                                                                                v6_0.p = v11_4.getString(v15_0);
+                                                                                v6_0.e = v11_4.getString(v8_0);
+                                                                                v6_0.f = v11_4.getString(v7_0);
+                                                                                v6_0.g = v0_8;
+                                                                                v6_0.h = v37_1;
+                                                                                v6_0.y = v11_4.getLong(v13_3);
+                                                                                v6_0.z = v11_4.getLong(v4_0);
+                                                                                v6_0.A = v11_4.getLong(v3_0);
+                                                                            } catch (long v0_9) {
+                                                                                v1_0 = p43;
+                                                                                v41 = v3_0;
+                                                                                v40 = v4_0;
+                                                                                v2_1 = v31;
+                                                                                v39 = v33;
+                                                                                v0_9.printStackTrace();
+                                                                            }
+                                                                            if (v6_0.a != 5) {
+                                                                                v2_3 = v33;
+                                                                            } else {
+                                                                                v2_3 = v33;
+                                                                                v6_0.S = v11_4.getInt(v2_3);
+                                                                            }
+                                                                            long v0_16 = v6_0.d;
+                                                                            if (v0_16 != 1) {
+                                                                                v39 = v2_3;
+                                                                                v41 = v3_0;
+                                                                                v40 = v4_0;
+                                                                                if ((v0_16 != 3) && (v0_16 != 4)) {
+                                                                                    if (v0_16 != 5) {
+                                                                                        if (v0_16 != 2) {
+                                                                                            v1_0 = p43;
+                                                                                            com.mycompany.app.main.MainUtil.X0(v6_0);
+                                                                                            v2_1 = v31;
+                                                                                            try {
+                                                                                                v2_1.add(v6_0);
+                                                                                            } catch (long v0_9) {
+                                                                                            }
+                                                                                            if ((!p42.t()) && (v11_4.moveToNext())) {
+                                                                                            }
+                                                                                            return v10_4;
+                                                                                        } else {
+                                                                                            long v1_14;
+                                                                                            if (v11_4.getInt(v5_0) != 1) {
+                                                                                                v1_14 = 0;
+                                                                                            } else {
+                                                                                                v1_14 = 1;
+                                                                                            }
+                                                                                            v6_0.L = v1_14;
+                                                                                        }
+                                                                                    } else {
+                                                                                    }
+                                                                                }
+                                                                                v4_0 = v6_0.z cmp 0;
+                                                                                if (v4_0 != 0) {
+                                                                                } else {
+                                                                                    v1_0 = p43;
+                                                                                    v6_0.z = com.mycompany.app.main.MainUtil.d1(p43, v6_0.g);
+                                                                                }
+                                                                            } else {
+                                                                                v33 = v6_0.z cmp 0;
+                                                                                if (v33 == 0) {
+                                                                                    if (v34 != 0) {
+                                                                                        if (v35 == null) {
+                                                                                            try {
+                                                                                                v35 = com.mycompany.app.data.book.DataBookDown.k(p42.a).a;
+                                                                                            } catch (long v0_9) {
+                                                                                                v1_0 = p43;
+                                                                                                v39 = v2_3;
+                                                                                                v41 = v3_0;
+                                                                                                v40 = v4_0;
+                                                                                                v2_1 = v31;
+                                                                                                v34 = 0;
+                                                                                            }
+                                                                                        }
+                                                                                        v34 = 0;
+                                                                                    }
+                                                                                    if ((v35 != null) && (!v35.isEmpty())) {
+                                                                                        long v0_26 = v35.iterator();
+                                                                                        while(true) {
+                                                                                            v33 = v0_26.hasNext();
+                                                                                            if (v33 != 0) {
+                                                                                                v33 = v0_26.next();
+                                                                                                Exception v37_2 = v0_26;
+                                                                                                long v0_28 = ((com.mycompany.app.main.MainItem$ChildItem) v33);
+                                                                                                if (v0_28 == 0) {
+                                                                                                    v0_26 = v37_2;
+                                                                                                } else {
+                                                                                                    v39 = v2_3;
+                                                                                                    v41 = v3_0;
+                                                                                                    v40 = v4_0;
+                                                                                                    v3_0 = v6_0.w;
+                                                                                                    v33 = v0_28.w cmp v3_0;
+                                                                                                    if (v33 == 0) {
+                                                                                                        break;
+                                                                                                    }
+                                                                                                    v0_26 = v37_2;
+                                                                                                    v2_3 = v39;
+                                                                                                    v4_0 = v40;
+                                                                                                    v3_0 = v41;
+                                                                                                }
+                                                                                            }
+                                                                                        }
+                                                                                        v6_0.z = v0_28.z;
+                                                                                        v6_0.A = v0_28.A;
+                                                                                    }
+                                                                                }
+                                                                                v39 = v2_3;
+                                                                                v41 = v3_0;
+                                                                                v40 = v4_0;
+                                                                            }
+                                                                        } catch (long v0_9) {
+                                                                            v5_0 = v2_1;
+                                                                        }
+                                                                    } else {
+                                                                        v41 = v3_0;
+                                                                        v40 = v4_0;
+                                                                        v38 = v5_0;
+                                                                        v36_3 = v6_0;
+                                                                        v39 = v33;
+                                                                        v5_0 = v2_1;
+                                                                        v2_1 = v31;
+                                                                    }
+                                                                    return v10_4;
+                                                                } catch (long v0_1) {
+                                                                    v2_1 = v31;
+                                                                }
+                                                            } catch (long v0_1) {
+                                                                v32 = "_time";
+                                                            }
+                                                        } catch (long v0_1) {
+                                                            v32 = "_time";
+                                                            v2_1 = v13_2;
+                                                        }
+                                                    } catch (long v0_1) {
+                                                        v32 = "_time";
+                                                        v30 = "_size";
+                                                    }
+                                                } catch (long v0_1) {
+                                                    v32 = "_time";
+                                                    v30 = "_size";
+                                                    v29 = "_name";
+                                                }
+                                            } catch (long v0_1) {
+                                                v32 = "_time";
+                                                v30 = "_size";
+                                                v29 = "_name";
+                                                v28 = "_path";
+                                            }
+                                        } catch (long v0_1) {
+                                            v32 = "_time";
+                                            v30 = "_size";
+                                            v29 = "_name";
+                                            v28 = "_path";
+                                            v27 = "_dname";
+                                        }
+                                    } catch (long v0_1) {
+                                        v32 = "_time";
+                                        v30 = "_size";
+                                        v29 = "_name";
+                                        v28 = "_path";
+                                        v27 = "_dname";
+                                        v26 = "_dir";
+                                    }
+                                } catch (long v0_1) {
+                                    v32 = "_time";
+                                    v30 = "_size";
+                                    v29 = "_name";
+                                    v28 = "_path";
+                                    v27 = "_dname";
+                                    v26 = "_dir";
+                                    v21_0 = "_url";
+                                }
+                            } catch (long v0_1) {
+                                v32 = "_time";
+                                v30 = "_size";
+                                v29 = "_name";
+                                v28 = "_path";
+                                v27 = "_dname";
+                                v26 = "_dir";
+                                v21_0 = "_url";
+                            }
+                        } catch (long v0_1) {
+                            v32 = "_time";
+                            v30 = "_size";
+                            v29 = "_name";
+                            v28 = "_path";
+                            v27 = "_dname";
+                            v26 = "_dir";
+                            v21_0 = "_url";
+                            v18_0 = "_id";
+                        }
+                    }
+                } catch (long v0_1) {
+                    v32 = "_time";
+                    v30 = "_size";
+                    v29 = "_name";
+                    v28 = "_path";
+                    v27 = "_dname";
+                    v26 = "_dir";
+                    v21_0 = "_url";
+                    v18_0 = "_id";
+                    v17_1 = "0";
+                }
+                v2_1 = v13_2;
+                v19_0 = v14_1;
+            } catch (long v0_1) {
+                v32 = "_time";
+                v30 = "_size";
+                v29 = "_name";
+                v28 = "_path";
+                v27 = "_dname";
+                v26 = "_dir";
+                v21_0 = "_url";
+                v18_0 = "_id";
+                v17_1 = "0";
+                v2_1 = v13_2;
+                v19_0 = v14_1;
+                v11_4 = 0;
+            }
+        }
+        return v10_4;
+    }
+
+    public static String q(com.mycompany.app.list.book.ListBookDown p2, String p3, int p4, int p5)
+    {
+        android.content.Context v2_1 = p2.a;
+        if ((p5 != 1) && ((p5 != 2) && (p5 != 4))) {
+            if (com.mycompany.app.pref.PrefList.Q0 == 3) {
+                String v3_2 = com.mycompany.app.main.MainConst.e0.length;
+                int v5_1 = (v3_2 - 1);
+                int v0_1 = 0;
+                while (v0_1 < v3_2) {
+                    if (p4 != com.mycompany.app.main.MainConst.e0[v0_1]) {
+                        v0_1++;
+                    } else {
+                        v5_1 = v0_1;
+                        break;
+                    }
+                }
+                String v3_3 = com.mycompany.app.main.MainConst.f0;
+                p3 = v2_1.getString(v3_3[(v5_1 % v3_3.length)]);
+            }
+        } else {
+            if (v2_1 != null) {
+                p3 = v2_1.getString(com.mycompany.app.soulbrowser.R$string.download);
+            } else {
+                p3 = "Download";
+            }
+        }
+        return p3;
+    }
+
+    public static void r(com.mycompany.app.list.book.ListBookDown p1, java.util.List p2, String p3, int p4, int p5, int p6)
+    {
+        if (p2 != null) {
+            com.mycompany.app.main.MainItem$GroupItem v1_1 = new com.mycompany.app.main.MainItem$GroupItem();
+            v1_1.d = p2.size();
+            int v0_0 = 0;
+            v1_1.a = 0;
+            v1_1.b = p3;
+            v1_1.c = p4;
+            v1_1.e = (p6 - p4);
+            v1_1.f = p5;
+            if (p5 == p4) {
+                v0_0 = 1;
+            }
+            v1_1.g = v0_0;
+            p2.add(v1_1);
+        }
+        return;
+    }
+
+    public static void s(com.mycompany.app.main.MainItem$ChildItem p5)
+    {
+        String v0_0 = com.mycompany.app.pref.PrefList.Q0;
+        if (v0_0 != null) {
+            int v1_3 = p5.d;
+            if ((v1_3 != 1) && ((v1_3 != 2) && (v1_3 != 4))) {
+                if (v0_0 != 1) {
+                    if (v0_0 == 3) {
+                        if (p5.a != 2) {
+                            String v0_3 = new StringBuilder("");
+                            v0_3.append(p5.a);
+                            p5.j = v0_3.toString();
+                        } else {
+                            p5.j = "7";
+                        }
+                        p5.k = p5.j;
+                    }
+                } else {
+                    p5.j = p5.e;
+                    String v0_8 = p5.f;
+                    p5.k = v0_8;
+                    if (!android.text.TextUtils.isEmpty(v0_8)) {
+                        p5.k = p5.k.toLowerCase(java.util.Locale.US);
+                    }
+                }
+            } else {
+                p5.j = "43";
+                p5.k = "43";
+            }
+        }
+        if ((com.mycompany.app.pref.PrefList.R0 == 0) && (!android.text.TextUtils.isEmpty(p5.h))) {
+            p5.l = p5.h.toLowerCase(java.util.Locale.US);
+        }
+        return;
+    }
+
+    public final void a()
+    {
+        int v0_0 = this.d;
+        if (v0_0 != 0) {
+            v0_0.c = 1;
+        }
+        this.d = 0;
+        return;
+    }
+
+    public final boolean d()
+    {
+        return 1;
+    }
+
+    public final void i(boolean p3, boolean p4, boolean p5)
+    {
+        this.a();
+        com.mycompany.app.list.book.ListBookDown$ListTask v3_1 = new com.mycompany.app.list.book.ListBookDown$ListTask(this, 1, -1);
+        this.d = v3_1;
+        v3_1.b(this.a);
+        return;
+    }
+
+    public final void j(String p4)
+    {
+        this.a();
+        this.e = 1;
+        this.f = p4;
+        com.mycompany.app.list.book.ListBookDown$ListTask v4_2 = new com.mycompany.app.list.book.ListBookDown$ListTask(this, 1, -1);
+        this.d = v4_2;
+        v4_2.b(this.a);
+        return;
+    }
+
+    public final void k(long p2, boolean p4)
+    {
+        this.a();
+        com.mycompany.app.list.book.ListBookDown$ListTask v0_1 = new com.mycompany.app.list.book.ListBookDown$ListTask(this, p4, p2);
+        this.d = v0_1;
+        v0_1.b(this.a);
+        return;
+    }
+
+    public final void l(String p3, boolean p4, boolean p5)
+    {
+        this.a();
+        com.mycompany.app.list.book.ListBookDown$ListTask v3_1 = new com.mycompany.app.list.book.ListBookDown$ListTask(this, p4, -1);
+        this.d = v3_1;
+        v3_1.b(this.a);
+        return;
+    }
+
+    public final void n()
+    {
+        this.e = 0;
+        this.f = 0;
+        return;
+    }
+
+    public final boolean t()
+    {
+        int v0_2;
+        int v0_0 = this.d;
+        if ((v0_0 == 0) || (!v0_0.c)) {
+            v0_2 = 0;
+        } else {
+            v0_2 = 1;
+        }
+        return v0_2;
+    }
+}

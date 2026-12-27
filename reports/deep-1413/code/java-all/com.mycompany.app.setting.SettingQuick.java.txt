@@ -1,0 +1,152 @@
+package com.mycompany.app.setting;
+public class SettingQuick extends com.mycompany.app.setting.SettingActivity {
+    public static final synthetic int L1;
+    public com.mycompany.app.dialog.DialogCastGuide D1;
+    public com.mycompany.app.dialog.DialogSetColumn E1;
+    public boolean F1;
+    public boolean G1;
+    public boolean H1;
+    public boolean I1;
+    public int J1;
+    public int K1;
+
+    public SettingQuick()
+    {
+        return;
+    }
+
+    public static boolean D0(android.content.Context p4)
+    {
+        String v0_0 = 0;
+        if (p4 != null) {
+            String v3 = 1;
+            if (!com.mycompany.app.pref.PrefZtri.Y) {
+                com.mycompany.app.pref.PrefZtri.Y = 1;
+                com.mycompany.app.pref.PrefSet.j(p4, 17, "mQuickUse");
+                v0_0 = 1;
+            }
+            if (!com.mycompany.app.pref.PrefZtri.Z) {
+                com.mycompany.app.pref.PrefZtri.Z = 1;
+                com.mycompany.app.pref.PrefSet.j(p4, 17, "mQuickSch");
+                v0_0 = 1;
+            }
+            if (!com.mycompany.app.pref.PrefPdf.B) {
+                com.mycompany.app.pref.PrefPdf.B = 1;
+                com.mycompany.app.pref.PrefSet.j(p4, 7, "mQuickSmall");
+                v0_0 = 1;
+            }
+            if (com.mycompany.app.pref.PrefZtri.a0) {
+                v3 = v0_0;
+            } else {
+                com.mycompany.app.pref.PrefZtri.a0 = 1;
+                com.mycompany.app.pref.PrefSet.j(p4, 17, "mQuickPlus");
+            }
+            if ((com.mycompany.app.pref.PrefZtri.b0 != 5) || (com.mycompany.app.pref.PrefZtri.c0 != 5)) {
+                com.mycompany.app.pref.PrefZtri.b0 = 5;
+                com.mycompany.app.pref.PrefZtri.c0 = 5;
+                com.mycompany.app.pref.PrefZtri v4_1 = com.mycompany.app.pref.PrefZtri.q(p4);
+                v4_1.p("mQuickPort");
+                v4_1.p("mQuickLand");
+                v4_1.b();
+            }
+            return v3;
+        } else {
+            return 0;
+        }
+    }
+
+    public final void finish()
+    {
+        int v0_2;
+        String v3_0 = 0;
+        if ((this.H1 == com.mycompany.app.pref.PrefPdf.B) && ((this.I1 == com.mycompany.app.pref.PrefZtri.a0) && ((this.J1 == com.mycompany.app.pref.PrefZtri.b0) && (this.K1 == com.mycompany.app.pref.PrefZtri.c0)))) {
+            v0_2 = 0;
+        } else {
+            v0_2 = 1;
+        }
+        int v1_3;
+        if (this.F1 == com.mycompany.app.pref.PrefZtri.Y) {
+            v1_3 = 0;
+        } else {
+            v1_3 = 1;
+        }
+        if (this.G1 != com.mycompany.app.pref.PrefZtri.Z) {
+            v3_0 = 1;
+        }
+        if ((v0_2 != 0) || (v1_3 != 0)) {
+            android.content.Intent v4_3 = new android.content.Intent();
+            if (v3_0 != null) {
+                v4_3.putExtra("search", 1);
+            }
+            if (v0_2 != 0) {
+                v4_3.putExtra("change", 1);
+            }
+            if (v1_3 != 0) {
+                v4_3.putExtra("reload", 1);
+            }
+            this.setResult(-1, v4_3);
+        }
+        super.finish();
+        return;
+    }
+
+    public final void onCreate(android.os.Bundle p5)
+    {
+        super.onCreate(p5);
+        this.F1 = com.mycompany.app.pref.PrefZtri.Y;
+        this.G1 = com.mycompany.app.pref.PrefZtri.Z;
+        this.H1 = com.mycompany.app.pref.PrefPdf.B;
+        this.I1 = com.mycompany.app.pref.PrefZtri.a0;
+        this.J1 = com.mycompany.app.pref.PrefZtri.b0;
+        this.K1 = com.mycompany.app.pref.PrefZtri.c0;
+        this.A0(com.mycompany.app.soulbrowser.R$layout.setting_list, com.mycompany.app.soulbrowser.R$string.quick_access);
+        this.u1 = com.mycompany.app.main.MainApp.x1;
+        this.z0(0, new com.mycompany.app.setting.SettingQuick$1(this));
+        this.y0(0, new com.mycompany.app.setting.SettingQuick$2(this));
+        com.mycompany.app.setting.SettingListAdapter v5_11 = new com.mycompany.app.setting.SettingListAdapter(((java.util.ArrayList) this.s0()), 0, this.s1, new com.mycompany.app.setting.SettingQuick$3(this));
+        this.t1 = v5_11;
+        this.r1.setAdapter(v5_11);
+        return;
+    }
+
+    public final void onPause()
+    {
+        super.onPause();
+        if (this.isFinishing()) {
+            com.mycompany.app.dialog.DialogSetColumn v0_1 = this.D1;
+            if (v0_1 != null) {
+                v0_1.dismiss();
+                this.D1 = 0;
+            }
+            com.mycompany.app.dialog.DialogSetColumn v0_2 = this.E1;
+            if (v0_2 != null) {
+                v0_2.dismiss();
+                this.E1 = 0;
+            }
+        }
+        return;
+    }
+
+    public final java.util.List s0()
+    {
+        java.util.ArrayList v0_1 = new java.util.ArrayList();
+        v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(0, 1));
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_8 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v1_8(1, com.mycompany.app.soulbrowser.R$string.quick_home, 0, 1, com.mycompany.app.pref.PrefZtri.Y, 1);
+        v0_1.add(v1_8);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_0 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v1_0(2, com.mycompany.app.soulbrowser.R$string.quick_search, 0, 2, com.mycompany.app.pref.PrefZtri.Z, 1);
+        v0_1.add(v1_0);
+        v0_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(3, 0));
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_4 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v1_4(4, com.mycompany.app.soulbrowser.R$string.big_icon, 0, 1, (com.mycompany.app.pref.PrefPdf.B ^ 1), 1);
+        v0_1.add(v1_4);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_5 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v1_5(5, com.mycompany.app.soulbrowser.R$string.add_icon, 0, 0, com.mycompany.app.pref.PrefZtri.a0, 1);
+        v0_1.add(v1_5);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_7 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v1_7(6, com.mycompany.app.soulbrowser.R$string.column_count, 0, 0, 2);
+        com.mycompany.app.dialog.a.w(v0_1, v1_7, 7, 0);
+        return v0_1;
+    }
+}

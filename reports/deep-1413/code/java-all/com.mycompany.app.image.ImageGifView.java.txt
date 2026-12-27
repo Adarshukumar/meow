@@ -1,0 +1,84 @@
+package com.mycompany.app.image;
+public class ImageGifView extends com.mycompany.app.view.MyFadeFrame {
+    public String A;
+    public String B;
+    public final com.bumptech.glide.request.RequestListener C;
+    public com.mycompany.app.main.MainActivity u;
+    public com.mycompany.app.image.ImageGifView$GifListener v;
+    public com.mycompany.app.view.MyImageView w;
+    public com.mycompany.app.view.MyButtonImage x;
+    public com.mycompany.app.zoom.ZoomImageAttacher y;
+    public com.bumptech.glide.RequestManager z;
+
+    public ImageGifView(android.content.Context p1, android.util.AttributeSet p2)
+    {
+        super(p1, p2);
+        super.C = new com.mycompany.app.image.ImageGifView$6(super);
+        return;
+    }
+
+    public final void d()
+    {
+        super.d();
+        if (this.z != null) {
+            this.z = 0;
+        }
+        com.mycompany.app.zoom.ZoomImageAttacher v0_2 = this.w;
+        if (v0_2 != null) {
+            v0_2.e();
+            this.w = 0;
+        }
+        com.mycompany.app.zoom.ZoomImageAttacher v0_3 = this.x;
+        if (v0_3 != null) {
+            v0_3.h();
+            this.x = 0;
+        }
+        com.mycompany.app.zoom.ZoomImageAttacher v0_1 = this.y;
+        if (v0_1 != null) {
+            v0_1.r();
+            this.y = 0;
+        }
+        this.u = 0;
+        this.v = 0;
+        return;
+    }
+
+    public final void g(com.mycompany.app.image.ImageViewActivity p1, String p2, String p3, android.graphics.Bitmap p4, boolean p5, com.mycompany.app.image.ImageGifView$GifListener p6)
+    {
+        if (p1 != null) {
+            this.u = p1;
+            this.v = p6;
+            this.setBackgroundColor(com.mycompany.app.pref.PrefImage.z);
+            this.w = ((com.mycompany.app.view.MyImageView) this.findViewById(com.mycompany.app.soulbrowser.R$id.image_view));
+            this.x = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_close));
+            this.w.setListener(new com.mycompany.app.image.ImageGifView$1(this));
+            this.w.setDrawFailListener(new com.mycompany.app.image.ImageGifView$2(this));
+            this.x.setOnClickListener(new com.mycompany.app.image.ImageGifView$3(this));
+            this.setListener(new com.mycompany.app.image.ImageGifView$4(this));
+            if (this.w != null) {
+                this.e(p5);
+                if (!android.text.TextUtils.isEmpty(p2)) {
+                    if (com.mycompany.app.main.MainUtil.I5(p4)) {
+                        this.w.setImageBitmap(p4);
+                    }
+                    this.A = p2;
+                    this.B = p3;
+                    com.mycompany.app.main.MainActivity v1_14 = this.u;
+                    if (v1_14 != null) {
+                        v1_14.b0(new com.mycompany.app.image.ImageGifView$5(this));
+                        return;
+                    } else {
+                        return;
+                    }
+                } else {
+                    this.w.g(1, 0);
+                    return;
+                }
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+}

@@ -1,0 +1,103 @@
+package com.mycompany.app.dialog;
+public class DialogPayQuiz extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int c0;
+    public android.content.Context S;
+    public com.mycompany.app.dialog.DialogPayQuiz$DialogPayListener T;
+    public com.android.billingclient.api.ProductDetails U;
+    public android.widget.TextView V;
+    public com.mycompany.app.view.MyLineText W;
+    public android.widget.TextView X;
+    public com.mycompany.app.view.MyEditText Y;
+    public com.mycompany.app.view.MyLineText Z;
+    public int a0;
+    public boolean b0;
+
+    public DialogPayQuiz(android.app.Activity p1, com.android.billingclient.api.ProductDetails p2, com.mycompany.app.dialog.DialogPayQuiz$DialogPayListener p3)
+    {
+        super(p1);
+        super.S = super.getContext();
+        super.T = p3;
+        super.U = p2;
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_pay_quiz, new com.mycompany.app.dialog.DialogPayQuiz$1(super));
+        return;
+    }
+
+    public static void t(com.mycompany.app.dialog.DialogPayQuiz p5)
+    {
+        android.content.Context v2_2 = p5.Y;
+        if (v2_2 != null) {
+            android.content.Context v2_4 = com.mycompany.app.main.MainUtil.N0(v2_2, 1);
+            if (!android.text.TextUtils.isEmpty(v2_4)) {
+                if (com.mycompany.app.main.MainUtil.d6(v2_4) == p5.a0) {
+                    com.mycompany.app.dialog.DialogPayQuiz$DialogPayListener v0_1 = p5.T;
+                    if (v0_1 != null) {
+                        v0_1.a(p5.U);
+                    }
+                } else {
+                    String v3_2 = p5.S.getString(com.mycompany.app.soulbrowser.R$string.correct_answer);
+                    int v1_1 = new Object[1];
+                    v1_1[0] = Integer.valueOf(p5.a0);
+                    com.mycompany.app.main.MainUtil.w7(0, p5.S, String.format(java.util.Locale.US, v3_2, v1_1));
+                    p5.Y.setText(0);
+                    p5.u();
+                }
+            } else {
+                com.mycompany.app.main.MainUtil.x7(p5.S, com.mycompany.app.soulbrowser.R$string.empty);
+            }
+        }
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.S != null) {
+            com.mycompany.app.view.MyLineText v0_3 = this.W;
+            if (v0_3 != null) {
+                v0_3.q();
+                this.W = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_4 = this.Y;
+            if (v0_4 != null) {
+                v0_4.c();
+                this.Y = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_1 = this.Z;
+            if (v0_1 != null) {
+                v0_1.q();
+                this.Z = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.U = 0;
+            this.V = 0;
+            this.X = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void u()
+    {
+        if (this.X != null) {
+            String v2_2 = com.mycompany.app.main.MainUtil.i6(2, 9);
+            int v3 = com.mycompany.app.main.MainUtil.i6(2, 9);
+            if (v2_2 == v3) {
+                v3 = com.mycompany.app.main.MainUtil.i6(2, 9);
+            }
+            this.a0 = (v2_2 * v3);
+            android.widget.TextView v0_2 = this.X;
+            String v1_1 = new StringBuilder();
+            v1_1.append(v2_2);
+            v1_1.append(" X ");
+            v1_1.append(v3);
+            v1_1.append(" = ");
+            v0_2.setText(v1_1.toString());
+            return;
+        } else {
+            return;
+        }
+    }
+}

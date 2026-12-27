@@ -1,0 +1,817 @@
+package com.mycompany.app.down;
+public class DownParseM3u8 {
+    public android.content.Context a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public java.util.List e;
+    public java.util.ArrayList f;
+    public boolean g;
+    public int h;
+    public java.util.concurrent.ExecutorService i;
+
+    public DownParseM3u8(android.content.Context p1)
+    {
+        this.a = p1;
+        this.i = com.mycompany.app.main.MainApp.j(p1);
+        return;
+    }
+
+    public static void a(com.mycompany.app.down.DownParseM3u8 p19, String p20, String p21, String p22, com.mycompany.app.down.DownParseM3u8$DownParseListener p23)
+    {
+        int v3_1 = 0;
+        p19.d = 0;
+        boolean v4_0 = 0;
+        p19.e = 0;
+        p19.f = 0;
+        p19.g = 0;
+        if (p19.h <= 50) {
+            try {
+                com.mycompany.app.main.MainDownSvc$EncItem v0_2 = p19.j(p20, p21);
+            } catch (com.mycompany.app.main.MainDownSvc$EncItem v0_10) {
+                v0_10.printStackTrace();
+                v0_2 = 0;
+            } catch (com.mycompany.app.main.MainDownSvc$EncItem v0_3) {
+                v0_3.printStackTrace();
+            }
+            if ((v0_2 != null) && (!v0_2.isEmpty())) {
+                java.util.ArrayList v8_13 = "#";
+                if (!p19.d) {
+                    boolean v6_24;
+                    String v17_1 = "#";
+                    if (!v0_2.isEmpty()) {
+                        com.mycompany.app.main.MainDownSvc$EncItem v0_19 = v0_2.iterator();
+                        int v3_5 = 0;
+                        while (v0_19.hasNext()) {
+                            java.util.ArrayList v5_9;
+                            boolean v4_4 = ((String) v0_19.next());
+                            if (!android.text.TextUtils.isEmpty(v4_4)) {
+                                v5_9 = v17_1;
+                                if (!v4_4.startsWith(v5_9)) {
+                                    if (!android.text.TextUtils.isEmpty(v3_5)) {
+                                        if (v3_5.startsWith("#EXT-X-STREAM-INF")) {
+                                            if ((!android.text.TextUtils.isEmpty(com.mycompany.app.down.DownParseList.c(v3_5, "RESOLUTION="))) || ((!android.text.TextUtils.isEmpty(com.mycompany.app.down.DownParseList.c(v3_5, "QUALITY="))) || (!android.text.TextUtils.isEmpty(com.mycompany.app.down.DownParseList.c(v3_5, "BANDWIDTH="))))) {
+                                                if (v4_4.startsWith("/")) {
+                                                    v4_4 = v4_4.substring(1);
+                                                    if (android.text.TextUtils.isEmpty(v4_4)) {
+                                                        v17_1 = v5_9;
+                                                    }
+                                                }
+                                                v6_24 = v4_4;
+                                                if (!android.text.TextUtils.isEmpty(v6_24)) {
+                                                    p19.m(0, p20, p21, p22, v6_24, new com.mycompany.app.down.DownParseM3u8$3(p23));
+                                                } else {
+                                                    p23.a(0);
+                                                }
+                                                return;
+                                            } else {
+                                            }
+                                        } else {
+                                        }
+                                    }
+                                } else {
+                                    v3_5 = v4_4;
+                                }
+                            } else {
+                                v5_9 = v17_1;
+                            }
+                        }
+                        v6_24 = 0;
+                    }
+                } else {
+                    if (!v0_2.isEmpty()) {
+                        try {
+                            com.mycompany.app.main.MainDownSvc$EncItem v0_0 = v0_2.iterator();
+                            java.util.ArrayList v5_1 = 0;
+                            java.util.ArrayList v9_0 = 0;
+                            java.util.ArrayList v10 = 0;
+                            String v11 = 0;
+                            String v12 = 0;
+                            boolean v15 = 0;
+                            int v13 = 0;
+                            int v14 = 0;
+                        } catch (com.mycompany.app.main.MainDownSvc$EncItem v0_1) {
+                            v10 = 0;
+                            v0_1.printStackTrace();
+                            v4_0 = v10;
+                        }
+                        while (v0_0.hasNext()) {
+                            String v17_0;
+                            boolean v16_4;
+                            boolean v6_1 = ((String) v0_0.next());
+                            if (!android.text.TextUtils.isEmpty(v6_1)) {
+                                try {
+                                    java.util.ArrayList v8_1;
+                                    if (!v6_1.startsWith(v8_13)) {
+                                        v16_4 = v0_0;
+                                        v17_0 = v8_13;
+                                        if (v6_1.startsWith("/")) {
+                                            v6_1 = v6_1.substring(1);
+                                            if (android.text.TextUtils.isEmpty(v6_1)) {
+                                                v0_0 = v16_4;
+                                                v8_13 = v17_0;
+                                            }
+                                        }
+                                        if (v10 != null) {
+                                            if (!v10.contains(v6_1)) {
+                                                v10.add(v6_1);
+                                            }
+                                        } else {
+                                            v8_1 = new java.util.ArrayList();
+                                            v8_1.add(v6_1);
+                                            v10 = v8_1;
+                                        }
+                                        if (!android.text.TextUtils.isEmpty(v11)) {
+                                            if (v5_1 == null) {
+                                                v5_1 = new java.util.ArrayList();
+                                            }
+                                            com.mycompany.app.main.MainDownSvc$EncItem v0_11 = new com.mycompany.app.main.MainDownSvc$EncItem();
+                                            if (!com.mycompany.app.main.MainUtil.V4(v12, v11)) {
+                                                v0_11.a = -1;
+                                                v0_11.b = v11;
+                                                v13 = v5_1.size();
+                                                if (v14 != 0) {
+                                                    v12 = v11;
+                                                } else {
+                                                    p19.g = v11.startsWith("http");
+                                                    v12 = v11;
+                                                    v14 = 1;
+                                                }
+                                            } else {
+                                                v0_11.a = v13;
+                                            }
+                                            v5_1.add(v0_11);
+                                            if (v9_0 == null) {
+                                                v9_0 = new java.util.ArrayList();
+                                            }
+                                            com.mycompany.app.main.MainDownSvc$EncItem v0_13 = new com.mycompany.app.main.MainDownSvc$EncItem();
+                                            if (!com.mycompany.app.main.MainUtil.V4(v4_0, v15)) {
+                                                v0_13.a = -1;
+                                                v0_13.b = v15;
+                                                v3_1 = v9_0.size();
+                                                v4_0 = v15;
+                                            } else {
+                                                v0_13.a = v3_1;
+                                            }
+                                            v9_0.add(v0_13);
+                                        }
+                                    } else {
+                                        java.util.ArrayList v8_3;
+                                        v16_4 = v0_0;
+                                        com.mycompany.app.main.MainDownSvc$EncItem v0_15 = v6_1.startsWith("#EXT-X-KEY");
+                                        if (v0_15 == null) {
+                                            v17_0 = v8_13;
+                                            v8_3 = 0;
+                                        } else {
+                                            v17_0 = v8_13;
+                                            v8_3 = com.mycompany.app.down.DownParseList.c(v6_1, "IV=");
+                                        }
+                                        boolean v18;
+                                        if (v0_15 != null) {
+                                            v18 = v8_3;
+                                        } else {
+                                            v18 = v8_3;
+                                            if (!v6_1.startsWith("#EXT-X-MAP")) {
+                                            } else {
+                                            }
+                                        }
+                                        boolean v6_6 = com.mycompany.app.down.DownParseList.c(v6_1, "URI=");
+                                        if (!android.text.TextUtils.isEmpty(v6_6)) {
+                                            if (v6_6.startsWith("/")) {
+                                                v6_6 = v6_6.substring(1);
+                                                if (android.text.TextUtils.isEmpty(v6_6)) {
+                                                }
+                                            }
+                                            if (v0_15 == null) {
+                                                if (v10 != null) {
+                                                    if (!v10.contains(v6_6)) {
+                                                        v10.add(v6_6);
+                                                    }
+                                                } else {
+                                                    v8_1 = new java.util.ArrayList();
+                                                    v8_1.add(v6_6);
+                                                    v10 = v8_1;
+                                                }
+                                            } else {
+                                                v11 = v6_6;
+                                                v0_0 = v16_4;
+                                                v8_13 = v17_0;
+                                                v15 = v18;
+                                            }
+                                        } else {
+                                        }
+                                    }
+                                } catch (com.mycompany.app.main.MainDownSvc$EncItem v0_1) {
+                                    v10 = v8_1;
+                                }
+                            } else {
+                                v16_4 = v0_0;
+                                v17_0 = v8_13;
+                            }
+                        }
+                        p19.e = v5_1;
+                        p19.f = v9_0;
+                    }
+                    if ((v4_0) && (!v4_0.isEmpty())) {
+                        p19.m(v4_0, p20, p21, p22, ((String) v4_0.get(0)), new com.mycompany.app.down.DownParseM3u8$2(p23));
+                    } else {
+                        p23.a(0);
+                    }
+                }
+            } else {
+                p23.a(0);
+            }
+        } else {
+            p23.a(0);
+        }
+        return;
+    }
+
+    public static java.util.List b(java.util.List p6, boolean p7, String p8, String p9)
+    {
+        int v0_1 = (android.text.TextUtils.isEmpty(p8) ^ 1);
+        java.util.Iterator v1 = p6.iterator();
+        while (v1.hasNext()) {
+            com.mycompany.app.main.MainDownSvc$EncItem v2_1 = ((com.mycompany.app.main.MainDownSvc$EncItem) v1.next());
+            if (v2_1 != null) {
+                String v3_0 = v2_1.b;
+                if (!android.text.TextUtils.isEmpty(v3_0)) {
+                    StringBuilder v4_2 = new StringBuilder();
+                    if ((v0_1 != 0) && (!v3_0.startsWith(p8))) {
+                        p8 = com.mycompany.app.down.DownParseM3u8.o(v3_0, p8);
+                        v4_2.append(p8);
+                    }
+                    v4_2.append(v3_0);
+                    if ((p7) && (!v3_0.endsWith(p9))) {
+                        v4_2.append(p9);
+                    }
+                    v2_1.b = v4_2.toString();
+                }
+            }
+        }
+        return p6;
+    }
+
+    public static String d(int p2, int p3, String p4)
+    {
+        if (p4 != null) {
+            if (p3 >= 0) {
+                int v3_1 = (p3 + 1);
+                if (v3_1 < p2) {
+                    int v3_2 = p4.indexOf("/", v3_1);
+                    if ((v3_2 > 0) && (v3_2 <= p2)) {
+                        if (v3_2 != p2) {
+                            return p4.substring(0, v3_2);
+                        } else {
+                            return p4;
+                        }
+                    }
+                }
+            }
+            return 0;
+        } else {
+            return 0;
+        }
+    }
+
+    public static java.util.ArrayList e(java.util.ArrayList p4, boolean p5, String p6, String p7)
+    {
+        if (p4 != null) {
+            int v0_1 = (android.text.TextUtils.isEmpty(p6) ^ 1);
+            java.util.ArrayList v1_1 = new java.util.ArrayList();
+            java.util.Iterator v4_2 = p4.iterator();
+            while (v4_2.hasNext()) {
+                String v2_1 = ((String) v4_2.next());
+                if (v2_1 != null) {
+                    StringBuilder v3_1 = new StringBuilder();
+                    if (v0_1 != 0) {
+                        p6 = com.mycompany.app.down.DownParseM3u8.o(v2_1, p6);
+                        v3_1.append(p6);
+                    }
+                    v3_1.append(v2_1);
+                    if (p5) {
+                        v3_1.append(p7);
+                    }
+                    v1_1.add(v3_1.toString());
+                }
+            }
+            return v1_1;
+        } else {
+            return 0;
+        }
+    }
+
+    public static String f(String p2, String p3, String p4, boolean p5)
+    {
+        int v0_1 = (android.text.TextUtils.isEmpty(p3) ^ 1);
+        StringBuilder v1_1 = new StringBuilder();
+        if (v0_1 != 0) {
+            v1_1.append(com.mycompany.app.down.DownParseM3u8.o(p2, p3));
+        }
+        v1_1.append(p2);
+        if (p5) {
+            v1_1.append(p4);
+        }
+        return v1_1.toString();
+    }
+
+    public static String g(String p4)
+    {
+        if (p4 != null) {
+            int v1 = p4.length();
+            if (v1 != 0) {
+                int v2_0;
+                int v2_2 = p4.indexOf("?");
+                if ((v2_2 <= 0) || (v2_2 >= v1)) {
+                    v2_0 = p4.lastIndexOf("/");
+                } else {
+                    v2_0 = p4.lastIndexOf("/", v2_2);
+                }
+                if ((v2_0 > 0) && (v2_0 <= v1)) {
+                    if (v2_0 != v1) {
+                        return p4.substring(0, v2_0);
+                    } else {
+                        return p4;
+                    }
+                } else {
+                    return 0;
+                }
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public static String h(String p2, int p3, int p4, String p5)
+    {
+        if (!android.text.TextUtils.isEmpty(p5)) {
+            if (p4 > p5.length()) {
+                if (p2 != null) {
+                    if (p4 > 0) {
+                        int v4_2 = (p4 - 1);
+                        if (v4_2 <= p3) {
+                            int v4_1 = p2.lastIndexOf("/", v4_2);
+                            if ((v4_1 > 0) && (v4_1 <= p3)) {
+                                if (v4_1 > p5.length()) {
+                                    if (v4_1 != p3) {
+                                        return p2.substring(0, v4_1);
+                                    } else {
+                                        return p2;
+                                    }
+                                } else {
+                                    return p5;
+                                }
+                            }
+                        }
+                    }
+                    return 0;
+                } else {
+                    return 0;
+                }
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public static String i(String p3)
+    {
+        if (p3 != null) {
+            int v1 = p3.length();
+            if (v1 != 0) {
+                int v2_1 = p3.indexOf("://");
+                if (v2_1 > 0) {
+                    int v2_2 = (v2_1 + 3);
+                    if (v2_2 <= v1) {
+                        if (v2_2 != v1) {
+                            return p3.substring(0, v2_2);
+                        } else {
+                            return p3;
+                        }
+                    }
+                }
+                return 0;
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public static com.mycompany.app.main.MainDownSvc$M3u8Item l(String p4)
+    {
+        com.mycompany.app.main.MainDownSvc$M3u8Item v4_1 = com.mycompany.app.main.MainUtil.J0(p4);
+        String v1 = 0;
+        if (!android.text.TextUtils.isEmpty(v4_1)) {
+            com.mycompany.app.main.MainDownSvc$M3u8Item v4_5 = v4_1.split("<,>");
+            if ((v4_5 != null) && (v4_5.length == 3)) {
+                String v0_2 = v4_5[0];
+                if (v0_2 != null) {
+                    String v2_2 = v4_5[1];
+                    if (v2_2 != null) {
+                        com.mycompany.app.main.MainDownSvc$M3u8Item v4_2 = v4_5[2];
+                        if (!"isNull".equals(v4_2)) {
+                            v1 = v4_2;
+                        }
+                        com.mycompany.app.main.MainDownSvc$M3u8Item v4_4 = new com.mycompany.app.main.MainDownSvc$M3u8Item();
+                        v4_4.a = v0_2;
+                        v4_4.b = v2_2;
+                        v4_4.c = v1;
+                        return v4_4;
+                    } else {
+                        return 0;
+                    }
+                } else {
+                    return 0;
+                }
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public static String n(String p3)
+    {
+        if (!android.text.TextUtils.isEmpty(p3)) {
+            int v0_2 = p3.indexOf("?");
+            if ((v0_2 > 0) && (v0_2 < p3.length())) {
+                return p3.substring(v0_2);
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public static String o(String p2, String p3)
+    {
+        if (!android.text.TextUtils.isEmpty(p3)) {
+            if (!p3.endsWith("/")) {
+                if ((android.text.TextUtils.isEmpty(p2)) || (!p2.startsWith("/"))) {
+                    return p3.concat("/");
+                } else {
+                    return p3;
+                }
+            } else {
+                if ((!android.text.TextUtils.isEmpty(p2)) && (p2.startsWith("/"))) {
+                    return com.google.android.gms.internal.ads.a.l(p3, 1, 0);
+                } else {
+                    return p3;
+                }
+            }
+        } else {
+            return p3;
+        }
+    }
+
+    public final java.util.List c(String p13, String p14, String p15)
+    {
+        if (!this.g) {
+            int v0_1 = this.e;
+            if ((v0_1 != 0) && (!v0_1.isEmpty())) {
+                String v3_1 = ((com.mycompany.app.main.MainDownSvc$EncItem) v0_1.get(0));
+                if (v3_1 != null) {
+                    String v3_2 = v3_1.b;
+                    if (!android.text.TextUtils.isEmpty(v3_2)) {
+                        int v4_2;
+                        if (android.text.TextUtils.isEmpty(p15)) {
+                            v4_2 = 0;
+                        } else {
+                            if ((android.text.TextUtils.isEmpty(v3_2)) || (v3_2.indexOf("?") == -1)) {
+                                int v4_6 = 0;
+                            } else {
+                                v4_6 = 1;
+                            }
+                            v4_2 = (v4_6 ^ 1);
+                        }
+                        String v5_2 = com.mycompany.app.down.DownParseM3u8.i(p13);
+                        if (!android.text.TextUtils.isEmpty(v5_2)) {
+                            if (!v3_2.contains("/")) {
+                                String v6_5 = com.mycompany.app.down.DownParseM3u8.g(p13);
+                                if (!android.text.TextUtils.isEmpty(v6_5)) {
+                                    int v7_1 = v6_5.length();
+                                    boolean v8_1 = p13.length();
+                                    while (v7_1 > 0) {
+                                        if (!com.mycompany.app.main.MainUtil.J5(this.a, com.mycompany.app.down.DownParseM3u8.f(v3_2, v6_5, p15, v4_2), p14)) {
+                                            if ((v4_2 == 0) || (!com.mycompany.app.main.MainUtil.J5(this.a, com.mycompany.app.down.DownParseM3u8.f(v3_2, v6_5, 0, 0), p14))) {
+                                                int v7_2 = com.mycompany.app.down.DownParseM3u8.h(p13, v8_1, v7_1, v5_2);
+                                                if ((android.text.TextUtils.isEmpty(v7_2)) || (v7_2.equals(v6_5))) {
+                                                    break;
+                                                }
+                                                v7_1 = v7_2.length();
+                                                v6_5 = v7_2;
+                                            } else {
+                                                com.mycompany.app.down.DownParseM3u8.b(v0_1, 0, v6_5, 0);
+                                            }
+                                        } else {
+                                            com.mycompany.app.down.DownParseM3u8.b(v0_1, v4_2, v6_5, p15);
+                                        }
+                                    }
+                                    v0_1 = 0;
+                                }
+                            } else {
+                                String v6_0 = v5_2.length();
+                                int v7_3 = p13.length();
+                                while (v6_0 <= v7_3) {
+                                    if (!com.mycompany.app.main.MainUtil.J5(this.a, com.mycompany.app.down.DownParseM3u8.f(v3_2, v5_2, p15, v4_2), p14)) {
+                                        if ((v4_2 == 0) || (!com.mycompany.app.main.MainUtil.J5(this.a, com.mycompany.app.down.DownParseM3u8.f(v3_2, v5_2, 0, 0), p14))) {
+                                            String v6_8 = com.mycompany.app.down.DownParseM3u8.d(v7_3, v6_0, p13);
+                                            if ((android.text.TextUtils.isEmpty(v6_8)) || (v6_8.equals(v5_2))) {
+                                                break;
+                                            }
+                                            v6_0 = v6_8.length();
+                                            v5_2 = v6_8;
+                                        } else {
+                                            com.mycompany.app.down.DownParseM3u8.b(v0_1, 0, v5_2, 0);
+                                        }
+                                    } else {
+                                        com.mycompany.app.down.DownParseM3u8.b(v0_1, v4_2, v5_2, p15);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            if ((v0_1 != 0) && (!v0_1.isEmpty())) {
+                this.e = v0_1;
+            }
+            return this.e;
+        } else {
+            return this.e;
+        }
+    }
+
+    public final java.util.ArrayList j(String p8, String p9)
+    {
+        java.net.HttpURLConnection v8_1 = com.mycompany.app.main.MainUtil.E3(0, 0, this.a, p8, p9, 1);
+        java.util.ArrayList v9_1 = 0;
+        if (v8_1 != null) {
+            try {
+                v8_1.setDoInput(1);
+                v8_1.connect();
+                int v1_0 = v8_1.getInputStream();
+                try {
+                    int v2_1;
+                    int v3_2;
+                    this.b = 1;
+                } catch (Exception v0_1) {
+                    v2_1 = 0;
+                    v3_2 = v2_1;
+                    int v4_0 = v3_2;
+                    v0_1.printStackTrace();
+                    if (v4_0 != 0) {
+                        try {
+                            v4_0.close();
+                        } catch (Exception v0_3) {
+                            v0_3.printStackTrace();
+                        }
+                    }
+                    if (v3_2 != 0) {
+                        try {
+                            v3_2.close();
+                        } catch (Exception v0_4) {
+                            v0_4.printStackTrace();
+                        }
+                    }
+                    if (v2_1 != 0) {
+                        try {
+                            v2_1.close();
+                        } catch (Exception v0_5) {
+                            v0_5.printStackTrace();
+                        }
+                    }
+                    if (v1_0 != 0) {
+                        try {
+                            v1_0.close();
+                        } catch (Exception v0_6) {
+                            v0_6.printStackTrace();
+                        }
+                    }
+                    v8_1.disconnect();
+                    return v9_1;
+                }
+                if (!"gzip".equals(v8_1.getContentEncoding())) {
+                    v3_2 = new java.io.InputStreamReader(v1_0);
+                    v2_1 = 0;
+                } else {
+                    v2_1 = new java.util.zip.GZIPInputStream(v1_0);
+                    try {
+                        v3_2 = new java.io.InputStreamReader(v2_1);
+                    } catch (Exception v0_1) {
+                        v3_2 = 0;
+                    }
+                    v4_0 = new java.io.BufferedReader(v3_2);
+                    while(true) {
+                        String v5_1 = v4_0.readLine();
+                        if (v5_1 == null) {
+                        } else {
+                            String v5_2 = v5_1.trim();
+                            if (!android.text.TextUtils.isEmpty(v5_2)) {
+                                if (v5_2.startsWith("#EXT-X-ENDLIST")) {
+                                    break;
+                                }
+                                if (v5_2.startsWith("#EXTINF")) {
+                                    this.d = 1;
+                                }
+                                if (v9_1 == null) {
+                                    v9_1 = new java.util.ArrayList();
+                                }
+                                v9_1.add(v5_2);
+                            } else {
+                            }
+                        }
+                    }
+                }
+                try {
+                } catch (Exception v0_1) {
+                    v4_0 = 0;
+                }
+            } catch (Exception v0_1) {
+                v1_0 = 0;
+                v2_1 = 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final void k(String p8, String p9, String p10, com.mycompany.app.down.DownParseM3u8$DownParseListener p11)
+    {
+        this.b = 0;
+        this.c = 0;
+        if (this.h <= 50) {
+            com.mycompany.app.down.DownParseM3u8$1 v6 = new com.mycompany.app.down.DownParseM3u8$1;
+            v6(this, p8, p9, p10, p11);
+            Exception v8_1 = this.i;
+            if (v8_1 != null) {
+                try {
+                    v8_1.execute(v6);
+                } catch (Exception v8_2) {
+                    v8_2.printStackTrace();
+                }
+            }
+            return;
+        } else {
+            p11.a(0);
+            return;
+        }
+    }
+
+    public final void m(java.util.ArrayList p18, String p19, String p20, String p21, String p22, com.mycompany.app.down.DownParseM3u8$DownParseListener p23)
+    {
+        int v7_8 = (this.h + 1);
+        this.h = v7_8;
+        if (v7_8 <= 50) {
+            if (!android.text.TextUtils.isEmpty(p22)) {
+                int v7_2;
+                if (android.text.TextUtils.isEmpty(p21)) {
+                    v7_2 = 0;
+                    if (!android.webkit.URLUtil.isNetworkUrl(p22)) {
+                        String v8_2 = com.mycompany.app.down.DownParseM3u8.i(p19);
+                        if (!android.text.TextUtils.isEmpty(v8_2)) {
+                            if (!p22.contains("/")) {
+                                String v11_6 = com.mycompany.app.down.DownParseM3u8.g(p19);
+                                if (!android.text.TextUtils.isEmpty(v11_6)) {
+                                    int v12_2 = v11_6.length();
+                                    boolean v13_3 = p19.length();
+                                    while (v12_2 > 0) {
+                                        boolean v14_4 = com.mycompany.app.down.DownParseM3u8.f(p22, v11_6, p21, v7_2);
+                                        if (!com.mycompany.app.main.MainUtil.J5(this.a, v14_4, p20)) {
+                                            if (v7_2 != 0) {
+                                                boolean v14_5 = com.mycompany.app.down.DownParseM3u8.f(p22, v11_6, 0, 0);
+                                                if (com.mycompany.app.main.MainUtil.J5(this.a, v14_5, p20)) {
+                                                    if (p18 == null) {
+                                                        this.k(v14_5, p20, 0, new com.mycompany.app.down.DownParseM3u8$9(p23));
+                                                        return;
+                                                    } else {
+                                                        p23.a(com.mycompany.app.down.DownParseM3u8.e(p18, 0, v11_6, 0));
+                                                        return;
+                                                    }
+                                                }
+                                            }
+                                            int v12_3 = com.mycompany.app.down.DownParseM3u8.h(p19, v13_3, v12_2, v8_2);
+                                            if (!android.text.TextUtils.isEmpty(v12_3)) {
+                                                if (!v12_3.equals(v11_6)) {
+                                                    v12_2 = v12_3.length();
+                                                    v11_6 = v12_3;
+                                                } else {
+                                                }
+                                            }
+                                            p23.a(0);
+                                            return;
+                                        } else {
+                                            if (p18 == null) {
+                                                this.k(v14_4, p20, p21, new com.mycompany.app.down.DownParseM3u8$8(p23));
+                                                return;
+                                            } else {
+                                                p23.a(com.mycompany.app.down.DownParseM3u8.e(p18, v7_2, v11_6, p21));
+                                                return;
+                                            }
+                                        }
+                                    }
+                                } else {
+                                    p23.a(0);
+                                    return;
+                                }
+                            } else {
+                                String v11_0 = v8_2.length();
+                                int v12_0 = p19.length();
+                                while (v11_0 <= v12_0) {
+                                    boolean v13_0 = com.mycompany.app.down.DownParseM3u8.f(p22, v8_2, p21, v7_2);
+                                    if (!com.mycompany.app.main.MainUtil.J5(this.a, v13_0, p20)) {
+                                        if (v7_2 != 0) {
+                                            boolean v13_1 = com.mycompany.app.down.DownParseM3u8.f(p22, v8_2, 0, 0);
+                                            if (com.mycompany.app.main.MainUtil.J5(this.a, v13_1, p20)) {
+                                                if (p18 == null) {
+                                                    this.k(v13_1, p20, 0, new com.mycompany.app.down.DownParseM3u8$7(p23));
+                                                    return;
+                                                } else {
+                                                    p23.a(com.mycompany.app.down.DownParseM3u8.e(p18, 0, v8_2, 0));
+                                                    return;
+                                                }
+                                            }
+                                        }
+                                        String v11_1 = com.mycompany.app.down.DownParseM3u8.d(v12_0, v11_0, p19);
+                                        if (!android.text.TextUtils.isEmpty(v11_1)) {
+                                            if (!v11_1.equals(v8_2)) {
+                                                v11_0 = v11_1.length();
+                                                v8_2 = v11_1;
+                                            } else {
+                                            }
+                                        }
+                                        p23.a(0);
+                                        return;
+                                    } else {
+                                        if (p18 == null) {
+                                            this.k(v13_0, p20, p21, new com.mycompany.app.down.DownParseM3u8$6(p23));
+                                            return;
+                                        } else {
+                                            p23.a(com.mycompany.app.down.DownParseM3u8.e(p18, v7_2, v8_2, p21));
+                                            return;
+                                        }
+                                    }
+                                }
+                            }
+                        } else {
+                            p23.a(0);
+                            return;
+                        }
+                    } else {
+                        if (v7_2 != 0) {
+                            String v2_0 = com.mycompany.app.down.DownParseM3u8.f(p22, 0, p21, v7_2);
+                            if (com.mycompany.app.main.MainUtil.J5(this.a, v2_0, p20)) {
+                                if (p18 == null) {
+                                    this.k(v2_0, p20, p21, new com.mycompany.app.down.DownParseM3u8$4(p23));
+                                    return;
+                                } else {
+                                    p23.a(com.mycompany.app.down.DownParseM3u8.e(p18, v7_2, 0, p21));
+                                    return;
+                                }
+                            }
+                        }
+                        if (p18 == null) {
+                            this.k(p22, p20, 0, new com.mycompany.app.down.DownParseM3u8$5(p23));
+                            return;
+                        } else {
+                            p23.a(p18);
+                            return;
+                        }
+                    }
+                } else {
+                    if ((android.text.TextUtils.isEmpty(p22)) || (p22.indexOf("?") == -1)) {
+                        int v7_6 = 0;
+                    } else {
+                        v7_6 = 1;
+                    }
+                    v7_2 = (v7_6 ^ 1);
+                }
+                p23.a(0);
+                return;
+            } else {
+                p23.a(0);
+                return;
+            }
+        } else {
+            p23.a(0);
+            return;
+        }
+    }
+
+    public final void p()
+    {
+        this.a = 0;
+        this.e = 0;
+        this.f = 0;
+        this.i = 0;
+        return;
+    }
+}

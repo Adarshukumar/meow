@@ -1,0 +1,69 @@
+package com.mycompany.app.dialog;
+public class DialogTabFind {
+    public com.mycompany.app.main.MainActivity a;
+    public android.content.Context b;
+    public com.mycompany.app.dialog.DialogTabFind$TabFindListener c;
+    public android.view.ViewGroup d;
+    public com.mycompany.app.view.MyStatusRelative e;
+    public com.mycompany.app.main.MainListView f;
+    public final boolean g;
+    public final boolean h;
+
+    public DialogTabFind(com.mycompany.app.main.MainActivity p1, android.content.Context p2, android.view.ViewGroup p3, boolean p4, boolean p5, com.mycompany.app.dialog.DialogTabFind$TabFindListener p6)
+    {
+        this.a = p1;
+        this.b = p2;
+        this.d = p3;
+        this.c = p6;
+        this.g = p4;
+        this.h = p5;
+        new androidx.asynclayoutinflater.view.AsyncLayoutInflater(p1).a(com.mycompany.app.soulbrowser.R$layout.dialog_list_book, 0, new com.mycompany.app.dialog.DialogTabFind$1(this));
+        return;
+    }
+
+    public final void a()
+    {
+        com.mycompany.app.view.MyStatusRelative v0_0 = this.f;
+        if (v0_0 != null) {
+            if (v0_0.T(0)) {
+                com.mycompany.app.view.MyStatusRelative v0_2 = this.e;
+                if (v0_2 != null) {
+                    int v2_1;
+                    android.view.Window vtmp2 = this.a.getWindow();
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        v2_1 = -460552;
+                    } else {
+                        v2_1 = -16777216;
+                    }
+                    v0_2.b(vtmp2, v2_1);
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void b()
+    {
+        android.view.ViewGroup v0_0 = this.f;
+        if (v0_0 != null) {
+            v0_0.J(1);
+            this.f.H();
+            this.f = 0;
+        }
+        android.view.ViewGroup v0_2 = this.d;
+        if (v0_2 != null) {
+            com.mycompany.app.view.MyStatusRelative v2_0 = this.e;
+            if (v2_0 != null) {
+                v0_2.removeView(v2_0);
+            }
+            this.d = 0;
+        }
+        this.a = 0;
+        this.b = 0;
+        this.c = 0;
+        this.e = 0;
+        return;
+    }
+}

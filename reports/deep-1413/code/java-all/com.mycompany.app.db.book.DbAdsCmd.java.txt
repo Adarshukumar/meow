@@ -1,0 +1,27 @@
+package com.mycompany.app.db.book;
+public class DbAdsCmd extends android.database.sqlite.SQLiteOpenHelper {
+    public static com.mycompany.app.db.book.DbAdsCmd c;
+
+    public static com.mycompany.app.db.book.DbAdsCmd a(android.content.Context p5)
+    {
+        if (com.mycompany.app.db.book.DbAdsCmd.c == null) {
+            if (com.mycompany.app.db.book.DbAdsCmd.c == null) {
+                com.mycompany.app.db.book.DbAdsCmd.c = new com.mycompany.app.db.book.DbAdsCmd(com.mycompany.app.main.MainUtil.Q(p5), "DbAdsCmd.db", 0, 1);
+            }
+        }
+        return com.mycompany.app.db.book.DbAdsCmd.c;
+    }
+
+    public final void onCreate(android.database.sqlite.SQLiteDatabase p2)
+    {
+        p2.execSQL("CREATE TABLE DbAdsCmd_table (_id INTEGER PRIMARY KEY, _host TEXT, _ele TEXT, _doc TEXT, _time INTEGER, _rsv1 TEXT, _rsv2 TEXT, _rsv3 TEXT, _rsv4 INTEGER, _rsv5 INTEGER, _rsv6 INTEGER);");
+        return;
+    }
+
+    public final void onUpgrade(android.database.sqlite.SQLiteDatabase p1, int p2, int p3)
+    {
+        p1.execSQL("DROP TABLE IF EXISTS DbAdsCmd_table");
+        p1.execSQL("CREATE TABLE DbAdsCmd_table (_id INTEGER PRIMARY KEY, _host TEXT, _ele TEXT, _doc TEXT, _time INTEGER, _rsv1 TEXT, _rsv2 TEXT, _rsv3 TEXT, _rsv4 INTEGER, _rsv5 INTEGER, _rsv6 INTEGER);");
+        return;
+    }
+}

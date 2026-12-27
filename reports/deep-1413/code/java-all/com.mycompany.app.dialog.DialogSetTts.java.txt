@@ -1,0 +1,234 @@
+package com.mycompany.app.dialog;
+public class DialogSetTts extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int l0;
+    public com.mycompany.app.main.MainActivity S;
+    public android.content.Context T;
+    public android.widget.FrameLayout U;
+    public com.mycompany.app.view.MyRoundFrame V;
+    public android.widget.TextView W;
+    public String X;
+    public com.mycompany.app.view.MyRecyclerView Y;
+    public android.widget.TextView Z;
+    public com.mycompany.app.view.MyLineText a0;
+    public com.mycompany.app.setting.SettingListAdapter b0;
+    public android.widget.PopupMenu c0;
+    public String d0;
+    public float e0;
+    public float f0;
+    public android.speech.tts.TextToSpeech g0;
+    public java.util.Locale h0;
+    public java.util.List i0;
+    public boolean j0;
+    public com.mycompany.app.view.MyDialogBottom k0;
+
+    public DialogSetTts(com.mycompany.app.main.MainActivity p3)
+    {
+        super(p3);
+        super.S = p3;
+        super.T = super.getContext();
+        super.d0 = com.mycompany.app.pref.PrefTts.h;
+        super.e0 = com.mycompany.app.pref.PrefTts.i;
+        super.f0 = com.mycompany.app.pref.PrefTts.j;
+        try {
+            super.g0 = new android.speech.tts.TextToSpeech(super.T, new com.mycompany.app.dialog.DialogSetTts$10(super));
+            super.z();
+        } catch (int v3_3) {
+            v3_3.printStackTrace();
+        }
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_set_tts, new com.mycompany.app.dialog.DialogSetTts$1(super));
+        return;
+    }
+
+    public static float t(int p2, int p3)
+    {
+        float v1 = 1056964608;
+        float v3_3 = ((((float) p3) / 1092616192) + 1056964608);
+        float v2_3 = ((((float) p2) / 1092616192) + 1056964608);
+        if (v2_3 >= 1056964608) {
+            if (v2_3 <= v3_3) {
+                v1 = v2_3;
+            } else {
+                v1 = v3_3;
+            }
+        }
+        return v1;
+    }
+
+    public static int u(float p1, int p2)
+    {
+        int v1_3 = Math.round(((p1 - 1056964608) * 1092616192));
+        if (v1_3 >= 0) {
+            if (v1_3 <= p2) {
+                p2 = v1_3;
+            }
+        } else {
+            p2 = 0;
+        }
+        return p2;
+    }
+
+    public final void A()
+    {
+        android.speech.tts.TextToSpeech v0_0 = this.g0;
+        if (v0_0 != null) {
+            try {
+                if (v0_0.isSpeaking()) {
+                    this.g0.stop();
+                }
+            } catch (android.speech.tts.TextToSpeech v0_2) {
+                v0_2.printStackTrace();
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.T != null) {
+            this.x();
+            this.v();
+            com.mycompany.app.setting.SettingListAdapter v0_6 = this.c0;
+            if (v0_6 != null) {
+                v0_6.dismiss();
+                this.c0 = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_1 = this.V;
+            if (v0_1 != null) {
+                v0_1.a();
+                this.V = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_2 = this.Y;
+            if (v0_2 != null) {
+                v0_2.m0();
+                this.Y = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_3 = this.a0;
+            if (v0_3 != null) {
+                v0_3.q();
+                this.a0 = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_5 = this.b0;
+            if (v0_5 != null) {
+                v0_5.w();
+                this.b0 = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.U = 0;
+            this.W = 0;
+            this.X = 0;
+            this.Z = 0;
+            this.d0 = 0;
+            this.h0 = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void v()
+    {
+        int v0_0 = this.k0;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.k0 = 0;
+        }
+        return;
+    }
+
+    public final void w(boolean p2)
+    {
+        if (this.U != null) {
+            if (p2 != 0) {
+                p2 = this.j();
+            }
+            int v2_1;
+            if (p2 == 0) {
+                v2_1 = 0;
+            } else {
+                v2_1 = 8;
+            }
+            this.U.setVisibility(v2_1);
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void x()
+    {
+        this.i0 = 0;
+        android.speech.tts.TextToSpeech v1_1 = this.g0;
+        if (v1_1 != null) {
+            if (!v1_1.isSpeaking()) {
+                this.g0.shutdown();
+            } else {
+                this.g0.stop();
+            }
+            this.g0 = 0;
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void y(boolean p6)
+    {
+        if ((!com.mycompany.app.main.MainUtil.V4(com.mycompany.app.pref.PrefTts.h, this.d0)) || ((Float.compare(com.mycompany.app.pref.PrefTts.i, this.e0) != 0) || (Float.compare(com.mycompany.app.pref.PrefTts.j, this.f0) != 0))) {
+            com.mycompany.app.pref.PrefTts.h = this.d0;
+            com.mycompany.app.pref.PrefTts.i = this.e0;
+            com.mycompany.app.pref.PrefTts.j = this.f0;
+            int v0_7 = com.mycompany.app.pref.PrefTts.q(this.T, 0);
+            if (!p6) {
+                v0_7.p("mTtsLang");
+                v0_7.p("mTtsRate");
+                v0_7.p("mTtsPitch");
+            } else {
+                v0_7.o("mTtsLang", com.mycompany.app.pref.PrefTts.h);
+                v0_7.l(com.mycompany.app.pref.PrefTts.i, "mTtsRate");
+                v0_7.l(com.mycompany.app.pref.PrefTts.j, "mTtsPitch");
+            }
+            v0_7.a();
+        }
+        if (p6) {
+            this.dismiss();
+        }
+        return;
+    }
+
+    public final void z()
+    {
+        if (this.g0 != null) {
+            if (Float.compare(this.e0, 1065353216) == 0) {
+                if (Float.compare(this.f0, 1065353216) != 0) {
+                    android.speech.tts.TextToSpeech v0_6 = this.f0;
+                    if (v0_6 >= 1056964608) {
+                        if (v0_6 > 1073741824) {
+                            this.f0 = 1073741824;
+                        }
+                    } else {
+                        this.f0 = 1056964608;
+                    }
+                    this.g0.setPitch(this.f0);
+                }
+            } else {
+                android.speech.tts.TextToSpeech v0_11 = this.e0;
+                if (v0_11 >= 1056964608) {
+                    if (v0_11 > 1077936128) {
+                        this.e0 = 1077936128;
+                    }
+                } else {
+                    this.e0 = 1056964608;
+                }
+                this.g0.setSpeechRate(this.e0);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+}

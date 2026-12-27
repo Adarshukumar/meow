@@ -1,0 +1,428 @@
+package com.mycompany.app.view;
+public class MyRecyclerView extends androidx.recyclerview.widget.RecyclerView {
+    public boolean L0;
+    public android.graphics.drawable.Drawable M0;
+    public boolean N0;
+    public boolean O0;
+    public boolean P0;
+    public boolean Q0;
+    public int R0;
+    public com.mycompany.app.image.ImageSizeListener S0;
+    public com.mycompany.app.view.MyFadeListener T0;
+    public android.animation.ValueAnimator U0;
+    public boolean V0;
+    public int W0;
+    public boolean X0;
+    public int Y0;
+    public android.graphics.Paint Z0;
+    public android.graphics.RectF a1;
+    public android.graphics.RectF b1;
+    public float c1;
+    public float d1;
+    public int e1;
+    public android.graphics.Paint f1;
+    public float g1;
+    public android.graphics.Paint h1;
+
+    public MyRecyclerView(android.content.Context p2)
+    {
+        super(p2, 0);
+        super.l0(p2, 0);
+        return;
+    }
+
+    public MyRecyclerView(android.content.Context p1, android.util.AttributeSet p2)
+    {
+        super(p1, p2);
+        super.l0(p1, p2);
+        return;
+    }
+
+    private void setShadowRect(int p4)
+    {
+        android.graphics.drawable.Drawable v0 = this.M0;
+        if (v0 != null) {
+            if (p4 != 0) {
+                v0.setBounds(0, 0, p4, com.mycompany.app.main.MainApp.Y0);
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final int computeHorizontalScrollOffset()
+    {
+        return super.computeHorizontalScrollOffset();
+    }
+
+    public final int computeHorizontalScrollRange()
+    {
+        return super.computeHorizontalScrollRange();
+    }
+
+    public final int computeVerticalScrollOffset()
+    {
+        return super.computeVerticalScrollOffset();
+    }
+
+    public final int computeVerticalScrollRange()
+    {
+        return super.computeVerticalScrollRange();
+    }
+
+    public final void dispatchDraw(android.graphics.Canvas p14)
+    {
+        if (this.L0) {
+            if (this.h1 != null) {
+                android.graphics.drawable.Drawable v0_7 = this.getWidth();
+                android.graphics.Paint v1_3 = this.getHeight();
+                float v6 = this.g1;
+                float v10 = ((float) v0_7);
+                p14.drawLine(0, v6, v10, v6, this.h1);
+                android.graphics.drawable.Drawable v0_1 = ((float) v1_3);
+                android.graphics.Paint v1_0 = this.g1;
+                p14.drawLine(0, (v0_1 - v1_0), v10, (v0_1 - v1_0), this.h1);
+            }
+            android.graphics.drawable.Drawable v0_3 = this.Z0;
+            if (v0_3 != null) {
+                android.graphics.Paint v1_1 = this.a1;
+                if (v1_1 != null) {
+                    float v2_1 = this.R0;
+                    p14.drawRoundRect(v1_1, ((float) v2_1), ((float) v2_1), v0_3);
+                }
+            }
+            super.dispatchDraw(p14);
+            android.graphics.drawable.Drawable v0_4 = this.b1;
+            if (v0_4 != null) {
+                android.graphics.Paint v1_2 = this.f1;
+                if (v1_2 != null) {
+                    float v2_3 = this.R0;
+                    p14.drawRoundRect(v0_4, ((float) v2_3), ((float) v2_3), v1_2);
+                }
+            }
+            if (!this.N0) {
+                android.graphics.drawable.Drawable v0_6 = this.M0;
+                if (v0_6 != null) {
+                    v0_6.draw(p14);
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void invalidate()
+    {
+        if (this.L0) {
+            super.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void k0()
+    {
+        if (!this.N0) {
+            this.N0 = 1;
+            this.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void l0(android.content.Context p4, android.util.AttributeSet p5)
+    {
+        int v5_1;
+        this.R0 = com.mycompany.app.main.MainApp.f1;
+        if (p5 == 0) {
+            v5_1 = 0;
+        } else {
+            int v4_3 = p4.obtainStyledAttributes(p5, com.mycompany.app.soulbrowser.R$styleable.MyRoundList);
+            v5_1 = v4_3.getInteger(com.mycompany.app.soulbrowser.R$styleable.MyRoundList_roundBack, 0);
+            v4_3.recycle();
+        }
+        if (android.os.Build$VERSION.SDK_INT < 31) {
+            this.setOverScrollMode(2);
+        }
+        if (v5_1 != 1) {
+            if (v5_1 != 2) {
+                if (v5_1 == 3) {
+                    this.O0 = 1;
+                    this.P0 = 0;
+                }
+            } else {
+                this.O0 = 1;
+                this.P0 = 1;
+            }
+        } else {
+            int v5_3;
+            if (!com.mycompany.app.main.MainApp.B1) {
+                v5_3 = -460552;
+            } else {
+                v5_3 = -16777216;
+            }
+            this.setBackgroundColor(v5_3);
+            this.O0 = 1;
+            this.P0 = 1;
+        }
+        this.q0();
+        this.L0 = 1;
+        return;
+    }
+
+    public final void m0()
+    {
+        this.L0 = 0;
+        android.animation.ValueAnimator v0_1 = this.U0;
+        if (v0_1 != null) {
+            v0_1.cancel();
+            this.U0 = 0;
+        }
+        this.M0 = 0;
+        this.S0 = 0;
+        this.T0 = 0;
+        this.Z0 = 0;
+        this.a1 = 0;
+        this.b1 = 0;
+        this.f1 = 0;
+        this.h1 = 0;
+        return;
+    }
+
+    public final void n0(int p4, boolean p5)
+    {
+        if ((this.W0 != p4) || (this.X0 != p5)) {
+            this.W0 = p4;
+            this.X0 = p5;
+            if (p4 != null) {
+                if (this.Y0 == 0) {
+                    this.Y0 = (com.mycompany.app.main.MainApp.t1 + this.R0);
+                }
+                if (this.a1 == null) {
+                    this.a1 = new android.graphics.RectF();
+                }
+                android.graphics.Paint v4_6 = (this.getHeight() - this.Y0);
+                if (v4_6 < null) {
+                    v4_6 = 0;
+                }
+                int v5_3 = this.getHeight();
+                if (!this.X0) {
+                    v5_3 += this.R0;
+                }
+                this.a1.set(0, ((float) v4_6), ((float) this.getWidth()), ((float) v5_3));
+                if (this.Z0 == null) {
+                    android.graphics.Paint v4_10 = new android.graphics.Paint();
+                    this.Z0 = v4_10;
+                    v4_10.setAntiAlias(1);
+                    this.Z0.setStyle(android.graphics.Paint$Style.FILL);
+                }
+                this.Z0.setColor(this.W0);
+                this.invalidate();
+                return;
+            } else {
+                this.Z0 = 0;
+                this.a1 = 0;
+                this.invalidate();
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void o0(int p4)
+    {
+        if (this.e1 != p4) {
+            this.e1 = p4;
+            if (p4 == 0) {
+                this.b1 = 0;
+                this.f1 = 0;
+            } else {
+                float v4_16 = ((float) com.mycompany.app.main.MainApp.g1);
+                this.c1 = v4_16;
+                this.d1 = (v4_16 / 1073741824);
+                if (this.b1 == null) {
+                    this.b1 = new android.graphics.RectF();
+                }
+                float v4_5 = this.getWidth();
+                float v0_2 = this.getHeight();
+                if ((v4_5 != 0) && (v0_2 != 0)) {
+                    android.graphics.RectF v1 = this.b1;
+                    if (v1 != null) {
+                        float v2 = this.d1;
+                        v1.set(v2, v2, (((float) v4_5) - v2), (((float) v0_2) - v2));
+                    }
+                }
+                if (this.f1 == null) {
+                    float v4_10 = new android.graphics.Paint();
+                    this.f1 = v4_10;
+                    v4_10.setAntiAlias(1);
+                    this.f1.setStyle(android.graphics.Paint$Style.STROKE);
+                    this.f1.setStrokeWidth(this.c1);
+                }
+                this.f1.setColor(this.e1);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onSizeChanged(int p4, int p5, int p6, int p7)
+    {
+        super.onSizeChanged(p4, p5, p6, p7);
+        com.mycompany.app.image.ImageSizeListener v6_1 = this.a1;
+        if (v6_1 != null) {
+            float v7_4 = (p5 - this.Y0);
+            if (v7_4 < 0) {
+                v7_4 = 0;
+            }
+            float v0_1;
+            if (this.X0) {
+                v0_1 = p5;
+            } else {
+                v0_1 = (this.R0 + p5);
+            }
+            v6_1.set(0, ((float) v7_4), ((float) p4), ((float) v0_1));
+        }
+        com.mycompany.app.image.ImageSizeListener v6_2 = this.b1;
+        if (v6_2 != null) {
+            float v7_2 = this.d1;
+            v6_2.set(v7_2, v7_2, (((float) p4) - v7_2), (((float) p5) - v7_2));
+        }
+        this.setShadowRect(p4);
+        com.mycompany.app.image.ImageSizeListener v6_3 = this.S0;
+        if (v6_3 != null) {
+            v6_3.a(this, p4, p5);
+        }
+        return;
+    }
+
+    public final void p0(boolean p2, boolean p3)
+    {
+        if ((this.O0 != p2) || (this.P0 != p3)) {
+            this.O0 = p2;
+            this.P0 = p3;
+            this.q0();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void q0()
+    {
+        int v3_1;
+        com.mycompany.app.view.MyRecyclerView$1 v0_0 = this.O0;
+        if ((v0_0 == null) && (!this.P0)) {
+            v3_1 = 0;
+        } else {
+            v3_1 = 1;
+        }
+        if (this.Q0 != v3_1) {
+            this.Q0 = v3_1;
+            if ((v0_0 != null) || (this.P0)) {
+                this.setOutlineProvider(new com.mycompany.app.view.MyRecyclerView$1(this));
+                this.setClipToOutline(1);
+                return;
+            } else {
+                this.setClipToOutline(0);
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void r0()
+    {
+        if (this.M0 == null) {
+            this.M0 = com.mycompany.app.main.MainUtil.R(this.getContext(), com.mycompany.app.soulbrowser.R$drawable.shadow_list_up);
+        }
+        this.setShadowRect(this.getWidth());
+        this.N0 = 0;
+        this.invalidate();
+        return;
+    }
+
+    public final void s0(int p3, int p4, boolean p5, com.mycompany.app.view.MyFadeListener p6)
+    {
+        if (this.U0 == null) {
+            this.V0 = (p5 ^ 1);
+            this.T0 = p6;
+            this.setPivotX(((float) p3));
+            this.setPivotY(((float) p4));
+            if (p5 == 0) {
+                com.mycompany.app.view.MyRecyclerView$3 v4_2 = new float[2];
+                v4_2 = {1065353216, 0};
+                com.mycompany.app.view.MyRecyclerView$3 v4_3 = android.animation.ValueAnimator.ofFloat(v4_2);
+                this.U0 = v4_3;
+                if (android.os.Build$VERSION.SDK_INT >= 22) {
+                    com.mycompany.app.dialog.a.s(v4_3);
+                }
+            } else {
+                this.setAlpha(0);
+                this.setScaleX(0);
+                this.setScaleY(0);
+                this.setVisibility(0);
+                com.mycompany.app.view.MyRecyclerView$3 v4_5 = new float[2];
+                v4_5 = {0, 1065353216};
+                com.mycompany.app.view.MyRecyclerView$3 v4_6 = android.animation.ValueAnimator.ofFloat(v4_5);
+                this.U0 = v4_6;
+                if (android.os.Build$VERSION.SDK_INT >= 22) {
+                    com.mycompany.app.dialog.a.z(v4_6);
+                }
+            }
+            this.U0.setDuration(200);
+            this.U0.addUpdateListener(new com.mycompany.app.view.MyRecyclerView$2(this));
+            this.U0.addListener(new com.mycompany.app.view.MyRecyclerView$3(this));
+            this.U0.start();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public void setLineMenu(boolean p4)
+    {
+        if (p4 == null) {
+            this.h1 = 0;
+        } else {
+            android.graphics.Paint v4_4;
+            if (!com.mycompany.app.main.MainApp.B1) {
+                v4_4 = -1;
+            } else {
+                v4_4 = -14606047;
+            }
+            float v0_1 = ((float) com.mycompany.app.main.MainApp.y1);
+            this.g1 = (v0_1 / 1073741824);
+            if (this.h1 == null) {
+                android.graphics.Paint v1_3 = new android.graphics.Paint();
+                this.h1 = v1_3;
+                v1_3.setAntiAlias(1);
+                this.h1.setStyle(android.graphics.Paint$Style.STROKE);
+            }
+            this.h1.setColor(v4_4);
+            this.h1.setStrokeWidth(v0_1);
+        }
+        return;
+    }
+
+    public void setRoundSize(int p1)
+    {
+        this.R0 = p1;
+        return;
+    }
+
+    public void setSizeListener(com.mycompany.app.image.ImageSizeListener p1)
+    {
+        this.S0 = p1;
+        return;
+    }
+}

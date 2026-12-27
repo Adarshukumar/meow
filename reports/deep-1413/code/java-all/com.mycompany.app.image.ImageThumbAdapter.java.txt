@@ -1,0 +1,169 @@
+package com.mycompany.app.image;
+public class ImageThumbAdapter extends androidx.recyclerview.widget.RecyclerView$Adapter {
+    public android.content.Context c;
+    public com.mycompany.app.view.MyRecyclerView d;
+    public int e;
+    public int f;
+    public com.mycompany.app.compress.Compress g;
+    public int h;
+    public com.mycompany.app.main.MainListLoader i;
+    public com.nostra13.universalimageloader.core.DisplayImageOptions j;
+    public boolean k;
+    public com.mycompany.app.image.ImageThumbAdapter$ThumbListener l;
+    public int m;
+
+    public final int b()
+    {
+        int v0_0 = this.m;
+        if (v0_0 == 0) {
+            int v0_1 = this.g;
+            if (v0_1 != 0) {
+                return v0_1.R();
+            } else {
+                return 0;
+            }
+        } else {
+            return v0_0;
+        }
+    }
+
+    public final long c(int p3)
+    {
+        return 0;
+    }
+
+    public final void l(androidx.recyclerview.widget.RecyclerView$ViewHolder p5, int p6)
+    {
+        if (((com.mycompany.app.image.ImageThumbAdapter$ViewHolder) p5).a != null) {
+            boolean v0_3 = this.g;
+            if (v0_3) {
+                boolean v0_2;
+                if (!com.mycompany.app.pref.PrefImage.q) {
+                    v0_2 = p6;
+                } else {
+                    v0_2 = ((v0_3.R() - p6) - 1);
+                }
+                com.mycompany.app.main.MainListLoader v6_1;
+                int v1_1 = new StringBuilder("");
+                v1_1.append((v0_2 + 1));
+                com.mycompany.app.main.MainItem$ChildItem v2_2 = ((com.mycompany.app.image.ImageThumbAdapter$ViewHolder) p5).u;
+                v2_2.setText(v1_1.toString());
+                if (p6 != this.h) {
+                    v6_1 = -14606047;
+                } else {
+                    v6_1 = -769226;
+                }
+                v2_2.setBackgroundColor(v6_1);
+                com.mycompany.app.view.MyThumbView v5_2 = ((com.mycompany.app.image.ImageThumbAdapter$ViewHolder) p5).t;
+                v5_2.setTag(Integer.valueOf(v0_2));
+                v5_2.setOnClickListener(new com.mycompany.app.image.ImageThumbAdapter$2(this));
+                if (!this.k) {
+                    if (this.e != 12) {
+                        if (this.i != null) {
+                            com.mycompany.app.main.MainListLoader v6_8 = this.g;
+                            v6_8.getClass();
+                            com.mycompany.app.main.MainItem$ChildItem v2_5 = new com.mycompany.app.main.MainItem$ChildItem();
+                            v2_5.c = 8;
+                            v2_5.g = v6_8.n(v0_2);
+                            v2_5.p = v6_8.c;
+                            v2_5.H = v0_2;
+                            v2_5.N = v6_8;
+                            com.mycompany.app.main.MainListLoader v6_9 = com.mycompany.app.main.MainListLoader.b(v2_5);
+                            if (!com.mycompany.app.main.MainUtil.I5(v6_9)) {
+                                v5_2.setImageDrawable(0);
+                                this.i.d(v5_2, v2_5);
+                            } else {
+                                v5_2.setImageBitmap(v6_9);
+                            }
+                        } else {
+                            v5_2.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_error_dark_web_24);
+                        }
+                    } else {
+                        this.t(v5_2, v0_2);
+                    }
+                } else {
+                    v5_2.setImageDrawable(0);
+                }
+            }
+        }
+        return;
+    }
+
+    public final androidx.recyclerview.widget.RecyclerView$ViewHolder m(androidx.recyclerview.widget.RecyclerView p3, int p4)
+    {
+        android.widget.TextView v3_3 = com.mycompany.app.main.MainApp.o(p3.getContext()).inflate(com.mycompany.app.soulbrowser.R$layout.image_list_item_thumb, p3, 0);
+        com.mycompany.app.image.ImageThumbAdapter$ViewHolder v4_3 = new com.mycompany.app.image.ImageThumbAdapter$ViewHolder(v3_3);
+        v4_3.t = ((com.mycompany.app.view.MyThumbView) v3_3.findViewById(com.mycompany.app.soulbrowser.R$id.image_view));
+        v4_3.u = ((android.widget.TextView) v3_3.findViewById(com.mycompany.app.soulbrowser.R$id.count_view));
+        return v4_3;
+    }
+
+    public final void s()
+    {
+        if (this.g != null) {
+            if (this.e != 12) {
+                this.j = 0;
+                if (this.i == null) {
+                    this.i = new com.mycompany.app.main.MainListLoader(this.c, 1, new com.mycompany.app.image.ImageThumbAdapter$1());
+                    return;
+                } else {
+                    return;
+                }
+            } else {
+                com.nostra13.universalimageloader.core.DisplayImageOptions$Builder v0_3 = this.i;
+                if (v0_3 != null) {
+                    v0_3.e();
+                    this.i = 0;
+                }
+                if (this.j == null) {
+                    com.nostra13.universalimageloader.core.DisplayImageOptions$Builder v0_7 = new com.nostra13.universalimageloader.core.DisplayImageOptions$Builder();
+                    v0_7.h = 1;
+                    v0_7.i = 1;
+                    v0_7.a(android.graphics.Bitmap$Config.RGB_565);
+                    v0_7.q = new com.nostra13.universalimageloader.core.display.NoneBitmapDisplayer();
+                    this.j = new com.nostra13.universalimageloader.core.DisplayImageOptions(v0_7);
+                    return;
+                } else {
+                    return;
+                }
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void t(com.mycompany.app.view.MyThumbView p6, int p7)
+    {
+        com.mycompany.app.main.MainItem$ViewItem v0_0 = this.g;
+        if ((v0_0 != null) && (p6 != null)) {
+            com.mycompany.app.main.MainItem$ViewItem v0_4 = v0_0.n(p7);
+            if ((this.f == 0) || (android.webkit.URLUtil.isNetworkUrl(v0_4))) {
+                if (!android.text.TextUtils.isEmpty(v0_4)) {
+                    com.mycompany.app.main.MainItem$ViewItem v0_1 = this.g.f(v0_4, 2, 0);
+                    if (!com.mycompany.app.main.MainUtil.I5(v0_1)) {
+                        p6.setImageDrawable(0);
+                        com.mycompany.app.main.MainItem$ViewItem v0_3 = new com.mycompany.app.main.MainItem$ViewItem();
+                        v0_3.a = 8;
+                        com.nostra13.universalimageloader.core.DisplayImageOptions v1_4 = this.g;
+                        v0_3.b = v1_4;
+                        v0_3.r = v1_4.c;
+                        v0_3.f = p7;
+                        v0_3.t = 2;
+                        v0_3.u = 1;
+                        com.nostra13.universalimageloader.core.ImageLoader.g().d(v0_3, p6, this.j, new com.mycompany.app.image.ImageThumbAdapter$3(this));
+                    } else {
+                        p6.setImageBitmap(v0_1);
+                        return;
+                    }
+                } else {
+                    p6.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_error_dark_web_24);
+                    return;
+                }
+            } else {
+                p6.setImageDrawable(0);
+                return;
+            }
+        }
+        return;
+    }
+}

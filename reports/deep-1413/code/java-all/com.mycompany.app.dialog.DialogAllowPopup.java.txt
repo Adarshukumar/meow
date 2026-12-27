@@ -1,0 +1,194 @@
+package com.mycompany.app.dialog;
+public class DialogAllowPopup extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int o0;
+    public com.mycompany.app.main.MainActivity S;
+    public android.content.Context T;
+    public com.mycompany.app.dialog.DialogSetAdblock$DialogAdsListener U;
+    public String V;
+    public String W;
+    public final boolean X;
+    public com.mycompany.app.view.MyAdFrame Y;
+    public com.mycompany.app.view.MyAdNative Z;
+    public boolean a0;
+    public com.mycompany.app.view.MyDialogLinear b0;
+    public com.mycompany.app.view.MyButtonImage c0;
+    public com.mycompany.app.view.MyRecyclerView d0;
+    public com.mycompany.app.setting.SettingListAdapter e0;
+    public android.widget.PopupMenu f0;
+    public com.mycompany.app.dialog.DialogAllowPopup$DialogTask g0;
+    public com.mycompany.app.dialog.DialogListBook h0;
+    public int i0;
+    public boolean j0;
+    public boolean k0;
+    public boolean l0;
+    public boolean m0;
+    public boolean n0;
+
+    public DialogAllowPopup(com.mycompany.app.main.MainActivity p1, String p2, boolean p3, com.mycompany.app.dialog.DialogSetAdblock$DialogAdsListener p4)
+    {
+        super(p1);
+        super.S = p1;
+        super.T = super.getContext();
+        super.U = p4;
+        int v1_4 = com.mycompany.app.main.MainUtil.o6(p2);
+        super.V = v1_4;
+        super.W = com.mycompany.app.main.MainUtil.B1(v1_4, 1);
+        super.X = p3;
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_allow_popup, new com.mycompany.app.dialog.DialogAllowPopup$1(super));
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.T != null) {
+            int v1_1 = this.g0;
+            if (v1_1 != 0) {
+                v1_1.c = 1;
+            }
+            this.g0 = 0;
+            boolean v3_0 = this.f0;
+            if (v3_0) {
+                v3_0.dismiss();
+                this.f0 = 0;
+            }
+            boolean v3_1 = this.h0;
+            if (v3_1) {
+                v3_1.dismiss();
+                this.h0 = 0;
+            }
+            com.mycompany.app.dialog.DialogSetAdblock$DialogAdsListener v4 = this.U;
+            if (v4 != null) {
+                int v6;
+                if (this.l0 == com.mycompany.app.pref.PrefWeb.l) {
+                    v6 = 0;
+                } else {
+                    v6 = 1;
+                }
+                v4.a(0, v6, this.m0, (this.n0 ^ 1), 0, 0);
+                this.U = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_2 = this.Y;
+            if (v0_2 != null) {
+                v0_2.j = 0;
+                this.Y = 0;
+            }
+            this.Z = 0;
+            com.mycompany.app.main.MainApp.g(this.T);
+            com.mycompany.app.setting.SettingListAdapter v0_4 = this.b0;
+            if (v0_4 != null) {
+                v0_4.b();
+                this.b0 = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_5 = this.c0;
+            if (v0_5 != null) {
+                v0_5.h();
+                this.c0 = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_6 = this.d0;
+            if (v0_6 != null) {
+                v0_6.m0();
+                this.d0 = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_7 = this.e0;
+            if (v0_7 != null) {
+                v0_7.w();
+                this.e0 = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.V = 0;
+            this.W = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void t(boolean p2, android.content.res.Configuration p3)
+    {
+        if (this.Y != null) {
+            if (p2 != null) {
+                p2 = this.j();
+            }
+            if (p2 == null) {
+                com.mycompany.app.view.MyAdFrame v2_6 = this.Z;
+                if ((v2_6 != null) && (v2_6.l())) {
+                    com.mycompany.app.view.MyAdFrame v2_1 = this.Z;
+                    if (v2_1 != null) {
+                        v2_1.setVisibility(0);
+                    }
+                    this.Y.setVisibility(0);
+                    if (p3 != null) {
+                        com.mycompany.app.view.MyAdFrame v2_5 = this.h0;
+                        if (v2_5 != null) {
+                            v2_5.i(p3);
+                        }
+                    }
+                    return;
+                }
+            }
+            com.mycompany.app.view.MyAdFrame v2_3 = this.Z;
+            if (v2_3 != null) {
+                v2_3.setVisibility(8);
+            }
+            this.Y.setVisibility(8);
+        }
+    }
+
+    public final void u(boolean p22)
+    {
+        if (this.e0 != null) {
+            boolean v8 = com.mycompany.app.data.book.DataBookPop.m(this.T).n(this.W);
+            boolean v14 = com.mycompany.app.data.book.DataBookPop.m(this.T).o(this.V);
+            boolean v2_1 = com.mycompany.app.pref.PrefWeb.m;
+            if (this.i0 != v2_1) {
+                this.i0 = v2_1;
+                com.mycompany.app.dialog.DialogListBook v1_3 = this.e0;
+                com.mycompany.app.setting.SettingListAdapter$SettingItem v3_0 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+                v3_0(0, com.mycompany.app.soulbrowser.R$string.pop_block, com.mycompany.app.setting.SettingClean.d2[v2_1], com.mycompany.app.setting.SettingClean.e2[v2_1], 3);
+                v1_3.A(v3_0);
+            }
+            if (this.j0 != v8) {
+                this.j0 = v8;
+                com.mycompany.app.dialog.DialogListBook v1_6 = this.e0;
+                boolean v2_2 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+                v2_2(2, com.mycompany.app.soulbrowser.R$string.pop_allow_site, 0, 1, v8, 1);
+                v1_6.A(v2_2);
+            }
+            if (this.k0 != v14) {
+                this.k0 = v14;
+                com.mycompany.app.dialog.DialogListBook v1_8 = this.e0;
+                boolean v2_3 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+                v2_3(3, com.mycompany.app.soulbrowser.R$string.pop_allow_page, 0, 0, v14, 1);
+                v1_8.A(v2_3);
+            }
+            com.mycompany.app.dialog.DialogListBook v1_10 = this.h0;
+            if (v1_10 != null) {
+                v1_10.k(p22);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void v()
+    {
+        if (this.Y != null) {
+            boolean v0_4 = this.Z;
+            if (v0_4) {
+                if (v0_4.l()) {
+                    this.Y.a(this.Z);
+                    this.Z.setDarkMode(1);
+                    this.t(this.i(), 0);
+                } else {
+                    this.t(this.i(), 0);
+                    return;
+                }
+            }
+        }
+        return;
+    }
+}

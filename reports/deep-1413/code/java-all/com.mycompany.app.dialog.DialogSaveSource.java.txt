@@ -1,0 +1,256 @@
+package com.mycompany.app.dialog;
+public class DialogSaveSource extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int q0;
+    public com.mycompany.app.main.MainActivity S;
+    public android.content.Context T;
+    public com.mycompany.app.dialog.DialogDownPage$DownPageListener U;
+    public com.mycompany.app.view.MyDialogLinear V;
+    public com.mycompany.app.view.MyRoundImage W;
+    public android.widget.TextView X;
+    public com.mycompany.app.view.MyLineLinear Y;
+    public android.widget.TextView Z;
+    public com.mycompany.app.view.MyEditText a0;
+    public com.mycompany.app.view.MyLineRelative b0;
+    public android.widget.TextView c0;
+    public android.widget.TextView d0;
+    public String e0;
+    public String f0;
+    public boolean g0;
+    public com.mycompany.app.dialog.DialogSaveSource$DialogTask h0;
+    public String i0;
+    public String j0;
+    public java.util.List k0;
+    public boolean l0;
+    public boolean m0;
+    public java.util.List n0;
+    public String o0;
+    public android.widget.PopupMenu p0;
+
+    public DialogSaveSource(com.mycompany.app.main.MainActivity p1, String p2, String p3, java.util.List p4, com.mycompany.app.dialog.DialogDownPage$DownPageListener p5)
+    {
+        super(p1);
+        super.S = p1;
+        super.T = super.getContext();
+        super.U = p5;
+        super.i0 = p2;
+        super.j0 = p3;
+        super.k0 = p4;
+        super.k(new com.mycompany.app.dialog.DialogSaveSource$1(super));
+        return;
+    }
+
+    public static boolean t(com.mycompany.app.dialog.DialogSaveSource p2)
+    {
+        int v1 = 1;
+        if (!p2.m0) {
+            boolean v2_1 = p2.h0;
+            if ((!v2_1) || (!v2_1.c)) {
+                v1 = 0;
+            }
+        }
+        return v1;
+    }
+
+    public static void u(com.mycompany.app.dialog.DialogSaveSource p4)
+    {
+        if ((p4.T != null) && (p4.a0 != null)) {
+            if (!android.text.TextUtils.isEmpty(com.mycompany.app.pref.PrefPath.o)) {
+                int v0_1 = com.mycompany.app.main.MainUtil.N0(p4.a0, 1);
+                if (!android.text.TextUtils.isEmpty(v0_1)) {
+                    com.mycompany.app.dialog.DialogSaveSource$DialogTask v2_1 = v0_1.getBytes();
+                    if ((v2_1 == null) || (v2_1.length <= 200)) {
+                        int v0_3 = com.mycompany.app.main.MainUtil.d3(v0_1);
+                        com.mycompany.app.main.MainUtil.C4(p4.T, p4.a0);
+                        com.mycompany.app.dialog.DialogSaveSource$DialogTask v2_4 = p4.h0;
+                        if (v2_4 != null) {
+                            v2_4.c = 1;
+                        }
+                        p4.h0 = 0;
+                        com.mycompany.app.dialog.DialogSaveSource$DialogTask v1_2 = new com.mycompany.app.dialog.DialogSaveSource$DialogTask(p4, v0_3);
+                        p4.h0 = v1_2;
+                        v1_2.b(p4.T);
+                    } else {
+                        com.mycompany.app.main.MainUtil.x7(p4.T, com.mycompany.app.soulbrowser.R$string.long_name);
+                    }
+                } else {
+                    com.mycompany.app.main.MainUtil.x7(p4.T, com.mycompany.app.soulbrowser.R$string.input_name);
+                }
+            } else {
+                com.mycompany.app.main.MainUtil.x7(p4.T, com.mycompany.app.soulbrowser.R$string.select_dir);
+            }
+        }
+        return;
+    }
+
+    public final void cancel()
+    {
+        if ((this.d0 != null) && (this.h0 != null)) {
+            com.mycompany.app.dialog.DialogSaveSource$DialogTask v1_2;
+            this.a0.setEnabled(0);
+            this.b0.setEnabled(0);
+            this.d0.setEnabled(0);
+            this.d0.setText(com.mycompany.app.soulbrowser.R$string.canceling);
+            if (!com.mycompany.app.main.MainApp.B1) {
+                v1_2 = -2434342;
+            } else {
+                v1_2 = -8355712;
+            }
+            this.d0.setTextColor(v1_2);
+            this.m0 = 1;
+            com.mycompany.app.dialog.DialogSaveSource$DialogTask v1_3 = this.h0;
+            if (v1_3 != null) {
+                v1_3.c = 1;
+            }
+            this.h0 = 0;
+        } else {
+            this.dismiss();
+        }
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.T != null) {
+            int v0_2 = this.h0;
+            if (v0_2 != 0) {
+                v0_2.c = 1;
+            }
+            this.h0 = 0;
+            com.mycompany.app.view.MyLineRelative v1_0 = this.p0;
+            if (v1_0 != null) {
+                v1_0.dismiss();
+                this.p0 = 0;
+            }
+            com.mycompany.app.view.MyLineRelative v1_1 = this.V;
+            if (v1_1 != null) {
+                v1_1.b();
+                this.V = 0;
+            }
+            com.mycompany.app.view.MyLineRelative v1_2 = this.W;
+            if (v1_2 != null) {
+                v1_2.l();
+                this.W = 0;
+            }
+            com.mycompany.app.view.MyLineRelative v1_3 = this.Y;
+            if (v1_3 != null) {
+                v1_3.a();
+                this.Y = 0;
+            }
+            com.mycompany.app.view.MyLineRelative v1_4 = this.a0;
+            if (v1_4 != null) {
+                v1_4.c();
+                this.a0 = 0;
+            }
+            com.mycompany.app.view.MyLineRelative v1_5 = this.b0;
+            if (v1_5 != null) {
+                v1_5.a();
+                this.b0 = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.U = 0;
+            this.X = 0;
+            this.Z = 0;
+            this.c0 = 0;
+            this.d0 = 0;
+            this.e0 = 0;
+            this.f0 = 0;
+            this.i0 = 0;
+            this.j0 = 0;
+            this.k0 = 0;
+            this.n0 = 0;
+            this.o0 = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final boolean v(int p2, int p3, android.content.Intent p4)
+    {
+        if (p2 != 20) {
+            return 0;
+        } else {
+            if ((p3 == -1) && (p4)) {
+                android.content.Context v2_5 = p4.getData();
+                if (v2_5 != null) {
+                    com.mycompany.app.dialog.DialogSaveSource$6 v3_1 = com.mycompany.app.main.MainUri.a(v2_5);
+                    if (!android.text.TextUtils.isEmpty(v3_1)) {
+                        if ((!android.text.TextUtils.isEmpty(v3_1)) && (!v3_1.equals(com.mycompany.app.pref.PrefPath.o))) {
+                            com.mycompany.app.pref.PrefPath.o = v3_1;
+                            this.k(new com.mycompany.app.dialog.DialogSaveSource$6(this));
+                        }
+                        com.mycompany.app.main.MainUtil.R6(this.T, v2_5);
+                    } else {
+                        com.mycompany.app.main.MainUtil.x7(this.T, com.mycompany.app.soulbrowser.R$string.invalid_path);
+                        return 1;
+                    }
+                } else {
+                    com.mycompany.app.main.MainUtil.x7(this.T, com.mycompany.app.soulbrowser.R$string.invalid_path);
+                    return 1;
+                }
+            }
+            return 1;
+        }
+    }
+
+    public final void w(String p6)
+    {
+        if (this.a0 != null) {
+            if (!android.text.TextUtils.isEmpty(p6)) {
+                this.e0 = p6;
+            }
+            String v6_2;
+            if (!this.g0) {
+                v6_2 = this.e0;
+            } else {
+                v6_2 = com.mycompany.app.main.MainUtil.N0(this.a0, 1);
+            }
+            String v6_3 = com.mycompany.app.main.MainUtil.d3(v6_2);
+            if (!android.text.TextUtils.isEmpty(com.mycompany.app.pref.PrefPath.o)) {
+                int v3_2;
+                this.c0.setText(this.o0);
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    v3_2 = -16777216;
+                } else {
+                    v3_2 = -328966;
+                }
+                this.c0.setTextColor(v3_2);
+                if (!android.text.TextUtils.isEmpty(v6_3)) {
+                    if (!android.text.TextUtils.isEmpty(v6_3)) {
+                        int v3_3 = 0;
+                        while (v3_3 < 10) {
+                            if (!v6_3.endsWith(com.mycompany.app.subtitle.Subtitle.b[v3_3])) {
+                                v3_3++;
+                            }
+                        }
+                        v6_3 = com.mycompany.app.main.MainUtil.I3(v6_3, ".txt");
+                    }
+                    this.Y.setDrawLine(1);
+                    this.Z.setVisibility(8);
+                    this.f0 = v6_3;
+                    this.a0.setText(v6_3);
+                    return;
+                } else {
+                    this.f0 = v6_3;
+                    this.a0.setText(v6_3);
+                    this.Y.setDrawLine(1);
+                    this.Z.setVisibility(8);
+                    return;
+                }
+            } else {
+                this.f0 = v6_3;
+                this.a0.setText(v6_3);
+                this.c0.setText(com.mycompany.app.soulbrowser.R$string.not_selected);
+                this.c0.setTextColor(-769226);
+                this.Y.setDrawLine(1);
+                this.Z.setVisibility(8);
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+}

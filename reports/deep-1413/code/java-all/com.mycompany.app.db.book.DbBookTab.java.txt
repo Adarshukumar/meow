@@ -1,0 +1,607 @@
+package com.mycompany.app.db.book;
+public class DbBookTab extends android.database.sqlite.SQLiteOpenHelper {
+    public static com.mycompany.app.db.book.DbBookTab c;
+    public static boolean j;
+
+    public static void A(android.content.Context p3, long p4, long p6)
+    {
+        if ((p3 != null) && ((p4 > 0) && (p6 != 0))) {
+            String[] v4_2 = new String[] {Long.toString(p4)});
+            android.content.ContentValues v5_1 = new android.content.ContentValues();
+            v5_1.put("_pid", Long.valueOf(p6));
+            com.mycompany.app.db.DbUtil.h(com.mycompany.app.db.book.DbBookTab.b(p3).getWritableDatabase(), "DbBookTab3_table", v5_1, "_uid=?", v4_2);
+        }
+        return;
+    }
+
+    public static void B(android.content.Context p1, java.util.ArrayList p2)
+    {
+        android.content.Context v1_1 = com.mycompany.app.main.MainUtil.Q(p1);
+        if (v1_1 != null) {
+            com.mycompany.app.db.book.DbBookTab.j = 1;
+            com.mycompany.app.main.MainApp.H(v1_1, new com.mycompany.app.db.book.DbBookTab$1(v1_1, p2));
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public static java.io.File a(android.content.Context p26, String p27)
+    {
+        String v1_0 = p27;
+        int v2_0 = "_desk";
+        int v8_1 = "_pid";
+        if ((p26 != 0) && (!android.text.TextUtils.isEmpty(p27))) {
+            try {
+                int v12_0;
+                int v23_1;
+                java.io.OutputStream v24;
+                int v13_1 = com.mycompany.app.db.DbUtil.g(com.mycompany.app.db.book.DbBookTab.b(p26).getWritableDatabase(), "DbBookTab3_table", 0, 0, 0, 0);
+                try {
+                    if ((v13_1 == 0) || (!v13_1.moveToFirst())) {
+                        v12_0 = 0;
+                        v23_1 = 0;
+                        v24 = 0;
+                        if (v13_1 != 0) {
+                            v13_1.close();
+                        }
+                        if (v23_1 != 0) {
+                            try {
+                                v23_1.close();
+                            } catch (Exception v0_16) {
+                                v0_16.printStackTrace();
+                            }
+                        }
+                        if (v24 != null) {
+                            try {
+                                v24.close();
+                            } catch (Exception v0_17) {
+                                v0_17.printStackTrace();
+                            }
+                        }
+                        if (v12_0 != 0) {
+                            return new java.io.File(p27);
+                        } else {
+                            Exception v0_21 = new java.io.File(p27);
+                            if (v0_21.exists()) {
+                                v0_21.delete();
+                            }
+                            return 0;
+                        }
+                    } else {
+                        int v14_1 = v13_1.getColumnIndex("_secret");
+                        int v15_1 = v13_1.getColumnIndex("_uid");
+                        int v11 = v13_1.getColumnIndex("_pid");
+                        int v12_1 = v13_1.getColumnIndex("_gid");
+                        String v18_0 = "_gid";
+                        int v7_0 = v13_1.getColumnIndex("_gname");
+                        String v19 = "_gname";
+                        int v6_1 = v13_1.getColumnIndex("_color");
+                        String v20 = "_color";
+                        int v5_1 = v13_1.getColumnIndex("_path");
+                        String v21 = "_path";
+                        int v4_1 = v13_1.getColumnIndex("_title");
+                        String v22 = "_title";
+                        int v3_1 = v13_1.getColumnIndex("_desk");
+                        v23_1 = 0;
+                        v24 = 0;
+                        while(true) {
+                            int v26_1;
+                            int v25;
+                            if (v23_1 != 0) {
+                                v25 = v2_0;
+                                v26_1 = v3_1;
+                                String v1_9 = v23_1;
+                                try {
+                                    if (com.mycompany.app.main.MainUtil.Z(v1_9)) {
+                                        if (com.mycompany.app.main.MainUtil.Y(v1_9, "_secret", v13_1.getInt(v14_1))) {
+                                            if (com.mycompany.app.main.MainUtil.a0(v1_9, "_uid", v13_1.getLong(v15_1))) {
+                                                if (com.mycompany.app.main.MainUtil.a0(v1_9, v8_1, v13_1.getLong(v11))) {
+                                                    int v8_0 = v18_0;
+                                                    if (com.mycompany.app.main.MainUtil.a0(v1_9, v8_0, v13_1.getLong(v12_1))) {
+                                                        int v2_3 = v19;
+                                                        if (com.mycompany.app.main.MainUtil.b0(v1_9, v2_3, v13_1.getString(v7_0))) {
+                                                            int v3_0 = v20;
+                                                            if (com.mycompany.app.main.MainUtil.Y(v1_9, v3_0, v13_1.getInt(v6_1))) {
+                                                                v19 = v2_3;
+                                                                int v2_4 = v21;
+                                                                if (com.mycompany.app.main.MainUtil.b0(v1_9, v2_4, v13_1.getString(v5_1))) {
+                                                                    v21 = v2_4;
+                                                                    int v2_5 = v22;
+                                                                    if (com.mycompany.app.main.MainUtil.b0(v1_9, v2_5, v13_1.getString(v4_1))) {
+                                                                        v22 = v2_5;
+                                                                        v2_0 = v25;
+                                                                        if (com.mycompany.app.main.MainUtil.Y(v1_9, v2_0, v13_1.getInt(v26_1))) {
+                                                                            try {
+                                                                                if (!v13_1.moveToNext()) {
+                                                                                    break;
+                                                                                }
+                                                                                v20 = v3_0;
+                                                                                v18_0 = v8_0;
+                                                                                v3_1 = v26_1;
+                                                                                v23_1 = v1_9;
+                                                                                v1_0 = p27;
+                                                                            } catch (Exception v0_14) {
+                                                                                v23_1 = v1_9;
+                                                                                v12_0 = 1;
+                                                                                v0_14.printStackTrace();
+                                                                            }
+                                                                        }
+                                                                    } else {
+                                                                    }
+                                                                } else {
+                                                                }
+                                                            } else {
+                                                            }
+                                                        } else {
+                                                        }
+                                                    } else {
+                                                    }
+                                                } else {
+                                                }
+                                            } else {
+                                            }
+                                        } else {
+                                        }
+                                    } else {
+                                    }
+                                    v23_1 = v1_9;
+                                } catch (Exception v0_14) {
+                                    v23_1 = v1_9;
+                                    v12_0 = 0;
+                                }
+                            } else {
+                                v25 = v2_0;
+                                v26_1 = v3_1;
+                                try {
+                                    int v3_3 = com.mycompany.app.main.MainUtil.a1(v1_0, 0);
+                                    try {
+                                        v23_1 = new java.io.BufferedWriter(new java.io.OutputStreamWriter(v3_3, java.nio.charset.StandardCharsets.UTF_8));
+                                        v24 = v3_3;
+                                    } catch (Exception v0_23) {
+                                        v24 = v3_3;
+                                        try {
+                                            v0_23.printStackTrace();
+                                        } catch (Exception v0_14) {
+                                        }
+                                    }
+                                    if (v23_1 != 0) {
+                                    }
+                                } catch (Exception v0_23) {
+                                }
+                            }
+                            v12_0 = 0;
+                        }
+                        v23_1 = v1_9;
+                        v12_0 = 1;
+                    }
+                } catch (Exception v0_14) {
+                    v12_0 = 0;
+                    v23_1 = 0;
+                    v24 = 0;
+                }
+            } catch (Exception v0_14) {
+                v12_0 = 0;
+                v13_1 = 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public static com.mycompany.app.db.book.DbBookTab b(android.content.Context p5)
+    {
+        if (com.mycompany.app.db.book.DbBookTab.c == null) {
+            if (com.mycompany.app.db.book.DbBookTab.c == null) {
+                com.mycompany.app.db.book.DbBookTab.c = new com.mycompany.app.db.book.DbBookTab(com.mycompany.app.main.MainUtil.Q(p5), "DbBookTab3.db", 0, 1);
+            }
+        }
+        return com.mycompany.app.db.book.DbBookTab.c;
+    }
+
+    public static java.util.ArrayList d(android.content.Context p19, boolean p20)
+    {
+        if (p19 != null) {
+            if (com.mycompany.app.pref.PrefSecret.h) {
+                com.mycompany.app.pref.PrefSecret.h = 0;
+                com.mycompany.app.pref.PrefSet.d(9, p19, "mCheckTab", 0);
+                try {
+                    boolean v0_18;
+                    com.mycompany.app.web.WebTabAdapter$WebTabItem v5_1 = com.mycompany.app.db.DbUtil.g(com.mycompany.app.db.book.DbBookTabOld.a(p19).getWritableDatabase(), "DbBookTab2_table", 0, 0, 0, 0);
+                } catch (boolean v0_15) {
+                    v5_1 = 0;
+                    v0_15.printStackTrace();
+                    v0_18 = 0;
+                    if (v5_1 != null) {
+                        v5_1.close();
+                    }
+                    if (v0_18) {
+                        try {
+                            boolean v0_22;
+                            com.mycompany.app.web.WebTabAdapter$WebTabItem v5_6 = com.mycompany.app.db.DbUtil.g(com.mycompany.app.db.book.DbBookTab.b(p19).getWritableDatabase(), "DbBookTab3_table", 0, 0, 0, 0);
+                        } catch (boolean v0_21) {
+                            v5_6 = 0;
+                            v0_21.printStackTrace();
+                            v0_22 = 0;
+                            if (v5_6 != null) {
+                                v5_6.close();
+                            }
+                            if (v0_22) {
+                                com.mycompany.app.db.book.DbBookTabOld.b(p19, 0);
+                                com.mycompany.app.db.book.DbBookTabOld.b(p19, 1);
+                                com.mycompany.app.db.DbUtil.a(com.mycompany.app.db.book.DbBookTabOld.a(p19).getWritableDatabase(), "DbBookTab2_table", 0, 0);
+                            }
+                        }
+                        if (v5_6 == null) {
+                        } else {
+                            try {
+                                v0_22 = v5_6.getCount();
+                            } catch (boolean v0_21) {
+                            }
+                        }
+                    }
+                }
+                if (v5_1 == null) {
+                } else {
+                    try {
+                        v0_18 = v5_1.getCount();
+                    } catch (boolean v0_15) {
+                    }
+                }
+            }
+            boolean v0_25;
+            com.mycompany.app.web.WebTabAdapter$WebTabItem v5_9 = new java.util.ArrayList();
+            com.mycompany.app.web.WebTabAdapter$WebTabItem v10_8 = new String[1];
+            if (!p20) {
+                v0_25 = "0";
+            } else {
+                v0_25 = "1";
+            }
+            v10_8[0] = v0_25;
+            try {
+                int v6_7 = com.mycompany.app.db.DbUtil.g(com.mycompany.app.db.book.DbBookTab.b(p19).getWritableDatabase(), "DbBookTab3_table", 0, "_secret=?", v10_8, "_pid ASC");
+                try {
+                    if ((v6_7 == 0) || (!v6_7.moveToFirst())) {
+                        if (v6_7 != 0) {
+                            v6_7.close();
+                        }
+                        if (!v5_9.isEmpty()) {
+                            java.util.ArrayList v2_11 = 0;
+                            boolean v0_11 = com.mycompany.app.db.book.DbBookTab.h(-1, v5_9);
+                            if (!v0_11) {
+                                v0_11 = com.mycompany.app.db.book.DbBookTab.e(v5_9);
+                                if (v0_11) {
+                                    v0_11.d = -1;
+                                    v2_11 = new java.util.ArrayList();
+                                    int v3_1 = new com.mycompany.app.web.WebTabAdapter$WebTabItem();
+                                    v3_1.c = v0_11.c;
+                                    v3_1.d = v0_11.d;
+                                    v2_11.add(v3_1);
+                                } else {
+                                    return 0;
+                                }
+                            }
+                            int v3_3 = new java.util.ArrayList();
+                            try {
+                                int v7_1;
+                                v5_9.remove(v0_11);
+                                v3_3.add(v0_11);
+                                try {
+                                    v0_11.h = 0;
+                                    v7_1 = 1;
+                                    try {
+                                        while(true) {
+                                            v0_11 = com.mycompany.app.db.book.DbBookTab.h(v0_11.c, v5_9);
+                                            v5_9.remove(v0_11);
+                                            v3_3.add(v0_11);
+                                            v0_11.h = v7_1;
+                                            v7_1++;
+                                        }
+                                        if (!v5_9.isEmpty()) {
+                                            long v8_2 = com.mycompany.app.db.book.DbBookTab.i(v7_1, v3_3);
+                                            boolean v0_14 = v5_9.iterator();
+                                            while (v0_14.hasNext()) {
+                                                com.mycompany.app.web.WebTabAdapter$WebTabItem v5_4 = ((com.mycompany.app.web.WebTabAdapter$WebTabItem) v0_14.next());
+                                                if (v5_4 != null) {
+                                                    com.mycompany.app.web.WebTabAdapter$WebTabItem v10_2;
+                                                    v3_3.add(v5_4);
+                                                    if (v5_4.d == v8_2) {
+                                                        v10_2 = 0;
+                                                    } else {
+                                                        v10_2 = 1;
+                                                    }
+                                                    v5_4.d = v8_2;
+                                                    v5_4.h = v7_1;
+                                                    v8_2 = v5_4.c;
+                                                    v7_1++;
+                                                    if (v10_2 != null) {
+                                                        if (v2_11 == null) {
+                                                            v2_11 = new java.util.ArrayList();
+                                                        }
+                                                        com.mycompany.app.web.WebTabAdapter$WebTabItem v10_6 = new com.mycompany.app.web.WebTabAdapter$WebTabItem();
+                                                        v10_6.c = v5_4.c;
+                                                        v10_6.d = v5_4.d;
+                                                        v2_11.add(v10_6);
+                                                    }
+                                                } else {
+                                                }
+                                            }
+                                        }
+                                        if ((v2_11 != null) && (!v2_11.isEmpty())) {
+                                            com.mycompany.app.db.book.DbBookTab.x(p19, v2_11);
+                                        }
+                                        return v3_3;
+                                    } catch (boolean v0_12) {
+                                        v0_12.printStackTrace();
+                                    }
+                                    if (!v0_11) {
+                                        v0_11 = com.mycompany.app.db.book.DbBookTab.e(v5_9);
+                                        if (!v0_11) {
+                                        }
+                                    }
+                                } catch (boolean v0_12) {
+                                    v7_1 = 0;
+                                }
+                            } catch (boolean v0_12) {
+                            }
+                        } else {
+                            return 0;
+                        }
+                    } else {
+                        int v7_4 = v6_7.getColumnIndex("_id");
+                        long v8_5 = v6_7.getColumnIndex("_uid");
+                        int v9_3 = v6_7.getColumnIndex("_pid");
+                        com.mycompany.app.web.WebTabAdapter$WebTabItem v10_9 = v6_7.getColumnIndex("_gid");
+                        long v11_0 = v6_7.getColumnIndex("_gname");
+                        long v12_0 = v6_7.getColumnIndex("_color");
+                        int v13 = v6_7.getColumnIndex("_path");
+                        int v14 = v6_7.getColumnIndex("_title");
+                        int v15 = v6_7.getColumnIndex("_desk");
+                        do {
+                            boolean v0_5 = new com.mycompany.app.web.WebTabAdapter$WebTabItem();
+                            v6_7.getLong(v7_4);
+                            v0_5.c = v6_7.getLong(v8_5);
+                            v0_5.d = v6_7.getLong(v9_3);
+                            java.util.ArrayList v2_3 = v6_7.getLong(v10_9);
+                            v0_5.e = v2_3;
+                            if (v2_3 != 0) {
+                                v0_5.f = v6_7.getString(v11_0);
+                                v0_5.g = v6_7.getInt(v12_0);
+                            }
+                            java.util.ArrayList v2_10;
+                            java.util.ArrayList v2_6 = v6_7.getString(v13);
+                            v0_5.j = v2_6;
+                            v0_5.j = com.mycompany.app.main.MainUtil.L2(p19, v2_6);
+                            v0_5.k = v6_7.getString(v14);
+                            if (v6_7.getInt(v15) != 1) {
+                                v2_10 = 0;
+                            } else {
+                                v2_10 = 1;
+                            }
+                            v0_5.l = v2_10;
+                            v5_9.add(v0_5);
+                        } while(v6_7.moveToNext());
+                        int v3 = 0;
+                    }
+                } catch (boolean v0_8) {
+                    v0_8.printStackTrace();
+                }
+            } catch (boolean v0_8) {
+                v6_7 = 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public static com.mycompany.app.web.WebTabAdapter$WebTabItem e(java.util.ArrayList p10)
+    {
+        if (!p10.isEmpty()) {
+            int v0_1 = p10.iterator();
+            while (v0_1.hasNext()) {
+                com.mycompany.app.web.WebTabAdapter$WebTabItem v2_1 = ((com.mycompany.app.web.WebTabAdapter$WebTabItem) v0_1.next());
+                if (v2_1 != null) {
+                    com.mycompany.app.web.WebTabAdapter$WebTabItem v6_2;
+                    long v3 = v2_1.d;
+                    if (!p10.isEmpty()) {
+                        java.util.Iterator v5_1 = p10.iterator();
+                        while (v5_1.hasNext()) {
+                            v6_2 = ((com.mycompany.app.web.WebTabAdapter$WebTabItem) v5_1.next());
+                            if ((v6_2 != null) && (v6_2.c == v3)) {
+                            }
+                        }
+                        v6_2 = 0;
+                    }
+                    if (v6_2 == null) {
+                        return v2_1;
+                    }
+                }
+            }
+            return ((com.mycompany.app.web.WebTabAdapter$WebTabItem) p10.get(0));
+        } else {
+            return 0;
+        }
+    }
+
+    public static long g(java.util.List p8)
+    {
+        long v0_0 = System.currentTimeMillis();
+        if ((p8 != null) && (!p8.isEmpty())) {
+            java.util.Iterator v8_1 = p8.iterator();
+            int v2_0 = 0;
+            long v3_1 = 0;
+            while (v8_1.hasNext()) {
+                long v5_2 = ((com.mycompany.app.web.WebTabAdapter$WebTabItem) v8_1.next());
+                if (v5_2 != 0) {
+                    long v5_3 = v5_2.c;
+                    if (v5_3 == v0_0) {
+                        v2_0 = 1;
+                    }
+                    v3_1 = Math.max(v3_1, v5_3);
+                }
+            }
+            if (v2_0 != 0) {
+                return (v3_1 + 1);
+            }
+        }
+        return v0_0;
+    }
+
+    public static com.mycompany.app.web.WebTabAdapter$WebTabItem h(long p5, java.util.ArrayList p7)
+    {
+        if (!p7.isEmpty()) {
+            java.util.Iterator v7_1 = p7.iterator();
+            while (v7_1.hasNext()) {
+                com.mycompany.app.web.WebTabAdapter$WebTabItem v0_2 = ((com.mycompany.app.web.WebTabAdapter$WebTabItem) v7_1.next());
+                if ((v0_2 != null) && (v0_2.d == p5)) {
+                    return v0_2;
+                }
+            }
+            return 0;
+        } else {
+            return 0;
+        }
+    }
+
+    public static long i(int p1, java.util.List p2)
+    {
+        long v1_5;
+        long v1_1 = (p1 - 1);
+        if ((p2 != null) && ((v1_1 >= 0) && (v1_1 < p2.size()))) {
+            v1_5 = ((com.mycompany.app.web.WebTabAdapter$WebTabItem) p2.get(v1_1));
+        } else {
+            v1_5 = 0;
+        }
+        if (v1_5 != 0) {
+            return v1_5.c;
+        } else {
+            return -1;
+        }
+    }
+
+    public static void j(android.content.Context p5, java.util.List p6)
+    {
+        if ((p5 != null) && ((p6 != null) && (!p6.isEmpty()))) {
+            java.util.Iterator v6_1 = p6.iterator();
+            while (v6_1.hasNext()) {
+                String[] v0_1 = ((com.mycompany.app.web.WebTabAdapter$WebTabItem) v6_1.next());
+                if (v0_1 != null) {
+                    String[] v0_2 = v0_1.c;
+                    if (v0_2 > 0) {
+                        String[] v0_4 = new String[] {Long.toString(v0_2)});
+                        com.mycompany.app.db.DbUtil.a(com.mycompany.app.db.book.DbBookTab.b(p5).getWritableDatabase(), "DbBookTab3_table", "_uid=?", v0_4);
+                        com.mycompany.app.db.book.DbTabState.e(p5, "_uid=?", v0_4);
+                        com.mycompany.app.db.book.DbTabThumb.e(p5, "_uid=?", v0_4);
+                    }
+                }
+            }
+        }
+        return;
+    }
+
+    public static void k(android.content.Context p3, long p4)
+    {
+        if ((p3 != null) && (p4 > 0)) {
+            String[] v4_2 = new String[] {Long.toString(p4)});
+            com.mycompany.app.db.DbUtil.a(com.mycompany.app.db.book.DbBookTab.b(p3).getWritableDatabase(), "DbBookTab3_table", "_uid=?", v4_2);
+            com.mycompany.app.db.book.DbTabState.e(p3, "_uid=?", v4_2);
+            com.mycompany.app.db.book.DbTabThumb.e(p3, "_uid=?", v4_2);
+        }
+        return;
+    }
+
+    public static void n(android.content.Context p3)
+    {
+        if (p3 != null) {
+            com.mycompany.app.db.DbUtil.a(com.mycompany.app.db.book.DbBookTab.b(p3).getWritableDatabase(), "DbBookTab3_table", 0, 0);
+            com.mycompany.app.db.DbUtil.a(com.mycompany.app.db.book.DbTabState.b(p3).getWritableDatabase(), "DbTabState_table", 0, 0);
+            com.mycompany.app.db.DbUtil.a(com.mycompany.app.db.book.DbTabThumb.b(p3).getWritableDatabase(), "DbTabThumb_table", 0, 0);
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public static void p(android.content.Context p3, boolean p4)
+    {
+        if (p3 != null) {
+            android.database.sqlite.SQLiteDatabase v4_2;
+            String[] v0_1 = new String[1];
+            if (p4 == null) {
+                v4_2 = "0";
+            } else {
+                v4_2 = "1";
+            }
+            v0_1[0] = v4_2;
+            com.mycompany.app.db.DbUtil.a(com.mycompany.app.db.book.DbBookTab.b(p3).getWritableDatabase(), "DbBookTab3_table", "_secret=?", v0_1);
+            com.mycompany.app.db.book.DbTabState.e(p3, "_secret=?", v0_1);
+            com.mycompany.app.db.book.DbTabThumb.e(p3, "_secret=?", v0_1);
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public static void w(android.content.Context p4, com.mycompany.app.web.WebTabAdapter$WebTabItem p5, boolean p6)
+    {
+        if (p4 != null) {
+            String v0_1 = com.mycompany.app.main.MainUtil.M2(p4, p5.j);
+            android.content.ContentValues v1_1 = new android.content.ContentValues();
+            v1_1.put("_secret", Integer.valueOf(p6));
+            v1_1.put("_uid", Long.valueOf(p5.c));
+            v1_1.put("_pid", Long.valueOf(p5.d));
+            v1_1.put("_gid", Long.valueOf(p5.e));
+            v1_1.put("_gname", p5.f);
+            v1_1.put("_color", Integer.valueOf(p5.g));
+            v1_1.put("_path", v0_1);
+            v1_1.put("_title", p5.k);
+            v1_1.put("_desk", Integer.valueOf(p5.l));
+            com.mycompany.app.db.DbUtil.e(com.mycompany.app.db.book.DbBookTab.b(p4).getWritableDatabase(), "DbBookTab3_table", v1_1);
+        }
+        return;
+    }
+
+    public static void x(android.content.Context p8, java.util.List p9)
+    {
+        if ((p8 != null) && ((p9 != null) && (!p9.isEmpty()))) {
+            java.util.Iterator v9_1 = p9.iterator();
+            while (v9_1.hasNext()) {
+                android.database.sqlite.SQLiteDatabase v0_1 = ((com.mycompany.app.web.WebTabAdapter$WebTabItem) v9_1.next());
+                if (v0_1 != null) {
+                    String[] v1_0 = v0_1.c;
+                    if ((v1_0 > 0) && (v0_1.d != 0)) {
+                        String[] v1_2 = new String[] {Long.toString(v1_0)});
+                        android.content.ContentValues v2_1 = new android.content.ContentValues();
+                        v2_1.put("_pid", Long.valueOf(v0_1.d));
+                        com.mycompany.app.db.DbUtil.h(com.mycompany.app.db.book.DbBookTab.b(p8).getWritableDatabase(), "DbBookTab3_table", v2_1, "_uid=?", v1_2);
+                    }
+                }
+            }
+        }
+        return;
+    }
+
+    public static void y(android.content.Context p3, long p4, long p6)
+    {
+        if ((p3 != null) && ((p4 > 0) && (p6 > 0))) {
+            String[] v4_2 = new String[] {Long.toString(p4)});
+            android.content.ContentValues v5_1 = new android.content.ContentValues();
+            v5_1.put("_gid", Long.valueOf(p6));
+            com.mycompany.app.db.DbUtil.h(com.mycompany.app.db.book.DbBookTab.b(p3).getWritableDatabase(), "DbBookTab3_table", v5_1, "_uid=?", v4_2);
+        }
+        return;
+    }
+
+    public final void onCreate(android.database.sqlite.SQLiteDatabase p2)
+    {
+        p2.execSQL("CREATE TABLE DbBookTab3_table (_id INTEGER PRIMARY KEY, _secret INTEGER, _uid INTEGER, _pid INTEGER, _gid INTEGER, _gname TEXT, _color INTEGER, _path TEXT, _title TEXT, _state TEXT, _desk INTEGER, _ikey TEXT, _icon BLOB, _tkey TEXT, _thumb BLOB, _ads TEXT, _pages TEXT, _rsv1 TEXT, _rsv2 TEXT, _rsv3 TEXT, _rsv4 INTEGER, _rsv5 INTEGER, _rsv6 INTEGER);");
+        return;
+    }
+
+    public final void onUpgrade(android.database.sqlite.SQLiteDatabase p1, int p2, int p3)
+    {
+        p1.execSQL("DROP TABLE IF EXISTS DbBookTab3_table");
+        p1.execSQL("CREATE TABLE DbBookTab3_table (_id INTEGER PRIMARY KEY, _secret INTEGER, _uid INTEGER, _pid INTEGER, _gid INTEGER, _gname TEXT, _color INTEGER, _path TEXT, _title TEXT, _state TEXT, _desk INTEGER, _ikey TEXT, _icon BLOB, _tkey TEXT, _thumb BLOB, _ads TEXT, _pages TEXT, _rsv1 TEXT, _rsv2 TEXT, _rsv3 TEXT, _rsv4 INTEGER, _rsv5 INTEGER, _rsv6 INTEGER);");
+        return;
+    }
+}

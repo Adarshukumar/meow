@@ -1,0 +1,163 @@
+package com.mycompany.app.setting;
+public class SettingTts extends com.mycompany.app.setting.SettingActivity {
+    public static final synthetic int I1;
+    public boolean D1;
+    public com.mycompany.app.view.MyDialogBottom E1;
+    public com.mycompany.app.dialog.DialogSetTts F1;
+    public com.mycompany.app.dialog.DialogEditIcon G1;
+    public boolean H1;
+
+    public SettingTts()
+    {
+        return;
+    }
+
+    public static boolean D0(android.content.Context p8)
+    {
+        if (p8 != null) {
+            int v3_0;
+            int v1_1 = com.mycompany.app.main.MainConst.m[5];
+            float v2_1 = com.mycompany.app.main.MainConst.l[5];
+            int v5 = 1;
+            if (!com.mycompany.app.pref.PrefTts.g) {
+                v3_0 = 0;
+            } else {
+                com.mycompany.app.pref.PrefTts.g = 0;
+                com.mycompany.app.pref.PrefSet.j(p8, 12, "mTtsMode");
+                v3_0 = 1;
+            }
+            if ((!android.text.TextUtils.isEmpty(com.mycompany.app.pref.PrefTts.h)) || ((Float.compare(com.mycompany.app.pref.PrefTts.i, 1065353216) != 0) || (Float.compare(com.mycompany.app.pref.PrefTts.j, 1065353216) != 0))) {
+                com.mycompany.app.pref.PrefTts.h = "";
+                com.mycompany.app.pref.PrefTts.i = 1065353216;
+                com.mycompany.app.pref.PrefTts.j = 1065353216;
+                boolean v6_7 = com.mycompany.app.pref.PrefTts.q(p8, 0);
+                v6_7.p("mTtsLang");
+                v6_7.p("mTtsRate");
+                v6_7.p("mTtsPitch");
+                v6_7.b();
+            }
+            if (!com.mycompany.app.pref.PrefTts.k) {
+                com.mycompany.app.pref.PrefTts.k = 1;
+                com.mycompany.app.pref.PrefSet.j(p8, 12, "mTtsIcon");
+                v3_0 = 1;
+            }
+            if ((com.mycompany.app.pref.PrefEditor.k == 0) && ((com.mycompany.app.pref.PrefEditor.l == v1_1) && (Float.compare(com.mycompany.app.pref.PrefEditor.m, v2_1) == 0))) {
+                v5 = v3_0;
+            } else {
+                com.mycompany.app.pref.PrefEditor.k = 0;
+                com.mycompany.app.pref.PrefEditor.l = v1_1;
+                com.mycompany.app.pref.PrefEditor.m = v2_1;
+                com.mycompany.app.pref.PrefEditor.n = com.mycompany.app.pref.PrefEditor.q(v1_1, 0);
+                com.mycompany.app.pref.PrefEditor v8_1 = com.mycompany.app.pref.PrefEditor.r(p8);
+                v8_1.p("mTtsAlpha");
+                v8_1.p("mTtsColor");
+                v8_1.p("mTtsPos");
+                v8_1.b();
+            }
+            return v5;
+        } else {
+            return 0;
+        }
+    }
+
+    public final void E0()
+    {
+        int v0_0 = this.E1;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.E1 = 0;
+        }
+        return;
+    }
+
+    public final void finish()
+    {
+        if (this.D1) {
+            int v1_1 = com.mycompany.app.pref.PrefTts.g;
+            if (this.H1 != v1_1) {
+                this.H1 = v1_1;
+                android.content.Intent v0_3 = new android.content.Intent();
+                v0_3.putExtra("EXTRA_TYPE", 60);
+                this.setResult(-1, v0_3);
+            }
+        }
+        super.finish();
+        return;
+    }
+
+    public final void onConfigurationChanged(android.content.res.Configuration p2)
+    {
+        super.onConfigurationChanged(p2);
+        com.mycompany.app.dialog.DialogSetTts v2_1 = this.F1;
+        if (v2_1 != null) {
+            v2_1.w(this.Z());
+        }
+        return;
+    }
+
+    public final void onCreate(android.os.Bundle p5)
+    {
+        super.onCreate(p5);
+        this.D1 = this.getIntent().getBooleanExtra("EXTRA_POPUP", 0);
+        this.H1 = com.mycompany.app.pref.PrefTts.g;
+        this.A0(com.mycompany.app.soulbrowser.R$layout.setting_list, com.mycompany.app.soulbrowser.R$string.tts_mode);
+        this.u1 = com.mycompany.app.main.MainApp.x1;
+        this.z0(0, new com.mycompany.app.setting.SettingTts$1(this));
+        this.y0(0, new com.mycompany.app.setting.SettingTts$2(this));
+        com.mycompany.app.setting.SettingListAdapter v5_9 = new com.mycompany.app.setting.SettingListAdapter(((java.util.ArrayList) this.s0()), 0, this.s1, new com.mycompany.app.setting.SettingTts$3(this));
+        this.t1 = v5_9;
+        this.r1.setAdapter(v5_9);
+        this.B0();
+        return;
+    }
+
+    public final void onPause()
+    {
+        super.onPause();
+        if (!this.isFinishing()) {
+            com.mycompany.app.dialog.DialogEditIcon v0_2 = this.F1;
+            if (v0_2 != null) {
+                v0_2.A();
+            }
+        } else {
+            this.E0();
+            com.mycompany.app.dialog.DialogEditIcon v0_3 = this.F1;
+            if (v0_3 != null) {
+                v0_3.dismiss();
+                this.F1 = 0;
+            }
+            com.mycompany.app.dialog.DialogEditIcon v0_0 = this.G1;
+            if (v0_0 != null) {
+                v0_0.dismiss();
+                this.G1 = 0;
+            }
+        }
+        return;
+    }
+
+    public final java.util.List s0()
+    {
+        java.util.ArrayList v1_3 = new StringBuilder();
+        v1_3.append(this.getString(com.mycompany.app.soulbrowser.R$string.stop_icon_info));
+        v1_3.append("\n");
+        v1_3.append(this.getString(com.mycompany.app.soulbrowser.R$string.long_move_guide));
+        String v6 = v1_3.toString();
+        int v10 = com.mycompany.app.pref.PrefEditor.q(com.mycompany.app.pref.PrefEditor.l, com.mycompany.app.pref.PrefEditor.k);
+        java.util.ArrayList v1_4 = new java.util.ArrayList();
+        v1_4.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(0, 1));
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v2_4 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v2_4(1, com.mycompany.app.soulbrowser.R$string.tts_on, com.mycompany.app.soulbrowser.R$string.tts_info_1, 1, com.mycompany.app.pref.PrefTts.g, 1);
+        v1_4.add(v2_4);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v2_6 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v2_6(2, com.mycompany.app.soulbrowser.R$string.detail_setting, 0, 0, 2);
+        v1_4.add(v2_6);
+        v1_4.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(3, 0));
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v2_9 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v2_9(4, com.mycompany.app.soulbrowser.R$string.stop_icon, v6, com.mycompany.app.pref.PrefTts.k, 1, 0);
+        v1_4.add(v2_9);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v2_11 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v2_11(5, com.mycompany.app.soulbrowser.R$string.icon_color, v10, 2, 0);
+        com.mycompany.app.dialog.a.w(v1_4, v2_11, 6, 0);
+        return v1_4;
+    }
+}

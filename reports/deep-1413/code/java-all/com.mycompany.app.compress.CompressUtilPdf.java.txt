@@ -1,0 +1,368 @@
+package com.mycompany.app.compress;
+public class CompressUtilPdf extends com.mycompany.app.compress.Compress {
+    public static boolean l;
+    public static boolean m;
+    public static boolean n;
+
+    public static void U(android.graphics.pdf.PdfRenderer p0, android.graphics.pdf.PdfRenderer$Page p1)
+    {
+        if (p1 != null) {
+            try {
+                p1.close();
+            } catch (Exception v1_1) {
+                v1_1.printStackTrace();
+            }
+            p0.close();
+            com.mycompany.app.compress.CompressUtilPdf.l = 0;
+            return;
+        }
+        try {
+        } catch (int v0_1) {
+            v0_1.printStackTrace();
+        }
+        com.mycompany.app.compress.CompressUtilPdf.l = 0;
+        return;
+    }
+
+    public static android.graphics.Rect V(android.graphics.Bitmap p16, int p17, int p18, int p19, int p20)
+    {
+        if (com.mycompany.app.main.MainUtil.I5(p16)) {
+            int v5_0 = p16.getWidth();
+            int v7 = p16.getHeight();
+            int v8_0 = p16.getPixel(p17, p18);
+            int v10_0 = p17;
+            int v12 = p17;
+            int v11_0 = 16;
+            while (v10_0 < (v5_0 / 2)) {
+                int v13_1 = (v11_0 + p18);
+                while (v13_1 < (v7 - p20)) {
+                    if (v8_0 == p16.getPixel(v10_0, v13_1)) {
+                        v13_1 += 16;
+                    } else {
+                    }
+                    int v8_1 = p16.getPixel(p17, p18);
+                    int v10_1 = p18;
+                    int v13_2 = p18;
+                    int v11_2 = 16;
+                    while (v10_1 < (v7 / 2)) {
+                        int v14_3 = (v11_2 + p17);
+                        while (v14_3 < (v5_0 - p19)) {
+                            if (v8_1 == p16.getPixel(v14_3, v10_1)) {
+                                v14_3 += 16;
+                            } else {
+                            }
+                            int v8_3 = ((v5_0 - 1) - p19);
+                            int v10_2 = p16.getPixel(v8_3, p18);
+                            int v14_4 = p19;
+                            int v11_4 = 16;
+                            while (v8_3 > (v5_0 / 2)) {
+                                int v15_3 = (v11_4 + p18);
+                                while (v15_3 < (v7 - p20)) {
+                                    if (v10_2 == p16.getPixel(v8_3, v15_3)) {
+                                        v15_3 += 16;
+                                    } else {
+                                    }
+                                    int v6_4 = ((v7 - 1) - p20);
+                                    int v8_4 = p16.getPixel(p17, v6_4);
+                                    int v11_6 = p20;
+                                    int v10_3 = 16;
+                                    while (v6_4 > (v7 / 2)) {
+                                        int v15_5 = (v10_3 + p17);
+                                        while (v15_5 < (v5_0 - p19)) {
+                                            if (v8_4 == p16.getPixel(v15_5, v6_4)) {
+                                                v15_5 += 16;
+                                            } else {
+                                            }
+                                            if ((v12 != p17) || ((v13_2 != p18) || ((v14_4 != p19) || (v11_6 != p20)))) {
+                                                if ((((v5_0 - (v12 + v14_4)) + v12) <= v5_0) && (((v7 - (v13_2 + v11_6)) + v13_2) <= v7)) {
+                                                    return new android.graphics.Rect(v12, v13_2, v14_4, v11_6);
+                                                } else {
+                                                    return 0;
+                                                }
+                                            } else {
+                                                return 0;
+                                            }
+                                        }
+                                        v10_3 = ((v10_3 + 2) / 16);
+                                        v11_6++;
+                                        v6_4--;
+                                    }
+                                }
+                                v11_4 = ((v11_4 + 2) / 16);
+                                v14_4++;
+                                v8_3--;
+                            }
+                        }
+                        v11_2 = ((v11_2 + 2) / 16);
+                        v13_2++;
+                        v10_1++;
+                    }
+                }
+                v11_0 = ((v11_0 + 2) / 16);
+                v12++;
+                v10_0++;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final void M()
+    {
+        this.j = 0;
+        if (android.os.Build$VERSION.SDK_INT > 22) {
+            android.graphics.pdf.PdfRenderer v1_0 = this.X();
+            if (v1_0 != null) {
+                try {
+                    this.j = v1_0.getPageCount();
+                } catch (int v0_2) {
+                    v0_2.printStackTrace();
+                }
+                com.mycompany.app.compress.CompressUtilPdf.U(v1_0, 0);
+            } else {
+                com.mycompany.app.compress.CompressUtilPdf.l = 0;
+            }
+        } else {
+            if (!com.mycompany.app.compress.CompressUtilPdf.l) {
+                com.mycompany.app.compress.CompressUtilPdf.l = 1;
+            } else {
+                com.mycompany.app.compress.CompressUtilPdf.m = 1;
+            }
+        }
+        return;
+    }
+
+    public final android.graphics.Bitmap W(int p9, int p10, boolean p11)
+    {
+        if (p9 >= null) {
+            if ((p10 <= 0) || (p9 < p10)) {
+                if (android.os.Build$VERSION.SDK_INT <= 22) {
+                    if (!com.mycompany.app.compress.CompressUtilPdf.l) {
+                        com.mycompany.app.compress.CompressUtilPdf.l = 1;
+                    } else {
+                        com.mycompany.app.compress.CompressUtilPdf.n = 1;
+                        return 0;
+                    }
+                }
+                int v1_2 = this.X();
+                if (v1_2 != 0) {
+                    try {
+                        if ((p10 != 0) || (p9 < v1_2.getPageCount())) {
+                            try {
+                                android.graphics.Bitmap v9_7 = v1_2.openPage(p9);
+                            } catch (android.graphics.Bitmap v9_8) {
+                                v9_8.printStackTrace();
+                                v9_7 = 0;
+                            }
+                            if (v9_7 != null) {
+                                int v10_15 = v9_7.getWidth();
+                                int v4 = v9_7.getHeight();
+                                if ((v10_15 != 0) && (v4 != 0)) {
+                                    int v5_0 = 1065353216;
+                                    if (p11 == 0) {
+                                        int v6_2 = com.mycompany.app.main.MainUtil.c3(this.a);
+                                        if (v6_2 == 0) {
+                                            int v6_3 = com.mycompany.app.main.MainUtil.f2();
+                                            if ((v10_15 <= v6_3) && (v4 <= v6_3)) {
+                                                int v5_10 = android.graphics.Bitmap.createBitmap(((int) (((float) v10_15) * v5_0)), ((int) (((float) v4) * v5_0)), android.graphics.Bitmap$Config.ARGB_8888);
+                                            } else {
+                                                int v5_1 = ((float) v6_3);
+                                                v5_0 = Math.min((v5_1 / ((float) v10_15)), (v5_1 / ((float) v4)));
+                                            }
+                                        } else {
+                                            v5_0 = (((float) Math.min(v6_2.x, v6_2.y)) / ((float) Math.min(v10_15, v4)));
+                                        }
+                                    } else {
+                                        int v6_9 = com.mycompany.app.main.MainApp.Z0;
+                                        if ((v10_15 <= v6_9) && (v4 <= v6_9)) {
+                                        } else {
+                                            int v5_6 = ((float) v6_9);
+                                            v5_0 = Math.min((v5_6 / ((float) v10_15)), (v5_6 / ((float) v4)));
+                                        }
+                                    }
+                                    if (com.mycompany.app.main.MainUtil.I5(v5_10)) {
+                                        try {
+                                            v5_10.eraseColor(-1);
+                                            v9_7.render(v5_10, 0, 0, 1);
+                                        } catch (int v3_6) {
+                                            v3_6.printStackTrace();
+                                        }
+                                        com.mycompany.app.compress.CompressUtilPdf.U(v1_2, v9_7);
+                                        if ((p11 == 0) && (com.mycompany.app.pref.PrefPdf.h)) {
+                                            android.graphics.Bitmap v9_1 = com.mycompany.app.compress.CompressUtilPdf.V(v5_10, 0, 0, 0, 0);
+                                            if (v9_1 != null) {
+                                                int v11_2 = com.mycompany.app.compress.CompressUtilPdf.V(v5_10, v9_1.left, v9_1.top, v9_1.right, v9_1.bottom);
+                                                if (v11_2 != 0) {
+                                                    v9_1 = v11_2;
+                                                }
+                                                int v11_3 = v5_10.getWidth();
+                                                int v1_1 = v5_10.getHeight();
+                                                int v2_3 = (v11_3 - (v9_1.left + v9_1.right));
+                                                int v3_4 = (v1_1 - (v9_1.top + v9_1.bottom));
+                                                if (v10_15 <= v4) {
+                                                    while (v2_3 > v3_4) {
+                                                        int v10_1 = v9_1.top;
+                                                        if ((v10_1 <= 0) && (v9_1.bottom <= 0)) {
+                                                            break;
+                                                        }
+                                                        if (v10_1 > 0) {
+                                                            v9_1.top = (v10_1 - 1);
+                                                        }
+                                                        int v10_3 = v9_1.bottom;
+                                                        if (v10_3 > 0) {
+                                                            v9_1.bottom = (v10_3 - 1);
+                                                        }
+                                                        v3_4 = (v1_1 - (v9_1.top + v9_1.bottom));
+                                                    }
+                                                } else {
+                                                    while (v2_3 <= v3_4) {
+                                                        int v10_7 = v9_1.left;
+                                                        if (v10_7 <= 0) {
+                                                            if (v9_1.right <= 0) {
+                                                                break;
+                                                            }
+                                                        }
+                                                        if (v10_7 > 0) {
+                                                            v9_1.left = (v10_7 - 1);
+                                                        }
+                                                        int v10_10 = v9_1.right;
+                                                        if (v10_10 > 0) {
+                                                            v9_1.right = (v10_10 - 1);
+                                                        }
+                                                        v2_3 = (v11_3 - (v9_1.left + v9_1.right));
+                                                    }
+                                                }
+                                                return android.graphics.Bitmap.createBitmap(v5_10, v9_1.left, v9_1.top, v2_3, v3_4);
+                                            } else {
+                                                return v5_10;
+                                            }
+                                        } else {
+                                            return v5_10;
+                                        }
+                                    } else {
+                                        com.mycompany.app.compress.CompressUtilPdf.U(v1_2, v9_7);
+                                        return 0;
+                                    }
+                                } else {
+                                    com.mycompany.app.compress.CompressUtilPdf.U(v1_2, 0);
+                                    return 0;
+                                }
+                            } else {
+                                com.mycompany.app.compress.CompressUtilPdf.U(v1_2, 0);
+                                return 0;
+                            }
+                        } else {
+                            com.mycompany.app.compress.CompressUtilPdf.U(v1_2, 0);
+                            return 0;
+                        }
+                    } catch (android.graphics.Bitmap v9_6) {
+                        v9_6.printStackTrace();
+                        com.mycompany.app.compress.CompressUtilPdf.U(v1_2, 0);
+                        return 0;
+                    }
+                } else {
+                    com.mycompany.app.compress.CompressUtilPdf.l = 0;
+                    return 0;
+                }
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final android.graphics.pdf.PdfRenderer X()
+    {
+        if (!android.text.TextUtils.isEmpty(this.b)) {
+            if (android.text.TextUtils.isEmpty(this.d)) {
+                this.d = com.mycompany.app.compress.CompressUtil.c(this.a, this.b);
+            }
+            try {
+                return new android.graphics.pdf.PdfRenderer(android.os.ParcelFileDescriptor.open(new java.io.File(this.d), 268435456));
+            } catch (Exception v0_5) {
+                v0_5.printStackTrace();
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final int i()
+    {
+        int v0_0 = this.a;
+        if (v0_0 != 0) {
+            return com.mycompany.app.data.DataPdf.m(v0_0).d();
+        } else {
+            return 0;
+        }
+    }
+
+    public final int j(String p2)
+    {
+        com.mycompany.app.data.DataPdf v0_0 = this.a;
+        if (v0_0 != null) {
+            return com.mycompany.app.data.DataPdf.m(v0_0).e(p2);
+        } else {
+            return 0;
+        }
+    }
+
+    public final com.mycompany.app.main.MainItem$ChildItem k(int p2)
+    {
+        com.mycompany.app.data.DataPdf v0_0 = this.a;
+        if (v0_0 != null) {
+            return com.mycompany.app.data.DataPdf.m(v0_0).f(p2);
+        } else {
+            return 0;
+        }
+    }
+
+    public final java.util.List l()
+    {
+        java.util.List v0_0 = this.a;
+        if (v0_0 != null) {
+            return com.mycompany.app.data.DataPdf.m(v0_0).a;
+        } else {
+            return 0;
+        }
+    }
+
+    public final int m(String p4)
+    {
+        if ((!android.text.TextUtils.isEmpty(p4)) && (!android.text.TextUtils.isEmpty(this.b))) {
+            int v0_2 = (this.b.length() + 1);
+            if (v0_2 < p4.length()) {
+                return com.mycompany.app.main.MainUtil.c6(p4.substring(v0_2));
+            } else {
+                return -1;
+            }
+        } else {
+            return -1;
+        }
+    }
+
+    public final String n(int p3)
+    {
+        if (!android.text.TextUtils.isEmpty(this.b)) {
+            StringBuilder v0_3 = new StringBuilder();
+            v0_3.append(this.b);
+            v0_3.append("/");
+            v0_3.append(p3);
+            return v0_3.toString();
+        } else {
+            return 0;
+        }
+    }
+
+    public final java.io.InputStream o(String p3)
+    {
+        return com.mycompany.app.main.MainUtil.e0(this.W(this.m(p3), this.j, 0));
+    }
+
+    public final android.graphics.Bitmap p(int p3)
+    {
+        return this.W(p3, this.j, 1);
+    }
+}

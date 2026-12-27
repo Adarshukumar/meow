@@ -1,0 +1,316 @@
+package com.mycompany.app.view;
+public class MyDialogLinear extends android.widget.LinearLayout {
+    public boolean c;
+    public com.mycompany.app.view.MyProgressDrawable j;
+    public boolean k;
+    public int l;
+    public int m;
+    public final int n;
+    public android.graphics.RectF o;
+    public int p;
+    public int q;
+    public android.graphics.Paint r;
+    public boolean s;
+    public int t;
+    public boolean u;
+
+    public MyDialogLinear(android.content.Context p1, android.util.AttributeSet p2)
+    {
+        int v1_2;
+        super(p1, p2);
+        if (!com.mycompany.app.main.MainApp.B1) {
+            v1_2 = -1;
+        } else {
+            v1_2 = -14606047;
+        }
+        super.setBackgroundColor(v1_2);
+        super.c = 1;
+        super.n = com.mycompany.app.main.MainApp.e1;
+        super.setOutlineProvider(new com.mycompany.app.view.MyDialogLinear$1(super));
+        super.setClipToOutline(1);
+        super.setFocusable(1);
+        super.setFocusableInTouchMode(1);
+        return;
+    }
+
+    public final void a(com.mycompany.app.view.MyProgressDrawable p8, int p9, int p10)
+    {
+        if (p8 != null) {
+            int v2_0;
+            int v0 = this.getWidth();
+            int v1_0 = this.getHeight();
+            int v2_1 = this.l;
+            int v3_0 = 0;
+            if ((v2_1 <= 0) || (v2_1 >= v1_0)) {
+                int v2_2 = this.m;
+                if ((v2_2 > 0) && (v2_2 < v1_0)) {
+                    v1_0 -= v2_2;
+                }
+                v2_0 = 0;
+            } else {
+                v2_0 = (v1_0 - v2_1);
+                v1_0 = v2_1;
+            }
+            int v4_1 = ((v0 - p9) / 2);
+            int v5_1 = ((v1_0 - p10) / 2);
+            if (v4_1 < 0) {
+                v4_1 = 0;
+            }
+            if (v5_1 >= 0) {
+                v3_0 = v5_1;
+            }
+            int v9_1 = (p9 + v4_1);
+            int v10_1 = (p10 + v3_0);
+            if (v9_1 <= v0) {
+                v0 = v9_1;
+            }
+            if (v10_1 <= v1_0) {
+                v1_0 = v0;
+            }
+            p8.setBounds(v4_1, (v3_0 + v2_0), v1_0, (v10_1 + v2_0));
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void b()
+    {
+        if (!this.k) {
+            this.c = 0;
+            this.o = 0;
+            this.r = 0;
+        } else {
+            this.k = 0;
+            this.u = 1;
+        }
+        com.mycompany.app.view.MyProgressDrawable v0_1 = this.j;
+        if (v0_1 != null) {
+            v0_1.stop();
+        }
+        this.j = 0;
+        return;
+    }
+
+    public final void c(int p3, int p4)
+    {
+        if ((this.q != p3) || (this.p != p4)) {
+            this.q = p3;
+            this.p = p4;
+            if ((p3 == null) || (p4 == 0)) {
+                this.o = 0;
+                this.r = 0;
+            } else {
+                if (this.o == null) {
+                    this.o = new android.graphics.RectF();
+                }
+                android.graphics.Paint v3_6 = (((float) this.p) / 1073741824);
+                this.o.set(v3_6, v3_6, (((float) this.getWidth()) - v3_6), (((float) this.getHeight()) - v3_6));
+                android.graphics.Paint v3_8 = new android.graphics.Paint();
+                this.r = v3_8;
+                v3_8.setAntiAlias(1);
+                this.r.setStyle(android.graphics.Paint$Style.STROKE);
+                this.r.setStrokeWidth(((float) this.p));
+                this.r.setColor(this.q);
+            }
+            this.invalidate();
+        }
+        return;
+    }
+
+    public final void d()
+    {
+        this.setOutlineProvider(new com.mycompany.app.view.MyDialogLinear$2(this));
+        this.setClipToOutline(1);
+        return;
+    }
+
+    public final void dispatchDraw(android.graphics.Canvas p2)
+    {
+        int v0_1;
+        super.dispatchDraw(p2);
+        if (!this.s) {
+            v0_1 = com.mycompany.app.main.MainUtil.i1();
+        } else {
+            v0_1 = this.t;
+        }
+        if (v0_1 != 0) {
+            p2.drawColor(v0_1);
+        }
+        return;
+    }
+
+    public final boolean dispatchTouchEvent(android.view.MotionEvent p2)
+    {
+        if (this.c) {
+            if (!this.u) {
+                return super.dispatchTouchEvent(p2);
+            } else {
+                return 1;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final void draw(android.graphics.Canvas p5)
+    {
+        if (this.c) {
+            super.draw(p5);
+            com.mycompany.app.view.MyProgressDrawable v0_3 = this.o;
+            if (v0_3 != null) {
+                android.graphics.Paint v1 = this.r;
+                if (v1 != null) {
+                    float v2_0 = this.n;
+                    p5.drawRoundRect(v0_3, ((float) v2_0), ((float) v2_0), v1);
+                }
+            }
+            if (this.k) {
+                com.mycompany.app.view.MyProgressDrawable v0_2 = this.j;
+                if (v0_2 != null) {
+                    v0_2.draw(p5);
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void e(int p2, int p3, boolean p4, boolean p5)
+    {
+        int v0_2;
+        this.k = p4;
+        if ((this.l == p2) && (this.m == p3)) {
+            v0_2 = 0;
+        } else {
+            v0_2 = 1;
+        }
+        this.l = p2;
+        this.m = p3;
+        if (p4 == 0) {
+            int v2_1 = this.j;
+            if (v2_1 != 0) {
+                v2_1.stop();
+            }
+        } else {
+            if (this.getVisibility() == 0) {
+                int v2_3 = this.j;
+                if (v2_3 != 0) {
+                    if (v0_2 != 0) {
+                        this.a(v2_3, com.mycompany.app.main.MainApp.s1, com.mycompany.app.main.MainApp.s1);
+                    }
+                } else {
+                    int v2_4 = -328966;
+                    if ((!p5) && (!com.mycompany.app.main.MainApp.B1)) {
+                        v2_4 = -13022805;
+                    }
+                    int v3_4 = new com.mycompany.app.view.MyProgressDrawable(((float) com.mycompany.app.main.MainApp.r1), v2_4);
+                    this.j = v3_4;
+                    v3_4.setCallback(this);
+                    this.a(this.j, com.mycompany.app.main.MainApp.s1, com.mycompany.app.main.MainApp.s1);
+                    this.verifyDrawable(this.j);
+                }
+                this.j.start();
+            }
+        }
+        this.invalidate();
+        return;
+    }
+
+    public final void invalidate()
+    {
+        if (this.c) {
+            super.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onAttachedToWindow()
+    {
+        super.onAttachedToWindow();
+        if ((this.k) && (this.getVisibility() == 0)) {
+            com.mycompany.app.view.MyProgressDrawable v0_2 = this.j;
+            if (v0_2 != null) {
+                v0_2.start();
+            }
+        }
+        return;
+    }
+
+    public final void onDetachedFromWindow()
+    {
+        com.mycompany.app.view.MyProgressDrawable v0 = this.j;
+        if (v0 != null) {
+            v0.stop();
+        }
+        super.onDetachedFromWindow();
+        return;
+    }
+
+    public final void onSizeChanged(int p2, int p3, int p4, int p5)
+    {
+        super.onSizeChanged(p2, p3, p4, p5);
+        this.a(this.j, com.mycompany.app.main.MainApp.s1, com.mycompany.app.main.MainApp.s1);
+        android.graphics.RectF v4_2 = this.o;
+        if (v4_2 != null) {
+            float v5_4 = (((float) this.p) / 1073741824);
+            v4_2.set(v5_4, v5_4, (((float) p2) - v5_4), (((float) p3) - v5_4));
+        }
+        this.invalidate();
+        return;
+    }
+
+    public final void onVisibilityChanged(android.view.View p1, int p2)
+    {
+        super.onVisibilityChanged(p1, p2);
+        if (this.k) {
+            com.mycompany.app.view.MyProgressDrawable v1_2 = this.j;
+            if (v1_2 != null) {
+                if (p2 != 0) {
+                    v1_2.stop();
+                } else {
+                    v1_2.start();
+                }
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public void setBlockTouch(boolean p1)
+    {
+        this.u = p1;
+        return;
+    }
+
+    public void setFilterColor(int p2)
+    {
+        this.s = 1;
+        if (this.t != p2) {
+            this.t = p2;
+            this.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final boolean verifyDrawable(android.graphics.drawable.Drawable p3)
+    {
+        if ((p3) || (this.j != null)) {
+            if ((!p3) || (!p3.equals(this.j))) {
+                return super.verifyDrawable(p3);
+            } else {
+                return 1;
+            }
+        } else {
+            return 1;
+        }
+    }
+}

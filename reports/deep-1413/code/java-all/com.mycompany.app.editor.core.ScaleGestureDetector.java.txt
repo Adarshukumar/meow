@@ -1,0 +1,113 @@
+package com.mycompany.app.editor.core;
+public class ScaleGestureDetector {
+    public final com.mycompany.app.editor.core.ScaleGestureDetector$OnScaleGestureListener a;
+    public boolean b;
+    public android.view.MotionEvent c;
+    public android.view.MotionEvent d;
+    public final com.mycompany.app.editor.core.Vector2D e;
+    public float f;
+    public float g;
+    public float h;
+    public float i;
+    public float j;
+    public float k;
+    public float l;
+    public float m;
+    public float n;
+    public float o;
+    public float p;
+    public boolean q;
+    public int r;
+    public int s;
+    public boolean t;
+
+    public ScaleGestureDetector(com.mycompany.app.editor.core.ScaleGestureDetector$OnScaleGestureListener p1)
+    {
+        this.a = p1;
+        this.e = new com.mycompany.app.editor.core.Vector2D();
+        return;
+    }
+
+    public static int a(int p1, int p2, android.view.MotionEvent p3)
+    {
+        int v0 = p3.getPointerCount();
+        int v1_1 = p3.findPointerIndex(p1);
+        int v3_1 = 0;
+        while (v3_1 < v0) {
+            if ((v3_1 == p2) || (v3_1 == v1_1)) {
+                v3_1++;
+            } else {
+                return v3_1;
+            }
+        }
+        return -1;
+    }
+
+    public final void b()
+    {
+        int v0_0 = this.c;
+        if (v0_0 != 0) {
+            v0_0.recycle();
+            this.c = 0;
+        }
+        int v0_1 = this.d;
+        if (v0_1 != 0) {
+            v0_1.recycle();
+            this.d = 0;
+        }
+        this.b = 0;
+        this.r = -1;
+        this.s = -1;
+        this.q = 0;
+        return;
+    }
+
+    public final void c(android.view.MotionEvent p14, android.view.View p15)
+    {
+        float v15_0 = this.d;
+        if (v15_0 != 0) {
+            v15_0.recycle();
+        }
+        this.d = android.view.MotionEvent.obtain(p14);
+        this.l = -1082130432;
+        this.m = -1082130432;
+        this.n = -1082130432;
+        float v15_1 = this.e;
+        v15_1.set(0, 0);
+        android.view.MotionEvent v0_1 = this.c;
+        int v1_1 = v0_1.findPointerIndex(this.r);
+        int v2_1 = v0_1.findPointerIndex(this.s);
+        int v3_1 = p14.findPointerIndex(this.r);
+        int v4_1 = p14.findPointerIndex(this.s);
+        if ((v1_1 >= 0) && ((v2_1 >= 0) && ((v3_1 >= 0) && (v4_1 >= 0)))) {
+            float v5 = v0_1.getX(v1_1);
+            float v6 = v0_1.getY(v1_1);
+            float v7_0 = v0_1.getX(v2_1);
+            float v8_0 = v0_1.getY(v2_1);
+            float v9 = p14.getX(v3_1);
+            float v10 = p14.getY(v3_1);
+            float v7_1 = (v7_0 - v5);
+            float v8_1 = (v8_0 - v6);
+            float v11_1 = (p14.getX(v4_1) - v9);
+            float v12_1 = (p14.getY(v4_1) - v10);
+            v15_1.set(v11_1, v12_1);
+            this.h = v7_1;
+            this.i = v8_1;
+            this.j = v11_1;
+            this.k = v12_1;
+            this.f = ((v11_1 * 1056964608) + v9);
+            this.g = ((v12_1 * 1056964608) + v10);
+            p14.getEventTime();
+            v0_1.getEventTime();
+            this.o = (p14.getPressure(v4_1) + p14.getPressure(v3_1));
+            this.p = (v0_1.getPressure(v2_1) + v0_1.getPressure(v1_1));
+            return;
+        } else {
+            this.q = 1;
+            if (this.b) {
+                this.a.getClass();
+            }
+            return;
+        }
+    }
+}

@@ -1,0 +1,116 @@
+package com.mycompany.app.dialog;
+public class DialogSetCookie extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int b0;
+    public android.app.Activity S;
+    public android.content.Context T;
+    public com.mycompany.app.dialog.DialogSetFull$DialogApplyListener U;
+    public com.mycompany.app.view.MyRecyclerView V;
+    public com.mycompany.app.view.MyLineText W;
+    public com.mycompany.app.setting.SettingListAdapter X;
+    public int Y;
+    public int Z;
+    public android.widget.PopupMenu a0;
+
+    public DialogSetCookie(com.mycompany.app.web.WebViewActivity p1, com.mycompany.app.dialog.DialogSetFull$DialogApplyListener p2)
+    {
+        super(p1);
+        super.S = p1;
+        super.T = super.getContext();
+        super.U = p2;
+        super.Y = com.mycompany.app.pref.PrefWeb.B;
+        super.Z = com.mycompany.app.pref.PrefWeb.C;
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_set_list, new com.mycompany.app.dialog.DialogSetCookie$1(super));
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.T != null) {
+            com.mycompany.app.setting.SettingListAdapter v0_4 = this.a0;
+            if (v0_4 != null) {
+                v0_4.dismiss();
+                this.a0 = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_5 = this.V;
+            if (v0_5 != null) {
+                v0_5.m0();
+                this.V = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_1 = this.W;
+            if (v0_1 != null) {
+                v0_1.q();
+                this.W = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_2 = this.X;
+            if (v0_2 != null) {
+                v0_2.w();
+                this.X = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.U = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void t(com.mycompany.app.setting.SettingListAdapter$ViewHolder p8, int p9)
+    {
+        if (this.S != null) {
+            com.mycompany.app.dialog.DialogSetCookie$4 v0_5 = this.a0;
+            if (v0_5 == null) {
+                if (v0_5 != null) {
+                    v0_5.dismiss();
+                    this.a0 = 0;
+                }
+                if (p8 != null) {
+                    android.os.Handler v8_6 = p8.C;
+                    if (v8_6 != null) {
+                        if (!com.mycompany.app.main.MainApp.B1) {
+                            this.a0 = new android.widget.PopupMenu(this.S, v8_6);
+                        } else {
+                            this.a0 = new android.widget.PopupMenu(new android.view.ContextThemeWrapper(this.S, com.mycompany.app.soulbrowser.R$style.MenuThemeDark), v8_6);
+                        }
+                        int v1_3;
+                        android.os.Handler v8_2 = this.a0.getMenu();
+                        if (p9 != 1) {
+                            v1_3 = this.Y;
+                        } else {
+                            v1_3 = this.Z;
+                        }
+                        int v2_2 = com.mycompany.app.main.MainConst.L.length;
+                        int v4 = 0;
+                        while (v4 < v2_2) {
+                            int v5_2;
+                            int v5_1 = com.mycompany.app.main.MainConst.L[v4];
+                            android.view.MenuItem v6_3 = v8_2.add(0, v4, 0, com.mycompany.app.main.MainConst.M[v5_1]).setCheckable(1);
+                            if (v1_3 != v5_1) {
+                                v5_2 = 0;
+                            } else {
+                                v5_2 = 1;
+                            }
+                            v6_3.setChecked(v5_2);
+                            v4++;
+                        }
+                        this.a0.setOnMenuItemClickListener(new com.mycompany.app.dialog.DialogSetCookie$4(this, v2_2, p9));
+                        this.a0.setOnDismissListener(new com.mycompany.app.dialog.DialogSetCookie$5(this));
+                        android.os.Handler v8_5 = this.m;
+                        if (v8_5 != null) {
+                            v8_5.post(new com.mycompany.app.dialog.DialogSetCookie$6(this));
+                        } else {
+                            return;
+                        }
+                    }
+                }
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+}

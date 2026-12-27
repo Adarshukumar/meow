@@ -1,0 +1,254 @@
+package com.mycompany.app.dialog;
+public class DialogDownList extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int C0;
+    public String A0;
+    public final com.bumptech.glide.request.RequestListener B0;
+    public com.mycompany.app.main.MainActivity S;
+    public android.content.Context T;
+    public com.mycompany.app.dialog.DialogSetFull$DialogApplyListener U;
+    public String V;
+    public String W;
+    public java.util.List X;
+    public com.mycompany.app.view.MyDialogLinear Y;
+    public com.mycompany.app.view.MyRoundImage Z;
+    public android.widget.TextView a0;
+    public android.widget.TextView b0;
+    public android.widget.TextView c0;
+    public com.mycompany.app.view.MyEditText d0;
+    public android.widget.FrameLayout e0;
+    public com.mycompany.app.view.MyButtonText f0;
+    public com.mycompany.app.view.MyLineFrame g0;
+    public android.widget.TextView h0;
+    public com.mycompany.app.view.MyEditText i0;
+    public android.widget.FrameLayout j0;
+    public com.mycompany.app.view.MyButtonText k0;
+    public android.widget.FrameLayout l0;
+    public android.widget.TextView m0;
+    public android.widget.TextView n0;
+    public android.widget.TextView o0;
+    public com.mycompany.app.dialog.DialogDownList$DialogTask p0;
+    public String q0;
+    public boolean r0;
+    public com.bumptech.glide.RequestManager s0;
+    public java.util.List t0;
+    public String u0;
+    public android.widget.PopupMenu v0;
+    public String w0;
+    public String x0;
+    public String y0;
+    public final com.bumptech.glide.request.RequestListener z0;
+
+    public DialogDownList(com.mycompany.app.main.MainActivity p2, String p3, java.util.List p4, String p5, com.mycompany.app.dialog.DialogSetFull$DialogApplyListener p6)
+    {
+        super(p2);
+        super.z0 = new com.mycompany.app.dialog.DialogDownList$15(super);
+        super.B0 = new com.mycompany.app.dialog.DialogDownList$17(super);
+        super.S = p2;
+        super.T = super.getContext();
+        super.U = p6;
+        super.V = p5;
+        super.W = p3;
+        super.X = p4;
+        super.k(new com.mycompany.app.dialog.DialogDownList$1(super));
+        return;
+    }
+
+    public static void t(com.mycompany.app.dialog.DialogDownList p8)
+    {
+        int v0_0 = p8.X;
+        if ((v0_0 != 0) && ((!v0_0.isEmpty()) && ((p8.T != null) && (p8.d0 != null)))) {
+            if (!android.text.TextUtils.isEmpty(com.mycompany.app.pref.PrefPath.o)) {
+                String v1_2 = com.mycompany.app.main.MainUtil.N0(p8.d0, 1);
+                if (!android.text.TextUtils.isEmpty(v1_2)) {
+                    String v3_1 = v1_2.getBytes();
+                    if ((v3_1 == null) || (v3_1.length <= 200)) {
+                        v1_2 = com.mycompany.app.main.MainUtil.d3(v1_2);
+                    } else {
+                        p8.d0.setElineColor(-14784824);
+                        p8.i0.setElineColor(-2434342);
+                        com.mycompany.app.main.MainUtil.x7(p8.T, com.mycompany.app.soulbrowser.R$string.long_name);
+                        return;
+                    }
+                }
+                String v3_4 = com.mycompany.app.main.MainUtil.N0(p8.i0, 1);
+                if (!android.text.TextUtils.isEmpty(v3_4)) {
+                    int v7_1 = v3_4.getBytes();
+                    if ((v7_1 == 0) || (v7_1.length <= 200)) {
+                        v3_4 = com.mycompany.app.main.MainUtil.d3(v3_4);
+                    } else {
+                        p8.d0.setElineColor(-2434342);
+                        p8.i0.setElineColor(-14784824);
+                        com.mycompany.app.main.MainUtil.x7(p8.T, com.mycompany.app.soulbrowser.R$string.long_name);
+                        return;
+                    }
+                }
+                com.mycompany.app.main.MainUtil.C4(p8.T, p8.d0);
+                com.mycompany.app.dialog.DialogDownList$18 v4_2 = p8.U;
+                if (v4_2 != null) {
+                    v4_2.a();
+                }
+                int v5_4;
+                p8.setCanceledOnTouchOutside(0);
+                p8.o0.setActivated(1);
+                p8.o0.setText(com.mycompany.app.soulbrowser.R$string.cancel);
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    v5_4 = -16777216;
+                } else {
+                    v5_4 = -328966;
+                }
+                p8.o0.setTextColor(v5_4);
+                com.mycompany.app.dialog.DialogDownList$18 v4_7 = p8.p0;
+                if (v4_7 != null) {
+                    v4_7.c = 1;
+                }
+                p8.p0 = 0;
+                android.widget.TextView v2_2 = p8.o0;
+                if (v2_2 != null) {
+                    v2_2.post(new com.mycompany.app.dialog.DialogDownList$18(p8, v1_2, v3_4, v0_0));
+                }
+            } else {
+                com.mycompany.app.main.MainUtil.x7(p8.T, com.mycompany.app.soulbrowser.R$string.select_dir);
+            }
+        }
+        return;
+    }
+
+    public final void cancel()
+    {
+        this.v();
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.T != null) {
+            int v0_2 = this.p0;
+            if (v0_2 != 0) {
+                v0_2.c = 1;
+            }
+            this.p0 = 0;
+            com.mycompany.app.view.MyButtonText v1_0 = this.v0;
+            if (v1_0 != null) {
+                v1_0.dismiss();
+                this.v0 = 0;
+            }
+            if (this.s0 != null) {
+                this.s0 = 0;
+            }
+            com.mycompany.app.view.MyButtonText v1_2 = this.Y;
+            if (v1_2 != null) {
+                v1_2.b();
+                this.Y = 0;
+            }
+            com.mycompany.app.view.MyButtonText v1_3 = this.Z;
+            if (v1_3 != null) {
+                v1_3.l();
+                this.Z = 0;
+            }
+            com.mycompany.app.view.MyButtonText v1_4 = this.d0;
+            if (v1_4 != null) {
+                v1_4.c();
+                this.d0 = 0;
+            }
+            com.mycompany.app.view.MyButtonText v1_5 = this.f0;
+            if (v1_5 != null) {
+                v1_5.s();
+                this.f0 = 0;
+            }
+            com.mycompany.app.view.MyButtonText v1_6 = this.g0;
+            if (v1_6 != null) {
+                v1_6.a();
+                this.g0 = 0;
+            }
+            com.mycompany.app.view.MyButtonText v1_7 = this.i0;
+            if (v1_7 != null) {
+                v1_7.c();
+                this.i0 = 0;
+            }
+            com.mycompany.app.view.MyButtonText v1_8 = this.k0;
+            if (v1_8 != null) {
+                v1_8.s();
+                this.k0 = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.U = 0;
+            this.V = 0;
+            this.W = 0;
+            this.X = 0;
+            this.a0 = 0;
+            this.b0 = 0;
+            this.c0 = 0;
+            this.e0 = 0;
+            this.h0 = 0;
+            this.j0 = 0;
+            this.l0 = 0;
+            this.m0 = 0;
+            this.n0 = 0;
+            this.o0 = 0;
+            this.q0 = 0;
+            this.t0 = 0;
+            this.u0 = 0;
+            this.w0 = 0;
+            this.x0 = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final boolean u(int p2, int p3, android.content.Intent p4)
+    {
+        if (p2 != 20) {
+            return 0;
+        } else {
+            if ((p3 == -1) && (p4)) {
+                android.content.Context v2_5 = p4.getData();
+                if (v2_5 != null) {
+                    com.mycompany.app.dialog.DialogDownList$14 v3_1 = com.mycompany.app.main.MainUri.a(v2_5);
+                    if (!android.text.TextUtils.isEmpty(v3_1)) {
+                        if ((!android.text.TextUtils.isEmpty(v3_1)) && (!v3_1.equals(com.mycompany.app.pref.PrefPath.o))) {
+                            com.mycompany.app.pref.PrefPath.o = v3_1;
+                            this.k(new com.mycompany.app.dialog.DialogDownList$14(this));
+                        }
+                        com.mycompany.app.main.MainUtil.R6(this.T, v2_5);
+                    } else {
+                        com.mycompany.app.main.MainUtil.x7(this.T, com.mycompany.app.soulbrowser.R$string.invalid_path);
+                        return 1;
+                    }
+                } else {
+                    com.mycompany.app.main.MainUtil.x7(this.T, com.mycompany.app.soulbrowser.R$string.invalid_path);
+                    return 1;
+                }
+            }
+            return 1;
+        }
+    }
+
+    public final void v()
+    {
+        if ((this.Y != null) && (this.p0 != null)) {
+            int v2_2;
+            this.o0.setEnabled(0);
+            this.o0.setActivated(1);
+            this.o0.setText(com.mycompany.app.soulbrowser.R$string.canceling);
+            if (!com.mycompany.app.main.MainApp.B1) {
+                v2_2 = -2434342;
+            } else {
+                v2_2 = -8355712;
+            }
+            this.o0.setTextColor(v2_2);
+            int v0_3 = this.p0;
+            if (v0_3 != 0) {
+                v0_3.c = 1;
+            }
+            this.p0 = 0;
+            return;
+        } else {
+            this.dismiss();
+            return;
+        }
+    }
+}

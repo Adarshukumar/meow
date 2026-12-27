@@ -1,0 +1,140 @@
+package com.mycompany.app.main.list;
+public class MainListImage extends com.mycompany.app.setting.CastActivity {
+    public boolean j1;
+    public int k1;
+    public String l1;
+    public com.mycompany.app.view.MyStatusRelative m1;
+    public com.mycompany.app.main.MainListView n1;
+
+    public MainListImage()
+    {
+        return;
+    }
+
+    public final boolean dispatchTouchEvent(android.view.MotionEvent p2)
+    {
+        com.mycompany.app.main.MainListView v0 = this.n1;
+        if (v0 != null) {
+            v0.m(p2);
+            return super.dispatchTouchEvent(p2);
+        } else {
+            return 0;
+        }
+    }
+
+    public final void onBackPressed()
+    {
+        boolean v0_0 = this.n1;
+        if ((!v0_0) || (!v0_0.G())) {
+            super.onBackPressed();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onConfigurationChanged(android.content.res.Configuration p3)
+    {
+        super.onConfigurationChanged(p3);
+        android.view.Window v0_0 = this.n1;
+        if (v0_0 != null) {
+            if (v0_0.T(p3)) {
+                com.mycompany.app.view.MyStatusRelative v3_2 = this.m1;
+                if (v3_2 != null) {
+                    int v1_1;
+                    android.view.Window v0_1 = this.getWindow();
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        v1_1 = -460552;
+                    } else {
+                        v1_1 = -16777216;
+                    }
+                    v3_2.b(v0_1, v1_1);
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onCreate(android.os.Bundle p5)
+    {
+        com.mycompany.app.list.ListTask v0_3;
+        super.onCreate(p5);
+        this.j1 = 1;
+        com.mycompany.app.main.MainUtil.N6(this);
+        this.k1 = this.getIntent().getIntExtra("EXTRA_TYPE", 1);
+        this.l1 = this.getIntent().getStringExtra("EXTRA_PATH");
+        com.mycompany.app.list.ListTask v0_2 = this.k1;
+        if (v0_2 != 2) {
+            if (v0_2 != 3) {
+                v0_3 = com.mycompany.app.soulbrowser.R$string.album;
+            } else {
+                v0_3 = com.mycompany.app.soulbrowser.R$string.zip;
+            }
+        } else {
+            v0_3 = com.mycompany.app.soulbrowser.R$string.pdf;
+        }
+        this.setContentView(com.mycompany.app.soulbrowser.R$layout.main_list_image);
+        String v1_6 = ((com.mycompany.app.view.MyStatusRelative) this.findViewById(com.mycompany.app.soulbrowser.R$id.main_layout));
+        this.m1 = v1_6;
+        v1_6.setWindow(this.getWindow());
+        this.initMainScreenOn(this.m1);
+        String v1_9 = new com.mycompany.app.main.MainListView$ListViewConfig();
+        android.content.Context v2_1 = this.k1;
+        if (v2_1 != 12) {
+            v1_9.a = v2_1;
+        } else {
+            v1_9.a = 1;
+        }
+        v1_9.d = 1;
+        v1_9.e = this.m1;
+        v1_9.f = v0_3;
+        v1_9.g = com.mycompany.app.main.MainApp.V0;
+        v1_9.h = 1;
+        v1_9.j = 0;
+        v1_9.k = 0;
+        com.mycompany.app.list.ListTask v0_7 = new com.mycompany.app.main.MainListView(this, this.N0, v1_9, new com.mycompany.app.main.list.MainListImage$1(this));
+        this.n1 = v0_7;
+        com.mycompany.app.list.ListTask v0_8 = v0_7.h0;
+        if (v0_8 != null) {
+            v0_8.l(this.l1, 0, 0);
+        }
+        return;
+    }
+
+    public final void onDestroy()
+    {
+        super.onDestroy();
+        com.mycompany.app.main.MainListView v0 = this.n1;
+        if (v0 != null) {
+            v0.H();
+            this.n1 = 0;
+        }
+        this.l1 = 0;
+        this.m1 = 0;
+        return;
+    }
+
+    public final void onPause()
+    {
+        super.onPause();
+        com.mycompany.app.main.MainListView v0 = this.n1;
+        if (v0 != null) {
+            v0.J(this.isFinishing());
+        }
+        return;
+    }
+
+    public final void onResume()
+    {
+        super.onResume();
+        int v0_1 = (this.j1 ^ 1);
+        this.j1 = 0;
+        com.mycompany.app.main.MainListView v1_1 = this.n1;
+        if (v1_1 != null) {
+            v1_1.K(v0_1, v0_1);
+        }
+        return;
+    }
+}

@@ -1,0 +1,178 @@
+package com.mycompany.app.dialog;
+public class DialogSetPrivacy extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int e0;
+    public com.mycompany.app.main.MainActivity S;
+    public android.content.Context T;
+    public com.mycompany.app.dialog.DialogSetPrivacy$TabDeletedListener U;
+    public final boolean V;
+    public int W;
+    public com.mycompany.app.view.MyDialogLinear X;
+    public com.mycompany.app.view.MyButtonImage Y;
+    public com.mycompany.app.view.MyRecyclerView Z;
+    public com.mycompany.app.view.MyLineText a0;
+    public com.mycompany.app.setting.SettingListAdapter b0;
+    public boolean c0;
+    public final boolean d0;
+
+    public DialogSetPrivacy(com.mycompany.app.main.MainActivity p1, boolean p2, boolean p3, com.mycompany.app.dialog.DialogSetPrivacy$TabDeletedListener p4)
+    {
+        super(p1);
+        super.S = p1;
+        super.T = super.getContext();
+        super.U = p4;
+        super.V = p2;
+        super.d0 = p3;
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_set_option, new com.mycompany.app.dialog.DialogSetPrivacy$1(super));
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.T != null) {
+            if (this.c0) {
+                this.c0 = 0;
+                com.mycompany.app.setting.SettingListAdapter v0_6 = this.U;
+                if (v0_6 != null) {
+                    v0_6.a();
+                }
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_1 = this.X;
+            if (v0_1 != null) {
+                v0_1.b();
+                this.X = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_2 = this.Y;
+            if (v0_2 != null) {
+                v0_2.h();
+                this.Y = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_3 = this.Z;
+            if (v0_3 != null) {
+                v0_3.m0();
+                this.Z = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_4 = this.a0;
+            if (v0_4 != null) {
+                v0_4.q();
+                this.a0 = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_5 = this.b0;
+            if (v0_5 != null) {
+                v0_5.w();
+                this.b0 = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.U = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final java.util.ArrayList t()
+    {
+        java.util.ArrayList v1_0 = this.a0;
+        if (v1_0 != null) {
+            if (!this.V) {
+                this.W = com.mycompany.app.pref.PrefWeb.n;
+                v1_0.setText(com.mycompany.app.soulbrowser.R$string.delete);
+                this.u();
+            } else {
+                this.W = com.mycompany.app.pref.PrefWeb.o;
+                v1_0.setText(com.mycompany.app.soulbrowser.R$string.apply);
+            }
+            int v11;
+            java.util.ArrayList v1_2 = this.W;
+            int v5 = 1;
+            if ((v1_2 & 2) != 2) {
+                v11 = 0;
+            } else {
+                v11 = 1;
+            }
+            int v17;
+            if ((v1_2 & 4) != 4) {
+                v17 = 0;
+            } else {
+                v17 = 1;
+            }
+            int v23;
+            if ((v1_2 & 8) != 8) {
+                v23 = 0;
+            } else {
+                v23 = 1;
+            }
+            int v29;
+            if ((v1_2 & 16) != 16) {
+                v29 = 0;
+            } else {
+                v29 = 1;
+            }
+            int v35;
+            if ((v1_2 & 32) != 32) {
+                v35 = 0;
+            } else {
+                v35 = 1;
+            }
+            int v41;
+            if ((v1_2 & 64) != 64) {
+                v41 = 0;
+            } else {
+                v41 = 1;
+            }
+            java.util.ArrayList v1_5 = new java.util.ArrayList();
+            com.mycompany.app.setting.SettingListAdapter$SettingItem v2_9 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+            v2_9(0, com.mycompany.app.soulbrowser.R$string.recent_search, 0, 0, v11, this.V);
+            v1_5.add(v2_9);
+            com.mycompany.app.setting.SettingListAdapter$SettingItem v2_11 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+            v2_11(1, com.mycompany.app.soulbrowser.R$string.history, 0, 0, v17, this.V);
+            v1_5.add(v2_11);
+            com.mycompany.app.setting.SettingListAdapter$SettingItem v2_12 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+            v2_12(2, com.mycompany.app.soulbrowser.R$string.cookie, com.mycompany.app.soulbrowser.R$string.cookie_info, 0, v23, this.V);
+            v1_5.add(v2_12);
+            com.mycompany.app.setting.SettingListAdapter$SettingItem v2_14 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+            v2_14(3, com.mycompany.app.soulbrowser.R$string.cache, com.mycompany.app.soulbrowser.R$string.cache_info, 0, v29, this.V);
+            v1_5.add(v2_14);
+            com.mycompany.app.setting.SettingListAdapter$SettingItem v2_15 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+            v2_15(4, com.mycompany.app.soulbrowser.R$string.normal_tab, 0, 0, v35, this.V);
+            v1_5.add(v2_15);
+            com.mycompany.app.setting.SettingListAdapter$SettingItem v2_16 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+            v2_16(5, com.mycompany.app.soulbrowser.R$string.secret_tab, 0, 0, v41, this.V);
+            v1_5.add(v2_16);
+            return v1_5;
+        } else {
+            return 0;
+        }
+    }
+
+    public final void u()
+    {
+        com.mycompany.app.view.MyLineText v0_0 = this.a0;
+        if (v0_0 != null) {
+            if (this.W != 0) {
+                int v1_6;
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    v1_6 = -14784824;
+                } else {
+                    v1_6 = -328966;
+                }
+                v0_0.setTextColor(v1_6);
+                this.a0.setEnabled(1);
+            } else {
+                int v1_2;
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    v1_2 = -2434342;
+                } else {
+                    v1_2 = -8355712;
+                }
+                v0_0.setTextColor(v1_2);
+                this.a0.setEnabled(0);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+}

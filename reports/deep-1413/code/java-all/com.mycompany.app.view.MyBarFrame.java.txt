@@ -1,0 +1,241 @@
+package com.mycompany.app.view;
+public class MyBarFrame extends android.widget.LinearLayout {
+    public boolean c;
+    public int j;
+    public final float k;
+    public android.graphics.Paint l;
+    public int m;
+    public boolean n;
+    public boolean o;
+    public boolean p;
+    public boolean q;
+    public int r;
+
+    public MyBarFrame(android.content.Context p2, android.util.AttributeSet p3)
+    {
+        super(p2, p3);
+        float v2_2 = ((float) com.mycompany.app.main.MainApp.g1);
+        super.k = (v2_2 / 1073741824);
+        android.graphics.Paint v3_6 = new android.graphics.Paint();
+        super.l = v3_6;
+        v3_6.setAntiAlias(1);
+        super.l.setStyle(android.graphics.Paint$Style.STROKE);
+        super.l.setStrokeWidth(v2_2);
+        return;
+    }
+
+    private void setChildAlpha(float p4)
+    {
+        int v0 = this.getChildCount();
+        if (v0 != 0) {
+            int v1 = 0;
+            while (v1 < v0) {
+                android.view.View v2 = this.getChildAt(v1);
+                if (v2 != null) {
+                    v2.setAlpha(p4);
+                }
+                v1++;
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    private void setRoundClip(boolean p4)
+    {
+        if (!this.c) {
+            if (this.p != p4) {
+                this.p = p4;
+            } else {
+                return;
+            }
+        } else {
+            boolean v0_2 = com.mycompany.app.main.MainUtil.z4();
+            if ((this.p != p4) || ((this.q != v0_2) || (this.r != com.mycompany.app.pref.PrefWeb.t))) {
+                this.p = p4;
+                this.q = v0_2;
+                this.r = com.mycompany.app.pref.PrefWeb.t;
+            } else {
+                return;
+            }
+        }
+        if (this.p) {
+            this.setOutlineProvider(new com.mycompany.app.view.MyBarFrame$1(this));
+            this.setClipToOutline(1);
+            return;
+        } else {
+            this.setClipToOutline(0);
+            return;
+        }
+    }
+
+    public final void a()
+    {
+        this.setRoundClip(this.p);
+        return;
+    }
+
+    public final void b(boolean p5, boolean p6)
+    {
+        int v2_0;
+        int v0 = 0;
+        int v6_1 = com.mycompany.app.main.MainUtil.r0(0, p6);
+        int v1 = 1;
+        if (v6_1 != 0) {
+            if (v6_1 != 1) {
+                v2_0 = com.mycompany.app.pref.PrefEditor.q(-16777216, com.mycompany.app.pref.PrefEditor.J);
+            } else {
+                v2_0 = com.mycompany.app.pref.PrefEditor.q(-16777216, com.mycompany.app.pref.PrefEditor.J);
+            }
+        } else {
+            v2_0 = com.mycompany.app.pref.PrefEditor.q(-1, com.mycompany.app.pref.PrefEditor.J);
+        }
+        int v2_2;
+        if (this.j == v2_0) {
+            v2_2 = 0;
+        } else {
+            this.j = v2_0;
+            v2_2 = 1;
+        }
+        android.graphics.Paint v3_3 = this.l;
+        if (v3_3 == null) {
+            v1 = v2_2;
+        } else {
+            if ((!p5) && (v6_1 == 0)) {
+                v0 = -2115968800;
+            }
+            if (this.m == v0) {
+            } else {
+                this.m = v0;
+                v3_3.setColor(v0);
+            }
+        }
+        this.setRoundClip(p5);
+        if (v1 != 0) {
+            this.invalidate();
+        }
+        return;
+    }
+
+    public final void c(int p4, boolean p5, boolean p6)
+    {
+        int v0_1;
+        int v4_1 = com.mycompany.app.main.MainUtil.r0(p4, p6);
+        int v6_1 = 1;
+        if (v4_1 != 0) {
+            if (v4_1 != 1) {
+                v0_1 = v4_1;
+            } else {
+                v0_1 = -16777216;
+            }
+        } else {
+            v0_1 = -1;
+        }
+        int v0_0;
+        int v2 = 0;
+        if (this.j == v0_1) {
+            v0_0 = 0;
+        } else {
+            this.j = v0_1;
+            v0_0 = 1;
+        }
+        android.graphics.Paint v1_0 = this.l;
+        if (v1_0 == null) {
+            v6_1 = v0_0;
+        } else {
+            if ((!p5) && (v4_1 == 0)) {
+                v2 = -2115968800;
+            }
+            if (this.m == v2) {
+            } else {
+                this.m = v2;
+                v1_0.setColor(v2);
+            }
+        }
+        this.setRoundClip(p5);
+        if (v6_1 != 0) {
+            this.invalidate();
+        }
+        return;
+    }
+
+    public final void dispatchDraw(android.graphics.Canvas p15)
+    {
+        if (this.getHeight() != 0) {
+            if (!this.n) {
+                int v0_10 = this.j;
+                if (v0_10 != 0) {
+                    p15.drawColor(v0_10);
+                }
+                if ((this.m != 0) && (this.l != null)) {
+                    if (!this.c) {
+                        p15.drawLine(0, this.k, ((float) this.getWidth()), this.k, this.l);
+                    } else {
+                        p15.drawLine(0, (((float) this.getHeight()) - this.k), ((float) this.getWidth()), (((float) this.getHeight()) - this.k), this.l);
+                    }
+                }
+                super.dispatchDraw(p15);
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final boolean dispatchTouchEvent(android.view.MotionEvent p2)
+    {
+        if ((!this.n) && (!this.o)) {
+            return super.dispatchTouchEvent(p2);
+        } else {
+            return 1;
+        }
+    }
+
+    public void setDisabled(boolean p2)
+    {
+        if (this.o != p2) {
+            int v2_1;
+            this.o = p2;
+            if (p2 == 0) {
+                v2_1 = 1065353216;
+            } else {
+                v2_1 = 1053609165;
+            }
+            this.setChildAlpha(v2_1);
+            this.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public void setInvisible(boolean p2)
+    {
+        if (this.n != p2) {
+            this.n = p2;
+            this.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public void setIsTop(boolean p1)
+    {
+        this.c = p1;
+        return;
+    }
+
+    public void setVisibility(int p2)
+    {
+        super.setVisibility(p2);
+        if ((this.n) && (p2 == 0)) {
+            this.n = 0;
+            this.invalidate();
+        }
+        return;
+    }
+}

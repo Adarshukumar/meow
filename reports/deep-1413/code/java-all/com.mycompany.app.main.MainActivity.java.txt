@@ -1,0 +1,796 @@
+package com.mycompany.app.main;
+public class MainActivity extends androidx.appcompat.app.AppCompatActivity {
+    public static final synthetic int M0;
+    public android.graphics.Point A0;
+    public int B0;
+    public boolean C0;
+    public java.util.concurrent.ExecutorService D0;
+    public android.os.Handler E0;
+    public android.view.View F0;
+    public android.view.View G0;
+    public android.view.View H0;
+    public com.mycompany.app.main.MainActivity$EventHandler I0;
+    public androidx.activity.result.ActivityResultLauncher J;
+    public boolean J0;
+    public androidx.activity.result.ActivityResultLauncher K;
+    public int K0;
+    public androidx.activity.result.ActivityResultLauncher L;
+    public com.mycompany.app.main.MainActivity$SystemBarListener L0;
+    public androidx.activity.result.ActivityResultLauncher M;
+    public androidx.activity.result.ActivityResultLauncher N;
+    public androidx.activity.result.ActivityResultLauncher O;
+    public androidx.activity.result.ActivityResultLauncher P;
+    public androidx.activity.result.ActivityResultLauncher Q;
+    public androidx.activity.result.ActivityResultLauncher R;
+    public androidx.activity.result.ActivityResultLauncher S;
+    public androidx.activity.result.ActivityResultLauncher T;
+    public androidx.activity.result.ActivityResultLauncher U;
+    public androidx.activity.result.ActivityResultLauncher V;
+    public androidx.activity.result.ActivityResultLauncher W;
+    public androidx.activity.result.ActivityResultLauncher X;
+    public androidx.activity.result.ActivityResultLauncher Y;
+    public androidx.activity.result.ActivityResultLauncher Z;
+    public androidx.activity.result.ActivityResultLauncher a0;
+    public androidx.activity.result.ActivityResultLauncher b0;
+    public androidx.activity.result.ActivityResultLauncher c0;
+    public androidx.activity.result.ActivityResultLauncher d0;
+    public androidx.activity.result.ActivityResultLauncher e0;
+    public androidx.activity.result.ActivityResultLauncher f0;
+    public androidx.activity.result.ActivityResultLauncher g0;
+    public androidx.activity.result.ActivityResultLauncher h0;
+    public androidx.activity.result.ActivityResultLauncher i0;
+    public androidx.activity.result.ActivityResultLauncher j0;
+    public androidx.activity.result.ActivityResultLauncher k0;
+    public androidx.activity.result.ActivityResultLauncher l0;
+    public androidx.activity.result.ActivityResultLauncher m0;
+    public androidx.activity.result.ActivityResultLauncher n0;
+    public androidx.activity.result.ActivityResultLauncher o0;
+    public androidx.activity.result.ActivityResultLauncher p0;
+    public androidx.activity.result.ActivityResultLauncher q0;
+    public androidx.activity.result.ActivityResultLauncher r0;
+    public androidx.activity.result.ActivityResultLauncher s0;
+    public androidx.activity.result.ActivityResultLauncher t0;
+    public androidx.activity.result.ActivityResultLauncher u0;
+    public androidx.activity.result.ActivityResultLauncher v0;
+    public androidx.activity.result.ActivityResultLauncher w0;
+    public android.view.View x0;
+    public androidx.core.view.WindowInsetsControllerCompat y0;
+    public boolean z0;
+
+    public final android.view.View X()
+    {
+        android.view.View v0_0 = this.x0;
+        if (v0_0 == null) {
+            android.view.View v0_3 = this.getWindow();
+            if (v0_3 != null) {
+                this.x0 = v0_3.getDecorView();
+                return this.x0;
+            } else {
+                return this.x0;
+            }
+        } else {
+            return v0_0;
+        }
+    }
+
+    public final androidx.core.view.WindowInsetsControllerCompat Y()
+    {
+        if (this.y0 == null) {
+            this.y0 = com.mycompany.app.main.MainUtil.a4(this.getWindow(), this.X());
+        }
+        return this.y0;
+    }
+
+    public final boolean Z()
+    {
+        int v1 = 1;
+        if (this.B0 == 0) {
+            int v0_3 = com.mycompany.app.main.MainUtil.c3(this);
+            if (v0_3 != 0) {
+                this.A0 = v0_3;
+                int v3_1 = com.mycompany.app.main.MainApp.q(this);
+                if (v3_1 != 0) {
+                    v3_1.o = v0_3;
+                }
+                if (v0_3.x > v0_3.y) {
+                    this.B0 = 2;
+                    if (this.B0 != 2) {
+                        v1 = 0;
+                    }
+                    return v1;
+                }
+            }
+            this.B0 = 1;
+        }
+    }
+
+    public void a0(int p1, int p2, android.content.Intent p3)
+    {
+        return;
+    }
+
+    public final void b0(Runnable p2)
+    {
+        java.util.concurrent.ExecutorService v0_0 = this.D0;
+        if (v0_0 == null) {
+            v0_0 = com.mycompany.app.main.MainApp.j(this.getApplicationContext());
+            if (v0_0 != null) {
+                this.D0 = v0_0;
+            } else {
+                return;
+            }
+        }
+        try {
+            v0_0.execute(p2);
+        } catch (Exception v2_1) {
+            v2_1.printStackTrace();
+        }
+        return;
+    }
+
+    public final void c0(android.widget.RelativeLayout p1, boolean p2)
+    {
+        if (p2 == null) {
+            this.F0 = this.G0;
+            this.G0 = 0;
+        } else {
+            this.G0 = this.F0;
+            this.F0 = p1;
+        }
+        this.J0 = 1;
+        this.f0(1);
+        return;
+    }
+
+    public final void d0(int p1, android.content.Intent p2)
+    {
+        switch (p1) {
+            case 0:
+                if (p2 == null) {
+                    this.J = this.R(new androidx.activity.result.contract.ActivityResultContracts$StartActivityForResult(), new com.mycompany.app.main.MainActivity$1(this));
+                } else {
+                    androidx.activity.result.ActivityResultLauncher v1_138 = this.J;
+                    if (v1_138 == null) {
+                    } else {
+                        v1_138.a(p2);
+                    }
+                }
+                break;
+            case 1:
+                if (p2 == null) {
+                    this.K = this.R(new androidx.activity.result.contract.ActivityResultContracts$StartActivityForResult(), new com.mycompany.app.main.MainActivity$2(this));
+                } else {
+                    androidx.activity.result.ActivityResultLauncher v1_134 = this.K;
+                    if (v1_134 == null) {
+                    } else {
+                        v1_134.a(p2);
+                    }
+                }
+                break;
+            case 2:
+                if (p2 == null) {
+                    this.L = this.R(new androidx.activity.result.contract.ActivityResultContracts$StartActivityForResult(), new com.mycompany.app.main.MainActivity$3(this));
+                } else {
+                    androidx.activity.result.ActivityResultLauncher v1_129 = this.L;
+                    if (v1_129 == null) {
+                    } else {
+                        v1_129.a(p2);
+                    }
+                }
+                break;
+            case 3:
+                if (p2 == null) {
+                    this.M = this.R(new androidx.activity.result.contract.ActivityResultContracts$StartActivityForResult(), new com.mycompany.app.main.MainActivity$4(this));
+                } else {
+                    androidx.activity.result.ActivityResultLauncher v1_125 = this.M;
+                    if (v1_125 == null) {
+                    } else {
+                        v1_125.a(p2);
+                    }
+                }
+                break;
+            case 4:
+                if (p2 == null) {
+                    this.N = this.R(new androidx.activity.result.contract.ActivityResultContracts$StartActivityForResult(), new com.mycompany.app.main.MainActivity$5(this));
+                } else {
+                    androidx.activity.result.ActivityResultLauncher v1_120 = this.N;
+                    if (v1_120 == null) {
+                    } else {
+                        v1_120.a(p2);
+                    }
+                }
+                break;
+            case 5:
+                if (p2 == null) {
+                    this.O = this.R(new androidx.activity.result.contract.ActivityResultContracts$StartActivityForResult(), new com.mycompany.app.main.MainActivity$6(this));
+                } else {
+                    androidx.activity.result.ActivityResultLauncher v1_116 = this.O;
+                    if (v1_116 == null) {
+                    } else {
+                        v1_116.a(p2);
+                    }
+                }
+                break;
+            case 6:
+                if (p2 == null) {
+                    this.P = this.R(new androidx.activity.result.contract.ActivityResultContracts$StartActivityForResult(), new com.mycompany.app.main.MainActivity$7(this));
+                } else {
+                    androidx.activity.result.ActivityResultLauncher v1_112 = this.P;
+                    if (v1_112 == null) {
+                    } else {
+                        v1_112.a(p2);
+                    }
+                }
+                break;
+            case 7:
+                if (p2 == null) {
+                    this.Q = this.R(new androidx.activity.result.contract.ActivityResultContracts$StartActivityForResult(), new com.mycompany.app.main.MainActivity$8(this));
+                } else {
+                    androidx.activity.result.ActivityResultLauncher v1_108 = this.Q;
+                    if (v1_108 == null) {
+                    } else {
+                        v1_108.a(p2);
+                    }
+                }
+                break;
+            case 8:
+                if (p2 == null) {
+                    this.R = this.R(new androidx.activity.result.contract.ActivityResultContracts$StartActivityForResult(), new com.mycompany.app.main.MainActivity$9(this));
+                } else {
+                    androidx.activity.result.ActivityResultLauncher v1_103 = this.R;
+                    if (v1_103 == null) {
+                    } else {
+                        v1_103.a(p2);
+                    }
+                }
+                break;
+            case 9:
+                if (p2 == null) {
+                    this.S = this.R(new androidx.activity.result.contract.ActivityResultContracts$StartActivityForResult(), new com.mycompany.app.main.MainActivity$10(this));
+                } else {
+                    androidx.activity.result.ActivityResultLauncher v1_98 = this.S;
+                    if (v1_98 == null) {
+                    } else {
+                        v1_98.a(p2);
+                    }
+                }
+                break;
+            case 10:
+                if (p2 == null) {
+                    this.T = this.R(new androidx.activity.result.contract.ActivityResultContracts$StartActivityForResult(), new com.mycompany.app.main.MainActivity$11(this));
+                } else {
+                    androidx.activity.result.ActivityResultLauncher v1_94 = this.T;
+                    if (v1_94 == null) {
+                    } else {
+                        v1_94.a(p2);
+                    }
+                }
+                break;
+            case 11:
+                if (p2 == null) {
+                    this.U = this.R(new androidx.activity.result.contract.ActivityResultContracts$StartActivityForResult(), new com.mycompany.app.main.MainActivity$12(this));
+                } else {
+                    androidx.activity.result.ActivityResultLauncher v1_90 = this.U;
+                    if (v1_90 == null) {
+                    } else {
+                        v1_90.a(p2);
+                    }
+                }
+                break;
+            case 12:
+                if (p2 == null) {
+                    this.V = this.R(new androidx.activity.result.contract.ActivityResultContracts$StartActivityForResult(), new com.mycompany.app.main.MainActivity$13(this));
+                } else {
+                    androidx.activity.result.ActivityResultLauncher v1_85 = this.V;
+                    if (v1_85 == null) {
+                    } else {
+                        v1_85.a(p2);
+                    }
+                }
+                break;
+            case 13:
+                if (p2 == null) {
+                    this.W = this.R(new androidx.activity.result.contract.ActivityResultContracts$StartActivityForResult(), new com.mycompany.app.main.MainActivity$14(this));
+                } else {
+                    androidx.activity.result.ActivityResultLauncher v1_80 = this.W;
+                    if (v1_80 == null) {
+                    } else {
+                        v1_80.a(p2);
+                    }
+                }
+                break;
+            case 14:
+                if (p2 == null) {
+                    this.X = this.R(new androidx.activity.result.contract.ActivityResultContracts$StartActivityForResult(), new com.mycompany.app.main.MainActivity$15(this));
+                } else {
+                    androidx.activity.result.ActivityResultLauncher v1_75 = this.X;
+                    if (v1_75 == null) {
+                    } else {
+                        v1_75.a(p2);
+                    }
+                }
+                break;
+            case 15:
+                if (p2 == null) {
+                    this.Y = this.R(new androidx.activity.result.contract.ActivityResultContracts$StartActivityForResult(), new com.mycompany.app.main.MainActivity$16(this));
+                } else {
+                    androidx.activity.result.ActivityResultLauncher v1_71 = this.Y;
+                    if (v1_71 == null) {
+                    } else {
+                        v1_71.a(p2);
+                    }
+                }
+                break;
+            case 16:
+                if (p2 == null) {
+                    this.Z = this.R(new androidx.activity.result.contract.ActivityResultContracts$StartActivityForResult(), new com.mycompany.app.main.MainActivity$17(this));
+                } else {
+                    androidx.activity.result.ActivityResultLauncher v1_67 = this.Z;
+                    if (v1_67 == null) {
+                    } else {
+                        v1_67.a(p2);
+                    }
+                }
+                break;
+            case 17:
+                if (p2 == null) {
+                    this.a0 = this.R(new androidx.activity.result.contract.ActivityResultContracts$StartActivityForResult(), new com.mycompany.app.main.MainActivity$18(this));
+                } else {
+                    androidx.activity.result.ActivityResultLauncher v1_63 = this.a0;
+                    if (v1_63 == null) {
+                    } else {
+                        v1_63.a(p2);
+                    }
+                }
+                break;
+            case 18:
+                if (p2 == null) {
+                    this.b0 = this.R(new androidx.activity.result.contract.ActivityResultContracts$StartActivityForResult(), new com.mycompany.app.main.MainActivity$19(this));
+                } else {
+                    androidx.activity.result.ActivityResultLauncher v1_58 = this.b0;
+                    if (v1_58 == null) {
+                    } else {
+                        v1_58.a(p2);
+                    }
+                }
+                break;
+            case 19:
+                if (p2 == null) {
+                    this.c0 = this.R(new androidx.activity.result.contract.ActivityResultContracts$StartActivityForResult(), new com.mycompany.app.main.MainActivity$20(this));
+                } else {
+                    androidx.activity.result.ActivityResultLauncher v1_53 = this.c0;
+                    if (v1_53 == null) {
+                    } else {
+                        v1_53.a(p2);
+                    }
+                }
+                break;
+            case 20:
+                if (p2 == null) {
+                    this.d0 = this.R(new androidx.activity.result.contract.ActivityResultContracts$StartActivityForResult(), new com.mycompany.app.main.MainActivity$21(this));
+                } else {
+                    androidx.activity.result.ActivityResultLauncher v1_49 = this.d0;
+                    if (v1_49 == null) {
+                    } else {
+                        v1_49.a(p2);
+                    }
+                }
+                break;
+            case 21:
+                if (p2 == null) {
+                    this.e0 = this.R(new androidx.activity.result.contract.ActivityResultContracts$StartActivityForResult(), new com.mycompany.app.main.MainActivity$22(this));
+                } else {
+                    androidx.activity.result.ActivityResultLauncher v1_45 = this.e0;
+                    if (v1_45 == null) {
+                    } else {
+                        v1_45.a(p2);
+                    }
+                }
+                break;
+            case 22:
+                if (p2 == null) {
+                    this.f0 = this.R(new androidx.activity.result.contract.ActivityResultContracts$StartActivityForResult(), new com.mycompany.app.main.MainActivity$23(this));
+                } else {
+                    androidx.activity.result.ActivityResultLauncher v1_39 = this.f0;
+                    if (v1_39 == null) {
+                    } else {
+                        v1_39.a(p2);
+                    }
+                }
+                break;
+            case 23:
+                if (p2 == null) {
+                    this.g0 = this.R(new androidx.activity.result.contract.ActivityResultContracts$StartActivityForResult(), new com.mycompany.app.main.MainActivity$24(this));
+                } else {
+                    androidx.activity.result.ActivityResultLauncher v1_35 = this.g0;
+                    if (v1_35 == null) {
+                    } else {
+                        v1_35.a(p2);
+                    }
+                }
+                break;
+            case 24:
+                if (p2 == null) {
+                    this.h0 = this.R(new androidx.activity.result.contract.ActivityResultContracts$StartActivityForResult(), new com.mycompany.app.main.MainActivity$25(this));
+                } else {
+                    androidx.activity.result.ActivityResultLauncher v1_30 = this.h0;
+                    if (v1_30 == null) {
+                    } else {
+                        v1_30.a(p2);
+                    }
+                }
+                break;
+            case 25:
+                if (p2 == null) {
+                    this.i0 = this.R(new androidx.activity.result.contract.ActivityResultContracts$StartActivityForResult(), new com.mycompany.app.main.MainActivity$26(this));
+                } else {
+                    androidx.activity.result.ActivityResultLauncher v1_26 = this.i0;
+                    if (v1_26 == null) {
+                    } else {
+                        v1_26.a(p2);
+                    }
+                }
+                break;
+            case 26:
+                if (p2 == null) {
+                    this.j0 = this.R(new androidx.activity.result.contract.ActivityResultContracts$StartActivityForResult(), new com.mycompany.app.main.MainActivity$27(this));
+                } else {
+                    androidx.activity.result.ActivityResultLauncher v1_22 = this.j0;
+                    if (v1_22 == null) {
+                    } else {
+                        v1_22.a(p2);
+                    }
+                }
+                break;
+            case 27:
+                if (p2 == null) {
+                    this.k0 = this.R(new androidx.activity.result.contract.ActivityResultContracts$StartActivityForResult(), new com.mycompany.app.main.MainActivity$28(this));
+                } else {
+                    androidx.activity.result.ActivityResultLauncher v1_18 = this.k0;
+                    if (v1_18 == null) {
+                    } else {
+                        v1_18.a(p2);
+                    }
+                }
+                break;
+            case 28:
+                if (p2 == null) {
+                    this.l0 = this.R(new androidx.activity.result.contract.ActivityResultContracts$StartActivityForResult(), new com.mycompany.app.main.MainActivity$29(this));
+                } else {
+                    androidx.activity.result.ActivityResultLauncher v1_13 = this.l0;
+                    if (v1_13 == null) {
+                    } else {
+                        v1_13.a(p2);
+                    }
+                }
+                break;
+            case 29:
+                if (p2 == null) {
+                    this.m0 = this.R(new androidx.activity.result.contract.ActivityResultContracts$StartActivityForResult(), new com.mycompany.app.main.MainActivity$30(this));
+                } else {
+                    androidx.activity.result.ActivityResultLauncher v1_8 = this.m0;
+                    if (v1_8 == null) {
+                    } else {
+                        v1_8.a(p2);
+                    }
+                }
+                break;
+            case 30:
+                if (p2 == null) {
+                    this.n0 = this.R(new androidx.activity.result.contract.ActivityResultContracts$StartActivityForResult(), new com.mycompany.app.main.MainActivity$31(this));
+                } else {
+                    androidx.activity.result.ActivityResultLauncher v1_4 = this.n0;
+                    if (v1_4 == null) {
+                    } else {
+                        v1_4.a(p2);
+                    }
+                }
+                break;
+            case 31:
+                if (p2 == null) {
+                    this.o0 = this.R(new androidx.activity.result.contract.ActivityResultContracts$StartActivityForResult(), new com.mycompany.app.main.MainActivity$32(this));
+                } else {
+                    androidx.activity.result.ActivityResultLauncher v1_160 = this.o0;
+                    if (v1_160 == null) {
+                    } else {
+                        v1_160.a(p2);
+                    }
+                }
+                break;
+            case 32:
+                if (p2 == null) {
+                    this.p0 = this.R(new androidx.activity.result.contract.ActivityResultContracts$StartActivityForResult(), new com.mycompany.app.main.MainActivity$33(this));
+                } else {
+                    androidx.activity.result.ActivityResultLauncher v1_155 = this.p0;
+                    if (v1_155 == null) {
+                    } else {
+                        v1_155.a(p2);
+                    }
+                }
+                break;
+            case 33:
+                if (p2 == null) {
+                    this.q0 = this.R(new androidx.activity.result.contract.ActivityResultContracts$StartActivityForResult(), new com.mycompany.app.main.MainActivity$34(this));
+                } else {
+                    androidx.activity.result.ActivityResultLauncher v1_151 = this.q0;
+                    if (v1_151 == null) {
+                    } else {
+                        v1_151.a(p2);
+                    }
+                }
+                break;
+            case 34:
+                if (p2 == null) {
+                    this.r0 = this.R(new androidx.activity.result.contract.ActivityResultContracts$StartActivityForResult(), new com.mycompany.app.main.MainActivity$35(this));
+                } else {
+                    androidx.activity.result.ActivityResultLauncher v1_146 = this.r0;
+                    if (v1_146 == null) {
+                    } else {
+                        v1_146.a(p2);
+                    }
+                }
+                break;
+            case 35:
+                if (p2 == null) {
+                    this.s0 = this.R(new androidx.activity.result.contract.ActivityResultContracts$StartActivityForResult(), new com.mycompany.app.main.MainActivity$36(this));
+                } else {
+                    androidx.activity.result.ActivityResultLauncher v1_142 = this.s0;
+                    if (v1_142 == null) {
+                    } else {
+                        v1_142.a(p2);
+                    }
+                }
+                break;
+            case 36:
+                if (p2 == null) {
+                    this.t0 = this.R(new androidx.activity.result.contract.ActivityResultContracts$StartActivityForResult(), new com.mycompany.app.main.MainActivity$37(this));
+                } else {
+                    androidx.activity.result.ActivityResultLauncher v1_130 = this.t0;
+                    if (v1_130 == null) {
+                    } else {
+                        v1_130.a(p2);
+                    }
+                }
+                break;
+            case 37:
+                if (p2 == null) {
+                    this.u0 = this.R(new androidx.activity.result.contract.ActivityResultContracts$StartActivityForResult(), new com.mycompany.app.main.MainActivity$38(this));
+                } else {
+                    androidx.activity.result.ActivityResultLauncher v1_86 = this.u0;
+                    if (v1_86 == null) {
+                    } else {
+                        v1_86.a(p2);
+                    }
+                }
+                break;
+            case 38:
+                if (p2 == null) {
+                    this.v0 = this.R(new androidx.activity.result.contract.ActivityResultContracts$StartActivityForResult(), new com.mycompany.app.main.MainActivity$39(this));
+                } else {
+                    androidx.activity.result.ActivityResultLauncher v1_41 = this.v0;
+                    if (v1_41 == null) {
+                    } else {
+                        v1_41.a(p2);
+                    }
+                }
+                break;
+            case 39:
+                if (p2 == null) {
+                    this.w0 = this.R(new androidx.activity.result.contract.ActivityResultContracts$StartActivityForResult(), new com.mycompany.app.main.MainActivity$40(this));
+                } else {
+                    androidx.activity.result.ActivityResultLauncher v1_156 = this.w0;
+                    if (v1_156 == null) {
+                    } else {
+                        v1_156.a(p2);
+                    }
+                }
+                break;
+            default:
+                if (p2 == null) {
+                } else {
+                    this.startActivity(p2);
+                }
+        }
+        return;
+    }
+
+    public boolean dispatchTouchEvent(android.view.MotionEvent p4)
+    {
+        if (this.F0 != null) {
+            int v0_1 = p4.getActionMasked();
+            if ((v0_1 == 1) || (v0_1 == 3)) {
+                this.f0(1);
+            }
+        }
+        return super.dispatchTouchEvent(p4);
+    }
+
+    public final void e0()
+    {
+        android.os.Handler v0_0 = this.F0;
+        if (v0_0 != null) {
+            com.mycompany.app.main.MainActivity$43 v1_5 = (3600000 - this.K0);
+            if (v1_5 > null) {
+                if (this.I0 == null) {
+                    this.I0 = new com.mycompany.app.main.MainActivity$EventHandler(this);
+                }
+                this.I0.sendEmptyMessageDelayed(0, ((long) v1_5));
+                android.os.Handler v0_2 = this.F0;
+                if ((v0_2 != null) && (!v0_2.getKeepScreenOn())) {
+                    android.os.Handler v0_4 = this.E0;
+                    if (v0_4 != null) {
+                        v0_4.post(new com.mycompany.app.main.MainActivity$43(this));
+                    }
+                }
+                return;
+            } else {
+                if ((v0_0 != null) && (v0_0.getKeepScreenOn())) {
+                    android.os.Handler v0_6 = this.E0;
+                    if (v0_6 != null) {
+                        v0_6.post(new com.mycompany.app.main.MainActivity$44(this));
+                    }
+                }
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void f0(boolean p4)
+    {
+        if (this.F0 != null) {
+            com.mycompany.app.main.MainActivity$44 v0_2 = this.I0;
+            if (v0_2 != null) {
+                v0_2.removeMessages(0);
+                if (com.mycompany.app.pref.PrefPdf.j != 1) {
+                    this.I0 = 0;
+                }
+            }
+            com.mycompany.app.main.MainActivity$44 v0_1 = com.mycompany.app.pref.PrefPdf.j;
+            if (v0_1 != 2) {
+                if ((p4 != null) && (v0_1 != null)) {
+                    if (this.J0) {
+                        this.J0 = 0;
+                        this.b0(new com.mycompany.app.main.MainActivity$42(this));
+                        return;
+                    } else {
+                        this.e0();
+                        return;
+                    }
+                } else {
+                    android.os.Handler v4_4 = this.F0;
+                    if ((v4_4 != null) && (v4_4.getKeepScreenOn())) {
+                        android.os.Handler v4_6 = this.E0;
+                        if (v4_6 != null) {
+                            v4_6.post(new com.mycompany.app.main.MainActivity$44(this));
+                        }
+                    }
+                    return;
+                }
+            } else {
+                android.os.Handler v4_7 = this.F0;
+                if ((v4_7 != null) && (!v4_7.getKeepScreenOn())) {
+                    android.os.Handler v4_9 = this.E0;
+                    if (v4_9 != null) {
+                        v4_9.post(new com.mycompany.app.main.MainActivity$43(this));
+                    }
+                }
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void g0()
+    {
+        android.os.Handler v0 = this.E0;
+        if (v0 != null) {
+            v0.post(new com.mycompany.app.main.MainActivity$45(this));
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void h0(android.view.View p4, boolean p5)
+    {
+        int v0_0 = this.I0;
+        if (v0_0 != 0) {
+            v0_0.removeMessages(0);
+        }
+        if (p5 == null) {
+            if (p4 != null) {
+                p4.setKeepScreenOn(0);
+            }
+            this.F0 = this.H0;
+            this.H0 = 0;
+            this.J0 = 1;
+            this.f0(1);
+        } else {
+            this.H0 = this.F0;
+            this.F0 = 0;
+            if (p4 != null) {
+                p4.setKeepScreenOn(1);
+            }
+        }
+        return;
+    }
+
+    public void i0(int p1, android.content.Intent p2)
+    {
+        this.d0(p1, p2);
+        return;
+    }
+
+    public void initMainScreenOn(android.view.View p1)
+    {
+        this.F0 = p1;
+        return;
+    }
+
+    public void onConfigurationChanged(android.content.res.Configuration p2)
+    {
+        super.onConfigurationChanged(p2);
+        if (p2.orientation != 2) {
+            this.B0 = 1;
+        } else {
+            this.B0 = 2;
+        }
+        this.b0(new com.mycompany.app.main.MainActivity$41(this));
+        return;
+    }
+
+    public void onCreate(android.os.Bundle p2)
+    {
+        super.onCreate(p2);
+        this.E0 = new android.os.Handler(android.os.Looper.getMainLooper());
+        this.b0(new com.mycompany.app.main.MainActivity$41(this));
+        return;
+    }
+
+    public void onDestroy()
+    {
+        super.onDestroy();
+        android.os.Handler v0_0 = this.I0;
+        if (v0_0 != null) {
+            v0_0.removeMessages(0);
+            this.I0 = 0;
+        }
+        this.F0 = 0;
+        this.G0 = 0;
+        this.H0 = 0;
+        com.mycompany.app.main.MainUtil.n6(this.E0);
+        this.E0 = 0;
+        this.x0 = 0;
+        this.y0 = 0;
+        this.A0 = 0;
+        this.D0 = 0;
+        this.L0 = 0;
+        return;
+    }
+
+    public boolean onKeyDown(int p2, android.view.KeyEvent p3)
+    {
+        this.f0(1);
+        return super.onKeyDown(p2, p3);
+    }
+
+    public void onPause()
+    {
+        super.onPause();
+        this.f0(0);
+        return;
+    }
+
+    public void onResume()
+    {
+        super.onResume();
+        this.z0 = 1;
+        this.b0(new com.mycompany.app.main.MainActivity$41(this));
+        this.J0 = 1;
+        this.f0(1);
+        return;
+    }
+}

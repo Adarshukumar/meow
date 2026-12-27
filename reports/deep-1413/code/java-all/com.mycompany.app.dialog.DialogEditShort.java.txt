@@ -1,0 +1,215 @@
+package com.mycompany.app.dialog;
+public class DialogEditShort extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int l0;
+    public com.mycompany.app.main.MainActivity S;
+    public android.content.Context T;
+    public com.mycompany.app.dialog.DialogEditShort$EditShortListener U;
+    public String V;
+    public final int W;
+    public com.mycompany.app.view.MyRoundImage X;
+    public com.mycompany.app.view.MyLineView Y;
+    public android.view.View Z;
+    public com.mycompany.app.view.MyEditText a0;
+    public android.widget.TextView b0;
+    public com.mycompany.app.view.MyEditText c0;
+    public com.mycompany.app.view.MyLineText d0;
+    public boolean e0;
+    public boolean f0;
+    public android.widget.PopupMenu g0;
+    public android.net.Uri h0;
+    public String i0;
+    public boolean j0;
+    public String k0;
+
+    public DialogEditShort(com.mycompany.app.main.MainActivity p1, String p2, String p3, int p4, com.mycompany.app.dialog.DialogEditShort$EditShortListener p5)
+    {
+        super(p1);
+        super.S = p1;
+        super.T = super.getContext();
+        super.U = p5;
+        super.V = p2;
+        super.W = p4;
+        super.k0 = p3;
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_edit_short, new com.mycompany.app.dialog.DialogEditShort$1(super));
+        return;
+    }
+
+    public static void t(com.mycompany.app.dialog.DialogEditShort p3)
+    {
+        int v0_0 = p3.a0;
+        if (v0_0 != 0) {
+            int v0_5 = com.mycompany.app.main.MainUtil.N0(v0_0, 1);
+            if (!android.text.TextUtils.isEmpty(v0_5)) {
+                int v1_0;
+                com.mycompany.app.dialog.DialogEditShort$9 v2_4 = p3.c0;
+                if (v2_4 == null) {
+                    v1_0 = 0;
+                } else {
+                    v1_0 = com.mycompany.app.main.MainUtil.N0(v2_4, 1);
+                    if (android.text.TextUtils.isEmpty(v1_0)) {
+                        com.mycompany.app.main.MainUtil.w6(p3.c0);
+                        com.mycompany.app.main.MainUtil.x7(p3.T, com.mycompany.app.soulbrowser.R$string.input_url);
+                        return;
+                    }
+                }
+                p3.k(new com.mycompany.app.dialog.DialogEditShort$9(p3, v1_0, v0_5));
+            } else {
+                com.mycompany.app.main.MainUtil.w6(p3.a0);
+                com.mycompany.app.main.MainUtil.x7(p3.T, com.mycompany.app.soulbrowser.R$string.input_name);
+            }
+        }
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.T != null) {
+            com.mycompany.app.view.MyLineText v0_6 = this.g0;
+            if (v0_6 != null) {
+                v0_6.dismiss();
+                this.g0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_7 = this.X;
+            if (v0_7 != null) {
+                v0_7.l();
+                this.X = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_1 = this.Y;
+            if (v0_1 != null) {
+                v0_1.a();
+                this.Y = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_2 = this.a0;
+            if (v0_2 != null) {
+                v0_2.c();
+                this.a0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_4 = this.c0;
+            if (v0_4 != null) {
+                v0_4.c();
+                this.c0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_5 = this.d0;
+            if (v0_5 != null) {
+                v0_5.q();
+                this.d0 = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.U = 0;
+            this.V = 0;
+            this.Z = 0;
+            this.b0 = 0;
+            this.h0 = 0;
+            this.i0 = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final boolean u(int p6, int p7, android.content.Intent p8)
+    {
+        android.net.Uri v3 = 0;
+        if (p6 != 9) {
+            if (p6 != 12) {
+                return 0;
+            } else {
+                com.mycompany.app.main.MainActivity v6_8 = this.i0;
+                this.i0 = 0;
+                if (p7 == -1) {
+                    if ((!android.text.TextUtils.isEmpty(v6_8)) && (new java.io.File(v6_8).exists())) {
+                        this.v(v6_8, 0);
+                        return 1;
+                    } else {
+                        com.mycompany.app.main.MainUtil.x7(this.T, com.mycompany.app.soulbrowser.R$string.invalid_path);
+                        return 1;
+                    }
+                } else {
+                    return 1;
+                }
+            }
+        } else {
+            com.mycompany.app.main.MainActivity v6_2 = this.h0;
+            this.h0 = 0;
+            if (p7 == -1) {
+                if (p8 != null) {
+                    v3 = p8.getData();
+                }
+                if (v3 != null) {
+                    v6_2 = v3;
+                }
+                com.mycompany.app.main.MainUtil.R6(this.T, v6_2);
+                if (this.S != null) {
+                    if (v6_2 != null) {
+                        android.content.Intent v7_9 = com.mycompany.app.main.MainUtil.l0(this.T);
+                        this.i0 = v7_9;
+                        if (!android.text.TextUtils.isEmpty(v7_9)) {
+                            android.content.Intent v7_12 = new android.content.Intent(this.T, com.mycompany.app.main.image.MainImageCropper);
+                            v7_12.setData(v6_2);
+                            v7_12.putExtra("EXTRA_DST", this.i0);
+                            v7_12.putExtra("EXTRA_ICON", 1);
+                            this.S.i0(12, v7_12);
+                        } else {
+                            com.mycompany.app.main.MainUtil.x7(this.T, com.mycompany.app.soulbrowser.R$string.invalid_path);
+                        }
+                    } else {
+                        com.mycompany.app.main.MainUtil.x7(this.T, com.mycompany.app.soulbrowser.R$string.invalid_path);
+                    }
+                }
+                return 1;
+            } else {
+                return 1;
+            }
+        }
+    }
+
+    public final void v(String p4, boolean p5)
+    {
+        if (this.X != null) {
+            this.f0 = p5;
+            if ((p5 == null) && (!android.text.TextUtils.isEmpty(p4))) {
+                com.mycompany.app.view.MyRoundImage v5_7 = new com.mycompany.app.main.MainItem$ViewItem();
+                v5_7.a = 1;
+                v5_7.q = p4;
+                v5_7.t = 2;
+                v5_7.u = 1;
+                String v4_3 = new com.nostra13.universalimageloader.core.DisplayImageOptions$Builder();
+                v4_3.h = 1;
+                v4_3.i = 1;
+                v4_3.a(android.graphics.Bitmap$Config.RGB_565);
+                v4_3.q = new com.nostra13.universalimageloader.core.display.NoneBitmapDisplayer();
+                com.nostra13.universalimageloader.core.ImageLoader.g().d(v5_7, this.X, new com.nostra13.universalimageloader.core.DisplayImageOptions(v4_3), new com.mycompany.app.dialog.DialogEditShort$8(this));
+                return;
+            } else {
+                if (this.W != 0) {
+                    this.j0 = 0;
+                    this.X.setImageResource(com.mycompany.app.soulbrowser.R$mipmap.ic_launcher);
+                } else {
+                    String v4_8;
+                    String v4_7 = this.U;
+                    if (v4_7 == null) {
+                        v4_8 = 0;
+                    } else {
+                        v4_8 = v4_7.getIcon();
+                    }
+                    if (!com.mycompany.app.main.MainUtil.I5(v4_8)) {
+                        v4_8 = com.mycompany.app.main.MainUtil.T3(com.mycompany.app.main.MainUtil.G1(this.V));
+                    }
+                    if (!com.mycompany.app.main.MainUtil.I5(v4_8)) {
+                        this.j0 = 1;
+                        this.X.z(com.mycompany.app.soulbrowser.R$mipmap.ic_launcher, com.mycompany.app.main.MainUtil.N0(this.a0, 1));
+                    } else {
+                        this.j0 = 0;
+                        this.X.setImageBitmap(v4_8);
+                    }
+                }
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+}

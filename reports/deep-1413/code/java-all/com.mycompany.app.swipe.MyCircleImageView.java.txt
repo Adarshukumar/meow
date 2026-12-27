@@ -1,0 +1,56 @@
+package com.mycompany.app.swipe;
+ class MyCircleImageView extends android.widget.ImageView {
+    public android.view.animation.Animation$AnimationListener c;
+    public int j;
+
+    public final void a(int p7)
+    {
+        android.graphics.Paint v0_11 = this.getContext().getResources().getDisplayMetrics().density;
+        android.graphics.drawable.ShapeDrawable v1_1 = ((int) ((1101004800 * v0_11) * 1073741824));
+        float v2_2 = ((int) (1071644672 * v0_11));
+        float v3_2 = ((int) (0 * v0_11));
+        this.j = ((int) (v0_11 * 1080033280));
+        android.graphics.drawable.ShapeDrawable v1_3 = new android.graphics.drawable.ShapeDrawable(new com.mycompany.app.swipe.MyCircleImageView$OvalShadow(this, this.j, v1_1));
+        this.setLayerType(1, v1_3.getPaint());
+        v1_3.getPaint().setShadowLayer(((float) this.j), ((float) v3_2), ((float) v2_2), 503316480);
+        this.setPadding(this.j, this.j, this.j, this.j);
+        v1_3.getPaint().setColor(p7);
+        this.setBackground(v1_3);
+        return;
+    }
+
+    public void onAnimationEnd()
+    {
+        super.onAnimationEnd();
+        android.view.animation.Animation$AnimationListener v0 = this.c;
+        if (v0 != null) {
+            v0.onAnimationEnd(this.getAnimation());
+        }
+        return;
+    }
+
+    public void onAnimationStart()
+    {
+        super.onAnimationStart();
+        android.view.animation.Animation$AnimationListener v0 = this.c;
+        if (v0 != null) {
+            v0.onAnimationStart(this.getAnimation());
+        }
+        return;
+    }
+
+    public final void onMeasure(int p2, int p3)
+    {
+        super.onMeasure(p2, p3);
+        this.setMeasuredDimension(((this.j * 2) + this.getMeasuredWidth()), ((this.j * 2) + this.getMeasuredHeight()));
+        return;
+    }
+
+    public void setBackgroundColor(int p2)
+    {
+        if ((this.getBackground() instanceof android.graphics.drawable.ShapeDrawable)) {
+            ((android.graphics.drawable.ShapeDrawable) this.getBackground()).getPaint().setColor(p2);
+        }
+        return;
+    }
+}

@@ -1,0 +1,1479 @@
+package com.mycompany.app.wview;
+public class WebFltView extends android.view.View {
+    public final float A;
+    public int B;
+    public int C;
+    public boolean D;
+    public int E;
+    public com.mycompany.app.view.MyProgressDrawable F;
+    public int G;
+    public android.graphics.drawable.Drawable H;
+    public android.animation.ValueAnimator I;
+    public android.animation.ValueAnimator J;
+    public boolean K;
+    public int L;
+    public int M;
+    public int N;
+    public int O;
+    public final int P;
+    public final int Q;
+    public int R;
+    public int S;
+    public boolean T;
+    public boolean U;
+    public com.mycompany.app.wview.WebFltView$EventHandler V;
+    public boolean W;
+    public boolean a0;
+    public boolean b0;
+    public boolean c;
+    public int c0;
+    public int d0;
+    public android.graphics.Paint e0;
+    public float f0;
+    public float g0;
+    public boolean h0;
+    public android.content.Context j;
+    public com.mycompany.app.view.MyBarView$BarListener k;
+    public final int l;
+    public final int m;
+    public int n;
+    public int o;
+    public android.graphics.Paint p;
+    public final int q;
+    public int r;
+    public int s;
+    public android.graphics.Paint t;
+    public android.animation.ValueAnimator u;
+    public android.animation.ValueAnimator v;
+    public float w;
+    public int x;
+    public android.graphics.Paint y;
+    public final float z;
+
+    public WebFltView(android.content.Context p4, int p5)
+    {
+        int v4_8;
+        super(p4);
+        super.l = p5;
+        super.c = 1;
+        super.j = p4;
+        int v4_11 = com.mycompany.app.main.MainApp.Z0;
+        super.P = v4_11;
+        super.Q = v4_11;
+        int v4_16 = (v4_11 / 2);
+        super.m = com.mycompany.app.main.MainApp.c1;
+        super.q = com.mycompany.app.main.MainApp.d1;
+        int v4_1 = ((float) v4_16);
+        super.z = v4_1;
+        super.A = v4_1;
+        super.B = p5;
+        if (p5 != 0) {
+            if (p5 != 1) {
+                if (p5 != 2) {
+                    if (p5 != 3) {
+                        if (p5 != 4) {
+                            if (p5 != 5) {
+                                if (p5 != 6) {
+                                    if (p5 != 7) {
+                                        int v4_7 = com.mycompany.app.pref.PrefFloat.i;
+                                        super.B = v4_7;
+                                        v4_8 = com.mycompany.app.main.MainUtil.b2(v4_7, 2);
+                                    } else {
+                                        int v4_9 = com.mycompany.app.pref.PrefFloat.h;
+                                        super.B = v4_9;
+                                        v4_8 = com.mycompany.app.main.MainUtil.b2(v4_9, 2);
+                                    }
+                                } else {
+                                    int v4_10 = com.mycompany.app.pref.PrefFloat.g;
+                                    super.B = v4_10;
+                                    v4_8 = com.mycompany.app.main.MainUtil.b2(v4_10, 2);
+                                }
+                            } else {
+                                v4_8 = com.mycompany.app.soulbrowser.R$drawable.outline_picture_in_picture_alt_white_24;
+                            }
+                        } else {
+                            v4_8 = com.mycompany.app.soulbrowser.R$drawable.outline_zoom_in_white_24;
+                        }
+                    } else {
+                        v4_8 = com.mycompany.app.soulbrowser.R$drawable.outline_g_translate_white_24;
+                    }
+                } else {
+                    v4_8 = com.mycompany.app.soulbrowser.R$drawable.outline_lock_white_24;
+                }
+            } else {
+                v4_8 = com.mycompany.app.soulbrowser.R$drawable.outline_rss_feed_white_24;
+            }
+        } else {
+            v4_8 = com.mycompany.app.soulbrowser.R$drawable.outline_swipe_up_2_white_24;
+        }
+        super.l(v4_8);
+        super.setOnClickListener(new com.mycompany.app.wview.WebFltView$1());
+        super.setOnLongClickListener(new com.mycompany.app.wview.WebFltView$2(super));
+        return;
+    }
+
+    public static synthetic void a(com.mycompany.app.wview.WebFltView p0, int p1)
+    {
+        p0.setOnlyVisibility(p1);
+        return;
+    }
+
+    private float getColorPos()
+    {
+        float v0_0 = this.l;
+        if (v0_0 != 0) {
+            if (v0_0 != 1) {
+                if (v0_0 != 2) {
+                    if (v0_0 != 3) {
+                        if (v0_0 != 4) {
+                            if (v0_0 != 5) {
+                                if (v0_0 != 6) {
+                                    if (v0_0 != 7) {
+                                        return com.mycompany.app.pref.PrefFloat.w;
+                                    } else {
+                                        return com.mycompany.app.pref.PrefFloat.s;
+                                    }
+                                } else {
+                                    return com.mycompany.app.pref.PrefFloat.o;
+                                }
+                            } else {
+                                return com.mycompany.app.pref.PrefEditor.u;
+                            }
+                        } else {
+                            return com.mycompany.app.pref.PrefEditor.q;
+                        }
+                    } else {
+                        return com.mycompany.app.pref.PrefEditor.Z;
+                    }
+                } else {
+                    return com.mycompany.app.pref.PrefEditor.V;
+                }
+            } else {
+                return com.mycompany.app.pref.PrefEditor.N;
+            }
+        } else {
+            return com.mycompany.app.pref.PrefEditor.R;
+        }
+    }
+
+    private void setOnlyVisibility(int p1)
+    {
+        super.setVisibility(p1);
+        return;
+    }
+
+    public final void b()
+    {
+        android.animation.ValueAnimator v0_0 = this.u;
+        if (v0_0 != null) {
+            v0_0.cancel();
+            this.u = 0;
+        }
+        android.animation.ValueAnimator v0_3 = this.v;
+        if (v0_3 != null) {
+            v0_3.cancel();
+            this.v = 0;
+        }
+        android.animation.ValueAnimator v0_4 = this.F;
+        if (v0_4 != null) {
+            v0_4.stop();
+            this.F = 0;
+        }
+        android.animation.ValueAnimator v0_1 = this.I;
+        if (v0_1 != null) {
+            v0_1.cancel();
+            this.I = 0;
+        }
+        android.animation.ValueAnimator v0_2 = this.J;
+        if (v0_2 != null) {
+            v0_2.cancel();
+            this.J = 0;
+        }
+        return;
+    }
+
+    public final void c()
+    {
+        int v1 = 1;
+        int v2 = 0;
+        if ((this.K) || ((this.T) || (this.U))) {
+            this.K = 0;
+            this.T = 0;
+            this.U = 0;
+            v2 = 1;
+        }
+        android.animation.ValueAnimator v0_1 = this.u;
+        if (v0_1 == null) {
+            v1 = v2;
+        } else {
+            v0_1.cancel();
+            this.u = 0;
+        }
+        android.animation.ValueAnimator v0_2 = this.v;
+        if (v0_2 == null) {
+            if (v1 != 0) {
+                this.invalidate();
+                this.j();
+            }
+        } else {
+            v0_2.cancel();
+            this.v = 0;
+        }
+        return;
+    }
+
+    public final boolean d(boolean p9)
+    {
+        int v0_1;
+        int v4 = 1;
+        int v5 = 0;
+        if ((((double) this.getColorPos()) <= 4606281698874543309) || (!com.mycompany.app.main.MainApp.C1)) {
+            v0_1 = 0;
+        } else {
+            v0_1 = 1;
+        }
+        android.graphics.drawable.Drawable v1_0 = this.F;
+        int v2_0 = 255;
+        if (v1_0 != null) {
+            int v6_0;
+            if (v0_1 == 0) {
+                v6_0 = 255;
+            } else {
+                v6_0 = 176;
+            }
+            if (this.E != v6_0) {
+                this.E = v6_0;
+                v1_0.setAlpha(v6_0);
+                v5 = 1;
+            }
+        }
+        android.graphics.drawable.Drawable v1_1 = this.H;
+        if (v1_1 == null) {
+            v4 = v5;
+        } else {
+            if (v0_1 != 0) {
+                v2_0 = 176;
+            }
+            if (this.G == v2_0) {
+            } else {
+                this.G = v2_0;
+                v1_1.setAlpha(v2_0);
+            }
+        }
+        if ((v4 != 0) && (p9)) {
+            this.invalidate();
+        }
+        return v4;
+    }
+
+    public final void e()
+    {
+        boolean v0_1 = this.f(22, 0);
+        boolean vtmp2 = this.d(0);
+        if ((v0_1) || (vtmp2)) {
+            this.invalidate();
+        }
+        return;
+    }
+
+    public final boolean f(int p3, boolean p4)
+    {
+        if (this.B == p3) {
+            boolean v3_1 = com.mycompany.app.main.MainUtil.b2(p3, 2);
+            if (this.C != v3_1) {
+                boolean v3_2 = this.l(v3_1);
+                if ((v3_2) && (p4)) {
+                    this.invalidate();
+                }
+                return v3_2;
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final void g(boolean p5)
+    {
+        long v1_0 = this.V;
+        if (v1_0 != 0) {
+            v1_0.removeMessages(0);
+        }
+        if (p5 == null) {
+            this.setVisibility(8);
+        } else {
+            if ((this.J == null) && (this.getVisibility() == 0)) {
+                android.animation.ValueAnimator v5_2 = this.I;
+                if (v5_2 != null) {
+                    v5_2.cancel();
+                    this.I = 0;
+                }
+                android.animation.ValueAnimator v5_4 = this.getAlpha();
+                if (v5_4 > 0) {
+                    long v1_2 = new float[2];
+                    v1_2[0] = v5_4;
+                    v1_2[1] = 0;
+                    com.mycompany.app.wview.WebFltView$10 v0_2 = android.animation.ValueAnimator.ofFloat(v1_2);
+                    this.J = v0_2;
+                    v0_2.setDuration(((long) (v5_4 * 1137180672)));
+                    this.J.addUpdateListener(new com.mycompany.app.wview.WebFltView$9(this));
+                    this.J.addListener(new com.mycompany.app.wview.WebFltView$10(this));
+                    this.J.start();
+                } else {
+                    this.setOnlyVisibility(8);
+                }
+            }
+        }
+        return;
+    }
+
+    public final boolean h()
+    {
+        if (!this.b0) {
+            int v1 = this.l;
+            if (v1 != 6) {
+                if (v1 != 7) {
+                    if (v1 != 8) {
+                        return this.W;
+                    } else {
+                        return com.mycompany.app.pref.PrefFloat.l;
+                    }
+                } else {
+                    return com.mycompany.app.pref.PrefFloat.k;
+                }
+            } else {
+                return com.mycompany.app.pref.PrefFloat.j;
+            }
+        } else {
+            return 1;
+        }
+    }
+
+    public final void i()
+    {
+        this.c = 0;
+        this.b();
+        com.mycompany.app.wview.WebFltView$EventHandler v1 = this.V;
+        if (v1 != null) {
+            v1.removeMessages(0);
+            this.V = 0;
+        }
+        this.j = 0;
+        this.k = 0;
+        this.p = 0;
+        this.t = 0;
+        this.y = 0;
+        this.H = 0;
+        this.e0 = 0;
+        return;
+    }
+
+    public final void invalidate()
+    {
+        if (this.c) {
+            super.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void j()
+    {
+        if (!this.h()) {
+            com.mycompany.app.wview.WebFltView$EventHandler v0_5 = this.V;
+            if (v0_5 == null) {
+                if (!this.K) {
+                    this.V = new com.mycompany.app.wview.WebFltView$EventHandler(this);
+                }
+            } else {
+                v0_5.removeMessages(0);
+            }
+            if (!this.K) {
+                com.mycompany.app.wview.WebFltView$EventHandler v0_2 = this.V;
+                if (v0_2 != null) {
+                    v0_2.sendEmptyMessageDelayed(0, 2000);
+                }
+            }
+            return;
+        } else {
+            com.mycompany.app.wview.WebFltView$EventHandler v0_3 = this.V;
+            if (v0_3 != null) {
+                v0_3.removeMessages(0);
+                this.V = 0;
+            }
+            return;
+        }
+    }
+
+    public final void k()
+    {
+        android.graphics.drawable.Drawable v1_3;
+        int v0 = 1;
+        android.graphics.drawable.Drawable v1_0 = this.l;
+        if (v1_0 != null) {
+            if (v1_0 != 1) {
+                if (v1_0 != 2) {
+                    if (v1_0 != 3) {
+                        if (v1_0 != 4) {
+                            if (v1_0 != 5) {
+                                if (v1_0 != 6) {
+                                    if (v1_0 != 7) {
+                                        v1_3 = com.mycompany.app.pref.PrefFloat.x;
+                                    } else {
+                                        v1_3 = com.mycompany.app.pref.PrefFloat.t;
+                                    }
+                                } else {
+                                    v1_3 = com.mycompany.app.pref.PrefFloat.p;
+                                }
+                            } else {
+                                v1_3 = com.mycompany.app.pref.PrefEditor.v;
+                            }
+                        } else {
+                            v1_3 = com.mycompany.app.pref.PrefEditor.r;
+                        }
+                    } else {
+                        v1_3 = com.mycompany.app.pref.PrefEditor.a0;
+                    }
+                } else {
+                    v1_3 = com.mycompany.app.pref.PrefEditor.W;
+                }
+            } else {
+                v1_3 = com.mycompany.app.pref.PrefEditor.O;
+            }
+        } else {
+            v1_3 = com.mycompany.app.pref.PrefEditor.S;
+        }
+        int v2_7;
+        int v6_1 = 0;
+        if (((double) this.getColorPos()) <= 4606281698874543309) {
+            v2_7 = 0;
+        } else {
+            v2_7 = 1;
+        }
+        if ((v2_7 == 0) || (!com.mycompany.app.main.MainApp.C1)) {
+            int v3_2 = 0;
+        } else {
+            v3_2 = 1;
+        }
+        int v4_0;
+        if (this.n == v1_3) {
+            v4_0 = 0;
+        } else {
+            this.n = v1_3;
+            if (v1_3 == null) {
+                this.p = 0;
+            } else {
+                int v4_4 = new android.graphics.Paint();
+                this.p = v4_4;
+                v4_4.setAntiAlias(1);
+                this.p.setStyle(android.graphics.Paint$Style.FILL);
+                this.p.setColor(this.n);
+                this.o = this.p.getAlpha();
+            }
+            v4_0 = 1;
+        }
+        if (this.r != v1_3) {
+            this.r = v1_3;
+            if (v1_3 == null) {
+                this.t = 0;
+            } else {
+                android.graphics.drawable.Drawable v1_5 = new android.graphics.Paint();
+                this.t = v1_5;
+                v1_5.setAntiAlias(1);
+                this.t.setStyle(android.graphics.Paint$Style.FILL);
+                this.t.setColor(this.r);
+                this.s = this.t.getAlpha();
+            }
+            v4_0 = 1;
+        }
+        if (v2_7 != 0) {
+            v6_1 = -1066044043;
+        }
+        if (this.x != v6_1) {
+            this.x = v6_1;
+            if (v6_1 == 0) {
+                this.y = 0;
+            } else {
+                android.graphics.drawable.Drawable v1_12 = new android.graphics.Paint();
+                this.y = v1_12;
+                v1_12.setAntiAlias(1);
+                this.y.setStyle(android.graphics.Paint$Style.STROKE);
+                this.y.setStrokeWidth(((float) com.mycompany.app.main.MainApp.g1));
+                this.y.setColor(this.x);
+            }
+            v4_0 = 1;
+        }
+        android.graphics.drawable.Drawable v1_1 = this.F;
+        int v2_2 = 255;
+        if (v1_1 == null) {
+            v0 = v4_0;
+        } else {
+            int v6_0;
+            if (v3_2 == 0) {
+                v6_0 = 255;
+            } else {
+                v6_0 = 176;
+            }
+            if (this.E == v6_0) {
+            } else {
+                this.E = v6_0;
+                v1_1.setAlpha(v6_0);
+            }
+        }
+        android.graphics.drawable.Drawable v1_2 = this.H;
+        if (v1_2 == null) {
+            if (v0 != 0) {
+                this.invalidate();
+            }
+        } else {
+            if (v3_2 != 0) {
+                v2_2 = 176;
+            }
+            if (this.G == v2_2) {
+            } else {
+                this.G = v2_2;
+                v1_2.setAlpha(v2_2);
+            }
+        }
+        return;
+    }
+
+    public final boolean l(int p5)
+    {
+        if (p5 != 0) {
+            this.C = p5;
+            int v5_8 = com.mycompany.app.main.MainUtil.R(this.j, p5);
+            this.H = v5_8;
+            if (v5_8 != 0) {
+                if ((((double) this.getColorPos()) <= 4606281698874543309) || (!com.mycompany.app.main.MainApp.C1)) {
+                    this.G = 255;
+                } else {
+                    this.G = 176;
+                    this.H.setAlpha(176);
+                }
+                int v5_5 = this.q;
+                int v0_5 = ((com.mycompany.app.main.MainApp.Z0 - v5_5) / 2);
+                this.H.setBounds(v0_5, v0_5, (v5_5 + v0_5), (v5_5 + v0_5));
+                return 1;
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final void layout(int p1, int p2, int p3, int p4)
+    {
+        super.layout(p1, p2, p3, p4);
+        this.n();
+        return;
+    }
+
+    public final void m(int p6, int p7)
+    {
+        if (this.c) {
+            float v0_2 = this.P;
+            float v2_2 = this.R;
+            if ((p6 + v0_2) > v2_2) {
+                p6 = (v2_2 - v0_2);
+            }
+            float v1_3 = this.Q;
+            int v4_1 = this.S;
+            if ((p7 + v1_3) > v4_1) {
+                p7 = (v4_1 - v1_3);
+            }
+            if (p6 < 0) {
+                p6 = 0;
+            }
+            if (p7 < 0) {
+                p7 = 0;
+            }
+            if (!this.b0) {
+                float v0_3 = ((float) (v2_2 - (v0_2 + p6)));
+                float v1_1 = ((float) (v4_1 - (v1_3 + p7)));
+                float v2_1 = this.l;
+                if (v2_1 != 0) {
+                    if (v2_1 != 1) {
+                        if (v2_1 != 2) {
+                            if (v2_1 != 3) {
+                                if (v2_1 != 4) {
+                                    if (v2_1 != 5) {
+                                        if (v2_1 != 6) {
+                                            if (v2_1 != 7) {
+                                                com.mycompany.app.pref.PrefFloat.G = ((float) p6);
+                                                com.mycompany.app.pref.PrefFloat.H = v0_3;
+                                                com.mycompany.app.pref.PrefFloat.I = ((float) p7);
+                                                com.mycompany.app.pref.PrefFloat.J = v1_1;
+                                            } else {
+                                                com.mycompany.app.pref.PrefFloat.C = ((float) p6);
+                                                com.mycompany.app.pref.PrefFloat.D = v0_3;
+                                                com.mycompany.app.pref.PrefFloat.E = ((float) p7);
+                                                com.mycompany.app.pref.PrefFloat.F = v1_1;
+                                            }
+                                        } else {
+                                            com.mycompany.app.pref.PrefFloat.y = ((float) p6);
+                                            com.mycompany.app.pref.PrefFloat.z = v0_3;
+                                            com.mycompany.app.pref.PrefFloat.A = ((float) p7);
+                                            com.mycompany.app.pref.PrefFloat.B = v1_1;
+                                        }
+                                    } else {
+                                        com.mycompany.app.pref.PrefZtri.o = ((float) p6);
+                                        com.mycompany.app.pref.PrefZtri.p = v0_3;
+                                        com.mycompany.app.pref.PrefZtri.q = ((float) p7);
+                                        com.mycompany.app.pref.PrefZtri.r = v1_1;
+                                    }
+                                } else {
+                                    com.mycompany.app.pref.PrefZtri.i = ((float) p6);
+                                    com.mycompany.app.pref.PrefZtri.j = v0_3;
+                                    com.mycompany.app.pref.PrefZtri.k = ((float) p7);
+                                    com.mycompany.app.pref.PrefZtri.l = v1_1;
+                                }
+                            } else {
+                                com.mycompany.app.pref.PrefZtri.P = ((float) p6);
+                                com.mycompany.app.pref.PrefZtri.Q = v0_3;
+                                com.mycompany.app.pref.PrefZtri.R = ((float) p7);
+                                com.mycompany.app.pref.PrefZtri.S = v1_1;
+                            }
+                        } else {
+                            com.mycompany.app.pref.PrefZtri.H = ((float) p6);
+                            com.mycompany.app.pref.PrefZtri.I = v0_3;
+                            com.mycompany.app.pref.PrefZtri.J = ((float) p7);
+                            com.mycompany.app.pref.PrefZtri.K = v1_1;
+                        }
+                    } else {
+                        com.mycompany.app.pref.PrefZtri.x = ((float) p6);
+                        com.mycompany.app.pref.PrefZtri.y = v0_3;
+                        com.mycompany.app.pref.PrefZtri.z = ((float) p7);
+                        com.mycompany.app.pref.PrefZtri.A = v1_1;
+                    }
+                } else {
+                    com.mycompany.app.pref.PrefZtri.C = ((float) p6);
+                    com.mycompany.app.pref.PrefZtri.D = v0_3;
+                    com.mycompany.app.pref.PrefZtri.E = ((float) p7);
+                    com.mycompany.app.pref.PrefZtri.F = v1_1;
+                }
+                this.setX(((float) p6));
+                this.setY(((float) p7));
+                return;
+            } else {
+                this.c0 = p6;
+                this.d0 = p7;
+                this.setX(((float) p6));
+                this.setY(((float) p7));
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void n()
+    {
+        if (this.c) {
+            int v1_25 = this.getParent();
+            if ((v1_25 != 0) && ((v1_25 instanceof android.view.View))) {
+                int v1_26 = ((android.view.View) v1_25);
+                int v2_0 = v1_26.getWidth();
+                int v1_6 = v1_26.getHeight();
+                if ((v2_0 != this.R) || (v1_6 != this.S)) {
+                    this.R = v2_0;
+                    this.S = v1_6;
+                    if (!this.b0) {
+                        float v13;
+                        float v11;
+                        float v12;
+                        float v14;
+                        float v3_4 = this.l;
+                        if (v3_4 != 0) {
+                            if (v3_4 != 1) {
+                                if (v3_4 != 2) {
+                                    if (v3_4 != 3) {
+                                        if (v3_4 != 4) {
+                                            if (v3_4 != 5) {
+                                                if (v3_4 != 6) {
+                                                    if (v3_4 != 7) {
+                                                        v11 = com.mycompany.app.pref.PrefFloat.G;
+                                                        v12 = com.mycompany.app.pref.PrefFloat.H;
+                                                        v13 = com.mycompany.app.pref.PrefFloat.I;
+                                                        v14 = com.mycompany.app.pref.PrefFloat.J;
+                                                    } else {
+                                                        v11 = com.mycompany.app.pref.PrefFloat.C;
+                                                        v12 = com.mycompany.app.pref.PrefFloat.D;
+                                                        v13 = com.mycompany.app.pref.PrefFloat.E;
+                                                        v14 = com.mycompany.app.pref.PrefFloat.F;
+                                                    }
+                                                } else {
+                                                    v11 = com.mycompany.app.pref.PrefFloat.y;
+                                                    v12 = com.mycompany.app.pref.PrefFloat.z;
+                                                    v13 = com.mycompany.app.pref.PrefFloat.A;
+                                                    v14 = com.mycompany.app.pref.PrefFloat.B;
+                                                }
+                                            } else {
+                                                v11 = com.mycompany.app.pref.PrefZtri.o;
+                                                v12 = com.mycompany.app.pref.PrefZtri.p;
+                                                v13 = com.mycompany.app.pref.PrefZtri.q;
+                                                v14 = com.mycompany.app.pref.PrefZtri.r;
+                                            }
+                                        } else {
+                                            v11 = com.mycompany.app.pref.PrefZtri.i;
+                                            v12 = com.mycompany.app.pref.PrefZtri.j;
+                                            v13 = com.mycompany.app.pref.PrefZtri.k;
+                                            v14 = com.mycompany.app.pref.PrefZtri.l;
+                                        }
+                                    } else {
+                                        v11 = com.mycompany.app.pref.PrefZtri.P;
+                                        v12 = com.mycompany.app.pref.PrefZtri.Q;
+                                        v13 = com.mycompany.app.pref.PrefZtri.R;
+                                        v14 = com.mycompany.app.pref.PrefZtri.S;
+                                    }
+                                } else {
+                                    v11 = com.mycompany.app.pref.PrefZtri.H;
+                                    v12 = com.mycompany.app.pref.PrefZtri.I;
+                                    v13 = com.mycompany.app.pref.PrefZtri.J;
+                                    v14 = com.mycompany.app.pref.PrefZtri.K;
+                                }
+                            } else {
+                                v11 = com.mycompany.app.pref.PrefZtri.x;
+                                v12 = com.mycompany.app.pref.PrefZtri.y;
+                                v13 = com.mycompany.app.pref.PrefZtri.z;
+                                v14 = com.mycompany.app.pref.PrefZtri.A;
+                            }
+                        } else {
+                            v11 = com.mycompany.app.pref.PrefZtri.C;
+                            v12 = com.mycompany.app.pref.PrefZtri.D;
+                            v13 = com.mycompany.app.pref.PrefZtri.E;
+                            v14 = com.mycompany.app.pref.PrefZtri.F;
+                        }
+                        if ((v11 >= 0) || ((v12 >= 0) || ((v13 >= 0) || (v14 >= 0)))) {
+                            int v2_2 = com.mycompany.app.dialog.a.a(v11, v12, ((float) (v2_0 - this.P)), v11);
+                            int v1_2 = com.mycompany.app.dialog.a.a(v13, v14, ((float) (this.S - this.Q)), v13);
+                        } else {
+                            int v15_16;
+                            int v1_16;
+                            if (v3_4 != 0) {
+                                int v15_15;
+                                int v1_13;
+                                if (v3_4 != 1) {
+                                    if (v3_4 != 2) {
+                                        if (v3_4 != 3) {
+                                            if (v3_4 != 4) {
+                                                if (v3_4 != 5) {
+                                                    if (v3_4 != 6) {
+                                                        if (v3_4 != 7) {
+                                                            v2_2 = ((v2_0 - this.P) / 2);
+                                                            v1_2 = ((v1_6 - this.Q) / 2);
+                                                            int v2_12;
+                                                            float v4_0;
+                                                            float v3_2;
+                                                            int v1_18;
+                                                            this.m(v2_2, v1_2);
+                                                            if (v3_4 != 0) {
+                                                                if (v3_4 != 1) {
+                                                                    if (v3_4 != 2) {
+                                                                        if (v3_4 != 3) {
+                                                                            if (v3_4 != 4) {
+                                                                                if (v3_4 != 5) {
+                                                                                    if (v3_4 != 6) {
+                                                                                        if (v3_4 != 7) {
+                                                                                            v1_18 = com.mycompany.app.pref.PrefFloat.G;
+                                                                                            v2_12 = com.mycompany.app.pref.PrefFloat.H;
+                                                                                            v3_2 = com.mycompany.app.pref.PrefFloat.I;
+                                                                                            v4_0 = com.mycompany.app.pref.PrefFloat.J;
+                                                                                        } else {
+                                                                                            v1_18 = com.mycompany.app.pref.PrefFloat.C;
+                                                                                            v2_12 = com.mycompany.app.pref.PrefFloat.D;
+                                                                                            v3_2 = com.mycompany.app.pref.PrefFloat.E;
+                                                                                            v4_0 = com.mycompany.app.pref.PrefFloat.F;
+                                                                                        }
+                                                                                    } else {
+                                                                                        v1_18 = com.mycompany.app.pref.PrefFloat.y;
+                                                                                        v2_12 = com.mycompany.app.pref.PrefFloat.z;
+                                                                                        v3_2 = com.mycompany.app.pref.PrefFloat.A;
+                                                                                        v4_0 = com.mycompany.app.pref.PrefFloat.B;
+                                                                                    }
+                                                                                } else {
+                                                                                    v1_18 = com.mycompany.app.pref.PrefZtri.o;
+                                                                                    v2_12 = com.mycompany.app.pref.PrefZtri.p;
+                                                                                    v3_2 = com.mycompany.app.pref.PrefZtri.q;
+                                                                                    v4_0 = com.mycompany.app.pref.PrefZtri.r;
+                                                                                }
+                                                                            } else {
+                                                                                v1_18 = com.mycompany.app.pref.PrefZtri.i;
+                                                                                v2_12 = com.mycompany.app.pref.PrefZtri.j;
+                                                                                v3_2 = com.mycompany.app.pref.PrefZtri.k;
+                                                                                v4_0 = com.mycompany.app.pref.PrefZtri.l;
+                                                                            }
+                                                                        } else {
+                                                                            v1_18 = com.mycompany.app.pref.PrefZtri.P;
+                                                                            v2_12 = com.mycompany.app.pref.PrefZtri.Q;
+                                                                            v3_2 = com.mycompany.app.pref.PrefZtri.R;
+                                                                            v4_0 = com.mycompany.app.pref.PrefZtri.S;
+                                                                        }
+                                                                    } else {
+                                                                        v1_18 = com.mycompany.app.pref.PrefZtri.H;
+                                                                        v2_12 = com.mycompany.app.pref.PrefZtri.I;
+                                                                        v3_2 = com.mycompany.app.pref.PrefZtri.J;
+                                                                        v4_0 = com.mycompany.app.pref.PrefZtri.K;
+                                                                    }
+                                                                } else {
+                                                                    v1_18 = com.mycompany.app.pref.PrefZtri.x;
+                                                                    v2_12 = com.mycompany.app.pref.PrefZtri.y;
+                                                                    v3_2 = com.mycompany.app.pref.PrefZtri.z;
+                                                                    v4_0 = com.mycompany.app.pref.PrefZtri.A;
+                                                                }
+                                                            } else {
+                                                                v1_18 = com.mycompany.app.pref.PrefZtri.C;
+                                                                v2_12 = com.mycompany.app.pref.PrefZtri.D;
+                                                                v3_2 = com.mycompany.app.pref.PrefZtri.E;
+                                                                v4_0 = com.mycompany.app.pref.PrefZtri.F;
+                                                            }
+                                                            if ((Float.compare(v11, v1_18) != 0) || ((Float.compare(v12, v2_12) != 0) || ((Float.compare(v13, v3_2) != 0) || (Float.compare(v14, v4_0) != 0)))) {
+                                                                this.o();
+                                                            }
+                                                            return;
+                                                        } else {
+                                                            v2_2 = ((v2_0 - this.P) / 2);
+                                                            v1_2 = ((v1_6 - this.Q) / 2);
+                                                        }
+                                                    } else {
+                                                        v2_2 = ((v2_0 - this.P) / 2);
+                                                        v1_2 = ((v1_6 - this.Q) / 2);
+                                                    }
+                                                } else {
+                                                    v2_2 = ((v2_0 - this.P) - com.mycompany.app.main.MainApp.x1);
+                                                    v1_2 = Math.round(com.mycompany.app.main.MainUtil.E(this.j, 1134559232));
+                                                }
+                                            } else {
+                                                v2_2 = ((v2_0 - this.P) / 2);
+                                                v1_2 = ((v1_6 - this.Q) / 2);
+                                            }
+                                        } else {
+                                            v2_2 = (((v2_0 - this.P) - com.mycompany.app.main.MainApp.Z0) - com.mycompany.app.main.MainApp.y1);
+                                            v1_13 = (((v1_6 - this.Q) - com.mycompany.app.main.MainUtil.i0()) - com.mycompany.app.main.MainApp.w1);
+                                            v15_15 = com.mycompany.app.main.MainApp.y1;
+                                        }
+                                    } else {
+                                        v2_2 = ((v2_0 - this.P) - com.mycompany.app.main.MainApp.w1);
+                                        v1_16 = com.mycompany.app.main.MainUtil.t3();
+                                        v15_16 = com.mycompany.app.main.MainApp.w1;
+                                        v1_2 = (v1_16 + v15_16);
+                                    }
+                                } else {
+                                    v2_2 = ((v2_0 - this.P) - com.mycompany.app.main.MainApp.x1);
+                                    v1_13 = ((v1_6 - this.Q) - com.mycompany.app.main.MainUtil.i0());
+                                    v15_15 = com.mycompany.app.main.MainApp.w1;
+                                }
+                                v1_2 = (v1_13 - v15_15);
+                            } else {
+                                v2_2 = ((v2_0 - this.P) - com.mycompany.app.main.MainApp.w1);
+                                v1_16 = (v1_6 / 2);
+                                v15_16 = com.mycompany.app.main.MainApp.b1;
+                            }
+                        }
+                    } else {
+                        int v1_23;
+                        float v3_5 = this.c0;
+                        if ((v3_5 >= 0) || (v3_5 >= 0)) {
+                            v1_23 = this.d0;
+                        } else {
+                            v3_5 = ((v2_0 - this.P) / 2);
+                            v1_23 = ((v1_6 - this.Q) / 2);
+                            this.c0 = v3_5;
+                            this.d0 = v1_23;
+                        }
+                        this.m(v3_5, v1_23);
+                        return;
+                    }
+                } else {
+                    return;
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void o()
+    {
+        String v0_0 = this.l;
+        if ((v0_0 != 6) && ((v0_0 != 7) && (v0_0 != 8))) {
+            com.mycompany.app.pref.PrefZtri v1_2 = this.j;
+            if (v1_2 != null) {
+                com.mycompany.app.pref.PrefZtri v1_1 = com.mycompany.app.pref.PrefZtri.q(v1_2);
+                if (v1_1 != null) {
+                    if (v0_0 != null) {
+                        if (v0_0 != 1) {
+                            if (v0_0 != 2) {
+                                if (v0_0 != 3) {
+                                    if (v0_0 != 4) {
+                                        if (v0_0 == 5) {
+                                            v1_1.l(com.mycompany.app.pref.PrefZtri.o, "mYpipLtX");
+                                            v1_1.l(com.mycompany.app.pref.PrefZtri.p, "mYpipRtX");
+                                            v1_1.l(com.mycompany.app.pref.PrefZtri.q, "mYpipUpY");
+                                            v1_1.l(com.mycompany.app.pref.PrefZtri.r, "mYpipDnY");
+                                        }
+                                    } else {
+                                        v1_1.l(com.mycompany.app.pref.PrefZtri.i, "mZoomLtX");
+                                        v1_1.l(com.mycompany.app.pref.PrefZtri.j, "mZoomRtX");
+                                        v1_1.l(com.mycompany.app.pref.PrefZtri.k, "mZoomUpY");
+                                        v1_1.l(com.mycompany.app.pref.PrefZtri.l, "mZoomDnY");
+                                    }
+                                } else {
+                                    v1_1.l(com.mycompany.app.pref.PrefZtri.P, "mTrnsLtX");
+                                    v1_1.l(com.mycompany.app.pref.PrefZtri.Q, "mTrnsRtX");
+                                    v1_1.l(com.mycompany.app.pref.PrefZtri.R, "mTrnsUpY");
+                                    v1_1.l(com.mycompany.app.pref.PrefZtri.S, "mTrnsDnY");
+                                }
+                            } else {
+                                v1_1.l(com.mycompany.app.pref.PrefZtri.H, "mPassLtX");
+                                v1_1.l(com.mycompany.app.pref.PrefZtri.I, "mPassRtX");
+                                v1_1.l(com.mycompany.app.pref.PrefZtri.J, "mPassUpY");
+                                v1_1.l(com.mycompany.app.pref.PrefZtri.K, "mPassDnY");
+                            }
+                        } else {
+                            v1_1.l(com.mycompany.app.pref.PrefZtri.x, "mNewsLtX");
+                            v1_1.l(com.mycompany.app.pref.PrefZtri.y, "mNewsRtX");
+                            v1_1.l(com.mycompany.app.pref.PrefZtri.z, "mNewsUpY");
+                            v1_1.l(com.mycompany.app.pref.PrefZtri.A, "mNewsDnY");
+                        }
+                    } else {
+                        v1_1.l(com.mycompany.app.pref.PrefZtri.C, "mHandLtX");
+                        v1_1.l(com.mycompany.app.pref.PrefZtri.D, "mHandRtX");
+                        v1_1.l(com.mycompany.app.pref.PrefZtri.E, "mHandUpY");
+                        v1_1.l(com.mycompany.app.pref.PrefZtri.F, "mHandDnY");
+                    }
+                    v1_1.a();
+                }
+            }
+        } else {
+            com.mycompany.app.pref.PrefZtri v1_3 = this.j;
+            if (v1_3 != null) {
+                com.mycompany.app.pref.PrefZtri v1_4 = com.mycompany.app.pref.PrefFloat.q(v1_3);
+                if (v1_4 != null) {
+                    if (v0_0 != 7) {
+                        if (v0_0 != 8) {
+                            v1_4.l(com.mycompany.app.pref.PrefFloat.y, "mFlt1LtX");
+                            v1_4.l(com.mycompany.app.pref.PrefFloat.z, "mFlt1RtX");
+                            v1_4.l(com.mycompany.app.pref.PrefFloat.A, "mFlt1UpY");
+                            v1_4.l(com.mycompany.app.pref.PrefFloat.B, "mFlt1DnY");
+                        } else {
+                            v1_4.l(com.mycompany.app.pref.PrefFloat.G, "mFlt3LtX");
+                            v1_4.l(com.mycompany.app.pref.PrefFloat.H, "mFlt3RtX");
+                            v1_4.l(com.mycompany.app.pref.PrefFloat.I, "mFlt3UpY");
+                            v1_4.l(com.mycompany.app.pref.PrefFloat.J, "mFlt3DnY");
+                        }
+                    } else {
+                        v1_4.l(com.mycompany.app.pref.PrefFloat.C, "mFlt2LtX");
+                        v1_4.l(com.mycompany.app.pref.PrefFloat.D, "mFlt2RtX");
+                        v1_4.l(com.mycompany.app.pref.PrefFloat.E, "mFlt2UpY");
+                        v1_4.l(com.mycompany.app.pref.PrefFloat.F, "mFlt2DnY");
+                    }
+                    v1_4.a();
+                }
+            }
+        }
+        return;
+    }
+
+    public final void onConfigurationChanged(android.content.res.Configuration p1)
+    {
+        super.onConfigurationChanged(p1);
+        this.n();
+        return;
+    }
+
+    public final void onDetachedFromWindow()
+    {
+        this.b();
+        super.onDetachedFromWindow();
+        return;
+    }
+
+    public final void onDraw(android.graphics.Canvas p9)
+    {
+        if (this.c) {
+            android.graphics.Paint v0_1;
+            float v1_1 = 1;
+            if ((!this.K) && ((this.u == null) && (this.v == null))) {
+                v0_1 = 0;
+            } else {
+                v0_1 = 1;
+            }
+            float v3_2 = this.p;
+            if (v3_2 != 0) {
+                if (v0_1 == null) {
+                    v3_2.setAlpha(this.o);
+                } else {
+                    float v3_5 = Math.round((((1065353216 - this.w) * ((float) this.o)) * 1084227584));
+                    float v5_5 = this.o;
+                    if (v3_5 > v5_5) {
+                        v3_5 = v5_5;
+                    }
+                    this.p.setAlpha(v3_5);
+                }
+                p9.drawCircle(this.z, this.A, ((float) this.m), this.p);
+            }
+            if (v0_1 == null) {
+                v1_1 = 0;
+            } else {
+                android.graphics.Paint v0_3 = this.t;
+                if (v0_3 == null) {
+                } else {
+                    v0_3.setAlpha(Math.round((((this.w - 1061997773) * ((float) this.s)) * 1084227584)));
+                    p9.save();
+                    p9.scale(this.w, this.w, this.z, this.A);
+                    p9.drawCircle(this.z, this.A, ((float) this.q), this.t);
+                }
+            }
+            android.graphics.Paint v0_7 = this.y;
+            if (v0_7 != null) {
+                float v5_9;
+                if (v1_1 == 0) {
+                    v5_9 = this.m;
+                } else {
+                    v5_9 = this.q;
+                }
+                p9.drawCircle(this.z, this.A, (((float) v5_9) - (((float) com.mycompany.app.main.MainApp.g1) / 1073741824)), v0_7);
+            }
+            if (v1_1 != 0) {
+                p9.restore();
+            }
+            if (!this.D) {
+                android.graphics.Paint v0_10 = this.H;
+                if (v0_10 != null) {
+                    v0_10.draw(p9);
+                }
+            } else {
+                android.graphics.Paint v0_11 = this.F;
+                if (v0_11 != null) {
+                    v0_11.draw(p9);
+                    this.invalidate();
+                }
+            }
+            android.graphics.Paint v0_12 = this.e0;
+            if (v0_12 != null) {
+                if (!this.h0) {
+                    float v2_10 = this.g0;
+                    p9.drawCircle((this.z - v2_10), (this.A - v2_10), this.f0, v0_12);
+                } else {
+                    float v2_0 = this.g0;
+                    p9.drawCircle((this.z + v2_0), (this.A - v2_0), this.f0, v0_12);
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onLayout(boolean p1, int p2, int p3, int p4, int p5)
+    {
+        super.onLayout(p1, p2, p3, p4, p5).n();
+        return;
+    }
+
+    public final void onSizeChanged(int p1, int p2, int p3, int p4)
+    {
+        super.onSizeChanged(p1, p2, p3, p4);
+        this.n();
+        return;
+    }
+
+    public final boolean onTouchEvent(android.view.MotionEvent p9)
+    {
+        if (this.c) {
+            float v1_19 = p9.getActionMasked();
+            if (v1_19 == 0) {
+                float v1_1 = p9.getRawX();
+                float v5_0 = p9.getRawY();
+                this.K = 1;
+                this.T = 1;
+                this.U = 0;
+                this.L = Math.round(v1_1);
+                float v1_16 = Math.round(v5_0);
+                this.M = v1_16;
+                if (!this.b0) {
+                    float v2_11;
+                    float v5_2;
+                    float v1_18;
+                    float v3_5;
+                    float v1_17 = this.l;
+                    if (v1_17 != 0) {
+                        if (v1_17 != 1) {
+                            if (v1_17 != 2) {
+                                if (v1_17 != 3) {
+                                    if (v1_17 != 4) {
+                                        if (v1_17 != 5) {
+                                            if (v1_17 != 6) {
+                                                if (v1_17 != 7) {
+                                                    v1_18 = com.mycompany.app.pref.PrefFloat.G;
+                                                    v2_11 = com.mycompany.app.pref.PrefFloat.H;
+                                                    v3_5 = com.mycompany.app.pref.PrefFloat.I;
+                                                    v5_2 = com.mycompany.app.pref.PrefFloat.J;
+                                                } else {
+                                                    v1_18 = com.mycompany.app.pref.PrefFloat.C;
+                                                    v2_11 = com.mycompany.app.pref.PrefFloat.D;
+                                                    v3_5 = com.mycompany.app.pref.PrefFloat.E;
+                                                    v5_2 = com.mycompany.app.pref.PrefFloat.F;
+                                                }
+                                            } else {
+                                                v1_18 = com.mycompany.app.pref.PrefFloat.y;
+                                                v2_11 = com.mycompany.app.pref.PrefFloat.z;
+                                                v3_5 = com.mycompany.app.pref.PrefFloat.A;
+                                                v5_2 = com.mycompany.app.pref.PrefFloat.B;
+                                            }
+                                        } else {
+                                            v1_18 = com.mycompany.app.pref.PrefZtri.o;
+                                            v2_11 = com.mycompany.app.pref.PrefZtri.p;
+                                            v3_5 = com.mycompany.app.pref.PrefZtri.q;
+                                            v5_2 = com.mycompany.app.pref.PrefZtri.r;
+                                        }
+                                    } else {
+                                        v1_18 = com.mycompany.app.pref.PrefZtri.i;
+                                        v2_11 = com.mycompany.app.pref.PrefZtri.j;
+                                        v3_5 = com.mycompany.app.pref.PrefZtri.k;
+                                        v5_2 = com.mycompany.app.pref.PrefZtri.l;
+                                    }
+                                } else {
+                                    v1_18 = com.mycompany.app.pref.PrefZtri.P;
+                                    v2_11 = com.mycompany.app.pref.PrefZtri.Q;
+                                    v3_5 = com.mycompany.app.pref.PrefZtri.R;
+                                    v5_2 = com.mycompany.app.pref.PrefZtri.S;
+                                }
+                            } else {
+                                v1_18 = com.mycompany.app.pref.PrefZtri.H;
+                                v2_11 = com.mycompany.app.pref.PrefZtri.I;
+                                v3_5 = com.mycompany.app.pref.PrefZtri.J;
+                                v5_2 = com.mycompany.app.pref.PrefZtri.K;
+                            }
+                        } else {
+                            v1_18 = com.mycompany.app.pref.PrefZtri.x;
+                            v2_11 = com.mycompany.app.pref.PrefZtri.y;
+                            v3_5 = com.mycompany.app.pref.PrefZtri.z;
+                            v5_2 = com.mycompany.app.pref.PrefZtri.A;
+                        }
+                    } else {
+                        v1_18 = com.mycompany.app.pref.PrefZtri.C;
+                        v2_11 = com.mycompany.app.pref.PrefZtri.D;
+                        v3_5 = com.mycompany.app.pref.PrefZtri.E;
+                        v5_2 = com.mycompany.app.pref.PrefZtri.F;
+                    }
+                    float v1_20 = com.mycompany.app.dialog.a.a(v1_18, v2_11, ((float) (this.R - this.P)), v1_18);
+                    float v2_16 = com.mycompany.app.dialog.a.a(v3_5, v5_2, ((float) (this.S - this.Q)), v3_5);
+                    this.N = (v1_20 - this.L);
+                    this.O = (v2_16 - this.M);
+                } else {
+                    this.N = (this.c0 - this.L);
+                    this.O = (this.d0 - v1_16);
+                }
+                if ((this.t != null) && (this.u == null)) {
+                    this.w = 1061997773;
+                    android.animation.ValueAnimator v0_1 = new float[2];
+                    v0_1 = {1061997773, 1065353216};
+                    android.animation.ValueAnimator v0_2 = android.animation.ValueAnimator.ofFloat(v0_1);
+                    this.u = v0_2;
+                    v0_2.setDuration(200);
+                    if (android.os.Build$VERSION.SDK_INT >= 22) {
+                        com.mycompany.app.dialog.a.z(this.u);
+                    }
+                    this.u.addUpdateListener(new com.mycompany.app.wview.WebFltView$3(this));
+                    this.u.addListener(new com.mycompany.app.wview.WebFltView$4(this));
+                    android.animation.ValueAnimator v0_7 = this.v;
+                    if (v0_7 != null) {
+                        v0_7.cancel();
+                    }
+                    this.u.start();
+                }
+                android.animation.ValueAnimator v0_9 = this.V;
+                if (v0_9 != null) {
+                    v0_9.removeMessages(0);
+                }
+            } else {
+                if (v1_19 == 1) {
+                    if ((this.T) && (this.k != null)) {
+                        this.post(new com.mycompany.app.wview.WebFltView$11(this));
+                    }
+                } else {
+                    if (v1_19 == 2) {
+                        if (this.K) {
+                            if (!this.U) {
+                                if ((!this.T) || (com.mycompany.app.main.MainUtil.o5(this, ((int) p9.getRawX()), ((int) p9.getRawY()), com.mycompany.app.main.MainApp.v1))) {
+                                    return super.onTouchEvent(p9);
+                                } else {
+                                    this.K = 0;
+                                    this.T = 0;
+                                    this.q();
+                                    this.j();
+                                    return super.onTouchEvent(p9);
+                                }
+                            } else {
+                                android.animation.ValueAnimator v0_20 = p9.getRawX();
+                                float v1_12 = p9.getRawY();
+                                if (com.mycompany.app.main.MainUtil.F0(((float) this.L), v0_20, ((float) this.M), v1_12) >= (((float) com.mycompany.app.main.MainApp.y1) / 1073741824)) {
+                                    this.L = Math.round(v0_20);
+                                    android.animation.ValueAnimator v0_22 = Math.round(v1_12);
+                                    this.M = v0_22;
+                                    this.m((this.L + this.N), (v0_22 + this.O));
+                                    return super.onTouchEvent(p9);
+                                }
+                            }
+                        } else {
+                            if (this.T) {
+                                this.T = 0;
+                                this.q();
+                            }
+                            this.U = 0;
+                            this.j();
+                            return super.onTouchEvent(p9);
+                        }
+                    } else {
+                        if (v1_19 != 3) {
+                            return super.onTouchEvent(p9);
+                        }
+                    }
+                }
+                if (this.K) {
+                    if (this.U) {
+                        this.o();
+                    }
+                    this.K = 0;
+                    if (this.T) {
+                        this.T = 0;
+                        this.q();
+                    }
+                    this.U = 0;
+                    this.j();
+                    this.invalidate();
+                } else {
+                    if (this.T) {
+                        this.T = 0;
+                        this.q();
+                    }
+                    this.U = 0;
+                    this.j();
+                }
+            }
+            return super.onTouchEvent(p9);
+        } else {
+            return super.onTouchEvent(p9);
+        }
+    }
+
+    public final void p(boolean p4)
+    {
+        this.j();
+        if (p4 == null) {
+            this.setVisibility(0);
+        } else {
+            if ((this.I == null) && ((this.getVisibility() != 0) || (this.J != null))) {
+                android.animation.ValueAnimator v4_1 = this.J;
+                if (v4_1 != null) {
+                    v4_1.cancel();
+                    this.J = 0;
+                }
+                android.animation.ValueAnimator v4_4;
+                if (this.getVisibility() != 0) {
+                    v4_4 = 0;
+                } else {
+                    v4_4 = this.getAlpha();
+                }
+                this.setOnlyVisibility(0);
+                if (v4_4 < 1065353216) {
+                    float[] v2_2 = new float[2];
+                    v2_2[0] = v4_4;
+                    v2_2[1] = 1065353216;
+                    com.mycompany.app.wview.WebFltView$8 v0_2 = android.animation.ValueAnimator.ofFloat(v2_2);
+                    this.I = v0_2;
+                    v0_2.setDuration(((long) ((1065353216 - v4_4) * 1137180672)));
+                    this.I.addUpdateListener(new com.mycompany.app.wview.WebFltView$7(this));
+                    this.I.addListener(new com.mycompany.app.wview.WebFltView$8(this));
+                    this.I.start();
+                }
+            }
+        }
+        return;
+    }
+
+    public final void q()
+    {
+        if (this.t != null) {
+            if (this.v == null) {
+                android.animation.ValueAnimator v0_10 = this.w;
+                if (v0_10 > 1061997773) {
+                    float[] v2_2 = new float[2];
+                    v2_2[0] = v0_10;
+                    v2_2[1] = 1061997773;
+                    android.animation.ValueAnimator v0_2 = android.animation.ValueAnimator.ofFloat(v2_2);
+                    this.v = v0_2;
+                    v0_2.setDuration(200);
+                    if (android.os.Build$VERSION.SDK_INT >= 22) {
+                        com.mycompany.app.dialog.a.s(this.v);
+                    }
+                    this.v.addUpdateListener(new com.mycompany.app.wview.WebFltView$5(this));
+                    this.v.addListener(new com.mycompany.app.wview.WebFltView$6(this));
+                    android.animation.ValueAnimator v0_8 = this.u;
+                    if (v0_8 != null) {
+                        v0_8.cancel();
+                    }
+                    this.v.start();
+                    return;
+                } else {
+                    return;
+                }
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public void setEnabled(boolean p1)
+    {
+        super.setEnabled(p1);
+        if (!p1) {
+            this.c();
+        }
+        return;
+    }
+
+    public void setFltListener(com.mycompany.app.view.MyBarView$BarListener p1)
+    {
+        this.k = p1;
+        return;
+    }
+
+    public void setHideBlocked(boolean p2)
+    {
+        if (this.W != p2) {
+            this.W = p2;
+            if (p2 == null) {
+                if ((this.getVisibility() == 0) && (this.J == null)) {
+                    this.j();
+                }
+            } else {
+                android.animation.ValueAnimator v2_1 = this.V;
+                if (v2_1 != null) {
+                    v2_1.removeMessages(0);
+                }
+                this.setVisibility(0);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public void setHideScrollBlocked(boolean p1)
+    {
+        this.a0 = p1;
+        return;
+    }
+
+    public void setIconView(int p2)
+    {
+        if (this.B != p2) {
+            this.B = p2;
+            this.l(com.mycompany.app.main.MainUtil.b2(p2, 2));
+            this.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public void setLoad(boolean p5)
+    {
+        if (this.D != p5) {
+            this.D = p5;
+            if (p5 == 0) {
+                int v5_10 = this.F;
+                if (v5_10 != 0) {
+                    v5_10.stop();
+                }
+            } else {
+                if (this.F == null) {
+                    int v5_1 = new com.mycompany.app.view.MyProgressDrawable(com.mycompany.app.main.MainUtil.E(this.j, 1073741824), -1);
+                    this.F = v5_1;
+                    v5_1.setCallback(this);
+                    if ((((double) this.getColorPos()) <= 4606281698874543309) || (!com.mycompany.app.main.MainApp.C1)) {
+                        this.E = 255;
+                    } else {
+                        this.E = 176;
+                        this.F.setAlpha(176);
+                    }
+                    int v5_7 = this.q;
+                    int v0_7 = ((com.mycompany.app.main.MainApp.Z0 - v5_7) / 2);
+                    this.F.setBounds(v0_7, v0_7, (v5_7 + v0_7), (v5_7 + v0_7));
+                }
+                this.F.start();
+            }
+            this.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public void setNoti(boolean p2)
+    {
+        if (p2 == 0) {
+            if (this.e0 != null) {
+                this.e0 = 0;
+                this.invalidate();
+            }
+        } else {
+            if (this.e0 == null) {
+                int v2_13 = new android.graphics.Paint();
+                this.e0 = v2_13;
+                v2_13.setAntiAlias(1);
+                this.e0.setStyle(android.graphics.Paint$Style.FILL);
+                this.e0.setColor(-65536);
+                this.h0 = com.mycompany.app.main.MainUtil.t5(this.j);
+                this.f0 = ((float) com.mycompany.app.main.MainApp.y1);
+                this.g0 = com.mycompany.app.main.MainUtil.E(this.j, 1092616192);
+                this.invalidate();
+            }
+        }
+        return;
+    }
+
+    public void setPreview(boolean p2)
+    {
+        this.b0 = p2;
+        if (p2 != 0) {
+            this.c0 = -1;
+            this.d0 = -1;
+            int v2_2 = this.V;
+            if (v2_2 != 0) {
+                v2_2.removeMessages(0);
+                this.V = 0;
+            }
+        }
+        return;
+    }
+
+    public void setVisibility(int p3)
+    {
+        int v0_0 = this.I;
+        if (v0_0 != 0) {
+            v0_0.cancel();
+            this.I = 0;
+        }
+        int v0_1 = this.J;
+        if (v0_1 != 0) {
+            v0_1.cancel();
+            this.J = 0;
+        }
+        this.setAlpha(1065353216);
+        super.setVisibility(p3);
+        if (p3 != 0) {
+            this.c();
+        }
+        return;
+    }
+}

@@ -1,0 +1,149 @@
+package com.mycompany.app.dialog;
+public class DialogSetTrans extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int l0;
+    public com.mycompany.app.main.MainActivity S;
+    public android.content.Context T;
+    public com.mycompany.app.dialog.DialogSetFull$DialogApplyListener U;
+    public String V;
+    public String W;
+    public com.mycompany.app.view.MyDialogLinear X;
+    public android.view.View Y;
+    public com.mycompany.app.view.MyButtonImage Z;
+    public com.mycompany.app.view.MyRecyclerView a0;
+    public com.mycompany.app.view.MyLineText b0;
+    public com.mycompany.app.setting.SettingListAdapter c0;
+    public android.widget.PopupMenu d0;
+    public com.mycompany.app.dialog.DialogTransLang e0;
+    public com.mycompany.app.dialog.DialogSetTrans$DialogTask f0;
+    public com.mycompany.app.dialog.DialogListBook g0;
+    public int h0;
+    public String i0;
+    public boolean j0;
+    public boolean k0;
+
+    public DialogSetTrans(com.mycompany.app.main.MainActivity p1, String p2, com.mycompany.app.dialog.DialogSetFull$DialogApplyListener p3)
+    {
+        super(p1);
+        super.S = p1;
+        super.T = super.getContext();
+        super.U = p3;
+        int v1_4 = com.mycompany.app.main.MainUtil.o6(p2);
+        super.V = v1_4;
+        super.W = com.mycompany.app.main.MainUtil.B1(v1_4, 1);
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_set_option, new com.mycompany.app.dialog.DialogSetTrans$1(super));
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.T != null) {
+            int v0_2 = this.f0;
+            if (v0_2 != 0) {
+                v0_2.c = 1;
+            }
+            this.f0 = 0;
+            com.mycompany.app.setting.SettingListAdapter v1_0 = this.d0;
+            if (v1_0 != null) {
+                v1_0.dismiss();
+                this.d0 = 0;
+            }
+            this.t();
+            com.mycompany.app.setting.SettingListAdapter v1_1 = this.g0;
+            if (v1_1 != null) {
+                v1_1.dismiss();
+                this.g0 = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v1_2 = this.X;
+            if (v1_2 != null) {
+                v1_2.b();
+                this.X = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v1_3 = this.Z;
+            if (v1_3 != null) {
+                v1_3.h();
+                this.Z = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v1_4 = this.a0;
+            if (v1_4 != null) {
+                v1_4.m0();
+                this.a0 = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v1_5 = this.b0;
+            if (v1_5 != null) {
+                v1_5.q();
+                this.b0 = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v1_6 = this.c0;
+            if (v1_6 != null) {
+                v1_6.w();
+                this.c0 = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.U = 0;
+            this.V = 0;
+            this.W = 0;
+            this.Y = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void t()
+    {
+        int v0_0 = this.e0;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.e0 = 0;
+        }
+        return;
+    }
+
+    public final void u(boolean p22)
+    {
+        if (this.c0 != null) {
+            boolean v8 = com.mycompany.app.data.book.DataBookTrans.m(this.T).n(this.W);
+            boolean v14 = com.mycompany.app.data.book.DataBookTrans.m(this.T).o(this.V);
+            boolean v2_1 = com.mycompany.app.pref.PrefAlbum.q;
+            if (this.h0 != v2_1) {
+                this.h0 = v2_1;
+                com.mycompany.app.dialog.DialogListBook v1_5 = this.c0;
+                boolean v2_4 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+                v2_4(0, com.mycompany.app.soulbrowser.R$string.trans_detect, com.mycompany.app.setting.SettingTrans.P1[com.mycompany.app.pref.PrefAlbum.q], com.mycompany.app.setting.SettingTrans.Q1[com.mycompany.app.pref.PrefAlbum.q], 0);
+                v1_5.A(v2_4);
+            }
+            if (!com.mycompany.app.main.MainUtil.V4(com.mycompany.app.pref.PrefAlbum.t, this.i0)) {
+                int v5_0 = com.mycompany.app.pref.PrefAlbum.t;
+                this.i0 = v5_0;
+                com.mycompany.app.dialog.DialogListBook v1_9 = this.c0;
+                com.mycompany.app.setting.SettingListAdapter$SettingItem v9_0 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+                v9_0(1, com.mycompany.app.soulbrowser.R$string.locale, v5_0, 0, 2);
+                v1_9.A(v9_0);
+            }
+            if (this.j0 != v8) {
+                this.j0 = v8;
+                com.mycompany.app.dialog.DialogListBook v1_12 = this.c0;
+                boolean v2_7 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+                v2_7(3, com.mycompany.app.soulbrowser.R$string.trans_block_site, 0, 1, v8, 1);
+                v1_12.A(v2_7);
+            }
+            if (this.k0 != v14) {
+                this.k0 = v14;
+                com.mycompany.app.dialog.DialogListBook v1_14 = this.c0;
+                boolean v2_9 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+                v2_9(4, com.mycompany.app.soulbrowser.R$string.trans_block_page, 0, 0, v14, 1);
+                v1_14.A(v2_9);
+            }
+            com.mycompany.app.dialog.DialogListBook v1_15 = this.g0;
+            if (v1_15 != null) {
+                v1_15.k(p22);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+}

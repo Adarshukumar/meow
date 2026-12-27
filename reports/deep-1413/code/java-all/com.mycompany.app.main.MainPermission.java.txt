@@ -1,0 +1,120 @@
+package com.mycompany.app.main;
+public class MainPermission extends com.mycompany.app.main.MainActivity {
+    public android.content.Context N0;
+    public boolean O0;
+    public int P0;
+    public String Q0;
+    public boolean R0;
+    public boolean S0;
+    public boolean T0;
+
+    public MainPermission()
+    {
+        return;
+    }
+
+    public final void a0(int p1, int p2, android.content.Intent p3)
+    {
+        this.S0 = 0;
+        if (p1 == 27) {
+            if (!com.mycompany.app.main.MainUtil.x5(this.N0, 6)) {
+                com.mycompany.app.main.MainUtil.x7(this, com.mycompany.app.soulbrowser.R$string.permission_granted);
+            }
+        } else {
+            if ((p1 == 28) && (!com.mycompany.app.main.MainUtil.x5(this.N0, 7))) {
+                if (android.text.TextUtils.isEmpty(this.Q0)) {
+                    com.mycompany.app.main.MainUtil.x7(this, com.mycompany.app.soulbrowser.R$string.permission_granted);
+                } else {
+                    this.T0 = 1;
+                }
+            }
+        }
+        return;
+    }
+
+    public final void onCreate(android.os.Bundle p3)
+    {
+        super.onCreate(p3);
+        this.N0 = this.getApplicationContext();
+        this.O0 = 1;
+        android.os.Handler v3_1 = this.getIntent().getIntExtra("EXTRA_TYPE", -1);
+        this.P0 = v3_1;
+        if (v3_1 == 7) {
+            this.Q0 = this.getIntent().getStringExtra("EXTRA_PATH");
+            this.R0 = this.getIntent().getBooleanExtra("EXTRA_EXT", 0);
+        }
+        this.d0(27, 0);
+        this.d0(28, 0);
+        android.os.Handler v3_9 = this.E0;
+        if (v3_9 != null) {
+            v3_9.post(new com.mycompany.app.main.MainPermission$1(this));
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onDestroy()
+    {
+        super.onDestroy();
+        this.N0 = 0;
+        this.Q0 = 0;
+        return;
+    }
+
+    public final void onPause()
+    {
+        super.onPause();
+        if (this.isFinishing()) {
+            com.mycompany.app.main.MainApp.K1 = 0;
+        }
+        if (this.T0) {
+            this.T0 = 0;
+            com.mycompany.app.main.MainUtil.e4(this, this.Q0, "application/vnd.android.package-archive", 0, this.R0);
+        }
+        return;
+    }
+
+    public final void onRequestPermissionsResult(int p2, String[] p3, int[] p4)
+    {
+        super.onRequestPermissionsResult(p2, p3, p4);
+        this.S0 = 0;
+        switch (p2) {
+            case 21:
+            case 23:
+            case 24:
+            case 25:
+            case 26:
+                if ((p4 == null) || ((p4.length <= 0) || (p4[0] != 0))) {
+                    com.mycompany.app.main.MainUtil.x7(this, com.mycompany.app.soulbrowser.R$string.permission_denied);
+                } else {
+                    com.mycompany.app.main.MainUtil.x7(this, com.mycompany.app.soulbrowser.R$string.permission_granted);
+                }
+                break;
+            case 22:
+                if ((p4 == null) || ((p4.length <= 1) || ((p4[0] != 0) || (p4[1] != 0)))) {
+                    com.mycompany.app.main.MainUtil.x7(this, com.mycompany.app.soulbrowser.R$string.permission_denied);
+                } else {
+                    com.mycompany.app.main.MainUtil.x7(this, com.mycompany.app.soulbrowser.R$string.permission_granted);
+                }
+                break;
+            default:
+        }
+        return;
+    }
+
+    public final void onResume()
+    {
+        super.onResume();
+        if (!this.O0) {
+            if (!this.S0) {
+                this.finish();
+            }
+            this.S0 = 0;
+            return;
+        } else {
+            this.O0 = 0;
+            return;
+        }
+    }
+}

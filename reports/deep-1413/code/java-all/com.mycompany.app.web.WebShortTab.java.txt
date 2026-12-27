@@ -1,0 +1,27 @@
+package com.mycompany.app.web;
+public class WebShortTab extends com.mycompany.app.main.MainActivity {
+
+    public WebShortTab()
+    {
+        return;
+    }
+
+    public final void onCreate(android.os.Bundle p2)
+    {
+        super.onCreate(p2);
+        com.mycompany.app.web.WebShortTab$2 v2_6 = "com.mycompany.app.soulbrowser.ACTION_TAB_SECRET".equals(this.getIntent().getAction());
+        if (com.mycompany.app.pref.PrefSync.h != v2_6) {
+            com.mycompany.app.pref.PrefSync.h = v2_6;
+            this.b0(new com.mycompany.app.web.WebShortTab$2(this));
+            return;
+        } else {
+            com.mycompany.app.web.WebShortTab$2 v2_3 = this.E0;
+            if (v2_3 != null) {
+                v2_3.post(new com.mycompany.app.web.WebShortTab$1(this));
+                return;
+            } else {
+                return;
+            }
+        }
+    }
+}

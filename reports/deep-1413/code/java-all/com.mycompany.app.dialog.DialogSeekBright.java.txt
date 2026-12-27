@@ -1,0 +1,259 @@
+package com.mycompany.app.dialog;
+public class DialogSeekBright extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int v0;
+    public android.app.Activity S;
+    public android.content.Context T;
+    public com.mycompany.app.dialog.DialogSeekAudio$DialogSeekListener U;
+    public final int V;
+    public final android.view.Window W;
+    public com.mycompany.app.view.MyDialogLinear X;
+    public com.mycompany.app.view.MyLineRelative Y;
+    public android.view.View Z;
+    public android.widget.TextView a0;
+    public android.widget.TextView b0;
+    public android.widget.TextView c0;
+    public android.widget.RelativeLayout d0;
+    public android.widget.TextView e0;
+    public android.widget.TextView f0;
+    public android.widget.SeekBar g0;
+    public com.mycompany.app.view.MyButtonImage h0;
+    public com.mycompany.app.view.MyButtonImage i0;
+    public android.widget.TextView j0;
+    public com.mycompany.app.view.MyLineText k0;
+    public com.mycompany.app.view.MyDialogBottom l0;
+    public boolean m0;
+    public int n0;
+    public android.widget.PopupMenu o0;
+    public boolean p0;
+    public int q0;
+    public boolean r0;
+    public boolean s0;
+    public int t0;
+    public final Runnable u0;
+
+    public DialogSeekBright(android.app.Activity p2, android.view.Window p3, int p4, com.mycompany.app.dialog.DialogSeekAudio$DialogSeekListener p5)
+    {
+        super(p2);
+        super.u0 = new com.mycompany.app.dialog.DialogSeekBright$9(super);
+        super.S = p2;
+        super.T = super.getContext();
+        super.U = p5;
+        super.V = p4;
+        super.W = p3;
+        if (p4 != 1) {
+            if (p4 != 2) {
+                super.p0 = com.mycompany.app.pref.PrefPdf.k;
+                super.q0 = com.mycompany.app.pref.PrefPdf.l;
+            } else {
+                super.p0 = com.mycompany.app.pref.PrefImage.o;
+                super.q0 = com.mycompany.app.pref.PrefImage.p;
+            }
+        } else {
+            super.p0 = com.mycompany.app.pref.PrefVideo.r;
+            super.q0 = com.mycompany.app.pref.PrefVideo.s;
+            super.t0 = -123456;
+            super.k(new com.mycompany.app.dialog.DialogSeekBright$1(super));
+        }
+        super.m0 = super.p0;
+        super.n0 = super.q0;
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_seek_bright, new com.mycompany.app.dialog.DialogSeekBright$2(super));
+        return;
+    }
+
+    public static void t(com.mycompany.app.dialog.DialogSeekBright p4, int p5)
+    {
+        if (p4.f0 != null) {
+            if (p5 >= null) {
+                if (p5 > 100) {
+                    p5 = 100;
+                }
+            } else {
+                p5 = 0;
+            }
+            if ((!p4.s0) && (p4.q0 != p5)) {
+                p4.s0 = 1;
+                p4.q0 = p5;
+                com.mycompany.app.main.MainUtil.B6(p4.W, p5, p4.p0);
+                com.google.android.gms.internal.ads.a.v(new StringBuilder(), p4.q0, "%", p4.f0);
+                if (!p4.r0) {
+                    p4.f0.postDelayed(p4.u0, 100);
+                } else {
+                    p4.r0 = 0;
+                    p4.s0 = 0;
+                }
+            }
+        }
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.T != null) {
+            int v1_1 = this.m0;
+            if ((this.p0 != v1_1) || (this.q0 != this.n0)) {
+                this.p0 = v1_1;
+                com.mycompany.app.view.MyLineText v0_1 = this.n0;
+                this.q0 = v0_1;
+                com.mycompany.app.main.MainUtil.B6(this.W, v0_1, v1_1);
+            }
+            this.u();
+            com.mycompany.app.view.MyLineText v0_2 = this.o0;
+            if (v0_2 != null) {
+                v0_2.dismiss();
+                this.o0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_4 = this.X;
+            if (v0_4 != null) {
+                v0_4.b();
+                this.X = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_5 = this.Y;
+            if (v0_5 != null) {
+                v0_5.a();
+                this.Y = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_6 = this.h0;
+            if (v0_6 != null) {
+                v0_6.h();
+                this.h0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_7 = this.i0;
+            if (v0_7 != null) {
+                v0_7.h();
+                this.i0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_8 = this.k0;
+            if (v0_8 != null) {
+                v0_8.q();
+                this.k0 = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.U = 0;
+            this.Z = 0;
+            this.a0 = 0;
+            this.b0 = 0;
+            this.c0 = 0;
+            this.d0 = 0;
+            this.e0 = 0;
+            this.f0 = 0;
+            this.g0 = 0;
+            this.j0 = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void u()
+    {
+        int v0_0 = this.l0;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.l0 = 0;
+        }
+        return;
+    }
+
+    public final void v(boolean p7)
+    {
+        com.mycompany.app.dialog.DialogSeekAudio$DialogSeekListener v0_0 = this.V;
+        if (v0_0 != 1) {
+            if (v0_0 != 2) {
+                com.mycompany.app.dialog.DialogSeekAudio$DialogSeekListener v1_11 = this.p0;
+                if ((com.mycompany.app.pref.PrefPdf.k != v1_11) || (com.mycompany.app.pref.PrefPdf.l != this.q0)) {
+                    com.mycompany.app.pref.PrefPdf.k = v1_11;
+                    com.mycompany.app.pref.PrefPdf.l = this.q0;
+                    com.mycompany.app.dialog.DialogSeekAudio$DialogSeekListener v0_4 = com.mycompany.app.pref.PrefPdf.q(this.T, 0);
+                    if (!p7) {
+                        v0_4.p("mUserBright");
+                        v0_4.p("mBright");
+                    } else {
+                        v0_4.k("mUserBright", com.mycompany.app.pref.PrefPdf.k);
+                        v0_4.m(com.mycompany.app.pref.PrefPdf.l, "mBright");
+                    }
+                    v0_4.a();
+                    if (!p7) {
+                        com.mycompany.app.dialog.DialogSeekAudio$DialogSeekListener v0_5 = this.U;
+                        if (v0_5 != null) {
+                            v0_5.a(0);
+                        }
+                    }
+                }
+            } else {
+                com.mycompany.app.dialog.DialogSeekAudio$DialogSeekListener v1_2 = this.p0;
+                if ((com.mycompany.app.pref.PrefImage.o != v1_2) || (com.mycompany.app.pref.PrefImage.p != this.q0)) {
+                    com.mycompany.app.pref.PrefImage.o = v1_2;
+                    com.mycompany.app.pref.PrefImage.p = this.q0;
+                    com.mycompany.app.dialog.DialogSeekAudio$DialogSeekListener v0_10 = com.mycompany.app.pref.PrefImage.q(this.T, 0);
+                    if (!p7) {
+                        v0_10.p("mUserBright3");
+                        v0_10.p("mBright3");
+                    } else {
+                        v0_10.k("mUserBright3", com.mycompany.app.pref.PrefImage.o);
+                        v0_10.m(com.mycompany.app.pref.PrefImage.p, "mBright3");
+                    }
+                    v0_10.a();
+                }
+            }
+        } else {
+            com.mycompany.app.dialog.DialogSeekAudio$DialogSeekListener v1_6 = this.p0;
+            if ((com.mycompany.app.pref.PrefVideo.r != v1_6) || (com.mycompany.app.pref.PrefVideo.s != this.q0)) {
+                com.mycompany.app.pref.PrefVideo.r = v1_6;
+                com.mycompany.app.pref.PrefVideo.s = this.q0;
+                com.mycompany.app.dialog.DialogSeekAudio$DialogSeekListener v0_15 = com.mycompany.app.pref.PrefVideo.q(this.T);
+                if (!p7) {
+                    v0_15.p("mUserBright3");
+                    v0_15.p("mBright3");
+                } else {
+                    v0_15.k("mUserBright3", com.mycompany.app.pref.PrefVideo.r);
+                    v0_15.m(com.mycompany.app.pref.PrefVideo.s, "mBright3");
+                }
+                com.mycompany.app.dialog.DialogSeekAudio$DialogSeekListener v0_21;
+                v0_15.a();
+                if (!com.mycompany.app.pref.PrefVideo.r) {
+                    if (this.t0 == -123456) {
+                        this.t0 = com.mycompany.app.main.MainUtil.p3(this.T);
+                    }
+                    v0_21 = this.t0;
+                } else {
+                    v0_21 = com.mycompany.app.pref.PrefVideo.s;
+                }
+                com.mycompany.app.dialog.DialogSeekAudio$DialogSeekListener v1_10 = this.U;
+                if (v1_10 != null) {
+                    v1_10.a(v0_21);
+                }
+            }
+        }
+        this.m0 = this.p0;
+        this.n0 = this.q0;
+        if (p7) {
+            this.dismiss();
+        }
+        return;
+    }
+
+    public final void w()
+    {
+        com.mycompany.app.view.MyButtonImage v0_0 = this.b0;
+        if (v0_0 != null) {
+            if (!this.p0) {
+                v0_0.setText(com.mycompany.app.soulbrowser.R$string.system_name);
+                this.c0.setText(com.mycompany.app.soulbrowser.R$string.screen_info_system);
+                this.d0.setAlpha(1036831949);
+            } else {
+                v0_0.setText(com.mycompany.app.soulbrowser.R$string.user_defined);
+                this.c0.setText(com.mycompany.app.soulbrowser.R$string.bright_info);
+                this.d0.setAlpha(1065353216);
+            }
+            this.g0.setEnabled(this.p0);
+            this.h0.setEnabled(this.p0);
+            this.i0.setEnabled(this.p0);
+            return;
+        } else {
+            return;
+        }
+    }
+}

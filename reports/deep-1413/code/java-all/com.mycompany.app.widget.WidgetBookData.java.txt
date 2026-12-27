@@ -1,0 +1,113 @@
+package com.mycompany.app.widget;
+public class WidgetBookData {
+    public static com.mycompany.app.widget.WidgetBookData b;
+    public android.util.SparseArray a;
+
+    public static com.mycompany.app.widget.WidgetBookData b()
+    {
+        if (com.mycompany.app.widget.WidgetBookData.b == null) {
+            if (com.mycompany.app.widget.WidgetBookData.b == null) {
+                com.mycompany.app.widget.WidgetBookData.b = new com.mycompany.app.widget.WidgetBookData();
+            }
+        }
+        return com.mycompany.app.widget.WidgetBookData.b;
+    }
+
+    public final String a(int p9)
+    {
+        android.util.SparseArray v0_0 = this.a;
+        String v1 = 0;
+        if ((v0_0 != null) && (v0_0.size() != 0)) {
+            int v9_2;
+            if (p9 != 0) {
+                android.util.SparseArray v0_4 = this.a;
+                if (v0_4 != null) {
+                    try {
+                        v9_2 = ((com.mycompany.app.widget.WidgetBookData$WidgetBookItem) v0_4.get(p9));
+                    } catch (int v9_3) {
+                        v9_3.printStackTrace();
+                        v9_2 = 0;
+                    }
+                }
+            }
+            if (v9_2 != 0) {
+                return v9_2.a;
+            } else {
+                return 0;
+            }
+        } else {
+            android.util.SparseArray v0_1 = com.mycompany.app.pref.PrefMain.B;
+            if (!android.text.TextUtils.isEmpty(v0_1)) {
+                android.util.SparseArray v0_2 = v0_1.split(",");
+                if ((v0_2 != null) && (v0_2.length != 0)) {
+                    int v2_3 = v0_2.length;
+                    int v4 = 0;
+                    while (v4 < v2_3) {
+                        String[] v5_1 = v0_2[v4].split("#");
+                        if ((v5_1 == null) || ((v5_1.length != 2) || (p9 != com.mycompany.app.main.MainUtil.d6(v5_1[0])))) {
+                            v4++;
+                        } else {
+                            v1 = v5_1[1];
+                            break;
+                        }
+                    }
+                }
+            }
+            return v1;
+        }
+    }
+
+    public final void c(android.content.Context p12)
+    {
+        boolean v0_0 = this.a;
+        String v3 = "";
+        if ((v0_0) && (v0_0.size() != 0)) {
+            boolean v0_1 = this.a.size();
+            StringBuilder v7_0 = 0;
+            int v6 = 0;
+            while (v6 < v0_1) {
+                try {
+                    String v8_1 = this.a.keyAt(v6);
+                    try {
+                        Exception v9_3 = ((com.mycompany.app.widget.WidgetBookData$WidgetBookItem) this.a.get(v8_1));
+                    } catch (Exception v9_0) {
+                        v9_0.printStackTrace();
+                        v9_3 = 0;
+                    }
+                    if (v9_3 != null) {
+                        android.text.TextUtils.isEmpty(v9_3.a);
+                        if (v7_0 != null) {
+                            v7_0.append(",");
+                        } else {
+                            v7_0 = new StringBuilder();
+                        }
+                        v7_0.append(v8_1);
+                        v7_0.append("#");
+                        v7_0.append(v9_3.a);
+                    }
+                    v6++;
+                } catch (Exception v9_0) {
+                    v8_1 = 0;
+                }
+            }
+            if (v7_0 != null) {
+                v3 = v7_0.toString();
+            }
+            if (!com.mycompany.app.main.MainUtil.V4(com.mycompany.app.pref.PrefMain.B, v3)) {
+                com.mycompany.app.pref.PrefMain.B = v3;
+                com.mycompany.app.pref.PrefSet.c(5, p12, "mWidgetBook", v3);
+                return;
+            } else {
+                return;
+            }
+        } else {
+            if (!android.text.TextUtils.isEmpty(com.mycompany.app.pref.PrefMain.B)) {
+                com.mycompany.app.pref.PrefMain.B = "";
+                com.mycompany.app.pref.PrefSet.c(5, p12, "mWidgetBook", "");
+                return;
+            } else {
+                return;
+            }
+        }
+    }
+}

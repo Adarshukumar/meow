@@ -1,0 +1,541 @@
+package com.mycompany.app.dialog;
+public class DialogBackupSave extends com.mycompany.app.view.MyDialogBottom {
+    public static final String[] F0;
+    public static final String[] G0;
+    public static final String[] H0;
+    public int A0;
+    public java.util.List B0;
+    public String C0;
+    public android.widget.PopupMenu D0;
+    public com.mycompany.app.view.MyDialogBottom E0;
+    public com.mycompany.app.main.MainActivity S;
+    public android.content.Context T;
+    public com.mycompany.app.gdrive.GdriveManager U;
+    public com.mycompany.app.view.MyDialogLinear V;
+    public androidx.core.widget.NestedScrollView W;
+    public com.mycompany.app.view.MyLineFrame X;
+    public android.widget.TextView Y;
+    public com.mycompany.app.view.MyButtonCheck Z;
+    public com.mycompany.app.view.MyLineFrame a0;
+    public android.widget.TextView b0;
+    public com.mycompany.app.view.MyButtonCheck c0;
+    public com.mycompany.app.view.MyLineFrame d0;
+    public android.widget.TextView e0;
+    public com.mycompany.app.view.MyButtonCheck f0;
+    public com.mycompany.app.view.MyLineFrame g0;
+    public android.widget.TextView h0;
+    public com.mycompany.app.view.MyButtonCheck i0;
+    public com.mycompany.app.view.MyLineFrame j0;
+    public android.widget.TextView k0;
+    public com.mycompany.app.view.MyButtonCheck l0;
+    public com.mycompany.app.view.MyRoundItem m0;
+    public android.widget.TextView n0;
+    public com.mycompany.app.view.MyButtonCheck o0;
+    public com.mycompany.app.view.MyRoundItem p0;
+    public android.widget.TextView q0;
+    public com.mycompany.app.view.MyEditText r0;
+    public com.mycompany.app.view.MyLineRelative s0;
+    public android.widget.TextView t0;
+    public android.widget.TextView u0;
+    public android.widget.TextView v0;
+    public android.widget.TextView w0;
+    public com.mycompany.app.dialog.DialogBackupSave$DialogTask x0;
+    public boolean y0;
+    public boolean z0;
+
+    static DialogBackupSave()
+    {
+        String v2 = "PrefFloat";
+        String v4 = "PrefList";
+        String v6 = "PrefPdf";
+        String v8 = "PrefSecret";
+        String v10 = "PrefTts";
+        String v12 = "PrefWeb";
+        com.mycompany.app.dialog.DialogBackupSave.F0 = new String[] {"PrefAlbum", "PrefZtri"});
+        String v3 = "DbBookAgent.db";
+        String v5 = "DbBookFilter.db";
+        String v7 = "DbBookJava.db";
+        String v9 = "DbBookLocale.db";
+        String v11 = "DbBookOver.db";
+        String v13 = "DbBookRecent.db";
+        String v15 = "DbBookTmem.db";
+        com.mycompany.app.dialog.DialogBackupSave.G0 = new String[] {"DbAdsCmd.db", "DbRecentLang.db"});
+        v3 = "DbBookPass.db";
+        v5 = "DbBookTab3.db";
+        com.mycompany.app.dialog.DialogBackupSave.H0 = new String[] {"DbBookHistory.db", "DbTabThumb.db"});
+        return;
+    }
+
+    public DialogBackupSave(com.mycompany.app.main.MainActivity p2, com.mycompany.app.gdrive.GdriveManager p3)
+    {
+        super(p2);
+        super.y = 1;
+        super.S = p2;
+        super.T = super.getContext();
+        super.U = p3;
+        super.k(new com.mycompany.app.dialog.DialogBackupSave$1(super));
+        return;
+    }
+
+    public static boolean C(String p5, java.util.ArrayList p6)
+    {
+        int v1 = 0;
+        if (!p6.isEmpty()) {
+            try {
+                net.lingala.zip4j.core.ZipFile v0_2 = new net.lingala.zip4j.core.ZipFile(p5);
+                v0_2.h(com.mycompany.app.main.MainConst.E);
+                int v5_4 = v0_2.e;
+                net.lingala.zip4j.model.ZipParameters v2_0 = new net.lingala.zip4j.model.ZipParameters();
+                v2_0.c = 8;
+                v2_0.j = 5;
+                v2_0.k = 1;
+                v2_0.l = 0;
+                char[] v4_1 = com.mycompany.app.main.MainUtil.s2(3);
+            } catch (int v5_1) {
+                v5_1.printStackTrace();
+                return 0;
+            }
+            if (v4_1 != null) {
+                v2_0.m = v4_1.toCharArray();
+            } else {
+            }
+            v0_2.a(p6, v2_0);
+            if ((v5_4 != 0) && (v5_4.d != 2)) {
+                v1 = 1;
+            }
+            return v1;
+        } else {
+            return 0;
+        }
+    }
+
+    public static void t(com.mycompany.app.dialog.DialogBackupSave p4)
+    {
+        if ((p4.T != null) && (p4.r0 != null)) {
+            if ((p4.s0 == null) || (!android.text.TextUtils.isEmpty(com.mycompany.app.pref.PrefPath.o))) {
+                int v0_2 = com.mycompany.app.main.MainUtil.N0(p4.r0, 1);
+                if (!android.text.TextUtils.isEmpty(v0_2)) {
+                    boolean v2_1 = v0_2.getBytes();
+                    if ((!v2_1) || (v2_1.length <= 200)) {
+                        if ((p4.Z.Q) || ((p4.c0.Q) || ((p4.f0.Q) || ((p4.i0.Q) || ((p4.l0.Q) || (p4.o0.Q)))))) {
+                            int v0_6 = com.mycompany.app.main.MainUtil.d3(v0_2.concat(".dat"));
+                            if (p4.U != null) {
+                                com.mycompany.app.main.MainUtil.C4(p4.T, p4.r0);
+                                p4.y0 = 1;
+                                p4.A(1);
+                                p4.k(new com.mycompany.app.dialog.DialogBackupSave$18(p4, v0_6));
+                            } else {
+                                com.mycompany.app.main.MainUtil.C4(p4.T, p4.r0);
+                                p4.u(v0_6, 0);
+                            }
+                        } else {
+                            com.mycompany.app.main.MainUtil.w6(p4.X);
+                            com.mycompany.app.main.MainUtil.x7(p4.T, com.mycompany.app.soulbrowser.R$string.backup_target);
+                        }
+                    } else {
+                        com.mycompany.app.main.MainUtil.w6(p4.r0);
+                        com.mycompany.app.main.MainUtil.x7(p4.T, com.mycompany.app.soulbrowser.R$string.long_name);
+                    }
+                } else {
+                    com.mycompany.app.main.MainUtil.w6(p4.r0);
+                    com.mycompany.app.main.MainUtil.x7(p4.T, com.mycompany.app.soulbrowser.R$string.input_name);
+                }
+            } else {
+                com.mycompany.app.main.MainUtil.w6(p4.s0);
+                com.mycompany.app.main.MainUtil.x7(p4.T, com.mycompany.app.soulbrowser.R$string.select_dir);
+            }
+        }
+        return;
+    }
+
+    public static java.io.File v(java.io.File p2, String p3, String p4)
+    {
+        if (!android.text.TextUtils.isEmpty(p4)) {
+            String v3_2 = android.support.v4.media.a.t(p3, "/");
+            v3_2.append(new com.nostra13.universalimageloader.cache.disc.naming.Md5FileNameGenerator().a(p4));
+            String v3_1 = v3_2.toString();
+            if (com.mycompany.app.main.MainUtil.r(p2.getPath(), v3_1)) {
+                return new java.io.File(v3_1);
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public static java.io.File w(android.content.Context p16, String p17, String p18)
+    {
+        String v2_12 = 0;
+        if (p16 != 0) {
+            String v3_2 = p16.getDatabasePath(p18);
+            if (v3_2 != null) {
+                String v3_3 = v3_2.getName();
+                if (!android.text.TextUtils.isEmpty(v3_3)) {
+                    int v4_3 = android.support.v4.media.a.t(p17, "/");
+                    v4_3.append(new com.nostra13.universalimageloader.cache.disc.naming.Md5FileNameGenerator().a(v3_3));
+                    String v3_1 = v4_3.toString();
+                    int v7_1 = 0;
+                    if (!"DbAdsCmd.db".equals(p18)) {
+                        if (!"DbBookAds.db".equals(p18)) {
+                            if (!"DbBookAgent.db".equals(p18)) {
+                                if (!"DbBookBlock.db".equals(p18)) {
+                                    if (!"DbBookFilter.db".equals(p18)) {
+                                        if (!"DbBookGesture.db".equals(p18)) {
+                                            if (!"DbBookJava.db".equals(p18)) {
+                                                if (!"DbBookLink.db".equals(p18)) {
+                                                    if (!"DbBookLocale.db".equals(p18)) {
+                                                        if (!"DbBookMemo.db".equals(p18)) {
+                                                            if (!"DbBookOver.db".equals(p18)) {
+                                                                if (!"DbBookPop.db".equals(p18)) {
+                                                                    if (!"DbBookRecent.db".equals(p18)) {
+                                                                        if (!"DbBookSearch.db".equals(p18)) {
+                                                                            if (!"DbBookTmem.db".equals(p18)) {
+                                                                                if (!"DbBookTrans.db".equals(p18)) {
+                                                                                    if (!"DbBookUser.db".equals(p18)) {
+                                                                                        if (!"DbRecentLang.db".equals(p18)) {
+                                                                                            if (!"DbBookHistory.db".equals(p18)) {
+                                                                                                if (!"DbBookIcon.db".equals(p18)) {
+                                                                                                    if (!"DbBookPass.db".equals(p18)) {
+                                                                                                        if (!"DbBookQuick.db".equals(p18)) {
+                                                                                                            if (!"DbBookTab3.db".equals(p18)) {
+                                                                                                                if (!"DbBookWeb.db".equals(p18)) {
+                                                                                                                    if (!"DbTabState.db".equals(p18)) {
+                                                                                                                        if (!"DbTabThumb.db".equals(p18)) {
+                                                                                                                            return 0;
+                                                                                                                        } else {
+                                                                                                                            return com.mycompany.app.db.book.DbTabThumb.a(p16, v3_1);
+                                                                                                                        }
+                                                                                                                    } else {
+                                                                                                                        return com.mycompany.app.db.book.DbTabState.a(p16, v3_1);
+                                                                                                                    }
+                                                                                                                } else {
+                                                                                                                    return com.mycompany.app.db.book.DbBookWeb.a(p16, v3_1);
+                                                                                                                }
+                                                                                                            } else {
+                                                                                                                return com.mycompany.app.db.book.DbBookTab.a(p16, v3_1);
+                                                                                                            }
+                                                                                                        } else {
+                                                                                                            return com.mycompany.app.db.book.DbBookQuick.a(p16, v3_1);
+                                                                                                        }
+                                                                                                    } else {
+                                                                                                        return com.mycompany.app.db.book.DbBookPass.a(p16, v3_1);
+                                                                                                    }
+                                                                                                } else {
+                                                                                                    return com.mycompany.app.db.book.DbBookIcon.a(p16, v3_1);
+                                                                                                }
+                                                                                            } else {
+                                                                                                return com.mycompany.app.db.book.DbBookHistory.a(p16, v3_1);
+                                                                                            }
+                                                                                        } else {
+                                                                                            return com.mycompany.app.db.book.DbRecentLang.b(p16, v3_1);
+                                                                                        }
+                                                                                    } else {
+                                                                                        return com.mycompany.app.db.book.DbBookUser.a(p16, v3_1);
+                                                                                    }
+                                                                                } else {
+                                                                                    return com.mycompany.app.db.book.DbBookTrans.a(p16, v3_1);
+                                                                                }
+                                                                            } else {
+                                                                                return com.mycompany.app.db.book.DbBookTmem.a(p16, v3_1);
+                                                                            }
+                                                                        } else {
+                                                                            return com.mycompany.app.db.book.DbBookSearch.a(p16, v3_1);
+                                                                        }
+                                                                    } else {
+                                                                        return com.mycompany.app.db.book.DbBookRecent.b(p16, v3_1);
+                                                                    }
+                                                                } else {
+                                                                    return com.mycompany.app.db.book.DbBookPop.a(p16, v3_1);
+                                                                }
+                                                            } else {
+                                                                return com.mycompany.app.db.book.DbBookOver.a(p16, v3_1);
+                                                            }
+                                                        } else {
+                                                            return com.mycompany.app.db.book.DbBookMemo.a(p16, v3_1);
+                                                        }
+                                                    } else {
+                                                        String v2_22;
+                                                        if (!android.text.TextUtils.isEmpty(v3_1)) {
+                                                            try {
+                                                                java.io.BufferedWriter v10_3;
+                                                                String v2_20;
+                                                                java.io.OutputStream v11_3;
+                                                                int v6_6 = com.mycompany.app.db.DbUtil.g(com.mycompany.app.db.book.DbBookLocale.a(p16).getWritableDatabase(), "DbBookLocale_table", 0, 0, 0, 0);
+                                                                try {
+                                                                    if ((v6_6 == 0) || (!v6_6.moveToFirst())) {
+                                                                        v2_20 = 0;
+                                                                        v10_3 = 0;
+                                                                        v11_3 = 0;
+                                                                        if (v6_6 != 0) {
+                                                                            v6_6.close();
+                                                                        }
+                                                                        if (v10_3 != null) {
+                                                                            try {
+                                                                                v10_3.close();
+                                                                            } catch (java.io.File v0_64) {
+                                                                                v0_64.printStackTrace();
+                                                                            }
+                                                                        }
+                                                                        if (v11_3 != null) {
+                                                                            try {
+                                                                                v11_3.close();
+                                                                            } catch (java.io.File v0_65) {
+                                                                                v0_65.printStackTrace();
+                                                                            }
+                                                                        }
+                                                                        if (v2_20 != null) {
+                                                                            v2_22 = new java.io.File(v3_1);
+                                                                        } else {
+                                                                            java.io.File v0_67 = new java.io.File(v3_1);
+                                                                            if (!v0_67.exists()) {
+                                                                                v2_22 = 0;
+                                                                            } else {
+                                                                                v0_67.delete();
+                                                                            }
+                                                                        }
+                                                                    } else {
+                                                                        int v7_3 = v6_6.getColumnIndex("_code");
+                                                                        int v8_2 = v6_6.getColumnIndex("_index");
+                                                                        int v9_4 = v6_6.getColumnIndex("_name");
+                                                                        v10_3 = 0;
+                                                                        v11_3 = 0;
+                                                                        do {
+                                                                            if (v10_3 != null) {
+                                                                                v2_20 = 0;
+                                                                            } else {
+                                                                                v2_20 = 0;
+                                                                                try {
+                                                                                    v11_3 = com.mycompany.app.main.MainUtil.a1(v3_1, 0);
+                                                                                    v10_3 = new java.io.BufferedWriter(new java.io.OutputStreamWriter(v11_3, java.nio.charset.StandardCharsets.UTF_8));
+                                                                                } catch (java.io.File v0_55) {
+                                                                                    v0_55.printStackTrace();
+                                                                                }
+                                                                                if (v10_3 == null) {
+                                                                                }
+                                                                            }
+                                                                            if (com.mycompany.app.main.MainUtil.Z(v10_3)) {
+                                                                                if (com.mycompany.app.main.MainUtil.b0(v10_3, "_code", v6_6.getString(v7_3))) {
+                                                                                    if (com.mycompany.app.main.MainUtil.Y(v10_3, "_index", v6_6.getInt(v8_2))) {
+                                                                                        if (com.mycompany.app.main.MainUtil.b0(v10_3, "_name", v6_6.getString(v9_4))) {
+                                                                                        }
+                                                                                    } else {
+                                                                                    }
+                                                                                } else {
+                                                                                }
+                                                                            } else {
+                                                                            }
+                                                                        } while(
+    public final void A(boolean p4)
+    {
+        com.mycompany.app.view.MyDialogLinear v0 = this.V;
+        if (v0 != null) {
+            v0.e(0, com.mycompany.app.main.MainApp.Z0, p4, 0);
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void B(String p2)
+    {
+        if (!android.text.TextUtils.isEmpty(p2)) {
+            if (!p2.equals(com.mycompany.app.pref.PrefPath.o)) {
+                com.mycompany.app.pref.PrefPath.o = p2;
+                this.k(new com.mycompany.app.dialog.DialogBackupSave$17(this));
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void cancel()
+    {
+        this.z();
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.T != null) {
+            int v0_2 = this.x0;
+            if (v0_2 != 0) {
+                v0_2.c = 1;
+            }
+            this.x0 = 0;
+            this.x();
+            com.mycompany.app.view.MyLineRelative v1_0 = this.D0;
+            if (v1_0 != null) {
+                v1_0.dismiss();
+                this.D0 = 0;
+            }
+            com.mycompany.app.view.MyLineRelative v1_1 = this.V;
+            if (v1_1 != null) {
+                v1_1.b();
+                this.V = 0;
+            }
+            com.mycompany.app.view.MyLineRelative v1_2 = this.X;
+            if (v1_2 != null) {
+                v1_2.a();
+                this.X = 0;
+            }
+            com.mycompany.app.view.MyLineRelative v1_3 = this.Z;
+            if (v1_3 != null) {
+                v1_3.h();
+                this.Z = 0;
+            }
+            com.mycompany.app.view.MyLineRelative v1_4 = this.a0;
+            if (v1_4 != null) {
+                v1_4.a();
+                this.a0 = 0;
+            }
+            com.mycompany.app.view.MyLineRelative v1_5 = this.c0;
+            if (v1_5 != null) {
+                v1_5.h();
+                this.c0 = 0;
+            }
+            com.mycompany.app.view.MyLineRelative v1_6 = this.d0;
+            if (v1_6 != null) {
+                v1_6.a();
+                this.d0 = 0;
+            }
+            com.mycompany.app.view.MyLineRelative v1_7 = this.f0;
+            if (v1_7 != null) {
+                v1_7.h();
+                this.f0 = 0;
+            }
+            com.mycompany.app.view.MyLineRelative v1_8 = this.g0;
+            if (v1_8 != null) {
+                v1_8.a();
+                this.g0 = 0;
+            }
+            com.mycompany.app.view.MyLineRelative v1_9 = this.i0;
+            if (v1_9 != null) {
+                v1_9.h();
+                this.i0 = 0;
+            }
+            com.mycompany.app.view.MyLineRelative v1_10 = this.j0;
+            if (v1_10 != null) {
+                v1_10.a();
+                this.j0 = 0;
+            }
+            com.mycompany.app.view.MyLineRelative v1_11 = this.l0;
+            if (v1_11 != null) {
+                v1_11.h();
+                this.l0 = 0;
+            }
+            com.mycompany.app.view.MyLineRelative v1_12 = this.m0;
+            if (v1_12 != null) {
+                v1_12.a();
+                this.m0 = 0;
+            }
+            com.mycompany.app.view.MyLineRelative v1_14 = this.o0;
+            if (v1_14 != null) {
+                v1_14.h();
+                this.o0 = 0;
+            }
+            com.mycompany.app.view.MyLineRelative v1_15 = this.p0;
+            if (v1_15 != null) {
+                v1_15.a();
+                this.p0 = 0;
+            }
+            com.mycompany.app.view.MyLineRelative v1_16 = this.r0;
+            if (v1_16 != null) {
+                v1_16.c();
+                this.r0 = 0;
+            }
+            com.mycompany.app.view.MyLineRelative v1_17 = this.s0;
+            if (v1_17 != null) {
+                v1_17.a();
+                this.s0 = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.U = 0;
+            this.W = 0;
+            this.Y = 0;
+            this.b0 = 0;
+            this.e0 = 0;
+            this.h0 = 0;
+            this.k0 = 0;
+            this.n0 = 0;
+            this.q0 = 0;
+            this.t0 = 0;
+            this.u0 = 0;
+            this.v0 = 0;
+            this.w0 = 0;
+            this.B0 = 0;
+            this.C0 = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void u(String p3, boolean p4)
+    {
+        com.mycompany.app.dialog.DialogBackupSave$DialogTask v0_0 = this.x0;
+        if (v0_0 != null) {
+            v0_0.c = 1;
+        }
+        this.x0 = 0;
+        com.mycompany.app.dialog.DialogBackupSave$DialogTask v0_3 = new com.mycompany.app.dialog.DialogBackupSave$DialogTask(this, p3, p4);
+        this.x0 = v0_3;
+        v0_3.b(this.T);
+        return;
+    }
+
+    public final void x()
+    {
+        int v0_0 = this.E0;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.E0 = 0;
+        }
+        return;
+    }
+
+    public final boolean y()
+    {
+        int v1 = 1;
+        if (!this.z0) {
+            boolean v0_1 = this.x0;
+            if ((!v0_1) || (!v0_1.c)) {
+                v1 = 0;
+            }
+            return v1;
+        } else {
+            return 1;
+        }
+    }
+
+    public final void z()
+    {
+        if ((this.w0 != null) && (this.x0 != null)) {
+            com.mycompany.app.dialog.DialogBackupSave$DialogTask v1_1;
+            this.v0.setText(com.mycompany.app.soulbrowser.R$string.canceling);
+            this.w0.setEnabled(0);
+            if (!com.mycompany.app.main.MainApp.B1) {
+                v1_1 = -2434342;
+            } else {
+                v1_1 = -8355712;
+            }
+            this.w0.setTextColor(v1_1);
+            this.z0 = 1;
+            com.mycompany.app.dialog.DialogBackupSave$DialogTask v1_2 = this.x0;
+            if (v1_2 != null) {
+                v1_2.c = 1;
+            }
+            this.x0 = 0;
+            return;
+        } else {
+            this.dismiss();
+            return;
+        }
+    }
+}

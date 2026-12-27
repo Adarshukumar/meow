@@ -1,0 +1,1091 @@
+package com.mycompany.app.main.image;
+public class MainImagePreview extends com.mycompany.app.main.MainActivity {
+    public static boolean j2;
+    public boolean A1;
+    public boolean B1;
+    public android.widget.FrameLayout C1;
+    public com.mycompany.app.web.WebTransOcrCtrl D1;
+    public com.mycompany.app.dialog.DialogTransLang E1;
+    public com.mycompany.app.view.MyDialogBottom F1;
+    public com.mycompany.app.view.MyDialogBottom G1;
+    public com.mycompany.app.view.MyDialogBottom H1;
+    public com.mycompany.app.view.MyDialogBottom I1;
+    public com.mycompany.app.dialog.DialogSeekSimple J1;
+    public android.widget.PopupMenu K1;
+    public android.widget.PopupMenu L1;
+    public com.mycompany.app.ocr.OcrDetector M1;
+    public android.content.Context N0;
+    public android.graphics.drawable.Drawable N1;
+    public android.widget.FrameLayout O0;
+    public android.graphics.Bitmap O1;
+    public com.mycompany.app.view.MyFadeFrame P0;
+    public String P1;
+    public com.mycompany.app.view.MyButtonImage Q0;
+    public final com.bumptech.glide.request.RequestListener Q1;
+    public com.mycompany.app.view.MyButtonImage R0;
+    public final com.bumptech.glide.request.RequestListener R1;
+    public com.mycompany.app.view.MyButtonImage S0;
+    public String S1;
+    public com.mycompany.app.view.MyButtonImage T0;
+    public String T1;
+    public com.mycompany.app.view.MyButtonImage U0;
+    public String U1;
+    public com.mycompany.app.view.MyButtonImage V0;
+    public String V1;
+    public android.view.View W0;
+    public boolean W1;
+    public boolean X0;
+    public final com.mycompany.app.view.MyGlideTarget X1;
+    public com.mycompany.app.view.MyTextView Y0;
+    public com.mycompany.app.view.MySnackbar Y1;
+    public com.mycompany.app.view.MySizeImage Z0;
+    public boolean Z1;
+    public com.mycompany.app.view.MyCoverView a1;
+    public android.view.View a2;
+    public android.webkit.WebView b1;
+    public android.graphics.Bitmap b2;
+    public boolean c1;
+    public boolean c2;
+    public boolean d1;
+    public android.graphics.Bitmap d2;
+    public boolean e1;
+    public String e2;
+    public String f1;
+    public android.graphics.Bitmap f2;
+    public String g1;
+    public String g2;
+    public String h1;
+    public com.mycompany.app.main.MainUri$UriItem h2;
+    public String i1;
+    public int i2;
+    public com.mycompany.app.zoom.ZoomImageAttacher j1;
+    public android.widget.PopupMenu k1;
+    public com.mycompany.app.dialog.DialogDownUrl l1;
+    public com.mycompany.app.dialog.DialogSetDown m1;
+    public com.mycompany.app.dialog.DialogDownBlob n1;
+    public com.mycompany.app.dialog.DialogPreview o1;
+    public com.mycompany.app.main.image.MainImagePreview$ShareTask p1;
+    public boolean q1;
+    public com.nostra13.universalimageloader.core.DisplayImageOptions r1;
+    public android.view.GestureDetector s1;
+    public long t1;
+    public com.bumptech.glide.RequestManager u1;
+    public int v1;
+    public int w1;
+    public long x1;
+    public java.net.HttpURLConnection y1;
+    public boolean z1;
+
+    public MainImagePreview()
+    {
+        this.Q1 = new com.mycompany.app.main.image.MainImagePreview$14(this);
+        this.R1 = new com.mycompany.app.main.image.MainImagePreview$16(this);
+        this.X1 = new com.mycompany.app.main.image.MainImagePreview$45(this);
+        return;
+    }
+
+    public static void j0(com.mycompany.app.main.image.MainImagePreview p6)
+    {
+        String v0 = p6.f1;
+        String v1 = p6.e2;
+        android.graphics.Bitmap v2_1 = p6.f2;
+        p6.e2 = 0;
+        p6.f2 = 0;
+        if (p6.O0 != null) {
+            if (!com.mycompany.app.main.MainUtil.I5(v2_1)) {
+                android.graphics.Bitmap v2_0 = p6.O1;
+                if (com.mycompany.app.main.MainUtil.I5(v2_0)) {
+                    com.mycompany.app.ocr.OcrDetector v3_1 = p6.M1;
+                    if (v3_1 == null) {
+                        com.mycompany.app.ocr.OcrDetector v3_3 = new com.mycompany.app.ocr.OcrDetector();
+                        p6.M1 = v3_3;
+                        android.widget.FrameLayout v4_1 = p6.O0;
+                        com.mycompany.app.main.image.MainImagePreview$74 v5_1 = new com.mycompany.app.main.image.MainImagePreview$74(p6);
+                        v3_3.m = p6;
+                        v3_3.n = v4_1;
+                        v3_3.o = v5_1;
+                        v3_3.K();
+                        p6.M1.N(v0, v1, v2_0);
+                    } else {
+                        v3_1.N(v0, v1, v2_0);
+                    }
+                } else {
+                    com.mycompany.app.ocr.OcrDetector v6_2 = p6.a1;
+                    if (v6_2 != null) {
+                        v6_2.d(1);
+                    }
+                }
+            } else {
+                p6.P0(v1, 1);
+            }
+        }
+        return;
+    }
+
+    public static void k0(com.mycompany.app.main.image.MainImagePreview p5)
+    {
+        if (p5.Z0 != null) {
+            if (!android.text.TextUtils.isEmpty(p5.f1)) {
+                p5.R0(0);
+                if (!p5.e1) {
+                    if ((android.text.TextUtils.isEmpty(p5.f1)) || (!p5.f1.startsWith("blob:"))) {
+                        com.mycompany.app.view.MySizeImage v0_12 = p5.f1;
+                        if (!android.text.TextUtils.isEmpty(v0_12)) {
+                            android.widget.ImageView$ScaleType v1_12 = v0_12.lastIndexOf(".");
+                            if (v1_12 != -1) {
+                                com.mycompany.app.view.MySizeImage v0_14 = v0_12.substring((v1_12 + 1)).toLowerCase(java.util.Locale.US);
+                                if ((!android.text.TextUtils.isEmpty(v0_14)) && (v0_14.equals("gif"))) {
+                                    com.mycompany.app.view.MySizeImage v0_17 = p5.Z0;
+                                    if (android.os.Build$VERSION.SDK_INT >= 28) {
+                                        try {
+                                            android.widget.ImageView$ScaleType v1_18 = com.bumptech.glide.load.resource.drawable.a.f(new java.io.File(p5.f1));
+                                        } catch (com.mycompany.app.view.MySizeImage v0_22) {
+                                            v0_22.printStackTrace();
+                                        }
+                                        if (v1_18 != null) {
+                                            android.widget.ImageView$ScaleType v1_19 = com.bumptech.glide.load.resource.drawable.a.i(v1_18);
+                                            if (v1_19 != null) {
+                                                if (com.bumptech.glide.load.resource.drawable.a.s(v1_19)) {
+                                                    v0_17.setImageDrawable(v1_19);
+                                                    com.bumptech.glide.load.resource.drawable.a.v(com.bumptech.glide.load.resource.drawable.a.h(v1_19));
+                                                    p5.a1.d(1);
+                                                    p5.Z0.setScaleType(android.widget.ImageView$ScaleType.FIT_CENTER);
+                                                    p5.L0();
+                                                    p5.t0();
+                                                    return;
+                                                } else {
+                                                }
+                                            } else {
+                                            }
+                                        } else {
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    } else {
+                        if ((p5.b1 == null) && (p5.O0 != null)) {
+                            android.widget.ImageView$ScaleType v1_24 = new android.webkit.WebView(p5);
+                            p5.b1 = v1_24;
+                            com.mycompany.app.main.MainApp.G(p5.N0, v1_24);
+                            p5.O0.addView(p5.b1, 0, new android.view.ViewGroup$LayoutParams(-1, -1));
+                            p5.t1 = System.currentTimeMillis();
+                            p5.a1.postDelayed(new com.mycompany.app.main.image.MainImagePreview$19(p5), 5000);
+                            p5.b1.setBackgroundColor(-16777216);
+                            p5.Z0.setVisibility(8);
+                            p5.s1 = new android.view.GestureDetector(p5, new com.mycompany.app.main.image.MainImagePreview$20(p5));
+                            com.mycompany.app.view.MySizeImage v0_2 = p5.E0;
+                            if (v0_2 != null) {
+                                v0_2.post(new com.mycompany.app.main.image.MainImagePreview$21(p5));
+                                return;
+                            }
+                        }
+                    }
+                }
+                com.mycompany.app.view.MySizeImage v0_7;
+                if (android.text.TextUtils.isEmpty(p5.g1)) {
+                    v0_7 = com.mycompany.app.compress.Compress.I(com.mycompany.app.main.MainUtil.Z3(p5.f1, 0, 0));
+                } else {
+                    v0_7 = p5.g1.startsWith("image/svg");
+                }
+                if (v0_7 == null) {
+                    p5.b0(new com.mycompany.app.main.image.MainImagePreview$13(p5));
+                } else {
+                    p5.O0();
+                }
+            } else {
+                p5.M0();
+            }
+        }
+        return;
+    }
+
+    public static void l0(com.mycompany.app.main.image.MainImagePreview p4, String p5)
+    {
+        if (p4.r1 == null) {
+            com.mycompany.app.main.MainItem$ViewItem v0_4 = new com.nostra13.universalimageloader.core.DisplayImageOptions$Builder();
+            v0_4.h = 1;
+            v0_4.i = 1;
+            v0_4.a(android.graphics.Bitmap$Config.RGB_565);
+            v0_4.q = new com.nostra13.universalimageloader.core.display.NoneBitmapDisplayer();
+            p4.r1 = new com.nostra13.universalimageloader.core.DisplayImageOptions(v0_4);
+            com.mycompany.app.main.MainItem$ViewItem v0_2 = new com.mycompany.app.main.MainItem$ViewItem();
+            v0_2.a = 1;
+            v0_2.q = p5;
+            v0_2.t = 0;
+            v0_2.u = 1;
+            com.nostra13.universalimageloader.core.ImageLoader.g().d(v0_2, p4.Z0, p4.r1, new com.mycompany.app.main.image.MainImagePreview$17(p4));
+        }
+        return;
+    }
+
+    public static void m0(com.mycompany.app.main.image.MainImagePreview p4)
+    {
+        int v0_0 = p4.P0;
+        if (v0_0 != 0) {
+            int v0_2 = (v0_0.c() ^ 1);
+            if (v0_2 != 0) {
+                boolean vtmp2 = android.text.TextUtils.isEmpty(p4.P1);
+                com.mycompany.app.main.image.MainImagePreview$26 v3_0 = p4.W0;
+                if (v3_0 != null) {
+                    if ((vtmp2 ^ 1) == 0) {
+                        v3_0.setVisibility(8);
+                    } else {
+                        if (!p4.X0) {
+                            p4.X0 = 1;
+                            v3_0.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.trans_logo_short_back_white);
+                            p4.W0.setOutlineProvider(new com.mycompany.app.main.image.MainImagePreview$26());
+                            p4.W0.setClipToOutline(1);
+                        }
+                        p4.W0.setVisibility(0);
+                    }
+                }
+            }
+            p4.P0.f(v0_2);
+        }
+        return;
+    }
+
+    public static void n0(com.mycompany.app.main.image.MainImagePreview p1, String p2)
+    {
+        if (p1.b1 != null) {
+            if (!com.mycompany.app.main.MainUtil.h5(p2)) {
+                if (!p1.c1) {
+                    p1.c1 = 1;
+                    android.webkit.WebView v2_7 = p1.b1;
+                    if (v2_7 != null) {
+                        v2_7.post(new com.mycompany.app.main.image.MainImagePreview$23(p1));
+                    }
+                }
+            } else {
+                if (p1.c1) {
+                    p1.c1 = 0;
+                    android.webkit.WebView v2_3 = p1.b1;
+                    if (v2_3 != null) {
+                        v2_3.post(new com.mycompany.app.main.image.MainImagePreview$22(p1));
+                    }
+                }
+            }
+        }
+        return;
+    }
+
+    public static void o0(com.mycompany.app.main.image.MainImagePreview p8)
+    {
+        p8.getClass();
+        if ((android.text.TextUtils.isEmpty(com.mycompany.app.pref.PrefAlbum.C)) || (android.text.TextUtils.isEmpty(com.mycompany.app.pref.PrefAlbum.D))) {
+            p8.R0(0);
+            p8.b0(new com.mycompany.app.main.image.MainImagePreview$42(p8));
+        } else {
+            com.mycompany.app.main.MainUtil.m4(p8, com.mycompany.app.pref.PrefAlbum.C, com.mycompany.app.pref.PrefAlbum.D, p8.f1, p8.h1, 0, "image/*");
+        }
+        return;
+    }
+
+    public static void p0(com.mycompany.app.main.image.MainImagePreview p2, String p3, boolean p4)
+    {
+        if (!android.text.TextUtils.isEmpty(p2.f1)) {
+            if (p4 == null) {
+                com.mycompany.app.main.MainUtil.x7(p2, com.mycompany.app.soulbrowser.R$string.down_start);
+            } else {
+                p2.R0(0);
+            }
+            if (!p2.d1) {
+                com.mycompany.app.main.image.MainImagePreview$43 v0_6;
+                if (android.text.TextUtils.isEmpty(p2.g1)) {
+                    v0_6 = com.mycompany.app.compress.Compress.I(com.mycompany.app.main.MainUtil.Z3(p2.f1, 0, 0));
+                } else {
+                    v0_6 = p2.g1.startsWith("image/svg");
+                }
+                if (v0_6 == null) {
+                    p2.b0(new com.mycompany.app.main.image.MainImagePreview$43(p2, p3, p4));
+                } else {
+                    p2.V1 = p3;
+                    p2.W1 = p4;
+                    p2.b0(new com.mycompany.app.main.image.MainImagePreview$44(p2));
+                }
+            } else {
+                if (p4 == null) {
+                    p2.K0(p3, p2.f1, 0, 0);
+                } else {
+                    if (!com.mycompany.app.main.MainUtil.r7(4, p2, p2.f1, 0, "image/*")) {
+                        com.mycompany.app.main.image.MainImagePreview$44 v3_5 = p2.a1;
+                        if (v3_5 != null) {
+                            v3_5.d(1);
+                        }
+                        com.mycompany.app.main.MainUtil.x7(p2, com.mycompany.app.soulbrowser.R$string.image_fail);
+                    } else {
+                        p2.R0(1);
+                    }
+                }
+            }
+        }
+        return;
+    }
+
+    public static void q0(com.mycompany.app.main.image.MainImagePreview p9, String p10, String p11, String p12)
+    {
+        if (!p9.I0()) {
+            p9.D0();
+            p9.z1 = 1;
+            com.mycompany.app.main.MainUtil.c7(p9, 1);
+            p9.S1 = p10;
+            p9.T1 = p11;
+            p9.U1 = p12;
+            com.mycompany.app.dialog.DialogSetDown v11_1 = new com.mycompany.app.dialog.DialogSetDown;
+            v11_1(p9, p10, p12, p9.Z(), 0, 0, new com.mycompany.app.main.image.MainImagePreview$36(p9));
+            p9.m1 = v11_1;
+            v11_1.setOnDismissListener(new com.mycompany.app.main.image.MainImagePreview$37(p9));
+        }
+        return;
+    }
+
+    public static String r0(com.mycompany.app.main.image.MainImagePreview p3)
+    {
+        String v0 = p3.f1;
+        if (!android.text.TextUtils.isEmpty(p3.P1)) {
+            boolean v3_3 = p3.P1;
+            String v2 = 0;
+            if (!android.text.TextUtils.isEmpty(v3_3)) {
+                boolean v3_1 = com.nostra13.universalimageloader.core.ImageLoader.g().f().get(v3_3);
+                if (v3_1) {
+                    v2 = v3_1.getPath();
+                }
+            }
+            if (!android.text.TextUtils.isEmpty(v2)) {
+                v0 = v2;
+            }
+        }
+        return v0;
+    }
+
+    public static void s0(com.mycompany.app.main.image.MainImagePreview p2, boolean p3)
+    {
+        if (p2.O0 != null) {
+            com.mycompany.app.view.MyCoverView v0_1 = p2.a1;
+            if (v0_1 != null) {
+                v0_1.k(1);
+            }
+            p2.c2 = p3;
+            p2.b0(new com.mycompany.app.main.image.MainImagePreview$73(p2));
+        }
+        return;
+    }
+
+    public final void A0()
+    {
+        int v0_0 = this.F1;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.F1 = 0;
+            this.z1 = 0;
+            com.mycompany.app.main.MainUtil.c7(this, 0);
+        }
+        return;
+    }
+
+    public final void B0()
+    {
+        int v0_0 = this.o1;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.o1 = 0;
+        }
+        return;
+    }
+
+    public final void C0()
+    {
+        int v0_0 = this.J1;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.J1 = 0;
+            this.z1 = 0;
+            com.mycompany.app.main.MainUtil.c7(this, 0);
+        }
+        return;
+    }
+
+    public final void D0()
+    {
+        int v0_0 = this.m1;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.m1 = 0;
+            this.z1 = 0;
+            com.mycompany.app.main.MainUtil.c7(this, 0);
+        }
+        this.S1 = 0;
+        this.T1 = 0;
+        this.U1 = 0;
+        return;
+    }
+
+    public final void E0()
+    {
+        int v0_0 = this.E1;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.E1 = 0;
+            this.z1 = 0;
+            com.mycompany.app.main.MainUtil.c7(this, 0);
+        }
+        return;
+    }
+
+    public final void F0()
+    {
+        com.mycompany.app.view.MyFadeFrame v0_0 = this.D1;
+        if (v0_0 != null) {
+            v0_0.g(0);
+        }
+        com.mycompany.app.view.MyFadeFrame v0_1 = this.P0;
+        if (v0_1 != null) {
+            v0_1.setAutoHide(1);
+        }
+        return;
+    }
+
+    public final void G0()
+    {
+        com.mycompany.app.view.MyFadeFrame v0_0 = this.k1;
+        if (v0_0 != null) {
+            v0_0.dismiss();
+            this.k1 = 0;
+        }
+        com.mycompany.app.view.MyFadeFrame v0_2 = this.P0;
+        if (v0_2 != null) {
+            v0_2.setAutoHide(1);
+        }
+        return;
+    }
+
+    public final boolean H0()
+    {
+        boolean v0_0 = this.P0;
+        if (v0_0) {
+            return v0_0.c();
+        } else {
+            return 0;
+        }
+    }
+
+    public final boolean I0()
+    {
+        if (this.l1 == null) {
+            if (this.m1 == null) {
+                if (this.n1 == null) {
+                    if (this.o1 == null) {
+                        if (this.E1 == null) {
+                            if (this.F1 == null) {
+                                if (this.G1 == null) {
+                                    if (this.H1 == null) {
+                                        if (this.I1 == null) {
+                                            if (this.J1 == null) {
+                                                int v0_6 = this.M1;
+                                                if ((v0_6 == 0) || (v0_6.P == null)) {
+                                                    return 0;
+                                                } else {
+                                                    return 1;
+                                                }
+                                            } else {
+                                                return 1;
+                                            }
+                                        } else {
+                                            return 1;
+                                        }
+                                    } else {
+                                        return 1;
+                                    }
+                                } else {
+                                    return 1;
+                                }
+                            } else {
+                                return 1;
+                            }
+                        } else {
+                            return 1;
+                        }
+                    } else {
+                        return 1;
+                    }
+                } else {
+                    return 1;
+                }
+            } else {
+                return 1;
+            }
+        } else {
+            return 1;
+        }
+    }
+
+    public final void J0()
+    {
+        this.E0();
+        this.A0();
+        this.y0();
+        this.x0();
+        this.z0();
+        this.C0();
+        Exception v0_3 = this.K1;
+        if (v0_3 != null) {
+            v0_3.dismiss();
+            this.K1 = 0;
+        }
+        Exception v0_0 = this.L1;
+        if (v0_0 != null) {
+            v0_0.dismiss();
+            this.L1 = 0;
+        }
+        Exception v0_1 = this.C1;
+        com.mycompany.app.web.WebTransOcrCtrl v2 = this.D1;
+        this.C1 = 0;
+        this.D1 = 0;
+        if (v0_1 == null) {
+            if (v2 != null) {
+                v2.b();
+            }
+        } else {
+            android.widget.FrameLayout v1_0 = this.O0;
+            if (v1_0 == null) {
+            } else {
+                v1_0.removeView(v0_1);
+            }
+        }
+        return;
+    }
+
+    public final void K0(String p8, String p9, android.graphics.Bitmap p10, android.graphics.drawable.PictureDrawable p11)
+    {
+        if (this.N0 != null) {
+            com.mycompany.app.main.image.MainImagePreview$46 v0_1 = new com.mycompany.app.main.image.MainImagePreview$46;
+            v0_1(p10, p11, this, p8, p9);
+            this.b0(v0_1);
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void L0()
+    {
+        if (this.Z0 != null) {
+            com.mycompany.app.zoom.ZoomImageAttacher v0_1 = this.j1;
+            if (v0_1 != null) {
+                v0_1.r();
+            }
+            this.j1 = new com.mycompany.app.zoom.ZoomImageAttacher(this.Z0, new com.mycompany.app.main.image.MainImagePreview$18(this));
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void M0()
+    {
+        if (this.Z0 != null) {
+            this.Q0.setVisibility(8);
+            this.R0.setVisibility(8);
+            this.S0.setVisibility(8);
+            this.T0.setVisibility(8);
+            this.U0.setVisibility(8);
+            this.V0.setVisibility(8);
+            this.Z0.setScaleType(android.widget.ImageView$ScaleType.CENTER_INSIDE);
+            this.Z0.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_error_dark_web_48);
+            this.Z0.setOnClickListener(new com.mycompany.app.main.image.MainImagePreview$25(this));
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void N0()
+    {
+        if ((this.v1 != 0) && (this.w1 != 0)) {
+            com.mycompany.app.view.MySizeImage v0_2 = this.Z0;
+            if (v0_2 != null) {
+                v0_2.post(new com.mycompany.app.main.image.MainImagePreview$30(this));
+            } else {
+                return;
+            }
+        }
+        return;
+    }
+
+    public final void O0()
+    {
+        this.b0(new com.mycompany.app.main.image.MainImagePreview$15(this));
+        return;
+    }
+
+    public final void P0(String p1, boolean p2)
+    {
+        if (p2 == null) {
+            this.P1 = 0;
+        } else {
+            this.P1 = p1;
+        }
+        android.widget.FrameLayout v1_2 = this.O0;
+        if (v1_2 != null) {
+            v1_2.post(new com.mycompany.app.main.image.MainImagePreview$54(this));
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void Q0(int p3, String p4)
+    {
+        android.widget.FrameLayout v0 = this.O0;
+        if (v0 != null) {
+            v0.post(new com.mycompany.app.main.image.MainImagePreview$48(this, p4, p3));
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void R0(boolean p4)
+    {
+        com.mycompany.app.main.image.MainImagePreview$49 v0_0 = this.a1;
+        if (v0_0 != null) {
+            v0_0.setActivated(p4);
+            this.a1.j();
+            if (p4 != null) {
+                this.a1.postDelayed(new com.mycompany.app.main.image.MainImagePreview$49(this), 1500);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void a0(int p4, int p5, android.content.Intent p6)
+    {
+        int v0_0 = this.l1;
+        if ((v0_0 == 0) || (!v0_0.E(p4, p5, p6))) {
+            if (p4 == 1) {
+                if (p5 == -1) {
+                    com.mycompany.app.main.image.MainImagePreview.j2 = 1;
+                }
+            } else {
+                if ((p4 == 13) && (p5 == -1)) {
+                    this.Q0(1, p6.getStringExtra("EXTRA_PATH"));
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final boolean dispatchTouchEvent(android.view.MotionEvent p6)
+    {
+        int v0_0 = p6.getActionMasked();
+        if ((v0_0 == 1) || (v0_0 == 3)) {
+            int v0_3 = this.P0;
+            if (v0_3 != 0) {
+                v0_3.s = 0;
+                com.mycompany.app.view.MyFadeFrame$EventHandler v2_0 = v0_3.n;
+                if (v2_0 != null) {
+                    v2_0.removeMessages(0);
+                    if (v0_3.p) {
+                        v0_3.n.sendEmptyMessageDelayed(0, ((long) v0_3.k));
+                    }
+                }
+            }
+        }
+        int v0_2 = this.s1;
+        if (v0_2 != 0) {
+            v0_2.onTouchEvent(p6);
+        }
+        return super.dispatchTouchEvent(p6);
+    }
+
+    public final void onBackPressed()
+    {
+        if (this.D1 == null) {
+            super.onBackPressed();
+            return;
+        } else {
+            this.F0();
+            return;
+        }
+    }
+
+    public final void onConfigurationChanged(android.content.res.Configuration p2)
+    {
+        super.onConfigurationChanged(p2);
+        if (this.H0()) {
+            this.g0();
+        }
+        com.mycompany.app.dialog.DialogPreview v2_3 = this.l1;
+        if (v2_3 != null) {
+            v2_3.I(this.Z());
+        }
+        com.mycompany.app.dialog.DialogPreview v2_1 = this.o1;
+        if (v2_1 != null) {
+            v2_1.u(this.Z());
+        }
+        return;
+    }
+
+    public final void onCreate(android.os.Bundle p4)
+    {
+        super.onCreate(p4);
+        this.N0 = this.getApplicationContext();
+        com.mycompany.app.main.image.MainImagePreview.j2 = 0;
+        com.mycompany.app.main.MainUtil.N6(this);
+        com.mycompany.app.main.image.MainImagePreview$10 v0_0 = this.getIntent().getData();
+        if (v0_0 == null) {
+            this.f1 = this.getIntent().getStringExtra("EXTRA_PATH");
+            this.h1 = this.getIntent().getStringExtra("EXTRA_REFERER");
+            this.d1 = this.getIntent().getBooleanExtra("EXTRA_FILE", 0);
+        } else {
+            this.f1 = v0_0.toString();
+            this.g1 = this.getIntent().getType();
+            this.d1 = 1;
+        }
+        if (!android.text.TextUtils.isEmpty(this.f1)) {
+            if (!this.d1) {
+                com.mycompany.app.main.image.MainImagePreview$10 v0_33 = android.webkit.URLUtil.isNetworkUrl(this.f1);
+                this.e1 = v0_33;
+                if ((v0_33 != null) && (this.getIntent().getBooleanExtra("EXTRA_POPUP", 0))) {
+                    this.q1 = 1;
+                    com.mycompany.app.view.MySizeImage v4_39 = this.f1;
+                    this.i1 = v4_39;
+                    this.f1 = com.mycompany.app.main.MainUtil.N2(v4_39);
+                }
+            }
+            this.L0 = new com.mycompany.app.main.image.MainImagePreview$76(this);
+            this.g0();
+            if (android.os.Build$VERSION.SDK_INT < 30) {
+                com.mycompany.app.view.MySizeImage v4_44 = this.X();
+                if (v4_44 != null) {
+                    v4_44.setOnSystemUiVisibilityChangeListener(new com.mycompany.app.main.image.MainImagePreview$1(this));
+                }
+            }
+            this.d0(20, 0);
+            this.d0(1, 0);
+            this.d0(13, 0);
+            this.setContentView(com.mycompany.app.soulbrowser.R$layout.main_image_preview);
+            this.O0 = ((android.widget.FrameLayout) this.findViewById(com.mycompany.app.soulbrowser.R$id.main_layout));
+            this.P0 = ((com.mycompany.app.view.MyFadeFrame) this.findViewById(com.mycompany.app.soulbrowser.R$id.control_view));
+            this.Q0 = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_down));
+            this.R0 = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_share));
+            this.S0 = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_wallpaper));
+            this.T0 = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_crop));
+            this.U0 = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_edit));
+            this.V0 = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_trans));
+            this.W0 = this.findViewById(com.mycompany.app.soulbrowser.R$id.trans_logo);
+            this.Z0 = ((com.mycompany.app.view.MySizeImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.image_view));
+            this.a1 = ((com.mycompany.app.view.MyCoverView) this.findViewById(com.mycompany.app.soulbrowser.R$id.load_view));
+            this.initMainScreenOn(this.O0);
+            this.P0.setListener(new com.mycompany.app.main.image.MainImagePreview$2(this));
+            if (this.d1) {
+                this.Q0.setVisibility(8);
+            } else {
+                this.Q0.setOnClickListener(new com.mycompany.app.main.image.MainImagePreview$3(this));
+            }
+            this.R0.setOnClickListener(new com.mycompany.app.main.image.MainImagePreview$4(this));
+            this.S0.setOnClickListener(new com.mycompany.app.main.image.MainImagePreview$5(this));
+            this.T0.setOnClickListener(new com.mycompany.app.main.image.MainImagePreview$6(this));
+            this.U0.setOnClickListener(new com.mycompany.app.main.image.MainImagePreview$7(this));
+            this.V0.setOnClickListener(new com.mycompany.app.main.image.MainImagePreview$8(this));
+            this.Z0.setListener(new com.mycompany.app.main.image.MainImagePreview$9(this));
+            this.Z0.post(new com.mycompany.app.main.image.MainImagePreview$10(this));
+            return;
+        } else {
+            com.mycompany.app.main.MainUtil.x7(this, com.mycompany.app.soulbrowser.R$string.invalid_path);
+            this.finish();
+            return;
+        }
+    }
+
+    public final void onDestroy()
+    {
+        super.onDestroy();
+        if (this.u1 != null) {
+            this.u1 = 0;
+        }
+        com.mycompany.app.zoom.ZoomImageAttacher v0_10 = this.P0;
+        if (v0_10 != null) {
+            v0_10.d();
+            this.P0 = 0;
+        }
+        com.mycompany.app.zoom.ZoomImageAttacher v0_11 = this.Q0;
+        if (v0_11 != null) {
+            v0_11.h();
+            this.Q0 = 0;
+        }
+        com.mycompany.app.zoom.ZoomImageAttacher v0_1 = this.R0;
+        if (v0_1 != null) {
+            v0_1.h();
+            this.R0 = 0;
+        }
+        com.mycompany.app.zoom.ZoomImageAttacher v0_2 = this.S0;
+        if (v0_2 != null) {
+            v0_2.h();
+            this.S0 = 0;
+        }
+        com.mycompany.app.zoom.ZoomImageAttacher v0_3 = this.T0;
+        if (v0_3 != null) {
+            v0_3.h();
+            this.T0 = 0;
+        }
+        com.mycompany.app.zoom.ZoomImageAttacher v0_4 = this.U0;
+        if (v0_4 != null) {
+            v0_4.h();
+            this.U0 = 0;
+        }
+        com.mycompany.app.zoom.ZoomImageAttacher v0_5 = this.V0;
+        if (v0_5 != null) {
+            v0_5.h();
+            this.V0 = 0;
+        }
+        com.mycompany.app.zoom.ZoomImageAttacher v0_6 = this.Z0;
+        if (v0_6 != null) {
+            v0_6.c = 0;
+            this.Z0 = 0;
+        }
+        com.mycompany.app.zoom.ZoomImageAttacher v0_7 = this.a1;
+        if (v0_7 != null) {
+            v0_7.g();
+            this.a1 = 0;
+        }
+        com.mycompany.app.zoom.ZoomImageAttacher v0_8 = this.b1;
+        if (v0_8 != null) {
+            com.mycompany.app.main.MainUtil.l6(v0_8);
+            this.b1 = 0;
+        }
+        com.mycompany.app.zoom.ZoomImageAttacher v0_9 = this.j1;
+        if (v0_9 != null) {
+            v0_9.r();
+            this.j1 = 0;
+        }
+        this.N0 = 0;
+        this.O0 = 0;
+        this.W0 = 0;
+        this.Y0 = 0;
+        this.f1 = 0;
+        this.g1 = 0;
+        this.h1 = 0;
+        this.i1 = 0;
+        this.r1 = 0;
+        this.s1 = 0;
+        return;
+    }
+
+    public final void onNewIntent(android.content.Intent p5)
+    {
+        int v1_0;
+        super.onNewIntent(p5);
+        this.N0 = this.getApplicationContext();
+        com.mycompany.app.main.image.MainImagePreview$11 v0_10 = p5.getData();
+        if (v0_10 == null) {
+            v1_0 = p5.getStringExtra("EXTRA_PATH");
+        } else {
+            v1_0 = v0_10.toString();
+        }
+        if (!android.text.TextUtils.isEmpty(v1_0)) {
+            this.f1 = v1_0;
+            if (v0_10 == null) {
+                this.g1 = 0;
+                this.h1 = p5.getStringExtra("EXTRA_REFERER");
+                this.d1 = p5.getBooleanExtra("EXTRA_FILE", 0);
+            } else {
+                this.g1 = p5.getType();
+                this.h1 = 0;
+                this.d1 = 1;
+            }
+            this.e1 = 0;
+            this.q1 = 0;
+            this.i1 = 0;
+            if (!this.d1) {
+                com.mycompany.app.main.image.MainImagePreview$11 v0_8 = android.webkit.URLUtil.isNetworkUrl(this.f1);
+                this.e1 = v0_8;
+                if ((v0_8 != null) && (p5.getBooleanExtra("EXTRA_POPUP", 0))) {
+                    this.q1 = 1;
+                    String v5_2 = this.f1;
+                    this.i1 = v5_2;
+                    this.f1 = com.mycompany.app.main.MainUtil.N2(v5_2);
+                }
+            }
+            String v5_4 = this.Z0;
+            if (v5_4 != null) {
+                v5_4.post(new com.mycompany.app.main.image.MainImagePreview$11(this));
+                return;
+            } else {
+                return;
+            }
+        } else {
+            com.mycompany.app.main.MainUtil.x7(this, com.mycompany.app.soulbrowser.R$string.invalid_path);
+            return;
+        }
+    }
+
+    public final void onPause()
+    {
+        super.onPause();
+        if (this.z1) {
+            com.mycompany.app.main.MainUtil.c7(this, 0);
+        }
+        int v0_8 = this.b1;
+        if (v0_8 != 0) {
+            v0_8.onPause();
+        }
+        int v0_9 = this.o1;
+        if (v0_9 != 0) {
+            v0_9.v();
+        }
+        this.J0();
+        if (this.isFinishing()) {
+            this.G0();
+            this.u0();
+            if (this.y1 != null) {
+                this.b0(new com.mycompany.app.main.image.MainImagePreview$28(this));
+            }
+            int v0_5 = this.p1;
+            if (v0_5 != 0) {
+                v0_5.c = 1;
+            }
+            this.p1 = 0;
+            com.mycompany.app.ocr.OcrDetector v1_1 = this.M1;
+            if (v1_1 != null) {
+                v1_1.F();
+                this.M1 = 0;
+            }
+            this.N1 = 0;
+            this.O1 = 0;
+            this.P1 = 0;
+            com.mycompany.app.main.MainApp.K1 = 0;
+        }
+        return;
+    }
+
+    public final void onResume()
+    {
+        super.onResume();
+        android.os.Handler v0_0 = this.b1;
+        if (v0_0 != null) {
+            v0_0.onResume();
+        }
+        android.os.Handler v0_7 = this.o1;
+        if (v0_7 != null) {
+            v0_7.x();
+        }
+        android.os.Handler v0_8 = this.a1;
+        if ((v0_8 != null) && (v0_8.isActivated())) {
+            this.a1.setActivated(0);
+            this.a1.d(0);
+        }
+        if (this.z1) {
+            com.mycompany.app.main.MainUtil.c7(this, 1);
+        }
+        android.os.Handler v0_6 = this.E0;
+        if (v0_6 != null) {
+            v0_6.post(new com.mycompany.app.main.image.MainImagePreview$12(this));
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onWindowFocusChanged(boolean p1)
+    {
+        super.onWindowFocusChanged(p1);
+        this.g0();
+        return;
+    }
+
+    public final void t0()
+    {
+        if ((this.Z0 != null) && ((this.Y0 == null) && (!android.text.TextUtils.isEmpty(this.f1)))) {
+            this.v1 = 0;
+            this.w1 = 0;
+            this.x1 = 0;
+            this.b0(new com.mycompany.app.main.image.MainImagePreview$27(this));
+        }
+        return;
+    }
+
+    public final void u0()
+    {
+        this.w0();
+        this.D0();
+        this.v0();
+        this.B0();
+        this.E0();
+        this.A0();
+        this.y0();
+        this.x0();
+        this.z0();
+        this.C0();
+        return;
+    }
+
+    public final void v0()
+    {
+        int v0_0 = this.n1;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.n1 = 0;
+            this.z1 = 0;
+            com.mycompany.app.main.MainUtil.c7(this, 0);
+        }
+        return;
+    }
+
+    public final void w0()
+    {
+        com.mycompany.app.view.MyFadeFrame v0_0 = this.l1;
+        if (v0_0 != null) {
+            v0_0.dismiss();
+            this.l1 = 0;
+            this.z1 = 0;
+            com.mycompany.app.main.MainUtil.c7(this, 0);
+        }
+        com.mycompany.app.view.MyFadeFrame v0_3 = this.P0;
+        if (v0_3 != null) {
+            v0_3.b();
+        }
+        return;
+    }
+
+    public final void x0()
+    {
+        int v0_0 = this.H1;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.H1 = 0;
+            this.z1 = 0;
+            com.mycompany.app.main.MainUtil.c7(this, 0);
+        }
+        return;
+    }
+
+    public final void y0()
+    {
+        int v0_0 = this.G1;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.G1 = 0;
+            this.z1 = 0;
+            com.mycompany.app.main.MainUtil.c7(this, 0);
+        }
+        return;
+    }
+
+    public final void z0()
+    {
+        int v0_0 = this.I1;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.I1 = 0;
+            this.z1 = 0;
+            com.mycompany.app.main.MainUtil.c7(this, 0);
+        }
+        return;
+    }
+}

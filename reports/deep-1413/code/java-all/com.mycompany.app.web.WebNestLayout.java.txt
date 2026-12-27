@@ -1,0 +1,27 @@
+package com.mycompany.app.web;
+public class WebNestLayout extends android.widget.FrameLayout {
+
+    public WebNestLayout(android.content.Context p1, android.util.AttributeSet p2)
+    {
+        super(p1, p2);
+        return;
+    }
+
+    public final void a(com.mycompany.app.web.WebNestFrame p3, int p4)
+    {
+        if (p3 != null) {
+            com.mycompany.app.main.MainUtil.r6(p3);
+            if (p4 >= 0) {
+                if (p4 > this.getChildCount()) {
+                    p4 = this.getChildCount();
+                }
+            } else {
+                p4 = 0;
+            }
+            this.addViewInLayout(p3, p4, new android.view.ViewGroup$LayoutParams(-1, -1), 1);
+            return;
+        } else {
+            return;
+        }
+    }
+}

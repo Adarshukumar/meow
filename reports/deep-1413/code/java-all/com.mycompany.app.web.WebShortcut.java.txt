@@ -1,0 +1,58 @@
+package com.mycompany.app.web;
+public class WebShortcut extends com.mycompany.app.main.MainActivity {
+    public String N0;
+
+    public WebShortcut()
+    {
+        return;
+    }
+
+    public static void j0(com.mycompany.app.main.MainActivity p2, String p3, boolean p4)
+    {
+        if (p2 != null) {
+            androidx.core.app.ActivityCompat.n(p2);
+            android.content.Intent v0 = com.mycompany.app.main.MainUtil.V3(p2);
+            v0.putExtra("EXTRA_PATH", p3);
+            v0.putExtra("EXTRA_START", p4);
+            if (com.mycompany.app.pref.PrefTts.t) {
+                v0.putExtra("EXTRA_KEYPAD", 1);
+            }
+            if (com.mycompany.app.main.MainUtil.X5()) {
+                String v3_3 = com.mycompany.app.main.MainApp.q(p2);
+                if (v3_3 != null) {
+                    v3_3.u = 1;
+                }
+                v0.putExtra("EXTRA_LAUNCH_LOCK", 1);
+            }
+            p2.startActivity(v0);
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onCreate(android.os.Bundle p2)
+    {
+        super.onCreate(p2);
+        android.os.Handler v2_4 = this.getIntent().getData();
+        if (v2_4 == null) {
+            this.N0 = com.mycompany.app.web.WebViewActivity.n2();
+        } else {
+            this.N0 = v2_4.toString();
+        }
+        android.os.Handler v2_2 = this.E0;
+        if (v2_2 != null) {
+            v2_2.post(new com.mycompany.app.web.WebShortcut$1(this));
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onDestroy()
+    {
+        super.onDestroy();
+        this.N0 = 0;
+        return;
+    }
+}

@@ -1,0 +1,126 @@
+package com.mycompany.app.pref;
+public class PrefPath extends com.mycompany.app.pref.PrefCore {
+    public static String f;
+    public static String g;
+    public static String h;
+    public static String i;
+    public static int j;
+    public static boolean k;
+    public static String l;
+    public static String m;
+    public static String n;
+    public static String o;
+    public static String p;
+    public static String q;
+    public static String r;
+    public static String s;
+    public static String t;
+    public static String u;
+    public static String v;
+
+    public PrefPath(android.content.Context p2)
+    {
+        super(p2, "PrefPath");
+        return;
+    }
+
+    public static com.mycompany.app.pref.PrefPath q(android.content.Context p3, boolean p4)
+    {
+        com.mycompany.app.main.MainApp v0 = com.mycompany.app.main.MainApp.q(p3);
+        if (v0 != null) {
+            if ((p4 == null) && (android.text.TextUtils.isEmpty(com.mycompany.app.pref.PrefPath.f))) {
+                p4 = 1;
+            }
+            Class v1_5 = v0.T;
+            if (v1_5 != null) {
+                if (!android.text.TextUtils.isEmpty(v1_5.c)) {
+                    if (p4 != null) {
+                        v0.T.j();
+                    } else {
+                        if (v0.T.i()) {
+                        }
+                    }
+                } else {
+                    try {
+                        v0.T.h(p3, "PrefPath");
+                    } catch (com.mycompany.app.pref.PrefPath v3_1) {
+                        throw v3_1;
+                    }
+                }
+            } else {
+                if (v0.T == null) {
+                    v0.T = new com.mycompany.app.pref.PrefPath(p3);
+                    p4 = 0;
+                }
+            }
+            return v0.T;
+        } else {
+            return new com.mycompany.app.pref.PrefPath(0);
+        }
+    }
+
+    public static void r(android.content.Context p2, boolean p3)
+    {
+        if (p2 != null) {
+            String v2_1 = com.mycompany.app.pref.PrefPath.q(p2, p3);
+            if (v2_1 != null) {
+                com.mycompany.app.pref.PrefPath.g = v2_1.g("mAlbumPath", "");
+                com.mycompany.app.pref.PrefPath.h = v2_1.g("mCmpPath", "");
+                com.mycompany.app.pref.PrefPath.i = v2_1.g("mPdfPath", "");
+                com.mycompany.app.pref.PrefPath.j = v2_1.e(0, "mSdkVer2");
+                com.mycompany.app.pref.PrefPath.k = v2_1.c("mCheckPath", 1);
+                com.mycompany.app.pref.PrefPath.l = v2_1.g("mPathDown", "");
+                com.mycompany.app.pref.PrefPath.m = v2_1.g("mPathAlbum", "");
+                com.mycompany.app.pref.PrefPath.n = v2_1.g("mDocUri", "");
+                com.mycompany.app.pref.PrefPath.o = v2_1.g("mUriDown", "");
+                com.mycompany.app.pref.PrefPath.p = v2_1.g("mScanAlbum", "");
+                com.mycompany.app.pref.PrefPath.q = v2_1.g("mScanPdf", "");
+                com.mycompany.app.pref.PrefPath.r = v2_1.g("mScanZip", "");
+                com.mycompany.app.pref.PrefPath.s = v2_1.g("mScanFont", "");
+                com.mycompany.app.pref.PrefPath.t = v2_1.g("mScanImage", "");
+                com.mycompany.app.pref.PrefPath.u = v2_1.g("mScanVideo", "");
+                com.mycompany.app.pref.PrefPath.v = v2_1.g("mScanMusic", "");
+                com.mycompany.app.pref.PrefPath.f = "PrefPath";
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public static String s(android.content.Context p3)
+    {
+        if (p3 != null) {
+            String v0_1 = com.mycompany.app.pref.PrefPath.q(p3, 1);
+            if (v0_1 != null) {
+                return com.mycompany.app.main.MainUri.m(p3, v0_1.g("mUriDown", ""), com.mycompany.app.main.MainUri.n(p3));
+            } else {
+                return com.mycompany.app.pref.PrefPath.o;
+            }
+        } else {
+            return com.mycompany.app.pref.PrefPath.o;
+        }
+    }
+
+    public static void t(android.content.Context p2)
+    {
+        if (p2 != null) {
+            com.mycompany.app.pref.PrefPath v2_1 = com.mycompany.app.pref.PrefPath.q(p2, 0);
+            if (v2_1 != null) {
+                v2_1.m(com.mycompany.app.pref.PrefPath.j, "mSdkVer2");
+                v2_1.k("mCheckPath", com.mycompany.app.pref.PrefPath.k);
+                v2_1.o("mPathDown", com.mycompany.app.pref.PrefPath.l);
+                v2_1.o("mPathAlbum", com.mycompany.app.pref.PrefPath.m);
+                v2_1.o("mDocUri", com.mycompany.app.pref.PrefPath.n);
+                v2_1.a();
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+}

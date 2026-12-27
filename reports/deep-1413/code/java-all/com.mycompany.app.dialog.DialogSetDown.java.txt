@@ -1,0 +1,262 @@
+package com.mycompany.app.dialog;
+public class DialogSetDown extends com.mycompany.app.view.MyDialogBottom {
+    public static final String[] g0;
+    public android.app.Activity S;
+    public android.content.Context T;
+    public boolean U;
+    public com.mycompany.app.dialog.DialogSetDown$SetDownListener V;
+    public com.mycompany.app.view.MyDialogLinear W;
+    public com.mycompany.app.view.MyRecyclerView X;
+    public android.widget.TextView Y;
+    public com.mycompany.app.main.MainAppAdapter Z;
+    public com.mycompany.app.dialog.DialogSetDown$DialogTask a0;
+    public boolean b0;
+    public int c0;
+    public String d0;
+    public String e0;
+    public boolean f0;
+
+    static DialogSetDown()
+    {
+        com.mycompany.app.dialog.DialogSetDown.g0 = new String[] {"com.android.chrome", "com.chrome.beta", "com.chrome.dev", "com.google.android.apps.chrome"});
+        return;
+    }
+
+    public DialogSetDown(android.app.Activity p2, String p3, String p4, boolean p5, boolean p6, int p7, com.mycompany.app.dialog.DialogSetDown$SetDownListener p8)
+    {
+        int v0_0;
+        if (!p5) {
+            v0_0 = com.mycompany.app.soulbrowser.R$style.DialogExpandTheme;
+        } else {
+            v0_0 = 0;
+        }
+        super(p2, v0_0);
+        super.U = 1;
+        super.w(p2, p3, p4, p5, p6, p7, p8);
+        return;
+    }
+
+    public DialogSetDown(com.mycompany.app.main.MainActivity p11, String p12, boolean p13, com.mycompany.app.dialog.DialogSetDown$SetDownListener p14)
+    {
+        int v1;
+        if (!p13) {
+            v1 = com.mycompany.app.soulbrowser.R$style.DialogExpandTheme;
+        } else {
+            v1 = 0;
+        }
+        super(p11, v1);
+        super.U = 0;
+        super.w(p11, 0, p12, p13, 0, 0, p14);
+        return;
+    }
+
+    public static com.mycompany.app.main.MainItem$ChildItem u(android.content.pm.ResolveInfo p1, String p2)
+    {
+        com.mycompany.app.main.MainItem$ChildItem v0_1 = new com.mycompany.app.main.MainItem$ChildItem();
+        v0_1.Q = p1;
+        v0_1.g = "isCustomTab:".concat(p2);
+        v0_1.h = "Chrome Custom Tab";
+        v0_1.E = 0;
+        return v0_1;
+    }
+
+    public static android.content.Intent v(String p1, String p2, String p3)
+    {
+        android.content.Intent v0_1 = new android.content.Intent(p1);
+        v0_1.setDataAndType(android.net.Uri.parse(p2), p3);
+        return v0_1;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.T != null) {
+            int v0_2 = this.a0;
+            if (v0_2 != 0) {
+                v0_2.c = 1;
+            }
+            this.a0 = 0;
+            com.mycompany.app.main.MainAppAdapter v1_0 = this.W;
+            if (v1_0 != null) {
+                v1_0.b();
+                this.W = 0;
+            }
+            com.mycompany.app.main.MainAppAdapter v1_1 = this.X;
+            if (v1_1 != null) {
+                v1_1.m0();
+                this.X = 0;
+            }
+            com.mycompany.app.main.MainAppAdapter v1_2 = this.Z;
+            if (v1_2 != null) {
+                v1_2.f = v1_2.b();
+                com.mycompany.app.main.MainListLoader v2_1 = v1_2.e;
+                if (v2_1 != null) {
+                    v2_1.e();
+                    v1_2.e = 0;
+                }
+                v1_2.getClass();
+                v1_2.c = 0;
+                v1_2.d = 0;
+                this.Z = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.V = 0;
+            this.Y = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final java.util.List t(java.util.List p11, android.content.Intent p12)
+    {
+        android.content.pm.PackageManager v0_0 = this.S;
+        if (v0_0 != null) {
+            com.mycompany.app.main.MainItem$ChildItem v1_1 = this.a0;
+            if ((v1_1 == null) || (!v1_1.c)) {
+                int v12_2;
+                android.content.pm.PackageManager v0_1 = v0_0.getPackageManager();
+                if (android.os.Build$VERSION.SDK_INT < 33) {
+                    v12_2 = v0_1.queryIntentActivities(p12, 0);
+                } else {
+                    v12_2 = androidx.activity.e.n(v0_1, p12, androidx.activity.e.d());
+                }
+                if (v12_2 != 0) {
+                    int v12_3 = v12_2.iterator();
+                    while (v12_3.hasNext()) {
+                        com.mycompany.app.main.MainItem$ChildItem v1_4 = ((android.content.pm.ResolveInfo) v12_3.next());
+                        String v2_0 = this.a0;
+                        if ((v2_0 == null) || (!v2_0.c)) {
+                            if (v1_4 != null) {
+                                String v2_2 = v1_4.activityInfo;
+                                if (v2_2 != null) {
+                                    if (v2_2.exported) {
+                                        String v2_3 = v2_2.packageName;
+                                        if (!android.text.TextUtils.isEmpty(v2_3)) {
+                                            if (!v2_3.equals("com.mycompany.app.soulbrowser")) {
+                                                int v4_7 = v1_4.activityInfo.name;
+                                                if (!android.text.TextUtils.isEmpty(v4_7)) {
+                                                    if (!v4_7.equals("com.logiclooper.idm.activities.MainActivity")) {
+                                                        boolean v5_3 = v1_4.loadLabel(v0_1);
+                                                        if (v5_3) {
+                                                            boolean v5_4 = v5_3.toString();
+                                                            if (!android.text.TextUtils.isEmpty(v5_4)) {
+                                                                String[] v7 = com.mycompany.app.dialog.DialogSetDown.g0;
+                                                                if (p11 != 0) {
+                                                                    com.mycompany.app.main.MainItem$ChildItem v8_2 = p11.iterator();
+                                                                    while (v8_2.hasNext()) {
+                                                                        boolean v9_2 = ((com.mycompany.app.main.MainItem$ChildItem) v8_2.next());
+                                                                        if (v9_2) {
+                                                                            if (v4_7.equals(v9_2.E)) {
+                                                                            }
+                                                                        } else {
+                                                                        }
+                                                                    }
+                                                                    com.mycompany.app.main.MainItem$ChildItem v8_4 = new com.mycompany.app.main.MainItem$ChildItem();
+                                                                    v8_4.Q = v1_4;
+                                                                    v8_4.g = v2_3;
+                                                                    v8_4.h = v5_4;
+                                                                    v8_4.E = v4_7;
+                                                                    p11.add(v8_4);
+                                                                    if (this.U) {
+                                                                        if (!android.text.TextUtils.isEmpty(v2_3)) {
+                                                                            int v4_10 = 0;
+                                                                            while (v4_10 < 4) {
+                                                                                if (!v2_3.equals(v7[v4_10])) {
+                                                                                    v4_10++;
+                                                                                } else {
+                                                                                    this.U = 0;
+                                                                                    p11.add(com.mycompany.app.dialog.DialogSetDown.u(v1_4, v2_3));
+                                                                                    break;
+                                                                                }
+                                                                            }
+                                                                        } else {
+                                                                        }
+                                                                    }
+                                                                } else {
+                                                                    com.mycompany.app.main.MainItem$ChildItem v8_1 = new java.util.ArrayList();
+                                                                    try {
+                                                                        int v11_2 = new com.mycompany.app.main.MainItem$ChildItem();
+                                                                        v11_2.Q = v1_4;
+                                                                        v11_2.g = v2_3;
+                                                                        v11_2.h = v5_4;
+                                                                        v11_2.E = v4_7;
+                                                                        v8_1.add(v11_2);
+                                                                    } catch (int v12_1) {
+                                                                        p11 = v8_1;
+                                                                        v12_1.printStackTrace();
+                                                                        break;
+                                                                    }
+                                                                    if (this.U) {
+                                                                        try {
+                                                                            if (!android.text.TextUtils.isEmpty(v2_3)) {
+                                                                                int v11_5 = 0;
+                                                                                while (v11_5 < 4) {
+                                                                                    if (!v2_3.equals(v7[v11_5])) {
+                                                                                        v11_5++;
+                                                                                    } else {
+                                                                                        this.U = 0;
+                                                                                        v8_1.add(com.mycompany.app.dialog.DialogSetDown.u(v1_4, v2_3));
+                                                                                        break;
+                                                                                    }
+                                                                                }
+                                                                            } else {
+                                                                            }
+                                                                        } catch (int v11_7) {
+                                                                            v12_1 = v11_7;
+                                                                        }
+                                                                    }
+                                                                    p11 = v8_1;
+                                                                }
+                                                            }
+                                                        } else {
+                                                        }
+                                                    } else {
+                                                    }
+                                                } else {
+                                                }
+                                            } else {
+                                            }
+                                        } else {
+                                        }
+                                    } else {
+                                    }
+                                }
+                            }
+                        } else {
+                            return p11;
+                        }
+                    }
+                    return p11;
+                } else {
+                    return p11;
+                }
+            } else {
+                return p11;
+            }
+        } else {
+            return p11;
+        }
+    }
+
+    public final void w(android.app.Activity p2, String p3, String p4, boolean p5, boolean p6, int p7, com.mycompany.app.dialog.DialogSetDown$SetDownListener p8)
+    {
+        this.x = 0;
+        this.D = 1;
+        if (!p5) {
+            this.y = 1;
+        }
+        this.S = p2;
+        this.T = this.getContext();
+        this.V = p8;
+        this.d0 = p3;
+        this.e0 = p4;
+        this.f0 = p5;
+        this.b0 = p6;
+        this.c0 = p7;
+        this.d(com.mycompany.app.soulbrowser.R$layout.dialog_set_down, new com.mycompany.app.dialog.DialogSetDown$1(this));
+        return;
+    }
+}

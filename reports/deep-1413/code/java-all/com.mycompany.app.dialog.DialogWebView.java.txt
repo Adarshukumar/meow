@@ -1,0 +1,838 @@
+package com.mycompany.app.dialog;
+public class DialogWebView extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int g1;
+    public boolean A0;
+    public int B0;
+    public int C0;
+    public int D0;
+    public boolean E0;
+    public int F0;
+    public int G0;
+    public boolean H0;
+    public android.widget.PopupMenu I0;
+    public boolean J0;
+    public com.mycompany.app.view.MyButtonImage K0;
+    public com.mycompany.app.view.MyCoverView L0;
+    public android.view.View M0;
+    public com.mycompany.app.web.WebTransControl N0;
+    public android.widget.FrameLayout O0;
+    public boolean P0;
+    public int Q0;
+    public boolean R0;
+    public final int S;
+    public String S0;
+    public com.mycompany.app.main.MainActivity T;
+    public String T0;
+    public android.content.Context U;
+    public String U0;
+    public com.mycompany.app.dialog.DialogWebView$DialogWebListener V;
+    public int V0;
+    public final boolean W;
+    public int W0;
+    public final int X;
+    public com.mycompany.app.dialog.DialogTransLang X0;
+    public String Y;
+    public com.mycompany.app.dialog.DialogTransLang$TransNotiListener Y0;
+    public String Z;
+    public com.mycompany.app.web.WebClean Z0;
+    public String a0;
+    public int a1;
+    public String b0;
+    public final Runnable b1;
+    public boolean c0;
+    public String c1;
+    public com.mycompany.app.view.MyDialogRelative d0;
+    public String d1;
+    public android.widget.FrameLayout e0;
+    public boolean e1;
+    public android.view.View f0;
+    public android.view.View f1;
+    public com.mycompany.app.view.MyRoundView g0;
+    public android.widget.EditText h0;
+    public com.mycompany.app.view.MyButtonImage i0;
+    public com.mycompany.app.view.MyButtonImage j0;
+    public android.widget.FrameLayout k0;
+    public com.mycompany.app.web.WebNestView l0;
+    public com.mycompany.app.view.MyProgressBar m0;
+    public com.mycompany.app.view.MyScrollBar n0;
+    public com.mycompany.app.wview.WebUpView o0;
+    public com.mycompany.app.view.MyScrollNavi p0;
+    public com.mycompany.app.view.MyScrollNavi q0;
+    public com.mycompany.app.view.MyLineText r0;
+    public com.mycompany.app.view.MyLineText s0;
+    public com.mycompany.app.view.MyButtonImage t0;
+    public android.view.GestureDetector u0;
+    public boolean v0;
+    public float w0;
+    public float x0;
+    public float y0;
+    public boolean z0;
+
+    public DialogWebView(com.mycompany.app.main.MainActivity p2, String p3, String p4, boolean p5, int p6, com.mycompany.app.dialog.DialogWebView$DialogWebListener p7)
+    {
+        super(p2);
+        super.b1 = new com.mycompany.app.dialog.DialogWebView$19(super);
+        super.x = 0;
+        super.T = p2;
+        super.U = super.getContext();
+        super.V = p7;
+        super.X = p6;
+        super.Y = p3;
+        super.a0 = p4;
+        super.Z = com.mycompany.app.main.MainUtil.B1(p3, 1);
+        if (p5) {
+            super.b0 = super.Y;
+            super.c0 = 1;
+        }
+        super.Z0 = com.mycompany.app.main.MainApp.w(super.U, 0);
+        super.W = com.mycompany.app.main.MainUtil.t5(super.U);
+        super.S = (com.mycompany.app.main.MainApp.l1 / 2);
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_web_view, new com.mycompany.app.dialog.DialogWebView$1(super));
+        return;
+    }
+
+    public static void t(com.mycompany.app.dialog.DialogWebView p3)
+    {
+        android.content.Context v0_0 = p3.h0;
+        if ((v0_0 != null) && (p3.l0 != null)) {
+            android.content.Context v0_1;
+            if (p3.X != 3) {
+                v0_1 = com.mycompany.app.main.MainUtil.v6(com.mycompany.app.main.MainUtil.N0(v0_0, 0));
+                if (android.text.TextUtils.isEmpty(v0_1)) {
+                    v0_1 = p3.Y;
+                    if (android.text.TextUtils.isEmpty(v0_1)) {
+                        com.mycompany.app.main.MainUtil.x7(p3.U, com.mycompany.app.soulbrowser.R$string.empty);
+                        p3.i0.setVisibility(0);
+                        p3.j0.setVisibility(8);
+                        return;
+                    }
+                }
+            } else {
+                v0_1 = p3.Y;
+            }
+            p3.h0.clearFocus();
+            if (!com.mycompany.app.main.MainUtil.V4(v0_1, p3.Y)) {
+                p3.l0.s(com.mycompany.app.main.MainUtil.Y3(0, v0_1), 0);
+            } else {
+                p3.l0.y();
+            }
+            com.mycompany.app.main.MainUtil.C4(p3.U, p3.h0);
+        }
+        return;
+    }
+
+    public static void u(com.mycompany.app.dialog.DialogWebView p1, boolean p2)
+    {
+        if (com.mycompany.app.pref.PrefZone.s == 0) {
+            p1.getClass();
+        } else {
+            int v2_2 = p1.o0;
+            if (v2_2 != 0) {
+                if (p1.z0) {
+                    if (p1.l0.getScrollY() <= p1.k0.getHeight()) {
+                        p1.o0.b();
+                    } else {
+                        com.mycompany.app.wview.WebUpView v1_2 = p1.o0;
+                        v1_2.d();
+                        v1_2.setVisibility(0);
+                    }
+                } else {
+                    v2_2.b();
+                }
+            }
+        }
+        return;
+    }
+
+    public static void v(com.mycompany.app.dialog.DialogWebView p1, String p2)
+    {
+        if (p1.l0 != null) {
+            if (!com.mycompany.app.main.MainUtil.h5(p2)) {
+                if (!p1.J0) {
+                    p1.J0 = 1;
+                    com.mycompany.app.web.WebNestView v2_7 = p1.l0;
+                    if (v2_7 != null) {
+                        v2_7.post(new com.mycompany.app.dialog.DialogWebView$16(p1));
+                    }
+                }
+            } else {
+                if (p1.J0) {
+                    p1.J0 = 0;
+                    com.mycompany.app.web.WebNestView v2_3 = p1.l0;
+                    if (v2_3 != null) {
+                        v2_3.post(new com.mycompany.app.dialog.DialogWebView$15(p1));
+                    }
+                }
+            }
+        }
+        return;
+    }
+
+    public static void w(com.mycompany.app.dialog.DialogWebView p3)
+    {
+        if (p3.l0 != null) {
+            String v0_2 = p3.Z;
+            if ((!android.text.TextUtils.isEmpty(v0_2)) && (v0_2.endsWith("wikipedia.org"))) {
+                String v0_1 = com.mycompany.app.web.WebClean.Z(v0_2, "div[class*=\"cnotice\"]", 0);
+                if (!android.text.TextUtils.isEmpty(v0_1)) {
+                    com.mycompany.app.main.MainUtil.H(p3.l0, v0_1, 1);
+                }
+            }
+        }
+        return;
+    }
+
+    public static boolean x(com.mycompany.app.dialog.DialogWebView p2)
+    {
+        boolean v2_1;
+        if (!com.mycompany.app.pref.PrefAlbum.J) {
+            com.mycompany.app.data.book.DataBookGesture v0_1 = p2.U;
+            if (v0_1 != null) {
+                v2_1 = com.mycompany.app.data.book.DataBookGesture.m(v0_1).p(p2.Y, p2.Z);
+            } else {
+                v2_1 = 0;
+            }
+        } else {
+            p2.getClass();
+            v2_1 = 1;
+        }
+        return v2_1;
+    }
+
+    public static boolean y(com.mycompany.app.dialog.DialogWebView p9, com.mycompany.app.web.WebNestView p10, String p11)
+    {
+        p9.getClass();
+        int v0 = 0;
+        if ((p10 != null) && (!android.text.TextUtils.isEmpty(p11))) {
+            if (!p11.startsWith("http")) {
+                if ((!p11.startsWith("tel:")) && ((!p11.startsWith("mailto:")) && (!p11.startsWith("sms:")))) {
+                    if (com.mycompany.app.main.MainUtil.F5(p11)) {
+                        return v0;
+                    } else {
+                        String v9_3 = com.mycompany.app.main.MainUtil.R1(p11, 1);
+                        if (android.text.TextUtils.isEmpty(v9_3)) {
+                            return v0;
+                        } else {
+                            p10.s(v9_3, 0);
+                        }
+                    }
+                } else {
+                    com.mycompany.app.main.MainUtil.g4(p9.T, p11);
+                }
+            } else {
+                if ((!p11.startsWith("://", 4)) && (!p11.startsWith("s://", 4))) {
+                    try {
+                        p11 = java.net.URLDecoder.decode(p11, "UTF-8");
+                    } catch (Exception v1_11) {
+                        v1_11.printStackTrace();
+                    }
+                }
+                if ((!android.webkit.URLUtil.isNetworkUrl(p11)) || (!p11.endsWith(".pdf"))) {
+                } else {
+                    com.mycompany.app.dialog.DialogWebView$DialogWebListener v3_1 = p9.V;
+                    if (v3_1 != null) {
+                        v3_1.c(p11, 0, "application/pdf", 0);
+                    }
+                }
+            }
+            v0 = 1;
+        }
+        return v0;
+    }
+
+    public static void z(com.mycompany.app.dialog.DialogWebView p1, String p2)
+    {
+        p1.P0 = 1;
+        if (android.text.TextUtils.isEmpty(p2)) {
+            p1.T0 = com.mycompany.app.pref.PrefAlbum.t;
+        } else {
+            p1.T0 = p2;
+        }
+        com.mycompany.app.main.MainUtil.h7(p1.l0, "onTransUser");
+        return;
+    }
+
+    public final void A()
+    {
+        int v0_0 = this.X0;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.X0 = 0;
+        }
+        return;
+    }
+
+    public final void B()
+    {
+        com.mycompany.app.view.MyCoverView v0 = this.L0;
+        if (v0 != null) {
+            v0.post(new com.mycompany.app.dialog.DialogWebView$25(this));
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void C()
+    {
+        com.mycompany.app.web.WebTransControl v0 = this.N0;
+        if (v0 != null) {
+            v0.f(0);
+        }
+        return;
+    }
+
+    public final void D()
+    {
+        com.mycompany.app.web.WebNestView v0 = this.l0;
+        if (v0 != null) {
+            v0.w();
+        }
+        return;
+    }
+
+    public final void E()
+    {
+        Exception v0_0 = this.O0;
+        com.mycompany.app.web.WebTransControl v1 = this.N0;
+        this.O0 = 0;
+        this.N0 = 0;
+        if (v0_0 == null) {
+            if (v1 != null) {
+                v1.b();
+            }
+        } else {
+            com.mycompany.app.view.MyDialogRelative v2_1 = this.d0;
+            if (v2_1 == null) {
+            } else {
+                v2_1.removeView(v0_0);
+            }
+        }
+        return;
+    }
+
+    public final void F(boolean p2, boolean p3)
+    {
+        if (this.B0 == 0) {
+            if (this.l0 != null) {
+                this.B0 = 2;
+                this.C0 = 0;
+                this.D0 = 0;
+                this.E0 = 0;
+                this.F0 = 0;
+                this.G0 = 0;
+                this.H0 = 0;
+                if (p2 == null) {
+                    com.mycompany.app.view.MyScrollNavi v2_1 = this.p0;
+                    if (v2_1 != null) {
+                        v2_1.b();
+                    }
+                    com.mycompany.app.view.MyScrollNavi v2_2 = this.q0;
+                    if (v2_2 != null) {
+                        v2_2.b();
+                    }
+                } else {
+                    if (!this.W) {
+                        if (!p3) {
+                            com.mycompany.app.view.MyScrollNavi v2_4 = this.p0;
+                            if (v2_4 != null) {
+                                v2_4.b();
+                            }
+                            com.mycompany.app.view.MyScrollNavi v2_5 = this.q0;
+                            if (v2_5 != null) {
+                                v2_5.c();
+                            }
+                        } else {
+                            com.mycompany.app.view.MyScrollNavi v2_6 = this.p0;
+                            if (v2_6 != null) {
+                                v2_6.c();
+                            }
+                            com.mycompany.app.view.MyScrollNavi v2_7 = this.q0;
+                            if (v2_7 != null) {
+                                v2_7.b();
+                            }
+                        }
+                    } else {
+                        if (!p3) {
+                            com.mycompany.app.view.MyScrollNavi v2_8 = this.p0;
+                            if (v2_8 != null) {
+                                v2_8.c();
+                            }
+                            com.mycompany.app.view.MyScrollNavi v2_9 = this.q0;
+                            if (v2_9 != null) {
+                                v2_9.b();
+                            }
+                        } else {
+                            com.mycompany.app.view.MyScrollNavi v2_10 = this.p0;
+                            if (v2_10 != null) {
+                                v2_10.b();
+                            }
+                            com.mycompany.app.view.MyScrollNavi v2_11 = this.q0;
+                            if (v2_11 != null) {
+                                v2_11.c();
+                            }
+                        }
+                    }
+                }
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final boolean G()
+    {
+        this.F(1, 0);
+        boolean v2_0 = this.l0;
+        if (v2_0) {
+            if (!v2_0.canGoForward()) {
+                return 0;
+            } else {
+                this.l0.goForward();
+                return 1;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final boolean H()
+    {
+        this.F(1, 1);
+        com.mycompany.app.web.WebNestView v1_0 = this.l0;
+        if (v1_0 != null) {
+            if (!v1_0.canGoBack()) {
+                return 0;
+            } else {
+                this.l0.goBack();
+                return 1;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final void I(int p5)
+    {
+        this.a1 = p5;
+        com.mycompany.app.view.MyProgressBar v0_0 = this.m0;
+        if (v0_0 != null) {
+            com.mycompany.app.view.MyProgressBar v0_8 = Math.round(v0_0.getProgress());
+            if ((p5 != 100) || (v0_8 != 100)) {
+                this.i0.setVisibility(8);
+                this.j0.setVisibility(0);
+                com.mycompany.app.view.MyProgressBar v1_1 = this.m0;
+                if (!v1_1.F) {
+                    if (v0_8 < p5) {
+                        v1_1.setProgress(((float) (v0_8 + 3)));
+                        Runnable v5_2 = this.b1;
+                        if (v5_2 != null) {
+                            this.m0.post(v5_2);
+                        }
+                        return;
+                    } else {
+                        return;
+                    }
+                } else {
+                    v1_1.setProgress(0);
+                    this.m0.setSkipDraw(0);
+                    this.I(Math.max(p5, 50));
+                    return;
+                }
+            } else {
+                this.m0.setSkipDraw(1);
+                this.i0.setVisibility(0);
+                this.j0.setVisibility(8);
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.U != null) {
+            this.A();
+            com.mycompany.app.view.MyCoverView v0_12 = this.I0;
+            if (v0_12 != null) {
+                v0_12.dismiss();
+                this.I0 = 0;
+            }
+            com.mycompany.app.view.MyCoverView v0_1 = this.l0;
+            if (v0_1 != null) {
+                com.mycompany.app.main.MainUtil.l6(v0_1);
+                this.l0 = 0;
+            }
+            com.mycompany.app.view.MyCoverView v0_2 = this.d0;
+            if (v0_2 != null) {
+                v0_2.c();
+                this.d0 = 0;
+            }
+            com.mycompany.app.view.MyCoverView v0_3 = this.g0;
+            if (v0_3 != null) {
+                v0_3.a();
+                this.g0 = 0;
+            }
+            com.mycompany.app.view.MyCoverView v0_5 = this.i0;
+            if (v0_5 != null) {
+                v0_5.h();
+                this.i0 = 0;
+            }
+            com.mycompany.app.view.MyCoverView v0_6 = this.j0;
+            if (v0_6 != null) {
+                v0_6.h();
+                this.j0 = 0;
+            }
+            com.mycompany.app.view.MyCoverView v0_7 = this.m0;
+            if (v0_7 != null) {
+                v0_7.d();
+                this.m0 = 0;
+            }
+            com.mycompany.app.view.MyCoverView v0_8 = this.n0;
+            if (v0_8 != null) {
+                v0_8.g();
+                this.n0 = 0;
+            }
+            com.mycompany.app.view.MyCoverView v0_9 = this.o0;
+            if (v0_9 != null) {
+                v0_9.c();
+                this.o0 = 0;
+            }
+            com.mycompany.app.view.MyCoverView v0_10 = this.p0;
+            if (v0_10 != null) {
+                v0_10.g();
+                this.p0 = 0;
+            }
+            com.mycompany.app.view.MyCoverView v0_11 = this.q0;
+            if (v0_11 != null) {
+                v0_11.g();
+                this.q0 = 0;
+            }
+            com.mycompany.app.view.MyCoverView v0_13 = this.r0;
+            if (v0_13 != null) {
+                v0_13.q();
+                this.r0 = 0;
+            }
+            com.mycompany.app.view.MyCoverView v0_14 = this.s0;
+            if (v0_14 != null) {
+                v0_14.q();
+                this.s0 = 0;
+            }
+            com.mycompany.app.view.MyCoverView v0_15 = this.t0;
+            if (v0_15 != null) {
+                v0_15.h();
+                this.t0 = 0;
+            }
+            this.E();
+            com.mycompany.app.view.MyCoverView v0_16 = this.K0;
+            if (v0_16 != null) {
+                v0_16.h();
+                this.K0 = 0;
+            }
+            com.mycompany.app.view.MyCoverView v0_17 = this.L0;
+            if (v0_17 != null) {
+                v0_17.g();
+                this.L0 = 0;
+            }
+            this.M0 = 0;
+            this.S0 = 0;
+            this.T0 = 0;
+            this.U0 = 0;
+            this.T = 0;
+            this.U = 0;
+            this.V = 0;
+            this.Z = 0;
+            this.a0 = 0;
+            this.b0 = 0;
+            this.e0 = 0;
+            this.f0 = 0;
+            this.h0 = 0;
+            this.k0 = 0;
+            this.u0 = 0;
+            this.Y0 = 0;
+            this.Z0 = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final boolean dispatchTouchEvent(android.view.MotionEvent p13)
+    {
+        int v0_0 = 0;
+        if (p13) {
+            boolean v1_1 = this.u0;
+            if (v1_1) {
+                v1_1.onTouchEvent(p13);
+            }
+            boolean v1_16 = p13.getActionMasked();
+            int v3_0 = 2;
+            if (!v1_16) {
+                this.B0 = 2;
+                this.C0 = 0;
+                this.D0 = 0;
+                this.E0 = 0;
+                this.F0 = 0;
+                this.G0 = 0;
+                this.H0 = 0;
+                if (this.l0 != null) {
+                    this.w0 = p13.getX();
+                    boolean v1_3 = p13.getY();
+                    this.x0 = v1_3;
+                    this.y0 = v1_3;
+                    boolean v1_11 = com.mycompany.app.pref.PrefZone.L;
+                    int v5_4 = this.w0;
+                    if (v5_4 >= ((float) (com.mycompany.app.main.MainApp.k1 + v1_11))) {
+                        boolean v1_12 = com.mycompany.app.pref.PrefZone.M;
+                        if (v5_4 <= ((float) (this.d0.getWidth() - (com.mycompany.app.main.MainApp.k1 + v1_12)))) {
+                            if ((!this.A0) && (com.mycompany.app.pref.PrefZone.I == 0)) {
+                                this.B0 = 0;
+                                this.C0 = 3;
+                                this.E0 = android.text.TextUtils.isEmpty(this.Y);
+                            }
+                        } else {
+                            if ((this.w0 > ((float) (this.d0.getWidth() - v1_12))) && (com.mycompany.app.pref.PrefZone.H == 0)) {
+                                this.B0 = 0;
+                                this.C0 = 2;
+                                this.E0 = 1;
+                            }
+                        }
+                    } else {
+                        if ((v5_4 < ((float) v1_11)) && (com.mycompany.app.pref.PrefZone.G == 0)) {
+                            this.B0 = 0;
+                            this.C0 = 1;
+                            this.E0 = 1;
+                        }
+                    }
+                }
+            } else {
+                int v5_9 = this.W;
+                if (v1_16 != 1) {
+                    if (v1_16 == 2) {
+                        boolean v1_22 = p13.getX();
+                        float v6_10 = p13.getY();
+                        boolean v7_4 = this.y0;
+                        int v9_2 = ((float) com.mycompany.app.main.MainApp.k1);
+                        if ((v6_10 - v7_4) <= v9_2) {
+                            if ((v7_4 - v6_10) > v9_2) {
+                                this.y0 = v6_10;
+                                boolean v7_7 = this.n0;
+                                if ((!v7_7) || (!v7_7.p0)) {
+                                    this.z0 = 0;
+                                } else {
+                                    this.z0 = 1;
+                                }
+                            }
+                        } else {
+                            this.y0 = v6_10;
+                            boolean v7_9 = this.n0;
+                            if ((!v7_9) || (!v7_9.p0)) {
+                                this.z0 = 1;
+                            } else {
+                                this.z0 = 0;
+                            }
+                        }
+                        boolean v7_1 = this.C0;
+                        if (v7_1) {
+                            int v9_0 = this.S;
+                            if (this.D0 == 0) {
+                                com.mycompany.app.web.WebNestView v8_1 = this.l0;
+                                if (v8_1 != null) {
+                                    float v10_0 = this.E0;
+                                    if (v10_0 != 0) {
+                                        int v11_0 = this.n0;
+                                        if ((v11_0 != 0) && (v11_0.p0)) {
+                                            this.B0 = 2;
+                                            this.C0 = 0;
+                                            return super.dispatchTouchEvent(p13);
+                                        }
+                                    } else {
+                                        if (v8_1.D0) {
+                                            if (v7_1 != 3) {
+                                                int v11_4 = (this.G0 + 1);
+                                                this.G0 = v11_4;
+                                                if (v11_4 > 2) {
+                                                    this.B0 = 2;
+                                                    this.C0 = 0;
+                                                    return super.dispatchTouchEvent(p13);
+                                                }
+                                            } else {
+                                                this.B0 = 2;
+                                                this.C0 = 0;
+                                                return super.dispatchTouchEvent(p13);
+                                            }
+                                        }
+                                    }
+                                    if (this.H0) {
+                                        if (v1_22 <= this.w0) {
+                                            if (((v7_1 == 2) || (v7_1 == 3)) && (this.B0 == 0)) {
+                                                boolean v2_1;
+                                                if (v5_9 == 0) {
+                                                    v2_1 = v8_1.canGoForward();
+                                                } else {
+                                                    v2_1 = v8_1.canGoBack();
+                                                }
+                                                if (!v2_1) {
+                                                    this.B0 = 2;
+                                                    this.C0 = 0;
+                                                    return super.dispatchTouchEvent(p13);
+                                                }
+                                            }
+                                        } else {
+                                            if (((v7_1 == 1) || (v7_1 == 3)) && (this.B0 == 0)) {
+                                                boolean v2_3;
+                                                if (v5_9 == 0) {
+                                                    v2_3 = v8_1.canGoBack();
+                                                } else {
+                                                    v2_3 = v8_1.canGoForward();
+                                                }
+                                                if (!v2_3) {
+                                                    this.B0 = 2;
+                                                    this.C0 = 0;
+                                                    return super.dispatchTouchEvent(p13);
+                                                }
+                                            }
+                                        }
+                                        if (v1_22 > this.w0) {
+                                            v3_0 = 1;
+                                        }
+                                        this.D0 = v3_0;
+                                        this.w0 = v1_22;
+                                        this.x0 = v6_10;
+                                    } else {
+                                        if (v10_0 == 0) {
+                                            if ((!v8_1.E0) || (v8_1.F0)) {
+                                                this.F0 = 0;
+                                            } else {
+                                                this.F0 = (this.F0 + 1);
+                                                this.G0 = 0;
+                                            }
+                                            if (v7_1 != 3) {
+                                                if (this.F0 > 0) {
+                                                    v0_0 = 1;
+                                                }
+                                                this.H0 = v0_0;
+                                            } else {
+                                                if (this.F0 > 2) {
+                                                    v0_0 = 1;
+                                                }
+                                                this.H0 = v0_0;
+                                            }
+                                        } else {
+                                            if (Math.abs((v1_22 - this.w0)) > ((float) v9_0)) {
+                                                this.H0 = 1;
+                                                this.G0 = 0;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                            if (this.D0 != 0) {
+                                int v0_4 = this.l0;
+                                if (v0_4 != 0) {
+                                    v0_4.setSwipeMode(1);
+                                    if (this.D0 != 1) {
+                                        if (this.B0 != 0) {
+                                            return super.dispatchTouchEvent(p13);
+                                        } else {
+                                            int v0_7 = this.q0;
+                                            if ((v0_7 == 0) || ((!v0_7.f()) && ((v1_22 >= this.w0) || (Math.abs((v6_10 - this.x0)) >= ((float) v9_0))))) {
+                                                return super.dispatchTouchEvent(p13);
+                                            } else {
+                                                this.q0.h(this.w0, v1_22);
+                                                return super.dispatchTouchEvent(p13);
+                                            }
+                                        }
+                                    } else {
+                                        if (this.B0 != 0) {
+                                            return super.dispatchTouchEvent(p13);
+                                        } else {
+                                            int v0_16 = this.p0;
+                                            if ((v0_16 == 0) || ((!v0_16.f()) && ((v1_22 <= this.w0) || (Math.abs((v6_10 - this.x0)) >= ((float) v9_0))))) {
+                                                return super.dispatchTouchEvent(p13);
+                                            } else {
+                                                this.p0.h(this.w0, v1_22);
+                                                return super.dispatchTouchEvent(p13);
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    } else {
+                        if (v1_16 != 3) {
+                            return super.dispatchTouchEvent(p13);
+                        }
+                    }
+                }
+                if (this.l0 != null) {
+                    if (this.B0 == 0) {
+                        boolean v1_6 = this.D0;
+                        if (v1_6 != 1) {
+                            if (v1_6 == 2) {
+                                boolean v1_7 = this.q0;
+                                if ((v1_7) && (v1_7.e())) {
+                                    if (v5_9 == 0) {
+                                        this.G();
+                                        this.B0 = 2;
+                                        this.C0 = 0;
+                                        this.D0 = 0;
+                                        this.E0 = 0;
+                                        this.F0 = 0;
+                                        this.G0 = 0;
+                                        this.H0 = 0;
+                                        int v0_24 = this.p0;
+                                        if (v0_24 != 0) {
+                                            v0_24.b();
+                                        }
+                                        int v0_25 = this.q0;
+                                        if (v0_25 != 0) {
+                                            v0_25.b();
+                                        }
+                                        int v0_26 = this.n0;
+                                        if (v0_26 != 0) {
+                                            v0_26.d();
+                                        }
+                                        return super.dispatchTouchEvent(p13);
+                                    } else {
+                                        this.H();
+                                    }
+                                }
+                            }
+                        } else {
+                            boolean v1_9 = this.p0;
+                            if ((v1_9) && (v1_9.e())) {
+                                if (v5_9 == 0) {
+                                    this.H();
+                                } else {
+                                    this.G();
+                                }
+                            }
+                        }
+                        this.F(0, 0);
+                    }
+                }
+            }
+            return super.dispatchTouchEvent(p13);
+        } else {
+            return 0;
+        }
+    }
+
+    public final void onBackPressed()
+    {
+        if (this.N0 == null) {
+            this.dismiss();
+            return;
+        } else {
+            this.C();
+            return;
+        }
+    }
+}

@@ -1,0 +1,81 @@
+package com.mycompany.app.db.book;
+public class DbBookJava extends android.database.sqlite.SQLiteOpenHelper {
+    public static com.mycompany.app.db.book.DbBookJava c;
+
+    public static com.mycompany.app.db.book.DbBookJava a(android.content.Context p5)
+    {
+        if (com.mycompany.app.db.book.DbBookJava.c == null) {
+            if (com.mycompany.app.db.book.DbBookJava.c == null) {
+                com.mycompany.app.db.book.DbBookJava.c = new com.mycompany.app.db.book.DbBookJava(com.mycompany.app.main.MainUtil.Q(p5), "DbBookJava.db", 0, 2);
+            }
+        }
+        return com.mycompany.app.db.book.DbBookJava.c;
+    }
+
+    public static com.mycompany.app.main.MainItem$ChildItem b(android.content.Context p11, String p12)
+    {
+        if ((p11 != null) && (!android.text.TextUtils.isEmpty(p12))) {
+            long v1_1 = System.currentTimeMillis();
+            String[] v7 = new String[] {p12});
+            int v3_0 = com.mycompany.app.db.book.DbBookJava.a(p11).getWritableDatabase();
+            String v4_0 = com.mycompany.app.db.DbUtil.d(v3_0, "DbBookJava_table", 0, "_path=?", v7);
+            if (v4_0 != null) {
+                String[] v5_1 = android.support.v4.media.a.c("_path", p12);
+                v5_1.put("_time", Long.valueOf(v1_1));
+                if (v4_0 != 1) {
+                    com.mycompany.app.db.DbUtil.e(v3_0, "DbBookJava_table", v5_1);
+                } else {
+                    com.mycompany.app.db.DbUtil.h(v3_0, "DbBookJava_table", v5_1, "_path=?", v7);
+                }
+            }
+            try {
+                String v4_3;
+                int v3_1 = com.mycompany.app.db.DbUtil.g(v3_0, "DbBookJava_table", new String[] {"_id"}), "_path=?", v7, 0);
+                try {
+                    if ((v3_1 == 0) || (!v3_1.moveToFirst())) {
+                        v4_3 = 0;
+                        if (v3_1 != 0) {
+                            v3_1.close();
+                        }
+                        if (v4_3 > 0) {
+                            com.mycompany.app.main.MainItem$ChildItem v11_8 = new com.mycompany.app.main.MainItem$ChildItem();
+                            v11_8.w = v4_3;
+                            v11_8.g = p12;
+                            v11_8.h = p12;
+                            v11_8.y = v1_1;
+                            v11_8.c = 0;
+                            v11_8.t = -460552;
+                            v11_8.u = com.mycompany.app.soulbrowser.R$drawable.outline_public_black_24;
+                            v11_8.D = com.mycompany.app.main.MainUtil.r1(v1_1, 0, "yyyy.MM.dd");
+                            v11_8.E = com.mycompany.app.main.MainUtil.x1(p12, 0);
+                            return v11_8;
+                        } else {
+                            return 0;
+                        }
+                    } else {
+                        v4_3 = v3_1.getLong(v3_1.getColumnIndex("_id"));
+                    }
+                } catch (com.mycompany.app.main.MainItem$ChildItem v11_4) {
+                    v11_4.printStackTrace();
+                }
+            } catch (com.mycompany.app.main.MainItem$ChildItem v11_4) {
+                v3_1 = 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final void onCreate(android.database.sqlite.SQLiteDatabase p2)
+    {
+        p2.execSQL("CREATE TABLE DbBookJava_table (_id INTEGER PRIMARY KEY, _path TEXT, _title TEXT, _icon BLOB, _time INTEGER, _rsv1 TEXT, _rsv2 TEXT, _rsv3 TEXT, _rsv4 INTEGER, _rsv5 INTEGER, _rsv6 INTEGER);");
+        return;
+    }
+
+    public final void onUpgrade(android.database.sqlite.SQLiteDatabase p1, int p2, int p3)
+    {
+        p1.execSQL("DROP TABLE IF EXISTS DbBookJava_table");
+        p1.execSQL("CREATE TABLE DbBookJava_table (_id INTEGER PRIMARY KEY, _path TEXT, _title TEXT, _icon BLOB, _time INTEGER, _rsv1 TEXT, _rsv2 TEXT, _rsv3 TEXT, _rsv4 INTEGER, _rsv5 INTEGER, _rsv6 INTEGER);");
+        return;
+    }
+}

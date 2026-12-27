@@ -1,0 +1,128 @@
+package com.mycompany.app.gdrive;
+public class GdriveManager {
+    public android.content.Context a;
+    public com.mycompany.app.gdrive.GdriveManager$ServerListener b;
+    public com.google.api.services.drive.Drive c;
+    public long d;
+
+    public final boolean a(String p7, String p8)
+    {
+        com.google.api.client.googleapis.media.MediaHttpUploader v0_2 = this.c("/", 1);
+        if ((!android.text.TextUtils.isEmpty(p7)) && (!android.text.TextUtils.isEmpty(v0_2))) {
+            if (this.c != null) {
+                if (this.b != null) {
+                    new java.io.File(p7).length();
+                    this.d = 0;
+                    this.b.a();
+                }
+                try {
+                    com.mycompany.app.gdrive.GdriveManager$2 v2_6 = new com.google.api.services.drive.model.File();
+                    v2_6.setParents(java.util.Collections.singletonList(v0_2));
+                    v2_6.setName(p8);
+                    com.google.api.services.drive.Drive$Files$Create v8_3 = this.c.files().create(v2_6, new com.google.api.client.http.FileContent("text/plain", new java.io.File(p7)));
+                    v8_3.getMediaHttpUploader().setProgressListener(new com.mycompany.app.gdrive.GdriveManager$2(this, p7));
+                    v8_3.execute();
+                    return 1;
+                } catch (Exception v7_1) {
+                    v7_1.printStackTrace();
+                }
+            } else {
+                return 0;
+            }
+        }
+        return 0;
+    }
+
+    public final boolean b(String p4)
+    {
+        com.mycompany.app.gdrive.DataGdrive v1_3 = this.c(p4, 0);
+        if (!android.text.TextUtils.isEmpty(v1_3)) {
+            com.google.api.services.drive.Drive$Files v2_1 = this.c;
+            if (v2_1 != null) {
+                try {
+                    v2_1.files().delete(v1_3).execute();
+                    com.mycompany.app.gdrive.DataGdrive.c(this.a).b(p4);
+                    return 1;
+                } catch (Exception v4_2) {
+                    v4_2.printStackTrace();
+                    return 0;
+                }
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final String c(String p7, boolean p8)
+    {
+        int v0_0 = this.a;
+        if (v0_0 != 0) {
+            int v0_4;
+            int v0_6 = com.mycompany.app.gdrive.DataGdrive.c(v0_0);
+            v0_6.getClass();
+            if (!android.text.TextUtils.isEmpty(p7)) {
+                if (!"/".equals(p7)) {
+                    int v2_1 = v0_6.b;
+                    if ((v2_1 != 0) && (!v2_1.isEmpty())) {
+                        int v2_4 = v0_6.b.indexOf(p7);
+                        if (v2_4 < 0) {
+                            v0_4 = 0;
+                        } else {
+                            int v3_0 = v0_6.a;
+                            if ((v3_0 != 0) && (v2_4 < v3_0.size())) {
+                                int v0_3 = ((com.mycompany.app.gdrive.DataGdrive$GdriveItem) v0_6.a.get(v2_4));
+                                if (v0_3 != 0) {
+                                    v0_4 = v0_3.b;
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    v0_4 = "root";
+                }
+            }
+            if (android.text.TextUtils.isEmpty(v0_4)) {
+                com.google.api.services.drive.model.File v8_12;
+                int v2_7 = this.c(com.mycompany.app.main.MainUtil.b1(0, p7), 1);
+                if ((!android.text.TextUtils.isEmpty(v2_7)) && (this.c != null)) {
+                    String v4_2 = com.mycompany.app.main.MainUtil.Z0(0, p7);
+                    StringBuilder v5_1 = new StringBuilder("\'");
+                    v5_1.append(v2_7);
+                    v5_1.append("\' in parents and name=\'");
+                    v5_1.append(v4_2);
+                    if (p8 == null) {
+                        v5_1.append("\' and mimeType!=\'application/vnd.google-apps.folder\' and trashed=false");
+                    } else {
+                        v5_1.append("\' and mimeType=\'application/vnd.google-apps.folder\' and trashed=false");
+                    }
+                    com.google.api.services.drive.model.File v8_10 = ((com.google.api.services.drive.model.FileList) this.c.files().list().setQ(v5_1.toString()).setFields("nextPageToken, files(id, name, modifiedTime, size, mimeType)").execute()).getFiles();
+                    if (v8_10 == null) {
+                        v8_12 = 0;
+                    } else {
+                        if (v8_10.size() == 1) {
+                            v8_12 = ((com.google.api.services.drive.model.File) v8_10.get(0));
+                        } else {
+                        }
+                    }
+                }
+                if (v8_12 != null) {
+                    com.google.api.services.drive.model.File v8_14 = v8_12.getId();
+                    if (!android.text.TextUtils.isEmpty(v8_14)) {
+                        com.mycompany.app.gdrive.DataGdrive.c(this.a).d(p7, v8_14);
+                        return v8_14;
+                    } else {
+                        return 0;
+                    }
+                } else {
+                    return 0;
+                }
+            } else {
+                return v0_4;
+            }
+        } else {
+            return 0;
+        }
+    }
+}

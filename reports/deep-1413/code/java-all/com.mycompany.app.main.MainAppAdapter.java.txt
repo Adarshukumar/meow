@@ -1,0 +1,89 @@
+package com.mycompany.app.main;
+public class MainAppAdapter extends androidx.recyclerview.widget.RecyclerView$Adapter {
+    public com.mycompany.app.main.MainSelectAdapter$MainSelectListener c;
+    public java.util.List d;
+    public com.mycompany.app.main.MainListLoader e;
+    public int f;
+
+    public MainAppAdapter(android.content.Context p3, com.mycompany.app.main.MainSelectAdapter$MainSelectListener p4)
+    {
+        this.c = p4;
+        this.e = new com.mycompany.app.main.MainListLoader(p3, 0, new com.mycompany.app.main.MainAppAdapter$1());
+        return;
+    }
+
+    public final int b()
+    {
+        int v0_0 = this.f;
+        if (v0_0 == 0) {
+            int v0_1 = this.d;
+            if (v0_1 != 0) {
+                return v0_1.size();
+            } else {
+                return 0;
+            }
+        } else {
+            return v0_0;
+        }
+    }
+
+    public final long c(int p3)
+    {
+        return 0;
+    }
+
+    public final void l(androidx.recyclerview.widget.RecyclerView$ViewHolder p5, int p6)
+    {
+        if (((com.mycompany.app.main.MainAppAdapter$ViewHolder) p5).a != null) {
+            boolean v0_3 = this.d;
+            if ((v0_3) && ((p6 >= null) && (p6 < v0_3.size()))) {
+                boolean v0_2 = ((com.mycompany.app.main.MainItem$ChildItem) this.d.get(p6));
+                if ((v0_2) && (v0_2.g != null)) {
+                    android.content.pm.ResolveInfo v2_0 = ((com.mycompany.app.main.MainAppAdapter$ViewHolder) p5).t;
+                    v2_0.setTag(Integer.valueOf(p6));
+                    com.mycompany.app.view.MyRoundImage v3 = ((com.mycompany.app.main.MainAppAdapter$ViewHolder) p5).u;
+                    v3.setTag(Integer.valueOf(p6));
+                    com.mycompany.app.main.MainItem$ChildItem v5_2 = ((com.mycompany.app.main.MainAppAdapter$ViewHolder) p5).v;
+                    v5_2.setText(v0_2.h);
+                    v2_0.setOnClickListener(new com.mycompany.app.main.MainAppAdapter$2(this));
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        v2_0.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal);
+                        v5_2.setTextColor(-16777216);
+                    } else {
+                        v2_0.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal_dark);
+                        v5_2.setTextColor(-328966);
+                    }
+                    if (this.e != null) {
+                        if (!android.text.TextUtils.isEmpty(v0_2.g)) {
+                            com.mycompany.app.main.MainItem$ChildItem v5_7 = new com.mycompany.app.main.MainItem$ChildItem();
+                            v5_7.c = 6;
+                            v5_7.Q = v0_2.Q;
+                            v5_7.H = p6;
+                            v5_7.g = v0_2.g;
+                            com.mycompany.app.main.MainListLoader v6_2 = com.mycompany.app.main.MainListLoader.b(v5_7);
+                            if (!com.mycompany.app.main.MainUtil.I5(v6_2)) {
+                                v3.o(-460552, com.mycompany.app.soulbrowser.R$drawable.outline_android_black_24);
+                                this.e.d(v3, v5_7);
+                            } else {
+                                v3.setImageBitmap(v6_2);
+                            }
+                        } else {
+                            v3.o(-460552, com.mycompany.app.soulbrowser.R$drawable.outline_android_black_24);
+                        }
+                    }
+                }
+            }
+        }
+        return;
+    }
+
+    public final androidx.recyclerview.widget.RecyclerView$ViewHolder m(androidx.recyclerview.widget.RecyclerView p3, int p4)
+    {
+        android.widget.TextView v3_3 = com.mycompany.app.main.MainApp.o(p3.getContext()).inflate(com.mycompany.app.soulbrowser.R$layout.main_list_item_app, p3, 0);
+        com.mycompany.app.main.MainAppAdapter$ViewHolder v4_3 = new com.mycompany.app.main.MainAppAdapter$ViewHolder(v3_3);
+        v4_3.t = v3_3;
+        v4_3.u = ((com.mycompany.app.view.MyRoundImage) v3_3.findViewById(com.mycompany.app.soulbrowser.R$id.item_icon));
+        v4_3.v = ((android.widget.TextView) v3_3.findViewById(com.mycompany.app.soulbrowser.R$id.item_name));
+        return v4_3;
+    }
+}

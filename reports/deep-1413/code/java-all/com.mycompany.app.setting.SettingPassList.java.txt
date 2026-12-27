@@ -1,0 +1,346 @@
+package com.mycompany.app.setting;
+public class SettingPassList extends com.mycompany.app.setting.SettingActivity {
+    public static final synthetic int X1;
+    public int D1;
+    public com.mycompany.app.view.MyButtonImage E1;
+    public com.mycompany.app.view.MyButtonImage F1;
+    public com.mycompany.app.view.MyScrollBar G1;
+    public android.widget.ImageView H1;
+    public com.mycompany.app.view.MyButtonText I1;
+    public com.mycompany.app.view.MyCoverView J1;
+    public com.mycompany.app.setting.SettingPassAdapter K1;
+    public com.mycompany.app.setting.SettingPassList$LoadTask L1;
+    public android.widget.PopupMenu M1;
+    public com.mycompany.app.view.MyDialogBottom N1;
+    public com.mycompany.app.dialog.DialogPassInfo O1;
+    public com.mycompany.app.dialog.DialogPassLoad P1;
+    public com.mycompany.app.dialog.DialogPassSave Q1;
+    public boolean R1;
+    public boolean S1;
+    public com.mycompany.app.view.MyRoundImage T1;
+    public String U1;
+    public com.mycompany.app.main.MainListLoader V1;
+    public com.mycompany.app.main.MainItem$ChildItem W1;
+
+    public SettingPassList()
+    {
+        return;
+    }
+
+    public static void D0(com.mycompany.app.setting.SettingPassList p2, int p3, com.mycompany.app.main.MainItem$ChildItem p4)
+    {
+        if ((p2.K1 != null) && (!p2.H0())) {
+            p2.F0();
+            p2.W1 = p4;
+            com.mycompany.app.setting.SettingPassList$11 v4_4 = new com.mycompany.app.view.MyDialogBottom(p2);
+            p2.N1 = v4_4;
+            v4_4.d(com.mycompany.app.soulbrowser.R$layout.dialog_delete_book, new com.mycompany.app.setting.SettingPassList$10(p2, p3));
+            p2.N1.setOnDismissListener(new com.mycompany.app.setting.SettingPassList$11(p2));
+        }
+        return;
+    }
+
+    public final void E0(boolean p3, boolean p4)
+    {
+        com.mycompany.app.setting.SettingPassList$LoadTask v0_0 = this.L1;
+        if (v0_0 != null) {
+            v0_0.c = 1;
+        }
+        this.L1 = 0;
+        com.mycompany.app.setting.SettingPassList$LoadTask v0_3 = new com.mycompany.app.setting.SettingPassList$LoadTask(this, p3, p4);
+        this.L1 = v0_3;
+        v0_3.b(this.N0);
+        return;
+    }
+
+    public final void F0()
+    {
+        com.mycompany.app.view.MyRoundImage v0_0 = this.N1;
+        if (v0_0 != null) {
+            v0_0.dismiss();
+            this.N1 = 0;
+        }
+        com.mycompany.app.view.MyRoundImage v0_1 = this.V1;
+        if (v0_1 != null) {
+            v0_1.e();
+            this.V1 = 0;
+        }
+        com.mycompany.app.view.MyRoundImage v0_2 = this.T1;
+        if (v0_2 != null) {
+            v0_2.l();
+            this.T1 = 0;
+        }
+        this.U1 = 0;
+        return;
+    }
+
+    public final void G0()
+    {
+        int v0_0 = this.O1;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.O1 = 0;
+        }
+        return;
+    }
+
+    public final boolean H0()
+    {
+        if (this.N1 == null) {
+            if (this.O1 == null) {
+                if (this.P1 == null) {
+                    if (this.Q1 == null) {
+                        return 0;
+                    } else {
+                        return 1;
+                    }
+                } else {
+                    return 1;
+                }
+            } else {
+                return 1;
+            }
+        } else {
+            return 1;
+        }
+    }
+
+    public final void a0(int p4, int p5, android.content.Intent p6)
+    {
+        String v0_0 = this.Q1;
+        if ((v0_0 == null) || (p4 != 20)) {
+            if ((p4 == 9) && ((p5 == -1) && (p6 != null))) {
+                com.mycompany.app.dialog.DialogPassLoad v4_1 = p6.getData();
+                if (v4_1 != null) {
+                    com.mycompany.app.setting.SettingPassList$15 v5_1 = v4_1.toString();
+                    if (!android.text.TextUtils.isEmpty(v5_1)) {
+                        if ("csv".equals(com.mycompany.app.main.MainUtil.U0(com.mycompany.app.main.MainUri.k(this.N0, v5_1)))) {
+                            com.mycompany.app.main.MainUtil.R6(this.N0, v4_1);
+                            if (!this.H0()) {
+                                com.mycompany.app.dialog.DialogPassLoad v4_3 = this.P1;
+                                if (v4_3 != null) {
+                                    v4_3.dismiss();
+                                    this.P1 = 0;
+                                }
+                                com.mycompany.app.dialog.DialogPassLoad v4_6 = new com.mycompany.app.dialog.DialogPassLoad(this, v5_1);
+                                this.P1 = v4_6;
+                                v4_6.setOnDismissListener(new com.mycompany.app.setting.SettingPassList$15(this));
+                            }
+                        } else {
+                            com.mycompany.app.main.MainUtil.x7(this, com.mycompany.app.soulbrowser.R$string.invalid_file);
+                            return;
+                        }
+                    } else {
+                        com.mycompany.app.main.MainUtil.x7(this, com.mycompany.app.soulbrowser.R$string.invalid_file);
+                        return;
+                    }
+                } else {
+                    com.mycompany.app.main.MainUtil.x7(this, com.mycompany.app.soulbrowser.R$string.invalid_file);
+                    return;
+                }
+            }
+            return;
+        } else {
+            if ((p5 == -1) && (p6 != null)) {
+                com.mycompany.app.dialog.DialogPassLoad v4_10 = p6.getData();
+                if (v4_10 != null) {
+                    com.mycompany.app.setting.SettingPassList$15 v5_4 = com.mycompany.app.main.MainUri.a(v4_10);
+                    if (!android.text.TextUtils.isEmpty(v5_4)) {
+                        v0_0.v(v5_4);
+                        com.mycompany.app.main.MainUtil.R6(v0_0.T, v4_10);
+                    } else {
+                        com.mycompany.app.main.MainUtil.x7(v0_0.T, com.mycompany.app.soulbrowser.R$string.invalid_path);
+                    }
+                } else {
+                    com.mycompany.app.main.MainUtil.x7(v0_0.T, com.mycompany.app.soulbrowser.R$string.invalid_path);
+                }
+            }
+            return;
+        }
+    }
+
+    public final void finish()
+    {
+        if (this.R1) {
+            this.setResult(-1);
+        }
+        super.finish();
+        return;
+    }
+
+    public final void onConfigurationChanged(android.content.res.Configuration p3)
+    {
+        super.onConfigurationChanged(p3);
+        int v0_3 = com.mycompany.app.main.MainApp.B1;
+        if (this.S1 != v0_3) {
+            this.S1 = v0_3;
+            if (this.r1 != null) {
+                if (v0_3 == 0) {
+                    this.E1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_delete_black_24);
+                    this.F1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_more_vert_black_24);
+                    this.r1.setBackgroundColor(-1);
+                    com.mycompany.app.view.MyButtonText v3_7 = this.K1;
+                    if (v3_7 != null) {
+                        v3_7.e();
+                    }
+                    com.mycompany.app.view.MyButtonText v3_8 = this.I1;
+                    if (v3_8 != null) {
+                        if (!com.mycompany.app.main.MainApp.B1) {
+                            v3_8.setTextColor(-16777216);
+                            this.I1.t(-460552, 553648128);
+                        } else {
+                            v3_8.setTextColor(-328966);
+                            this.I1.t(-15198184, -12632257);
+                        }
+                    }
+                } else {
+                    this.E1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_delete_dark_24);
+                    this.F1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_more_vert_dark_24);
+                    this.r1.setBackgroundColor(-14606047);
+                }
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void onCreate(android.os.Bundle p5)
+    {
+        super.onCreate(p5);
+        this.S1 = com.mycompany.app.main.MainApp.B1;
+        this.d0(9, 0);
+        this.d0(20, 0);
+        this.A0(com.mycompany.app.soulbrowser.R$layout.setting_pass_list, com.mycompany.app.soulbrowser.R$string.password);
+        this.E1 = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_delete));
+        this.F1 = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_more));
+        this.G1 = ((com.mycompany.app.view.MyScrollBar) this.findViewById(com.mycompany.app.soulbrowser.R$id.scroll_bar));
+        this.H1 = ((android.widget.ImageView) this.findViewById(com.mycompany.app.soulbrowser.R$id.empty_view));
+        this.J1 = ((com.mycompany.app.view.MyCoverView) this.findViewById(com.mycompany.app.soulbrowser.R$id.load_view));
+        if (!com.mycompany.app.main.MainApp.B1) {
+            this.E1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_delete_black_24);
+            this.F1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_more_vert_black_24);
+            this.r1.setBackgroundColor(-1);
+        } else {
+            this.E1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_delete_dark_24);
+            this.F1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_more_vert_dark_24);
+            this.r1.setBackgroundColor(-14606047);
+        }
+        this.E1.setOnClickListener(new com.mycompany.app.setting.SettingPassList$1(this));
+        this.F1.setOnClickListener(new com.mycompany.app.setting.SettingPassList$2(this));
+        if (com.mycompany.app.pref.PrefSync.h) {
+            com.mycompany.app.view.MyButtonText v5_37 = ((com.mycompany.app.view.MyButtonText) this.findViewById(com.mycompany.app.soulbrowser.R$id.import_view));
+            this.I1 = v5_37;
+            if (!com.mycompany.app.main.MainApp.B1) {
+                v5_37.setTextColor(-16777216);
+                this.I1.t(-460552, 553648128);
+            } else {
+                v5_37.setTextColor(-328966);
+                this.I1.t(-15198184, -12632257);
+            }
+            this.I1.setOnClickListener(new com.mycompany.app.setting.SettingPassList$3(this));
+        }
+        this.G1.setListener(new com.mycompany.app.setting.SettingPassList$4(this));
+        com.mycompany.app.setting.SettingPassList$3 v0_26 = this.N0;
+        int v1_4 = new com.mycompany.app.setting.SettingPassList$5(this);
+        com.mycompany.app.view.MyButtonText v5_44 = new com.mycompany.app.setting.SettingPassAdapter();
+        v5_44.d = v1_4;
+        v5_44.e = new com.mycompany.app.main.MainListLoader(v0_26, 0, new com.mycompany.app.setting.SettingPassAdapter$1(v5_44));
+        this.K1 = v5_44;
+        this.D1 = this.getResources().getDimensionPixelSize(com.mycompany.app.soulbrowser.R$dimen.setting_list_height);
+        this.r1.setAdapter(this.K1);
+        this.r1.h(new com.mycompany.app.setting.SettingPassList$6(this));
+        this.J1.k(1);
+        this.E0(com.mycompany.app.pref.PrefSync.h, 0);
+        return;
+    }
+
+    public final void onDestroy()
+    {
+        super.onDestroy();
+        com.mycompany.app.setting.SettingPassAdapter v0_0 = this.E1;
+        if (v0_0 != null) {
+            v0_0.h();
+            this.E1 = 0;
+        }
+        com.mycompany.app.setting.SettingPassAdapter v0_5 = this.F1;
+        if (v0_5 != null) {
+            v0_5.h();
+            this.F1 = 0;
+        }
+        com.mycompany.app.setting.SettingPassAdapter v0_1 = this.G1;
+        if (v0_1 != null) {
+            v0_1.g();
+            this.G1 = 0;
+        }
+        com.mycompany.app.setting.SettingPassAdapter v0_2 = this.I1;
+        if (v0_2 != null) {
+            v0_2.s();
+            this.I1 = 0;
+        }
+        com.mycompany.app.setting.SettingPassAdapter v0_3 = this.J1;
+        if (v0_3 != null) {
+            v0_3.g();
+            this.J1 = 0;
+        }
+        com.mycompany.app.setting.SettingPassAdapter v0_4 = this.K1;
+        if (v0_4 != null) {
+            v0_4.f = v0_4.b();
+            com.mycompany.app.main.MainListLoader v2_1 = v0_4.e;
+            if (v2_1 != null) {
+                v2_1.e();
+                v0_4.e = 0;
+            }
+            v0_4.getClass();
+            v0_4.c = 0;
+            v0_4.d = 0;
+            this.K1 = 0;
+        }
+        this.H1 = 0;
+        return;
+    }
+
+    public final void onPause()
+    {
+        super.onPause();
+        if (this.isFinishing()) {
+            com.mycompany.app.setting.SettingPassList$LoadTask v0_4 = this.M1;
+            if (v0_4 != null) {
+                v0_4.dismiss();
+                this.M1 = 0;
+            }
+            this.F0();
+            this.G0();
+            com.mycompany.app.setting.SettingPassList$LoadTask v0_0 = this.P1;
+            if (v0_0 != null) {
+                v0_0.dismiss();
+                this.P1 = 0;
+            }
+            com.mycompany.app.setting.SettingPassList$LoadTask v0_1 = this.Q1;
+            if (v0_1 != null) {
+                v0_1.dismiss();
+                this.Q1 = 0;
+            }
+            com.mycompany.app.setting.SettingPassList$LoadTask v0_2 = this.L1;
+            if (v0_2 != null) {
+                v0_2.c = 1;
+            }
+            this.L1 = 0;
+        }
+        return;
+    }
+
+    public final void onWindowFocusChanged(boolean p1)
+    {
+        super.onWindowFocusChanged(p1);
+        if (p1 == null) {
+            com.mycompany.app.view.MyScrollBar v1_1 = this.G1;
+            if (v1_1 != null) {
+                v1_1.d();
+            }
+        }
+        return;
+    }
+}

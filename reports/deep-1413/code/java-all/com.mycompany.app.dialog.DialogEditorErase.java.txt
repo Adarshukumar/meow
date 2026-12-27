@@ -1,0 +1,98 @@
+package com.mycompany.app.dialog;
+public class DialogEditorErase extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int f0;
+    public android.content.Context S;
+    public com.mycompany.app.dialog.DialogEditorText$EditorSetListener T;
+    public com.mycompany.app.view.MyDialogLinear U;
+    public com.mycompany.app.view.MyLineFrame V;
+    public com.mycompany.app.view.MyCircleView W;
+    public android.widget.TextView X;
+    public android.widget.TextView Y;
+    public android.widget.SeekBar Z;
+    public com.mycompany.app.view.MyButtonImage a0;
+    public com.mycompany.app.view.MyButtonImage b0;
+    public com.mycompany.app.view.MyLineText c0;
+    public int d0;
+    public boolean e0;
+
+    public DialogEditorErase(com.mycompany.app.editor.EditorActivity p1, com.mycompany.app.dialog.DialogEditorText$EditorSetListener p2)
+    {
+        super(p1);
+        super.x = 0;
+        super.S = super.getContext();
+        super.T = p2;
+        int v1_6 = com.mycompany.app.pref.PrefRead.L;
+        if ((v1_6 < 1) || (v1_6 > 40)) {
+            com.mycompany.app.pref.PrefRead.L = 10;
+        }
+        super.d0 = com.mycompany.app.pref.PrefRead.L;
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_set_size, new com.mycompany.app.dialog.DialogEditorErase$1(super));
+        return;
+    }
+
+    public static void t(com.mycompany.app.dialog.DialogEditorErase p3, int p4)
+    {
+        if (p3.Y != null) {
+            com.mycompany.app.dialog.DialogEditorErase$6 v1_4 = (p4 + 1);
+            if ((p3.d0 != v1_4) && (!p3.e0)) {
+                p3.e0 = 1;
+                p3.d0 = v1_4;
+                p3.W.setSize(v1_4);
+                com.google.android.gms.internal.ads.a.u(new StringBuilder(""), p3.d0, p3.Y);
+                p3.Y.post(new com.mycompany.app.dialog.DialogEditorErase$6(p3, p4));
+            }
+        }
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.S != null) {
+            com.mycompany.app.view.MyCircleView v1_2 = this.U;
+            if (v1_2 != null) {
+                v1_2.b();
+                this.U = 0;
+            }
+            com.mycompany.app.view.MyCircleView v1_3 = this.V;
+            if (v1_3 != null) {
+                v1_3.a();
+                this.V = 0;
+            }
+            com.mycompany.app.view.MyCircleView v1_0 = this.W;
+            if (v1_0 != null) {
+                v1_0.c = 0;
+                v1_0.j = 0;
+                v1_0.o = 0;
+                v1_0.p = 0;
+                v1_0.q = 0;
+                v1_0.r = 0;
+                this.W = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_1 = this.a0;
+            if (v0_1 != null) {
+                v0_1.h();
+                this.a0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_2 = this.b0;
+            if (v0_2 != null) {
+                v0_2.h();
+                this.b0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_3 = this.c0;
+            if (v0_3 != null) {
+                v0_3.q();
+                this.c0 = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.X = 0;
+            this.Y = 0;
+            this.Z = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+}

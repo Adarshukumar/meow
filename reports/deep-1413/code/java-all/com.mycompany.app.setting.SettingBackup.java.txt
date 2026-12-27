@@ -1,0 +1,283 @@
+package com.mycompany.app.setting;
+public class SettingBackup extends com.mycompany.app.setting.SettingActivity {
+    public static final synthetic int J1;
+    public com.google.android.gms.auth.api.signin.GoogleSignInClient D1;
+    public com.mycompany.app.gdrive.GdriveManager E1;
+    public boolean F1;
+    public com.mycompany.app.dialog.DialogListGdrive G1;
+    public com.mycompany.app.dialog.DialogBackupLoad H1;
+    public com.mycompany.app.dialog.DialogBackupSave I1;
+
+    public SettingBackup()
+    {
+        return;
+    }
+
+    public final void D0(com.google.android.gms.auth.api.signin.GoogleSignInAccount p6, boolean p7)
+    {
+        int v6_10;
+        if (p6 == 0) {
+            v6_10 = 0;
+        } else {
+            com.mycompany.app.gdrive.DataGdrive v1_1 = new com.mycompany.app.gdrive.GdriveManager();
+            com.google.api.services.drive.Drive$Builder v2_4 = this.N0;
+            v1_1.a = v2_4;
+            try {
+                int v6_7;
+                com.google.api.client.http.javanet.NetHttpTransport v3_0;
+                int v6_13 = p6.l;
+            } catch (int v6_9) {
+                v6_9.printStackTrace();
+                v6_7 = 0;
+                if (v6_7 != 0) {
+                    v1_1.b = 0;
+                    v1_1.c = v6_7;
+                    this.E1 = v1_1;
+                    v6_10 = 1;
+                } else {
+                    v1_1.b = 0;
+                    v1_1.c = 0;
+                    int v6_12 = com.mycompany.app.gdrive.DataGdrive.c(v1_1.a);
+                    v6_12.a = 0;
+                    v6_12.b = 0;
+                }
+            } catch (int v6_8) {
+                v6_8.printStackTrace();
+            }
+            if (v6_13 != 0) {
+                v3_0 = new android.accounts.Account(v6_13, "com.google");
+            } else {
+                v3_0 = 0;
+            }
+            if (v3_0 != null) {
+                int v6_4 = com.google.api.client.googleapis.extensions.android.gms.auth.GoogleAccountCredential.usingOAuth2(v2_4, java.util.Collections.singleton("https://www.googleapis.com/auth/drive.file")).setBackOff(new com.google.api.client.util.ExponentialBackOff());
+                v6_4.setSelectedAccount(v3_0);
+                v6_7 = new com.google.api.services.drive.Drive$Builder(new com.google.api.client.http.javanet.NetHttpTransport(), com.google.api.client.json.gson.GsonFactory.getDefaultInstance(), v6_4).setApplicationName("Soul").build();
+            }
+        }
+        if (v6_10 == 0) {
+            com.mycompany.app.gdrive.DataGdrive v1_2 = this.E1;
+            if (v1_2 != null) {
+                v1_2.b = 0;
+                v1_2.c = 0;
+                com.mycompany.app.gdrive.DataGdrive v1_4 = com.mycompany.app.gdrive.DataGdrive.c(v1_2.a);
+                v1_4.a = 0;
+                v1_4.b = 0;
+                this.E1 = 0;
+            }
+            if (p7 != 0) {
+                com.mycompany.app.main.MainUtil.x7(this, com.mycompany.app.soulbrowser.R$string.fail);
+            }
+        }
+        int v7_2 = this.t1;
+        if (v7_2 != 0) {
+            v7_2.A(new com.mycompany.app.setting.SettingListAdapter$SettingItem(v6_10));
+        }
+        return;
+    }
+
+    public final void E0()
+    {
+        int v0_0 = this.G1;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.G1 = 0;
+        }
+        return;
+    }
+
+    public final void F0(com.mycompany.app.gdrive.GdriveManager p3, String p4)
+    {
+        if (this.G1 == null) {
+            com.mycompany.app.dialog.DialogBackupLoad v0_4 = this.H1;
+            if ((v0_4 == null) && (this.I1 == null)) {
+                if (v0_4 != null) {
+                    v0_4.dismiss();
+                    this.H1 = 0;
+                }
+                this.F1 = 0;
+                com.mycompany.app.dialog.DialogBackupLoad v0_3 = new com.mycompany.app.dialog.DialogBackupLoad(this, p4, p3, new com.mycompany.app.setting.SettingBackup$5(this));
+                this.H1 = v0_3;
+                v0_3.setOnDismissListener(new com.mycompany.app.setting.SettingBackup$6(this));
+                return;
+            }
+        }
+        return;
+    }
+
+    public final void a0(int p4, int p5, android.content.Intent p6)
+    {
+        String v0_0 = this.I1;
+        if ((v0_0 == null) || (p4 != 20)) {
+            if (p4 != 36) {
+                if ((p4 == 9) && ((p5 == -1) && (p6 != null))) {
+                    int v4_1 = p6.getData();
+                    if (v4_1 != 0) {
+                        android.content.Context v5_1 = v4_1.toString();
+                        if (!android.text.TextUtils.isEmpty(v5_1)) {
+                            if ("dat".equals(com.mycompany.app.main.MainUtil.U0(com.mycompany.app.main.MainUri.k(this.N0, v5_1)))) {
+                                com.mycompany.app.main.MainUtil.R6(this.N0, v4_1);
+                                this.F0(0, v5_1);
+                            } else {
+                                com.mycompany.app.main.MainUtil.x7(this, com.mycompany.app.soulbrowser.R$string.invalid_file);
+                                return;
+                            }
+                        } else {
+                            com.mycompany.app.main.MainUtil.x7(this, com.mycompany.app.soulbrowser.R$string.invalid_file);
+                            return;
+                        }
+                    } else {
+                        com.mycompany.app.main.MainUtil.x7(this, com.mycompany.app.soulbrowser.R$string.invalid_file);
+                        return;
+                    }
+                }
+                return;
+            } else {
+                int v4_5;
+                if (p5 != -1) {
+                    v4_5 = 0;
+                } else {
+                    v4_5 = 1;
+                }
+                try {
+                    this.D0(((com.google.android.gms.auth.api.signin.GoogleSignInAccount) com.google.android.gms.auth.api.signin.GoogleSignIn.b(p6).n()), v4_5);
+                } catch (Exception) {
+                    this.D0(0, v4_5);
+                }
+                return;
+            }
+        } else {
+            if ((p5 == -1) && ((p6 != null) && (v0_0.T != null))) {
+                int v4_7 = p6.getData();
+                if (v4_7 != 0) {
+                    android.content.Context v5_5 = com.mycompany.app.main.MainUri.a(v4_7);
+                    if (!android.text.TextUtils.isEmpty(v5_5)) {
+                        v0_0.B(v5_5);
+                        com.mycompany.app.main.MainUtil.R6(v0_0.T, v4_7);
+                    } else {
+                        com.mycompany.app.main.MainUtil.x7(v0_0.T, com.mycompany.app.soulbrowser.R$string.invalid_path);
+                    }
+                } else {
+                    com.mycompany.app.main.MainUtil.x7(v0_0.T, com.mycompany.app.soulbrowser.R$string.invalid_path);
+                }
+            }
+            return;
+        }
+    }
+
+    public final void onCreate(android.os.Bundle p5)
+    {
+        super.onCreate(p5);
+        this.d0(36, 0);
+        this.d0(20, 0);
+        this.d0(9, 0);
+        com.mycompany.app.setting.SettingListAdapter v5_2 = new com.google.android.gms.auth.api.signin.GoogleSignInOptions$Builder(com.google.android.gms.auth.api.signin.GoogleSignInOptions.t);
+        com.mycompany.app.view.MyManagerLinear v2_0 = new com.google.android.gms.common.api.Scope[0];
+        com.mycompany.app.setting.SettingBackup$1 v3_0 = v5_2.a;
+        v3_0.add(new com.google.android.gms.common.api.Scope("https://www.googleapis.com/auth/drive.file"));
+        v3_0.addAll(java.util.Arrays.asList(v2_0));
+        v5_2.a.add(com.google.android.gms.auth.api.signin.GoogleSignInOptions.u);
+        this.D1 = com.google.android.gms.auth.api.signin.GoogleSignIn.a(this.N0, v5_2.a());
+        this.A0(com.mycompany.app.soulbrowser.R$layout.setting_list, com.mycompany.app.soulbrowser.R$string.backup_title);
+        this.u1 = com.mycompany.app.main.MainApp.x1;
+        com.mycompany.app.setting.SettingListAdapter v5_9 = new com.mycompany.app.setting.SettingListAdapter(((java.util.ArrayList) this.s0()), 0, this.s1, new com.mycompany.app.setting.SettingBackup$1(this));
+        this.t1 = v5_9;
+        this.r1.setAdapter(v5_9);
+        this.B0();
+        return;
+    }
+
+    public final void onDestroy()
+    {
+        super.onDestroy();
+        com.mycompany.app.gdrive.DataGdrive v0_0 = this.E1;
+        if (v0_0 != null) {
+            v0_0.b = 0;
+            v0_0.c = 0;
+            com.mycompany.app.gdrive.DataGdrive v0_2 = com.mycompany.app.gdrive.DataGdrive.c(v0_0.a);
+            v0_2.a = 0;
+            v0_2.b = 0;
+            this.E1 = 0;
+        }
+        this.D1 = 0;
+        return;
+    }
+
+    public final void onPause()
+    {
+        super.onPause();
+        if (this.isFinishing()) {
+            this.E0();
+            com.mycompany.app.dialog.DialogBackupSave v0_2 = this.H1;
+            if (v0_2 != null) {
+                v0_2.dismiss();
+                this.H1 = 0;
+            }
+            com.mycompany.app.dialog.DialogBackupSave v0_0 = this.I1;
+            if (v0_0 != null) {
+                v0_0.dismiss();
+                this.I1 = 0;
+            }
+        }
+        return;
+    }
+
+    public final void onResume()
+    {
+        super.onResume();
+        com.mycompany.app.dialog.DialogListGdrive v0 = this.G1;
+        if (v0 != null) {
+            v0.g(v0.M);
+        }
+        return;
+    }
+
+    public final void onStart()
+    {
+        super.onStart();
+        try {
+            this.D0(com.google.android.gms.auth.api.signin.internal.zbn.a(this.N0).b, 0);
+            return;
+        } catch (Throwable v1_1) {
+            throw v1_1;
+        }
+    }
+
+    public final java.util.List s0()
+    {
+        int v1_1;
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v0_4;
+        if (!com.mycompany.app.main.MainApp.B1) {
+            v0_4 = com.mycompany.app.soulbrowser.R$drawable.outline_sd_card_black_24;
+            v1_1 = com.mycompany.app.soulbrowser.R$drawable.outline_drive_black_24;
+        } else {
+            v0_4 = com.mycompany.app.soulbrowser.R$drawable.outline_sd_card_dark_24;
+            v1_1 = com.mycompany.app.soulbrowser.R$drawable.outline_drive_dark_24;
+        }
+        int v6_2 = v0_4;
+        int v8 = v1_1;
+        java.util.ArrayList v9_1 = new java.util.ArrayList();
+        v9_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(0, 1));
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v0_3 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v0_3(1, com.mycompany.app.soulbrowser.R$string.storage, 0, v6_2, 0);
+        v9_1.add(v0_3);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v0_5 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v0_5(2, com.mycompany.app.soulbrowser.R$string.backup_import, 0, 0, 1);
+        v9_1.add(v0_5);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v0_6 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v0_6(3, com.mycompany.app.soulbrowser.R$string.backup_export, 0, 0, 2);
+        v9_1.add(v0_6);
+        v9_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(4, 0));
+        int v6_1 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v6_1(5, 0, "Google Drive", v8, 0);
+        v9_1.add(v6_1);
+        v9_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(0));
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v0_12 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v0_12(7, com.mycompany.app.soulbrowser.R$string.backup_import, 0, 0, 1);
+        v9_1.add(v0_12);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v0_13 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v0_13(8, com.mycompany.app.soulbrowser.R$string.backup_export, 0, 0, 2);
+        com.mycompany.app.dialog.a.w(v9_1, v0_13, 9, 0);
+        return v9_1;
+    }
+}

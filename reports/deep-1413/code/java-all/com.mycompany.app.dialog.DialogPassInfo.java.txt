@@ -1,0 +1,195 @@
+package com.mycompany.app.dialog;
+public class DialogPassInfo extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int z0;
+    public final float S;
+    public final float T;
+    public android.content.Context U;
+    public com.mycompany.app.dialog.DialogPassInfo$PassInfoListener V;
+    public final long W;
+    public String X;
+    public String Y;
+    public String Z;
+    public String a0;
+    public com.mycompany.app.view.MyDialogLinear b0;
+    public com.mycompany.app.view.MyLineRelative c0;
+    public com.mycompany.app.view.MyRoundImage d0;
+    public com.mycompany.app.view.MyButtonImage e0;
+    public android.widget.TextView f0;
+    public com.mycompany.app.view.MyLineText g0;
+    public android.widget.TextView h0;
+    public android.widget.TextView i0;
+    public com.mycompany.app.view.MyButtonImage j0;
+    public android.widget.TextView k0;
+    public com.mycompany.app.view.MyEditText l0;
+    public com.mycompany.app.view.MyButtonImage m0;
+    public android.widget.TextView n0;
+    public com.mycompany.app.view.MyEditText o0;
+    public com.mycompany.app.view.MyLineView p0;
+    public com.mycompany.app.view.MyButtonCheck q0;
+    public com.mycompany.app.view.MyButtonImage r0;
+    public com.mycompany.app.view.MyLineText s0;
+    public com.mycompany.app.main.MainListLoader t0;
+    public boolean u0;
+    public com.mycompany.app.dialog.DialogPassInfo$PassInfoListener v0;
+    public android.graphics.Bitmap w0;
+    public String x0;
+    public String y0;
+
+    public DialogPassInfo(com.mycompany.app.main.MainActivity p1, long p2, String p4, String p5, String p6, String p7, com.mycompany.app.dialog.DialogPassInfo$PassInfoListener p8)
+    {
+        super(p1);
+        int v1_4 = super.getContext();
+        super.U = v1_4;
+        super.V = p8;
+        super.W = p2;
+        super.X = p4;
+        super.Y = p5;
+        super.Z = p6;
+        super.a0 = p7;
+        int v1_1 = com.mycompany.app.main.MainUtil.E(v1_4, 1073741824);
+        super.S = v1_1;
+        super.T = (v1_1 / 1073741824);
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_pass_info, new com.mycompany.app.dialog.DialogPassInfo$1(super));
+        return;
+    }
+
+    public static void t(com.mycompany.app.dialog.DialogPassInfo p9)
+    {
+        if (p9.V != null) {
+            int v3_2;
+            com.mycompany.app.dialog.DialogPassInfo$13 v0_2 = com.mycompany.app.main.MainUtil.N0(p9.l0, 1);
+            String v2_0 = com.mycompany.app.main.MainUtil.N0(p9.o0, 1);
+            if (p9.W != 0) {
+                if (!android.text.TextUtils.isEmpty(v0_2)) {
+                    v0_2 = v0_2.replace(",", "");
+                } else {
+                    v0_2 = 0;
+                }
+                if (!android.text.TextUtils.isEmpty(v2_0)) {
+                    v2_0 = v2_0.replace(",", "");
+                } else {
+                    v2_0 = 0;
+                }
+                v3_2 = 0;
+            } else {
+                v3_2 = p9.V.getIcon();
+            }
+            if (!android.text.TextUtils.isEmpty(v0_2)) {
+                if (!android.text.TextUtils.isEmpty(v2_0)) {
+                    p9.v0 = p9.V;
+                    p9.w0 = v3_2;
+                    p9.x0 = v0_2;
+                    p9.y0 = v2_0;
+                    p9.V = 0;
+                    p9.b0.e(0, 0, 1, 0);
+                    p9.k(new com.mycompany.app.dialog.DialogPassInfo$13(p9));
+                } else {
+                    com.mycompany.app.main.MainUtil.w6(p9.o0);
+                    com.mycompany.app.main.MainUtil.x7(p9.U, com.mycompany.app.soulbrowser.R$string.input_password);
+                    p9.u0 = 0;
+                }
+            } else {
+                com.mycompany.app.main.MainUtil.w6(p9.l0);
+                com.mycompany.app.main.MainUtil.x7(p9.U, com.mycompany.app.soulbrowser.R$string.input_name);
+                p9.u0 = 0;
+            }
+        }
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.U != null) {
+            com.mycompany.app.view.MyLineText v0_10 = this.V;
+            if (v0_10 != null) {
+                v0_10.b(this.X);
+                this.V = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_1 = this.t0;
+            if (v0_1 != null) {
+                v0_1.e();
+                this.t0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_2 = this.b0;
+            if (v0_2 != null) {
+                v0_2.b();
+                this.b0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_3 = this.c0;
+            if (v0_3 != null) {
+                v0_3.a();
+                this.c0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_5 = this.d0;
+            if (v0_5 != null) {
+                v0_5.l();
+                this.d0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_6 = this.e0;
+            if (v0_6 != null) {
+                v0_6.h();
+                this.e0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_7 = this.g0;
+            if (v0_7 != null) {
+                v0_7.q();
+                this.g0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_8 = this.j0;
+            if (v0_8 != null) {
+                v0_8.h();
+                this.j0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_9 = this.l0;
+            if (v0_9 != null) {
+                v0_9.c();
+                this.l0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_11 = this.m0;
+            if (v0_11 != null) {
+                v0_11.h();
+                this.m0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_12 = this.o0;
+            if (v0_12 != null) {
+                v0_12.c();
+                this.o0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_13 = this.p0;
+            if (v0_13 != null) {
+                v0_13.a();
+                this.p0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_14 = this.q0;
+            if (v0_14 != null) {
+                v0_14.h();
+                this.q0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_15 = this.r0;
+            if (v0_15 != null) {
+                v0_15.h();
+                this.r0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_16 = this.s0;
+            if (v0_16 != null) {
+                v0_16.q();
+                this.s0 = 0;
+            }
+            this.U = 0;
+            this.X = 0;
+            this.Y = 0;
+            this.Z = 0;
+            this.a0 = 0;
+            this.f0 = 0;
+            this.h0 = 0;
+            this.i0 = 0;
+            this.k0 = 0;
+            this.n0 = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+}

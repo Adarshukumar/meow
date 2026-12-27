@@ -1,0 +1,1399 @@
+package com.mycompany.app.web;
+public class WebReadTask {
+    public String A;
+    public com.mycompany.app.main.MainActivity a;
+    public android.content.Context b;
+    public com.mycompany.app.web.WebReadTask$WebReadListener c;
+    public final boolean d;
+    public final boolean e;
+    public boolean f;
+    public boolean g;
+    public String h;
+    public String i;
+    public String j;
+    public String k;
+    public String l;
+    public java.util.ArrayList m;
+    public String n;
+    public int o;
+    public com.mycompany.app.web.WebReadTask$LoadTask p;
+    public java.util.ArrayList q;
+    public boolean r;
+    public boolean s;
+    public com.mycompany.app.web.WebReadTask$ReadWebListener t;
+    public android.view.ViewGroup u;
+    public android.webkit.WebView v;
+    public boolean w;
+    public int x;
+    public boolean y;
+    public String z;
+
+    public WebReadTask(com.mycompany.app.main.MainActivity p1, android.content.Context p2, boolean p3, boolean p4, boolean p5, com.mycompany.app.web.WebReadTask$WebReadListener p6)
+    {
+        this.a = p1;
+        this.b = p2;
+        this.d = p3;
+        this.e = p4;
+        this.f = p5;
+        this.c = p6;
+        return;
+    }
+
+    public static java.util.ArrayList a(java.util.List p4)
+    {
+        java.util.ArrayList v0_0 = 0;
+        if ((p4 != null) && (!p4.isEmpty())) {
+            java.util.Iterator v4_1 = p4.iterator();
+            while (v4_1.hasNext()) {
+                com.mycompany.app.web.WebReadTask$ReadItem v1_1 = ((com.mycompany.app.web.WebReadTask$ReadItem) v4_1.next());
+                if (v1_1 != null) {
+                    boolean v2_0 = v1_1.a;
+                    if (((v2_0 == 1) || (v2_0 == 2)) && (!android.text.TextUtils.isEmpty(v1_1.b))) {
+                        if (v0_0 == null) {
+                            v0_0 = new java.util.ArrayList();
+                        }
+                        v0_0.add(v1_1);
+                    }
+                }
+            }
+        }
+        return v0_0;
+    }
+
+    public static java.util.ArrayList b(com.mycompany.app.web.WebReadTask p10, net.dankito.readability4j.Article p11)
+    {
+        p10.q = new java.util.ArrayList();
+        if (p11 != 0) {
+            try {
+                int v11_18 = p11.b;
+            } catch (int v11_8) {
+                v11_8.printStackTrace();
+            }
+            if (v11_18 != 0) {
+                p10.y(v11_18);
+                p10.r = (android.text.TextUtils.isEmpty(p10.i) ^ 1);
+                p10.s = (android.text.TextUtils.isEmpty(p10.j) ^ 1);
+                org.jsoup.select.NodeTraversor.traverse(new com.mycompany.app.web.WebReadTask$1(p10), v11_18);
+            } else {
+            }
+        }
+        if (android.text.TextUtils.isEmpty(p10.j)) {
+            if ((p10.d) && (!android.text.TextUtils.isEmpty(p10.l))) {
+                int v11_15 = new com.mycompany.app.web.WebReadTask$ReadItem();
+                v11_15.a = 3;
+                v11_15.b = p10.l;
+                p10.q.add(0, v11_15);
+            }
+        } else {
+            int v11_17 = new com.mycompany.app.web.WebReadTask$ReadItem();
+            v11_17.a = 4;
+            v11_17.c = p10.j;
+            p10.q.add(0, v11_17);
+        }
+        if (!android.text.TextUtils.isEmpty(p10.i)) {
+            int v11_22 = new com.mycompany.app.web.WebReadTask$ReadItem();
+            v11_22.a = 1;
+            v11_22.b = p10.i;
+            p10.q.add(0, v11_22);
+        }
+        int v11_23 = p10.q;
+        java.util.ArrayList v2_0 = 0;
+        if ((v11_23 != 0) && (!v11_23.isEmpty())) {
+            int v11_26 = new java.util.ArrayList();
+            java.util.ArrayList v10_2 = p10.q.iterator();
+            while (v10_2.hasNext()) {
+                com.mycompany.app.web.WebReadTask$ReadItem v3_5 = ((com.mycompany.app.web.WebReadTask$ReadItem) v10_2.next());
+                if ((v3_5 != null) && (v3_5.a != 0)) {
+                    boolean v4_7 = v3_5.e;
+                    if (v4_7) {
+                        boolean v4_8 = v4_7.toString();
+                        v3_5.e = 0;
+                        if (!android.text.TextUtils.isEmpty(v4_8)) {
+                            boolean v4_9 = v4_8.trim();
+                            if (!android.text.TextUtils.isEmpty(v4_9)) {
+                                v3_5.b = v4_9;
+                                v11_26.add(v3_5);
+                            }
+                        }
+                    } else {
+                        v11_26.add(v3_5);
+                    }
+                }
+            }
+            if (!v11_26.isEmpty()) {
+                java.util.ArrayList v10_5 = new java.util.ArrayList();
+                com.mycompany.app.web.WebReadTask$ReadItem v3_7 = v11_26.size();
+                boolean v4_5 = 0;
+                int v5_1 = 0;
+                while (v4_5 < v3_7) {
+                    int v7_1 = ((com.mycompany.app.web.WebReadTask$ReadItem) v11_26.get(v4_5));
+                    if ((v7_1 == 0) || (v7_1.a != 2)) {
+                        v10_5.add(v7_1);
+                    } else {
+                        String v8_3;
+                        String v8_1 = (v4_5 - 1);
+                        if ((v8_1 >= null) && (v8_1 < v11_26.size())) {
+                            v8_3 = ((com.mycompany.app.web.WebReadTask$ReadItem) v11_26.get(v8_1));
+                        } else {
+                            v8_3 = 0;
+                        }
+                        if ((v8_3 == null) || ((v8_3.a != 2) || (!com.mycompany.app.main.MainUtil.V4(v7_1.b, v8_3.b)))) {
+                            boolean v6_2 = v7_1.b;
+                            if ((!android.text.TextUtils.isEmpty(v6_2)) && ((v6_2.length() <= 40) && ((!v6_2.endsWith(".")) && ((!v6_2.endsWith("?")) && (!v6_2.endsWith("\u3002")))))) {
+                                v7_1.j = 1;
+                                v5_1 = 1;
+                            }
+                        }
+                    }
+                    v4_5++;
+                }
+                if (!v10_5.isEmpty()) {
+                    if (v5_1 != 0) {
+                        int v11_28 = v10_5.size();
+                        com.mycompany.app.web.WebReadTask$ReadItem v3_3 = 0;
+                        while (v3_3 < v11_28) {
+                            int v5_5 = ((com.mycompany.app.web.WebReadTask$ReadItem) v10_5.get(v3_3));
+                            if ((v5_5 != 0) && (v5_5.a == 2)) {
+                                if (!"\"".equals(v5_5.b)) {
+                                    break;
+                                }
+                                v10_5.remove(v3_3);
+                                break;
+                            } else {
+                                v3_3++;
+                            }
+                        }
+                        if (!v10_5.isEmpty()) {
+                            int v11_5 = (v10_5.size() - 1);
+                            while (v11_5 > -1) {
+                                int v0_4 = ((com.mycompany.app.web.WebReadTask$ReadItem) v10_5.get(v11_5));
+                                if ((v0_4 != 0) && (v0_4.a == 2)) {
+                                    if (!"\"".equals(v0_4.b)) {
+                                        break;
+                                    }
+                                    v10_5.remove(v11_5);
+                                    break;
+                                } else {
+                                    v11_5--;
+                                }
+                            }
+                            if (!v10_5.isEmpty()) {
+                                int v11_7 = v10_5.size();
+                                int v0_7 = 0;
+                                while (v0_7 < v11_7) {
+                                    com.mycompany.app.web.WebReadTask$ReadItem v3_2 = ((com.mycompany.app.web.WebReadTask$ReadItem) v10_5.get(v0_7));
+                                    if ((v3_2 != null) && (v3_2.j)) {
+                                        boolean v4_3;
+                                        boolean v4_1 = (v0_7 + 1);
+                                        if ((v4_1) && (v4_1 < v10_5.size())) {
+                                            v4_3 = ((com.mycompany.app.web.WebReadTask$ReadItem) v10_5.get(v4_1));
+                                        } else {
+                                            v4_3 = 0;
+                                        }
+                                        if ((!v4_3) || (!v4_3.j)) {
+                                            v3_2.j = 0;
+                                        }
+                                    }
+                                    v0_7++;
+                                }
+                            } else {
+                                return v2_0;
+                            }
+                        }
+                    }
+                    v2_0 = v10_5;
+                }
+            }
+        }
+        return v2_0;
+    }
+
+    public static boolean c(java.util.ArrayList p6)
+    {
+        int v0 = 1;
+        if ((p6 != null) && (!p6.isEmpty())) {
+            if (p6.size() <= 4) {
+                java.util.Iterator v6_1 = p6.iterator();
+                int v1_0 = 1;
+                while (v6_1.hasNext()) {
+                    boolean v2_2 = ((com.mycompany.app.web.WebReadTask$ReadItem) v6_1.next());
+                    if ((v2_2) && ((v2_2.a == 2) && (!android.text.TextUtils.isEmpty(v2_2.b)))) {
+                        if (v1_0 != 0) {
+                            if (v2_2.b.equals("\"")) {
+                                break;
+                            }
+                            v1_0 = 0;
+                        }
+                        if ((v2_2.b.length() > 100) || (v2_2.b.equalsIgnoreCase("youtube"))) {
+                        }
+                    }
+                }
+                return v0;
+            }
+            v0 = 0;
+        }
+        return v0;
+    }
+
+    public static String d(com.mycompany.app.web.WebReadTask p16, net.dankito.readability4j.Article p17, String p18)
+    {
+        org.jsoup.nodes.Element v5_2;
+        String v2_0 = p16.i;
+        String v3_0 = p16.j;
+        if (p17 == null) {
+            v5_2 = 0;
+        } else {
+            v5_2 = p17.b;
+            p16.y(v5_2);
+        }
+        StringBuilder v6_0 = new StringBuilder("<!DOCTYPE html><html dir=\'auto\'><head><meta charset=\"utf-8\"/><meta name=\'viewport\' content=\'width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=5.0,user-scalable=yes\'/>");
+        if (!android.text.TextUtils.isEmpty(p18)) {
+            v6_0.append(p18);
+        }
+        if (!android.text.TextUtils.isEmpty(v3_0)) {
+            android.support.v4.media.a.z(v6_0, "<meta property=\'og:image\' content=\'", v3_0, "\'>");
+        }
+        if ((com.mycompany.app.pref.PrefZone.h) || (com.mycompany.app.pref.PrefZone.j)) {
+            v6_0.append("<style id=\'sb_font_style\'>");
+            if (com.mycompany.app.pref.PrefZone.h) {
+                v6_0.append("@font-face{font-family:soul_user_font;src:url(\"soul_user_font.ttf\")}");
+            }
+            v6_0.append("body,body *:not([class*=\"icon\"]):not([class^=\"fa\"]):not(ion-icon){");
+            if (com.mycompany.app.pref.PrefZone.h) {
+                v6_0.append("font-family:soul_user_font !important;");
+            }
+            if (com.mycompany.app.pref.PrefZone.j) {
+                v6_0.append("font-weight:bold !important;");
+            }
+            v6_0.append("}</style>");
+        }
+        v6_0.append("<style>body{margin:0;padding:16px 16px 40px 16px;}figure,picture{margin:0;}figcaption{margin:0 auto 40px auto;}img{margin:0 auto 20px auto;display:block;max-width:100%;height:auto;}iframe{margin:0 auto 20px auto;display:block;max-width:100%;height:52vw;}svg{margin:0;width:16px;height:16px;}h1,h2{margin:0 auto 20px auto;line-height:1.4;word-wrap:break-word;font-size:24px;}p{margin:0 auto 32px auto;line-height:1.6;word-wrap:break-word;font-size:18px;}a{margin:0 auto 32px auto;line-height:1.6;word-wrap:break-word;font-size:18px;text-decoration:none;}");
+        if (!com.mycompany.app.main.MainApp.C1) {
+            v6_0.append("a:link{color:#4080FF;}");
+        }
+        String v2_2;
+        v6_0.append("</style></head><body>");
+        if (android.text.TextUtils.isEmpty(v2_0)) {
+            v2_2 = 0;
+        } else {
+            if ((!android.text.TextUtils.isEmpty(v2_0)) && (v5_2 != null)) {
+                int v7_30 = v5_2.selectFirst("h1,h2");
+                if (v7_30 != 0) {
+                    int v11_8 = v7_30.text();
+                    if ((!android.text.TextUtils.isEmpty(v2_0)) && ((!android.text.TextUtils.isEmpty(v11_8)) && ((v2_0.length() >= v11_8.length()) && (v2_0.startsWith(v11_8))))) {
+                        v7_30.text("");
+                    }
+                }
+            }
+            android.support.v4.media.a.A(v6_0, "<title>", v2_0, "</title><h2>", v2_0);
+            v6_0.append("</h2>");
+            v2_2 = 1;
+        }
+        if (v5_2 != null) {
+            int v7_1;
+            if (!android.text.TextUtils.isEmpty(v3_0)) {
+                v7_1 = com.mycompany.app.main.MainUtil.h1(android.webkit.URLUtil.guessFileName(v3_0, 0, "image/*"));
+                if (!android.text.TextUtils.isEmpty(v7_1)) {
+                    int v11_2 = v7_1.split("\\.");
+                    if ((v11_2 != 0) && (v11_2.length > 1)) {
+                        int v14_0 = "";
+                        int v13_0 = 0;
+                        while (v13_0 < v11_2.length) {
+                            String v15 = v11_2[v13_0];
+                            if (v15.length() > v14_0.length()) {
+                                v14_0 = v15;
+                            }
+                            v13_0++;
+                        }
+                        if (!android.text.TextUtils.isEmpty(v14_0)) {
+                            v7_1 = v14_0;
+                        }
+                    }
+                    boolean v4_2 = v7_1.split("_");
+                    if ((v4_2) && (v4_2.length > 1)) {
+                        int v11_3 = "";
+                        int v9_1 = 0;
+                        while (v9_1 < v4_2.length) {
+                            int v12_2 = v4_2[v9_1];
+                            if (v12_2.length() > v11_3.length()) {
+                                v11_3 = v12_2;
+                            }
+                            v9_1++;
+                        }
+                        if (!android.text.TextUtils.isEmpty(v11_3)) {
+                            v7_1 = v11_3;
+                        }
+                    }
+                } else {
+                    v7_1 = 0;
+                }
+            }
+            if ((v7_1 != 0) && (v7_1.length() > 5)) {
+                int v9_6 = v5_2.selectFirst(android.support.v4.media.a.n("img[src*=\'", v7_1, "\'],amp-img[src*=\'", v7_1, "\']"));
+                if (v9_6 == 0) {
+                    int v9_8 = new StringBuilder("[poster*=\'");
+                    v9_8.append(v7_1);
+                    v9_8.append("\']");
+                    int v7_5 = v5_2.selectFirst(v9_8.toString());
+                    if (v7_5 != 0) {
+                        v7_5.removeAttr("poster");
+                        v7_5.html("");
+                        if (!android.text.TextUtils.isEmpty(v3_0)) {
+                            String v3_1 = v3_0.replace("http://", "https://");
+                            v6_0.append("<img src=\'");
+                            v6_0.append(v3_1);
+                            v6_0.append("\' onerror=\"this.style.display=\'none\';\"></img>");
+                        }
+                        boolean v4_10;
+                        if (p17 == null) {
+                            v4_10 = 0;
+                        } else {
+                            int v1_1 = p17.b;
+                            if (v1_1 == 0) {
+                            } else {
+                                v4_10 = v1_1.html();
+                            }
+                        }
+                        if (android.text.TextUtils.isEmpty(v4_10)) {
+                            if ((v2_2 == null) && (p16.b != null)) {
+                                v6_0.append("<p>");
+                                com.google.android.gms.internal.ads.a.o(p16.b, com.mycompany.app.soulbrowser.R$string.reader_empty, v6_0, "</p>");
+                            }
+                        } else {
+                            int v1_4 = v4_10.replace("<p>Your browser doesn\'t support HTML5 video.</p>", "");
+                            if (android.text.TextUtils.isEmpty(v1_4)) {
+                            } else {
+                                v6_0.append(v1_4);
+                            }
+                        }
+                        v6_0.append("</body></html>");
+                        return v6_0.toString();
+                    }
+                } else {
+                    v9_6.removeAttr("src");
+                    v9_6.html("");
+                }
+            }
+            int v7_7 = v5_2.selectFirst("img[src*=\'http\'],amp-img[src*=\'http\']");
+            if (v7_7 != 0) {
+                int v9_9 = com.mycompany.app.web.WebReadTask.q(v7_7);
+                if (!android.text.TextUtils.isEmpty(v9_9)) {
+                    if (android.text.TextUtils.isEmpty(v3_0)) {
+                        v3_0 = v9_9;
+                    }
+                    v7_7.removeAttr("src");
+                    v7_7.html("");
+                }
+            }
+            org.jsoup.nodes.Element v5_0 = v5_2.selectFirst("[poster*=\'http\']");
+            if (v5_0 != null) {
+                int v7_10 = com.mycompany.app.web.WebReadTask.t(v5_0);
+                if (!android.text.TextUtils.isEmpty(v7_10)) {
+                    if (android.text.TextUtils.isEmpty(v3_0)) {
+                        v3_0 = v7_10;
+                    }
+                    v5_0.removeAttr("poster");
+                    v5_0.html("");
+                }
+            }
+        }
+    }
+
+    public static StringBuilder e(com.mycompany.app.web.WebReadTask p3, boolean p4)
+    {
+        com.mycompany.app.web.WebReadTask$ReadItem v0_0 = p3.q;
+        StringBuilder v1 = 0;
+        if (v0_0 != null) {
+            com.mycompany.app.web.WebReadTask$ReadItem v0_2;
+            com.mycompany.app.web.WebReadTask$ReadItem v0_4 = v0_0.size();
+            if (v0_4 <= null) {
+                v0_2 = 0;
+            } else {
+                v0_2 = ((com.mycompany.app.web.WebReadTask$ReadItem) p3.q.get((v0_4 - 1)));
+            }
+            if (p4 != 0) {
+                if ((v0_2 == null) || (v0_2.a != 2)) {
+                    v0_2 = new com.mycompany.app.web.WebReadTask$ReadItem();
+                    v0_2.a = 2;
+                    p3.q.add(v0_2);
+                }
+                if (v0_2.e == null) {
+                    v0_2.e = new StringBuilder();
+                }
+                v1 = v0_2.e;
+            } else {
+                if ((v0_2 != null) && (v0_2.a == 2)) {
+                    v1 = v0_2.e;
+                }
+            }
+        }
+        return v1;
+    }
+
+    public static boolean f(StringBuilder p3)
+    {
+        int v1 = 0;
+        if (p3.length() != 0) {
+            char v3_1 = p3.charAt((p3.length() - 1));
+            if ((v3_1 == 32) || (v3_1 == 10)) {
+                v1 = 1;
+            }
+        }
+        return v1;
+    }
+
+    public static void g(com.mycompany.app.web.WebReadTask p7, org.jsoup.nodes.Document p8, String p9)
+    {
+        if (p8 != 0) {
+            org.jsoup.nodes.Element v0_6 = p8.select("p");
+            if ((v0_6 != null) && (v0_6.size() != 0)) {
+                org.jsoup.nodes.Element v0_10 = v0_6.iterator();
+                org.jsoup.nodes.Element v1_0 = 0;
+                String v2_0 = 1;
+                boolean v3_0 = 0;
+                while (v0_10.hasNext()) {
+                    String v4_2 = ((org.jsoup.nodes.Element) v0_10.next());
+                    if (v4_2 != null) {
+                        String v4_3 = v4_2.html();
+                        if (!android.text.TextUtils.isEmpty(v4_3)) {
+                            String v4_4 = v4_3.replace("\n", "");
+                            if (v2_0 == null) {
+                                if (!v3_0) {
+                                    v3_0 = new java.util.ArrayList();
+                                }
+                                v3_0.add(v4_4);
+                            } else {
+                                p7.i = v4_4;
+                                v2_0 = 0;
+                            }
+                        }
+                    }
+                }
+                p7.m = v3_0;
+                if (android.text.TextUtils.isEmpty(p7.i)) {
+                    p7.i = "YouTube";
+                }
+                int v8_1 = p8.select("iframe");
+                if ((v8_1 != 0) && (v8_1.size() != 0)) {
+                    int v8_2 = v8_1.iterator();
+                    while (v8_2.hasNext()) {
+                        org.jsoup.nodes.Element v0_9 = ((org.jsoup.nodes.Element) v8_2.next());
+                        if (v0_9 != null) {
+                            String v2_1 = v0_9.attr("src");
+                            if (android.webkit.URLUtil.isNetworkUrl(v2_1)) {
+                                v1_0 = v0_9;
+                            }
+                        }
+                        if (v1_0 != null) {
+                            if ((android.text.TextUtils.isEmpty(v2_1)) && (!android.text.TextUtils.isEmpty(p9))) {
+                                v2_1 = android.support.v4.media.a.C("https://www.youtube.com/embed/", p9);
+                            }
+                            if (!android.text.TextUtils.isEmpty(v2_1)) {
+                                p7.n = v2_1;
+                                int v8_9 = com.mycompany.app.main.MainUtil.c6(v1_0.attr("width"));
+                                if (v8_9 > 0) {
+                                    float v9_3 = com.mycompany.app.main.MainUtil.c6(v1_0.attr("height"));
+                                    if (v9_3 > 0) {
+                                        p7.o = Math.round(((((float) v9_3) / ((float) v8_9)) * 1120403456));
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    v2_1 = 0;
+                }
+            }
+        }
+        return;
+    }
+
+    public static void h(com.mycompany.app.web.WebReadTask p1, String p2)
+    {
+        if (p1.v != null) {
+            if (!com.mycompany.app.main.MainUtil.h5(p2)) {
+                if (!p1.y) {
+                    p1.y = 1;
+                    android.webkit.WebView v2_7 = p1.v;
+                    if (v2_7 != null) {
+                        v2_7.post(new com.mycompany.app.web.WebReadTask$5(p1));
+                    }
+                }
+            } else {
+                if (p1.y) {
+                    p1.y = 0;
+                    android.webkit.WebView v2_3 = p1.v;
+                    if (v2_3 != null) {
+                        v2_3.post(new com.mycompany.app.web.WebReadTask$4(p1));
+                    }
+                }
+            }
+        }
+        return;
+    }
+
+    public static void i(com.mycompany.app.web.WebReadTask p9, org.jsoup.nodes.Document p10, String p11)
+    {
+        java.util.ArrayList v6_3;
+        String v10_7 = com.mycompany.app.web.WebReadTask.u(p10);
+        String v2 = 0;
+        Exception v3_0 = 0;
+        if (v10_7 != null) {
+            boolean v4_4 = v10_7.getJSONObject("videoDetails").getString("shortDescription");
+            if (!android.text.TextUtils.isEmpty(v4_4)) {
+                String v5_3 = new byte[2];
+                v5_3 = {13, 10};
+                boolean v4_7 = v4_4.replace(new String(v5_3), "\n");
+                if (!android.text.TextUtils.isEmpty(v4_7)) {
+                    String v5_7 = v4_7.split("\n\n");
+                    if (v5_7 != null) {
+                        if (v5_7.length >= 2) {
+                            int v1_13 = v5_7.length;
+                            v6_3 = 0;
+                            boolean v4_8 = 0;
+                            while (v4_8 < v1_13) {
+                                String v7_0 = v5_7[v4_8];
+                                if (!android.text.TextUtils.isEmpty(v7_0)) {
+                                    String v7_1 = v7_0.trim();
+                                    if (!android.text.TextUtils.isEmpty(v7_1)) {
+                                        if (v6_3 == null) {
+                                            v6_3 = new java.util.ArrayList();
+                                        }
+                                        v6_3.add(v7_1);
+                                    } else {
+                                    }
+                                } else {
+                                }
+                                v4_8++;
+                            }
+                            if ((v6_3 == null) || (v6_3.isEmpty())) {
+                                v6_3 = new java.util.ArrayList();
+                                v6_3.add("YouTube");
+                            }
+                            java.util.ArrayList v6_10;
+                            p9.m = v6_3;
+                            if (v10_7 != null) {
+                                try {
+                                    v6_10 = v10_7.getJSONObject("microformat").getJSONObject("playerMicroformatRenderer").getJSONObject("embed").getString("iframeUrl");
+                                } catch (java.util.ArrayList v6_11) {
+                                    v6_11.printStackTrace();
+                                    v6_10 = 0;
+                                }
+                                if (!android.webkit.URLUtil.isNetworkUrl(v6_10)) {
+                                }
+                            }
+                            if (android.text.TextUtils.isEmpty(v6_10)) {
+                                if (!android.text.TextUtils.isEmpty(p11)) {
+                                    v6_10 = android.support.v4.media.a.C("https://www.youtube.com/embed/", p11);
+                                }
+                            } else {
+                                if (v10_7 != null) {
+                                    try {
+                                        int v1_20 = v10_7.getJSONObject("microformat").getJSONObject("playerMicroformatRenderer").getJSONObject("embed");
+                                    } catch (int v1_5) {
+                                        v1_5.printStackTrace();
+                                    }
+                                    if (v1_20 != 0) {
+                                        boolean v4_1 = v1_20.getInt("width");
+                                        if (v4_1) {
+                                            int v1_1 = v1_20.getInt("height");
+                                            if (v1_1 > 0) {
+                                                v3_0 = Math.round(((((float) v1_1) / ((float) v4_1)) * 1120403456));
+                                            } else {
+                                            }
+                                        } else {
+                                        }
+                                    } else {
+                                    }
+                                }
+                                p9.o = v3_0;
+                            }
+                            p9.n = v6_10;
+                            if ((p9.d) && (android.text.TextUtils.isEmpty(p9.j))) {
+                                Exception v3_2;
+                                if (v10_7 != null) {
+                                    try {
+                                        String v10_2 = v10_7.getJSONObject("thumbnail").getJSONArray("thumbnails");
+                                    } catch (String v10_3) {
+                                        v10_3.printStackTrace();
+                                        v3_2 = 0;
+                                    }
+                                    if (v10_2 != null) {
+                                        int v1_12 = (v10_2.length() - 1);
+                                        while (v1_12 > -1) {
+                                            try {
+                                                v3_2 = v10_2.getJSONObject(v1_12).getString("url");
+                                            } catch (Exception v3_3) {
+                                                v3_3.printStackTrace();
+                                                v1_12 += -1;
+                                            }
+                                            if (!android.webkit.URLUtil.isNetworkUrl(v3_2)) {
+                                            }
+                                        }
+                                    } else {
+                                    }
+                                }
+                                if (android.text.TextUtils.isEmpty(v3_2)) {
+                                    if (!android.text.TextUtils.isEmpty(p11)) {
+                                        v2 = android.support.v4.media.a.l("https://i.ytimg.com/vi/", p11, "/sddefault.jpg");
+                                    }
+                                    v3_2 = v2;
+                                }
+                                p9.j = v3_2;
+                                com.mycompany.app.web.WebReadTask$WebReadListener v9_1 = p9.c;
+                                if (v9_1 != null) {
+                                    v9_1.d(v3_2);
+                                }
+                            }
+                            return;
+                        } else {
+                        }
+                    }
+                    v6_3 = new java.util.ArrayList();
+                    v6_3.add(v4_7);
+                } else {
+                    v6_3 = 0;
+                }
+            } else {
+            }
+        }
+    }
+
+    public static java.util.ArrayList j(com.mycompany.app.web.WebReadTask p10)
+    {
+        java.util.ArrayList v0_1 = new java.util.ArrayList();
+        if (!android.text.TextUtils.isEmpty(p10.i)) {
+            int v1_22 = new com.mycompany.app.web.WebReadTask$ReadItem();
+            v1_22.a = 1;
+            v1_22.b = p10.i;
+            v0_1.add(v1_22);
+        }
+        if (android.text.TextUtils.isEmpty(p10.n)) {
+            if (android.text.TextUtils.isEmpty(p10.j)) {
+                if ((p10.d) && (!android.text.TextUtils.isEmpty(p10.l))) {
+                    int v1_9 = new com.mycompany.app.web.WebReadTask$ReadItem();
+                    v1_9.a = 3;
+                    v1_9.b = p10.l;
+                    v0_1.add(v1_9);
+                }
+            } else {
+                int v1_11 = new com.mycompany.app.web.WebReadTask$ReadItem();
+                v1_11.a = 4;
+                v1_11.c = p10.j;
+                v0_1.add(v1_11);
+            }
+        } else {
+            int v1_14 = new com.mycompany.app.web.WebReadTask$ReadItem();
+            v1_14.a = 5;
+            v1_14.d = p10.n;
+            v0_1.add(v1_14);
+        }
+        int v1_15 = p10.m;
+        if ((v1_15 != 0) && (!v1_15.isEmpty())) {
+            java.util.Iterator v10_2 = p10.m.iterator();
+            while (v10_2.hasNext()) {
+                int v1_19 = ((String) v10_2.next());
+                if (!android.text.TextUtils.isEmpty(v1_19)) {
+                    com.mycompany.app.web.WebReadTask$ReadItem v3_9 = v1_19.split("\n");
+                    if ((v3_9 != null) && (v3_9.length >= 2)) {
+                        int v1_21 = v3_9.length;
+                        com.mycompany.app.web.WebReadTask$ReadItem v6_0 = 0;
+                        int v7 = 0;
+                        while (v7 < v1_21) {
+                            com.mycompany.app.web.WebReadTask$ReadItem v8 = v3_9[v7];
+                            if (!android.text.TextUtils.isEmpty(v8)) {
+                                v6_0 = new com.mycompany.app.web.WebReadTask$ReadItem();
+                                v6_0.a = 2;
+                                v6_0.b = v8;
+                                v6_0.j = 1;
+                                v0_1.add(v6_0);
+                            }
+                            v7++;
+                        }
+                        if (v6_0 != null) {
+                            v6_0.j = 0;
+                        }
+                    } else {
+                        com.mycompany.app.web.WebReadTask$ReadItem v3_11 = new com.mycompany.app.web.WebReadTask$ReadItem();
+                        v3_11.a = 2;
+                        v3_11.b = v1_19;
+                        v0_1.add(v3_11);
+                    }
+                }
+            }
+        }
+        return v0_1;
+    }
+
+    public static String k(java.util.ArrayList p16, boolean p17, boolean p18, boolean p19, String p20, int p21)
+    {
+        String v0_1;
+        String v0_0 = p21;
+        if ((p16 != null) && (!p16.isEmpty())) {
+            StringBuilder v4_0;
+            if (!p18) {
+                v4_0 = com.mycompany.app.web.WebReadTask.o(0, p19);
+            } else {
+                String v3_1;
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    v3_1 = "black;}";
+                } else {
+                    v3_1 = "white;}";
+                }
+                if (p21 > 0) {
+                    if (p21 > 100) {
+                        v0_0 = 100;
+                    }
+                } else {
+                    v0_0 = 56;
+                }
+                v4_0 = new StringBuilder();
+                v4_0.append("<!DOCTYPE html><html dir=\'auto\'><head><meta charset=\"utf-8\"/><meta property=\'og:url\' content=\'https://www.youtube.com/watch?v=sb_read_");
+                v4_0.append(p20);
+                v4_0.append("\'>");
+                if (!p17) {
+                    v4_0.append("<meta name=\'viewport\' content=\'width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=5.0,user-scalable=yes\'/>");
+                    if ((com.mycompany.app.pref.PrefZone.h) || (com.mycompany.app.pref.PrefZone.j)) {
+                        v4_0.append("<style id=\'sb_font_style\'>");
+                        if (com.mycompany.app.pref.PrefZone.h) {
+                            v4_0.append("@font-face{font-family:soul_user_font;src:url(\"soul_user_font.ttf\")}");
+                        }
+                        v4_0.append("body,body *:not([class*=\"icon\"]):not([class^=\"fa\"]):not(ion-icon){");
+                        if (com.mycompany.app.pref.PrefZone.h) {
+                            v4_0.append("font-family:soul_user_font !important;");
+                        }
+                        if (com.mycompany.app.pref.PrefZone.j) {
+                            v4_0.append("font-weight:bold !important;");
+                        }
+                        v4_0.append("}</style>");
+                    }
+                    v4_0.append("<style>body{margin:0;padding:16px 0 40px 0;}img{padding:0 16px 0 16px;margin:0 auto 20px auto;display:block;max-width:100%;height:auto;}iframe{margin:40px auto 40px auto;display:block;width:100vw;height:");
+                    v4_0.append(v0_0);
+                    v4_0.append("vw;}p{padding:0 16px 0 16px;margin:0 auto 32px auto;line-height:1.6;word-wrap:break-word;font-size:18px;}</style></head><body>");
+                } else {
+                    v4_0.append("<meta name=\'viewport\' content=\'width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no\'/><style>");
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        v4_0.append("::selection{background:#b3e5fc;color:black;}");
+                    } else {
+                        v4_0.append("::selection{background:#1976d2;color:white;}");
+                    }
+                    v4_0.append("@font-face{font-family:soul_user_font;src:url(\"soul_user_font.ttf\")}body,body *:not([class*=\"icon\"]):not([class^=\"fa\"]):not(ion-icon){font-family:soul_user_font !important;}body{margin:0;padding:16px 0 80px 0;}img{padding:0 16px 0 16px;margin:0 auto 20px auto;display:block;max-width:100%;height:auto;user-select:none;}iframe{margin:40px auto 40px auto;display:block;width:100vw;height:");
+                    v4_0.append(v0_0);
+                    v4_0.append("vw;user-select:none;}p{padding:0 16px 0 16px;margin:0 auto 32px auto;line-height:1.6;word-wrap:break-word;font-size:18px;color:");
+                    v4_0.append(v3_1);
+                    v4_0.append("</style>");
+                    if (com.mycompany.app.pref.PrefRead.m) {
+                        v4_0.append("<style id=\'sb_bold_style\'>body,body *:not([class*=\"icon\"]):not([class^=\"fa\"]):not(ion-icon){font-weight:bold !important;}</style>");
+                    }
+                    v4_0.append("</head><body>");
+                }
+            }
+            String v0_9 = p16.iterator();
+            int v5_0 = 0;
+            int v6 = 1;
+            while (v0_9.hasNext()) {
+                String v7_4 = ((com.mycompany.app.web.WebReadTask$ReadItem) v0_9.next());
+                if (v7_4 != null) {
+                    String v8_6 = v7_4.a;
+                    if ((v8_6 != 1) && (v8_6 != 4)) {
+                        v6 = 0;
+                    }
+                    String v12 = "black;\'>";
+                    if (v8_6 != 1) {
+                        if (v8_6 != 2) {
+                            if (v8_6 != 4) {
+                                if (v8_6 != 5) {
+                                    if ((v8_6 == 3) && (!android.text.TextUtils.isEmpty(v7_4.b))) {
+                                        v4_0.append("<div style=\'position:relative;margin:0 0 20px 0;user-select:none;\'><img src=\'https://soul_news_dummy.jpg\' style=\'margin:0;max-width:100%;max-height:198px;width:100%;height:100%;\'></img><p style=\'position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);margin:0;white-space:nowrap;text-align:center;font-size:22px;font-weight:bold;color:white;\'>");
+                                        v4_0.append(v7_4.b.replace("\n", "<br>"));
+                                        v4_0.append("</p></div>");
+                                    }
+                                } else {
+                                    if (!android.text.TextUtils.isEmpty(v7_4.d)) {
+                                        v4_0.append("<iframe src=\'");
+                                        v4_0.append(v7_4.d);
+                                        v4_0.append("\' frameborder=\'0\'></iframe>");
+                                    }
+                                }
+                            } else {
+                                if (!android.text.TextUtils.isEmpty(v7_4.c)) {
+                                    v7_4.c = v7_4.c.replace("http://", "https://");
+                                    if (v6 == 0) {
+                                        v4_0.append("<img src=\'");
+                                    } else {
+                                        if (!p18) {
+                                            v4_0.append("<img style=\'margin:0 auto 20px auto;display:block;max-width:100%;width:100%;height:auto;user-select:none;\' src=\'");
+                                        } else {
+                                            v4_0.append("<img style=\'padding:0 16px 0 16px;margin:0 auto 20px auto;display:block;max-width:100%;width:100%;height:auto;user-select:none;\' src=\'");
+                                        }
+                                        v6 = 0;
+                                    }
+                                    v4_0.append(v7_4.c);
+                                    v4_0.append("\' onerror=\"this.style.display=\'none\';\"></img>");
+                                }
+                            }
+                        } else {
+                            if (!android.text.TextUtils.isEmpty(v7_4.b)) {
+                                v7_4.f = v5_0;
+                                v4_0.append("<p id=\'");
+                                v4_0.append(v5_0);
+                                if (!v7_4.j) {
+                                    v4_0.append("\'>");
+                                } else {
+                                    if (com.mycompany.app.main.MainApp.B1) {
+                                        v12 = "white;\'>";
+                                    }
+                                    if (!p18) {
+                                        v4_0.append("\'style=\'margin:0 auto 0 auto;line-height:1.6;word-wrap:break-word;font-size:18px;color:");
+                                    } else {
+                                        v4_0.append("\'style=\'padding:0 16px 0 16px;margin:0 auto 0 auto;line-height:1.6;word-wrap:break-word;font-size:18px;color:");
+                                    }
+                                    v4_0.append(v12);
+                                }
+                                v4_0.append(v7_4.b.replace("\n", "<br>"));
+                                v4_0.append("</p>");
+                                v5_0++;
+                            }
+                        }
+                    } else {
+                        if (!android.text.TextUtils.isEmpty(v7_4.b)) {
+                            if (com.mycompany.app.main.MainApp.B1) {
+                                v12 = "white;\'>";
+                            }
+                            v7_4.f = v5_0;
+                            v4_0.append("<p id=\'");
+                            v4_0.append(v5_0);
+                            if (!p18) {
+                                v4_0.append("\'style=\'margin:0 auto 20px auto;line-height:1.4;word-wrap:break-word;font-size:24px;font-weight:bold;color:");
+                            } else {
+                                v4_0.append("\'style=\'padding:0 16px 0 16px;margin:0 auto 20px auto;line-height:1.4;word-wrap:break-word;font-size:24px;font-weight:bold;color:");
+                            }
+                            v4_0.append(v12);
+                            v4_0.append(v7_4.b.replace("\n", "<br>"));
+                            v4_0.append("</p>");
+                            v5_0++;
+                        }
+                    }
+                }
+            }
+            v4_0.append("</body></html>");
+            v0_1 = v4_0.toString();
+        } else {
+            v0_1 = 0;
+        }
+        return v0_1;
+    }
+
+    public static String m(org.jsoup.nodes.Element p4)
+    {
+        if (p4 != null) {
+            java.util.Iterator v4_1 = p4.children();
+            if (v4_1 != null) {
+                java.util.Iterator v4_2 = v4_1.iterator();
+                while (v4_2.hasNext()) {
+                    String v1_1 = ((org.jsoup.nodes.Element) v4_2.next());
+                    boolean v2_0 = com.mycompany.app.web.WebReadTask.q(v1_1);
+                    if (android.text.TextUtils.isEmpty(v2_0)) {
+                        String v1_2 = com.mycompany.app.web.WebReadTask.m(v1_1);
+                        if (!android.text.TextUtils.isEmpty(v1_2)) {
+                            return v1_2;
+                        }
+                    } else {
+                        return v2_0;
+                    }
+                }
+                return 0;
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public static String n(org.jsoup.nodes.Document p4, boolean p5)
+    {
+        String v0 = 0;
+        if (p4 != null) {
+            if (p5) {
+                boolean v5_14 = com.mycompany.app.web.WebReadTask.r(p4);
+                if (com.mycompany.app.main.MainUtil.P5(v5_14)) {
+                    boolean v5_13;
+                    if (!android.text.TextUtils.isEmpty(v5_14)) {
+                        boolean v1_7 = v5_14.indexOf("youtube.com/");
+                        if (v1_7 != -1) {
+                            boolean v1_12 = v5_14.indexOf("watch?", (v1_7 + 12));
+                            if (v1_12 != -1) {
+                                boolean v1_14 = v5_14.indexOf("v=", (v1_12 + 6));
+                                if (v1_14 != -1) {
+                                    int v2_1 = (v1_14 + 2);
+                                    if (v2_1 < v5_14.length()) {
+                                        boolean v1_15 = (v1_14 + 13);
+                                        if (v1_15 < v5_14.length()) {
+                                            v5_13 = v5_14.substring(v2_1, v1_15);
+                                        } else {
+                                            v5_13 = v5_14.substring(v2_1);
+                                        }
+                                    } else {
+                                        v5_13 = 0;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    boolean v5_15;
+                    if (!android.text.TextUtils.isEmpty(v5_13)) {
+                        v5_15 = android.support.v4.media.a.l("https://i.ytimg.com/vi/", v5_13, "/sddefault.jpg");
+                    } else {
+                        v5_15 = 0;
+                    }
+                    if (!android.text.TextUtils.isEmpty(v5_15)) {
+                        return v5_15;
+                    }
+                }
+            }
+            try {
+                boolean v5_17 = p4.select("meta[property=og:image]");
+            } catch (boolean v5_18) {
+                v5_18.printStackTrace();
+                if (android.text.TextUtils.isEmpty(v0)) {
+                    try {
+                        boolean v5_22 = p4.select("figure");
+                    } catch (boolean v5_24) {
+                        v5_24.printStackTrace();
+                        try {
+                            boolean v5_26 = p4.select("picture");
+                        } catch (boolean v5_2) {
+                            v5_2.printStackTrace();
+                            try {
+                                boolean v5_4 = p4.select("img");
+                            } catch (boolean v5_6) {
+                                v5_6.printStackTrace();
+                                try {
+                                    java.util.Iterator v4_1 = p4.select("amp-img");
+                                } catch (java.util.Iterator v4_3) {
+                                    v4_3.printStackTrace();
+                                    return v0;
+                                }
+                                if ((v4_1 == null) || (v4_1.size() == 0)) {
+                                    return v0;
+                                } else {
+                                    java.util.Iterator v4_2 = v4_1.iterator();
+                                    while (v4_2.hasNext()) {
+                                        boolean v5_11 = ((org.jsoup.nodes.Element) v4_2.next());
+                                        if (v5_11) {
+                                            v0 = com.mycompany.app.web.WebReadTask.q(v5_11);
+                                            if (!android.text.TextUtils.isEmpty(v0)) {
+                                                return v0;
+                                            }
+                                        } else {
+                                        }
+                                    }
+                                    return v0;
+                                }
+                            }
+                            if ((!v5_4) || (v5_4.size() == 0)) {
+                            } else {
+                                boolean v5_5 = v5_4.iterator();
+                                while (v5_5.hasNext()) {
+                                    boolean v1_9 = ((org.jsoup.nodes.Element) v5_5.next());
+                                    if (v1_9) {
+                                        v0 = com.mycompany.app.web.WebReadTask.q(v1_9);
+                                        if (!android.text.TextUtils.isEmpty(v0)) {
+                                            return v0;
+                                        }
+                                    } else {
+                                    }
+                                }
+                            }
+                        }
+                        if ((!v5_26) || (v5_26.size() == 0)) {
+                        } else {
+                            boolean v5_1 = v5_26.iterator();
+                            while (v5_1.hasNext()) {
+                                boolean v1_2 = ((org.jsoup.nodes.Element) v5_1.next());
+                                if (v1_2) {
+                                    v0 = com.mycompany.app.web.WebReadTask.m(v1_2);
+                                    if (!android.text.TextUtils.isEmpty(v0)) {
+                                        return v0;
+                                    }
+                                } else {
+                                }
+                            }
+                        }
+                    }
+                    if ((!v5_22) || (v5_22.size() == 0)) {
+                    } else {
+                        boolean v5_23 = v5_22.iterator();
+                        while (v5_23.hasNext()) {
+                            boolean v1_26 = ((org.jsoup.nodes.Element) v5_23.next());
+                            if (v1_26) {
+                                v0 = com.mycompany.app.web.WebReadTask.m(v1_26);
+                                if (!android.text.TextUtils.isEmpty(v0)) {
+                                    return v0;
+                                }
+                            } else {
+                            }
+                        }
+                    }
+                } else {
+                    return v0;
+                }
+            }
+            if ((!v5_17) || (v5_17.size() == 0)) {
+            } else {
+                boolean v5_19 = v5_17.attr("content");
+                if (!com.mycompany.app.web.WebReadTask.v(v5_19)) {
+                } else {
+                    v0 = v5_19;
+                }
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public static StringBuilder o(boolean p3, boolean p4)
+    {
+        String v0_1;
+        if (!com.mycompany.app.main.MainApp.B1) {
+            v0_1 = "black;}";
+        } else {
+            v0_1 = "white;}";
+        }
+        StringBuilder v1_1 = android.support.v4.media.a.q("<!DOCTYPE html><html dir=\'auto\'><head><meta charset=\"utf-8\"/><meta name=\'viewport\' content=\'width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no\'/><style>");
+        if (!com.mycompany.app.main.MainApp.B1) {
+            v1_1.append("::selection{background:#b3e5fc;color:black;}");
+        } else {
+            v1_1.append("::selection{background:#1976d2;color:white;}");
+        }
+        if (p3 == null) {
+            v1_1.append("@font-face{font-family:soul_user_font;src:url(\"soul_user_font.ttf\")}body,body *:not([class*=\"icon\"]):not([class^=\"fa\"]):not(ion-icon){font-family:soul_user_font !important;}");
+            if (p4 == null) {
+                v1_1.append("body{margin:0;padding:16px 16px 80px 16px;}");
+            } else {
+                v1_1.append("body{margin:0;padding:16px 16px 440px 16px;}");
+            }
+            v1_1.append("img{margin:0 auto 20px auto;display:block;max-width:100%;height:auto;user-select:none;}");
+        } else {
+            v1_1.append("body{margin:0;padding:16px 16px 40px 16px;}");
+        }
+        android.support.v4.media.a.z(v1_1, "p{margin:0 auto 32px auto;line-height:1.6;word-wrap:break-word;font-size:18px;color:", v0_1, "</style>");
+        if (com.mycompany.app.pref.PrefRead.m) {
+            v1_1.append("<style id=\'sb_bold_style\'>body,body *:not([class*=\"icon\"]):not([class^=\"fa\"]):not(ion-icon){font-weight:bold !important;}</style>");
+        }
+        v1_1.append("</head><body>");
+        return v1_1;
+    }
+
+    public static String p(org.jsoup.nodes.Element p4, boolean p5)
+    {
+        if (p4 != null) {
+            String v4_2 = p4.children();
+            if (v4_2 != null) {
+                String v4_5 = v4_2.iterator();
+                while (v4_5.hasNext()) {
+                    boolean v2_0;
+                    String v1_1 = ((org.jsoup.nodes.Element) v4_5.next());
+                    if (p5 == null) {
+                        v2_0 = com.mycompany.app.web.WebReadTask.q(v1_1);
+                    } else {
+                        v2_0 = com.mycompany.app.web.WebReadTask.t(v1_1);
+                    }
+                    if (android.text.TextUtils.isEmpty(v2_0)) {
+                        String v1_2 = com.mycompany.app.web.WebReadTask.p(v1_1, p5);
+                        if (!android.text.TextUtils.isEmpty(v1_2)) {
+                            return v1_2;
+                        }
+                    } else {
+                        return android.support.v4.media.a.l("<img src=\'", v2_0.replace("http://", "https://"), "\' onerror=\"this.style.display=\'none\';\"></img>");
+                    }
+                }
+                return "";
+            } else {
+                return "";
+            }
+        } else {
+            return "";
+        }
+    }
+
+    public static String q(org.jsoup.nodes.Element p5)
+    {
+        if (p5 != null) {
+            String v1_5 = p5.attributes();
+            if (v1_5 != null) {
+                if ("amp-img".equals(p5.tagName())) {
+                    java.util.Iterator v5_1 = v1_5.iterator();
+                    while (v5_1.hasNext()) {
+                        int v2_3 = ((org.jsoup.nodes.Attribute) v5_1.next());
+                        if (v2_3 != 0) {
+                            int v3_0 = v2_3.getKey();
+                            if (!"placeholder".equals(v3_0)) {
+                                if ((("width".equals(v3_0)) || ("height".equals(v3_0))) && (com.mycompany.app.main.MainUtil.c6(v2_3.getValue()) < 40)) {
+                                    return 0;
+                                }
+                            } else {
+                                return 0;
+                            }
+                        }
+                    }
+                }
+                java.util.Iterator v5_2 = v1_5.iterator();
+                while (v5_2.hasNext()) {
+                    String v1_2 = ((org.jsoup.nodes.Attribute) v5_2.next());
+                    if (v1_2 != null) {
+                        String v1_4 = com.mycompany.app.main.MainUtil.j3(v1_2.getValue());
+                        if (com.mycompany.app.web.WebReadTask.v(v1_4)) {
+                            return v1_4;
+                        }
+                    }
+                }
+                return 0;
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public static String r(org.jsoup.nodes.Document p2)
+    {
+        if (p2 != null) {
+            try {
+                String v2_2 = p2.select("meta[property=og:url]");
+            } catch (String v2_3) {
+                v2_3.printStackTrace();
+                return 0;
+            }
+            if ((v2_2 == null) || (v2_2.size() == 0)) {
+                return 0;
+            } else {
+                String v2_1 = v2_2.attr("content");
+                if (!android.webkit.URLUtil.isNetworkUrl(v2_1)) {
+                    return 0;
+                } else {
+                    return v2_1;
+                }
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public static String s(org.jsoup.nodes.Document p6)
+    {
+        if (p6) {
+            try {
+                String v1_2 = p6.selectFirst("script");
+            } catch (boolean v6_3) {
+                v6_3.printStackTrace();
+                return 0;
+            }
+            if (v1_2 != null) {
+                String v1_3 = v1_2.html();
+                if (!android.text.TextUtils.isEmpty(v1_3)) {
+                    int v2_1 = v1_3.indexOf("location.href=\'http");
+                    if (v2_1 != -1) {
+                        int v4_1 = v1_3.indexOf("\'", (v2_1 + 20));
+                        if (v4_1 != -1) {
+                            String v1_1 = v1_3.substring((v2_1 + 15), v4_1);
+                            if (!com.mycompany.app.main.MainUtil.V4(v1_1, p6.location())) {
+                                return v1_1;
+                            } else {
+                                return 0;
+                            }
+                        } else {
+                            return 0;
+                        }
+                    } else {
+                        return 0;
+                    }
+                } else {
+                    return 0;
+                }
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public static String t(org.jsoup.nodes.Element p4)
+    {
+        if (p4 != null) {
+            String v4_3 = p4.attributes();
+            if (v4_3 != null) {
+                String v4_4 = v4_3.iterator();
+                while (v4_4.hasNext()) {
+                    boolean v1_1 = ((org.jsoup.nodes.Attribute) v4_4.next());
+                    if ((v1_1) && ("poster".equals(v1_1.getKey()))) {
+                        String v4_2 = com.mycompany.app.main.MainUtil.j3(v1_1.getValue());
+                        if (!com.mycompany.app.web.WebReadTask.v(v4_2)) {
+                            break;
+                        }
+                        return v4_2;
+                    }
+                }
+                return 0;
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public static org.json.JSONObject u(org.jsoup.nodes.Document p2)
+    {
+        String v0 = 0;
+        if (p2 != 0) {
+            int v2_4 = p2.select("script");
+            if ((v2_4 != 0) && (v2_4.size() != 0)) {
+                int v2_1 = v2_4.iterator();
+                while (v2_1.hasNext()) {
+                    boolean v1_2 = ((org.jsoup.nodes.Element) v2_1.next());
+                    if (v1_2) {
+                        v0 = v1_2.html();
+                        if ((!android.text.TextUtils.isEmpty(v0)) && (v0.startsWith("var ytInitialPlayerResponse = {\"responseContext"))) {
+                            v0 = v0.substring(30);
+                            break;
+                        }
+                    }
+                }
+                return com.mycompany.app.main.MainUtil.z0(v0);
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public static boolean v(String p3)
+    {
+        if (android.webkit.URLUtil.isNetworkUrl(p3)) {
+            if (!p3.endsWith("icon.png")) {
+                if (!p3.endsWith("logo.png")) {
+                    if (!p3.endsWith("svg")) {
+                        if (!p3.startsWith("https://news.google.com/")) {
+                            if (!p3.startsWith("https://imgmo.seoul.co.kr/img//mexpand")) {
+                                boolean v3_1 = com.mycompany.app.main.MainUtil.Z0(0, p3);
+                                if ((!v3_1) || ((v3_1.length() >= 10) || ((!v3_1.contains("icon")) && (!v3_1.contains("logo"))))) {
+                                    return 1;
+                                } else {
+                                    return 0;
+                                }
+                            } else {
+                                return 0;
+                            }
+                        } else {
+                            return 0;
+                        }
+                    } else {
+                        return 0;
+                    }
+                } else {
+                    return 0;
+                }
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final void l(String p3)
+    {
+        com.mycompany.app.web.WebReadTask$LoadTask v0_0 = this.p;
+        if (v0_0 != null) {
+            v0_0.c = 1;
+        }
+        this.p = 0;
+        com.mycompany.app.web.WebReadTask$LoadTask v0_3 = new com.mycompany.app.web.WebReadTask$LoadTask(this, p3);
+        this.p = v0_3;
+        v0_3.b(this.b);
+        return;
+    }
+
+    public final void w()
+    {
+        int v0_0 = this.p;
+        if (v0_0 != 0) {
+            v0_0.c = 1;
+        }
+        this.p = 0;
+        this.x();
+        this.a = 0;
+        this.b = 0;
+        this.c = 0;
+        this.h = 0;
+        this.i = 0;
+        this.j = 0;
+        this.k = 0;
+        this.l = 0;
+        this.m = 0;
+        this.n = 0;
+        this.q = 0;
+        this.t = 0;
+        this.u = 0;
+        return;
+    }
+
+    public final void x()
+    {
+        int v0_0 = this.t;
+        if (v0_0 != 0) {
+            v0_0.a(100);
+        }
+        int v0_1 = this.v;
+        if (v0_1 != 0) {
+            com.mycompany.app.main.MainUtil.l6(v0_1);
+            this.v = 0;
+        }
+        return;
+    }
+
+    public final void y(org.jsoup.nodes.Element p5)
+    {
+        if (p5 != null) {
+            org.jsoup.nodes.Element v0_7 = p5.select("figure");
+            if ((v0_7 != null) && (v0_7.size() != 0)) {
+                org.jsoup.nodes.Element v0_1 = v0_7.iterator();
+                while (v0_1.hasNext()) {
+                    org.jsoup.nodes.Element v2_6 = ((org.jsoup.nodes.Element) v0_1.next());
+                    if (v2_6 != null) {
+                        v2_6.html(com.mycompany.app.web.WebReadTask.p(v2_6, 0));
+                    }
+                }
+            }
+            org.jsoup.nodes.Element v0_3 = p5.select("picture");
+            if ((v0_3 != null) && (v0_3.size() != 0)) {
+                org.jsoup.nodes.Element v0_4 = v0_3.iterator();
+                while (v0_4.hasNext()) {
+                    org.jsoup.nodes.Element v2_4 = ((org.jsoup.nodes.Element) v0_4.next());
+                    if (v2_4 != null) {
+                        v2_4.html(com.mycompany.app.web.WebReadTask.p(v2_4, 0));
+                    }
+                }
+            }
+            if (this.e) {
+                java.util.Iterator v5_1 = p5.select("video");
+                if ((v5_1 != null) && (v5_1.size() != 0)) {
+                    java.util.Iterator v5_2 = v5_1.iterator();
+                    while (v5_2.hasNext()) {
+                        org.jsoup.nodes.Element v0_11 = ((org.jsoup.nodes.Element) v5_2.next());
+                        if (v0_11 != null) {
+                            v0_11.html(com.mycompany.app.web.WebReadTask.p(v0_11, 1));
+                        }
+                    }
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+}

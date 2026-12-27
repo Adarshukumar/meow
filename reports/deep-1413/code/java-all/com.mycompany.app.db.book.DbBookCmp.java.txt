@@ -1,0 +1,142 @@
+package com.mycompany.app.db.book;
+public class DbBookCmp extends android.database.sqlite.SQLiteOpenHelper {
+    public static com.mycompany.app.db.book.DbBookCmp c;
+
+    public static com.mycompany.app.db.book.DbBookCmp a(android.content.Context p5)
+    {
+        if (com.mycompany.app.db.book.DbBookCmp.c == null) {
+            if (com.mycompany.app.db.book.DbBookCmp.c == null) {
+                com.mycompany.app.db.book.DbBookCmp.c = new com.mycompany.app.db.book.DbBookCmp(com.mycompany.app.main.MainUtil.Q(p5), "DbBookCmp.db", 0, 2);
+            }
+        }
+        return com.mycompany.app.db.book.DbBookCmp.c;
+    }
+
+    public static com.mycompany.app.main.MainItem$ChildItem b(android.content.Context p21, String p22, String p23, int p24, int p25, int p26, android.graphics.Bitmap p27)
+    {
+        com.mycompany.app.main.MainItem$ChildItem v5 = 0;
+        if ((p21 != null) && (!android.text.TextUtils.isEmpty(p22))) {
+            if ((p26 == 3) || (p26 == 4)) {
+                int v6_2 = p26;
+            } else {
+                v6_2 = 1;
+            }
+            long v8 = System.currentTimeMillis();
+            long v10_4 = new android.content.ContentValues();
+            v10_4.put("_path", p22);
+            v10_4.put("_name", p23);
+            v10_4.put("_count", Integer.valueOf(p24));
+            v10_4.put("_index", Integer.valueOf(p25));
+            v10_4.put("_page", Integer.valueOf(v6_2));
+            v10_4.put("_time", Long.valueOf(v8));
+            int v18 = 0;
+            try {
+                String v26_1 = new String[] {p22, String.valueOf(p25)});
+                String v19 = "_path=? AND _index=?";
+                try {
+                    com.mycompany.app.main.MainItem$ChildItem v0_24;
+                    String v12_3 = com.mycompany.app.db.DbUtil.g(com.mycompany.app.db.book.DbBookCmp.a(p21).getWritableDatabase(), "DbBookCmp_table", new String[] {"_icon"}), "_path=? AND _index=?", v26_1, 0);
+                    try {
+                        if ((v12_3 == null) || (!v12_3.moveToFirst())) {
+                            v0_24 = 2;
+                            String v12_4 = v0_24;
+                            com.mycompany.app.main.MainItem$ChildItem v0_30 = v12_3;
+                            if (v0_30 != null) {
+                                v0_30.close();
+                            }
+                            if (v12_4 != null) {
+                                if ((v18 == 0) && (com.mycompany.app.main.MainUtil.I5(p27))) {
+                                    try {
+                                        com.mycompany.app.main.MainItem$ChildItem v0_2 = new java.io.ByteArrayOutputStream();
+                                        p27.compress(android.graphics.Bitmap$CompressFormat.PNG, 100, v0_2);
+                                        v10_4.put("_icon", v0_2.toByteArray());
+                                        v0_2.close();
+                                    } catch (com.mycompany.app.main.MainItem$ChildItem v0_3) {
+                                        v0_3.printStackTrace();
+                                    }
+                                }
+                                if (v12_4 != 1) {
+                                    com.mycompany.app.db.DbUtil.e(com.mycompany.app.db.book.DbBookCmp.a(p21).getWritableDatabase(), "DbBookCmp_table", v10_4);
+                                } else {
+                                    com.mycompany.app.db.DbUtil.h(com.mycompany.app.db.book.DbBookCmp.a(p21).getWritableDatabase(), "DbBookCmp_table", v10_4, v19, v26_1);
+                                }
+                            }
+                            try {
+                                long v10_2;
+                                int v7_7 = com.mycompany.app.db.DbUtil.g(com.mycompany.app.db.book.DbBookCmp.a(p21).getWritableDatabase(), "DbBookCmp_table", new String[] {"_id"}), "_time=?", new String[] {Long.toString(v8)}), 0);
+                                try {
+                                    if ((v7_7 == 0) || (!v7_7.moveToFirst())) {
+                                        v10_2 = 0;
+                                        if (v7_7 != 0) {
+                                            v7_7.close();
+                                        }
+                                        if (v10_2 > 0) {
+                                            com.mycompany.app.main.MainItem$ChildItem v0_10 = new com.mycompany.app.main.MainItem$ChildItem();
+                                            v0_10.w = v10_2;
+                                            v0_10.g = p22;
+                                            v0_10.q = p24;
+                                            v0_10.r = p25;
+                                            v0_10.s = v6_2;
+                                            v0_10.x = com.mycompany.app.main.MainUtil.P1(p24, p25, v6_2, p22);
+                                            v0_10.y = v8;
+                                            v0_10.h = p23;
+                                            v0_10.c = 11;
+                                            v0_10.t = -460552;
+                                            v0_10.u = com.mycompany.app.soulbrowser.R$drawable.outline_image_black_24;
+                                            v0_10.D = com.mycompany.app.main.MainUtil.r1(v8, 0, "yyyy.MM.dd");
+                                            v0_10.E = com.mycompany.app.main.MainUtil.J2(v0_10.q, v0_10.r);
+                                            v5 = v0_10;
+                                        }
+                                    } else {
+                                        v10_2 = v7_7.getLong(v7_7.getColumnIndex("_id"));
+                                    }
+                                } catch (com.mycompany.app.main.MainItem$ChildItem v0_6) {
+                                    v0_6.printStackTrace();
+                                }
+                            } catch (com.mycompany.app.main.MainItem$ChildItem v0_6) {
+                                v7_7 = 0;
+                            }
+                        } else {
+                            try {
+                                if (com.mycompany.app.main.MainUtil.I5(p27)) {
+                                    com.mycompany.app.main.MainItem$ChildItem v0_27 = v12_3.getBlob(v12_3.getColumnIndex("_icon"));
+                                    if ((v0_27 != null) && (v0_27.length > 0)) {
+                                        v18 = 1;
+                                    }
+                                }
+                            } catch (com.mycompany.app.main.MainItem$ChildItem v0_28) {
+                                byte[] v13_5 = v0_28;
+                                v0_24 = 1;
+                                v13_5.printStackTrace();
+                            }
+                            v0_24 = 1;
+                        }
+                    } catch (com.mycompany.app.main.MainItem$ChildItem v0_23) {
+                        v13_5 = v0_23;
+                        v0_24 = 0;
+                    }
+                } catch (com.mycompany.app.main.MainItem$ChildItem v0_21) {
+                    v13_5 = v0_21;
+                    v12_3 = 0;
+                }
+            } catch (com.mycompany.app.main.MainItem$ChildItem v0_21) {
+                v26_1 = "DbBookCmp_table";
+                v19 = "_path=? AND _index=?";
+            }
+        }
+        return v5;
+    }
+
+    public final void onCreate(android.database.sqlite.SQLiteDatabase p2)
+    {
+        p2.execSQL("CREATE TABLE DbBookCmp_table (_id INTEGER PRIMARY KEY, _path TEXT, _name TEXT, _count INTEGER, _index INTEGER, _page INTEGER, _icon BLOB, _time INTEGER, _rsv1 TEXT, _rsv2 TEXT, _rsv3 TEXT, _rsv4 INTEGER, _rsv5 INTEGER, _rsv6 INTEGER);");
+        return;
+    }
+
+    public final void onUpgrade(android.database.sqlite.SQLiteDatabase p1, int p2, int p3)
+    {
+        p1.execSQL("DROP TABLE IF EXISTS DbBookCmp_table");
+        p1.execSQL("CREATE TABLE DbBookCmp_table (_id INTEGER PRIMARY KEY, _path TEXT, _name TEXT, _count INTEGER, _index INTEGER, _page INTEGER, _icon BLOB, _time INTEGER, _rsv1 TEXT, _rsv2 TEXT, _rsv3 TEXT, _rsv4 INTEGER, _rsv5 INTEGER, _rsv6 INTEGER);");
+        return;
+    }
+}

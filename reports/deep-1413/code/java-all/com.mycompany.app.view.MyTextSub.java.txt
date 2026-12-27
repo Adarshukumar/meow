@@ -1,0 +1,131 @@
+package com.mycompany.app.view;
+public class MyTextSub extends androidx.appcompat.widget.AppCompatTextView {
+    public int p;
+    public int q;
+    public float r;
+    public int s;
+
+    public MyTextSub(android.content.Context p1, android.util.AttributeSet p2)
+    {
+        super(p1, p2);
+        super.p = 1;
+        super.q = 2;
+        super.r = com.mycompany.app.main.MainUtil.E(p1, ((float) 2));
+        super.s = -16777216;
+        return;
+    }
+
+    public final void onDraw(android.graphics.Canvas p4)
+    {
+        android.text.TextPaint v0_0 = this.p;
+        if (v0_0 == 2) {
+            if (this.s != 0) {
+                if (this.q != 0) {
+                    if (v0_0 == 1) {
+                        if (this.s != 0) {
+                            android.text.TextPaint v0_1 = this.getPaint();
+                            if (v0_1 != null) {
+                                if (this.q != 0) {
+                                    android.content.res.ColorStateList v1_2 = this.getTextColors();
+                                    v0_1.setStyle(android.graphics.Paint$Style.STROKE);
+                                    v0_1.setStrokeJoin(android.graphics.Paint$Join.ROUND);
+                                    v0_1.setStrokeWidth(this.r);
+                                    super.setTextColor(this.s);
+                                    super.onDraw(p4);
+                                    v0_1.setStyle(android.graphics.Paint$Style.FILL);
+                                    super.setTextColor(v1_2);
+                                    super.onDraw(p4);
+                                    return;
+                                } else {
+                                    v0_1.setStyle(android.graphics.Paint$Style.FILL);
+                                    super.onDraw(p4);
+                                    return;
+                                }
+                            } else {
+                                super.onDraw(p4);
+                                return;
+                            }
+                        } else {
+                        }
+                    }
+                    super.onDraw(p4);
+                    return;
+                } else {
+                }
+            }
+            return;
+        }
+    }
+
+    public final void q(int p2, int p3)
+    {
+        int v2_2;
+        if (this.q == p2) {
+            v2_2 = 0;
+        } else {
+            this.q = p2;
+            this.r = com.mycompany.app.main.MainUtil.E(this.getContext(), ((float) this.q));
+            int v2_1 = this.getPaint();
+            if (v2_1 != 0) {
+                v2_1.setStrokeWidth(this.r);
+            }
+            v2_2 = 1;
+        }
+        if (this.s == p3) {
+            if (v2_2 != 0) {
+                this.invalidate();
+            }
+        } else {
+            this.s = p3;
+            this.setTextColor(p3);
+        }
+        return;
+    }
+
+    public void setOutlineColor(int p2)
+    {
+        if (this.s != p2) {
+            this.s = p2;
+            this.setTextColor(p2);
+            this.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public void setOutlineType(int p2)
+    {
+        if (p2 != this.p) {
+            this.p = p2;
+            if (p2 == 2) {
+                int v2_2 = this.getPaint();
+                if (v2_2 != 0) {
+                    v2_2.setStyle(android.graphics.Paint$Style.STROKE);
+                    v2_2.setStrokeJoin(android.graphics.Paint$Join.ROUND);
+                    v2_2.setStrokeWidth(this.r);
+                }
+                this.setTextColor(this.s);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public void setOutlineWidth(int p2)
+    {
+        if (this.q != p2) {
+            this.q = p2;
+            this.r = com.mycompany.app.main.MainUtil.E(this.getContext(), ((float) this.q));
+            android.text.TextPaint v2_1 = this.getPaint();
+            if (v2_1 != null) {
+                v2_1.setStrokeWidth(this.r);
+            }
+            this.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+}

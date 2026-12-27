@@ -1,0 +1,271 @@
+package com.mycompany.app.view;
+public class MyRoundFrame extends android.widget.FrameLayout {
+    public boolean c;
+    public int j;
+    public float k;
+    public int l;
+    public android.graphics.Paint m;
+    public android.graphics.RectF n;
+    public boolean o;
+    public android.graphics.RectF p;
+    public android.graphics.Paint q;
+
+    public MyRoundFrame(android.content.Context p3, android.util.AttributeSet p4)
+    {
+        super(p3, p4);
+        super.c = 1;
+        super.k = ((float) com.mycompany.app.main.MainApp.o1);
+        if (p4 != 0) {
+            android.graphics.RectF v3_8 = p3.obtainStyledAttributes(p4, com.mycompany.app.soulbrowser.R$styleable.MyCover);
+            super.l = v3_8.getColor(com.mycompany.app.soulbrowser.R$styleable.MyCover_backCircle, 0);
+            v3_8.recycle();
+        }
+        if (super.l != 0) {
+            android.graphics.RectF v3_3 = new android.graphics.Paint();
+            super.m = v3_3;
+            v3_3.setAntiAlias(1);
+            super.m.setStyle(android.graphics.Paint$Style.FILL);
+            super.m.setColor(super.l);
+        }
+        super.n = new android.graphics.RectF();
+        return;
+    }
+
+    public final void a()
+    {
+        this.c = 0;
+        this.m = 0;
+        this.n = 0;
+        this.p = 0;
+        this.q = 0;
+        return;
+    }
+
+    public final void b(int p6, int p7)
+    {
+        android.graphics.RectF v0 = this.n;
+        if (v0 != null) {
+            int v1_4 = this.j;
+            if (v1_4 != 2) {
+                if (v1_4 != 3) {
+                    v0.set(0, 0, ((float) p6), ((float) p7));
+                } else {
+                    if (!this.o) {
+                        v0.set(0, 0, ((float) p6), ((float) (p7 - ((com.mycompany.app.main.MainApp.x1 * 3) + com.mycompany.app.main.MainApp.y1))));
+                    } else {
+                        v0.set(0, (- this.k), ((float) p6), ((float) (p7 - ((com.mycompany.app.main.MainApp.x1 * 3) + com.mycompany.app.main.MainApp.y1))));
+                    }
+                }
+            } else {
+                v0.set(0, ((float) this.getPaddingTop()), ((float) p6), (((float) p7) + this.k));
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void c(int p3, int p4)
+    {
+        this.j = 0;
+        this.o = 0;
+        if ((this.l != p3) || (this.k != ((float) p4))) {
+            this.l = p3;
+            this.k = ((float) p4);
+            if (p3 != null) {
+                if (this.m == null) {
+                    android.graphics.Paint v3_3 = new android.graphics.Paint();
+                    this.m = v3_3;
+                    v3_3.setAntiAlias(1);
+                    this.m.setStyle(android.graphics.Paint$Style.FILL);
+                }
+                this.m.setColor(this.l);
+                this.invalidate();
+                return;
+            } else {
+                this.m = 0;
+                this.invalidate();
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void d(int p3, boolean p4)
+    {
+        this.j = 3;
+        this.k = ((float) (com.mycompany.app.main.MainApp.o1 + com.mycompany.app.main.MainApp.y1));
+        if ((this.l != p3) || (this.o != p4)) {
+            this.l = p3;
+            this.o = p4;
+            if (p3 != 0) {
+                if (this.m == null) {
+                    int v3_3 = new android.graphics.Paint();
+                    this.m = v3_3;
+                    v3_3.setAntiAlias(1);
+                    this.m.setStyle(android.graphics.Paint$Style.FILL);
+                }
+                this.m.setColor(this.l);
+                int v3_6 = this.getWidth();
+                int v4_4 = this.getHeight();
+                if ((v3_6 != 0) && (v4_4 != 0)) {
+                    this.b(v3_6, v4_4);
+                    this.invalidate();
+                }
+                return;
+            } else {
+                this.m = 0;
+                this.invalidate();
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void dispatchDraw(android.graphics.Canvas p4)
+    {
+        if (this.c) {
+            android.graphics.Paint v0_1 = this.m;
+            if (v0_1 != null) {
+                android.graphics.RectF v1_1 = this.n;
+                if (v1_1 != null) {
+                    p4.drawRoundRect(v1_1, this.k, this.k, v0_1);
+                }
+            }
+            super.dispatchDraw(p4);
+            android.graphics.Paint v0_2 = this.q;
+            if (v0_2 != null) {
+                android.graphics.RectF v1_0 = this.p;
+                if (v1_0 != null) {
+                    p4.drawRoundRect(v1_0, this.k, this.k, v0_2);
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void invalidate()
+    {
+        if (this.c) {
+            super.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onSizeChanged(int p2, int p3, int p4, int p5)
+    {
+        super.onSizeChanged(p2, p3, p4, p5);
+        if (this.j != 1) {
+            this.b(p2, p3);
+        } else {
+            this.k = (((float) p2) / 1073741824);
+        }
+        android.graphics.RectF v4_4 = this.p;
+        if (v4_4 != null) {
+            float v5_3 = (((float) com.mycompany.app.main.MainApp.g1) / 1073741824);
+            v4_4.set(v5_3, v5_3, (((float) p2) - v5_3), (((float) p3) - v5_3));
+        }
+        return;
+    }
+
+    public void setBgColor(int p3)
+    {
+        this.j = 0;
+        this.k = ((float) com.mycompany.app.main.MainApp.o1);
+        this.o = 0;
+        if (this.l != p3) {
+            this.l = p3;
+            if (p3 != null) {
+                if (this.m == null) {
+                    android.graphics.Paint v3_3 = new android.graphics.Paint();
+                    this.m = v3_3;
+                    v3_3.setAntiAlias(1);
+                    this.m.setStyle(android.graphics.Paint$Style.FILL);
+                }
+                this.m.setColor(this.l);
+                this.invalidate();
+                return;
+            } else {
+                this.m = 0;
+                this.invalidate();
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public void setBgOutColor(int p3)
+    {
+        this.p = new android.graphics.RectF();
+        android.graphics.Paint v0_5 = new android.graphics.Paint();
+        this.q = v0_5;
+        v0_5.setAntiAlias(1);
+        this.q.setStyle(android.graphics.Paint$Style.STROKE);
+        this.q.setStrokeWidth(((float) com.mycompany.app.main.MainApp.g1));
+        this.q.setColor(p3);
+        return;
+    }
+
+    public void setCircle(int p4)
+    {
+        this.j = 1;
+        this.k = (((float) this.getWidth()) / 1073741824);
+        this.o = 0;
+        if ((com.mycompany.app.main.MainApp.B1) && (p4 == -460552)) {
+            p4 = -11513776;
+        }
+        if (this.l != p4) {
+            this.l = p4;
+            if (this.m == null) {
+                android.graphics.Paint v4_3 = new android.graphics.Paint();
+                this.m = v4_3;
+                v4_3.setAntiAlias(1);
+                this.m.setStyle(android.graphics.Paint$Style.FILL);
+            }
+            this.m.setColor(this.l);
+            this.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public void setNewsHeadColor(int p3)
+    {
+        this.j = 2;
+        this.k = ((float) (com.mycompany.app.main.MainApp.o1 + com.mycompany.app.main.MainApp.y1));
+        this.o = 0;
+        if (this.l != p3) {
+            this.l = p3;
+            if (p3 != 0) {
+                if (this.m == null) {
+                    int v3_3 = new android.graphics.Paint();
+                    this.m = v3_3;
+                    v3_3.setAntiAlias(1);
+                    this.m.setStyle(android.graphics.Paint$Style.FILL);
+                }
+                this.m.setColor(this.l);
+                int v3_6 = this.getWidth();
+                int v0_5 = this.getHeight();
+                if ((v3_6 != 0) && (v0_5 != 0)) {
+                    this.b(v3_6, v0_5);
+                    this.invalidate();
+                }
+                return;
+            } else {
+                this.m = 0;
+                this.invalidate();
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+}

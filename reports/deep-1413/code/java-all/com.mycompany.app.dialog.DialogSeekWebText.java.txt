@@ -1,0 +1,357 @@
+package com.mycompany.app.dialog;
+public class DialogSeekWebText extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int K0;
+    public boolean A0;
+    public boolean B0;
+    public com.mycompany.app.dialog.DialogEditIcon C0;
+    public com.mycompany.app.view.MyDialogBottom D0;
+    public int E0;
+    public int F0;
+    public float G0;
+    public int H0;
+    public boolean I0;
+    public final Runnable J0;
+    public final int S;
+    public final int T;
+    public com.mycompany.app.main.MainActivity U;
+    public android.content.Context V;
+    public com.mycompany.app.dialog.DialogSetImage$ChangedListener W;
+    public com.mycompany.app.web.WebNestView X;
+    public com.mycompany.app.view.MyDialogLinear Y;
+    public android.widget.RelativeLayout Z;
+    public com.mycompany.app.view.MySwitchView a0;
+    public android.widget.TextView b0;
+    public android.widget.TextView c0;
+    public com.mycompany.app.view.MyLineRelative d0;
+    public android.widget.TextView e0;
+    public com.mycompany.app.view.MyButtonView f0;
+    public com.mycompany.app.view.MyRoundItem g0;
+    public android.widget.TextView h0;
+    public android.widget.TextView i0;
+    public android.widget.FrameLayout j0;
+    public android.widget.SeekBar k0;
+    public com.mycompany.app.view.MyButtonImage l0;
+    public com.mycompany.app.view.MyButtonImage m0;
+    public com.mycompany.app.view.MyRoundItem n0;
+    public android.widget.TextView o0;
+    public android.widget.TextView p0;
+    public android.widget.SeekBar q0;
+    public com.mycompany.app.view.MyButtonImage r0;
+    public com.mycompany.app.view.MyButtonImage s0;
+    public android.widget.TextView t0;
+    public com.mycompany.app.view.MyLineText u0;
+    public android.widget.FrameLayout v0;
+    public com.mycompany.app.wview.WebFltView w0;
+    public boolean x0;
+    public int y0;
+    public int z0;
+
+    public DialogSeekWebText(com.mycompany.app.web.WebViewActivity p3, com.mycompany.app.web.WebNestView p4, com.mycompany.app.dialog.DialogSetImage$ChangedListener p5)
+    {
+        super(p3);
+        super.J0 = new com.mycompany.app.dialog.DialogSeekWebText$14(super);
+        super.U = p3;
+        super.V = super.getContext();
+        super.W = p5;
+        super.X = p4;
+        super.S = 50;
+        super.T = 500;
+        int v0_1 = com.mycompany.app.pref.PrefZtri.m;
+        if ((v0_1 < 50) || (v0_1 > 500)) {
+            com.mycompany.app.pref.PrefZtri.m = 100;
+        }
+        int v0_2 = com.mycompany.app.pref.PrefZone.q;
+        if ((v0_2 < 50) || (v0_2 > 500)) {
+            com.mycompany.app.pref.PrefZone.q = 100;
+        }
+        super.x0 = com.mycompany.app.pref.PrefZtri.h;
+        super.y0 = com.mycompany.app.pref.PrefZtri.m;
+        super.z0 = com.mycompany.app.pref.PrefZone.q;
+        super.E0 = com.mycompany.app.pref.PrefEditor.o;
+        super.F0 = com.mycompany.app.pref.PrefEditor.p;
+        super.G0 = com.mycompany.app.pref.PrefEditor.q;
+        super.H0 = p4.getSettings().getTextZoom();
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_seek_web_text, new com.mycompany.app.dialog.DialogSeekWebText$1(super));
+        return;
+    }
+
+    public static void t(com.mycompany.app.dialog.DialogSeekWebText p3, int p4)
+    {
+        if (p3.p0 != null) {
+            long v0_2 = p3.S;
+            if (p4 >= v0_2) {
+                v0_2 = p3.T;
+                if (p4 > v0_2) {
+                    p4 = v0_2;
+                }
+            }
+            if ((!p3.B0) && (p3.z0 != p4)) {
+                p3.B0 = 1;
+                p3.z0 = p4;
+                android.widget.TextView v4_1 = p3.X;
+                if (v4_1 != null) {
+                    v4_1.getSettings().setTextZoom(p3.z0);
+                    p3.I0 = 1;
+                    com.google.android.gms.internal.ads.a.v(new StringBuilder(), p3.z0, "%", p3.p0);
+                    if (!p3.A0) {
+                        p3.p0.postDelayed(p3.J0, 100);
+                    } else {
+                        p3.A0 = 0;
+                        p3.B0 = 0;
+                    }
+                }
+            }
+        }
+        return;
+    }
+
+    public static void u(com.mycompany.app.dialog.DialogSeekWebText p2, int p3)
+    {
+        android.widget.TextView v0 = p2.i0;
+        if (v0 != null) {
+            String v1_1 = p2.S;
+            if (p3 >= v1_1) {
+                v1_1 = p2.T;
+                if (p3 > v1_1) {
+                    p3 = v1_1;
+                }
+            }
+            if (p2.y0 != p3) {
+                p2.y0 = p3;
+                com.google.android.gms.internal.ads.a.v(new StringBuilder(), p2.y0, "%", v0);
+            }
+        }
+        return;
+    }
+
+    public static boolean w(float p1, int p2, int p3)
+    {
+        if ((com.mycompany.app.pref.PrefEditor.o == p2) && ((com.mycompany.app.pref.PrefEditor.p == p3) && (Float.compare(com.mycompany.app.pref.PrefEditor.q, p1) == 0))) {
+            return 0;
+        } else {
+            return 1;
+        }
+    }
+
+    public final void A(boolean p3)
+    {
+        com.mycompany.app.wview.WebFltView v0 = this.w0;
+        if (v0 != null) {
+            if (!p3) {
+                v0.g(1);
+            } else {
+                v0.p(1);
+            }
+            this.z(p3);
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.V != null) {
+            if (this.I0) {
+                this.I0 = 0;
+                com.mycompany.app.wview.WebFltView v0_17 = this.X;
+                if (v0_17 != null) {
+                    v0_17.getSettings().setTextZoom(this.H0);
+                }
+            }
+            if (com.mycompany.app.dialog.DialogSeekWebText.w(this.G0, this.E0, this.F0)) {
+                this.y(this.G0, this.E0, this.F0);
+            }
+            com.mycompany.app.wview.WebFltView v0_5 = this.C0;
+            if (v0_5 != null) {
+                v0_5.dismiss();
+                this.C0 = 0;
+            }
+            this.v();
+            com.mycompany.app.wview.WebFltView v0_6 = this.Y;
+            if (v0_6 != null) {
+                v0_6.b();
+                this.Y = 0;
+            }
+            com.mycompany.app.wview.WebFltView v0_7 = this.a0;
+            if (v0_7 != null) {
+                v0_7.a();
+                this.a0 = 0;
+            }
+            com.mycompany.app.wview.WebFltView v0_8 = this.d0;
+            if (v0_8 != null) {
+                v0_8.a();
+                this.d0 = 0;
+            }
+            com.mycompany.app.wview.WebFltView v0_9 = this.f0;
+            if (v0_9 != null) {
+                v0_9.b();
+                this.f0 = 0;
+            }
+            com.mycompany.app.wview.WebFltView v0_10 = this.g0;
+            if (v0_10 != null) {
+                v0_10.a();
+                this.g0 = 0;
+            }
+            com.mycompany.app.wview.WebFltView v0_11 = this.l0;
+            if (v0_11 != null) {
+                v0_11.h();
+                this.l0 = 0;
+            }
+            com.mycompany.app.wview.WebFltView v0_12 = this.m0;
+            if (v0_12 != null) {
+                v0_12.h();
+                this.m0 = 0;
+            }
+            com.mycompany.app.wview.WebFltView v0_13 = this.n0;
+            if (v0_13 != null) {
+                v0_13.a();
+                this.n0 = 0;
+            }
+            com.mycompany.app.wview.WebFltView v0_14 = this.r0;
+            if (v0_14 != null) {
+                v0_14.h();
+                this.r0 = 0;
+            }
+            com.mycompany.app.wview.WebFltView v0_15 = this.s0;
+            if (v0_15 != null) {
+                v0_15.h();
+                this.s0 = 0;
+            }
+            com.mycompany.app.wview.WebFltView v0_16 = this.u0;
+            if (v0_16 != null) {
+                v0_16.q();
+                this.u0 = 0;
+            }
+            com.mycompany.app.wview.WebFltView v0_18 = this.w0;
+            if (v0_18 != null) {
+                v0_18.i();
+                this.w0 = 0;
+            }
+            this.U = 0;
+            this.V = 0;
+            this.W = 0;
+            this.X = 0;
+            this.Z = 0;
+            this.b0 = 0;
+            this.c0 = 0;
+            this.e0 = 0;
+            this.h0 = 0;
+            this.i0 = 0;
+            this.j0 = 0;
+            this.k0 = 0;
+            this.o0 = 0;
+            this.p0 = 0;
+            this.q0 = 0;
+            this.t0 = 0;
+            this.v0 = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void v()
+    {
+        int v0_0 = this.D0;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.D0 = 0;
+        }
+        return;
+    }
+
+    public final void x(boolean p7)
+    {
+        com.mycompany.app.dialog.DialogSetImage$ChangedListener v0_4;
+        int v1_0 = this.x0;
+        String v2 = 1;
+        if ((com.mycompany.app.pref.PrefZtri.h == v1_0) && (com.mycompany.app.pref.PrefZtri.m == this.y0)) {
+            v0_4 = 0;
+        } else {
+            com.mycompany.app.pref.PrefZtri.h = v1_0;
+            com.mycompany.app.pref.PrefZtri.m = this.y0;
+            com.mycompany.app.dialog.DialogSetImage$ChangedListener v0_3 = com.mycompany.app.pref.PrefZtri.q(this.V);
+            if (!p7) {
+                v0_3.p("mZoomIcon");
+                v0_3.p("mZoomSize");
+            } else {
+                v0_3.k("mZoomIcon", com.mycompany.app.pref.PrefZtri.h);
+                v0_3.m(com.mycompany.app.pref.PrefZtri.m, "mZoomSize");
+            }
+            v0_3.a();
+            v0_4 = 1;
+        }
+        float v4_2 = this.z0;
+        if (com.mycompany.app.pref.PrefZone.q == v4_2) {
+            v2 = v0_4;
+        } else {
+            com.mycompany.app.pref.PrefZone.q = v4_2;
+            if (!p7) {
+                com.mycompany.app.pref.PrefSet.i(this.V, 15, "mTextSize");
+            } else {
+                com.mycompany.app.pref.PrefSet.f(this.V, 15, v4_2, "mTextSize");
+            }
+        }
+        if (!com.mycompany.app.dialog.DialogSeekWebText.w(this.G0, this.E0, this.F0)) {
+            if (v2 != null) {
+                com.mycompany.app.dialog.DialogSetImage$ChangedListener v0_12 = this.W;
+                if (v0_12 != null) {
+                    v0_12.b();
+                }
+            }
+        } else {
+            this.E0 = com.mycompany.app.pref.PrefEditor.o;
+            this.F0 = com.mycompany.app.pref.PrefEditor.p;
+            this.G0 = com.mycompany.app.pref.PrefEditor.q;
+        }
+        this.I0 = 0;
+        if (p7) {
+            this.dismiss();
+        }
+        return;
+    }
+
+    public final void y(float p1, int p2, int p3)
+    {
+        com.mycompany.app.pref.PrefEditor.o = p2;
+        com.mycompany.app.pref.PrefEditor.p = p3;
+        com.mycompany.app.pref.PrefEditor.q = p1;
+        com.mycompany.app.pref.PrefEditor.r = com.mycompany.app.pref.PrefEditor.q(p3, p2);
+        com.mycompany.app.pref.PrefEditor v1_3 = com.mycompany.app.pref.PrefEditor.r(this.V);
+        v1_3.m(com.mycompany.app.pref.PrefEditor.o, "mZoomAlpha");
+        v1_3.m(com.mycompany.app.pref.PrefEditor.p, "mZoomColor");
+        v1_3.l(com.mycompany.app.pref.PrefEditor.q, "mZoomPos");
+        v1_3.a();
+        return;
+    }
+
+    public final void z(boolean p2)
+    {
+        int v0_0 = this.d0;
+        if (v0_0 != 0) {
+            v0_0.setEnabled(p2);
+            this.k0.setEnabled(p2);
+            this.l0.setEnabled(p2);
+            this.m0.setEnabled(p2);
+            if (p2 == null) {
+                this.e0.setAlpha(1045220557);
+                this.f0.setAlpha(1045220557);
+                this.h0.setAlpha(1045220557);
+                this.i0.setAlpha(1045220557);
+                this.j0.setAlpha(1045220557);
+            } else {
+                this.e0.setAlpha(1065353216);
+                this.f0.setAlpha(1065353216);
+                this.h0.setAlpha(1065353216);
+                this.i0.setAlpha(1065353216);
+                this.j0.setAlpha(1065353216);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+}

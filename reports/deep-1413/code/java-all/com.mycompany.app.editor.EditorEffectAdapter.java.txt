@@ -1,0 +1,73 @@
+package com.mycompany.app.editor;
+public class EditorEffectAdapter extends androidx.recyclerview.widget.RecyclerView$Adapter {
+    public com.mycompany.app.main.MainActivity c;
+    public com.mycompany.app.editor.EditorEffectAdapter$EditorEffectListener d;
+    public com.mycompany.app.view.MyRecyclerView e;
+    public int f;
+    public com.bumptech.glide.RequestManager g;
+
+    public final int b()
+    {
+        return 23;
+    }
+
+    public final void l(androidx.recyclerview.widget.RecyclerView$ViewHolder p5, int p6)
+    {
+        if ((((com.mycompany.app.editor.EditorEffectAdapter$ViewHolder) p5).a != null) && ((p6 >= 0) && (p6 < 23))) {
+            int v1_8 = ((com.mycompany.app.editor.EditorEffectAdapter$ViewHolder) p5).t;
+            if (v1_8 != 0) {
+                com.mycompany.app.main.MainActivity v2_8 = this.g;
+                if (v2_8 == null) {
+                    com.mycompany.app.main.MainActivity v2_0 = this.c;
+                    if (v2_0 != null) {
+                        v2_0.b0(new com.mycompany.app.editor.EditorEffectAdapter$2(this, p6, v1_8));
+                    }
+                } else {
+                    ((com.bumptech.glide.RequestBuilder) v2_8.s(Integer.valueOf(com.mycompany.app.editor.core.PhotoEffectView.t[p6])).e(com.bumptech.glide.load.engine.DiskCacheStrategy.a)).H(v1_8);
+                }
+            }
+            v1_8.setTag(Integer.valueOf(p6));
+            v1_8.setOnClickListener(new com.mycompany.app.editor.EditorEffectAdapter$1(this));
+            android.widget.TextView v5_2 = ((com.mycompany.app.editor.EditorEffectAdapter$ViewHolder) p5).u;
+            if ((p6 != 5) && ((p6 != 17) && ((p6 != 4) && ((p6 != 20) && (p6 != 21))))) {
+                v5_2.setTextSize(1, 1090519040);
+            } else {
+                v5_2.setTextSize(1, 1088421888);
+            }
+            int v6_1;
+            v5_2.setText(com.mycompany.app.editor.core.PhotoEffectView.s[p6]);
+            if (p6 != this.f) {
+                v6_1 = -1593835520;
+            } else {
+                v6_1 = -1577827530;
+            }
+            v5_2.setBackgroundColor(v6_1);
+        }
+        return;
+    }
+
+    public final androidx.recyclerview.widget.RecyclerView$ViewHolder m(androidx.recyclerview.widget.RecyclerView p3, int p4)
+    {
+        android.widget.TextView v3_3 = com.mycompany.app.main.MainApp.o(p3.getContext()).inflate(com.mycompany.app.soulbrowser.R$layout.editor_effect_item, p3, 0);
+        com.mycompany.app.editor.EditorEffectAdapter$ViewHolder v4_3 = new com.mycompany.app.editor.EditorEffectAdapter$ViewHolder(v3_3);
+        v4_3.t = ((com.mycompany.app.view.MyThumbView) v3_3.findViewById(com.mycompany.app.soulbrowser.R$id.image_view));
+        v4_3.u = ((android.widget.TextView) v3_3.findViewById(com.mycompany.app.soulbrowser.R$id.text_view));
+        return v4_3;
+    }
+
+    public final void s(int p2)
+    {
+        if (this.e != null) {
+            if (this.f != p2) {
+                this.f = p2;
+                this.e();
+                this.e.d0(this.f);
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+}

@@ -1,0 +1,58 @@
+package com.mycompany.app.view;
+public class MyKeypadDialog extends com.mycompany.app.view.MyDialogRelative {
+    public final int w;
+    public com.mycompany.app.main.MainActivity x;
+    public com.mycompany.app.help.KeyHelper$KeyHelperListener y;
+    public boolean z;
+
+    public MyKeypadDialog(android.content.Context p1, android.util.AttributeSet p2)
+    {
+        super(p1, p2);
+        super.w = ((int) com.mycompany.app.main.MainUtil.E(p1, 1125515264));
+        return;
+    }
+
+    public final void c()
+    {
+        super.c();
+        this.x = 0;
+        this.y = 0;
+        return;
+    }
+
+    public final void onSizeChanged(int p2, int p3, int p4, int p5)
+    {
+        super.onSizeChanged(p2, p3, p4, p5);
+        com.mycompany.app.help.KeyHelper$KeyHelperListener v2_1 = this.x;
+        if ((v2_1 != null) && (this.y != null)) {
+            com.mycompany.app.help.KeyHelper$KeyHelperListener v2_9 = v2_1.X();
+            if (v2_9 != null) {
+                int v4_2;
+                int v4_1 = com.mycompany.app.main.MainUtil.c3(this.getContext());
+                if (v4_1 != 0) {
+                    v4_2 = v4_1.y;
+                } else {
+                    v4_2 = 0;
+                }
+                android.graphics.Rect v0_1 = new android.graphics.Rect();
+                v2_9.getWindowVisibleDisplayFrame(v0_1);
+                int v4_4 = ((v4_2 - v0_1.top) - p3);
+                com.mycompany.app.help.KeyHelper$KeyHelperListener v2_3 = this.z;
+                if ((v2_3 != null) || (v4_4 <= this.w)) {
+                    if ((v2_3 == null) || (v4_4 >= this.w)) {
+                        this.y.b();
+                    } else {
+                        this.z = 0;
+                        this.y.a();
+                    }
+                } else {
+                    this.z = 1;
+                    this.y.c();
+                }
+            } else {
+                return;
+            }
+        }
+        return;
+    }
+}

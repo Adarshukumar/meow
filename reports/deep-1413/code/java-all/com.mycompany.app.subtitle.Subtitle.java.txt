@@ -1,0 +1,665 @@
+package com.mycompany.app.subtitle;
+public class Subtitle {
+    public static final String[] a;
+    public static final String[] b;
+
+    static Subtitle()
+    {
+        String v2 = "scc";
+        String v4 = "srt";
+        String v6 = "stl";
+        com.mycompany.app.subtitle.Subtitle.a = new String[] {"ass", "vtt"});
+        String v3 = ".scc";
+        String v5 = ".srt";
+        String v7 = ".stl";
+        com.mycompany.app.subtitle.Subtitle.b = new String[] {".ass", ".vtt"});
+        return;
+    }
+
+    public static java.util.ArrayList a(int p24, java.io.InputStream p25, String p26, com.mycompany.app.subtitle.Subtitle$SubtitleListener p27)
+    {
+        com.mycompany.app.subtitle.Caption v4_11 = 0;
+        if (p25 != null) {
+            if (p24 != null) {
+                String v5_18 = 5;
+                if (p24 != 5) {
+                    String v6_5 = "";
+                    String v7_0 = 1;
+                    String v9_0 = 0;
+                    if (p24 != 1) {
+                        StringBuilder v15_2 = 9;
+                        com.mycompany.app.subtitle.Caption v4_0 = 8;
+                        if (p24 != 2) {
+                            if (p24 != 3) {
+                                if (p24 != 4) {
+                                    if (p24 != 6) {
+                                        if (p24 != 7) {
+                                            if (p24 != 8) {
+                                                if (p24 != 9) {
+                                                    return 0;
+                                                } else {
+                                                    return com.mycompany.app.subtitle.FormatVTT.b(p25, p26, p27);
+                                                }
+                                            } else {
+                                                return com.mycompany.app.subtitle.FormatTTML.b(p25, p27);
+                                            }
+                                        } else {
+                                            return com.mycompany.app.subtitle.FormatSUB.c(p25, p26, p27);
+                                        }
+                                    } else {
+                                        return com.mycompany.app.subtitle.FormatSTL.a(p25, p27);
+                                    }
+                                } else {
+                                    try {
+                                        Exception v1_8 = new java.io.BufferedReader(new java.io.InputStreamReader(p25, p26));
+                                        Integer v0_50 = 0;
+                                    } catch (Integer v0_51) {
+                                        v0_51.printStackTrace();
+                                        v0_50 = 1;
+                                        v1_8 = 0;
+                                    }
+                                    com.mycompany.app.subtitle.Caption v4_1;
+                                    if (v0_50 == null) {
+                                        com.mycompany.app.subtitle.SubtitleItem v2_15 = new java.util.ArrayList();
+                                        v2_15.add(new java.util.ArrayList());
+                                        String v6_11 = new java.util.ArrayList();
+                                        Integer v0_11 = v1_8.readLine().replace("\ufeff", "");
+                                        com.mycompany.app.subtitle.Caption v8_12 = 1;
+                                        while (v0_11 != null) {
+                                            if (!p27.a()) {
+                                                String v9_1 = v0_11.trim();
+                                                if (v9_1.isEmpty()) {
+                                                    String v12 = 12;
+                                                } else {
+                                                    try {
+                                                        if (Integer.parseInt(v9_1) != v8_12) {
+                                                            throw new Exception();
+                                                        } else {
+                                                            v8_12++;
+                                                            Integer v0_76 = 1;
+                                                        }
+                                                        String v14_2;
+                                                        if (v0_76 == null) {
+                                                            v12 = 12;
+                                                            v14_2 = 0;
+                                                        } else {
+                                                            try {
+                                                                v9_1 = v1_8.readLine().trim();
+                                                            } catch (Exception) {
+                                                                v12 = 12;
+                                                            } catch (Exception) {
+                                                            }
+                                                            Integer v0_1 = v9_1.substring(0, 12);
+                                                            com.mycompany.app.subtitle.Time v13_2 = v9_1.substring((v9_1.length() - 12), v9_1.length());
+                                                            v14_2 = new com.mycompany.app.subtitle.Caption();
+                                                            v14_2.a = new com.mycompany.app.subtitle.Time(3, v0_1);
+                                                            v14_2.b = new com.mycompany.app.subtitle.Time(3, v13_2);
+                                                        }
+                                                        if (v14_2 != null) {
+                                                            v9_1 = v1_8.readLine().trim();
+                                                            Integer v0_6 = "";
+                                                            while (!v9_1.isEmpty()) {
+                                                                if (!android.text.TextUtils.isEmpty(v0_6)) {
+                                                                    com.mycompany.app.subtitle.Time v13_9 = new StringBuilder();
+                                                                    v13_9.append(v0_6);
+                                                                    v13_9.append("<br />");
+                                                                    v0_6 = v13_9.toString();
+                                                                }
+                                                                com.mycompany.app.subtitle.Time v13_11 = new StringBuilder();
+                                                                v13_11.append(v0_6);
+                                                                v13_11.append(v9_1);
+                                                                v0_6 = v13_11.toString();
+                                                                v9_1 = v1_8.readLine().trim();
+                                                            }
+                                                            v14_2.c = v0_6;
+                                                            Integer v0_8 = v14_2.a.a;
+                                                            while (v6_11.contains(Integer.valueOf(v0_8))) {
+                                                                v0_8++;
+                                                            }
+                                                            v14_2.a.a = v0_8;
+                                                            v6_11.add(Integer.valueOf(v0_8));
+                                                            com.mycompany.app.subtitle.FormatSRT.a(v14_2, v2_15);
+                                                        }
+                                                        while (!v9_1.isEmpty()) {
+                                                            v9_1 = v1_8.readLine().trim();
+                                                        }
+                                                    } catch (Integer v0_77) {
+                                                        v0_77.printStackTrace();
+                                                        v0_76 = 0;
+                                                    }
+                                                }
+                                                v0_11 = v1_8.readLine();
+                                            } else {
+                                                break;
+                                            }
+                                        }
+                                        if (v1_8 != null) {
+                                            try {
+                                                v1_8.close();
+                                            } catch (Integer v0_14) {
+                                                v0_14.printStackTrace();
+                                            }
+                                        }
+                                        v4_1 = v2_15;
+                                    } else {
+                                        if (v1_8 != null) {
+                                            try {
+                                                v1_8.close();
+                                            } catch (Integer v0_15) {
+                                                v0_15.printStackTrace();
+                                            }
+                                        }
+                                        v4_1 = 0;
+                                    }
+                                    return v4_1;
+                                }
+                            } else {
+                                try {
+                                    Exception v1_3 = new java.io.BufferedReader(new java.io.InputStreamReader(p25, p26));
+                                    Integer v0_18 = 0;
+                                } catch (Integer v0_19) {
+                                    v0_19.printStackTrace();
+                                    v0_18 = 1;
+                                    v1_3 = 0;
+                                }
+                                com.mycompany.app.subtitle.Caption v4_6;
+                                if (v0_18 == null) {
+                                    v4_6 = new java.util.ArrayList();
+                                    v4_6.add(new java.util.ArrayList());
+                                    Integer v0_23 = new java.util.ArrayList();
+                                    com.mycompany.app.subtitle.SubtitleItem v2_2 = new StringBuilder();
+                                    String v7_1 = -1;
+                                    String v9_3 = -1;
+                                    String v5_0 = 0;
+                                    while(true) {
+                                        com.mycompany.app.subtitle.SubtitleItem v2_3;
+                                        int v17_1;
+                                        com.mycompany.app.subtitle.Caption v8_1;
+                                        String v11_1 = v1_3.readLine();
+                                        if (v11_1 == null) {
+                                            break;
+                                        }
+                                        if (!p27.a()) {
+                                            com.mycompany.app.subtitle.Caption v8_2;
+                                            int v17_2;
+                                            com.mycompany.app.subtitle.Time v13_14 = v11_1.toLowerCase(java.util.Locale.US);
+                                            if (!v13_14.contains("<sync")) {
+                                                v17_2 = v6_5;
+                                                v8_2 = v5_0;
+                                                if (v9_3 != v7_1) {
+                                                    v2_2.append(v11_1);
+                                                }
+                                            } else {
+                                                if (v9_3 == v7_1) {
+                                                    v8_2 = v5_0;
+                                                    v17_2 = v6_5;
+                                                } else {
+                                                    String v12_3;
+                                                    if (!"&nbsp;".equals(v2_2.toString())) {
+                                                        v12_3 = v2_2.toString();
+                                                    } else {
+                                                        v12_3 = v6_5;
+                                                    }
+                                                    while (v4_6.size() <= v5_0) {
+                                                        v4_6.add(new java.util.ArrayList());
+                                                    }
+                                                    String v14_9 = ((java.util.List) v4_6.get(v5_0));
+                                                    if (v14_9 != null) {
+                                                        StringBuilder v15_4 = (v14_9.size() - 1);
+                                                        if (v15_4 < null) {
+                                                            v8_2 = v5_0;
+                                                            v17_2 = v6_5;
+                                                            v14_9.add(new com.mycompany.app.subtitle.SubtitleItem(v9_3, com.mycompany.app.subtitle.FormatSMI.c(v12_3)));
+                                                        } else {
+                                                            String v7_4 = ((com.mycompany.app.subtitle.SubtitleItem) v14_9.get(v15_4));
+                                                            if (v7_4 != null) {
+                                                                v8_2 = v5_0;
+                                                                v17_2 = v6_5;
+                                                                if (v9_3 >= v7_4.a) {
+                                                                    v14_9.add(new com.mycompany.app.subtitle.SubtitleItem(v9_3, com.mycompany.app.subtitle.FormatSMI.c(v12_3)));
+                                                                } else {
+                                                                    v14_9.set(v15_4, new com.mycompany.app.subtitle.SubtitleItem(v9_3, com.mycompany.app.subtitle.FormatSMI.c(v12_3)));
+                                                                    v14_9.add(v7_4);
+                                                                }
+                                                            } else {
+                                                                v14_9.set(v15_4, new com.mycompany.app.subtitle.SubtitleItem(v9_3, com.mycompany.app.subtitle.FormatSMI.c(v12_3)));
+                                                            }
+                                                        }
+                                                    } else {
+                                                        try {
+                                                            v1_3.close();
+                                                        } catch (Integer v0_24) {
+                                                            v0_24.printStackTrace();
+                                                        }
+                                                        return v4_6;
+                                                    }
+                                                }
+                                                String v5_9 = com.mycompany.app.subtitle.FormatSMI.b(v11_1, v13_14);
+                                                if (v5_9 != null) {
+                                                    String v6_4 = v5_9.a;
+                                                    String v5_11 = com.mycompany.app.subtitle.FormatSMI.a(v5_9.b, v5_9.c, v0_23);
+                                                    v8_2 = v5_11.a;
+                                                    String v5_12 = v5_11.b;
+                                                    v2_2.setLength(0);
+                                                    v2_2.append(v5_12);
+                                                    v9_3 = v6_4;
+                                                }
+                                            }
+                                            v5_0 = v8_2;
+                                            v6_5 = v17_2;
+                                            v7_1 = -1;
+                                        } else {
+                                            v17_1 = v6_5;
+                                            v2_3 = v7_1;
+                                            v8_1 = v5_0;
+                                        }
+                                        if (v9_3 == v2_3) {
+                                            if (v1_3 != null) {
+                                                try {
+                                                    v1_3.close();
+                                                } catch (Integer v0_35) {
+                                                    v0_35.printStackTrace();
+                                                }
+                                            }
+                                        } else {
+                                            String v6_6;
+                                            if (!"&nbsp;".equals(v11_1)) {
+                                                v6_6 = v11_1;
+                                            } else {
+                                                v6_6 = v17_1;
+                                            }
+                                            while (v4_6.size() <= v8_1) {
+                                                v4_6.add(new java.util.ArrayList());
+                                            }
+                                            Integer v0_29 = ((java.util.List) v4_6.get(v8_1));
+                                            if (v0_29 != null) {
+                                                com.mycompany.app.subtitle.SubtitleItem v2_6 = (v0_29.size() - 1);
+                                                if (v2_6 < null) {
+                                                    v0_29.add(new com.mycompany.app.subtitle.SubtitleItem(v9_3, com.mycompany.app.subtitle.FormatSMI.c(v6_6)));
+                                                } else {
+                                                    String v3_3 = ((com.mycompany.app.subtitle.SubtitleItem) v0_29.get(v2_6));
+                                                    if (v3_3 != null) {
+                                                        if (v9_3 >= v3_3.a) {
+                                                            v0_29.add(new com.mycompany.app.subtitle.SubtitleItem(v9_3, com.mycompany.app.subtitle.FormatSMI.c(v6_6)));
+                                                        } else {
+                                                            v0_29.set(v2_6, new com.mycompany.app.subtitle.SubtitleItem(v9_3, com.mycompany.app.subtitle.FormatSMI.c(v6_6)));
+                                                            v0_29.add(v3_3);
+                                                        }
+                                                    } else {
+                                                        v0_29.set(v2_6, new com.mycompany.app.subtitle.SubtitleItem(v9_3, com.mycompany.app.subtitle.FormatSMI.c(v6_6)));
+                                                    }
+                                                }
+                                            } else {
+                                                try {
+                                                    v1_3.close();
+                                                } catch (Integer v0_31) {
+                                                    v0_31.printStackTrace();
+                                                }
+                                            }
+                                        }
+                                    }
+                                    v8_1 = v5_0;
+                                    v17_1 = v6_5;
+                                    v2_3 = -1;
+                                } else {
+                                    if (v1_3 != null) {
+                                        try {
+                                            v1_3.close();
+                                        } catch (Integer v0_36) {
+                                            v0_36.printStackTrace();
+                                        }
+                                    }
+                                    v4_6 = 0;
+                                }
+                                return v4_6;
+                            }
+                        } else {
+                            try {
+                                Exception v1_7 = new java.io.BufferedReader(new java.io.InputStreamReader(p25, p26));
+                                Integer v0_40 = 0;
+                            } catch (Integer v0_41) {
+                                v0_41.printStackTrace();
+                                v0_40 = 1;
+                                v1_7 = 0;
+                            }
+                            com.mycompany.app.subtitle.Caption v4_58;
+                            if (v0_40 == null) {
+                                com.mycompany.app.subtitle.SubtitleItem v2_13 = new java.util.ArrayList();
+                                v2_13.add(new java.util.ArrayList());
+                                Integer v0_45 = new java.util.ArrayList();
+                                if (v1_7.readLine().trim().equalsIgnoreCase("Scenarist_SCC V1.0")) {
+                                    int v18 = "";
+                                    int v10_3 = v1_7.readLine();
+                                    com.mycompany.app.subtitle.Caption v8_11 = 0;
+                                    int v16_2 = 0;
+                                    int v17_3 = 1;
+                                    while (v10_3 != 0) {
+                                        if (!p27.a()) {
+                                            int v10_4 = v10_3.trim();
+                                            if (!v10_4.isEmpty()) {
+                                                int v10_5 = v10_4.split("\t");
+                                                String v12_6 = new StringBuilder();
+                                                v12_6.append(v10_5[v9_0]);
+                                                v12_6.append("/29.97");
+                                                com.mycompany.app.subtitle.Time v13_18 = new com.mycompany.app.subtitle.Time(v5_18, v12_6.toString());
+                                                int v10_7 = v10_5[v7_0].split(" ");
+                                                String v12_9 = v18;
+                                                while (v9_0 < v10_7.length) {
+                                                    com.mycompany.app.subtitle.Caption v4_29;
+                                                    String v5_20 = Integer.parseInt(v10_7[v9_0], 16);
+                                                    if ((v5_20 & 24576) == 0) {
+                                                        if ((v5_20 & 32639) != 0) {
+                                                            com.mycompany.app.subtitle.Caption v4_12 = (v9_0 + 1);
+                                                            if ((v4_12 < v10_7.length) && (v10_7[v9_0].equals(v10_7[v4_12]))) {
+                                                                v9_0 = v4_12;
+                                                            }
+                                                            if ((v5_20 & 2048) == 0) {
+                                                                if ((v5_20 & 5744) != 5152) {
+                                                                    if (v16_2 == 0) {
+                                                                        v4_29 = 1;
+                                                                        v9_0 += v4_29;
+                                                                        v4_0 = 8;
+                                                                        v15_2 = 9;
+                                                                    } else {
+                                                                        if ((v5_20 & 4160) != 4160) {
+                                                                            if ((v5_20 & 6000) != 4400) {
+                                                                            } else {
+                                                                                com.mycompany.app.subtitle.Caption v4_17 = (v5_20 & 15);
+                                                                                String v5_21 = "\u266a";
+                                                                                if (v17_3 == 0) {
+                                                                                    if (v8_11 == null) {
+                                                                                    } else {
+                                                                                        String v5_23;
+                                                                                        StringBuilder v15_6 = new StringBuilder();
+                                                                                        v15_6.append(v8_11.c);
+                                                                                        switch (v4_17) {
+                                                                                            case 0:
+                                                                                            case 1:
+                                                                                            case 2:
+                                                                                            case 3:
+                                                                                            case 4:
+                                                                                            case 5:
+                                                                                            case 6:
+                                                                                            case 8:
+                                                                                            case 10:
+                                                                                            case 11:
+                                                                                            case 12:
+                                                                                            case 13:
+                                                                                            case 14:
+                                                                                            case 15:
+                                                                                                v5_23 = "\ufffd";
+                                                                                            case 7:
+                                                                                                v5_23 = "\u266a";
+                                                                                                break;
+                                                                                            case 9:
+                                                                                                v5_23 = "\u00a0";
+                                                                                                break;
+                                                                                            default:
+                                                                                                v5_23 = "";
+                                                                                        }
+                                                                                        v15_6.append(v5_23);
+                                                                                        v8_11.c = v15_6.toString();
+                                                                                    }
+                                                                                } else {
+                                                                                    StringBuilder v15_8 = new StringBuilder();
+                                                                                    v15_8.append(v12_9);
+                                                                                    switch (v4_17) {
+                                                                                        case 0:
+                                                                                        case 1:
+                                                                                        case 2:
+                                                                                        case 3:
+                                                                                        case 4:
+                                                                                        case 5:
+                                                                                        case 6:
+                                                                                        case 8:
+                                                                                        case 10:
+                                                                                        case 11:
+                                                                                        case 12:
+                                                                                        case 13:
+                                                                                        case 14:
+                                                                                        case 15:
+                                                                                            v5_21 = "\ufffd";
+                                                                                            break;
+                                                                                        case 7:
+                                                                                            break;
+                                                                                        case 9:
+                                                                                            v5_21 = "\u00a0";
+                                                                                            break;
+                                                                                        default:
+                                                                                            v5_21 = "";
+                                                                                    }
+                                                                                    v15_8.append(v5_21);
+                                                                                    v12_9 = v15_8.toString();
+                                                                                }
+                                                                            }
+                                                                        } else {
+                                                                            if ((v17_3 != 0) && (!v12_9.isEmpty())) {
+                                                                                com.mycompany.app.subtitle.Caption v4_22 = new StringBuilder();
+                                                                                v4_22.append(v12_9);
+                                                                                v4_22.append("<br />");
+                                                                                v12_9 = v4_22.toString();
+                                                                            }
+                                                                            if ((v17_3 != 0) || ((v8_11 == null) || (v8_11.c.isEmpty()))) {
+                                                                            } else {
+                                                                                com.mycompany.app.subtitle.Caption v4_26 = new StringBuilder();
+                                                                                v4_26.append(v8_11.c);
+                                                                                v4_26.append("<br />");
+                                                                                v8_11.c = v4_26.toString();
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                } else {
+                                                                    if ((v5_20 & 256) == 0) {
+                                                                        com.mycompany.app.subtitle.Caption v4_30 = (v5_20 & 15);
+                                                                        if (v4_30 == null) {
+                                                                            v12_9 = "";
+                                                                            v4_29 = 1;
+                                                                            v16_2 = 1;
+                                                                            v17_3 = 1;
+                                                                        } else {
+                                                                            if (v4_30 == v15_2) {
+                                                                                com.mycompany.app.subtitle.Caption v4_32 = new com.mycompany.app.subtitle.Caption();
+                                                                                v4_32.a = v13_18;
+                                                                                v8_11 = v4_32;
+                                                                            } else {
+                                                                                com.mycompany.app.subtitle.Caption v4_37;
+                                                                                if (v4_30 == 12) {
+                                                                                    if (v8_11 != null) {
+                                                                                        v8_11.b = v13_18;
+                                                                                        com.mycompany.app.subtitle.Caption v4_33 = v8_11.a;
+                                                                                        if (v4_33 != null) {
+                                                                                            com.mycompany.app.subtitle.Caption v4_34 = v4_33.a;
+                                                                                            while (v0_45.contains(Integer.valueOf(v4_34))) {
+                                                                                                v4_34++;
+                                                                                            }
+                                                                                            v8_11.a.a = v4_34;
+                                                                                            v0_45.add(Integer.valueOf(v4_34));
+                                                                                            com.mycompany.app.subtitle.FormatSCC.a(v8_11, v2_13);
+                                                                                            v4_37 = new com.mycompany.app.subtitle.Caption();
+                                                                                            v8_11 = v4_37;
+                                                                                        }
+                                                                                    }
+                                                                                } else {
+                                                                                    if ((v4_30 == 5) || ((v4_30 == 6) || (v4_30 == 7))) {
+                                                                                        if (v8_11 != null) {
+                                                                                            v8_11.b = v13_18;
+                                                                                            v0_45.add(Integer.valueOf(v8_11.a.a));
+                                                                                            com.mycompany.app.subtitle.FormatSCC.a(v8_11, v2_13);
+                                                                                        }
+                                                                                        com.mycompany.app.subtitle.Caption v4_42 = new com.mycompany.app.subtitle.Caption();
+                                                                                        v4_42.a = v13_18;
+                                                                                        v8_11 = v4_42;
+                                                                                        v12_9 = "";
+                                                                                        v4_29 = 1;
+                                                                                        v16_2 = 1;
+                                                                                        v17_3 = 0;
+                                                                                    } else {
+                                                                                        if (v4_30 == 14) {
+                                                                                            v12_9 = "";
+                                                                                        } else {
+                                                                                            if (v4_30 == 15) {
+                                                                                                v4_37 = new com.mycompany.app.subtitle.Caption();
+                                                                                                v4_37.a = v13_18;
+                                                                                                String v5_35 = new StringBuilder();
+                                                                                                v5_35.append(v4_37.c);
+                                                                                                v5_35.append(v12_9);
+                                                                                                v4_37.c = v5_35.toString();
+                                                                                            } else {
+                                                                                            }
+                                                                                        }
+                                                                                    }
+                                                                                }
+                                                                                v4_29 = 1;
+                                                                                v16_2 = 1;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+                                                            v4_29 = 1;
+                                                            v16_2 = 0;
+                                                        } else {
+                                                            v13_18.a = ((int) (((double) v13_18.a) + 4629892762866901061));
+                                                        }
+                                                    } else {
+                                                        if (v16_2 == 0) {
+                                                        } else {
+                                                            String v7_21 = ((byte) ((v5_20 & 32512) >> v4_0));
+                                                            String v5_38 = ((byte) (v5_20 & 127));
+                                                            if (v17_3 == 0) {
+                                                                if (v8_11 == null) {
+                                                                } else {
+                                                                    String v14_16 = new StringBuilder();
+                                                                    v14_16.append(v8_11.c);
+                                                                    v14_16.append(com.mycompany.app.subtitle.FormatSCC.b(v7_21));
+                                                                    v8_11.c = v14_16.toString();
+                                                                    com.mycompany.app.subtitle.Caption v4_52 = new StringBuilder();
+                                                                    v4_52.append(v8_11.c);
+                                                                    v4_52.append(com.mycompany.app.subtitle.FormatSCC.b(v5_38));
+                                                                    v8_11.c = v4_52.toString();
+                                                                }
+                                                            } else {
+                                                                String v14_18 = new StringBuilder();
+                                                                v14_18.append(v12_9);
+                                                                v14_18.append(com.mycompany.app.subtitle.FormatSCC.b(v7_21));
+                                                                String v7_24 = v14_18.toString();
+                                                                String v12_11 = new StringBuilder();
+                                                                v12_11.append(v7_24);
+                                                                v12_11.append(com.mycompany.app.subtitle.FormatSCC.b(v5_38));
+                                                                v12_9 = v12_11.toString();
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                                v18 = v12_9;
+                                            }
+                                            v10_3 = v1_7.readLine();
+                                            v4_0 = 8;
+                                            v5_18 = 5;
+                                            v7_0 = 1;
+                                            v9_0 = 0;
+                                            v15_2 = 9;
+                                        } else {
+                                            break;
+                                        }
+                                    }
+                                    if (v8_11 != null) {
+                                        v8_11.b = new com.mycompany.app.subtitle.Time(5, "99:59:59:29/29.97");
+                                    }
+                                    String v3_9 = v8_11.a;
+                                    if (v3_9 != null) {
+                                        String v3_10 = v3_9.a;
+                                        while (v0_45.contains(Integer.valueOf(v3_10))) {
+                                            v3_10++;
+                                        }
+                                        v8_11.a.a = v3_10;
+                                        v0_45.add(Integer.valueOf(v3_10));
+                                        com.mycompany.app.subtitle.FormatSCC.a(v8_11, v2_13);
+                                    }
+                                } else {
+                                    v1_7.close();
+                                    v4_58 = 0;
+                                    return v4_58;
+                                }
+                                if (v1_7 != null) {
+                                    try {
+                                        v1_7.close();
+                                    } catch (Integer v0_56) {
+                                        v0_56.printStackTrace();
+                                    }
+                                }
+                                v4_58 = v2_13;
+                            } else {
+                                if (v1_7 == null) {
+                                } else {
+                                    try {
+                                        v1_7.close();
+                                    } catch (Integer v0_57) {
+                                        v0_57.printStackTrace();
+                                    }
+                                }
+                            }
+                            return v4_58;
+                        }
+                    } else {
+                        try {
+                            Exception v1_11 = new java.io.BufferedReader(new java.io.InputStreamReader(p25, p26));
+                        } catch (Integer v0_60) {
+                            v0_60.printStackTrace();
+                            v1_11 = 0;
+                        }
+                        if (0 == 0) {
+                            v4_11 = new java.util.ArrayList();
+                            v4_11.add(new java.util.ArrayList());
+                            com.mycompany.app.subtitle.SubtitleItem v2_17 = new java.util.ArrayList();
+                            Integer v0_64 = v1_11.readLine().replace("\ufeff", "");
+                            while (v0_64 != null) {
+                                if (!p27.a()) {
+                                    Integer v0_65 = v0_64.trim();
+                                    if (!v0_65.isEmpty()) {
+                                        try {
+                                            Integer v0_66 = com.mycompany.app.subtitle.FormatPSB.b(v0_65);
+                                        } catch (Integer v0_67) {
+                                            v0_67.printStackTrace();
+                                        }
+                                        if (v0_66 != null) {
+                                            String v5_47 = v0_66.a.a;
+                                            while (v2_17.contains(Integer.valueOf(v5_47))) {
+                                                v5_47++;
+                                            }
+                                            v0_66.a.a = v5_47;
+                                            v2_17.add(Integer.valueOf(v5_47));
+                                            com.mycompany.app.subtitle.FormatPSB.a(v0_66, v4_11);
+                                        }
+                                    }
+                                    v0_64 = v1_11.readLine();
+                                } else {
+                                    break;
+                                }
+                            }
+                            if (v1_11 != null) {
+                                try {
+                                    v1_11.close();
+                                } catch (Integer v0_69) {
+                                    v0_69.printStackTrace();
+                                }
+                            }
+                        } else {
+                            if (v1_11 != null) {
+                                try {
+                                    v1_11.close();
+                                } catch (Integer v0_70) {
+                                    v0_70.printStackTrace();
+                                }
+                            }
+                        }
+                        return v4_11;
+                    }
+                }
+            }
+            return com.mycompany.app.subtitle.FormatASS.c(p25, p26, p27);
+        } else {
+            return 0;
+        }
+    }
+}

@@ -1,0 +1,619 @@
+package com.mycompany.app.db.book;
+public class DbBookQuick extends android.database.sqlite.SQLiteOpenHelper {
+    public static com.mycompany.app.db.book.DbBookQuick c;
+    public static int j;
+
+    public static void A(android.content.Context p2, int p3, String p4, String p5, String p6, android.graphics.Bitmap p7, int p8, int p9)
+    {
+        if (!android.text.TextUtils.isEmpty(p5)) {
+            android.content.ContentValues v0_2 = new android.content.ContentValues();
+            v0_2.put("_rsv5", Integer.valueOf(p3));
+            v0_2.put("_rsv1", p4);
+            v0_2.put("_path", p5);
+            v0_2.put("_title", p6);
+            v0_2.put("_order", Integer.valueOf(p9));
+            v0_2.put("_secret", Integer.valueOf(com.mycompany.app.pref.PrefSync.h));
+            if (!com.mycompany.app.main.MainUtil.I5(p7)) {
+                if (p8 == 0) {
+                    p8 = com.mycompany.app.db.book.DbBookQuick.k();
+                }
+                v0_2.put("_rsv4", Integer.valueOf(p8));
+            } else {
+                try {
+                    Integer v3_9 = new java.io.ByteArrayOutputStream();
+                    p7.compress(android.graphics.Bitmap$CompressFormat.PNG, 100, v3_9);
+                    v0_2.put("_icon", v3_9.toByteArray());
+                    v3_9.close();
+                } catch (Integer v3_10) {
+                    v3_10.printStackTrace();
+                }
+            }
+            com.mycompany.app.db.DbUtil.e(com.mycompany.app.db.book.DbBookQuick.g(p2).getWritableDatabase(), "DbBookQuick_table", v0_2);
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public static void B(int p3, android.content.Context p4, String p5, String p6)
+    {
+        if ((p4 != null) && ((!android.text.TextUtils.isEmpty(p5)) && (!android.text.TextUtils.isEmpty(p6)))) {
+            int v1_0;
+            String[] v0_3 = new String[2];
+            if (!com.mycompany.app.pref.PrefSync.h) {
+                v1_0 = "0";
+            } else {
+                v1_0 = "1";
+            }
+            v0_3[0] = v1_0;
+            v0_3[1] = p6;
+            android.content.ContentValues v5_1 = android.support.v4.media.a.c("_rsv1", p5);
+            v5_1.put("_order", Integer.valueOf(p3));
+            com.mycompany.app.db.DbUtil.h(com.mycompany.app.db.book.DbBookQuick.g(p4).getWritableDatabase(), "DbBookQuick_table", v5_1, "_secret=? AND _path=?", v0_3);
+        }
+        return;
+    }
+
+    public static java.io.File a(android.content.Context p24, String p25)
+    {
+        String v1_0 = p25;
+        int v2_0 = "_order";
+        if ((p24 != 0) && (!android.text.TextUtils.isEmpty(p25))) {
+            try {
+                java.io.OutputStream v22;
+                int v11_0;
+                int v21;
+                int v12_1 = com.mycompany.app.db.DbUtil.g(com.mycompany.app.db.book.DbBookQuick.g(p24).getWritableDatabase(), "DbBookQuick_table", 0, 0, 0, 0);
+                try {
+                    if ((v12_1 == 0) || (!v12_1.moveToFirst())) {
+                        v11_0 = 0;
+                        v21 = 0;
+                        v22 = 0;
+                        if (v12_1 != 0) {
+                            v12_1.close();
+                        }
+                        if (v21 != 0) {
+                            try {
+                                v21.close();
+                            } catch (Exception v0_14) {
+                                v0_14.printStackTrace();
+                            }
+                        }
+                        if (v22 != null) {
+                            try {
+                                v22.close();
+                            } catch (Exception v0_15) {
+                                v0_15.printStackTrace();
+                            }
+                        }
+                        if (v11_0 != 0) {
+                            return new java.io.File(p25);
+                        } else {
+                            Exception v0_19 = new java.io.File(p25);
+                            if (v0_19.exists()) {
+                                v0_19.delete();
+                            }
+                            return 0;
+                        }
+                    } else {
+                        int v13_1 = v12_1.getColumnIndex("_secret");
+                        int v14_1 = v12_1.getColumnIndex("_rsv5");
+                        int v15_1 = v12_1.getColumnIndex("_rsv1");
+                        int v10 = v12_1.getColumnIndex("_path");
+                        int v11_1 = v12_1.getColumnIndex("_title");
+                        String v18 = "_title";
+                        int v5_1 = v12_1.getColumnIndex("_icon");
+                        String v19 = "_icon";
+                        int v4_1 = v12_1.getColumnIndex("_rsv4");
+                        String v20 = "_rsv4";
+                        int v3_1 = v12_1.getColumnIndex("_order");
+                        v21 = 0;
+                        v22 = 0;
+                        while(true) {
+                            int v24_1;
+                            int v23;
+                            if (v21 != 0) {
+                                v23 = v2_0;
+                                v24_1 = v3_1;
+                                String v1_9 = v21;
+                                try {
+                                    if (com.mycompany.app.main.MainUtil.Z(v1_9)) {
+                                        if (com.mycompany.app.main.MainUtil.Y(v1_9, "_secret", v12_1.getInt(v13_1))) {
+                                            if (com.mycompany.app.main.MainUtil.Y(v1_9, "_rsv5", v12_1.getInt(v14_1))) {
+                                                if (com.mycompany.app.main.MainUtil.b0(v1_9, "_rsv1", v12_1.getString(v15_1))) {
+                                                    if (com.mycompany.app.main.MainUtil.b0(v1_9, "_path", v12_1.getString(v10))) {
+                                                        int v2_1 = v18;
+                                                        if (com.mycompany.app.main.MainUtil.b0(v1_9, v2_1, v12_1.getString(v11_1))) {
+                                                            int v3_0 = v19;
+                                                            if (com.mycompany.app.main.MainUtil.X(v1_9, v3_0, v12_1.getBlob(v5_1))) {
+                                                                v18 = v2_1;
+                                                                int v2_2 = v20;
+                                                                if (com.mycompany.app.main.MainUtil.Y(v1_9, v2_2, v12_1.getInt(v4_1))) {
+                                                                    v20 = v2_2;
+                                                                    v2_0 = v23;
+                                                                    if (com.mycompany.app.main.MainUtil.Y(v1_9, v2_0, v12_1.getInt(v24_1))) {
+                                                                        try {
+                                                                            v21 = v1_9;
+                                                                        } catch (Exception v0_12) {
+                                                                            v21 = v1_9;
+                                                                            v11_0 = 1;
+                                                                            v0_12.printStackTrace();
+                                                                        }
+                                                                        if (!v12_1.moveToNext()) {
+                                                                            break;
+                                                                        }
+                                                                        v19 = v3_0;
+                                                                        v3_1 = v24_1;
+                                                                        v1_0 = p25;
+                                                                    }
+                                                                } else {
+                                                                }
+                                                            } else {
+                                                            }
+                                                        } else {
+                                                        }
+                                                    } else {
+                                                    }
+                                                } else {
+                                                }
+                                            } else {
+                                            }
+                                        } else {
+                                        }
+                                    } else {
+                                    }
+                                    v21 = v1_9;
+                                } catch (Exception v0_12) {
+                                    v21 = v1_9;
+                                    v11_0 = 0;
+                                }
+                            } else {
+                                v23 = v2_0;
+                                v24_1 = v3_1;
+                                try {
+                                    int v3_3 = com.mycompany.app.main.MainUtil.a1(v1_0, 0);
+                                    try {
+                                        v21 = new java.io.BufferedWriter(new java.io.OutputStreamWriter(v3_3, java.nio.charset.StandardCharsets.UTF_8));
+                                        v22 = v3_3;
+                                    } catch (Exception v0_21) {
+                                        v22 = v3_3;
+                                        try {
+                                            v0_21.printStackTrace();
+                                        } catch (Exception v0_12) {
+                                        }
+                                    }
+                                    if (v21 != 0) {
+                                    }
+                                } catch (Exception v0_21) {
+                                }
+                            }
+                            v11_0 = 0;
+                        }
+                        v11_0 = 1;
+                    }
+                } catch (Exception v0_12) {
+                    v11_0 = 0;
+                    v21 = 0;
+                    v22 = 0;
+                }
+            } catch (Exception v0_12) {
+                v11_0 = 0;
+                v12_1 = 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public static int b(android.content.Context p8, String p9)
+    {
+        int v0 = 0;
+        if ((p8 != null) && (!android.text.TextUtils.isEmpty(p9))) {
+            int v1_0;
+            String[] v6 = new String[2];
+            if (!com.mycompany.app.pref.PrefSync.h) {
+                v1_0 = "0";
+            } else {
+                v1_0 = "1";
+            }
+            v6[0] = v1_0;
+            v6[1] = p9;
+            try {
+                android.database.Cursor v9_1 = com.mycompany.app.db.DbUtil.g(com.mycompany.app.db.book.DbBookQuick.g(p8).getWritableDatabase(), "DbBookQuick_table", 0, "_secret=? AND _rsv1=?", v6, 0);
+            } catch (Exception v8_2) {
+                v8_2.printStackTrace();
+                if (v9_1 != null) {
+                    v9_1.close();
+                }
+            }
+            if (v9_1 == null) {
+            } else {
+                v0 = v9_1.getCount();
+            }
+        }
+        return v0;
+    }
+
+    public static java.util.ArrayList d(android.content.Context p9, String p10)
+    {
+        if ((p9 != 0) && (!android.text.TextUtils.isEmpty(p10))) {
+            int v2_0;
+            java.util.ArrayList v1_2 = new java.util.ArrayList();
+            String[] v7 = new String[2];
+            if (!com.mycompany.app.pref.PrefSync.h) {
+                v2_0 = "0";
+            } else {
+                v2_0 = "1";
+            }
+            v7[0] = v2_0;
+            v7[1] = p10;
+            try {
+                android.database.Cursor v0_1 = com.mycompany.app.db.DbUtil.g(com.mycompany.app.db.book.DbBookQuick.g(p9).getWritableDatabase(), "DbBookQuick_table", 0, "_secret=? AND _rsv1=?", v7, "_order ASC");
+            } catch (int v9_5) {
+                v9_5.printStackTrace();
+                if (v0_1 != null) {
+                    v0_1.close();
+                }
+                return v1_2;
+            }
+            if ((v0_1 == null) || (!v0_1.moveToFirst())) {
+            } else {
+                int v9_4 = v0_1.getColumnIndex("_id");
+                int v10_2 = v0_1.getColumnIndex("_path");
+                int v2_3 = v0_1.getColumnIndex("_title");
+                int v3_3 = v0_1.getColumnIndex("_rsv4");
+                int v4_2 = v0_1.getColumnIndex("_order");
+                do {
+                    boolean v5_2 = new com.mycompany.app.quick.QuickAdapter$QuickItem();
+                    v5_2.b = v0_1.getLong(v9_4);
+                    v5_2.e = v0_1.getString(v10_2);
+                    v5_2.f = v0_1.getString(v2_3);
+                    v5_2.g = v0_1.getInt(v3_3);
+                    v5_2.h = v0_1.getInt(v4_2);
+                    v1_2.add(v5_2);
+                } while(v0_1.moveToNext());
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public static int e(int p4)
+    {
+        int v2 = 0;
+        while (v2 < com.mycompany.app.main.MainConst.W.length) {
+            if (p4 != com.mycompany.app.main.MainConst.W[v2]) {
+                v2++;
+            } else {
+                if ((p4 != -16777216) || (!com.mycompany.app.main.MainApp.B1)) {
+                    return com.mycompany.app.main.MainConst.X[v2];
+                } else {
+                    return com.mycompany.app.soulbrowser.R$drawable.baseline_folder_2_black_24;
+                }
+            }
+        }
+        return com.mycompany.app.main.MainConst.X[0];
+    }
+
+    public static com.mycompany.app.db.book.DbBookQuick g(android.content.Context p5)
+    {
+        if (com.mycompany.app.db.book.DbBookQuick.c == null) {
+            if (com.mycompany.app.db.book.DbBookQuick.c == null) {
+                com.mycompany.app.db.book.DbBookQuick v1_0 = new com.mycompany.app.db.book.DbBookQuick(com.mycompany.app.main.MainUtil.Q(p5), "DbBookQuick.db", 0, 1);
+                if (com.mycompany.app.db.book.DbBookQuick.j == 0) {
+                    com.mycompany.app.db.book.DbBookQuick.j = com.mycompany.app.main.MainUtil.i6(0, com.mycompany.app.main.MainConst.W.length);
+                } else {
+                }
+                com.mycompany.app.db.book.DbBookQuick.c = v1_0;
+            }
+        }
+        return com.mycompany.app.db.book.DbBookQuick.c;
+    }
+
+    public static int h(android.content.Context p9)
+    {
+        int v0 = 0;
+        if (p9 != 0) {
+            android.database.sqlite.SQLiteDatabase v2_0;
+            String[] v6 = new String[1];
+            if (!com.mycompany.app.pref.PrefSync.h) {
+                v2_0 = "0";
+            } else {
+                v2_0 = "1";
+            }
+            v6[0] = v2_0;
+            try {
+                android.database.Cursor v8 = com.mycompany.app.db.DbUtil.g(com.mycompany.app.db.book.DbBookQuick.g(p9).getWritableDatabase(), "DbBookQuick_table", new String[] {"_rsv1"}), "_secret=?", v6, 0);
+            } catch (int v9_4) {
+                v9_4.printStackTrace();
+                if (v8 != null) {
+                    v8.close();
+                }
+                return v0;
+            }
+            if ((v8 == null) || (!v8.moveToFirst())) {
+            } else {
+                int v9_3 = v8.getColumnIndex("_rsv1");
+                do {
+                    if (android.text.TextUtils.isEmpty(v8.getString(v9_3))) {
+                        v0++;
+                    }
+                } while(v8.moveToNext());
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public static java.util.ArrayList i(android.content.Context p16, boolean p17)
+    {
+        if (p16 != null) {
+            int v4_0;
+            java.util.ArrayList v2_1 = new java.util.ArrayList();
+            int v8_2 = new String[1];
+            if (!com.mycompany.app.pref.PrefSync.h) {
+                v4_0 = "0";
+            } else {
+                v4_0 = "1";
+            }
+            v8_2[0] = v4_0;
+            int v1_4 = com.mycompany.app.db.DbUtil.g(com.mycompany.app.db.book.DbBookQuick.g(p16).getWritableDatabase(), "DbBookQuick_table", 0, "_secret=?", v8_2, "_order ASC");
+            if ((v1_4 == 0) || (!v1_4.moveToFirst())) {
+                if (v1_4 != 0) {
+                    v1_4.close();
+                }
+                com.mycompany.app.quick.QuickAdapter$QuickItem v0_7 = new com.mycompany.app.quick.QuickAdapter$QuickItem();
+                v0_7.a = 8;
+                v2_1.add(0, v0_7);
+                com.mycompany.app.quick.QuickAdapter$QuickItem v0_2 = new com.mycompany.app.quick.QuickAdapter$QuickItem();
+                if (!com.mycompany.app.pref.PrefZtri.a0) {
+                    v0_2.a = 2;
+                } else {
+                    v0_2.a = 1;
+                }
+                v2_1.add(v0_2);
+                if (p17) {
+                    com.mycompany.app.quick.QuickAdapter$QuickItem v0_4 = new com.mycompany.app.quick.QuickAdapter$QuickItem();
+                    v0_4.a = 7;
+                    v2_1.add(v0_4);
+                }
+                return v2_1;
+            } else {
+                int v4_5 = v1_4.getColumnIndex("_id");
+                int v5_2 = v1_4.getColumnIndex("_rsv5");
+                int v6_2 = v1_4.getColumnIndex("_rsv1");
+                int v7_2 = v1_4.getColumnIndex("_path");
+                int v8_1 = v1_4.getColumnIndex("_title");
+                int v9_2 = v1_4.getColumnIndex("_rsv4");
+                int v11_1 = v1_4.getColumnIndex("_order");
+                int v12_1 = v1_4.getColumnIndex("_rsv6");
+                do {
+                    if (android.text.TextUtils.isEmpty(v1_4.getString(v6_2))) {
+                        java.util.ArrayList v14_2;
+                        boolean v13_3 = new com.mycompany.app.quick.QuickAdapter$QuickItem();
+                        v13_3.b = v1_4.getLong(v4_5);
+                        if (v1_4.getInt(v5_2) != 1) {
+                            v14_2 = 0;
+                        } else {
+                            v14_2 = 1;
+                        }
+                        v13_3.c = v14_2;
+                        v13_3.e = v1_4.getString(v7_2);
+                        v13_3.f = v1_4.getString(v8_1);
+                        v13_3.g = v1_4.getInt(v9_2);
+                        v13_3.h = v1_4.getInt(v11_1);
+                        if ((v13_3.c) && (v1_4.getInt(v12_1) != 1)) {
+                            v13_3.k = com.mycompany.app.db.book.DbBookQuick.n(p16, v13_3.e);
+                        }
+                        v2_1.add(v13_3);
+                    }
+                } while(v1_4.moveToNext());
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public static int j(android.content.Context p8, String p9)
+    {
+        int v0 = -1;
+        if ((p8 != 0) && (!android.text.TextUtils.isEmpty(p9))) {
+            android.database.sqlite.SQLiteDatabase v2_1;
+            String[] v6 = new String[2];
+            if (!com.mycompany.app.pref.PrefSync.h) {
+                v2_1 = "0";
+            } else {
+                v2_1 = "1";
+            }
+            v6[0] = v2_1;
+            v6[1] = p9;
+            try {
+                android.database.Cursor v9_1 = com.mycompany.app.db.DbUtil.g(com.mycompany.app.db.book.DbBookQuick.g(p8).getWritableDatabase(), "DbBookQuick_table", new String[] {"_order"}), "_secret=? AND _path=?", v6, 0);
+            } catch (int v8_3) {
+                v8_3.printStackTrace();
+                if (v9_1 != null) {
+                    v9_1.close();
+                }
+            }
+            if ((v9_1 == null) || (!v9_1.moveToFirst())) {
+            } else {
+                v0 = v9_1.getInt(v9_1.getColumnIndex("_order"));
+            }
+        }
+        return v0;
+    }
+
+    public static int k()
+    {
+        int v0_0 = com.mycompany.app.main.MainConst.W;
+        int v1 = v0_0.length;
+        int v2_1 = (com.mycompany.app.db.book.DbBookQuick.j % v1);
+        if (v2_1 < 0) {
+            v2_1 = 0;
+        }
+        int v0_1 = v0_0[v2_1];
+        com.mycompany.app.db.book.DbBookQuick.j = ((v2_1 + 3) % v1);
+        return v0_1;
+    }
+
+    public static java.util.ArrayList n(android.content.Context p10, String p11)
+    {
+        if ((p10 != 0) && (!android.text.TextUtils.isEmpty(p11))) {
+            int v2_0;
+            java.util.ArrayList v1_2 = new java.util.ArrayList();
+            String[] v7 = new String[2];
+            if (!com.mycompany.app.pref.PrefSync.h) {
+                v2_0 = "0";
+            } else {
+                v2_0 = "1";
+            }
+            int v9 = 0;
+            v7[0] = v2_0;
+            v7[1] = p11;
+            try {
+                android.database.Cursor v0_1 = com.mycompany.app.db.DbUtil.g(com.mycompany.app.db.book.DbBookQuick.g(p10).getWritableDatabase(), "DbBookQuick_table", 0, "_secret=? AND _rsv1=?", v7, "_order ASC");
+            } catch (int v10_5) {
+                v10_5.printStackTrace();
+                if (v0_1 != null) {
+                    v0_1.close();
+                }
+                return v1_2;
+            }
+            if ((v0_1 == null) || (!v0_1.moveToFirst())) {
+            } else {
+                int v10_4 = v0_1.getColumnIndex("_id");
+                int v11_2 = v0_1.getColumnIndex("_path");
+                int v3_2 = v0_1.getColumnIndex("_title");
+                int v4_2 = v0_1.getColumnIndex("_rsv4");
+                do {
+                    boolean v5_2 = new com.mycompany.app.quick.QuickAdapter$QuickSubItem();
+                    v5_2.a = v0_1.getLong(v10_4);
+                    v5_2.b = v0_1.getString(v11_2);
+                    v5_2.c = v0_1.getString(v3_2);
+                    v5_2.d = v0_1.getInt(v4_2);
+                    v1_2.add(v5_2);
+                    v9++;
+                } while((v9 < 4) && (v0_1.moveToNext()));
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public static boolean p(android.content.Context p8, String p9)
+    {
+        int v0 = 0;
+        if ((p8) && (!android.text.TextUtils.isEmpty(p9))) {
+            int v1_0;
+            String[] v6 = new String[2];
+            if (!com.mycompany.app.pref.PrefSync.h) {
+                v1_0 = "0";
+            } else {
+                v1_0 = "1";
+            }
+            v6[0] = v1_0;
+            v6[1] = p9;
+            try {
+                android.database.Cursor v9_1 = com.mycompany.app.db.DbUtil.g(com.mycompany.app.db.book.DbBookQuick.g(p8).getWritableDatabase(), "DbBookQuick_table", 0, "_secret=? AND _path=?", v6, 0);
+            } catch (boolean v8_2) {
+                v8_2.printStackTrace();
+                if (v9_1 != null) {
+                    v9_1.close();
+                }
+            }
+            if ((v9_1 == null) || (!v9_1.moveToFirst())) {
+            } else {
+                v0 = 1;
+            }
+        }
+        return v0;
+    }
+
+    public static void w(android.content.Context p7, String p8, com.mycompany.app.quick.QuickAdapter$QuickItem p9, String p10, int p11)
+    {
+        if ((p7 != null) && (!android.text.TextUtils.isEmpty(p8))) {
+            String v0_2 = Long.toString(System.currentTimeMillis());
+            if (p10 == null) {
+                p10 = "";
+            }
+            if (p11 == 0) {
+                p11 = com.mycompany.app.db.book.DbBookQuick.k();
+            }
+            String v1_1 = new android.content.ContentValues();
+            v1_1.put("_rsv5", Integer.valueOf(1));
+            v1_1.put("_path", v0_2);
+            v1_1.put("_title", p10);
+            v1_1.put("_order", Integer.valueOf(p9.h));
+            v1_1.put("_secret", Integer.valueOf(com.mycompany.app.pref.PrefSync.h));
+            v1_1.put("_rsv4", Integer.valueOf(p11));
+            long v3_10 = com.mycompany.app.db.DbUtil.e(com.mycompany.app.db.book.DbBookQuick.g(p7).getWritableDatabase(), "DbBookQuick_table", v1_1);
+            if (v3_10 != 0) {
+                com.mycompany.app.db.book.DbBookQuick.B(0, p7, v0_2, p9.e);
+                com.mycompany.app.db.book.DbBookQuick.B(1, p7, v0_2, p8);
+                p9.b = v3_10;
+                p9.c = 1;
+                p9.e = v0_2;
+                p9.f = p10;
+                p9.g = p11;
+            } else {
+                return;
+            }
+        }
+        return;
+    }
+
+    public static void x(android.content.Context p3)
+    {
+        String[] v0_1 = new String[1];
+        v0_1[0] = "1";
+        com.mycompany.app.db.DbUtil.a(com.mycompany.app.db.book.DbBookQuick.g(p3).getWritableDatabase(), "DbBookQuick_table", "_secret=?", v0_1);
+        return;
+    }
+
+    public static boolean y(android.content.Context p9, String p10, boolean p11)
+    {
+        if ((p9 != null) && (!android.text.TextUtils.isEmpty(p10))) {
+            int v3_0;
+            int v2_2 = new String[2];
+            String v4 = "0";
+            if (!com.mycompany.app.pref.PrefSync.h) {
+                v3_0 = "0";
+            } else {
+                v3_0 = "1";
+            }
+            int v2_1;
+            v2_2[0] = v3_0;
+            v2_2[1] = p10;
+            if (com.mycompany.app.db.DbUtil.a(com.mycompany.app.db.book.DbBookQuick.g(p9).getWritableDatabase(), "DbBookQuick_table", "_secret=? AND _path=?", v2_2) <= 0) {
+                v2_1 = 0;
+            } else {
+                v2_1 = 1;
+            }
+            if ((p11 != null) && (v2_1 != 0)) {
+                String[] v11_1 = new String[2];
+                if (com.mycompany.app.pref.PrefSync.h) {
+                    v4 = "1";
+                }
+                v11_1[0] = v4;
+                v11_1[1] = p10;
+                com.mycompany.app.db.DbUtil.a(com.mycompany.app.db.book.DbBookQuick.g(p9).getWritableDatabase(), "DbBookQuick_table", "_secret=? AND _rsv1=?", v11_1);
+            }
+            return v2_1;
+        } else {
+            return 0;
+        }
+    }
+
+    public final void onCreate(android.database.sqlite.SQLiteDatabase p2)
+    {
+        p2.execSQL("CREATE TABLE DbBookQuick_table (_id INTEGER PRIMARY KEY, _secret INTEGER, _path TEXT, _title TEXT, _icon BLOB, _order INTEGER, _rsv1 TEXT, _rsv2 TEXT, _rsv3 TEXT, _rsv4 INTEGER, _rsv5 INTEGER, _rsv6 INTEGER);");
+        return;
+    }
+
+    public final void onUpgrade(android.database.sqlite.SQLiteDatabase p1, int p2, int p3)
+    {
+        p1.execSQL("DROP TABLE IF EXISTS DbBookQuick_table");
+        p1.execSQL("CREATE TABLE DbBookQuick_table (_id INTEGER PRIMARY KEY, _secret INTEGER, _path TEXT, _title TEXT, _icon BLOB, _order INTEGER, _rsv1 TEXT, _rsv2 TEXT, _rsv3 TEXT, _rsv4 INTEGER, _rsv5 INTEGER, _rsv6 INTEGER);");
+        return;
+    }
+}

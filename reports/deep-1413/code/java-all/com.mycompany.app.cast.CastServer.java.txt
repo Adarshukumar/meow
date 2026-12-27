@@ -1,0 +1,360 @@
+package com.mycompany.app.cast;
+public class CastServer extends fi.iki.elonen.NanoHTTPD {
+    public static final int r;
+    public android.content.Context l;
+    public String m;
+    public java.util.HashMap n;
+    public java.util.HashMap o;
+    public java.util.HashMap p;
+    public long q;
+
+    static CastServer()
+    {
+        com.mycompany.app.cast.CastServer.r = com.mycompany.app.soulbrowser.R$raw.cast_icon;
+        return;
+    }
+
+    public static fi.iki.elonen.NanoHTTPD$Response h(fi.iki.elonen.NanoHTTPD$Response$Status p0, String p1, String p2)
+    {
+        fi.iki.elonen.NanoHTTPD$Response v0_1 = fi.iki.elonen.NanoHTTPD.c(p0, p1, p2);
+        v0_1.a("Accept-Ranges", "bytes");
+        v0_1.a("Access-Control-Allow-Origin", "*");
+        return v0_1;
+    }
+
+    public static fi.iki.elonen.NanoHTTPD$Response j(String p2)
+    {
+        return com.mycompany.app.cast.CastServer.h(fi.iki.elonen.NanoHTTPD$Response$Status.k, "text/plain", p2);
+    }
+
+    public static String m(java.io.InputStream p7)
+    {
+        if (p7 != null) {
+            try {
+                int v2_0 = new java.io.BufferedReader(new java.io.InputStreamReader(p7, java.nio.charset.StandardCharsets.UTF_8));
+                try {
+                    Exception v3_1 = new StringBuilder();
+                    try {
+                        v3_1.append("WEBVTT\n");
+                    } catch (Exception v1_0) {
+                        v1_0.printStackTrace();
+                        if (v2_0 != 0) {
+                            try {
+                                v2_0.close();
+                            } catch (Exception v1_4) {
+                                v1_4.printStackTrace();
+                            }
+                            p7.close();
+                            if (v3_1 != null) {
+                                return v3_1.toString();
+                            } else {
+                                return "";
+                            }
+                        }
+                        try {
+                        } catch (String v7_1) {
+                            v7_1.printStackTrace();
+                        }
+                    }
+                    while(true) {
+                        Exception v1_3 = v2_0.readLine();
+                        if (v1_3 == null) {
+                            break;
+                        }
+                        v3_1.append(v1_3.replaceAll("^(\\d{2}:\\d{2}:\\d{2})(,)(\\d+\\s+-->\\s+\\d+:\\d+:\\d+)(,)(\\d+)", "$1.$3.$5"));
+                        v3_1.append("\n");
+                    }
+                } catch (Exception v3_2) {
+                    v3_1 = 0;
+                    v1_0 = v3_2;
+                }
+            } catch (int v2_2) {
+                v3_1 = 0;
+                v1_0 = v2_2;
+                v2_0 = 0;
+            }
+        } else {
+            return "";
+        }
+    }
+
+    public final fi.iki.elonen.NanoHTTPD$Response e(fi.iki.elonen.NanoHTTPD$IHTTPSession p14)
+    {
+        boolean v0_0 = p14.getMethod();
+        if ((fi.iki.elonen.NanoHTTPD$Method.j.equals(v0_0)) || (fi.iki.elonen.NanoHTTPD$Method.c.equals(v0_0))) {
+            try {
+                p14.c(new java.util.HashMap());
+            } catch (fi.iki.elonen.NanoHTTPD$Response v14_20) {
+                return fi.iki.elonen.NanoHTTPD.c(v14_20.c, "text/plain", v14_20.getMessage());
+            } catch (fi.iki.elonen.NanoHTTPD$Response v14_1) {
+                return com.mycompany.app.cast.CastServer.j(v14_1.getMessage());
+            }
+        }
+        if ((this.l != null) && (this.n != null)) {
+            if (this.o != null) {
+                boolean v0_13 = p14.e();
+                if (!android.text.TextUtils.isEmpty(v0_13)) {
+                    if (v0_13.startsWith("/")) {
+                        v0_13 = v0_13.substring(1);
+                        if (android.text.TextUtils.isEmpty(v0_13)) {
+                            return com.mycompany.app.cast.CastServer.j("Error 404: File not found");
+                        }
+                    }
+                    boolean v3_3 = v0_13;
+                    if (!"icon".equals(v3_3)) {
+                        if ((!v3_3.startsWith("sbsub_")) || (this.p == null)) {
+                            com.mycompany.app.cast.CastServer v6_3 = ((String) this.n.get(v3_3));
+                            if (!android.text.TextUtils.isEmpty(v6_3)) {
+                                return this.l(this.l, v6_3, ((String) this.o.get(v3_3)), 0, 0, p14.a());
+                            } else {
+                                return com.mycompany.app.cast.CastServer.j("Error 404: File not found");
+                            }
+                        } else {
+                            boolean v0_25 = v3_3.length();
+                            if (v0_25 > 6) {
+                                int v4_4 = v3_3.lastIndexOf("_");
+                                if (v4_4 > 6) {
+                                    int v5_2 = (v4_4 + 1);
+                                    if (v5_2 < v0_25) {
+                                        boolean v0_26 = v3_3.substring(6, v4_4);
+                                        if (!android.text.TextUtils.isEmpty(v0_26)) {
+                                            boolean v0_3 = ((java.util.List) this.p.get(v0_26));
+                                            if (v0_3) {
+                                                if (!v0_3.isEmpty()) {
+                                                    String v11 = v3_3.substring(v5_2);
+                                                    if (!android.text.TextUtils.isEmpty(v11)) {
+                                                        boolean v0_5 = v0_3.iterator();
+                                                        while (v0_5.hasNext()) {
+                                                            String v1_5 = ((String) v0_5.next());
+                                                            if (!android.text.TextUtils.isEmpty(v1_5)) {
+                                                                if (v1_5.endsWith(v11)) {
+                                                                    String v8_0 = v1_5;
+                                                                }
+                                                            } else {
+                                                            }
+                                                            if (!android.text.TextUtils.isEmpty(v8_0)) {
+                                                                return this.l(this.l, v8_0, "text/plain; charset=utf-8", 2, v11, p14.a());
+                                                            } else {
+                                                                return com.mycompany.app.cast.CastServer.j("Error 404: File not found");
+                                                            }
+                                                        }
+                                                        v8_0 = 0;
+                                                    } else {
+                                                        return com.mycompany.app.cast.CastServer.j("Error 404: File not found");
+                                                    }
+                                                } else {
+                                                }
+                                            }
+                                            return com.mycompany.app.cast.CastServer.j("Error 404: File not found");
+                                        } else {
+                                            return com.mycompany.app.cast.CastServer.j("Error 404: File not found");
+                                        }
+                                    } else {
+                                    }
+                                }
+                                return com.mycompany.app.cast.CastServer.j("Error 404: File not found");
+                            } else {
+                                return com.mycompany.app.cast.CastServer.j("Error 404: File not found");
+                            }
+                        }
+                    } else {
+                        return this.l(this.l, v3_3, "image/*", 1, 0, p14.a());
+                    }
+                } else {
+                    return com.mycompany.app.cast.CastServer.j("Error 404: File not found");
+                }
+            } else {
+            }
+        }
+        return com.mycompany.app.cast.CastServer.j("Server stopped");
+    }
+
+    public final String i(String p4, String p5, String p6)
+    {
+        if ((!android.text.TextUtils.isEmpty(p4)) && (!android.text.TextUtils.isEmpty(p6))) {
+            java.util.HashMap v0_2 = this.n;
+            if ((v0_2 != null) && (this.o != null)) {
+                v0_2.put(p6, p4);
+                this.o.put(p6, p5);
+                return android.support.v4.media.a.p(new StringBuilder(), this.m, p6);
+            }
+        }
+        return 0;
+    }
+
+    public final void k()
+    {
+        try {
+            fi.iki.elonen.NanoHTTPD.d(this.c);
+            this.f.a();
+            Exception v0_4 = this.e;
+        } catch (Exception v0_5) {
+            try {
+                fi.iki.elonen.NanoHTTPD.k.log(java.util.logging.Level.SEVERE, "Could not stop all connections", v0_5);
+            } catch (Exception v0_1) {
+                v0_1.printStackTrace();
+            }
+            this.l = 0;
+            this.m = 0;
+            this.n = 0;
+            this.o = 0;
+            this.p = 0;
+            return;
+        }
+        if (v0_4 == null) {
+            this.l = 0;
+            this.m = 0;
+            this.n = 0;
+            this.o = 0;
+            this.p = 0;
+            return;
+        } else {
+            v0_4.join();
+            this.l = 0;
+            this.m = 0;
+            this.n = 0;
+            this.o = 0;
+            this.p = 0;
+            return;
+        }
+    }
+
+    public final fi.iki.elonen.NanoHTTPD$Response l(android.content.Context p30, String p31, String p32, int p33, String p34, java.util.Map p35)
+    {
+        Exception v10_0;
+        fi.iki.elonen.NanoHTTPD$Response v6_2 = com.mycompany.app.cast.CastServer.r;
+        if (p33 != 1) {
+            v10_0 = com.mycompany.app.main.MainUri.l(p30, p31);
+            String v0_30;
+            fi.iki.elonen.NanoHTTPD$Response$Status v15_1;
+            String v0_21 = new StringBuilder();
+            v0_21.append(p31);
+            v0_21.append(v10_0);
+            String v13 = Integer.toHexString(v0_21.toString().hashCode());
+            fi.iki.elonen.NanoHTTPD$Response v14_2 = ((String) p35.get("range"));
+            if ((v14_2 == null) || ((v14_2.equals("bytes=0-")) || (!v14_2.startsWith("bytes=")))) {
+                v0_30 = 0;
+                v15_1 = -1;
+            } else {
+                try {
+                    long v17_1;
+                    fi.iki.elonen.NanoHTTPD$Response$Status v15_4;
+                    v14_2 = v14_2.substring(6);
+                    String v0_33 = v14_2.indexOf(45);
+                } catch (String v0_34) {
+                    v15_4 = 0;
+                    v0_34.printStackTrace();
+                    v0_30 = v15_4;
+                }
+                if (v0_33 <= null) {
+                    v15_4 = 0;
+                    v17_1 = -1;
+                } else {
+                    v15_4 = Long.parseLong(v14_2.substring(0, v0_33));
+                    try {
+                        v17_1 = Long.parseLong(v14_2.substring((v0_33 + 1)));
+                    } catch (String v0_34) {
+                    }
+                }
+                v0_30 = v15_4;
+                v15_1 = v17_1;
+            }
+            fi.iki.elonen.NanoHTTPD$Response v1_4;
+            if (v14_2 != null) {
+                fi.iki.elonen.NanoHTTPD$Response v14_3 = v0_30 cmp 0;
+                if (v14_3 >= null) {
+                    if (v0_30 < v10_0) {
+                        if (v15_1 < 0) {
+                            v15_1 = (v10_0 - 1);
+                        }
+                        String v7_2 = v15_1;
+                        fi.iki.elonen.NanoHTTPD$Response$Status v15_3 = ((v7_2 - v0_30) + 1);
+                        if (v15_3 < 0) {
+                            v15_3 = 0;
+                        }
+                        String v2_6;
+                        if (p33 != 1) {
+                            v2_6 = p30.getContentResolver().openInputStream(android.net.Uri.parse(p31));
+                        } else {
+                            v2_6 = p30.getResources().openRawResource(v6_2);
+                        }
+                        if (v14_3 > null) {
+                            v2_6.skip(v0_30);
+                        }
+                        StringBuilder v3_11 = new StringBuilder("bytes ");
+                        v3_11.append(v0_30);
+                        v3_11.append("-");
+                        v3_11.append(v7_2);
+                        v3_11.append("/");
+                        v3_11.append(v10_0);
+                        v1_4 = new fi.iki.elonen.NanoHTTPD$Response;
+                        v1_4(fi.iki.elonen.NanoHTTPD$Response$Status.l, p32, v2_6, v15_3);
+                        v1_4.a("Accept-Ranges", "bytes");
+                        v1_4.a("Access-Control-Allow-Origin", "*");
+                        v1_4.a("Content-Length", Long.toString(v15_3));
+                        v1_4.a("Content-Range", v3_11.toString());
+                        v1_4.a("ETag", v13);
+                        return v1_4;
+                    } else {
+                        String v0_14 = new StringBuilder("bytes 0-0/");
+                        v0_14.append(v10_0);
+                        v1_4 = com.mycompany.app.cast.CastServer.h(fi.iki.elonen.NanoHTTPD$Response$Status.p, "text/plain", "");
+                        v1_4.a("Content-Range", v0_14.toString());
+                        v1_4.a("ETag", v13);
+                        return v1_4;
+                    }
+                }
+            }
+            if (!v13.equals(p35.get("if-none-match"))) {
+                StringBuilder v3_2;
+                if (p33 != 1) {
+                    v3_2 = p30.getContentResolver().openInputStream(android.net.Uri.parse(p31));
+                } else {
+                    v3_2 = p30.getResources().openRawResource(v6_2);
+                }
+                long v17_0 = v3_2;
+                fi.iki.elonen.NanoHTTPD$Response$Status v15_0 = fi.iki.elonen.NanoHTTPD$Response$Status.k;
+                if ((p33 != 2) || (!"srt".equalsIgnoreCase(p34))) {
+                    fi.iki.elonen.NanoHTTPD$Response v6_1 = new fi.iki.elonen.NanoHTTPD$Response;
+                    v6_1(v15_0, p32, v17_0, ((long) v17_0.available()));
+                    v6_1.a("Accept-Ranges", "bytes");
+                    v6_1.a("Access-Control-Allow-Origin", "*");
+                    v6_1.a("Content-Length", Long.toString(v10_0));
+                    v6_1.a("ETag", v13);
+                    v1_4 = v6_1;
+                } else {
+                    String v0_4 = com.mycompany.app.cast.CastServer.h(v15_0, "text/plain; charset=utf-8", com.mycompany.app.cast.CastServer.m(v17_0));
+                    v0_4.a("ETag", v13);
+                    return v0_4;
+                }
+            } else {
+                v1_4 = com.mycompany.app.cast.CastServer.h(fi.iki.elonen.NanoHTTPD$Response$Status.m, p32, "");
+            }
+        } else {
+            if (this.q == 0) {
+                String v11;
+                if (p30 != null) {
+                    try {
+                        Exception v10_2 = p30.getResources().openRawResource(v6_2);
+                        v11 = ((long) v10_2.available());
+                    } catch (String v0_16) {
+                        v0_16.printStackTrace();
+                        v11 = 0;
+                    }
+                    if (v10_2 != null) {
+                        try {
+                            v10_2.close();
+                        } catch (String v0_19) {
+                            v0_19.printStackTrace();
+                        }
+                    }
+                } else {
+                    v11 = 0;
+                }
+                this.q = v11;
+            }
+            v10_0 = this.q;
+        }
+        return v1_4;
+    }
+}

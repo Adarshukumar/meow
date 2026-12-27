@@ -1,0 +1,134 @@
+package com.mycompany.app.dialog;
+public class DialogWebBookDir extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int a0;
+    public android.content.Context S;
+    public com.mycompany.app.dialog.DialogWebBookMove$BookMoveListener T;
+    public com.mycompany.app.view.MyDialogLinear U;
+    public com.mycompany.app.view.MyEditText V;
+    public com.mycompany.app.view.MyLineText W;
+    public String X;
+    public com.mycompany.app.dialog.DialogWebBookDir$DialogTask Y;
+    public boolean Z;
+
+    public static void t(com.mycompany.app.dialog.DialogWebBookDir p4)
+    {
+        int v0_0 = p4.V;
+        if (v0_0 != 0) {
+            int v0_3 = com.mycompany.app.main.MainUtil.N0(v0_0, 1);
+            if (!android.text.TextUtils.isEmpty(v0_3)) {
+                if (!com.mycompany.app.db.book.DbBookWeb.h(p4.S, p4.X, v0_3)) {
+                    com.mycompany.app.dialog.DialogWebBookDir$DialogTask v2_1 = p4.Y;
+                    if (v2_1 != null) {
+                        v2_1.c = 1;
+                    }
+                    p4.Y = 0;
+                    com.mycompany.app.dialog.DialogWebBookDir$DialogTask v1_2 = new com.mycompany.app.dialog.DialogWebBookDir$DialogTask(p4, v0_3);
+                    p4.Y = v1_2;
+                    v1_2.b(p4.S);
+                } else {
+                    com.mycompany.app.main.MainUtil.x7(p4.S, com.mycompany.app.soulbrowser.R$string.exist_name);
+                }
+            } else {
+                com.mycompany.app.main.MainUtil.x7(p4.S, com.mycompany.app.soulbrowser.R$string.input_name);
+            }
+        }
+        return;
+    }
+
+    public static void u(com.mycompany.app.dialog.DialogWebBookDir p4, boolean p5)
+    {
+        boolean v0_0 = p4.U;
+        if (v0_0) {
+            int v1 = -328966;
+            if (p5 == null) {
+                v0_0.e(0, 0, 0, 0);
+                p4.W.setText(com.mycompany.app.soulbrowser.R$string.create_folder);
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    v1 = -14784824;
+                }
+                p4.W.setTextColor(v1);
+                p4.W.setActivated(0);
+                p4.V.setEnabled(1);
+                p4.setCanceledOnTouchOutside(1);
+            } else {
+                p4.setCanceledOnTouchOutside(0);
+                p4.U.e(0, 0, 1, 0);
+                p4.W.setActivated(1);
+                p4.W.setText(com.mycompany.app.soulbrowser.R$string.cancel);
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    v1 = -16777216;
+                }
+                p4.W.setTextColor(v1);
+                p4.V.setEnabled(0);
+            }
+        }
+        return;
+    }
+
+    public final void cancel()
+    {
+        this.v();
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.S != null) {
+            int v0_2 = this.Y;
+            if (v0_2 != 0) {
+                v0_2.c = 1;
+            }
+            this.Y = 0;
+            com.mycompany.app.view.MyLineText v1_0 = this.U;
+            if (v1_0 != null) {
+                v1_0.b();
+                this.U = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_1 = this.V;
+            if (v1_1 != null) {
+                v1_1.c();
+                this.V = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_2 = this.W;
+            if (v1_2 != null) {
+                v1_2.q();
+                this.W = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.X = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void v()
+    {
+        int v0_0 = this.U;
+        if ((v0_0 != 0) && (this.Y != null)) {
+            int v1_2;
+            v0_0.e(0, 0, 1, 0);
+            this.W.setEnabled(0);
+            this.W.setActivated(1);
+            this.W.setText(com.mycompany.app.soulbrowser.R$string.canceling);
+            if (!com.mycompany.app.main.MainApp.B1) {
+                v1_2 = -2434342;
+            } else {
+                v1_2 = -8355712;
+            }
+            this.W.setTextColor(v1_2);
+            int v0_3 = this.Y;
+            if (v0_3 != 0) {
+                v0_3.c = 1;
+            }
+            this.Y = 0;
+            return;
+        } else {
+            this.dismiss();
+            return;
+        }
+    }
+}

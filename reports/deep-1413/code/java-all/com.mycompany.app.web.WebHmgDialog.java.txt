@@ -1,0 +1,884 @@
+package com.mycompany.app.web;
+public class WebHmgDialog extends com.mycompany.app.dialog.DialogCast {
+    public static final synthetic int y0;
+    public com.mycompany.app.main.MainActivity B;
+    public android.content.Context C;
+    public boolean D;
+    public com.mycompany.app.view.MyStatusRelative E;
+    public com.mycompany.app.view.MyButtonImage F;
+    public android.widget.TextView G;
+    public com.mycompany.app.view.MyButtonImage H;
+    public com.mycompany.app.view.MyButtonImage I;
+    public android.widget.TextView J;
+    public com.mycompany.app.view.MyButtonCheck K;
+    public com.mycompany.app.view.MyProgressBar L;
+    public com.mycompany.app.view.MyRecyclerView M;
+    public com.mycompany.app.view.MyScrollBar N;
+    public com.mycompany.app.view.MyFadeImage O;
+    public com.mycompany.app.view.MyCoverView P;
+    public com.mycompany.app.view.MyLineText Q;
+    public com.mycompany.app.view.MyLineText R;
+    public android.widget.TextView S;
+    public android.widget.TextView T;
+    public boolean U;
+    public com.mycompany.app.web.WebGridAdapter V;
+    public com.mycompany.app.view.MyManagerGrid W;
+    public int X;
+    public int Y;
+    public int Z;
+    public com.mycompany.app.web.WebHmgTask a0;
+    public com.mycompany.app.web.WebNestView b0;
+    public String c0;
+    public String d0;
+    public java.util.List e0;
+    public com.mycompany.app.data.DataUrl$ImgCntItem f0;
+    public com.mycompany.app.web.WebHmgDialog$TypeTask g0;
+    public com.mycompany.app.view.MyDialogBottom h0;
+    public com.mycompany.app.dialog.DialogImageType i0;
+    public int j0;
+    public com.mycompany.app.dialog.DialogDownList k0;
+    public com.mycompany.app.dialog.DialogDownZip l0;
+    public com.mycompany.app.dialog.DialogCreateAlbum m0;
+    public boolean n0;
+    public int o0;
+    public long p0;
+    public boolean q0;
+    public boolean r0;
+    public boolean s0;
+    public int t0;
+    public com.mycompany.app.web.WebHmgLoad u0;
+    public com.mycompany.app.web.WebHmgLoad v0;
+    public boolean w0;
+    public boolean x0;
+
+    public static void i(com.mycompany.app.web.WebHmgDialog p9, int p10)
+    {
+        if (p9.M != null) {
+            int v0_2 = p9.Z;
+            if (v0_2 != 2) {
+                if (p10 != -1) {
+                    if (p10 != 100) {
+                        if (p9.o0 != p10) {
+                            p9.o0 = p10;
+                            p9.p0 = 0;
+                            if (p10 < 30) {
+                                p9.P.postDelayed(new com.mycompany.app.web.WebHmgDialog$21(p9), 400);
+                                return;
+                            }
+                        } else {
+                            if (!p9.q0) {
+                                int v0_4 = System.currentTimeMillis();
+                                long v7 = p9.p0;
+                                if (v7 != 0) {
+                                    if ((v0_4 - v7) > 5000) {
+                                        p9.q0 = 1;
+                                        com.mycompany.app.main.MainUtil.x7(p9.C, com.mycompany.app.soulbrowser.R$string.server_delay);
+                                    }
+                                } else {
+                                    p9.p0 = v0_4;
+                                }
+                            }
+                            p9.P.postDelayed(new com.mycompany.app.web.WebHmgDialog$20(p9), 400);
+                            return;
+                        }
+                    }
+                } else {
+                    p9.o0 = p10;
+                    p9.r0 = 1;
+                }
+                if (v0_2 == 0) {
+                    p9.Z = 1;
+                    p9.P.postDelayed(new com.mycompany.app.web.WebHmgDialog$22(p9), 200);
+                }
+            }
+        }
+        return;
+    }
+
+    public static void j(com.mycompany.app.web.WebHmgDialog p3, int p4)
+    {
+        if (com.mycompany.app.pref.PrefAlbum.g) {
+            if ((p3.B != null) && (!p3.t())) {
+                p3.r();
+                com.mycompany.app.view.MyDialogBottom v0_1 = new com.mycompany.app.view.MyDialogBottom(p3.B);
+                p3.h0 = v0_1;
+                v0_1.d(com.mycompany.app.soulbrowser.R$layout.dialog_confirm, new com.mycompany.app.web.WebHmgDialog$27(p3));
+                p3.h0.setOnDismissListener(new com.mycompany.app.web.WebHmgDialog$28(p3, p4));
+            }
+        } else {
+            p3.getClass();
+        }
+        return;
+    }
+
+    public static void k(com.mycompany.app.web.WebHmgDialog p3)
+    {
+        java.util.List v0_0 = p3.V;
+        if (v0_0 != null) {
+            if (!v0_0.h) {
+                p3.B(p3.c0, p3.d0, v0_0.e);
+            } else {
+                p3.B(p3.c0, p3.d0, v0_0.u());
+            }
+        }
+        return;
+    }
+
+    public static void l(com.mycompany.app.web.WebHmgDialog p3)
+    {
+        java.util.List v0_0 = p3.V;
+        if (v0_0 != null) {
+            if (!v0_0.h) {
+                p3.C(p3.c0, p3.d0, v0_0.e);
+            } else {
+                p3.C(p3.c0, p3.d0, v0_0.u());
+            }
+        }
+        return;
+    }
+
+    public static void m(com.mycompany.app.web.WebHmgDialog p3)
+    {
+        java.util.List v0_0 = p3.V;
+        if (v0_0 != null) {
+            if (!v0_0.h) {
+                p3.A(p3.c0, p3.d0, v0_0.e);
+            } else {
+                p3.A(p3.c0, p3.d0, v0_0.u());
+            }
+        }
+        return;
+    }
+
+    public static void n(com.mycompany.app.web.WebHmgDialog p1, String p2)
+    {
+        if (p1.b0 != null) {
+            if (!com.mycompany.app.main.MainUtil.h5(p2)) {
+                if (!p1.x0) {
+                    p1.x0 = 1;
+                    com.mycompany.app.web.WebNestView v2_7 = p1.b0;
+                    if (v2_7 != null) {
+                        v2_7.post(new com.mycompany.app.web.WebHmgDialog$16(p1));
+                    }
+                }
+            } else {
+                if (p1.x0) {
+                    p1.x0 = 0;
+                    com.mycompany.app.web.WebNestView v2_3 = p1.b0;
+                    if (v2_3 != null) {
+                        v2_3.post(new com.mycompany.app.web.WebHmgDialog$15(p1));
+                    }
+                }
+            }
+        }
+        return;
+    }
+
+    public static void o(com.mycompany.app.web.WebHmgDialog p2)
+    {
+        com.mycompany.app.view.MyProgressBar v0 = p2.L;
+        if (v0 != null) {
+            v0.h(1, 1, new com.mycompany.app.web.WebHmgDialog$23(p2));
+        }
+        return;
+    }
+
+    public final void A(String p7, String p8, java.util.List p9)
+    {
+        if (this.B != null) {
+            if (!this.t()) {
+                com.mycompany.app.dialog.DialogCreateAlbum v0_3 = this.m0;
+                if (v0_3 != null) {
+                    v0_3.dismiss();
+                    this.m0 = 0;
+                }
+                if ((!android.text.TextUtils.isEmpty(p7)) && (!android.text.TextUtils.isEmpty(p8))) {
+                    if ((p9 != null) && (!p9.isEmpty())) {
+                        com.mycompany.app.dialog.DialogCreateAlbum v7_4 = new com.mycompany.app.dialog.DialogCreateAlbum;
+                        v7_4(this.B, p8, p9, this.c0, new com.mycompany.app.web.WebHmgDialog$35(this));
+                        this.m0 = v7_4;
+                        v7_4.setOnDismissListener(new com.mycompany.app.web.WebHmgDialog$36(this));
+                        return;
+                    } else {
+                        com.mycompany.app.main.MainUtil.x7(this.C, com.mycompany.app.soulbrowser.R$string.no_image);
+                        return;
+                    }
+                } else {
+                    com.mycompany.app.main.MainUtil.x7(this.C, com.mycompany.app.soulbrowser.R$string.invalid_url);
+                    return;
+                }
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void B(String p7, String p8, java.util.List p9)
+    {
+        if (this.B != null) {
+            if (!this.t()) {
+                com.mycompany.app.dialog.DialogDownList v0_3 = this.k0;
+                if (v0_3 != null) {
+                    v0_3.dismiss();
+                    this.k0 = 0;
+                }
+                if ((!android.text.TextUtils.isEmpty(p7)) && (!android.text.TextUtils.isEmpty(p8))) {
+                    if ((p9 != null) && (!p9.isEmpty())) {
+                        com.mycompany.app.dialog.DialogDownList v7_4 = new com.mycompany.app.dialog.DialogDownList;
+                        v7_4(this.B, p8, p9, this.c0, new com.mycompany.app.web.WebHmgDialog$31(this));
+                        this.k0 = v7_4;
+                        v7_4.setOnDismissListener(new com.mycompany.app.web.WebHmgDialog$32(this));
+                        return;
+                    } else {
+                        com.mycompany.app.main.MainUtil.x7(this.C, com.mycompany.app.soulbrowser.R$string.no_image);
+                        return;
+                    }
+                } else {
+                    com.mycompany.app.main.MainUtil.x7(this.C, com.mycompany.app.soulbrowser.R$string.invalid_url);
+                    return;
+                }
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void C(String p7, String p8, java.util.List p9)
+    {
+        if (this.B != null) {
+            if (!this.t()) {
+                com.mycompany.app.dialog.DialogDownZip v0_3 = this.l0;
+                if (v0_3 != null) {
+                    v0_3.dismiss();
+                    this.l0 = 0;
+                }
+                if ((!android.text.TextUtils.isEmpty(p7)) && (!android.text.TextUtils.isEmpty(p8))) {
+                    if ((p9 != null) && (!p9.isEmpty())) {
+                        com.mycompany.app.dialog.DialogDownZip v7_4 = new com.mycompany.app.dialog.DialogDownZip;
+                        v7_4(this.B, p8, p9, this.c0, new com.mycompany.app.web.WebHmgDialog$33(this));
+                        this.l0 = v7_4;
+                        v7_4.setOnDismissListener(new com.mycompany.app.web.WebHmgDialog$34(this));
+                        return;
+                    } else {
+                        com.mycompany.app.main.MainUtil.x7(this.C, com.mycompany.app.soulbrowser.R$string.no_image);
+                        return;
+                    }
+                } else {
+                    com.mycompany.app.main.MainUtil.x7(this.C, com.mycompany.app.soulbrowser.R$string.invalid_url);
+                    return;
+                }
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.C != null) {
+            this.v(1);
+            com.mycompany.app.main.MainActivity v1_14 = this.F;
+            if (v1_14 != null) {
+                v1_14.h();
+                this.F = 0;
+            }
+            com.mycompany.app.main.MainActivity v1_0 = this.H;
+            if (v1_0 != null) {
+                v1_0.h();
+                this.H = 0;
+            }
+            com.mycompany.app.main.MainActivity v1_1 = this.I;
+            if (v1_1 != null) {
+                v1_1.h();
+                this.I = 0;
+            }
+            com.mycompany.app.main.MainActivity v1_2 = this.K;
+            if (v1_2 != null) {
+                v1_2.h();
+                this.K = 0;
+            }
+            com.mycompany.app.main.MainActivity v1_4 = this.L;
+            if (v1_4 != null) {
+                v1_4.d();
+                this.L = 0;
+            }
+            com.mycompany.app.main.MainActivity v1_5 = this.M;
+            if (v1_5 != null) {
+                v1_5.m0();
+                this.M = 0;
+            }
+            com.mycompany.app.main.MainActivity v1_6 = this.N;
+            if (v1_6 != null) {
+                v1_6.g();
+                this.N = 0;
+            }
+            com.mycompany.app.main.MainActivity v1_7 = this.O;
+            if (v1_7 != null) {
+                v1_7.c();
+                this.O = 0;
+            }
+            com.mycompany.app.main.MainActivity v1_8 = this.P;
+            if (v1_8 != null) {
+                v1_8.g();
+                this.P = 0;
+            }
+            com.mycompany.app.main.MainActivity v1_10 = this.Q;
+            if (v1_10 != null) {
+                v1_10.q();
+                this.Q = 0;
+            }
+            com.mycompany.app.main.MainActivity v1_11 = this.R;
+            if (v1_11 != null) {
+                v1_11.q();
+                this.R = 0;
+            }
+            com.mycompany.app.main.MainActivity v1_12 = this.b0;
+            if (v1_12 != null) {
+                com.mycompany.app.main.MainUtil.l6(v1_12);
+                this.b0 = 0;
+            }
+            com.mycompany.app.main.MainActivity v1_13 = this.B;
+            if (v1_13 != null) {
+                v1_13.c0(0, 0);
+                this.B = 0;
+            }
+            this.C = 0;
+            this.E = 0;
+            this.G = 0;
+            this.J = 0;
+            this.S = 0;
+            this.W = 0;
+            this.T = 0;
+            this.c0 = 0;
+            this.d0 = 0;
+            this.e0 = 0;
+            this.f0 = 0;
+            com.mycompany.app.web.WebGridAdapter v0_1 = this.V;
+            if (v0_1 != null) {
+                v0_1.z();
+                this.V = 0;
+            }
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final boolean dispatchTouchEvent(android.view.MotionEvent p3)
+    {
+        if ((p3) && (this.N != null)) {
+            com.mycompany.app.view.MyScrollBar v0_1 = p3.getActionMasked();
+            if ((v0_1 == 1) || (v0_1 == 3)) {
+                this.N.d();
+            }
+            return super.dispatchTouchEvent(p3);
+        } else {
+            return super.dispatchTouchEvent(p3);
+        }
+    }
+
+    public final void onBackPressed()
+    {
+        int v0_0 = this.V;
+        if ((v0_0 == 0) || (!v0_0.h)) {
+            this.dismiss();
+            return;
+        } else {
+            this.z(-1, 0);
+            return;
+        }
+    }
+
+    public final void p(int p9, java.util.List p10)
+    {
+        int v2_0 = this.g0;
+        if (v2_0 != 0) {
+            v2_0.c = 1;
+        }
+        String v3_1;
+        this.g0 = 0;
+        this.j0 = 0;
+        if ((p10 == 0) || (p10.size() <= 0)) {
+            v3_1 = 0;
+        } else {
+            v3_1 = 1;
+        }
+        if ((v3_1 != null) && (p9 != null)) {
+            int v4 = 0;
+        } else {
+            v4 = 1;
+        }
+        if ((v3_1 != null) && (p9 == null)) {
+            this.j0 = p10.size();
+            android.content.Context v5_1 = this.C.getString(com.mycompany.app.soulbrowser.R$string.filtered_image);
+            Object[] v7 = new Object[1];
+            v7[0] = Integer.valueOf(this.j0);
+            com.mycompany.app.main.MainUtil.w7(0, this.C, String.format(java.util.Locale.US, v5_1, v7));
+        }
+        if ((v4 == 0) && (p9 != 126)) {
+            com.mycompany.app.web.WebHmgDialog$TypeTask v0_3 = new com.mycompany.app.web.WebHmgDialog$TypeTask(this, p10, p9);
+            this.g0 = v0_3;
+            v0_3.b(this.C);
+            return;
+        } else {
+            com.mycompany.app.view.MyProgressBar v9_2 = this.V;
+            if (v9_2 != null) {
+                if (v4 != 0) {
+                    p10 = 0;
+                }
+                v9_2.C(p10);
+                com.mycompany.app.view.MyProgressBar v9_3 = this.P;
+                if (v9_3 != null) {
+                    v9_3.d(1);
+                }
+                if (this.s()) {
+                    this.M.setEnabled(1);
+                    this.L.setIncrease(2);
+                    this.x();
+                }
+                return;
+            } else {
+                return;
+            }
+        }
+    }
+
+    public final int q()
+    {
+        int v0_1 = com.mycompany.app.main.MainUtil.M(this.B);
+        this.X = 3;
+        int v2_0 = ((v0_1 - ((3 + 1) * com.mycompany.app.main.MainApp.i1)) / 3);
+        while (v2_0 > com.mycompany.app.main.MainApp.h1) {
+            int v1_1 = this.X;
+            int v2_1 = (v1_1 + 1);
+            this.X = v2_1;
+            v2_0 = ((v0_1 - ((v1_1 + 2) * com.mycompany.app.main.MainApp.i1)) / v2_1);
+        }
+        return v2_0;
+    }
+
+    public final void r()
+    {
+        int v0_0 = this.h0;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.h0 = 0;
+        }
+        return;
+    }
+
+    public final boolean s()
+    {
+        int v1 = 0;
+        if (this.L != null) {
+            if ((this.Z == 2) && (this.g0 == null)) {
+                v1 = 1;
+            }
+            return v1;
+        } else {
+            return 0;
+        }
+    }
+
+    public final boolean t()
+    {
+        if (this.h0 == null) {
+            if (this.i0 == null) {
+                if (this.k0 == null) {
+                    if (this.l0 == null) {
+                        if (this.m0 == null) {
+                            return 0;
+                        } else {
+                            return 1;
+                        }
+                    } else {
+                        return 1;
+                    }
+                } else {
+                    return 1;
+                }
+            } else {
+                return 1;
+            }
+        } else {
+            return 1;
+        }
+    }
+
+    public final void u()
+    {
+        if ((this.V != null) && (this.W != null)) {
+            this.Y = this.q();
+            com.mycompany.app.web.WebGridAdapter v0_32 = this.W;
+            int v2_4 = this.X;
+            if (v0_32.F != v2_4) {
+                v0_32.x1(v2_4);
+            }
+            com.mycompany.app.web.WebGridAdapter v0_6 = this.V;
+            int v1_0 = this.Y;
+            if (v0_6.g != v1_0) {
+                v0_6.g = v1_0;
+                v0_6.e();
+            }
+            int v1_3 = com.mycompany.app.main.MainApp.B1;
+            if (this.w0 != v1_3) {
+                this.w0 = v1_3;
+                com.mycompany.app.web.WebGridAdapter v0_15 = this.E;
+                if (v0_15 != null) {
+                    int v2_2;
+                    int v1_4 = this.getWindow();
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        v2_2 = -460552;
+                    } else {
+                        v2_2 = -16777216;
+                    }
+                    v0_15.b(v1_4, v2_2);
+                    int v1_2 = -14784824;
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        this.G.setTextColor(-16777216);
+                        this.J.setTextColor(-16777216);
+                        this.F.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_chevron_left_black_24);
+                        this.H.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_filter_list_black_24);
+                        this.I.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_refresh_black_24);
+                        this.M.setBackgroundColor(-328966);
+                        this.Q.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal_gray);
+                        this.R.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal_gray);
+                        this.S.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal_gray);
+                        this.T.setBackgroundColor(-460552);
+                        this.T.setTextColor(-14784824);
+                    } else {
+                        this.G.setTextColor(-328966);
+                        this.J.setTextColor(-328966);
+                        this.F.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_chevron_left_dark_24);
+                        this.H.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_filter_list_dark_24);
+                        this.I.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_refresh_dark_24);
+                        this.M.setBackgroundColor(-14606047);
+                        this.Q.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal_dark);
+                        this.R.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal_dark);
+                        this.S.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal_dark);
+                        this.T.setBackgroundColor(-16777216);
+                        this.T.setTextColor(-328966);
+                    }
+                    int v3_0 = -2434342;
+                    if (!this.Q.isEnabled()) {
+                        int v5_1;
+                        if (!com.mycompany.app.main.MainApp.B1) {
+                            v5_1 = -2434342;
+                        } else {
+                            v5_1 = -8355712;
+                        }
+                        this.Q.setTextColor(v5_1);
+                    } else {
+                        int v5_3;
+                        if (!com.mycompany.app.main.MainApp.B1) {
+                            v5_3 = -14784824;
+                        } else {
+                            v5_3 = -328966;
+                        }
+                        this.Q.setTextColor(v5_3);
+                    }
+                    if (!this.R.isEnabled()) {
+                        int v5_5;
+                        if (!com.mycompany.app.main.MainApp.B1) {
+                            v5_5 = -2434342;
+                        } else {
+                            v5_5 = -8355712;
+                        }
+                        this.R.setTextColor(v5_5);
+                    } else {
+                        int v5_7;
+                        if (!com.mycompany.app.main.MainApp.B1) {
+                            v5_7 = -14784824;
+                        } else {
+                            v5_7 = -328966;
+                        }
+                        this.R.setTextColor(v5_7);
+                    }
+                    if (!this.S.isEnabled()) {
+                        if (com.mycompany.app.main.MainApp.B1) {
+                            v3_0 = -8355712;
+                        }
+                        this.S.setTextColor(v3_0);
+                    } else {
+                        if (com.mycompany.app.main.MainApp.B1) {
+                            v1_2 = -328966;
+                        }
+                        this.S.setTextColor(v1_2);
+                    }
+                    com.mycompany.app.web.WebGridAdapter v0_12 = this.V;
+                    if (v0_12 != null) {
+                        v0_12.e();
+                    }
+                }
+            }
+        }
+        return;
+    }
+
+    public final void v(boolean p3)
+    {
+        if (p3 == null) {
+            this.t0 = com.mycompany.app.pref.PrefAlbum.h;
+        } else {
+            this.r();
+            com.mycompany.app.web.WebHmgLoad v3_8 = this.i0;
+            if (v3_8 != null) {
+                v3_8.dismiss();
+                this.i0 = 0;
+            }
+            com.mycompany.app.web.WebHmgLoad v3_9 = this.k0;
+            if (v3_9 != null) {
+                v3_9.dismiss();
+                this.k0 = 0;
+            }
+            com.mycompany.app.web.WebHmgLoad v3_2 = this.l0;
+            if (v3_2 != null) {
+                v3_2.dismiss();
+                this.l0 = 0;
+            }
+            com.mycompany.app.web.WebHmgLoad v3_3 = this.m0;
+            if (v3_3 != null) {
+                v3_3.dismiss();
+                this.m0 = 0;
+            }
+            com.mycompany.app.web.WebHmgLoad v3_4 = this.g0;
+            if (v3_4 != null) {
+                v3_4.c = 1;
+            }
+            this.g0 = 0;
+            com.mycompany.app.web.WebHmgLoad v3_5 = this.a0;
+            if (v3_5 != null) {
+                v3_5.g();
+                this.a0 = 0;
+            }
+            com.mycompany.app.web.WebHmgLoad v3_6 = this.u0;
+            if (v3_6 != null) {
+                v3_6.b();
+                this.u0 = 0;
+            }
+            com.mycompany.app.web.WebHmgLoad v3_7 = this.v0;
+            if (v3_7 != null) {
+                v3_7.b();
+                this.v0 = 0;
+            }
+        }
+        return;
+    }
+
+    public final void w()
+    {
+        if (!this.D) {
+            if (this.s()) {
+                this.M.setEnabled(1);
+                this.L.setIncrease(2);
+                this.x();
+            }
+            java.util.List v0_1 = this.t0;
+            int v1_0 = com.mycompany.app.pref.PrefAlbum.h;
+            if ((v0_1 != v1_0) && (com.mycompany.app.main.MainUtil.f(this.f0, v0_1, v1_0))) {
+                this.p(com.mycompany.app.pref.PrefAlbum.h, this.e0);
+            }
+        }
+        this.D = 0;
+        return;
+    }
+
+    public final void x()
+    {
+        android.widget.TextView v0_0 = this.V;
+        if ((v0_0 != null) && (this.Q != null)) {
+            int v2 = -2434342;
+            int v5 = -14784824;
+            if (!v0_0.h) {
+                if (v0_0.v() <= 0) {
+                    this.O.d();
+                } else {
+                    this.O.b();
+                    if (this.s()) {
+                        boolean v1_13;
+                        this.Q.setEnabled(1);
+                        this.R.setEnabled(1);
+                        this.S.setEnabled(1);
+                        if (!com.mycompany.app.main.MainApp.B1) {
+                            v1_13 = -14784824;
+                        } else {
+                            v1_13 = -328966;
+                        }
+                        boolean v1_15;
+                        this.Q.setTextColor(v1_13);
+                        if (!com.mycompany.app.main.MainApp.B1) {
+                            v1_15 = -14784824;
+                        } else {
+                            v1_15 = -328966;
+                        }
+                        this.R.setTextColor(v1_15);
+                        if (com.mycompany.app.main.MainApp.B1) {
+                            v5 = -328966;
+                        }
+                        this.S.setTextColor(v5);
+                        return;
+                    }
+                }
+                boolean v1_7;
+                this.Q.setEnabled(0);
+                this.R.setEnabled(0);
+                this.S.setEnabled(0);
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    v1_7 = -2434342;
+                } else {
+                    v1_7 = -8355712;
+                }
+                boolean v1_9;
+                this.Q.setTextColor(v1_7);
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    v1_9 = -2434342;
+                } else {
+                    v1_9 = -8355712;
+                }
+                this.R.setTextColor(v1_9);
+                if (com.mycompany.app.main.MainApp.B1) {
+                    v2 = -8355712;
+                }
+                this.S.setTextColor(v2);
+            } else {
+                if ((v0_0.j <= 0) || (!this.s())) {
+                    boolean v1_18;
+                    this.Q.setEnabled(0);
+                    this.R.setEnabled(0);
+                    this.S.setEnabled(0);
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        v1_18 = -2434342;
+                    } else {
+                        v1_18 = -8355712;
+                    }
+                    boolean v1_20;
+                    this.Q.setTextColor(v1_18);
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        v1_20 = -2434342;
+                    } else {
+                        v1_20 = -8355712;
+                    }
+                    this.R.setTextColor(v1_20);
+                    if (com.mycompany.app.main.MainApp.B1) {
+                        v2 = -8355712;
+                    }
+                    this.S.setTextColor(v2);
+                } else {
+                    boolean v1_1;
+                    this.Q.setEnabled(1);
+                    this.R.setEnabled(1);
+                    this.S.setEnabled(1);
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        v1_1 = -14784824;
+                    } else {
+                        v1_1 = -328966;
+                    }
+                    boolean v1_3;
+                    this.Q.setTextColor(v1_1);
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        v1_3 = -14784824;
+                    } else {
+                        v1_3 = -328966;
+                    }
+                    this.R.setTextColor(v1_3);
+                    if (com.mycompany.app.main.MainApp.B1) {
+                        v5 = -328966;
+                    }
+                    this.S.setTextColor(v5);
+                }
+                return;
+            }
+        }
+        return;
+    }
+
+    public final void y()
+    {
+        com.mycompany.app.web.WebHmgDialog$26 v0_0 = this.T;
+        if (v0_0 != null) {
+            if (!this.U) {
+                com.mycompany.app.web.WebHmgDialog$26 v0_3 = this.e0;
+                if ((v0_3 != null) && (!v0_3.isEmpty())) {
+                    this.f(new com.mycompany.app.web.WebHmgDialog$26(this));
+                    return;
+                } else {
+                    this.T.setVisibility(0);
+                    return;
+                }
+            } else {
+                v0_0.setVisibility(8);
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void z(int p4, boolean p5)
+    {
+        android.content.Context v0_0 = this.V;
+        if (v0_0 != null) {
+            if (p5 != v0_0.h) {
+                v0_0.B(p4, p5);
+                this.x();
+                if (p5 == null) {
+                    android.content.Context v5_10 = this.H;
+                    if (v5_10 != null) {
+                        com.mycompany.app.main.MainUtil.z7(this.C, v5_10, com.mycompany.app.soulbrowser.R$anim.ic_scale_in, 0);
+                    }
+                    android.content.Context v5_1 = this.I;
+                    if (v5_1 != null) {
+                        com.mycompany.app.main.MainUtil.z7(this.C, v5_1, com.mycompany.app.soulbrowser.R$anim.ic_rotate_in, 0);
+                    }
+                    android.content.Context v5_2 = this.J;
+                    if (v5_2 != null) {
+                        com.mycompany.app.main.MainUtil.z7(this.C, v5_2, com.mycompany.app.soulbrowser.R$anim.ic_scale_out, 1);
+                    }
+                    android.content.Context v5_3 = this.K;
+                    if (v5_3 != null) {
+                        com.mycompany.app.main.MainUtil.z7(this.C, v5_3, com.mycompany.app.soulbrowser.R$anim.ic_rotate_out, 1);
+                    }
+                } else {
+                    android.content.Context v5_4 = this.J;
+                    if (v5_4 != null) {
+                        int v1_5 = this.V;
+                        v5_4.setText(com.mycompany.app.main.MainUtil.U2(v1_5.j, v1_5.v()));
+                    }
+                    android.content.Context v5_5 = this.K;
+                    if (v5_5 != null) {
+                        v5_5.l(this.V.x(), 1);
+                    }
+                    android.content.Context v5_6 = this.H;
+                    if (v5_6 != null) {
+                        com.mycompany.app.main.MainUtil.z7(this.C, v5_6, com.mycompany.app.soulbrowser.R$anim.ic_scale_out, 1);
+                    }
+                    android.content.Context v5_7 = this.I;
+                    if (v5_7 != null) {
+                        com.mycompany.app.main.MainUtil.z7(this.C, v5_7, com.mycompany.app.soulbrowser.R$anim.ic_rotate_out, 1);
+                    }
+                    com.mycompany.app.view.MyButtonCheck v4_1 = this.J;
+                    if (v4_1 != null) {
+                        com.mycompany.app.main.MainUtil.z7(this.C, v4_1, com.mycompany.app.soulbrowser.R$anim.ic_scale_in, 0);
+                    }
+                    com.mycompany.app.view.MyButtonCheck v4_2 = this.K;
+                    if (v4_2 != null) {
+                        com.mycompany.app.main.MainUtil.z7(this.C, v4_2, com.mycompany.app.soulbrowser.R$anim.ic_rotate_in, 0);
+                    }
+                }
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+}

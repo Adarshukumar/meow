@@ -21,3 +21,7 @@ as received, plus a full static-analysis report of their UI, features, data laye
 
 > ⚠️ The 1.4.86/1.6.45 builds are third-party re-signs, not SoulSoft-signed. Prefer the
 > official Soul Browser from Google Play for daily use; see audit §2/§7.
+
+## 🔬 1.4.13 APKMirror build — deep code extraction
+`reports/deep-1413/DEEP_DIVE_1413.md` + extracted code (`java-all/` 652 Java files,
+`soul-smali-1.4.13.zip` all 7,436 Soul classes, behavior index, integrity checks 33/34 ✅).

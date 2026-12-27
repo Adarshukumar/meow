@@ -1,0 +1,355 @@
+package com.mycompany.app.dialog;
+public class DialogSetDark extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int s0;
+    public android.app.Activity S;
+    public android.content.Context T;
+    public com.mycompany.app.dialog.DialogSetFull$DialogApplyListener U;
+    public com.mycompany.app.view.MyDialogLinear V;
+    public com.mycompany.app.view.MyLineFrame W;
+    public com.mycompany.app.view.MyButtonImage X;
+    public com.mycompany.app.view.MyButtonImage Y;
+    public com.mycompany.app.view.MyButtonImage Z;
+    public com.mycompany.app.view.MyRecyclerView a0;
+    public com.mycompany.app.view.MyLineLinear b0;
+    public android.widget.TextView c0;
+    public com.mycompany.app.view.MyLineText d0;
+    public com.mycompany.app.setting.SettingListAdapter e0;
+    public android.widget.PopupMenu f0;
+    public android.widget.PopupMenu g0;
+    public com.mycompany.app.view.MyDialogBottom h0;
+    public com.mycompany.app.dialog.DialogSetHead i0;
+    public com.mycompany.app.view.MyDialogBottom j0;
+    public boolean k0;
+    public boolean l0;
+    public int m0;
+    public int n0;
+    public int o0;
+    public boolean p0;
+    public int q0;
+    public boolean r0;
+
+    public DialogSetDark(com.mycompany.app.web.WebViewActivity p2, com.mycompany.app.dialog.DialogSetFull$DialogApplyListener p3)
+    {
+        super(p2);
+        super.S = p2;
+        super.T = super.getContext();
+        super.U = p3;
+        if (com.mycompany.app.pref.PrefWeb.G == 2) {
+            com.mycompany.app.pref.PrefWeb.G = 0;
+        }
+        if (com.mycompany.app.pref.PrefWeb.H == 2) {
+            com.mycompany.app.pref.PrefWeb.H = 0;
+        }
+        com.mycompany.app.main.MainUtil.G6();
+        super.l0 = com.mycompany.app.pref.PrefWeb.F;
+        super.m0 = com.mycompany.app.pref.PrefWeb.G;
+        super.n0 = com.mycompany.app.pref.PrefWeb.H;
+        super.o0 = com.mycompany.app.pref.PrefWeb.I;
+        super.p0 = com.mycompany.app.pref.PrefWeb.N;
+        super.q0 = com.mycompany.app.pref.PrefWeb.J;
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_set_dark, new com.mycompany.app.dialog.DialogSetDark$1(super));
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.T != null) {
+            com.mycompany.app.setting.SettingListAdapter v0_8 = this.q0;
+            if (com.mycompany.app.pref.PrefWeb.J != v0_8) {
+                com.mycompany.app.pref.PrefWeb.J = v0_8;
+                com.mycompany.app.main.MainUtil.G6();
+                com.mycompany.app.pref.PrefSet.f(this.T, 14, com.mycompany.app.pref.PrefWeb.J, "mHeadIndex");
+            }
+            this.u();
+            this.w();
+            this.v();
+            com.mycompany.app.setting.SettingListAdapter v0_1 = this.f0;
+            if (v0_1 != null) {
+                v0_1.dismiss();
+                this.f0 = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_3 = this.g0;
+            if (v0_3 != null) {
+                v0_3.dismiss();
+                this.g0 = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_4 = this.V;
+            if (v0_4 != null) {
+                v0_4.b();
+                this.V = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_5 = this.W;
+            if (v0_5 != null) {
+                v0_5.a();
+                this.W = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_6 = this.X;
+            if (v0_6 != null) {
+                v0_6.h();
+                this.X = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_7 = this.Y;
+            if (v0_7 != null) {
+                v0_7.h();
+                this.Y = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_9 = this.Z;
+            if (v0_9 != null) {
+                v0_9.h();
+                this.Z = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_10 = this.a0;
+            if (v0_10 != null) {
+                v0_10.m0();
+                this.a0 = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_11 = this.b0;
+            if (v0_11 != null) {
+                v0_11.a();
+                this.b0 = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_12 = this.d0;
+            if (v0_12 != null) {
+                v0_12.q();
+                this.d0 = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_13 = this.e0;
+            if (v0_13 != null) {
+                v0_13.w();
+                this.e0 = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.U = 0;
+            this.c0 = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final java.util.ArrayList t()
+    {
+        boolean v15_0;
+        int v8_0 = this.l0;
+        int v9_0 = com.mycompany.app.setting.SettingDisplay.U1;
+        int v5_1 = this.T.getString(v9_0[this.m0]);
+        if (this.o0 != 1) {
+            v15_0 = 0;
+        } else {
+            v15_0 = com.mycompany.app.soulbrowser.R$string.site_theme_info;
+        }
+        int v14_1 = new java.util.ArrayList();
+        int v11_0 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v11_0(0, 0, "UI", v5_1, 0, v8_0);
+        v14_1.add(v11_0);
+        v14_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(1, com.mycompany.app.soulbrowser.R$string.web_page, v9_0[this.n0], v8_0));
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_5 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v1_5(2, com.mycompany.app.soulbrowser.R$string.screen_info_system, 0, 2, this.l0, 1);
+        v14_1.add(v1_5);
+        v14_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(3, 1));
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_8 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        java.util.ArrayList v3_4 = v14_1;
+        v1_8(4, com.mycompany.app.soulbrowser.R$string.header_title, com.mycompany.app.setting.SettingDisplay.W1[this.o0], v15_0, 1);
+        v3_4.add(v1_8);
+        if (this.o0 == 2) {
+            com.mycompany.app.setting.SettingListAdapter$SettingItem v1_10 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+            v1_10(5, com.mycompany.app.soulbrowser.R$string.header_color, com.mycompany.app.pref.PrefWeb.K, 0, 0);
+            v3_4.add(v1_10);
+        }
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_11 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v1_11(6, com.mycompany.app.soulbrowser.R$string.dark_home, com.mycompany.app.soulbrowser.R$string.dark_home_info, 0, this.p0, 1);
+        v3_4.add(v1_11);
+        return v3_4;
+    }
+
+    public final void u()
+    {
+        int v0_0 = this.h0;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.h0 = 0;
+        }
+        return;
+    }
+
+    public final void v()
+    {
+        int v0_0 = this.j0;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.j0 = 0;
+        }
+        return;
+    }
+
+    public final void w()
+    {
+        int v0_0 = this.i0;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.i0 = 0;
+        }
+        return;
+    }
+
+    public final void x(boolean p5)
+    {
+        java.util.ArrayList v0_3;
+        com.mycompany.app.dialog.DialogSetDark$20 v1_0 = this.l0;
+        if ((com.mycompany.app.pref.PrefWeb.F == v1_0) && ((com.mycompany.app.pref.PrefWeb.G == this.m0) && ((com.mycompany.app.pref.PrefWeb.H == this.n0) && ((com.mycompany.app.pref.PrefWeb.I == this.o0) && (com.mycompany.app.pref.PrefWeb.N == this.p0))))) {
+            v0_3 = 0;
+        } else {
+            com.mycompany.app.pref.PrefWeb.F = v1_0;
+            com.mycompany.app.pref.PrefWeb.G = this.m0;
+            com.mycompany.app.pref.PrefWeb.H = this.n0;
+            com.mycompany.app.pref.PrefWeb.I = this.o0;
+            com.mycompany.app.pref.PrefWeb.N = this.p0;
+            java.util.ArrayList v0_9 = com.mycompany.app.pref.PrefWeb.q(this.T, 0);
+            v0_9.k("mThemeSys", com.mycompany.app.pref.PrefWeb.F);
+            v0_9.m(com.mycompany.app.pref.PrefWeb.G, "mThemeUi");
+            v0_9.m(com.mycompany.app.pref.PrefWeb.H, "mThemeWeb");
+            v0_9.m(com.mycompany.app.pref.PrefWeb.I, "mThemeHead");
+            v0_9.k("mDarkHome", com.mycompany.app.pref.PrefWeb.N);
+            v0_9.a();
+            com.mycompany.app.main.MainUtil.A6();
+            v0_3 = 1;
+        }
+        boolean v3_7 = com.mycompany.app.pref.PrefWeb.J;
+        if (v3_7 == this.q0) {
+            if (v0_3 == null) {
+                if (p5 == null) {
+                    if (this.k0) {
+                        com.mycompany.app.setting.SettingListAdapter v5_2 = this.e0;
+                        if (v5_2 != null) {
+                            v5_2.B(this.t());
+                        }
+                    }
+                } else {
+                    this.dismiss();
+                }
+                this.k0 = 0;
+                return;
+            }
+        } else {
+            this.q0 = v3_7;
+        }
+        java.util.ArrayList v0_12 = this.c0;
+        if (v0_12 != null) {
+            v0_12.post(new com.mycompany.app.dialog.DialogSetDark$20(this, p5));
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void y(boolean p4)
+    {
+        if (this.V != null) {
+            if (!com.mycompany.app.main.MainApp.B1) {
+                this.a0.setBackgroundColor(-460552);
+                if (p4 != null) {
+                    this.V.setBackgroundColor(-1);
+                    if (this.W == null) {
+                        this.W = ((com.mycompany.app.view.MyLineFrame) this.V.findViewById(com.mycompany.app.soulbrowser.R$id.header_view));
+                    }
+                    this.W.b();
+                }
+                this.Y.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_light_mode_black_20);
+                this.Z.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_dark_mode_black_20);
+                this.Y.setBgPreColor(553648128);
+                this.Z.setBgPreColor(553648128);
+                this.c0.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_list_back);
+                this.d0.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_list_back);
+                this.c0.setTextColor(-14784824);
+                this.d0.setTextColor(-16777216);
+                com.mycompany.app.view.MyButtonImage v4_14 = this.X;
+                if (v4_14 != null) {
+                    v4_14.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_help_black_24);
+                    this.X.setBgPreColor(553648128);
+                }
+            } else {
+                this.a0.setBackgroundColor(-16777216);
+                if (p4 != null) {
+                    this.V.setBackgroundColor(-14606047);
+                    if (this.W == null) {
+                        this.W = ((com.mycompany.app.view.MyLineFrame) this.V.findViewById(com.mycompany.app.soulbrowser.R$id.header_view));
+                    }
+                    this.W.b();
+                }
+                this.Y.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_light_mode_dark_20);
+                this.Z.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_dark_mode_dark_20);
+                this.Y.setBgPreColor(-12632257);
+                this.Z.setBgPreColor(-12632257);
+                this.c0.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_list_back_dark);
+                this.d0.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_list_back_dark);
+                this.c0.setTextColor(-328966);
+                this.d0.setTextColor(-328966);
+                com.mycompany.app.view.MyButtonImage v4_30 = this.X;
+                if (v4_30 != null) {
+                    v4_30.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_help_dark_24);
+                    this.X.setBgPreColor(-12632257);
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void z(com.mycompany.app.setting.SettingListAdapter$ViewHolder p7, int p8)
+    {
+        if (this.S != null) {
+            int v0_5 = this.f0;
+            if (v0_5 == 0) {
+                if (v0_5 != 0) {
+                    v0_5.dismiss();
+                    this.f0 = 0;
+                }
+                if (p7 != null) {
+                    android.os.Handler v7_6 = p7.C;
+                    if (v7_6 != null) {
+                        if (!com.mycompany.app.main.MainApp.B1) {
+                            this.f0 = new android.widget.PopupMenu(this.S, v7_6);
+                        } else {
+                            this.f0 = new android.widget.PopupMenu(new android.view.ContextThemeWrapper(this.S, com.mycompany.app.soulbrowser.R$style.MenuThemeDark), v7_6);
+                        }
+                        int v0_7;
+                        android.os.Handler v7_2 = this.f0.getMenu();
+                        if (p8 != null) {
+                            v0_7 = this.n0;
+                        } else {
+                            v0_7 = this.m0;
+                        }
+                        int v2_1 = 0;
+                        while (v2_1 < 2) {
+                            int v3_3 = com.mycompany.app.setting.SettingDisplay.T1[v2_1];
+                            int v5 = 1;
+                            android.view.MenuItem vtmp3 = v7_2.add(0, v2_1, 0, com.mycompany.app.setting.SettingDisplay.U1[v3_3]).setCheckable(1);
+                            if (v0_7 != v3_3) {
+                                v5 = 0;
+                            }
+                            vtmp3.setChecked(v5);
+                            v2_1++;
+                        }
+                        this.f0.setOnMenuItemClickListener(new com.mycompany.app.dialog.DialogSetDark$8(this, v0_7, p8));
+                        this.f0.setOnDismissListener(new com.mycompany.app.dialog.DialogSetDark$9(this));
+                        android.os.Handler v7_5 = this.m;
+                        if (v7_5 != null) {
+                            v7_5.post(new com.mycompany.app.dialog.DialogSetDark$10(this));
+                        } else {
+                            return;
+                        }
+                    }
+                }
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+}

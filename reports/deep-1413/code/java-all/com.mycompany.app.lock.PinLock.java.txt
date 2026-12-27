@@ -1,0 +1,86 @@
+package com.mycompany.app.lock;
+public class PinLock extends android.widget.LinearLayout {
+    public static final int[] o;
+    public com.mycompany.app.lock.PinLock$PinLockListener c;
+    public com.mycompany.app.view.MyButtonText[] j;
+    public com.mycompany.app.view.MyButtonImage k;
+    public com.mycompany.app.view.MyButtonImage l;
+    public String m;
+    public int n;
+
+    static PinLock()
+    {
+        int v2 = com.mycompany.app.soulbrowser.R$id.num_view_2;
+        int v4 = com.mycompany.app.soulbrowser.R$id.num_view_4;
+        int v6 = com.mycompany.app.soulbrowser.R$id.num_view_6;
+        int v8 = com.mycompany.app.soulbrowser.R$id.num_view_8;
+        com.mycompany.app.lock.PinLock.o = new int[] {com.mycompany.app.soulbrowser.R$id.num_view_0, com.mycompany.app.soulbrowser.R$id.num_view_9});
+        return;
+    }
+
+    public PinLock(android.content.Context p1, android.util.AttributeSet p2)
+    {
+        super(p1, p2);
+        return;
+    }
+
+    public String getInput()
+    {
+        return this.m;
+    }
+
+    public final void onFinishInflate()
+    {
+        super.onFinishInflate();
+        this.k = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.num_view_back));
+        this.l = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.num_view_ok));
+        if (!com.mycompany.app.main.MainApp.B1) {
+            this.k.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_backspace_black_24);
+            this.l.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_done_black_24);
+        } else {
+            this.k.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_backspace_dark_24);
+            this.l.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_done_dark_24);
+        }
+        int v1_4 = new com.mycompany.app.view.MyButtonText[10];
+        this.j = v1_4;
+        int v1_5 = 0;
+        while (v1_5 < 10) {
+            com.mycompany.app.lock.PinLock$1 v3_5;
+            this.j[v1_5] = ((com.mycompany.app.view.MyButtonText) this.findViewById(com.mycompany.app.lock.PinLock.o[v1_5]));
+            if (!com.mycompany.app.main.MainApp.B1) {
+                v3_5 = -16777216;
+            } else {
+                v3_5 = -328966;
+            }
+            this.j[v1_5].setTextColor(v3_5);
+            this.j[v1_5].setOnClickListener(new com.mycompany.app.lock.PinLock$1(this, v1_5));
+            v1_5++;
+        }
+        this.k.setOnClickListener(new com.mycompany.app.lock.PinLock$2(this));
+        this.k.setOnLongClickListener(new com.mycompany.app.lock.PinLock$3(this));
+        this.l.setOnClickListener(new com.mycompany.app.lock.PinLock$4(this));
+        return;
+    }
+
+    public void setListener(com.mycompany.app.lock.PinLock$PinLockListener p1)
+    {
+        this.c = p1;
+        return;
+    }
+
+    public void setMaxDigit(int p2)
+    {
+        this.n = p2;
+        com.mycompany.app.view.MyButtonImage v0 = this.l;
+        if (v0 != null) {
+            int v2_1;
+            if (p2 != 0) {
+                v2_1 = 4;
+            } else {
+                v2_1 = 0;
+            }
+            v0.setVisibility(v2_1);
+        }
+        return;
+    }
+}

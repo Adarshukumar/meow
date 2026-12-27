@@ -1,0 +1,185 @@
+package com.mycompany.app.view;
+public class MyDialogNormal extends android.app.Dialog {
+    public boolean c;
+    public com.mycompany.app.main.MainActivity j;
+    public android.view.View k;
+    public androidx.core.view.WindowInsetsControllerCompat l;
+    public android.os.Handler m;
+    public boolean n;
+    public com.mycompany.app.view.MyDialogBottom$BotViewListener o;
+    public com.mycompany.app.view.MyDialogBottom$UserShowListener p;
+    public com.mycompany.app.view.MyDialogBottom$ShowAdListener q;
+    public android.content.DialogInterface$OnDismissListener r;
+    public android.view.View s;
+    public java.util.concurrent.ExecutorService t;
+
+    public MyDialogNormal(android.content.Context p1, int p2)
+    {
+        super(p1, p2);
+        super.c = 1;
+        if ((p1 instanceof com.mycompany.app.main.MainActivity)) {
+            super.j = ((com.mycompany.app.main.MainActivity) p1);
+        }
+        super.m = new android.os.Handler(android.os.Looper.getMainLooper());
+        return;
+    }
+
+    public static void a(com.mycompany.app.view.MyDialogNormal p3)
+    {
+        if (p3.m != null) {
+            try {
+                super.dismiss();
+            } catch (android.os.Handler v1_4) {
+                v1_4.printStackTrace();
+                if (p3.r == null) {
+                } else {
+                    p3.r.onDismiss(p3);
+                    p3.r = 0;
+                }
+            }
+            android.os.Handler v1_2;
+            android.os.Handler v1_1 = com.mycompany.app.main.MainApp.q(p3.getContext());
+            if (v1_1 != null) {
+                v1_2 = v1_1.G0;
+            } else {
+                v1_2 = 0;
+            }
+            if (v1_2 != null) {
+                v1_2.d(1);
+            }
+            p3.j = 0;
+            p3.k = 0;
+            p3.l = 0;
+            com.mycompany.app.main.MainUtil.n6(p3.m);
+            p3.m = 0;
+            p3.o = 0;
+            p3.p = 0;
+            p3.q = 0;
+            p3.s = 0;
+            p3.t = 0;
+        }
+        return;
+    }
+
+    public static boolean b(com.mycompany.app.view.MyDialogNormal p2)
+    {
+        int v1 = 0;
+        if (p2.c) {
+            android.view.View v0_1 = p2.s;
+            if (v0_1 != null) {
+                try {
+                    super.setContentView(v0_1);
+                    v1 = 1;
+                } catch (Exception v2_1) {
+                    v2_1.printStackTrace();
+                }
+            }
+        }
+        return v1;
+    }
+
+    public static void c(com.mycompany.app.view.MyDialogNormal p2)
+    {
+        if (p2.c) {
+            super.show();
+            android.os.Handler v0_2 = p2.m;
+            if (v0_2 != null) {
+                v0_2.post(new com.mycompany.app.view.MyDialogNormal$4(p2));
+            }
+        } else {
+            p2.c = 0;
+            android.os.Handler v0_1 = p2.m;
+            if (v0_1 != null) {
+                v0_1.post(new com.mycompany.app.view.MyDialogNormal$5(p2));
+            }
+        }
+        return;
+    }
+
+    public final void d(int p3, com.mycompany.app.view.MyDialogBottom$BotViewListener p4)
+    {
+        this.o = p4;
+        new androidx.asynclayoutinflater.view.AsyncLayoutInflater(this.getContext()).a(p3, 0, new com.mycompany.app.view.MyDialogNormal$2(this));
+        return;
+    }
+
+    public void dismiss()
+    {
+        this.c = 0;
+        if (!this.n) {
+            this.n = 1;
+            android.os.Handler v0_3 = this.m;
+            if (v0_3 != null) {
+                v0_3.post(new com.mycompany.app.view.MyDialogNormal$1(this));
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final android.view.View e()
+    {
+        android.view.View v0_0 = this.k;
+        if (v0_0 == null) {
+            android.view.View v0_1 = this.getWindow();
+            if (v0_1 != null) {
+                android.view.View v0_2 = v0_1.getDecorView();
+                this.k = v0_2;
+                return v0_2;
+            } else {
+                return this.k;
+            }
+        } else {
+            return v0_0;
+        }
+    }
+
+    public final void f(Runnable p2)
+    {
+        java.util.concurrent.ExecutorService v0_0 = this.t;
+        if (v0_0 == null) {
+            v0_0 = com.mycompany.app.main.MainApp.j(this.getContext());
+            if (v0_0 != null) {
+                this.t = v0_0;
+            } else {
+                return;
+            }
+        }
+        try {
+            v0_0.execute(p2);
+        } catch (Exception v2_1) {
+            v2_1.printStackTrace();
+        }
+        return;
+    }
+
+    public final void setOnDismissListener(android.content.DialogInterface$OnDismissListener p1)
+    {
+        this.r = p1;
+        super.setOnDismissListener(p1);
+        return;
+    }
+
+    public final void show()
+    {
+        if (this.c) {
+            android.os.Handler v0_2 = this.m;
+            if (v0_2 != null) {
+                v0_2.post(new com.mycompany.app.view.MyDialogNormal$3(this));
+                return;
+            } else {
+                return;
+            }
+        } else {
+            this.c = 0;
+            android.os.Handler v0_1 = this.m;
+            if (v0_1 != null) {
+                v0_1.post(new com.mycompany.app.view.MyDialogNormal$5(this));
+            }
+            return;
+        }
+    }
+}

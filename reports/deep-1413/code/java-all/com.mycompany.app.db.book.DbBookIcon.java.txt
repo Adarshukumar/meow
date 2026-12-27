@@ -1,0 +1,159 @@
+package com.mycompany.app.db.book;
+public class DbBookIcon extends android.database.sqlite.SQLiteOpenHelper {
+    public static com.mycompany.app.db.book.DbBookIcon c;
+
+    public static java.io.File a(android.content.Context p16, String p17)
+    {
+        if ((p16 != null) && (!android.text.TextUtils.isEmpty(p17))) {
+            int v7_2 = 0;
+            try {
+                int v7_0;
+                java.io.OutputStream v14;
+                java.io.BufferedWriter v13_1;
+                int v8_1 = com.mycompany.app.db.DbUtil.g(com.mycompany.app.db.book.DbBookIcon.d(p16).getWritableDatabase(), "DbBookIcon_table", 0, 0, 0, 0);
+                try {
+                    if ((v8_1 == 0) || (!v8_1.moveToFirst())) {
+                        v7_0 = 0;
+                        v13_1 = 0;
+                        v14 = 0;
+                        if (v8_1 != 0) {
+                            v8_1.close();
+                        }
+                        if (v13_1 != null) {
+                            try {
+                                v13_1.close();
+                            } catch (Exception v0_21) {
+                                v0_21.printStackTrace();
+                            }
+                        }
+                        if (v14 != null) {
+                            try {
+                                v14.close();
+                            } catch (Exception v0_0) {
+                                v0_0.printStackTrace();
+                            }
+                        }
+                        if (v7_0 != 0) {
+                            return new java.io.File(p17);
+                        } else {
+                            Exception v0_4 = new java.io.File(p17);
+                            if (v0_4.exists()) {
+                                v0_4.delete();
+                            }
+                            return 0;
+                        }
+                    } else {
+                        int v9_1 = v8_1.getColumnIndex("_host");
+                        int v10_1 = v8_1.getColumnIndex("_icon");
+                        int v11_1 = v8_1.getColumnIndex("_time");
+                        int v12_1 = v8_1.getColumnIndex("_count");
+                        v13_1 = 0;
+                        v14 = 0;
+                        while(true) {
+                            if (v13_1 != null) {
+                                if (com.mycompany.app.main.MainUtil.Z(v13_1)) {
+                                    if (com.mycompany.app.main.MainUtil.b0(v13_1, "_host", v8_1.getString(v9_1))) {
+                                        if (com.mycompany.app.main.MainUtil.X(v13_1, "_icon", v8_1.getBlob(v10_1))) {
+                                            if (com.mycompany.app.main.MainUtil.a0(v13_1, "_time", v8_1.getLong(v11_1))) {
+                                                if (com.mycompany.app.main.MainUtil.Y(v13_1, "_count", v8_1.getInt(v12_1))) {
+                                                    try {
+                                                        if (!v8_1.moveToNext()) {
+                                                            break;
+                                                        }
+                                                        v7_2 = 0;
+                                                    } catch (Exception v0_6) {
+                                                        v7_0 = 1;
+                                                        v0_6.printStackTrace();
+                                                    }
+                                                }
+                                            } else {
+                                            }
+                                        } else {
+                                        }
+                                    } else {
+                                    }
+                                } else {
+                                }
+                            } else {
+                                try {
+                                    v14 = com.mycompany.app.main.MainUtil.a1(p17, v7_2);
+                                    v13_1 = new java.io.BufferedWriter(new java.io.OutputStreamWriter(v14, java.nio.charset.StandardCharsets.UTF_8));
+                                } catch (Exception v0_10) {
+                                    v0_10.printStackTrace();
+                                }
+                                if (v13_1 != null) {
+                                }
+                            }
+                            v7_0 = 0;
+                        }
+                        v7_0 = 1;
+                    }
+                } catch (Exception v0_6) {
+                    v7_0 = 0;
+                    v13_1 = 0;
+                    v14 = 0;
+                }
+            } catch (Exception v0_6) {
+                v7_0 = 0;
+                v8_1 = 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public static android.graphics.Bitmap b(android.content.Context p8, String p9)
+    {
+        if ((p8 != null) && (!android.text.TextUtils.isEmpty(p9))) {
+            if (!com.mycompany.app.main.MainUtil.N5(p9)) {
+                try {
+                    byte[] v9_3;
+                    android.graphics.Bitmap v8_2 = com.mycompany.app.db.DbUtil.g(com.mycompany.app.db.book.DbBookIcon.d(p8).getWritableDatabase(), "DbBookIcon_table", new String[] {"_icon"}), "_host=?", new String[] {p9}), 0);
+                    try {
+                        if ((v8_2 == null) || (!v8_2.moveToFirst())) {
+                            v9_3 = 0;
+                            if (v8_2 != null) {
+                                v8_2.close();
+                            }
+                            if ((v9_3 != null) && (v9_3.length > 0)) {
+                                return com.mycompany.app.main.BitmapUtil.a(v9_3, v9_3.length);
+                            }
+                        } else {
+                            v9_3 = v8_2.getBlob(v8_2.getColumnIndex("_icon"));
+                        }
+                    } catch (byte[] v9_1) {
+                        v9_1.printStackTrace();
+                    }
+                } catch (byte[] v9_1) {
+                    v8_2 = 0;
+                }
+            } else {
+                return com.mycompany.app.main.BitmapUtil.e(p8.getResources(), com.mycompany.app.soulbrowser.R$drawable.baseline_search_youtube);
+            }
+        }
+        return 0;
+    }
+
+    public static com.mycompany.app.db.book.DbBookIcon d(android.content.Context p5)
+    {
+        if (com.mycompany.app.db.book.DbBookIcon.c == null) {
+            if (com.mycompany.app.db.book.DbBookIcon.c == null) {
+                com.mycompany.app.db.book.DbBookIcon.c = new com.mycompany.app.db.book.DbBookIcon(com.mycompany.app.main.MainUtil.Q(p5), "DbBookIcon.db", 0, 1);
+            }
+        }
+        return com.mycompany.app.db.book.DbBookIcon.c;
+    }
+
+    public final void onCreate(android.database.sqlite.SQLiteDatabase p2)
+    {
+        p2.execSQL("CREATE TABLE DbBookIcon_table (_id INTEGER PRIMARY KEY, _host TEXT, _icon BLOB, _time INTEGER, _count INTEGER, _rsv1 TEXT, _rsv2 TEXT, _rsv3 TEXT, _rsv4 INTEGER, _rsv5 INTEGER, _rsv6 INTEGER);");
+        return;
+    }
+
+    public final void onUpgrade(android.database.sqlite.SQLiteDatabase p1, int p2, int p3)
+    {
+        p1.execSQL("DROP TABLE IF EXISTS DbBookIcon_table");
+        p1.execSQL("CREATE TABLE DbBookIcon_table (_id INTEGER PRIMARY KEY, _host TEXT, _icon BLOB, _time INTEGER, _count INTEGER, _rsv1 TEXT, _rsv2 TEXT, _rsv3 TEXT, _rsv4 INTEGER, _rsv5 INTEGER, _rsv6 INTEGER);");
+        return;
+    }
+}

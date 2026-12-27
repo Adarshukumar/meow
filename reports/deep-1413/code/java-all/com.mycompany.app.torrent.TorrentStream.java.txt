@@ -1,0 +1,156 @@
+package com.mycompany.app.torrent;
+public final class TorrentStream {
+    public final String a;
+    public final com.mycompany.app.torrent.TorrentStream$TorrentListener b;
+    public boolean c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public java.util.concurrent.CountDownLatch g;
+    public com.frostwire.jlibtorrent.SessionManager h;
+    public com.mycompany.app.torrent.Torrent i;
+    public android.os.HandlerThread j;
+    public android.os.Handler k;
+    public android.os.HandlerThread l;
+    public android.os.Handler m;
+    public final com.mycompany.app.torrent.TorAlertDhtListener n;
+    public final com.mycompany.app.torrent.TorAlertAddListener o;
+
+    public TorrentStream(String p2, com.mycompany.app.torrent.TorrentStream$TorrentListener p3)
+    {
+        this.n = new com.mycompany.app.torrent.TorrentStream$7();
+        this.o = new com.mycompany.app.torrent.TorrentStream$8(this);
+        this.a = p2;
+        this.b = p3;
+        this.a();
+        return;
+    }
+
+    public final void a()
+    {
+        android.os.Handler v0_0 = this.j;
+        if ((v0_0 == null) || (this.h == null)) {
+            if (((this.c) || (this.d)) && (v0_0 != null)) {
+                v0_0.interrupt();
+            }
+            this.c = 1;
+            this.d = 0;
+            this.g = new java.util.concurrent.CountDownLatch(1);
+            android.os.Handler v0_4 = new android.os.HandlerThread("TORRENT_THREAD");
+            this.j = v0_4;
+            v0_4.start();
+            android.os.Handler v0_6 = new android.os.Handler(this.j.getLooper());
+            this.k = v0_6;
+            v0_6.post(new com.mycompany.app.torrent.TorrentStream$1(this));
+            return;
+        } else {
+            android.os.Handler v0_7 = this.k;
+            if ((v0_7 != null) && (!this.f)) {
+                this.e = 1;
+                this.f = 0;
+                v0_7.removeCallbacksAndMessages(0);
+                android.os.Handler v0_8 = this.h;
+                if (v0_8.d != null) {
+                    android.os.Handler v0_9 = v0_8.d;
+                    if (com.frostwire.jlibtorrent.swig.libtorrent_jni.session_handle_is_paused(v0_9.a, v0_9)) {
+                        this.k.post(new com.mycompany.app.torrent.TorrentStream$4(this));
+                    }
+                }
+                android.os.Handler v0_12 = this.h;
+                if (v0_12.d != null) {
+                    android.os.Handler v0_13 = v0_12.d;
+                    if (com.frostwire.jlibtorrent.swig.libtorrent_jni.session_handle_is_dht_running(v0_13.a, v0_13)) {
+                        return;
+                    }
+                }
+                this.k.post(new com.mycompany.app.torrent.TorrentStream$5(this));
+            }
+            return;
+        }
+    }
+
+    public final void b()
+    {
+        android.os.Handler v0 = this.k;
+        if (v0 != null) {
+            if ((this.e) && (!this.f)) {
+                v0.post(new com.mycompany.app.torrent.TorrentStream$6(this));
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void c(android.content.Context p3, String p4, String p5)
+    {
+        if ((!this.c) && (!this.d)) {
+            this.a();
+        }
+        if ((!this.e) && (!this.f)) {
+            this.e = 1;
+            this.f = 0;
+            android.os.Handler v0_3 = new android.os.HandlerThread("STREAM_THREAD");
+            this.l = v0_3;
+            v0_3.start();
+            android.os.Handler v0_6 = new android.os.Handler(this.l.getLooper());
+            this.m = v0_6;
+            v0_6.post(new com.mycompany.app.torrent.TorrentStream$2(this, p3, p4, p5));
+        }
+        return;
+    }
+
+    public final void d()
+    {
+        if (!this.f) {
+            this.e = 0;
+            this.f = 1;
+            com.mycompany.app.torrent.TorrentStream$3 v1_10 = this.k;
+            if (v1_10 != null) {
+                v1_10.removeCallbacksAndMessages(0);
+            }
+            com.mycompany.app.torrent.TorrentStream$3 v1_0 = this.m;
+            if (v1_0 != null) {
+                v1_0.removeCallbacksAndMessages(0);
+            }
+            com.mycompany.app.torrent.TorrentStream$3 v1_1 = this.i;
+            if ((v1_1 != null) && (this.h != null)) {
+                com.mycompany.app.torrent.TorrentStream$3 v1_2 = v1_1.a;
+                if (v1_2 != null) {
+                    com.mycompany.app.torrent.TorrentStream$3 v1_3 = v1_2.a;
+                    com.frostwire.jlibtorrent.swig.libtorrent_jni.torrent_handle_pause__SWIG_1(v1_3.a, v1_3);
+                }
+                this.h.f(0, this.i);
+                long v0_2 = this.h;
+                com.mycompany.app.torrent.TorrentStream$3 v1_6 = this.i.a;
+                if (v0_2.d != null) {
+                    boolean v3_4 = v1_6.a;
+                    if (com.frostwire.jlibtorrent.swig.libtorrent_jni.torrent_handle_is_valid(v3_4.a, v3_4)) {
+                        long v0_3;
+                        com.frostwire.jlibtorrent.swig.session v6 = v0_2.d;
+                        com.frostwire.jlibtorrent.swig.torrent_handle v9 = v1_6.a;
+                        if (v9 != null) {
+                            v0_3 = v9.a;
+                        } else {
+                            v0_3 = 0;
+                        }
+                        com.frostwire.jlibtorrent.swig.libtorrent_jni.session_handle_remove_torrent__SWIG_1(v6.a, v6, v0_3, v9);
+                    }
+                }
+                this.i = 0;
+                new Thread(new com.mycompany.app.torrent.TorrentStream$3(this)).start();
+            }
+            long v0_6 = this.l;
+            if (v0_6 != 0) {
+                v0_6.interrupt();
+            }
+            long v0_7 = this.b;
+            if (v0_7 != 0) {
+                v0_7.f();
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+}

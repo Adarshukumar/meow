@@ -1,0 +1,288 @@
+package com.mycompany.app.db.book;
+public class DbTabState extends android.database.sqlite.SQLiteOpenHelper {
+    public static com.mycompany.app.db.book.DbTabState c;
+
+    public static java.io.File a(android.content.Context p17, String p18)
+    {
+        if ((p17 != 0) && (!android.text.TextUtils.isEmpty(p18))) {
+            int v8_0 = 0;
+            try {
+                int v15_0;
+                java.io.OutputStream v16;
+                int v8_1;
+                int v9_1 = com.mycompany.app.db.DbUtil.g(com.mycompany.app.db.book.DbTabState.b(p17).getWritableDatabase(), "DbTabState_table", 0, 0, 0, 0);
+                try {
+                    if ((v9_1 == 0) || (!v9_1.moveToFirst())) {
+                        v8_1 = 0;
+                        v15_0 = 0;
+                        v16 = 0;
+                        if (v9_1 != 0) {
+                            v9_1.close();
+                        }
+                        if (v15_0 != 0) {
+                            try {
+                                v15_0.close();
+                            } catch (Exception v0_2) {
+                                v0_2.printStackTrace();
+                            }
+                        }
+                        if (v16 != null) {
+                            try {
+                                v16.close();
+                            } catch (Exception v0_4) {
+                                v0_4.printStackTrace();
+                            }
+                        }
+                        if (v8_1 != 0) {
+                            return new java.io.File(p18);
+                        } else {
+                            Exception v0_8 = new java.io.File(p18);
+                            if (v0_8.exists()) {
+                                v0_8.delete();
+                            }
+                            return 0;
+                        }
+                    } else {
+                        int v10_1 = v9_1.getColumnIndex("_secret");
+                        int v11_1 = v9_1.getColumnIndex("_uid");
+                        int v12_1 = v9_1.getColumnIndex("_path");
+                        int v13_1 = v9_1.getColumnIndex("_state");
+                        int v14_1 = v9_1.getColumnIndex("_pages");
+                        v15_0 = 0;
+                        v16 = 0;
+                        while(true) {
+                            if (v15_0 != 0) {
+                                try {
+                                    if (com.mycompany.app.main.MainUtil.Z(v15_0)) {
+                                        if (com.mycompany.app.main.MainUtil.Y(v15_0, "_secret", v9_1.getInt(v10_1))) {
+                                            if (com.mycompany.app.main.MainUtil.a0(v15_0, "_uid", v9_1.getLong(v11_1))) {
+                                                if (com.mycompany.app.main.MainUtil.b0(v15_0, "_path", v9_1.getString(v12_1))) {
+                                                    if (com.mycompany.app.main.MainUtil.b0(v15_0, "_state", v9_1.getString(v13_1))) {
+                                                        if (com.mycompany.app.main.MainUtil.b0(v15_0, "_pages", v9_1.getString(v14_1))) {
+                                                            try {
+                                                                if (!v9_1.moveToNext()) {
+                                                                    break;
+                                                                }
+                                                                v8_0 = 0;
+                                                            } catch (Exception v0_1) {
+                                                                v8_1 = 1;
+                                                                v0_1.printStackTrace();
+                                                            }
+                                                        }
+                                                    } else {
+                                                    }
+                                                } else {
+                                                }
+                                            } else {
+                                            }
+                                        } else {
+                                        }
+                                    } else {
+                                    }
+                                } catch (Exception v0_1) {
+                                    v8_1 = 0;
+                                }
+                            } else {
+                                try {
+                                    int v7_0 = com.mycompany.app.main.MainUtil.a1(p18, v8_0);
+                                    try {
+                                        int v17_1 = v15_0;
+                                        try {
+                                            v15_0 = new java.io.BufferedWriter(new java.io.OutputStreamWriter(v7_0, java.nio.charset.StandardCharsets.UTF_8));
+                                            v16 = v7_0;
+                                        } catch (Exception v0_10) {
+                                            v16 = v7_0;
+                                            try {
+                                                v0_10.printStackTrace();
+                                                v15_0 = v17_1;
+                                            } catch (Exception v0_1) {
+                                                v8_1 = 0;
+                                                v15_0 = v17_1;
+                                            }
+                                        }
+                                        if (v15_0 != 0) {
+                                        }
+                                    } catch (Exception v0_10) {
+                                        v17_1 = v15_0;
+                                    }
+                                } catch (Exception v0_10) {
+                                    v17_1 = v15_0;
+                                }
+                            }
+                            v8_1 = 0;
+                        }
+                        v8_1 = 1;
+                    }
+                } catch (Exception v0_1) {
+                    v8_1 = 0;
+                    v15_0 = 0;
+                    v16 = 0;
+                }
+            } catch (Exception v0_1) {
+                v8_1 = 0;
+                v9_1 = 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public static com.mycompany.app.db.book.DbTabState b(android.content.Context p5)
+    {
+        if (com.mycompany.app.db.book.DbTabState.c == null) {
+            if (com.mycompany.app.db.book.DbTabState.c == null) {
+                com.mycompany.app.db.book.DbTabState.c = new com.mycompany.app.db.book.DbTabState(com.mycompany.app.main.MainUtil.Q(p5), "DbTabState.db", 0, 1);
+            }
+        }
+        return com.mycompany.app.db.book.DbTabState.c;
+    }
+
+    public static com.mycompany.app.db.book.DbTabState$StateItem d(android.content.Context p9, long p10)
+    {
+        java.util.ArrayList v0_0 = 0;
+        if ((p9 != null) && (p10 > 0)) {
+            int v10_1 = 0;
+            try {
+                int v2_1;
+                String[] v1_1;
+                String v3_4;
+                com.mycompany.app.db.book.DbTabState$StateItem v11_1 = com.mycompany.app.db.DbUtil.g(com.mycompany.app.db.book.DbTabState.b(p9).getWritableDatabase(), "DbTabState_table", new String[] {"_state", "_pages"}), "_uid=?", new String[] {Long.toString(p10)}), 0);
+                try {
+                    if ((v11_1 == null) || (!v11_1.moveToFirst())) {
+                        v1_1 = 0;
+                        v2_1 = 0;
+                        v3_4 = 0;
+                        if (v11_1 != null) {
+                            v11_1.close();
+                        }
+                        if (v3_4 != null) {
+                            String v3_9;
+                            com.mycompany.app.db.book.DbTabState$StateItem v11_3 = new com.mycompany.app.db.book.DbTabState$StateItem();
+                            if (!android.text.TextUtils.isEmpty(v1_1)) {
+                                try {
+                                    String[] v1_4 = android.util.Base64.decode(v1_1, 2);
+                                } catch (String[] v1_6) {
+                                    v1_6.printStackTrace();
+                                    v3_9 = 0;
+                                } catch (String[] v1_5) {
+                                    v1_5.printStackTrace();
+                                }
+                                if (v1_4 == null) {
+                                } else {
+                                    if (v1_4.length != 0) {
+                                        v3_9 = new android.os.Bundle();
+                                        v3_9.putByteArray("WEBVIEW_CHROMIUM_STATE", v1_4);
+                                    } else {
+                                    }
+                                }
+                            }
+                            v11_3.a = v3_9;
+                            if ((com.mycompany.app.pref.PrefZtwo.A) && (!android.text.TextUtils.isEmpty(v2_1))) {
+                                String[] v1_10 = v2_1.split("!@!");
+                                if ((v1_10 != null) && (v1_10.length != 0)) {
+                                    int v2_5 = v1_10.length;
+                                    while (v10_1 < v2_5) {
+                                        String v3_11 = com.mycompany.app.main.MainUtil.L2(p9, v1_10[v10_1]);
+                                        if (!android.text.TextUtils.isEmpty(v3_11)) {
+                                            com.mycompany.app.web.WebNestFrame$PageItem v4_4 = new com.mycompany.app.web.WebNestFrame$PageItem();
+                                            v4_4.e = v3_11;
+                                            if (v0_0 == null) {
+                                                v0_0 = new java.util.ArrayList();
+                                            }
+                                            v0_0.add(v4_4);
+                                        }
+                                        v10_1++;
+                                    }
+                                }
+                            }
+                            v11_3.b = v0_0;
+                            return v11_3;
+                        } else {
+                            return 0;
+                        }
+                    } else {
+                        v1_1 = v11_1.getString(v11_1.getColumnIndex("_state"));
+                        try {
+                            if (!com.mycompany.app.pref.PrefZtwo.A) {
+                                v2_1 = 0;
+                            } else {
+                                v2_1 = v11_1.getString(v11_1.getColumnIndex("_pages"));
+                            }
+                        } catch (int v2_0) {
+                            v2_0.printStackTrace();
+                            v2_1 = 0;
+                        }
+                        v3_4 = 1;
+                    }
+                } catch (int v2_0) {
+                    v1_1 = 0;
+                }
+            } catch (int v2_0) {
+                v11_1 = 0;
+                v1_1 = 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public static void e(android.content.Context p1, String p2, String[] p3)
+    {
+        if (p1 != null) {
+            com.mycompany.app.db.DbUtil.a(com.mycompany.app.db.book.DbTabState.b(p1).getWritableDatabase(), "DbTabState_table", p2, p3);
+        }
+        return;
+    }
+
+    public static void g(android.content.Context p7, long p8, String p10, android.os.Bundle p11, String p12)
+    {
+        if ((p7 != null) && (p8 > 0)) {
+            String[] v0_2 = new String[] {Long.toString(p8)});
+            android.database.sqlite.SQLiteDatabase v7_1 = com.mycompany.app.db.book.DbTabState.b(p7).getWritableDatabase();
+            String v2_0 = 0;
+            int v4 = com.mycompany.app.db.DbUtil.d(v7_1, "DbTabState_table", 0, "_uid=?", v0_2);
+            if (v4 != 0) {
+                if (p11 != null) {
+                    try {
+                        Exception v11_1 = p11.getByteArray("WEBVIEW_CHROMIUM_STATE");
+                    } catch (Exception v11_3) {
+                        v11_3.printStackTrace();
+                    } catch (Exception v11_2) {
+                        v11_2.printStackTrace();
+                    }
+                    if (v11_1 != null) {
+                        if (v11_1.length != 0) {
+                            v2_0 = android.util.Base64.encodeToString(v11_1, 2);
+                        } else {
+                        }
+                    }
+                }
+                Exception v11_5 = new android.content.ContentValues();
+                v11_5.put("_secret", Integer.valueOf(com.mycompany.app.pref.PrefSync.h));
+                v11_5.put("_uid", Long.valueOf(p8));
+                v11_5.put("_path", p10);
+                v11_5.put("_state", v2_0);
+                v11_5.put("_pages", p12);
+                if (v4 != 1) {
+                    com.mycompany.app.db.DbUtil.e(v7_1, "DbTabState_table", v11_5);
+                } else {
+                    com.mycompany.app.db.DbUtil.h(v7_1, "DbTabState_table", v11_5, "_uid=?", v0_2);
+                }
+            }
+        }
+        return;
+    }
+
+    public final void onCreate(android.database.sqlite.SQLiteDatabase p2)
+    {
+        p2.execSQL("CREATE TABLE DbTabState_table (_id INTEGER PRIMARY KEY, _secret INTEGER, _uid INTEGER, _path TEXT, _state TEXT, _pages TEXT, _ads TEXT, _rsv1 TEXT, _rsv2 TEXT, _rsv3 TEXT, _rsv4 INTEGER, _rsv5 INTEGER, _rsv6 INTEGER);");
+        return;
+    }
+
+    public final void onUpgrade(android.database.sqlite.SQLiteDatabase p1, int p2, int p3)
+    {
+        p1.execSQL("DROP TABLE IF EXISTS DbTabState_table");
+        p1.execSQL("CREATE TABLE DbTabState_table (_id INTEGER PRIMARY KEY, _secret INTEGER, _uid INTEGER, _path TEXT, _state TEXT, _pages TEXT, _ads TEXT, _rsv1 TEXT, _rsv2 TEXT, _rsv3 TEXT, _rsv4 INTEGER, _rsv5 INTEGER, _rsv6 INTEGER);");
+        return;
+    }
+}

@@ -1,0 +1,137 @@
+package com.mycompany.app.vpn;
+public class VpnAdapter {
+    public final com.mycompany.app.vpn.VpnSvc a;
+    public com.mycompany.app.vpn.VpnListener b;
+    public android.os.ParcelFileDescriptor c;
+    public intra.Tunnel d;
+
+    public VpnAdapter(com.mycompany.app.vpn.VpnSvc p5)
+    {
+        this.a = p5;
+        this.b = new com.mycompany.app.vpn.VpnListener();
+        android.os.ParcelFileDescriptor v0_2 = 0;
+        if (p5 != null) {
+            Exception v5_3 = new android.net.VpnService$Builder(p5).setSession("Soul DNS").setMtu(1500).addAddress("10.111.222.1", 24).addRoute("0.0.0.0", 0).addDnsServer("10.111.222.3").addAllowedApplication(p5.getPackageName()).allowBypass();
+            if (android.os.Build$VERSION.SDK_INT >= 29) {
+                com.google.android.gms.internal.ads.f.q(v5_3);
+            }
+            v0_2 = v5_3.establish();
+        }
+        this.c = v0_2;
+        return;
+    }
+
+    public static com.mycompany.app.vpn.VpnAdapter$VpnItem c(com.mycompany.app.vpn.VpnSvc p7)
+    {
+        int v2_0 = 0;
+        if ((com.mycompany.app.pref.PrefTts.w != -1) || ((android.text.TextUtils.isEmpty(com.mycompany.app.pref.PrefTts.x)) || (android.text.TextUtils.isEmpty(com.mycompany.app.pref.PrefTts.y)))) {
+            com.mycompany.app.vpn.VpnAdapter$VpnItem v7_1 = p7.getResources();
+            String v0_2 = com.mycompany.app.pref.PrefTts.w;
+            if ((v0_2 >= null) && (v0_2 < 18)) {
+                String v0_4 = v7_1.getStringArray(com.mycompany.app.soulbrowser.R$array.urls);
+                int v2_2 = v7_1.getStringArray(com.mycompany.app.soulbrowser.R$array.ips);
+                if ((v0_4 != null) && ((v2_2 != 0) && ((v0_4.length == 18) && (v2_2.length == 18)))) {
+                    com.mycompany.app.vpn.VpnAdapter$VpnItem v7_3 = new com.mycompany.app.vpn.VpnAdapter$VpnItem();
+                    int v1_2 = com.mycompany.app.pref.PrefTts.w;
+                    v7_3.a = v0_4[v1_2];
+                    v7_3.b = v2_2[v1_2];
+                    return v7_3;
+                } else {
+                    String v0_8 = new com.mycompany.app.vpn.VpnAdapter$VpnItem();
+                    v0_8.a = v7_1.getString(com.mycompany.app.soulbrowser.R$string.url0);
+                    v0_8.b = v7_1.getString(com.mycompany.app.soulbrowser.R$string.ips0);
+                    return v0_8;
+                }
+            } else {
+                com.mycompany.app.pref.PrefTts.w = 0;
+                String v0_11 = new com.mycompany.app.vpn.VpnAdapter$VpnItem();
+                v0_11.a = v7_1.getString(com.mycompany.app.soulbrowser.R$string.url0);
+                v0_11.b = v7_1.getString(com.mycompany.app.soulbrowser.R$string.ips0);
+                return v0_11;
+            }
+        } else {
+            com.mycompany.app.vpn.VpnAdapter$VpnItem v7_7 = new com.mycompany.app.vpn.VpnAdapter$VpnItem();
+            v7_7.a = com.mycompany.app.pref.PrefTts.x;
+            String v0_14 = com.mycompany.app.pref.PrefTts.y;
+            StringBuilder v3_2 = 0;
+            if (!android.text.TextUtils.isEmpty(v0_14)) {
+                String v0_15 = v0_14.split(",");
+                if ((v0_15 == null) || (v0_15.length != 4)) {
+                    v7_7.b = v3_2;
+                    return v7_7;
+                }
+                while (v2_0 < 4) {
+                    com.mycompany.app.vpn.VpnAdapter$VpnItem v4_1 = v0_15[v2_0];
+                    if ((!android.text.TextUtils.isEmpty(v4_1)) && (!"x".equals(v4_1))) {
+                        if (v3_2 != null) {
+                            v3_2.append(",");
+                        } else {
+                            v3_2 = new StringBuilder();
+                        }
+                        v3_2.append(v4_1);
+                    }
+                    v2_0++;
+                }
+                v3_2 = v3_2.toString();
+            }
+            v7_7.b = v3_2;
+            return v7_7;
+        }
+    }
+
+    public final declared_synchronized void a()
+    {
+        java.io.IOException v0_0 = this.d;
+        if (v0_0 != null) {
+            v0_0.disconnect();
+            this.d = 0;
+        }
+        java.io.IOException v0_2 = this.c;
+        if (v0_2 != null) {
+            try {
+                v0_2.close();
+            } catch (java.io.IOException v0_3) {
+                v0_3.printStackTrace();
+            }
+            this.c = 0;
+        }
+        this.b = 0;
+        return;
+    }
+
+    public final boolean b()
+    {
+        if (this.c != null) {
+            if (this.d == null) {
+                Exception v0_9 = this.a;
+                try {
+                    long v4_2 = com.mycompany.app.vpn.VpnAdapter.c(v0_9);
+                    doh.Transport v3_0 = tun2socks.Tun2socks.newDoHTransport(v4_2.a, v4_2.b, v0_9, 0, this.b);
+                } catch (Exception v0_2) {
+                    v0_2.printStackTrace();
+                } catch (Exception v0_1) {
+                    v0_1.printStackTrace();
+                }
+                doh.Transport v7 = v3_0;
+                if (v7 != null) {
+                    try {
+                        this.d = tun2socks.Tun2socks.connectIntraTunnel(((long) this.c.getFd()), "10.111.222.3:53", v7, this.a, this.b);
+                        return 1;
+                    } catch (Exception v0_8) {
+                        v0_8.printStackTrace();
+                        return 0;
+                    } catch (Exception v0_7) {
+                        v0_7.printStackTrace();
+                        return 0;
+                    }
+                } else {
+                    return 0;
+                }
+            } else {
+                return 1;
+            }
+        } else {
+            return 0;
+        }
+    }
+}

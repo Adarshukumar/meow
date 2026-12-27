@@ -1,0 +1,105 @@
+package com.mycompany.app.video;
+public class VideoAudio {
+    public android.content.Context a;
+    public com.mycompany.app.video.VideoAudio$AudioListener b;
+    public android.media.MediaPlayer c;
+    public com.mycompany.app.video.VideoAudio$PlayTask d;
+    public boolean e;
+    public boolean f;
+    public String g;
+    public int h;
+    public android.media.MediaPlayer i;
+
+    public final void a(boolean p4)
+    {
+        if (this.c != null) {
+            int v0_1 = this.b;
+            if ((v0_1 != 0) && (this.e)) {
+                if ((p4 == null) || (!v0_1.b())) {
+                    if (this.c.isPlaying()) {
+                        this.c.pause();
+                    }
+                } else {
+                    if (!this.c.isPlaying()) {
+                        if (!this.f) {
+                            this.c.start();
+                        } else {
+                            this.d(0, this.h, this.g, 0);
+                        }
+                    }
+                }
+            }
+        }
+        return;
+    }
+
+    public final void b(int p4)
+    {
+        android.media.MediaPlayer v0_0 = this.c;
+        if ((v0_0 != null) && ((this.b != null) && (this.e))) {
+            android.media.MediaPlayer v0_2 = v0_0.getDuration();
+            if (v0_2 > null) {
+                int v4_1 = (p4 + this.h);
+                if ((v4_1 >= 0) && (v4_1 <= v0_2)) {
+                    this.c.seekTo(v4_1);
+                    this.a(1);
+                } else {
+                    this.a(0);
+                }
+            } else {
+                this.a(1);
+                return;
+            }
+        }
+        return;
+    }
+
+    public final void c()
+    {
+        android.media.MediaPlayer v0_0 = this.c;
+        if ((v0_0 != null) && ((this.b != null) && (this.e))) {
+            this.f = 1;
+            if (v0_0.isPlaying()) {
+                this.c.pause();
+            }
+        }
+        return;
+    }
+
+    public final void d(String p5, int p6, String p7, boolean p8)
+    {
+        if ((!p8) || (!com.mycompany.app.main.MainUtil.V4(p7, this.g))) {
+            int v0_2 = this.d;
+            if (v0_2 != 0) {
+                v0_2.c = 1;
+            }
+            this.d = 0;
+            this.e = 0;
+            this.f = 0;
+            android.content.Context v2_1 = this.c;
+            this.i = v2_1;
+            this.c = 0;
+            if (v2_1 != null) {
+                com.mycompany.app.main.MainApp.H(this.a, new com.mycompany.app.video.VideoAudio$4(this));
+            }
+            this.g = p7;
+            this.h = p6;
+            com.mycompany.app.video.VideoAudio$PlayTask v6_2 = new android.media.MediaPlayer();
+            this.c = v6_2;
+            v6_2.setOnPreparedListener(new com.mycompany.app.video.VideoAudio$1(this));
+            this.c.setOnSeekCompleteListener(new com.mycompany.app.video.VideoAudio$2(this));
+            this.c.setOnCompletionListener(new com.mycompany.app.video.VideoAudio$3(this));
+            com.mycompany.app.video.VideoAudio$PlayTask v6_5 = this.d;
+            if (v6_5 != null) {
+                v6_5.c = 1;
+            }
+            this.d = 0;
+            com.mycompany.app.video.VideoAudio$PlayTask v6_7 = new com.mycompany.app.video.VideoAudio$PlayTask(this, p5, p8);
+            this.d = v6_7;
+            v6_7.b(this.a);
+            return;
+        } else {
+            return;
+        }
+    }
+}

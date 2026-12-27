@@ -1,0 +1,15 @@
+package com.mycompany.app.ocr;
+public class OcrExecutor implements java.util.concurrent.Executor {
+    public java.util.concurrent.Executor c;
+
+    public final void execute(Runnable p3)
+    {
+        if (p3 != null) {
+            java.util.concurrent.Executor v0 = this.c;
+            if (v0 != null) {
+                v0.execute(new com.mycompany.app.ocr.OcrExecutor$1(this, p3));
+            }
+        }
+        return;
+    }
+}

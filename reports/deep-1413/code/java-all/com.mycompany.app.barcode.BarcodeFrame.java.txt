@@ -1,0 +1,121 @@
+package com.mycompany.app.barcode;
+public class BarcodeFrame extends android.view.View {
+    public com.mycompany.app.barcode.BarcodeFrame$BarcodeListener c;
+    public android.graphics.Paint j;
+    public android.graphics.Paint k;
+    public final float l;
+    public final float m;
+    public float n;
+    public float o;
+    public float p;
+    public float q;
+    public android.text.StaticLayout r;
+
+    public BarcodeFrame(android.content.Context p2, android.util.AttributeSet p3)
+    {
+        super(p2, p3);
+        android.graphics.Paint v2_6 = ((float) com.mycompany.app.main.MainApp.w1);
+        super.l = v2_6;
+        super.m = (v2_6 / 1090519040);
+        android.graphics.Paint v2_11 = new android.graphics.Paint();
+        super.j = v2_11;
+        v2_11.setAntiAlias(1);
+        super.j.setStyle(android.graphics.Paint$Style.FILL);
+        super.j.setColor(1879048192);
+        android.graphics.Paint v2_5 = new android.graphics.Paint();
+        super.k = v2_5;
+        v2_5.setAntiAlias(1);
+        super.k.setStyle(android.graphics.Paint$Style.STROKE);
+        super.k.setStrokeWidth((super.l / 1082130432));
+        return;
+    }
+
+    public final void onDraw(android.graphics.Canvas p12)
+    {
+        if ((this.j != null) && (this.k != null)) {
+            int v6_1 = this.getWidth();
+            float v7_1 = this.getHeight();
+            float v8_1 = ((float) v6_1);
+            float v3_4 = v8_1;
+            p12.drawRect(0, 0, v3_4, this.p, this.j);
+            p12.drawRect(0, this.q, v3_4, ((float) v7_1), this.j);
+            p12.drawRect(0, this.p, this.n, this.q, this.j);
+            p12.drawRect(this.o, this.p, v8_1, this.q, this.j);
+            float v1_9 = this.m;
+            float v7_0 = (this.n + v1_9);
+            float v8_0 = (this.p + v1_9);
+            float v9 = (this.o - v1_9);
+            float v10_1 = (this.q - v1_9);
+            this.k.setColor(1895825407);
+            float v1_11 = v7_0;
+            float v3_7 = v9;
+            p12.drawLine(v1_11, v8_0, v3_7, v8_0, this.k);
+            float v4_8 = v10_1;
+            p12.drawLine(v1_11, v10_1, v3_7, v4_8, this.k);
+            float v2_10 = v8_0;
+            p12.drawLine(v1_11, v2_10, v7_0, v4_8, this.k);
+            p12.drawLine(v9, v2_10, v9, v4_8, this.k);
+            this.k.setColor(-1);
+            p12.drawLine(v7_0, (v8_0 - this.m), v7_0, (v8_0 + this.l), this.k);
+            p12.drawLine((v7_0 - this.m), v8_0, (v7_0 + this.l), v8_0, this.k);
+            p12.drawLine(v9, (v8_0 - this.m), v9, (v8_0 + this.l), this.k);
+            p12.drawLine((v9 + this.m), v8_0, (v9 - this.l), v8_0, this.k);
+            p12.drawLine(v7_0, (v10_1 + this.m), v7_0, (v10_1 - this.l), this.k);
+            p12.drawLine((v7_0 - this.m), v10_1, (v7_0 + this.l), v10_1, this.k);
+            p12.drawLine(v9, (v10_1 + this.m), v9, (v10_1 - this.l), this.k);
+            p12.drawLine((v9 + this.m), v10_1, (v9 - this.l), v10_1, this.k);
+            android.text.StaticLayout v0_14 = this.r;
+            if (v0_14 != null) {
+                p12.translate((((float) (v6_1 - v0_14.getWidth())) / 1073741824), (v10_1 + ((float) com.mycompany.app.main.MainApp.a1)));
+                this.r.draw(p12);
+            }
+        }
+        return;
+    }
+
+    public final void onSizeChanged(int p5, int p6, int p7, int p8)
+    {
+        super.onSizeChanged(p5, p6, p7, p8);
+        float v7_2 = (Math.min(p5, p6) - (com.mycompany.app.main.MainApp.Z0 * 2));
+        com.mycompany.app.barcode.BarcodeFrame$BarcodeListener v5_9 = (((float) p5) / 1073741824);
+        String v0_0 = (((float) p6) / 1073741824);
+        android.text.Layout$Alignment v1_1 = (((float) v7_2) / 1073741824);
+        float v2 = (v1_1 / 1073741824);
+        this.n = (v5_9 - v1_1);
+        this.o = (v5_9 + v1_1);
+        this.p = ((v0_0 - v1_1) - v2);
+        this.q = ((v0_0 + v1_1) - v2);
+        if (v7_2 > 0) {
+            com.mycompany.app.barcode.BarcodeFrame$BarcodeListener v5_5 = new android.text.TextPaint();
+            v5_5.setAntiAlias(1);
+            v5_5.setTextSize(((float) com.mycompany.app.main.MainApp.w1));
+            v5_5.setColor(-1);
+            v5_5.setTypeface(android.graphics.Typeface.create(android.graphics.Typeface.DEFAULT, 0));
+            this.r = com.mycompany.app.main.MainUtil.k3(this.getResources().getString(com.mycompany.app.soulbrowser.R$string.barcode_guide), v5_5, v7_2, android.text.Layout$Alignment.ALIGN_CENTER);
+        }
+        com.mycompany.app.barcode.BarcodeFrame$BarcodeListener v5_7 = this.c;
+        if (v5_7 != null) {
+            v5_7.a(((int) (((((float) p6) - this.q) - ((float) com.mycompany.app.main.MainApp.Z0)) / 1073741824)));
+        }
+        return;
+    }
+
+    public void setListener(com.mycompany.app.barcode.BarcodeFrame$BarcodeListener p1)
+    {
+        this.c = p1;
+        return;
+    }
+
+    public void setVisibility(int p1)
+    {
+        int v1_1;
+        super.setVisibility(p1);
+        if (p1 != 0) {
+            v1_1 = 0;
+        } else {
+            v1_1 = 1;
+        }
+        this.setKeepScreenOn(v1_1);
+        return;
+    }
+}

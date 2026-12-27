@@ -1,0 +1,310 @@
+package com.mycompany.app.down;
+public class DownSaveZip {
+
+    public static void a(int p19, int p20, int p21, android.content.Context p22, com.mycompany.app.main.MainDownSvc$DownZipListener p23, java.util.List p24)
+    {
+        if ((p24 != null) && ((p23 != null) && ((p19 >= 0) && (p19 < p24.size())))) {
+            com.mycompany.app.main.MainItem$ChildItem v10_1 = ((com.mycompany.app.main.MainItem$ChildItem) p24.get(p19));
+            if (v10_1 != null) {
+                if (v10_1.d != 3) {
+                    if ((!android.text.TextUtils.isEmpty(v10_1.o)) && (!android.text.TextUtils.isEmpty(v10_1.g))) {
+                        v10_1.d = 1;
+                        long v4_9 = com.mycompany.app.main.MainUtil.E3(0, 0, p22, v10_1.o, v10_1.p, 0);
+                        long v7_2 = 0;
+                        if (v4_9 != 0) {
+                            String v9_0;
+                            if (new java.io.File(v10_1.g).length() <= 0) {
+                                long v14_3;
+                                int v15_0;
+                                int v16;
+                                StringBuilder v8_0;
+                                int v17;
+                                int v0_5;
+                                long v7_1;
+                                v4_9.setDoInput(1);
+                                v4_9.connect();
+                                int v0_33 = com.mycompany.app.main.MainUtil.g3(v4_9.getResponseCode());
+                                if (v0_33 != 1) {
+                                    if (v0_33 != 2) {
+                                        v14_3 = v4_9.getInputStream();
+                                        try {
+                                            v15_0 = com.mycompany.app.main.MainUtil.a1(v10_1.g, 0);
+                                            int v0_36 = 1024;
+                                            try {
+                                                long v7_8 = new byte[1024];
+                                                v8_0 = p21;
+                                                v17 = 0;
+                                                try {
+                                                    while (p23.isRunning()) {
+                                                        String v9_6 = v14_3.read(v7_8, 0, v0_36);
+                                                        if (v9_6 == -1) {
+                                                            break;
+                                                        }
+                                                        try {
+                                                            v15_0.write(v7_8, 0, v9_6);
+                                                            v0_36 = 1024;
+                                                            v8_0 = 0;
+                                                            v17 = 1;
+                                                        } catch (int v0_1) {
+                                                            v8_0 = 0;
+                                                            v17 = 1;
+                                                            v0_1.printStackTrace();
+                                                            break;
+                                                        } catch (int v0_40) {
+                                                            long v7_0 = v0_40;
+                                                            int v0_3 = 0;
+                                                            v8_0 = 0;
+                                                            v17 = 1;
+                                                            v7_0.printStackTrace();
+                                                            long v7_3 = v0_3;
+                                                            v9_0 = 0;
+                                                            v16 = 0;
+                                                            if (v15_0 != 0) {
+                                                                try {
+                                                                    v15_0.close();
+                                                                } catch (int v0_10) {
+                                                                    v0_10.printStackTrace();
+                                                                }
+                                                            }
+                                                            if (v14_3 != 0) {
+                                                                try {
+                                                                    v14_3.close();
+                                                                } catch (int v0_11) {
+                                                                    v0_11.printStackTrace();
+                                                                }
+                                                            }
+                                                            v4_9.disconnect();
+                                                            if (v9_0 != null) {
+                                                                if (new java.io.File(v10_1.g).length() <= 0) {
+                                                                    v9_0 = 0;
+                                                                } else {
+                                                                    v9_0 = 1;
+                                                                }
+                                                            }
+                                                            if (p23.isRunning()) {
+                                                                if (v9_0 == null) {
+                                                                    com.mycompany.app.down.DownSaveZip.c(p22, p24, p19, v7_3, v8_0, v10_1, v16, v17, p23);
+                                                                    return;
+                                                                } else {
+                                                                    if (!com.mycompany.app.compress.Compress.C(v10_1.g, 1, 1)) {
+                                                                        String v9_3;
+                                                                        int v0_19 = v10_1.g;
+                                                                        if (!android.text.TextUtils.isEmpty(v0_19)) {
+                                                                            String v3_3 = com.mycompany.app.main.MainUtil.k5(p22, v0_19);
+                                                                            long v4_2 = com.mycompany.app.main.MainUtil.b1(p22, v0_19);
+                                                                            long v7_5 = com.mycompany.app.main.MainUtil.Z0(p22, v0_19);
+                                                                            StringBuilder v8_3 = v7_5.lastIndexOf(".");
+                                                                            if ((v8_3 > null) && (v8_3 < v7_5.length())) {
+                                                                                v7_5 = v7_5.substring(0, v8_3);
+                                                                            }
+                                                                            String v3_4;
+                                                                            StringBuilder v8_5 = new StringBuilder();
+                                                                            v8_5.append(v4_2);
+                                                                            v8_5.append("/");
+                                                                            v8_5.append(v7_5);
+                                                                            if (v3_3 == null) {
+                                                                                v3_4 = ".jpg";
+                                                                            } else {
+                                                                                v3_4 = ".gif";
+                                                                            }
+                                                                            v8_5.append(v3_4);
+                                                                            String v3_5 = v8_5.toString();
+                                                                            if (new java.io.File(v3_5).length() > 0) {
+                                                                                v3_5 = com.mycompany.app.main.MainUtil.D2(v3_5);
+                                                                            }
+                                                                            v9_3 = v3_5;
+                                                                            com.mycompany.app.main.MainUtil.W5(p22, v0_19, v9_3);
+                                                                        } else {
+                                                                            v9_3 = 0;
+                                                                        }
+                                                                        v10_1.g = v9_3;
+                                                                    }
+                                                                    v10_1.d = 3;
+                                                                    p23.b(p24);
+                                                                    return;
+                                                                }
+                                                            } else {
+                                                                return;
+                                                            }
+                                                            return;
+                                                        }
+                                                    }
+                                                } catch (int v0_1) {
+                                                } catch (int v0_2) {
+                                                    v7_0 = v0_2;
+                                                    v0_3 = 0;
+                                                }
+                                                v7_1 = p23.isRunning();
+                                                v0_5 = 0;
+                                                v16 = 0;
+                                                v9_0 = v7_1;
+                                                v7_3 = v0_5;
+                                            } catch (int v0_38) {
+                                                v8_0 = p21;
+                                                v7_0 = v0_38;
+                                                v0_3 = 0;
+                                                v17 = 0;
+                                            }
+                                        } catch (int v0_37) {
+                                            v8_0 = p21;
+                                            v7_0 = v0_37;
+                                            v0_3 = 0;
+                                        }
+                                    } else {
+                                        int v0_7 = v4_9.getHeaderField("Location");
+                                        if ((android.webkit.URLUtil.isNetworkUrl(v0_7)) && (!v0_7.equals(v10_1.o))) {
+                                            v7_2 = v0_7;
+                                        }
+                                        v8_0 = p21;
+                                        v16 = v7_2;
+                                        v0_5 = 0;
+                                        v7_1 = 0;
+                                        v14_3 = 0;
+                                        v15_0 = 0;
+                                        v17 = 0;
+                                    }
+                                    v15_0 = 0;
+                                } else {
+                                    v0_5 = (p20 + 1);
+                                    v8_0 = p21;
+                                    v16 = 0;
+                                }
+                            } else {
+                                v10_1.g = com.mycompany.app.main.MainUtil.D2(v10_1.g);
+                            }
+                        } else {
+                            if (p23.isRunning()) {
+                                com.mycompany.app.down.DownSaveZip.c(p22, p24, p19, 0, p21, v10_1, 0, 0, p23);
+                                return;
+                            } else {
+                                return;
+                            }
+                        }
+                    } else {
+                        if (p23.isRunning()) {
+                            v10_1.d = 4;
+                            p23.b(p24);
+                        } else {
+                            return;
+                        }
+                    }
+                } else {
+                    p23.b(p24);
+                    return;
+                }
+            } else {
+                return;
+            }
+        }
+        return;
+    }
+
+    public static void b(int p9, int p10, int p11, android.content.Context p12, com.mycompany.app.main.MainDownSvc$DownZipListener p13, java.util.List p14)
+    {
+        if ((p14 != null) && (p13 != null)) {
+            int v0 = p14.size();
+            int v1 = 0;
+            while ((v1 < p9) && (p13.isRunning())) {
+                com.mycompany.app.main.MainItem$ChildItem v2_0 = ((p11 * v1) + p10);
+                if (v2_0 >= v0) {
+                    break;
+                }
+                try {
+                    com.mycompany.app.down.DownSaveZip.a(v2_0, 0, 0, p12, p13, p14);
+                } catch (int v3_1) {
+                    v3_1.printStackTrace();
+                    com.mycompany.app.main.MainItem$ChildItem v2_2 = ((com.mycompany.app.main.MainItem$ChildItem) p14.get(v2_0));
+                    if (v2_2 != null) {
+                        v2_2.d = 4;
+                        p13.b(p14);
+                    } else {
+                        return;
+                    }
+                }
+                v1++;
+            }
+        }
+        return;
+    }
+
+    public static void c(android.content.Context p16, java.util.List p17, int p18, int p19, int p20, com.mycompany.app.main.MainItem$ChildItem p21, String p22, boolean p23, com.mycompany.app.main.MainDownSvc$DownZipListener p24)
+    {
+        com.mycompany.app.down.DownSaveZip$1 v1_0 = p20;
+        if (p24 != null) {
+            com.mycompany.app.main.MainItem$ChildItem v6_0;
+            long v13;
+            int v4_4;
+            if (p19 <= 0) {
+                if (android.text.TextUtils.isEmpty(p22)) {
+                    if ((p23) || (android.text.TextUtils.isEmpty(p21.p))) {
+                        if (p20 >= com.mycompany.app.pref.PrefZone.e0) {
+                            p21.d = 4;
+                            p24.b(p17);
+                            return;
+                        } else {
+                            v1_0 = (p20 + 1);
+                            v4_4 = 2000;
+                            v6_0 = v1_0;
+                            v13 = v4_4;
+                            if (v13 != 0) {
+                                android.os.Handler v15 = p24.a();
+                                if (v15 != null) {
+                                    try {
+                                        com.mycompany.app.main.MainDownSvc$DownZipListener v8_0 = new com.mycompany.app.down.DownSaveZip$1;
+                                        OutOfMemoryError v0_1 = v8_0;
+                                        v8_0(p16, p17, p18, p19, v6_0, p21, p24);
+                                        v15.postDelayed(v0_1, v13);
+                                    } catch (OutOfMemoryError v0_2) {
+                                        v0_2.printStackTrace();
+                                        p21.d = 4;
+                                        p24.b(p17);
+                                    }
+                                    return;
+                                } else {
+                                    p21.d = 4;
+                                    p24.b(p17);
+                                    return;
+                                }
+                            } else {
+                                com.mycompany.app.down.DownSaveZip.d(p16, p17, p18, p19, v6_0, p21, p24);
+                                return;
+                            }
+                        }
+                    } else {
+                        p21.p = 0;
+                    }
+                } else {
+                    p21.o = p22;
+                }
+                v6_0 = p20;
+                v13 = 0;
+            } else {
+                if (p19 >= 360) {
+                    p21.d = 4;
+                    p24.b(p17);
+                    return;
+                } else {
+                    v4_4 = 10000;
+                }
+            }
+        } else {
+            return;
+        }
+    }
+
+    public static void d(android.content.Context p8, java.util.List p9, int p10, int p11, int p12, com.mycompany.app.main.MainItem$ChildItem p13, com.mycompany.app.main.MainDownSvc$DownZipListener p14)
+    {
+        if ((p13 != null) && (p14 != null)) {
+            try {
+                com.mycompany.app.down.DownSaveZip$2 v7 = new com.mycompany.app.down.DownSaveZip$2;
+                v7(p10, p11, p12, p8, p14, p9);
+                com.mycompany.app.main.MainApp.H(p8, v7);
+            } catch (int v8_1) {
+                v8_1.printStackTrace();
+                p13.d = 4;
+                p14.b(p9);
+            }
+        }
+        return;
+    }
+}

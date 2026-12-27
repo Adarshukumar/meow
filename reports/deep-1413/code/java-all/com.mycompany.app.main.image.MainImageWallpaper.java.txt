@@ -1,0 +1,233 @@
+package com.mycompany.app.main.image;
+public class MainImageWallpaper extends com.mycompany.app.main.MainActivity {
+    public static final synthetic int q1;
+    public android.content.Context N0;
+    public android.net.Uri O0;
+    public String P0;
+    public String Q0;
+    public String R0;
+    public boolean S0;
+    public com.mycompany.app.view.MySizeFrame T0;
+    public com.mycompany.app.view.MySizeImage U0;
+    public android.widget.LinearLayout V0;
+    public android.widget.TextView W0;
+    public com.mycompany.app.view.MyLineText X0;
+    public com.mycompany.app.view.MyCoverView Y0;
+    public com.mycompany.app.view.MyFadeFrame Z0;
+    public com.mycompany.app.zoom.ZoomImageAttacher a1;
+    public boolean b1;
+    public boolean c1;
+    public boolean d1;
+    public com.mycompany.app.view.MyDialogBottom e1;
+    public com.mycompany.app.setting.SettingListAdapter f1;
+    public boolean g1;
+    public boolean h1;
+    public com.bumptech.glide.RequestManager i1;
+    public android.net.Uri j1;
+    public String k1;
+    public final com.mycompany.app.view.MyGlideTarget l1;
+    public android.net.Uri m1;
+    public String n1;
+    public final com.mycompany.app.view.MyGlideTarget o1;
+    public long p1;
+
+    public MainImageWallpaper()
+    {
+        this.l1 = new com.mycompany.app.main.image.MainImageWallpaper$9(this);
+        this.o1 = new com.mycompany.app.main.image.MainImageWallpaper$11(this);
+        return;
+    }
+
+    public static void j0(com.mycompany.app.main.image.MainImageWallpaper p4)
+    {
+        if (!com.mycompany.app.pref.PrefMain.g) {
+            p4.getClass();
+        } else {
+            if ((p4.Z0 == null) && (p4.T0 != null)) {
+                new androidx.asynclayoutinflater.view.AsyncLayoutInflater(p4).a(com.mycompany.app.soulbrowser.R$layout.guide_image_pinch, p4.T0, new com.mycompany.app.main.image.MainImageWallpaper$5(p4));
+            }
+        }
+        return;
+    }
+
+    public static void k0(com.mycompany.app.main.image.MainImageWallpaper p1)
+    {
+        com.mycompany.app.main.image.MainImageWallpaper$14 v0_0 = p1.Y0;
+        if ((v0_0 == null) || (!v0_0.f())) {
+            if (!p1.d1) {
+                p1.b0(new com.mycompany.app.main.image.MainImageWallpaper$14(p1));
+            }
+        } else {
+            com.mycompany.app.main.MainUtil.x7(p1, com.mycompany.app.soulbrowser.R$string.wait_retry);
+        }
+        return;
+    }
+
+    public final void finish()
+    {
+        if (!this.d1) {
+            super.finish();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void l0()
+    {
+        int v0_0 = this.f1;
+        if (v0_0 != 0) {
+            v0_0.w();
+            this.f1 = 0;
+        }
+        int v0_1 = this.e1;
+        if (v0_1 != 0) {
+            v0_1.dismiss();
+            this.e1 = 0;
+            this.h1 = 0;
+            com.mycompany.app.main.MainUtil.c7(this, 0);
+        }
+        return;
+    }
+
+    public final void onBackPressed()
+    {
+        if (!this.d1) {
+            super.onBackPressed();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onCreate(android.os.Bundle p4)
+    {
+        super.onCreate(p4);
+        this.N0 = this.getApplicationContext();
+        if (!this.getIntent().getBooleanExtra("EXTRA_ICON", 0)) {
+            com.mycompany.app.view.MyLineText v4_7 = this.getIntent().getStringExtra("EXTRA_PATH");
+            this.P0 = v4_7;
+            if (!android.text.TextUtils.isEmpty(v4_7)) {
+                this.Q0 = this.getIntent().getStringExtra("EXTRA_TYPE");
+                this.R0 = this.getIntent().getStringExtra("EXTRA_REFERER");
+                this.S0 = this.getIntent().getBooleanExtra("EXTRA_SHORT", 0);
+            } else {
+                com.mycompany.app.main.MainUtil.x7(this, com.mycompany.app.soulbrowser.R$string.invalid_path);
+                this.finish();
+                return;
+            }
+        } else {
+            com.mycompany.app.view.MyLineText v4_18 = this.getIntent().getData();
+            this.O0 = v4_18;
+            if (v4_18 != null) {
+                this.Q0 = this.getIntent().getType();
+                this.S0 = 1;
+            } else {
+                com.mycompany.app.main.MainUtil.x7(this, com.mycompany.app.soulbrowser.R$string.invalid_path);
+                this.finish();
+                return;
+            }
+        }
+        this.L0 = new com.mycompany.app.main.image.MainImageWallpaper$15();
+        this.g0();
+        this.setContentView(com.mycompany.app.soulbrowser.R$layout.main_image_wallpaper);
+        this.T0 = ((com.mycompany.app.view.MySizeFrame) this.findViewById(com.mycompany.app.soulbrowser.R$id.main_layout));
+        this.U0 = ((com.mycompany.app.view.MySizeImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.image_view));
+        this.V0 = ((android.widget.LinearLayout) this.findViewById(com.mycompany.app.soulbrowser.R$id.button_view));
+        this.W0 = ((android.widget.TextView) this.findViewById(com.mycompany.app.soulbrowser.R$id.apply_view));
+        this.X0 = ((com.mycompany.app.view.MyLineText) this.findViewById(com.mycompany.app.soulbrowser.R$id.cancel_view));
+        this.Y0 = ((com.mycompany.app.view.MyCoverView) this.findViewById(com.mycompany.app.soulbrowser.R$id.load_view));
+        this.initMainScreenOn(this.T0);
+        this.b1 = 1;
+        com.mycompany.app.view.MyLineText v4_45 = this.Y0;
+        if (v4_45 != null) {
+            v4_45.j();
+        }
+        this.U0.setListener(new com.mycompany.app.main.image.MainImageWallpaper$1(this));
+        if (this.S0) {
+            this.W0.setText(com.mycompany.app.soulbrowser.R$string.apply);
+        }
+        this.W0.setOnClickListener(new com.mycompany.app.main.image.MainImageWallpaper$2(this));
+        this.X0.setOnClickListener(new com.mycompany.app.main.image.MainImageWallpaper$3(this));
+        return;
+    }
+
+    public final void onDestroy()
+    {
+        super.onDestroy();
+        com.mycompany.app.zoom.ZoomImageAttacher v0_0 = this.T0;
+        if (v0_0 != null) {
+            v0_0.c = 0;
+            this.T0 = 0;
+        }
+        com.mycompany.app.zoom.ZoomImageAttacher v0_5 = this.U0;
+        if (v0_5 != null) {
+            v0_5.c = 0;
+            this.U0 = 0;
+        }
+        com.mycompany.app.zoom.ZoomImageAttacher v0_1 = this.X0;
+        if (v0_1 != null) {
+            v0_1.q();
+            this.X0 = 0;
+        }
+        com.mycompany.app.zoom.ZoomImageAttacher v0_2 = this.Y0;
+        if (v0_2 != null) {
+            v0_2.g();
+            this.Y0 = 0;
+        }
+        com.mycompany.app.zoom.ZoomImageAttacher v0_3 = this.Z0;
+        if (v0_3 != null) {
+            v0_3.d();
+            this.Z0 = 0;
+        }
+        com.mycompany.app.zoom.ZoomImageAttacher v0_4 = this.a1;
+        if (v0_4 != null) {
+            v0_4.r();
+            this.a1 = 0;
+        }
+        this.N0 = 0;
+        this.O0 = 0;
+        this.P0 = 0;
+        this.Q0 = 0;
+        this.R0 = 0;
+        this.V0 = 0;
+        this.W0 = 0;
+        this.i1 = 0;
+        return;
+    }
+
+    public final void onPause()
+    {
+        super.onPause();
+        if (this.h1) {
+            com.mycompany.app.main.MainUtil.c7(this, 0);
+        }
+        if (this.isFinishing()) {
+            this.l0();
+            com.mycompany.app.main.MainApp.K1 = 0;
+        }
+        return;
+    }
+
+    public final void onResume()
+    {
+        super.onResume();
+        if (this.h1) {
+            com.mycompany.app.main.MainUtil.c7(this, 1);
+        }
+        android.os.Handler v0_2 = this.E0;
+        if (v0_2 != null) {
+            v0_2.post(new com.mycompany.app.main.image.MainImageWallpaper$4(this));
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onWindowFocusChanged(boolean p1)
+    {
+        super.onWindowFocusChanged(p1);
+        this.g0();
+        return;
+    }
+}

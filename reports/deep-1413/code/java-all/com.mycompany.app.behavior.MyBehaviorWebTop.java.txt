@@ -1,0 +1,22 @@
+package com.mycompany.app.behavior;
+public class MyBehaviorWebTop extends androidx.coordinatorlayout.widget.CoordinatorLayout$Behavior {
+
+    public final boolean h(android.view.View p1, android.view.View p2)
+    {
+        int v1_1;
+        if (p2.getId() != com.mycompany.app.soulbrowser.R$id.top_view) {
+            v1_1 = 0;
+        } else {
+            v1_1 = 1;
+        }
+        return v1_1;
+    }
+
+    public final boolean j(androidx.coordinatorlayout.widget.CoordinatorLayout p2, android.view.View p3, android.view.View p4)
+    {
+        if ((p3 != null) && (p4 != 0)) {
+            p3.setTranslationY((p4.getTranslationY() + ((float) p4.getBottom())));
+        }
+        return 1;
+    }
+}

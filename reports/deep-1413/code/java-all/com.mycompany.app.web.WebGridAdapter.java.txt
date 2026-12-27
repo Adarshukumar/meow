@@ -1,0 +1,562 @@
+package com.mycompany.app.web;
+public class WebGridAdapter extends androidx.recyclerview.widget.RecyclerView$Adapter {
+    public final android.content.Context c;
+    public com.mycompany.app.view.MyManagerGrid d;
+    public java.util.List e;
+    public String f;
+    public int g;
+    public boolean h;
+    public boolean[] i;
+    public int j;
+    public com.nostra13.universalimageloader.core.DisplayImageOptions k;
+    public boolean[] l;
+    public boolean[] m;
+    public boolean[] n;
+    public int[] o;
+    public com.mycompany.app.web.WebGridAdapter$WebGridListener p;
+    public final int q;
+    public int r;
+
+    public WebGridAdapter(android.content.Context p1, String p2, int p3, com.mycompany.app.view.MyManagerGrid p4, int p5)
+    {
+        this.c = p1;
+        this.f = p2;
+        this.g = p3;
+        this.q = p5;
+        this.d = p4;
+        com.nostra13.universalimageloader.core.DisplayImageOptions$Builder v1_2 = new com.nostra13.universalimageloader.core.DisplayImageOptions$Builder();
+        v1_2.h = 1;
+        v1_2.i = 1;
+        v1_2.a(android.graphics.Bitmap$Config.RGB_565);
+        v1_2.q = new com.nostra13.universalimageloader.core.display.NoneBitmapDisplayer();
+        this.k = new com.nostra13.universalimageloader.core.DisplayImageOptions(v1_2);
+        return;
+    }
+
+    public static com.mycompany.app.web.WebGridAdapter$WebGridHolder w(android.view.View p2)
+    {
+        if (p2 != null) {
+            com.mycompany.app.web.WebGridAdapter$WebGridHolder v2_1 = p2.getTag();
+            if (v2_1 != null) {
+                if ((v2_1 instanceof com.mycompany.app.web.WebGridAdapter$WebGridHolder)) {
+                    return ((com.mycompany.app.web.WebGridAdapter$WebGridHolder) v2_1);
+                } else {
+                    return 0;
+                }
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final void A(boolean p2, boolean p3)
+    {
+        p3 = this.v();
+        if (p3 != 0) {
+            if (this.h) {
+                boolean[] v0_1 = this.i;
+                if (v0_1 != null) {
+                    com.mycompany.app.main.MainUtil.b(v0_1, p2);
+                    if (p2 == 0) {
+                        p3 = 0;
+                    }
+                    if (p3 != this.j) {
+                        this.j = p3;
+                    } else {
+                        return;
+                    }
+                } else {
+                    return;
+                }
+            }
+            this.s(1);
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void B(int p3, boolean p4)
+    {
+        if (this.h != p4) {
+            this.h = p4;
+            boolean[] v4_3 = this.v();
+            if (v4_3 != null) {
+                if (!this.h) {
+                    this.i = 0;
+                    this.j = 0;
+                } else {
+                    boolean[] v4_1 = new boolean[v4_3];
+                    this.i = v4_1;
+                    com.mycompany.app.main.MainUtil.b(v4_1, 0);
+                    if (p3 >= 0) {
+                        boolean[] v4_2 = this.i;
+                        if (p3 < v4_2.length) {
+                            v4_2[p3] = 1;
+                            this.j = 1;
+                            this.s(0);
+                            return;
+                        }
+                    }
+                    this.j = 0;
+                }
+                this.s(0);
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void C(java.util.List p3)
+    {
+        if (!this.h) {
+            this.e = p3;
+            int[] v3_2 = this.v();
+            if (v3_2 <= null) {
+                this.l = 0;
+                this.m = 0;
+                this.n = 0;
+                this.o = 0;
+            } else {
+                if (this.q != 0) {
+                    boolean[] v1_1 = new boolean[v3_2];
+                    this.l = v1_1;
+                    this.m = 0;
+                    this.n = 0;
+                } else {
+                    this.l = 0;
+                    boolean[] v0_1 = new boolean[v3_2];
+                    this.m = v0_1;
+                    boolean[] v0_2 = new boolean[v3_2];
+                    this.n = v0_2;
+                }
+                int[] v3_1 = new int[v3_2];
+                this.o = v3_1;
+            }
+            this.e();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void D(int p5, String p6)
+    {
+        String v0_3;
+        if (this.y(p5)) {
+            v0_3 = ((String) this.e.get(p5));
+        } else {
+            v0_3 = 0;
+        }
+        if (v0_3 != null) {
+            boolean v1 = android.webkit.URLUtil.isNetworkUrl(p6);
+            if (v1) {
+                boolean[] v2_0 = this.l;
+                if ((v2_0 != null) && ((p5 >= 0) && (p5 < v2_0.length))) {
+                    if ((!v2_0[p5]) || (!v0_3.equals(p6))) {
+                        this.l[p5] = 1;
+                    } else {
+                        return;
+                    }
+                }
+            }
+            this.e.set(p5, p6);
+            com.mycompany.app.data.DataUrl.b(this.c).c(v0_3, p6);
+            if (v1) {
+                this.f(p5);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void E(int p6)
+    {
+        int v0_0 = this.i;
+        if ((v0_0 != 0) && ((p6 >= 0) && (p6 < v0_0.length))) {
+            int v0_6 = (v0_0[p6] ^ 1);
+            int v2 = this.v();
+            if (v2 != 0) {
+                boolean[] v3 = this.i;
+                if ((v3 != null) && ((p6 >= 0) && ((p6 < v3.length) && (v3[p6] != v0_6)))) {
+                    v3[p6] = v0_6;
+                    if (v0_6 == 0) {
+                        int v0_1 = this.j;
+                        if (v0_1 > 0) {
+                            this.j = (v0_1 - 1);
+                        }
+                    } else {
+                        int v0_3 = this.j;
+                        if (v0_3 < v2) {
+                            this.j = (v0_3 + 1);
+                        }
+                    }
+                    this.t(p6, 1);
+                }
+            }
+        }
+        return;
+    }
+
+    public final int b()
+    {
+        int v0_0 = this.r;
+        if (v0_0 == 0) {
+            int v0_1 = this.e;
+            if (v0_1 != 0) {
+                return (v0_1.size() + 1);
+            } else {
+                return 0;
+            }
+        } else {
+            return v0_0;
+        }
+    }
+
+    public final int d(int p1)
+    {
+        if (this.y(p1)) {
+            return 0;
+        } else {
+            return 1;
+        }
+    }
+
+    public final void l(androidx.recyclerview.widget.RecyclerView$ViewHolder p14, int p15)
+    {
+        com.mycompany.app.view.MyThumbView v0_0 = ((com.mycompany.app.web.WebGridAdapter$WebGridHolder) p14).a;
+        if (v0_0 != null) {
+            v0_0.setTag(((com.mycompany.app.web.WebGridAdapter$WebGridHolder) p14));
+            com.nostra13.universalimageloader.core.DisplayImageOptions v3_0 = 0;
+            com.mycompany.app.web.WebGridAdapter$4 v4_2 = 8;
+            if (this.y(p15)) {
+                android.widget.TextView v1_5;
+                v0_0.setBackground(0);
+                v0_0.setOnClickListener(0);
+                v0_0.setVisibility(0);
+                com.mycompany.app.view.MyThumbView v0_1 = ((com.mycompany.app.web.WebGridAdapter$WebGridHolder) p14).t;
+                v0_1.setTag(((com.mycompany.app.web.WebGridAdapter$WebGridHolder) p14));
+                v0_1.setOnClickListener(new com.mycompany.app.web.WebGridAdapter$2(this));
+                v0_1.setOnLongClickListener(new com.mycompany.app.web.WebGridAdapter$3(this));
+                android.widget.TextView v1_4 = this.i;
+                if ((v1_4 != null) && ((p15 >= null) && (p15 < v1_4.length))) {
+                    v1_5 = v1_4[p15];
+                } else {
+                    v1_5 = 0;
+                }
+                int v5_5 = ((com.mycompany.app.web.WebGridAdapter$WebGridHolder) p14).u;
+                if (v1_5 == null) {
+                    v5_5.b(0);
+                } else {
+                    v5_5.e(0);
+                }
+                int v6_3 = ((com.mycompany.app.web.WebGridAdapter$WebGridHolder) p14).w;
+                v6_3.o(this.h, 0);
+                v6_3.l(v1_5, 0);
+                if (this.h) {
+                    v4_2 = 0;
+                }
+                android.widget.TextView v1_7 = ((com.mycompany.app.web.WebGridAdapter$WebGridHolder) p14).x;
+                v1_7.setVisibility(v4_2);
+                com.mycompany.app.web.WebGridAdapter$4 v4_3 = this.v();
+                if (v4_3 != null) {
+                    v1_7.setText(com.mycompany.app.main.MainUtil.U2((p15 + 1), v4_3));
+                } else {
+                    v1_7.setText("0 / 0");
+                }
+                int v14_15 = ((com.mycompany.app.web.WebGridAdapter$WebGridHolder) p14).v;
+                if ((v14_15 != 0) && (this.y(p15))) {
+                    com.mycompany.app.web.WebGridAdapter$4 v4_10;
+                    if (this.y(p15)) {
+                        v4_10 = ((String) this.e.get(p15));
+                    } else {
+                        v4_10 = 0;
+                    }
+                    if (!android.text.TextUtils.isEmpty(v4_10)) {
+                        int v5_9 = this.q;
+                        if ((v5_9 == 0) || (android.webkit.URLUtil.isNetworkUrl(v4_10))) {
+                            boolean[] v10_1 = this.l;
+                            if ((v10_1 != null) && ((p15 >= null) && (p15 < v10_1.length))) {
+                                v10_1[p15] = 1;
+                            }
+                            if (v5_9 != 2) {
+                                if (v5_9 != 1) {
+                                    int v5_10 = com.mycompany.app.main.MainUtil.G3(v4_10, 1);
+                                    if (!android.text.TextUtils.isEmpty(v5_10)) {
+                                        v14_15.setText(v5_10.toUpperCase(java.util.Locale.US));
+                                    } else {
+                                        v14_15.setText("None");
+                                    }
+                                } else {
+                                    v14_15.setText("JPG");
+                                }
+                            } else {
+                                v14_15.setText("WEBP");
+                            }
+                            int v5_0 = com.nostra13.universalimageloader.core.ImageLoader.g().h().a(com.nostra13.universalimageloader.utils.MemoryCacheUtils.a(2, v4_10));
+                            if (!com.mycompany.app.main.MainUtil.I5(v5_0)) {
+                                boolean v2_1;
+                                if (!com.mycompany.app.main.MainApp.B1) {
+                                    v2_1 = com.mycompany.app.soulbrowser.R$drawable.outline_image_black_web_24;
+                                } else {
+                                    v2_1 = com.mycompany.app.soulbrowser.R$drawable.outline_image_dark_web_24;
+                                }
+                                v0_1.setImageResource(v2_1);
+                                int v5_1 = this.n;
+                                if ((v5_1 == 0) || ((p15 < null) || ((p15 >= v5_1.length) || (v5_1[p15] == 0)))) {
+                                    v3_0 = this.f;
+                                }
+                                boolean v2_4 = new com.mycompany.app.main.MainItem$ViewItem();
+                                v2_4.a = 7;
+                                v2_4.q = v4_10;
+                                v2_4.r = v3_0;
+                                v2_4.f = p15;
+                                v2_4.t = 2;
+                                v2_4.u = 1;
+                                com.nostra13.universalimageloader.core.ImageLoader.g().d(v2_4, v0_1, this.k, new com.mycompany.app.web.WebGridAdapter$4(this));
+                            } else {
+                                if (!v5_0.hasAlpha()) {
+                                    v0_1.g(0, 0, 0);
+                                } else {
+                                    v0_1.g(v5_0.getWidth(), v5_0.getHeight(), -460552);
+                                }
+                                v0_1.setImageBitmap(v5_0);
+                            }
+                        } else {
+                            if (v5_9 != 2) {
+                                v14_15.setText("JPG");
+                            } else {
+                                v14_15.setText("WEBP");
+                            }
+                            com.nostra13.universalimageloader.core.ImageLoader v15_5;
+                            if (!com.mycompany.app.main.MainApp.B1) {
+                                v15_5 = com.mycompany.app.soulbrowser.R$drawable.outline_image_black_web_24;
+                            } else {
+                                v15_5 = com.mycompany.app.soulbrowser.R$drawable.outline_image_dark_web_24;
+                            }
+                            v0_1.setImageResource(v15_5);
+                        }
+                    } else {
+                        com.nostra13.universalimageloader.core.ImageLoader v15_7;
+                        v14_15.setText("None");
+                        if (!com.mycompany.app.main.MainApp.B1) {
+                            v15_7 = com.mycompany.app.soulbrowser.R$drawable.outline_error_black_web_24;
+                        } else {
+                            v15_7 = com.mycompany.app.soulbrowser.R$drawable.outline_error_dark_web_24;
+                        }
+                        v0_1.setImageResource(v15_7);
+                    }
+                }
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    v0_1.setBackColor(-1);
+                    v14_15.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.round_label);
+                    v14_15.setTextColor(-16777216);
+                    v1_7.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.round_label);
+                    v1_7.setTextColor(-16777216);
+                } else {
+                    v0_1.setBackColor(-14606047);
+                    v14_15.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.round_label_dark);
+                    v14_15.setTextColor(-328966);
+                    v1_7.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.round_label_dark);
+                    v1_7.setTextColor(-328966);
+                }
+            } else {
+                if (this.v() <= 20) {
+                    v0_0.setBackground(0);
+                    v0_0.setOnClickListener(0);
+                    v0_0.setVisibility(8);
+                } else {
+                    if ((v0_0 instanceof android.widget.ImageView)) {
+                        if (!com.mycompany.app.main.MainApp.B1) {
+                            ((android.widget.ImageView) v0_0).setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_list_footer_black_24);
+                        } else {
+                            ((android.widget.ImageView) v0_0).setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_list_footer_dark_24);
+                        }
+                    }
+                    int v14_12;
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        v14_12 = com.mycompany.app.soulbrowser.R$drawable.selector_normal;
+                    } else {
+                        v14_12 = com.mycompany.app.soulbrowser.R$drawable.selector_normal_dark;
+                    }
+                    v0_0.setBackgroundResource(v14_12);
+                    v0_0.setOnClickListener(new com.mycompany.app.web.WebGridAdapter$1(this));
+                    v0_0.setVisibility(0);
+                }
+            }
+        }
+        return;
+    }
+
+    public final androidx.recyclerview.widget.RecyclerView$ViewHolder m(androidx.recyclerview.widget.RecyclerView p5, int p6)
+    {
+        com.mycompany.app.web.WebGridAdapter$WebGridHolder v5_2;
+        if (p6 != 1) {
+            com.mycompany.app.web.WebGridAdapter$WebGridHolder v5_1 = com.mycompany.app.main.MainApp.o(p5.getContext()).inflate(com.mycompany.app.soulbrowser.R$layout.web_grid_item, p5, 0);
+            v5_1.setLayoutParams(new android.view.ViewGroup$LayoutParams(-1, this.g));
+            v5_2 = new com.mycompany.app.web.WebGridAdapter$WebGridHolder(v5_1, p6);
+        } else {
+            com.mycompany.app.web.WebGridAdapter$WebGridHolder v0_6 = new android.widget.ImageView(p5.getContext());
+            v0_6.setScaleType(android.widget.ImageView$ScaleType.CENTER_INSIDE);
+            v0_6.setLayoutParams(new android.view.ViewGroup$LayoutParams(-1, com.mycompany.app.main.MainApp.b1));
+            v5_2 = new com.mycompany.app.web.WebGridAdapter$WebGridHolder(v0_6, p6);
+        }
+        return v5_2;
+    }
+
+    public final void s(boolean p5)
+    {
+        int v0_0 = this.d;
+        if (v0_0 != 0) {
+            int v1 = v0_0.U0();
+            int v0_2 = (v0_0.V0() + 1);
+            android.view.View v2 = 0;
+            while (v1 < v0_2) {
+                android.view.View v3 = this.t(v1, p5);
+                if ((v2 == null) && (v3 != null)) {
+                    v2 = v3;
+                }
+                v1++;
+            }
+            if (v2 != null) {
+                v2.post(new com.mycompany.app.web.WebGridAdapter$5(this));
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final android.view.View t(int p6, boolean p7)
+    {
+        if (this.y(p6)) {
+            android.view.View v0_1 = this.d;
+            if (v0_1 != null) {
+                android.view.View v0_2 = v0_1.x(p6);
+                if (v0_2 != null) {
+                    com.mycompany.app.web.WebGridAdapter$WebGridHolder v2 = com.mycompany.app.web.WebGridAdapter.w(v0_2);
+                    if (v2 != null) {
+                        android.widget.TextView v6_1;
+                        boolean v1_0 = this.i;
+                        int v3 = 0;
+                        if ((v1_0) && ((p6 >= null) && (p6 < v1_0.length))) {
+                            v6_1 = v1_0[p6];
+                        } else {
+                            v6_1 = 0;
+                        }
+                        boolean v1_2 = v2.u;
+                        if (v6_1 == null) {
+                            v1_2.b(p7);
+                        } else {
+                            v1_2.e(p7);
+                        }
+                        com.mycompany.app.view.MyButtonCheck v4_1 = v2.w;
+                        v4_1.o(this.h, 0);
+                        v4_1.l(v6_1, p7);
+                        if (!this.h) {
+                            v3 = 8;
+                        }
+                        v2.x.setVisibility(v3);
+                        return v0_2;
+                    } else {
+                        return 0;
+                    }
+                } else {
+                    return 0;
+                }
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final java.util.ArrayList u()
+    {
+        java.util.ArrayList v1_0 = 0;
+        if (this.j > 0) {
+            java.util.ArrayList v0_3 = this.v();
+            if (v0_3 != null) {
+                if (!this.x()) {
+                    v1_0 = new java.util.ArrayList();
+                    int v2 = 0;
+                    while (v2 < v0_3) {
+                        String v3_2 = ((String) this.e.get(v2));
+                        if (v3_2 != null) {
+                            boolean v4_0 = this.i;
+                            if ((v4_0) && ((v2 >= 0) && ((v2 < v4_0.length) && (v4_0[v2])))) {
+                                v1_0.add(v3_2);
+                            }
+                        }
+                        v2++;
+                    }
+                } else {
+                    return new java.util.ArrayList(this.e);
+                }
+            } else {
+                return 0;
+            }
+        }
+        return v1_0;
+    }
+
+    public final int v()
+    {
+        int v0_0 = this.e;
+        if (v0_0 != 0) {
+            return v0_0.size();
+        } else {
+            return 0;
+        }
+    }
+
+    public final boolean x()
+    {
+        int v0 = this.v();
+        int v1 = 0;
+        if (v0 != 0) {
+            if (this.j == v0) {
+                v1 = 1;
+            }
+            return v1;
+        } else {
+            return 0;
+        }
+    }
+
+    public final boolean y(int p2)
+    {
+        int v0_0 = this.e;
+        if ((v0_0 != 0) && ((p2 >= 0) && (p2 < v0_0.size()))) {
+            return 1;
+        } else {
+            return 0;
+        }
+    }
+
+    public final void z()
+    {
+        this.r = this.b();
+        this.d = 0;
+        this.e = 0;
+        this.f = 0;
+        this.i = 0;
+        this.j = 0;
+        this.k = 0;
+        this.l = 0;
+        this.m = 0;
+        this.n = 0;
+        this.o = 0;
+        this.p = 0;
+        return;
+    }
+}

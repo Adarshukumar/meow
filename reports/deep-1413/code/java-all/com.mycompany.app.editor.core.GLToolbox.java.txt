@@ -1,0 +1,41 @@
+package com.mycompany.app.editor.core;
+public class GLToolbox {
+
+    public static void a(String p3)
+    {
+        int v0 = android.opengl.GLES20.glGetError();
+        if (v0 != 0) {
+            StringBuilder v2_1 = new StringBuilder();
+            v2_1.append(p3);
+            v2_1.append(": glError ");
+            v2_1.append(v0);
+            throw new RuntimeException(v2_1.toString());
+        } else {
+            return;
+        }
+    }
+
+    public static int b(int p3, String p4)
+    {
+        RuntimeException v0_0 = android.opengl.GLES20.glCreateShader(p3);
+        if (v0_0 != null) {
+            android.opengl.GLES20.glShaderSource(v0_0, p4);
+            android.opengl.GLES20.glCompileShader(v0_0);
+            String v4_4 = new int[1];
+            android.opengl.GLES20.glGetShaderiv(v0_0, 35713, v4_4, 0);
+            if (v4_4[0] == null) {
+                String v4_2 = android.opengl.GLES20.glGetShaderInfoLog(v0_0);
+                android.opengl.GLES20.glDeleteShader(v0_0);
+                StringBuilder v1_1 = new StringBuilder("Could not compile shader ");
+                v1_1.append(p3);
+                v1_1.append(":");
+                v1_1.append(v4_2);
+                throw new RuntimeException(v1_1.toString());
+            } else {
+                return v0_0;
+            }
+        } else {
+            return v0_0;
+        }
+    }
+}

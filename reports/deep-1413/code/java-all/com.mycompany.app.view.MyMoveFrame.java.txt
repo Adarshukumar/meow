@@ -1,0 +1,177 @@
+package com.mycompany.app.view;
+public class MyMoveFrame extends android.widget.FrameLayout {
+    public static final synthetic int F;
+    public int A;
+    public int B;
+    public int C;
+    public int D;
+    public android.animation.ValueAnimator E;
+    public com.mycompany.app.dialog.DialogSeekAudio$DialogSeekListener c;
+    public android.graphics.drawable.Drawable j;
+    public float k;
+    public android.graphics.Paint l;
+    public android.graphics.Paint m;
+    public int n;
+    public int o;
+    public int p;
+    public int q;
+    public int r;
+    public int s;
+    public int t;
+    public int u;
+    public int v;
+    public int w;
+    public int x;
+    public int y;
+    public int z;
+
+    public MyMoveFrame(android.content.Context p1, android.util.AttributeSet p2)
+    {
+        super(p1, p2);
+        return;
+    }
+
+    public final void a()
+    {
+        if (this.j != null) {
+            this.j = 0;
+            this.l = 0;
+            this.m = 0;
+            this.E = 0;
+            this.invalidate();
+            com.mycompany.app.dialog.DialogSeekAudio$DialogSeekListener v0_2 = this.c;
+            if (v0_2 != null) {
+                v0_2.a(this.D);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void b(int p6, int p7)
+    {
+        android.graphics.drawable.Drawable v0 = this.j;
+        if (v0 != null) {
+            int v1_0 = this.t;
+            int v3_2 = this.r;
+            if ((p6 + v1_0) > v3_2) {
+                p6 = (v3_2 - v1_0);
+            }
+            int v2_6 = this.u;
+            int v4 = this.s;
+            if ((p7 + v2_6) > v4) {
+                p7 = (v4 - v2_6);
+            }
+            if (p6 < 0) {
+                p6 = 0;
+            }
+            if (p7 < 0) {
+                p7 = 0;
+            }
+            this.z = p6;
+            this.A = p7;
+            int v2_0 = (v1_0 / 2);
+            this.B = (p6 + v2_0);
+            this.C = (v2_0 + p7);
+            int v2_3 = (com.mycompany.app.main.MainApp.a1 - com.mycompany.app.main.MainApp.w1);
+            int v1_2 = ((v1_0 - v2_3) / 2);
+            int v6_1 = (p6 + v1_2);
+            int v7_1 = (p7 + v1_2);
+            v0.setBounds(v6_1, v7_1, (v6_1 + v2_3), (v2_3 + v7_1));
+            this.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void dispatchDraw(android.graphics.Canvas p6)
+    {
+        super.dispatchDraw(p6);
+        if (this.j != null) {
+            android.graphics.drawable.Drawable v0_3 = this.l;
+            if (v0_3 != null) {
+                p6.drawCircle(((float) this.B), ((float) this.C), this.k, v0_3);
+            }
+            android.graphics.drawable.Drawable v0_1 = this.m;
+            if (v0_1 != null) {
+                p6.drawCircle(((float) this.B), ((float) this.C), (this.k - (((float) com.mycompany.app.main.MainApp.g1) / 1073741824)), v0_1);
+            }
+            this.j.draw(p6);
+        }
+        return;
+    }
+
+    public final boolean dispatchTouchEvent(android.view.MotionEvent p9)
+    {
+        int v2_0 = p9.getX();
+        long v3_5 = p9.getY();
+        int v4_3 = p9.getActionMasked();
+        if (v4_3 == 0) {
+            this.n = ((int) v2_0);
+            this.o = ((int) v3_5);
+        } else {
+            if (v4_3 != 1) {
+                if (v4_3 == 2) {
+                    if ((this.j != null) && (com.mycompany.app.main.MainUtil.F0(((float) this.n), v2_0, ((float) this.o), v3_5) >= (((float) com.mycompany.app.main.MainApp.y1) / 1073741824))) {
+                        android.animation.ValueAnimator v0_11 = ((int) v2_0);
+                        this.n = v0_11;
+                        com.mycompany.app.view.MyMoveFrame$2 v1_13 = ((int) v3_5);
+                        this.o = v1_13;
+                        this.b((v0_11 + this.p), (v1_13 + this.q));
+                        return super.dispatchTouchEvent(p9);
+                    }
+                } else {
+                    if (v4_3 != 3) {
+                        return super.dispatchTouchEvent(p9);
+                    }
+                }
+            }
+            if ((this.j != null) && (this.E == null)) {
+                int v2_8 = Math.round((((float) this.r) / 1077936128));
+                long v3_6 = this.z;
+                this.v = v3_6;
+                this.w = this.A;
+                int v4_2 = this.t;
+                int v7_1 = ((v4_2 / 2) + v3_6);
+                if (v7_1 >= v2_8) {
+                    long v3_7 = this.r;
+                    if (v7_1 <= (v3_7 - v2_8)) {
+                        this.D = 2;
+                        this.x = Math.round((((float) (v3_7 - v4_2)) / 1073741824));
+                    } else {
+                        this.D = 3;
+                        this.x = ((v3_7 - v4_2) - com.mycompany.app.main.MainApp.y1);
+                    }
+                } else {
+                    this.D = 1;
+                    this.x = com.mycompany.app.main.MainApp.y1;
+                }
+                int v2_19 = Math.round((((float) (this.s - this.u)) / 1073741824));
+                this.y = v2_19;
+                int v2_21 = com.mycompany.app.main.MainUtil.F0(((float) this.v), ((float) this.x), ((float) this.w), ((float) v2_19));
+                if (v2_21 > 0) {
+                    com.mycompany.app.view.MyMoveFrame$2 v1_15 = new float[2];
+                    v1_15[0] = v2_21;
+                    v1_15[1] = 0;
+                    android.animation.ValueAnimator v0_1 = android.animation.ValueAnimator.ofFloat(v1_15);
+                    this.E = v0_1;
+                    v0_1.setDuration(((long) ((1137180672 * v2_21) / ((float) Math.min(this.r, this.s)))));
+                    this.E.addUpdateListener(new com.mycompany.app.view.MyMoveFrame$1(this, v2_21));
+                    this.E.addListener(new com.mycompany.app.view.MyMoveFrame$2(this));
+                    this.E.start();
+                } else {
+                    this.a();
+                }
+            }
+        }
+        return super.dispatchTouchEvent(p9);
+    }
+
+    public void setMoveListener(com.mycompany.app.dialog.DialogSeekAudio$DialogSeekListener p1)
+    {
+        this.c = p1;
+        return;
+    }
+}

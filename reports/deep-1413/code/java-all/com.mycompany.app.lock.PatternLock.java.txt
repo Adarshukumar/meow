@@ -1,0 +1,876 @@
+package com.mycompany.app.lock;
+public class PatternLock extends android.view.View {
+    public static int N;
+    public boolean[][] A;
+    public float B;
+    public float C;
+    public int D;
+    public boolean E;
+    public boolean F;
+    public boolean G;
+    public boolean H;
+    public float I;
+    public float J;
+    public final android.graphics.Path K;
+    public android.view.animation.Interpolator L;
+    public android.view.animation.Interpolator M;
+    public com.mycompany.app.lock.PatternLock$DotState[][] c;
+    public int j;
+    public long k;
+    public final float l;
+    public boolean m;
+    public int n;
+    public int o;
+    public int p;
+    public int q;
+    public int r;
+    public int s;
+    public int t;
+    public int u;
+    public int v;
+    public android.graphics.Paint w;
+    public android.graphics.Paint x;
+    public final java.util.ArrayList y;
+    public java.util.ArrayList z;
+
+    public PatternLock(android.content.Context p5, android.util.AttributeSet p6)
+    {
+        super(p5, p6);
+        super.l = 1058642330;
+        super.B = -1082130432;
+        super.C = -1082130432;
+        super.D = 0;
+        super.E = 1;
+        super.F = 0;
+        super.G = 0;
+        super.H = 0;
+        super.K = new android.graphics.Path();
+        com.mycompany.app.lock.PatternLock.N = 3;
+        super.m = 1;
+        super.n = 2;
+        super.r = ((int) com.mycompany.app.main.MainUtil.E(p5, 1077936128));
+        super.s = ((int) com.mycompany.app.main.MainUtil.E(p5, 1092616192));
+        super.t = ((int) com.mycompany.app.main.MainUtil.E(p5, 1103101952));
+        super.u = 150;
+        super.v = 100;
+        if (!com.mycompany.app.main.MainApp.B1) {
+            super.o = -16777216;
+            super.q = -16777216;
+            super.p = -765666;
+        } else {
+            super.o = -1;
+            super.q = -1;
+            super.p = -765666;
+        }
+        super.j = (com.mycompany.app.lock.PatternLock.N * com.mycompany.app.lock.PatternLock.N);
+        super.z = new java.util.ArrayList(super.j);
+        super.A = ((boolean[][]) reflect.Array.newInstance(Boolean.TYPE, new int[] {com.mycompany.app.lock.PatternLock.N, com.mycompany.app.lock.PatternLock.N})));
+        super.c = ((com.mycompany.app.lock.PatternLock$DotState[][]) reflect.Array.newInstance(com.mycompany.app.lock.PatternLock$DotState, new int[] {com.mycompany.app.lock.PatternLock.N, com.mycompany.app.lock.PatternLock.N})));
+        int v5_20 = 0;
+        while (v5_20 < com.mycompany.app.lock.PatternLock.N) {
+            int v0_14 = 0;
+            while (v0_14 < com.mycompany.app.lock.PatternLock.N) {
+                com.mycompany.app.lock.PatternLock$DotState v1_4 = super.c;
+                v1_4[v5_20][v0_14] = new com.mycompany.app.lock.PatternLock$DotState();
+                v1_4[v5_20][v0_14].a = ((float) super.s);
+                v0_14++;
+            }
+            v5_20++;
+        }
+        super.y = new java.util.ArrayList();
+        super.g();
+        return;
+    }
+
+    public static String j(com.mycompany.app.lock.PatternLock p6, java.util.ArrayList p7)
+    {
+        if ((p6 != null) && (p7 != null)) {
+            int v0 = p7.size();
+            StringBuilder v1_1 = new StringBuilder();
+            int v2 = 0;
+            while (v2 < v0) {
+                int v3_1 = ((com.mycompany.app.lock.PatternLock$Dot) p7.get(v2));
+                v1_1.append(((p6.getDotCount() * v3_1.c) + v3_1.j));
+                v2++;
+            }
+            return v1_1.toString();
+        } else {
+            return "";
+        }
+    }
+
+    public final void a(com.mycompany.app.lock.PatternLock$Dot p11)
+    {
+        long v1_1 = p11.j;
+        this.A[p11.c][v1_1] = 1;
+        this.z.add(p11);
+        if (!this.F) {
+            java.util.Iterator v11_1 = p11.c;
+            com.mycompany.app.lock.PatternLock$PatternLockListener v0_3 = this.c[v11_1][v1_1];
+            this.m(((float) this.s), ((float) this.t), ((long) this.u), this.M, v0_3, new com.mycompany.app.lock.PatternLock$1(this, v0_3));
+            float v5_1 = this.B;
+            float v7_1 = this.C;
+            float v6 = this.d(v1_1);
+            float v8_1 = this.e(v11_1);
+            java.util.Iterator v11_3 = new float[2];
+            v11_3 = {0, 1065353216};
+            java.util.Iterator v11_4 = android.animation.ValueAnimator.ofFloat(v11_3);
+            long v1_2 = new com.mycompany.app.lock.PatternLock$2;
+            v1_2(this, v0_3, v5_1, v6, v7_1, v8_1);
+            v11_4.addUpdateListener(v1_2);
+            v11_4.addListener(new com.mycompany.app.lock.PatternLock$3(v0_3));
+            v11_4.setInterpolator(this.L);
+            v11_4.setDuration(((long) this.v));
+            v11_4.start();
+            v0_3.d = v11_4;
+        }
+        this.announceForAccessibility("Dot added to pattern");
+        java.util.Iterator v11_7 = this.y.iterator();
+        while (v11_7.hasNext()) {
+            v11_7.next();
+        }
+        return;
+    }
+
+    public final void b()
+    {
+        int v1 = 0;
+        while (v1 < com.mycompany.app.lock.PatternLock.N) {
+            int v2_0 = 0;
+            while (v2_0 < com.mycompany.app.lock.PatternLock.N) {
+                this.A[v1][v2_0] = 0;
+                v2_0++;
+            }
+            v1++;
+        }
+        return;
+    }
+
+    public final com.mycompany.app.lock.PatternLock$Dot c(float p11, float p12)
+    {
+        int v0_0 = this.J;
+        int v1_0 = this.l;
+        float v2_0 = (v0_0 * v1_0);
+        int v3_0 = 0;
+        int v6_0 = 0;
+        while(true) {
+            int v8 = -1;
+            if (v6_0 >= com.mycompany.app.lock.PatternLock.N) {
+                break;
+            }
+            float v7_3 = ((((float) v6_0) * v0_0) + (((v0_0 - v2_0) / 1073741824) + ((float) this.getPaddingTop())));
+            if ((p12 < v7_3) || (p12 > (v7_3 + v2_0))) {
+                v6_0++;
+            }
+            com.mycompany.app.lock.PatternLock$Dot v11_4;
+            int v12_2 = 0;
+            if (v6_0 >= 0) {
+                int v0_3 = this.I;
+                int v1_2 = (v1_0 * v0_3);
+                while (v3_0 < com.mycompany.app.lock.PatternLock.N) {
+                    float v2_6 = ((((float) v3_0) * v0_3) + (((v0_3 - v1_2) / 1073741824) + ((float) this.getPaddingLeft())));
+                    if ((p11 < v2_6) || (p11 > (v2_6 + v1_2))) {
+                        v3_0++;
+                    }
+                    if ((v3_0 >= 0) && (!this.A[v6_0][v3_0])) {
+                        v11_4 = com.mycompany.app.lock.PatternLock$Dot.b(v6_0, v3_0);
+                    } else {
+                        v11_4 = 0;
+                    }
+                }
+                v3_0 = -1;
+            }
+            if (v11_4 == null) {
+                return 0;
+            } else {
+                int v0_4 = this.z;
+                if (!v0_4.isEmpty()) {
+                    int v12_6 = ((com.mycompany.app.lock.PatternLock$Dot) v0_4.get((v0_4.size() - 1)));
+                    int v0_5 = v12_6.c;
+                    float v2_10 = (v11_4.c - v0_5);
+                    int v4_4 = v12_6.j;
+                    int v3_4 = (v11_4.j - v4_4);
+                    if ((Math.abs(v2_10) == 2) && (Math.abs(v3_4) != 1)) {
+                        int v0_6;
+                        if (v2_10 <= 0) {
+                            v0_6 = -1;
+                        } else {
+                            v0_6 = 1;
+                        }
+                        v0_5 = (v0_6 + v12_6.c);
+                    }
+                    if ((Math.abs(v3_4) == 2) && (Math.abs(v2_10) != 1)) {
+                        if (v3_4 > 0) {
+                            v8 = 1;
+                        }
+                        v4_4 += v8;
+                    }
+                    v12_2 = com.mycompany.app.lock.PatternLock$Dot.b(v0_5, v4_4);
+                }
+                if ((v12_2 != 0) && (!this.A[v12_2.c][v12_2.j])) {
+                    this.a(v12_2);
+                }
+                this.a(v11_4);
+                if (this.G) {
+                    com.mycompany.app.main.MainUtil.F6(this);
+                }
+                return v11_4;
+            }
+        }
+        v6_0 = -1;
+    }
+
+    public final float d(int p3)
+    {
+        float v1_0 = this.I;
+        return ((v1_0 / 1073741824) + ((((float) p3) * v1_0) + ((float) this.getPaddingLeft())));
+    }
+
+    public final float e(int p3)
+    {
+        float v1_0 = this.J;
+        return ((v1_0 / 1073741824) + ((((float) p3) * v1_0) + ((float) this.getPaddingTop())));
+    }
+
+    public final int f(boolean p3)
+    {
+        if ((p3 != null) && ((!this.F) && (!this.H))) {
+            IllegalStateException v3_8 = this.D;
+            if (v3_8 != 2) {
+                if ((v3_8 != null) && (v3_8 != 1)) {
+                    String v0_1 = new StringBuilder("Unknown view mode ");
+                    v0_1.append(this.D);
+                    throw new IllegalStateException(v0_1.toString());
+                } else {
+                    return this.q;
+                }
+            } else {
+                return this.p;
+            }
+        } else {
+            return this.o;
+        }
+    }
+
+    public final void g()
+    {
+        this.setClickable(1);
+        int v1_6 = new android.graphics.Paint();
+        this.x = v1_6;
+        v1_6.setAntiAlias(1);
+        this.x.setColor(this.o);
+        this.x.setStyle(android.graphics.Paint$Style.STROKE);
+        this.x.setStrokeJoin(android.graphics.Paint$Join.ROUND);
+        this.x.setStrokeCap(android.graphics.Paint$Cap.ROUND);
+        this.x.setStrokeWidth(((float) this.r));
+        int v1_5 = new android.graphics.Paint();
+        this.w = v1_5;
+        v1_5.setAntiAlias(1);
+        if (!this.isInEditMode()) {
+            this.L = android.view.animation.AnimationUtils.loadInterpolator(this.getContext(), 17563661);
+            this.M = android.view.animation.AnimationUtils.loadInterpolator(this.getContext(), 17563662);
+        }
+        return;
+    }
+
+    public int getAspectRatio()
+    {
+        return this.n;
+    }
+
+    public int getCorrectStateColor()
+    {
+        return this.q;
+    }
+
+    public int getDotAnimationDuration()
+    {
+        return this.u;
+    }
+
+    public int getDotCount()
+    {
+        return com.mycompany.app.lock.PatternLock.N;
+    }
+
+    public int getDotNormalSize()
+    {
+        return this.s;
+    }
+
+    public int getDotSelectedSize()
+    {
+        return this.t;
+    }
+
+    public int getNormalStateColor()
+    {
+        return this.o;
+    }
+
+    public int getPathEndAnimationDuration()
+    {
+        return this.v;
+    }
+
+    public int getPathWidth()
+    {
+        return this.r;
+    }
+
+    public java.util.List getPattern()
+    {
+        return ((java.util.List) this.z.clone());
+    }
+
+    public int getPatternSize()
+    {
+        return this.j;
+    }
+
+    public int getPatternViewMode()
+    {
+        return this.D;
+    }
+
+    public int getWrongStateColor()
+    {
+        return this.p;
+    }
+
+    public final void h()
+    {
+        this.announceForAccessibility("Pattern cleared");
+        java.util.Iterator v0_2 = this.y.iterator();
+        while (v0_2.hasNext()) {
+            v0_2.next();
+        }
+        return;
+    }
+
+    public final void i()
+    {
+        this.announceForAccessibility("Pattern drawing started");
+        java.util.Iterator v0_2 = this.y.iterator();
+        while (v0_2.hasNext()) {
+            com.mycompany.app.lock.PatternLock$PatternLockListener v1_1 = ((com.mycompany.app.lock.PatternLock$PatternLockListener) v0_2.next());
+            if (v1_1 != null) {
+                v1_1.b();
+            }
+        }
+        return;
+    }
+
+    public final void k()
+    {
+        this.z.clear();
+        this.b();
+        this.D = 0;
+        this.invalidate();
+        return;
+    }
+
+    public final void l(java.util.ArrayList p4)
+    {
+        this.z.clear();
+        this.z.addAll(p4);
+        this.b();
+        int v4_2 = p4.iterator();
+        while (v4_2.hasNext()) {
+            int v0_2 = ((com.mycompany.app.lock.PatternLock$Dot) v4_2.next());
+            this.A[v0_2.c][v0_2.j] = 1;
+        }
+        this.setViewMode(0);
+        return;
+    }
+
+    public final void m(float p3, float p4, long p5, android.view.animation.Interpolator p7, com.mycompany.app.lock.PatternLock$DotState p8, Runnable p9)
+    {
+        float[] v0_1 = new float[2];
+        v0_1[0] = p3;
+        v0_1[1] = p4;
+        android.animation.ValueAnimator v3_2 = android.animation.ValueAnimator.ofFloat(v0_1);
+        v3_2.addUpdateListener(new com.mycompany.app.lock.PatternLock$4(this, p8));
+        if (p9 != null) {
+            v3_2.addListener(new com.mycompany.app.lock.PatternLock$5(p9));
+        }
+        v3_2.setInterpolator(p7);
+        v3_2.setDuration(p5);
+        v3_2.start();
+        return;
+    }
+
+    public final void onDraw(android.graphics.Canvas p19)
+    {
+        android.graphics.Paint v2_5 = this.z;
+        int v3_14 = v2_5.size();
+        int v4_9 = this.A;
+        if (this.D == 1) {
+            float v9_3 = (((int) (android.os.SystemClock.elapsedRealtime() - this.k)) % ((v3_14 + 1) * 700));
+            float v5_1 = (v9_3 / 700);
+            this.b();
+            android.graphics.Paint v8_5 = 0;
+            while (v8_5 < v5_1) {
+                float v10_2 = ((com.mycompany.app.lock.PatternLock$Dot) v2_5.get(v8_5));
+                v4_9[v10_2.c][v10_2.j] = 1;
+                v8_5++;
+            }
+            if ((v5_1 > 0) && (v5_1 < v3_14)) {
+                android.graphics.Paint v8_7 = (((float) (v9_3 % 700)) / 1143930880);
+                float v9_8 = ((com.mycompany.app.lock.PatternLock$Dot) v2_5.get((v5_1 - 1)));
+                float v10_5 = this.d(v9_8.j);
+                float v9_10 = this.e(v9_8.c);
+                float v5_3 = ((com.mycompany.app.lock.PatternLock$Dot) v2_5.get(v5_1));
+                float v11_11 = ((this.d(v5_3.j) - v10_5) * v8_7);
+                float v5_7 = ((this.e(v5_3.c) - v9_10) * v8_7);
+                this.B = (v10_5 + v11_11);
+                this.C = (v9_10 + v5_7);
+            }
+            this.invalidate();
+        }
+        float v5_8 = this.K;
+        v5_8.rewind();
+        android.graphics.Paint v8_4 = 0;
+        while(true) {
+            float v11_5 = 1065353216;
+            float v12_2 = 0;
+            if (v8_4 >= com.mycompany.app.lock.PatternLock.N) {
+                break;
+            }
+            float v9_2 = this.e(v8_4);
+            float v13_0 = 0;
+            while (v13_0 < com.mycompany.app.lock.PatternLock.N) {
+                float v14_5 = (this.c[v8_4][v13_0].a * v11_5);
+                com.mycompany.app.lock.PatternLock$DotState[][] v15_2 = ((float) ((int) this.d(v13_0)));
+                int v6_3 = (((float) ((int) v9_2)) + v12_2);
+                this.w.setColor(this.f(v4_9[v8_4][v13_0]));
+                this.w.setAlpha(((int) 1132396544));
+                p19.drawCircle(v15_2, v6_3, (v14_5 / 1073741824), this.w);
+                v13_0++;
+                v11_5 = 1065353216;
+                v12_2 = 0;
+            }
+            v8_4++;
+        }
+        if ((this.F ^ 1) != 0) {
+            this.x.setColor(this.f(1));
+            int v6_0 = 0;
+            android.graphics.Paint v8_1 = 0;
+            float v9_0 = 0;
+            int v16 = 0;
+            while (v6_0 < v3_14) {
+                float v11_13 = ((com.mycompany.app.lock.PatternLock$Dot) v2_5.get(v6_0));
+                float v13_1 = v11_13.j;
+                if (v4_9[v11_13.c][v13_1] == 0) {
+                    break;
+                }
+                float v12_6 = this.d(v13_1);
+                float v11_14 = v11_13.c;
+                float v14_7 = this.e(v11_14);
+                if (v6_0 != 0) {
+                    float v11_16 = this.c[v11_14][v13_1];
+                    v5_8.rewind();
+                    v5_8.moveTo(v8_1, v9_0);
+                    android.graphics.Paint v8_9 = v11_16.b;
+                    if (v8_9 == 1) {
+                        v5_8.lineTo(v12_6, v14_7);
+                    } else {
+                        float v11_17 = v11_16.c;
+                        if (v11_17 == 1) {
+                        } else {
+                            v5_8.lineTo(v8_9, v11_17);
+                        }
+                    }
+                    p19.drawPath(v5_8, this.x);
+                }
+                v6_0++;
+                v8_1 = v12_6;
+                v9_0 = v14_7;
+                v16 = 1;
+            }
+            if (((this.H) || (this.D == 1)) && (v16 != 0)) {
+                v5_8.rewind();
+                v5_8.moveTo(v8_1, v9_0);
+                v5_8.lineTo(this.B, this.C);
+                this.x.setAlpha(((int) (Math.min(1065353216, Math.max(0, (((((float) Math.sqrt(((double) (((this.C - v9_0) * (this.C - v9_0)) + ((this.B - v8_1) * (this.B - v8_1)))))) / this.I) - 1050253722) * 1082130432))) * 1132396544)));
+                p19.drawPath(v5_8, this.x);
+            }
+        }
+        return;
+    }
+
+    public final boolean onHoverEvent(android.view.MotionEvent p3)
+    {
+        if (((android.view.accessibility.AccessibilityManager) this.getContext().getSystemService("accessibility")).isTouchExplorationEnabled()) {
+            int v0_1 = p3.getAction();
+            if (v0_1 == 7) {
+                p3.setAction(2);
+            } else {
+                if (v0_1 == 9) {
+                    p3.setAction(0);
+                } else {
+                    if (v0_1 == 10) {
+                        p3.setAction(1);
+                    }
+                }
+            }
+            this.onTouchEvent(p3);
+            p3.setAction(v0_1);
+        }
+        return super.onHoverEvent(p3);
+    }
+
+    public final void onMeasure(int p4, int p5)
+    {
+        super.onMeasure(p4, p5);
+        if (this.m) {
+            int v0_1 = this.getSuggestedMinimumWidth();
+            int v1_3 = android.view.View$MeasureSpec.getSize(p4);
+            IllegalStateException v4_4 = android.view.View$MeasureSpec.getMode(p4);
+            if (v4_4 == -2147483648) {
+                v0_1 = Math.max(v1_3, v0_1);
+            } else {
+                if (v4_4 != null) {
+                    v0_1 = v1_3;
+                }
+            }
+            IllegalStateException v4_1 = this.getSuggestedMinimumHeight();
+            int v1_0 = android.view.View$MeasureSpec.getSize(p5);
+            String v5_1 = android.view.View$MeasureSpec.getMode(p5);
+            if (v5_1 == -2147483648) {
+                v4_1 = Math.max(v1_0, v4_1);
+            } else {
+                if (v5_1 != null) {
+                    v4_1 = v1_0;
+                }
+            }
+            String v5_2 = this.n;
+            if (v5_2 == null) {
+                v0_1 = Math.min(v0_1, v4_1);
+                v4_1 = v0_1;
+            } else {
+                if (v5_2 == 1) {
+                    v4_1 = Math.min(v0_1, v4_1);
+                } else {
+                    if (v5_2 != 2) {
+                        throw new IllegalStateException("Unknown aspect ratio");
+                    } else {
+                        v0_1 = Math.min(v0_1, v4_1);
+                    }
+                }
+            }
+            this.setMeasuredDimension(v0_1, v4_1);
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onRestoreInstanceState(android.os.Parcelable p7)
+    {
+        try {
+            super.onRestoreInstanceState(((com.mycompany.app.lock.PatternLock$SavedState) p7).getSuperState());
+            boolean v0_4 = ((com.mycompany.app.lock.PatternLock$SavedState) p7).c;
+            java.util.ArrayList v1_1 = new java.util.ArrayList();
+            int v2 = 0;
+        } catch (boolean v7_3) {
+            v7_3.printStackTrace();
+            return;
+        }
+        while (v2 < v0_4.length()) {
+            com.mycompany.app.lock.PatternLock$Dot v3_1 = Character.getNumericValue(v0_4.charAt(v2));
+            v1_1.add(com.mycompany.app.lock.PatternLock$Dot.b((v3_1 / this.getDotCount()), (v3_1 % this.getDotCount())));
+            v2++;
+        }
+        this.l(v1_1);
+        this.D = ((com.mycompany.app.lock.PatternLock$SavedState) p7).j;
+        this.E = ((com.mycompany.app.lock.PatternLock$SavedState) p7).k;
+        this.F = ((com.mycompany.app.lock.PatternLock$SavedState) p7).l;
+        this.G = ((com.mycompany.app.lock.PatternLock$SavedState) p7).m;
+        return;
+    }
+
+    public final android.os.Parcelable onSaveInstanceState()
+    {
+        com.mycompany.app.lock.PatternLock$SavedState v7 = new com.mycompany.app.lock.PatternLock$SavedState;
+        v7(super.onSaveInstanceState(), com.mycompany.app.lock.PatternLock.j(this, this.z), this.D, this.E, this.F, this.G);
+        return v7;
+    }
+
+    public final void onSizeChanged(int p1, int p2, int p3, int p4)
+    {
+        this.I = (((float) ((p1 - this.getPaddingLeft()) - this.getPaddingRight())) / ((float) com.mycompany.app.lock.PatternLock.N));
+        this.J = (((float) ((p2 - this.getPaddingTop()) - this.getPaddingBottom())) / ((float) com.mycompany.app.lock.PatternLock.N));
+        return;
+    }
+
+    public final boolean onTouchEvent(android.view.MotionEvent p15)
+    {
+        int v1_0 = 0;
+        if ((this.E) && (this.isEnabled())) {
+            int v0_8 = p15.getAction();
+            if (v0_8 == 0) {
+                this.k();
+                int v0_1 = p15.getX();
+                int v15_1 = p15.getY();
+                com.mycompany.app.lock.PatternLock$DotState v3_0 = this.c(v0_1, v15_1);
+                if (v3_0 == null) {
+                    this.H = 0;
+                    this.h();
+                } else {
+                    this.H = 1;
+                    this.D = 0;
+                    this.i();
+                }
+                if (v3_0 != null) {
+                    this.invalidate();
+                }
+                this.B = v0_1;
+                this.C = v15_1;
+                return 1;
+            } else {
+                if (v0_8 == 1) {
+                    if (!this.z.isEmpty()) {
+                        this.H = 0;
+                        int v15_5 = 0;
+                        while (v15_5 < com.mycompany.app.lock.PatternLock.N) {
+                            int v0_6 = 0;
+                            while (v0_6 < com.mycompany.app.lock.PatternLock.N) {
+                                com.mycompany.app.lock.PatternLock$DotState v3_4 = this.c[v15_5][v0_6];
+                                int v4_1 = v3_4.d;
+                                if (v4_1 != 0) {
+                                    v4_1.cancel();
+                                    v3_4.b = 1;
+                                    v3_4.c = 1;
+                                }
+                                v0_6++;
+                            }
+                            v15_5++;
+                        }
+                        this.announceForAccessibility("Pattern drawing completed");
+                        int v15_7 = this.z;
+                        int v0_5 = this.y.iterator();
+                        while (v0_5.hasNext()) {
+                            int v1_3 = ((com.mycompany.app.lock.PatternLock$PatternLockListener) v0_5.next());
+                            if (v1_3 != 0) {
+                                v1_3.a(v15_7);
+                            }
+                        }
+                        this.invalidate();
+                    }
+                    return 1;
+                } else {
+                    if (v0_8 == 2) {
+                        int v0_9 = ((float) this.r);
+                        com.mycompany.app.lock.PatternLock$DotState v3_6 = p15.getHistorySize();
+                        int v4_0 = 0;
+                        while (v1_0 < (v3_6 + 1)) {
+                            float v5_4;
+                            if (v1_0 >= v3_6) {
+                                v5_4 = p15.getX();
+                            } else {
+                                v5_4 = p15.getHistoricalX(v1_0);
+                            }
+                            float v6_2;
+                            if (v1_0 >= v3_6) {
+                                v6_2 = p15.getY();
+                            } else {
+                                v6_2 = p15.getHistoricalY(v1_0);
+                            }
+                            float v7_3 = this.c(v5_4, v6_2);
+                            float v8_8 = this.z.size();
+                            if ((v7_3 != 0) && (v8_8 == 1)) {
+                                this.H = 1;
+                                this.i();
+                            }
+                            float v9_2 = Math.abs((v5_4 - this.B));
+                            float v10_2 = Math.abs((v6_2 - this.C));
+                            if ((v9_2 > 0) || (v10_2 > 0)) {
+                                v4_0 = 1;
+                            }
+                            if ((this.H) && (v8_8 > 0)) {
+                                float v8_2 = ((com.mycompany.app.lock.PatternLock$Dot) this.z.get((v8_8 - 1)));
+                                float v9_8 = this.d(v8_2.j);
+                                float v8_4 = this.e(v8_2.c);
+                                float v10_4 = (Math.min(v9_8, v5_4) - v0_9);
+                                float v5_1 = (Math.max(v9_8, v5_4) + v0_9);
+                                float v9_10 = (Math.min(v8_4, v6_2) - v0_9);
+                                float v6_1 = (Math.max(v8_4, v6_2) + v0_9);
+                                if (v7_3 != 0) {
+                                    float v8_6 = (this.I * 1056964608);
+                                    float v12_1 = (this.J * 1056964608);
+                                    float v11_3 = this.d(v7_3.j);
+                                    float v7_1 = this.e(v7_3.c);
+                                    Math.min((v11_3 - v8_6), v10_4);
+                                    Math.max((v11_3 + v8_6), v5_1);
+                                    Math.min((v7_1 - v12_1), v9_10);
+                                    Math.max((v7_1 + v12_1), v6_1);
+                                }
+                            }
+                            v1_0++;
+                        }
+                        this.B = p15.getX();
+                        this.C = p15.getY();
+                        if (v4_0 != 0) {
+                            this.invalidate();
+                        }
+                        return 1;
+                    } else {
+                        if (v0_8 == 3) {
+                            this.H = 0;
+                            this.k();
+                            this.h();
+                            return 1;
+                        } else {
+                            return 0;
+                        }
+                    }
+                }
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public void setAspectRatio(int p1)
+    {
+        this.n = p1;
+        this.requestLayout();
+        return;
+    }
+
+    public void setAspectRatioEnabled(boolean p1)
+    {
+        this.m = p1;
+        this.requestLayout();
+        return;
+    }
+
+    public void setCorrectStateColor(int p1)
+    {
+        this.q = p1;
+        return;
+    }
+
+    public void setDotAnimationDuration(int p1)
+    {
+        this.u = p1;
+        this.invalidate();
+        return;
+    }
+
+    public void setDotCount(int p6)
+    {
+        com.mycompany.app.lock.PatternLock.N = p6;
+        this.j = (p6 * p6);
+        this.z = new java.util.ArrayList(this.j);
+        this.A = ((boolean[][]) reflect.Array.newInstance(Boolean.TYPE, new int[] {com.mycompany.app.lock.PatternLock.N, com.mycompany.app.lock.PatternLock.N})));
+        this.c = ((com.mycompany.app.lock.PatternLock$DotState[][]) reflect.Array.newInstance(com.mycompany.app.lock.PatternLock$DotState, new int[] {com.mycompany.app.lock.PatternLock.N, com.mycompany.app.lock.PatternLock.N})));
+        int v0_2 = 0;
+        while (v0_2 < com.mycompany.app.lock.PatternLock.N) {
+            int v1_1 = 0;
+            while (v1_1 < com.mycompany.app.lock.PatternLock.N) {
+                com.mycompany.app.lock.PatternLock$DotState v2_1 = this.c;
+                v2_1[v0_2][v1_1] = new com.mycompany.app.lock.PatternLock$DotState();
+                v2_1[v0_2][v1_1].a = ((float) this.s);
+                v1_1++;
+            }
+            v0_2++;
+        }
+        this.requestLayout();
+        this.invalidate();
+        return;
+    }
+
+    public void setDotNormalSize(int p6)
+    {
+        this.s = p6;
+        int v0 = 0;
+        while (v0 < com.mycompany.app.lock.PatternLock.N) {
+            int v1_0 = 0;
+            while (v1_0 < com.mycompany.app.lock.PatternLock.N) {
+                com.mycompany.app.lock.PatternLock$DotState v2_0 = this.c;
+                v2_0[v0][v1_0] = new com.mycompany.app.lock.PatternLock$DotState();
+                v2_0[v0][v1_0].a = ((float) this.s);
+                v1_0++;
+            }
+            v0++;
+        }
+        this.invalidate();
+        return;
+    }
+
+    public void setDotSelectedSize(int p1)
+    {
+        this.t = p1;
+        return;
+    }
+
+    public void setEnableHapticFeedback(boolean p1)
+    {
+        this.G = p1;
+        return;
+    }
+
+    public void setInStealthMode(boolean p1)
+    {
+        this.F = p1;
+        return;
+    }
+
+    public void setInputEnabled(boolean p1)
+    {
+        this.E = p1;
+        return;
+    }
+
+    public void setNormalStateColor(int p1)
+    {
+        this.o = p1;
+        return;
+    }
+
+    public void setPathEndAnimationDuration(int p1)
+    {
+        this.v = p1;
+        return;
+    }
+
+    public void setPathWidth(int p1)
+    {
+        this.r = p1;
+        this.g();
+        this.invalidate();
+        return;
+    }
+
+    public void setTactileFeedbackEnabled(boolean p1)
+    {
+        this.G = p1;
+        return;
+    }
+
+    public void setViewMode(int p3)
+    {
+        this.D = p3;
+        if (p3 == 1) {
+            if (this.z.size() == 0) {
+                throw new IllegalStateException("you must have a pattern to animate if you want to set the display mode to animate");
+            } else {
+                this.k = android.os.SystemClock.elapsedRealtime();
+                IllegalStateException v3_3 = ((com.mycompany.app.lock.PatternLock$Dot) this.z.get(0));
+                this.B = this.d(v3_3.j);
+                this.C = this.e(v3_3.c);
+                this.b();
+            }
+        }
+        this.invalidate();
+        return;
+    }
+
+    public void setWrongStateColor(int p1)
+    {
+        this.p = p1;
+        return;
+    }
+}

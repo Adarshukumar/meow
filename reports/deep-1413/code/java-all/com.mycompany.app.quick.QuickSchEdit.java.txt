@@ -1,0 +1,95 @@
+package com.mycompany.app.quick;
+public class QuickSchEdit extends android.widget.FrameLayout {
+    public com.mycompany.app.main.MainActivity c;
+    public android.content.Context j;
+    public final com.mycompany.app.quick.QuickView$QuickViewListener k;
+    public com.mycompany.app.quick.QuickView l;
+    public com.mycompany.app.quick.QuickControl m;
+    public boolean n;
+    public boolean o;
+    public final int p;
+    public com.mycompany.app.quick.QuickView q;
+    public com.mycompany.app.quick.QuickControl r;
+
+    public QuickSchEdit(com.mycompany.app.main.MainActivity p1, android.content.Context p2, int p3, com.mycompany.app.quick.QuickView$QuickViewListener p4)
+    {
+        super(p1);
+        super.c = p1;
+        super.j = p2;
+        super.k = p4;
+        super.o = 1;
+        super.p = p3;
+        new androidx.asynclayoutinflater.view.AsyncLayoutInflater(super.getUiContext()).a(com.mycompany.app.soulbrowser.R$layout.quick_view, 0, new com.mycompany.app.quick.QuickSchEdit$1(super));
+        return;
+    }
+
+    public static synthetic android.content.Context a(com.mycompany.app.quick.QuickSchEdit p0)
+    {
+        return p0.getUiContext();
+    }
+
+    public static void b(com.mycompany.app.quick.QuickSchEdit p5)
+    {
+        int v0 = p5.p;
+        com.mycompany.app.quick.QuickView v1_0 = p5.q;
+        com.mycompany.app.view.MyButtonImage v2_0 = p5.r;
+        p5.q = 0;
+        p5.r = 0;
+        p5.o = 0;
+        com.mycompany.app.quick.QuickSchEdit$2 v4_2 = p5.getUiContext();
+        if (v4_2 != null) {
+            if (v1_0 == null) {
+                p5.l = ((com.mycompany.app.quick.QuickView) com.mycompany.app.main.MainApp.x(v4_2, com.mycompany.app.soulbrowser.R$layout.quick_view));
+            } else {
+                p5.l = v1_0;
+            }
+            if (v2_0 == null) {
+                p5.m = ((com.mycompany.app.quick.QuickControl) com.mycompany.app.main.MainApp.x(v4_2, com.mycompany.app.soulbrowser.R$layout.quick_control));
+            } else {
+                p5.m = v2_0;
+            }
+            p5.l.z(p5.c, 0, new com.mycompany.app.quick.QuickSchEdit$2(p5));
+            com.mycompany.app.quick.QuickView v1_9 = new android.widget.FrameLayout$LayoutParams(-1, -1);
+            v1_9.topMargin = com.mycompany.app.main.MainApp.S0;
+            p5.addView(p5.l, v1_9);
+            p5.addView(p5.m, -1, -1);
+            p5.m.setQuickView(p5.l);
+            com.mycompany.app.quick.QuickView v1_12 = p5.l;
+            if (v1_12.q != null) {
+                com.mycompany.app.view.MyButtonImage v2_5 = v1_12.o;
+                if (v2_5 != null) {
+                    v1_12.v = p5.m;
+                    v2_5.setVisibility(8);
+                    if (!v1_12.K) {
+                        v1_12.K = 1;
+                        v1_12.i0 = 1;
+                        v1_12.w(new com.mycompany.app.quick.QuickView$17(v1_12, v0));
+                    }
+                }
+            }
+        }
+        return;
+    }
+
+    public static boolean c(com.mycompany.app.quick.QuickSchEdit p1)
+    {
+        boolean v1_1;
+        com.mycompany.app.quick.QuickView$QuickViewListener v0 = p1.k;
+        if (v0 != null) {
+            v1_1 = v0.b();
+        } else {
+            v1_1 = com.mycompany.app.main.MainUtil.s5(p1.getUiContext());
+        }
+        return v1_1;
+    }
+
+    private android.content.Context getUiContext()
+    {
+        android.content.Context v0_0 = this.c;
+        if (v0_0 == null) {
+            return this.j;
+        } else {
+            return v0_0;
+        }
+    }
+}

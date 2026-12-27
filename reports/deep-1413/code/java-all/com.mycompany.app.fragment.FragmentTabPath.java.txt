@@ -1,0 +1,140 @@
+package com.mycompany.app.fragment;
+public class FragmentTabPath extends android.widget.HorizontalScrollView {
+    public String[] c;
+    public com.mycompany.app.fragment.FragmentTabPath$FragmentTabListener j;
+    public android.widget.LinearLayout k;
+
+    public FragmentTabPath(android.content.Context p2, android.util.AttributeSet p3)
+    {
+        super(p2, p3);
+        super.setHorizontalScrollBarEnabled(0);
+        super.setFillViewport(1);
+        android.widget.LinearLayout v3_4 = new android.widget.LinearLayout(p2);
+        super.k = v3_4;
+        super.addView(v3_4, -1, -2);
+        return;
+    }
+
+    public final void a(int p3)
+    {
+        int v0_0 = this.k;
+        if (v0_0 != 0) {
+            int v0_8 = v0_0.getChildCount();
+            if ((v0_8 != 0) && ((p3 >= 0) && (p3 < v0_8))) {
+                int v3_4 = this.k.getChildAt(p3);
+                if (v3_4 != 0) {
+                    this.scrollTo(Math.round(((0 * ((float) v3_4.getWidth())) + (((float) v3_4.getLeft()) - (((float) (this.getWidth() - v3_4.getWidth())) / 1073741824)))), 0);
+                } else {
+                    return;
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void b(android.content.Context p8, String p9)
+    {
+        int v0_0 = this.k;
+        if (v0_0 != 0) {
+            v0_0.removeAllViews();
+            int v0_3 = p8.getString(com.mycompany.app.soulbrowser.R$string.bookmark);
+            if (this.k != null) {
+                int v9_2;
+                int v9_8 = com.mycompany.app.main.MainUtil.u6(p9);
+                if (!android.text.TextUtils.isEmpty(v9_8)) {
+                    int v1_2 = new StringBuilder();
+                    v1_2.append(v0_3);
+                    v1_2.append("/");
+                    v1_2.append(v9_8);
+                    v9_2 = v1_2.toString().split("/");
+                } else {
+                    v9_2 = new String[] {v0_3});
+                }
+                this.c = v9_2;
+                if ((v9_2 == 0) || (v9_2.length == 0)) {
+                    int v9_5 = new String[1];
+                    this.c = v9_5;
+                    v9_5[0] = v0_3;
+                }
+                int v9_7 = this.c.length;
+                int v0_2 = 0;
+                while (v0_2 < v9_7) {
+                    android.widget.LinearLayout v3_0;
+                    if (v0_2 == 0) {
+                        v3_0 = 0;
+                    } else {
+                        v3_0 = ((android.widget.TextView) com.mycompany.app.main.MainApp.o(p8).inflate(com.mycompany.app.soulbrowser.R$layout.main_list_path_divider, this.k, 0));
+                        v3_0.setText("/");
+                        this.k.addView(v3_0);
+                    }
+                    android.widget.TextView v4_4 = ((android.widget.TextView) com.mycompany.app.main.MainApp.o(p8).inflate(com.mycompany.app.soulbrowser.R$layout.main_list_path_header, this.k, 0));
+                    v4_4.setTag(Integer.valueOf(v0_2));
+                    v4_4.setText(this.c[v0_2]);
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        if (v3_0 != null) {
+                            v3_0.setTextColor(-16777216);
+                        }
+                        v4_4.setTextColor(-16777216);
+                        v4_4.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal_gray);
+                    } else {
+                        if (v3_0 != null) {
+                            v3_0.setTextColor(-328966);
+                        }
+                        v4_4.setTextColor(-328966);
+                        v4_4.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal_dark);
+                    }
+                    if (this.j != null) {
+                        v4_4.setOnClickListener(new com.mycompany.app.fragment.FragmentTabPath$2(this));
+                    } else {
+                        v4_4.setClickable(0);
+                    }
+                    this.k.addView(v4_4);
+                    v0_2++;
+                }
+            }
+            if (this.k.getChildCount() != 0) {
+                this.post(new com.mycompany.app.fragment.FragmentTabPath$1(this));
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final boolean dispatchTouchEvent(android.view.MotionEvent p3)
+    {
+        if (p3.getActionMasked() == 0) {
+            android.view.ViewParent v0_1 = this.getParent();
+            if (v0_1 != null) {
+                v0_1.requestDisallowInterceptTouchEvent(1);
+            }
+        }
+        return super.dispatchTouchEvent(p3);
+    }
+
+    public final void onSizeChanged(int p1, int p2, int p3, int p4)
+    {
+        super.onSizeChanged(p1, p2, p3, p4);
+        int v1_1 = this.k;
+        if (v1_1 != 0) {
+            if (v1_1.getChildCount() != 0) {
+                this.a((this.k.getChildCount() - 1));
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public void setListener(com.mycompany.app.fragment.FragmentTabPath$FragmentTabListener p1)
+    {
+        this.j = p1;
+        return;
+    }
+}

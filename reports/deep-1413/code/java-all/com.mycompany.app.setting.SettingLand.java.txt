@@ -1,0 +1,729 @@
+package com.mycompany.app.setting;
+public class SettingLand extends com.mycompany.app.setting.CastActivity {
+    public static final synthetic int d2;
+    public int A1;
+    public int B1;
+    public int C1;
+    public int D1;
+    public int E1;
+    public int F1;
+    public int G1;
+    public int H1;
+    public int I1;
+    public int J1;
+    public int K1;
+    public boolean L1;
+    public int M1;
+    public String N1;
+    public String O1;
+    public String P1;
+    public boolean Q1;
+    public com.mycompany.app.view.MyRoundView R1;
+    public android.widget.EditText S1;
+    public com.mycompany.app.view.MyButtonImage T1;
+    public com.mycompany.app.view.MyButtonImage U1;
+    public android.widget.FrameLayout V1;
+    public com.mycompany.app.web.WebNestView W1;
+    public com.mycompany.app.view.MyProgressBar X1;
+    public boolean Y1;
+    public boolean Z1;
+    public com.mycompany.app.web.WebClean a2;
+    public int b2;
+    public final Runnable c2;
+    public com.mycompany.app.view.MyStatusRelative j1;
+    public com.mycompany.app.view.MyButtonImage k1;
+    public com.mycompany.app.view.MyButtonImage l1;
+    public com.mycompany.app.view.MyButtonImage m1;
+    public com.mycompany.app.view.MyRoundItem n1;
+    public com.mycompany.app.view.MyRoundImage o1;
+    public com.mycompany.app.view.MyRoundImage p1;
+    public com.mycompany.app.view.MyRoundImage q1;
+    public android.view.View r1;
+    public android.view.View s1;
+    public android.view.View t1;
+    public android.widget.TextView u1;
+    public android.widget.TextView v1;
+    public com.mycompany.app.view.MyDialogBottom w1;
+    public com.mycompany.app.dialog.DialogSaveConfirm x1;
+    public boolean y1;
+    public android.widget.RelativeLayout$LayoutParams z1;
+
+    public SettingLand()
+    {
+        this.c2 = new com.mycompany.app.setting.SettingLand$16(this);
+        return;
+    }
+
+    public static void s0(com.mycompany.app.setting.SettingLand p3)
+    {
+        android.content.Context v0_0 = p3.S1;
+        if ((v0_0 != null) && (p3.W1 != null)) {
+            android.content.Context v0_1 = com.mycompany.app.main.MainUtil.v6(com.mycompany.app.main.MainUtil.N0(v0_0, 0));
+            if (android.text.TextUtils.isEmpty(v0_1)) {
+                v0_1 = p3.N1;
+                if (android.text.TextUtils.isEmpty(v0_1)) {
+                    com.mycompany.app.main.MainUtil.x7(p3, com.mycompany.app.soulbrowser.R$string.empty);
+                    p3.T1.setVisibility(0);
+                    p3.U1.setVisibility(8);
+                    return;
+                }
+            }
+            p3.S1.clearFocus();
+            if (!com.mycompany.app.main.MainUtil.V4(v0_1, p3.N1)) {
+                p3.W1.s(com.mycompany.app.main.MainUtil.Y3(0, v0_1), 0);
+            } else {
+                p3.W1.y();
+            }
+            com.mycompany.app.main.MainUtil.C4(p3.N0, p3.S1);
+        }
+        return;
+    }
+
+    public final boolean dispatchTouchEvent(android.view.MotionEvent p8)
+    {
+        int v0_0 = 0;
+        if (p8) {
+            int v1_5 = p8.getActionMasked();
+            if (v1_5 == 0) {
+                if (this.W1 != null) {
+                    this.H1 = ((int) p8.getRawX());
+                    int v1_3 = ((int) p8.getRawY());
+                    this.I1 = v1_3;
+                    this.J1 = 0;
+                    this.K1 = 0;
+                    this.L1 = 0;
+                    this.F1 = this.D1;
+                    this.G1 = this.E1;
+                    if (!com.mycompany.app.main.MainUtil.o5(this.o1, this.H1, v1_3, 0)) {
+                        if (!com.mycompany.app.main.MainUtil.o5(this.p1, this.H1, this.I1, 0)) {
+                            if (!com.mycompany.app.main.MainUtil.o5(this.q1, this.H1, this.I1, 0)) {
+                                this.M1 = 0;
+                            } else {
+                                this.M1 = 3;
+                                this.t1.setVisibility(0);
+                            }
+                        } else {
+                            this.M1 = 2;
+                            this.s1.setVisibility(0);
+                        }
+                    } else {
+                        this.M1 = 1;
+                        this.r1.setVisibility(0);
+                    }
+                }
+            } else {
+                if (v1_5 != 1) {
+                    if (v1_5 == 2) {
+                        if ((this.W1 != null) && (this.M1 != 0)) {
+                            int v1_16 = ((int) p8.getRawX());
+                            this.J1 = v1_16;
+                            int v5_5 = (v1_16 - this.H1);
+                            if (this.L1) {
+                                int v6_2 = this.K1;
+                                if ((v6_2 != 0) && (Math.abs((v1_16 - v6_2)) < com.mycompany.app.main.MainApp.w1)) {
+                                    return super.dispatchTouchEvent(p8);
+                                }
+                            } else {
+                                if (Math.abs(v5_5) < com.mycompany.app.main.MainApp.k1) {
+                                    return super.dispatchTouchEvent(p8);
+                                }
+                            }
+                            this.L1 = 1;
+                            int v1_20 = this.M1;
+                            if (v1_20 != 1) {
+                                if (v1_20 != 2) {
+                                    if (v1_20 != 3) {
+                                        v5_5 = 0;
+                                    } else {
+                                        v0_0 = v5_5;
+                                    }
+                                }
+                            } else {
+                                v0_0 = v5_5;
+                            }
+                            this.w0((this.F1 + v0_0), (this.G1 - v5_5), v1_20);
+                            return super.dispatchTouchEvent(p8);
+                        }
+                    } else {
+                        if (v1_5 != 3) {
+                            return super.dispatchTouchEvent(p8);
+                        }
+                    }
+                }
+                int v0_3 = this.r1;
+                if (v0_3 != 0) {
+                    v0_3.setVisibility(8);
+                    this.s1.setVisibility(8);
+                    this.t1.setVisibility(8);
+                }
+            }
+            return super.dispatchTouchEvent(p8);
+        } else {
+            return 0;
+        }
+    }
+
+    public final void onBackPressed()
+    {
+        if (!this.y1) {
+            if (!this.u0()) {
+                super.onBackPressed();
+                return;
+            } else {
+                this.z0();
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void onConfigurationChanged(android.content.res.Configuration p3)
+    {
+        super.onConfigurationChanged(p3);
+        com.mycompany.app.main.MainApp.B1 = com.mycompany.app.main.MainUtil.L4(1, p3);
+        com.mycompany.app.main.MainApp.C1 = com.mycompany.app.main.MainUtil.L4(0, p3);
+        int v0_1 = com.mycompany.app.main.MainApp.B1;
+        if (this.Y1 != v0_1) {
+            this.Y1 = v0_1;
+            com.mycompany.app.setting.SettingLand$21 v3_1 = this.j1;
+            if (v3_1 != null) {
+                try {
+                    int v1_1;
+                    int v0_2 = this.getWindow();
+                } catch (com.mycompany.app.setting.SettingLand$21 v3_2) {
+                    v3_2.printStackTrace();
+                }
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    v1_1 = -460552;
+                } else {
+                    v1_1 = -16777216;
+                }
+                v3_1.b(v0_2, v1_1);
+                this.y0();
+                this.p0();
+            } else {
+                return;
+            }
+        }
+        int v0_3 = com.mycompany.app.main.MainApp.C1;
+        if (this.Z1 != v0_3) {
+            this.Z1 = v0_3;
+            com.mycompany.app.setting.SettingLand$21 v3_4 = this.V1;
+            if (v3_4 != null) {
+                if (v0_3 == 0) {
+                    v3_4.setBackgroundColor(-1);
+                } else {
+                    v3_4.setBackgroundColor(-14606047);
+                }
+            }
+            this.b0(new com.mycompany.app.setting.SettingLand$21(this));
+        }
+        return;
+    }
+
+    public final void onCreate(android.os.Bundle p3)
+    {
+        super.onCreate(p3);
+        com.mycompany.app.view.MyButtonImage v3_67 = this.getIntent().getStringExtra("EXTRA_PATH");
+        if (!android.webkit.URLUtil.isNetworkUrl(v3_67)) {
+            this.N1 = "https://www.google.com";
+        } else {
+            this.N1 = v3_67;
+        }
+        this.O1 = com.mycompany.app.main.MainUtil.B1(this.N1, 1);
+        this.a2 = com.mycompany.app.main.MainApp.w(this.N0, 0);
+        this.D1 = com.mycompany.app.pref.PrefTts.C;
+        this.E1 = com.mycompany.app.pref.PrefTts.D;
+        this.Y1 = com.mycompany.app.main.MainApp.B1;
+        this.Z1 = com.mycompany.app.main.MainApp.C1;
+        com.mycompany.app.main.MainUtil.O6(this, 6);
+        this.setContentView(com.mycompany.app.soulbrowser.R$layout.setting_land);
+        this.j1 = ((com.mycompany.app.view.MyStatusRelative) this.findViewById(com.mycompany.app.soulbrowser.R$id.main_layout));
+        this.k1 = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.title_icon));
+        this.l1 = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_reset));
+        this.m1 = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_apply));
+        this.n1 = ((com.mycompany.app.view.MyRoundItem) this.findViewById(com.mycompany.app.soulbrowser.R$id.body_frame));
+        this.o1 = ((com.mycompany.app.view.MyRoundImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.arrow_left));
+        this.p1 = ((com.mycompany.app.view.MyRoundImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.arrow_right));
+        this.q1 = ((com.mycompany.app.view.MyRoundImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.arrow_center));
+        this.r1 = this.findViewById(com.mycompany.app.soulbrowser.R$id.line_left);
+        this.s1 = this.findViewById(com.mycompany.app.soulbrowser.R$id.line_right);
+        this.t1 = this.findViewById(com.mycompany.app.soulbrowser.R$id.line_center);
+        this.u1 = ((android.widget.TextView) this.findViewById(com.mycompany.app.soulbrowser.R$id.area_text_1));
+        this.v1 = ((android.widget.TextView) this.findViewById(com.mycompany.app.soulbrowser.R$id.area_text_2));
+        this.R1 = ((com.mycompany.app.view.MyRoundView) this.findViewById(com.mycompany.app.soulbrowser.R$id.edit_back));
+        this.S1 = ((android.widget.EditText) this.findViewById(com.mycompany.app.soulbrowser.R$id.edit_text));
+        this.T1 = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_refresh));
+        this.U1 = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_stop));
+        this.V1 = ((android.widget.FrameLayout) this.findViewById(com.mycompany.app.soulbrowser.R$id.web_frame));
+        this.X1 = ((com.mycompany.app.view.MyProgressBar) this.findViewById(com.mycompany.app.soulbrowser.R$id.progress_bar));
+        this.j1.setListener(new com.mycompany.app.setting.SettingLand$1(this));
+        this.j1.setWindow(this.getWindow());
+        this.initMainScreenOn(this.j1);
+        this.n1.c(1, 1);
+        com.mycompany.app.view.MyButtonImage v3_21 = this.u1;
+        if (v3_21 != null) {
+            v3_21.setOutlineProvider(new com.mycompany.app.setting.SettingLand$12());
+            this.u1.setClipToOutline(1);
+            this.v1.setOutlineProvider(new com.mycompany.app.setting.SettingLand$13());
+            this.v1.setClipToOutline(1);
+        }
+        this.y0();
+        com.mycompany.app.view.MyButtonImage v3_26 = this.V1;
+        if (v3_26 != null) {
+            if (!com.mycompany.app.main.MainApp.C1) {
+                v3_26.setBackgroundColor(-1);
+            } else {
+                v3_26.setBackgroundColor(-14606047);
+            }
+        }
+        if (!com.mycompany.app.main.MainUtil.t5(this.N0)) {
+            this.o1.o(-509171222, com.mycompany.app.soulbrowser.R$drawable.outline_chevron_right_white_24);
+            this.p1.o(-509171222, com.mycompany.app.soulbrowser.R$drawable.outline_chevron_left_white_24);
+        } else {
+            this.o1.o(-509171222, com.mycompany.app.soulbrowser.R$drawable.outline_chevron_left_white_24);
+            this.p1.o(-509171222, com.mycompany.app.soulbrowser.R$drawable.outline_chevron_right_white_24);
+        }
+        this.q1.o(-509171222, com.mycompany.app.soulbrowser.R$drawable.outline_code_white_24);
+        this.r1.setBackgroundColor(-769226);
+        this.s1.setBackgroundColor(-769226);
+        this.t1.setBackgroundColor(-769226);
+        this.k1.setOnClickListener(new com.mycompany.app.setting.SettingLand$2(this));
+        this.l1.setOnClickListener(new com.mycompany.app.setting.SettingLand$3(this));
+        this.m1.setOnClickListener(new com.mycompany.app.setting.SettingLand$4(this));
+        this.o1.setOnClickListener(new com.mycompany.app.setting.SettingLand$5());
+        this.p1.setOnClickListener(new com.mycompany.app.setting.SettingLand$6());
+        this.q1.setOnClickListener(new com.mycompany.app.setting.SettingLand$7());
+        this.S1.setHint(com.mycompany.app.soulbrowser.R$string.web_edit_hint);
+        this.S1.setText(this.N1);
+        this.S1.setOnEditorActionListener(new com.mycompany.app.setting.SettingLand$8(this));
+        this.T1.setOnClickListener(new com.mycompany.app.setting.SettingLand$9(this));
+        this.U1.setOnClickListener(new com.mycompany.app.setting.SettingLand$10(this));
+        return;
+    }
+
+    public final void onDestroy()
+    {
+        super.onDestroy();
+        com.mycompany.app.view.MyProgressBar v0_0 = this.j1;
+        if (v0_0 != null) {
+            v0_0.c = 0;
+            v0_0.j = 0;
+            v0_0.k = 0;
+            v0_0.p = 0;
+            v0_0.r = 0;
+            this.j1 = 0;
+        }
+        com.mycompany.app.view.MyProgressBar v0_1 = this.k1;
+        if (v0_1 != null) {
+            v0_1.h();
+            this.k1 = 0;
+        }
+        com.mycompany.app.view.MyProgressBar v0_2 = this.l1;
+        if (v0_2 != null) {
+            v0_2.h();
+            this.l1 = 0;
+        }
+        com.mycompany.app.view.MyProgressBar v0_3 = this.m1;
+        if (v0_3 != null) {
+            v0_3.h();
+            this.m1 = 0;
+        }
+        com.mycompany.app.view.MyProgressBar v0_4 = this.n1;
+        if (v0_4 != null) {
+            v0_4.a();
+            this.n1 = 0;
+        }
+        com.mycompany.app.view.MyProgressBar v0_5 = this.o1;
+        if (v0_5 != null) {
+            v0_5.l();
+            this.o1 = 0;
+        }
+        com.mycompany.app.view.MyProgressBar v0_6 = this.p1;
+        if (v0_6 != null) {
+            v0_6.l();
+            this.p1 = 0;
+        }
+        com.mycompany.app.view.MyProgressBar v0_7 = this.q1;
+        if (v0_7 != null) {
+            v0_7.l();
+            this.q1 = 0;
+        }
+        com.mycompany.app.view.MyProgressBar v0_8 = this.W1;
+        if (v0_8 != null) {
+            com.mycompany.app.main.MainUtil.l6(v0_8);
+            this.W1 = 0;
+        }
+        com.mycompany.app.view.MyProgressBar v0_9 = this.R1;
+        if (v0_9 != null) {
+            v0_9.a();
+            this.R1 = 0;
+        }
+        com.mycompany.app.view.MyProgressBar v0_10 = this.T1;
+        if (v0_10 != null) {
+            v0_10.h();
+            this.T1 = 0;
+        }
+        com.mycompany.app.view.MyProgressBar v0_11 = this.U1;
+        if (v0_11 != null) {
+            v0_11.h();
+            this.U1 = 0;
+        }
+        com.mycompany.app.view.MyProgressBar v0_12 = this.X1;
+        if (v0_12 != null) {
+            v0_12.d();
+            this.X1 = 0;
+        }
+        this.r1 = 0;
+        this.s1 = 0;
+        this.t1 = 0;
+        this.u1 = 0;
+        this.v1 = 0;
+        this.z1 = 0;
+        this.O1 = 0;
+        this.P1 = 0;
+        this.S1 = 0;
+        this.V1 = 0;
+        this.a2 = 0;
+        return;
+    }
+
+    public final void onPause()
+    {
+        super.onPause();
+        if (!this.isFinishing()) {
+            int v0_2 = this.W1;
+            if (v0_2 != 0) {
+                v0_2.w();
+            }
+        } else {
+            this.t0();
+            int v0_3 = this.x1;
+            if (v0_3 != 0) {
+                v0_3.dismiss();
+                this.x1 = 0;
+            }
+        }
+        return;
+    }
+
+    public final void onResume()
+    {
+        super.onResume();
+        com.mycompany.app.web.WebNestView v0 = this.W1;
+        if (v0 != null) {
+            v0.onResume();
+        }
+        return;
+    }
+
+    public final void t0()
+    {
+        int v0_0 = this.w1;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.w1 = 0;
+        }
+        return;
+    }
+
+    public final boolean u0()
+    {
+        if ((this.D1 == com.mycompany.app.pref.PrefTts.C) && (this.E1 == com.mycompany.app.pref.PrefTts.D)) {
+            return 0;
+        } else {
+            return 1;
+        }
+    }
+
+    public final void v0(boolean p6)
+    {
+        if (!this.y1) {
+            this.y1 = 1;
+            if (this.u0()) {
+                com.mycompany.app.pref.PrefTts.C = this.D1;
+                com.mycompany.app.pref.PrefTts.D = this.E1;
+                com.mycompany.app.pref.PrefTts v0_3 = com.mycompany.app.pref.PrefTts.q(this.N0, 0);
+                if (!p6) {
+                    v0_3.p("mWebLand1");
+                    v0_3.p("mWebLand2");
+                } else {
+                    v0_3.m(com.mycompany.app.pref.PrefTts.C, "mWebLand1");
+                    v0_3.m(com.mycompany.app.pref.PrefTts.D, "mWebLand2");
+                }
+                v0_3.a();
+            }
+            if (!p6) {
+                this.y1 = 0;
+            } else {
+                this.finish();
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void w0(int p9, int p10, int p11)
+    {
+        int v0_0 = this.V1;
+        if (v0_0 != 0) {
+            if (this.z1 == null) {
+                int v0_2 = ((android.widget.RelativeLayout$LayoutParams) v0_0.getLayoutParams());
+                this.z1 = v0_2;
+                if (v0_2 == 0) {
+                    return;
+                }
+            }
+            int v1_0 = 0;
+            if ((p9 >= null) || (p10 >= 0)) {
+                if (p9 >= null) {
+                    if (p10 < 0) {
+                        if (p11 != 3) {
+                            p10 = 0;
+                        } else {
+                            p9 += p10;
+                            if (p9 >= null) {
+                            } else {
+                                p9 = 0;
+                            }
+                        }
+                    }
+                } else {
+                    if (p11 == 3) {
+                        p10 += p9;
+                        if (p10 < 0) {
+                            p10 = 0;
+                        }
+                    }
+                    p9 = 0;
+                }
+            }
+            int v3_0 = this.A1;
+            int v4_0 = this.B1;
+            int v7 = 1;
+            if ((p9 + p10) > (v3_0 - v4_0)) {
+                if (p11 != 1) {
+                    if (p11 == 2) {
+                        p10 = ((v3_0 - v4_0) - p9);
+                    }
+                } else {
+                    p9 = ((v3_0 - v4_0) - p10);
+                }
+            }
+            int v3_4;
+            int v2_2 = this.z1;
+            if (v2_2.leftMargin == p9) {
+                v3_4 = 0;
+            } else {
+                v2_2.leftMargin = p9;
+                v3_4 = 1;
+            }
+            int v2_3;
+            if (v2_2.rightMargin == p10) {
+                v2_3 = 0;
+            } else {
+                v2_2.rightMargin = p10;
+                v2_3 = 1;
+            }
+            this.D1 = p9;
+            this.E1 = p10;
+            com.mycompany.app.view.MyRoundImage v9_4 = Math.round(((((float) p9) / ((float) this.C1)) * 1120403456));
+            int v10_2 = Math.round(((((float) this.E1) / ((float) this.C1)) * 1120403456));
+            while ((v9_4 + v10_2) > 200) {
+                if (v9_4 <= v10_2) {
+                    v10_2--;
+                } else {
+                    v9_4--;
+                }
+            }
+            if (p11 != 1) {
+                if (p11 != 2) {
+                    if (p11 == 3) {
+                        if ((v9_4 != v10_2) && (Math.abs((v9_4 - v10_2)) != 1)) {
+                            this.K1 = 0;
+                        } else {
+                            if (this.K1 == 0) {
+                                this.K1 = this.J1;
+                            }
+                        }
+                    }
+                } else {
+                    if (v10_2 != 100) {
+                        this.K1 = 0;
+                    } else {
+                        if (this.K1 == 0) {
+                            this.K1 = this.J1;
+                        }
+                    }
+                }
+            } else {
+                if (v9_4 != 100) {
+                    this.K1 = 0;
+                } else {
+                    if (this.K1 == 0) {
+                        this.K1 = this.J1;
+                    }
+                }
+            }
+            if (p11 != null) {
+                if ((v3_4 != 0) || (v2_3 != 0)) {
+                    if (v3_4 != 0) {
+                        com.google.android.gms.internal.ads.a.s("", v9_4, this.u1);
+                    }
+                    if (v2_3 != 0) {
+                        com.google.android.gms.internal.ads.a.s("", v10_2, this.v1);
+                    }
+                    this.V1.requestLayout();
+                }
+            } else {
+                com.google.android.gms.internal.ads.a.s("", v9_4, this.u1);
+                com.google.android.gms.internal.ads.a.s("", v10_2, this.v1);
+            }
+            if ((v9_4 != null) || (v10_2 != 0)) {
+                if (v9_4 != null) {
+                    if (v10_2 != 0) {
+                        com.mycompany.app.view.MyRoundImage v9_1 = 0;
+                    } else {
+                        if (v9_4 != 200) {
+                            v7 = 0;
+                        }
+                        v9_1 = v7;
+                    }
+                    int v10_1 = 0;
+                    v7 = 0;
+                } else {
+                    if (v10_2 != 200) {
+                        v7 = 0;
+                    }
+                    v9_1 = 0;
+                    v10_1 = 0;
+                }
+            } else {
+                v9_1 = 0;
+                v10_1 = 1;
+            }
+            int v2_0;
+            if (v7 == 0) {
+                v2_0 = 0;
+            } else {
+                v2_0 = 8;
+            }
+            com.mycompany.app.view.MyRoundImage v9_2;
+            this.o1.setVisibility(v2_0);
+            if (v9_1 == null) {
+                v9_2 = 0;
+            } else {
+                v9_2 = 8;
+            }
+            this.p1.setVisibility(v9_2);
+            if (v10_1 != 0) {
+                v1_0 = 8;
+            }
+            this.q1.setVisibility(v1_0);
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void x0(int p5)
+    {
+        this.b2 = p5;
+        com.mycompany.app.view.MyProgressBar v0_0 = this.X1;
+        if (v0_0 != null) {
+            com.mycompany.app.view.MyProgressBar v0_8 = Math.round(v0_0.getProgress());
+            if ((p5 != 100) || (v0_8 != 100)) {
+                this.T1.setVisibility(8);
+                this.U1.setVisibility(0);
+                com.mycompany.app.view.MyProgressBar v1_1 = this.X1;
+                if (!v1_1.F) {
+                    if (v0_8 < p5) {
+                        v1_1.setProgress(((float) (v0_8 + 3)));
+                        Runnable v5_2 = this.c2;
+                        if (v5_2 != null) {
+                            this.X1.post(v5_2);
+                        }
+                        return;
+                    } else {
+                        return;
+                    }
+                } else {
+                    v1_1.setProgress(0);
+                    this.X1.setSkipDraw(0);
+                    this.x0(Math.max(p5, 50));
+                    return;
+                }
+            } else {
+                this.X1.setSkipDraw(1);
+                this.T1.setVisibility(0);
+                this.U1.setVisibility(8);
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void y0()
+    {
+        android.widget.TextView v0_0 = this.k1;
+        if (v0_0 != null) {
+            if (!com.mycompany.app.main.MainApp.B1) {
+                v0_0.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_chevron_left_black_24);
+                this.l1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_replay_black_4_20);
+                this.m1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_done_black_4_20);
+                this.n1.setBackgroundColor(-2434342);
+                this.R1.setBackColor(-1);
+                this.S1.setTextColor(-16777216);
+                this.T1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_refresh_black_24);
+                this.U1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_close_black_24);
+                this.T1.setBgPreColor(-2039584);
+                this.U1.setBgPreColor(-2039584);
+                this.X1.e(-13022805, -460552);
+                this.u1.setBackgroundColor(-460552);
+                this.v1.setBackgroundColor(-460552);
+                this.u1.setTextColor(-16777216);
+                this.v1.setTextColor(-16777216);
+            } else {
+                v0_0.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_chevron_left_dark_24);
+                this.l1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_replay_dark_4_20);
+                this.m1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_done_dark_4_20);
+                this.n1.setBackgroundColor(-12632257);
+                this.R1.setBackColor(-14606047);
+                this.S1.setTextColor(-328966);
+                this.T1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_refresh_dark_24);
+                this.U1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_close_dark_24);
+                this.T1.setBgPreColor(-12632257);
+                this.U1.setBgPreColor(-12632257);
+                this.X1.e(-922746881, -16777216);
+                this.u1.setBackgroundColor(-16777216);
+                this.v1.setBackgroundColor(-16777216);
+                this.u1.setTextColor(-328966);
+                this.v1.setTextColor(-328966);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void z0()
+    {
+        if (this.w1 == null) {
+            com.mycompany.app.dialog.DialogSaveConfirm v0_2 = this.x1;
+            if (v0_2 == null) {
+                if (v0_2 != null) {
+                    v0_2.dismiss();
+                    this.x1 = 0;
+                }
+                com.mycompany.app.dialog.DialogSaveConfirm v0_1 = new com.mycompany.app.dialog.DialogSaveConfirm(this, new com.mycompany.app.setting.SettingLand$19(this));
+                this.x1 = v0_1;
+                v0_1.setOnDismissListener(new com.mycompany.app.setting.SettingLand$20(this));
+                return;
+            }
+        }
+        return;
+    }
+}

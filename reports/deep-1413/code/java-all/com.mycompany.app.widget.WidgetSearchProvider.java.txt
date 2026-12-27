@@ -1,0 +1,131 @@
+package com.mycompany.app.widget;
+public class WidgetSearchProvider extends android.appwidget.AppWidgetProvider {
+    public android.content.Context a;
+    public android.appwidget.AppWidgetManager b;
+    public android.os.Handler c;
+    public java.util.List d;
+    public int e;
+    public boolean f;
+    public android.content.Context g;
+
+    public WidgetSearchProvider()
+    {
+        return;
+    }
+
+    public static void a(com.mycompany.app.widget.WidgetSearchProvider p5)
+    {
+        android.os.Handler v0_0 = p5.d;
+        if ((v0_0 != null) && (p5.e >= 0)) {
+            android.os.Handler v0_3 = v0_0.size();
+            com.mycompany.app.widget.WidgetSearchProvider$3 v1_8 = p5.e;
+            if (v1_8 < v0_3) {
+                com.mycompany.app.widget.WidgetSearchProvider$3 v1_1 = ((com.mycompany.app.widget.WidgetSearchProvider$WidgetItem) p5.d.get(v1_8));
+                com.mycompany.app.widget.WidgetSearchProvider.d(p5.a, p5.b, v1_1.a, v1_1.b);
+                com.mycompany.app.widget.WidgetSearchProvider$3 v1_4 = (p5.e + 1);
+                p5.e = v1_4;
+                if (v1_4 < v0_3) {
+                    android.os.Handler v0_1 = p5.c;
+                    if (v0_1 != null) {
+                        v0_1.post(new com.mycompany.app.widget.WidgetSearchProvider$3(p5));
+                    } else {
+                        p5.c();
+                    }
+                } else {
+                    p5.c();
+                }
+            } else {
+                p5.c();
+            }
+        } else {
+            p5.c();
+        }
+        return;
+    }
+
+    public static void d(android.content.Context p7, android.appwidget.AppWidgetManager p8, int p9, boolean p10)
+    {
+        int v10_2;
+        int v1_0 = p7.getPackageName();
+        if (p10 == 0) {
+            v10_2 = com.mycompany.app.soulbrowser.R$layout.widget_search_layout;
+        } else {
+            v10_2 = com.mycompany.app.soulbrowser.R$layout.widget_search_layout2;
+        }
+        android.widget.RemoteViews v0_1 = new android.widget.RemoteViews(v1_0, v10_2);
+        int v10_5 = new android.content.Intent(p7, com.mycompany.app.widget.WidgetSearchActivity);
+        v10_5.putExtra("EXTRA_VOICE", 0);
+        v10_5.addFlags(268435456);
+        v10_5.setData(android.net.Uri.parse(v10_5.toUri(1)));
+        int v10_1 = android.app.PendingIntent.getActivity(p7, 7, v10_5, com.mycompany.app.main.MainUtil.P2());
+        android.content.Intent v5_4 = new android.content.Intent(p7, com.mycompany.app.widget.WidgetSearchActivity);
+        v5_4.putExtra("EXTRA_VOICE", 1);
+        v5_4.addFlags(268435456);
+        v5_4.setData(android.net.Uri.parse(v5_4.toUri(1)));
+        android.app.PendingIntent v7_1 = android.app.PendingIntent.getActivity(p7, 8, v5_4, com.mycompany.app.main.MainUtil.P2());
+        v0_1.setOnClickPendingIntent(com.mycompany.app.soulbrowser.R$id.back_view, v10_1);
+        v0_1.setOnClickPendingIntent(com.mycompany.app.soulbrowser.R$id.icon_view, v7_1);
+        p8.updateAppWidget(p9, v0_1);
+        return;
+    }
+
+    public final void b(android.content.Context p2, android.appwidget.AppWidgetManager p3, java.util.ArrayList p4)
+    {
+        if ((p4 != null) && (!p4.isEmpty())) {
+            this.a = p2;
+            this.b = p3;
+            android.os.Handler v2_2 = new android.os.Handler(android.os.Looper.getMainLooper());
+            this.c = v2_2;
+            this.d = p4;
+            this.e = 0;
+            v2_2.post(new com.mycompany.app.widget.WidgetSearchProvider$2(this));
+            return;
+        } else {
+            this.c();
+            return;
+        }
+    }
+
+    public final void c()
+    {
+        this.a = 0;
+        this.b = 0;
+        this.c = 0;
+        this.d = 0;
+        return;
+    }
+
+    public void onReceive(android.content.Context p2, android.content.Intent p3)
+    {
+        super.onReceive(p2, p3);
+        com.mycompany.app.widget.WidgetSearchProvider$1 v3_2 = p3.getAction();
+        v3_2.getClass();
+        if (v3_2.equals("com.mycompany.app.soulbrowser.ACTION_SRCHGET_UPDATE")) {
+            this.g = p2;
+            com.mycompany.app.main.MainApp.H(p2, new com.mycompany.app.widget.WidgetSearchProvider$1(this));
+        }
+        return;
+    }
+
+    public void onUpdate(android.content.Context p6, android.appwidget.AppWidgetManager p7, int[] p8)
+    {
+        if ((p6 != null) && ((p8 != null) && (p8.length != 0))) {
+            int v0_1 = p8.length;
+            java.util.ArrayList v1_1 = 0;
+            int v2 = 0;
+            while (v2 < v0_1) {
+                boolean v3_1 = p8[v2];
+                com.mycompany.app.widget.WidgetSearchProvider$WidgetItem v4_1 = new com.mycompany.app.widget.WidgetSearchProvider$WidgetItem();
+                v4_1.a = v3_1;
+                v4_1.b = this.f;
+                if (v1_1 == null) {
+                    v1_1 = new java.util.ArrayList();
+                }
+                v1_1.add(v4_1);
+                v2++;
+            }
+            this.b(p6, p7, v1_1);
+        }
+        return;
+    }
+}

@@ -1,0 +1,62 @@
+package com.mycompany.app.drag;
+public class DragListItem extends android.view.ViewGroup {
+    public int c;
+
+    public DragListItem(android.content.Context p3)
+    {
+        super(p3);
+        super.c = 48;
+        super.setLayoutParams(new android.widget.AbsListView$LayoutParams(-1, -2));
+        return;
+    }
+
+    public int getGravity()
+    {
+        return this.c;
+    }
+
+    public final void onLayout(boolean p1, int p2, int p3, int p4, int p5)
+    {
+        p2 = this.getChildAt(0);
+        if (p2 != null) {
+            if (this.c != 48) {
+                p2.layout(0, (this.getMeasuredHeight() - p2.getMeasuredHeight()), this.getMeasuredWidth(), this.getMeasuredHeight());
+            } else {
+                p2.layout(0, 0, this.getMeasuredWidth(), p2.getMeasuredHeight());
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onMeasure(int p6, int p7)
+    {
+        int v0 = android.view.View$MeasureSpec.getSize(p7);
+        int v1 = android.view.View$MeasureSpec.getSize(p6);
+        int v7_1 = android.view.View$MeasureSpec.getMode(p7);
+        android.view.View v3 = this.getChildAt(0);
+        if (v3 != null) {
+            if (v3.isLayoutRequested()) {
+                this.measureChild(v3, p6, android.view.View$MeasureSpec.makeMeasureSpec(0, 0));
+            }
+            if (v7_1 == 0) {
+                v0 = this.getLayoutParams().height;
+                if (v0 <= 0) {
+                    v0 = v3.getMeasuredHeight();
+                }
+            }
+            this.setMeasuredDimension(v1, v0);
+            return;
+        } else {
+            this.setMeasuredDimension(0, v1);
+            return;
+        }
+    }
+
+    public void setGravity(int p1)
+    {
+        this.c = p1;
+        return;
+    }
+}

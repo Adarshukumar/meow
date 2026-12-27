@@ -1,0 +1,18 @@
+package com.mycompany.app.torrent;
+public abstract class TorAlertAddListener implements com.frostwire.jlibtorrent.AlertListener {
+
+    public final void a(com.frostwire.jlibtorrent.alerts.Alert p3)
+    {
+        if (p3.type().ordinal() == 9) {
+            this.c(((com.frostwire.jlibtorrent.alerts.AddTorrentAlert) p3));
+        }
+        return;
+    }
+
+    public final int[] b()
+    {
+        return new int[] {com.frostwire.jlibtorrent.alerts.AlertType.k.c});
+    }
+
+    public abstract void c(com.frostwire.jlibtorrent.alerts.AddTorrentAlert p0);
+}

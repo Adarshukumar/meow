@@ -1,0 +1,344 @@
+package com.mycompany.app.setting;
+public class SettingHandArea extends com.mycompany.app.setting.CastActivity {
+    public static final synthetic int G1;
+    public int A1;
+    public float B1;
+    public boolean C1;
+    public int D1;
+    public int E1;
+    public boolean F1;
+    public com.mycompany.app.view.MyStatusRelative j1;
+    public com.mycompany.app.view.MyButtonImage k1;
+    public android.widget.TextView l1;
+    public com.mycompany.app.view.MyButtonImage m1;
+    public com.mycompany.app.view.MyButtonImage n1;
+    public com.mycompany.app.view.MyRoundItem o1;
+    public android.view.View p1;
+    public com.mycompany.app.view.MyRoundItem q1;
+    public android.widget.TextView r1;
+    public com.mycompany.app.view.MyArrowView s1;
+    public com.mycompany.app.view.MyDialogBottom t1;
+    public com.mycompany.app.dialog.DialogSaveConfirm u1;
+    public boolean v1;
+    public int w1;
+    public int x1;
+    public int y1;
+    public int z1;
+
+    public SettingHandArea()
+    {
+        return;
+    }
+
+    public final boolean dispatchTouchEvent(android.view.MotionEvent p6)
+    {
+        if (p6) {
+            float v1_3 = p6.getActionMasked();
+            if (v1_3 == 0) {
+                if (this.q1 != null) {
+                    this.B1 = p6.getRawY();
+                    this.C1 = 0;
+                    this.D1 = this.A1;
+                }
+            } else {
+                if (((v1_3 == 1) || ((v1_3 == 2) || (v1_3 == 3))) && (this.q1 != null)) {
+                    float v1_2 = (p6.getRawY() - this.B1);
+                    if ((this.C1) || (Math.abs(v1_2) >= ((float) com.mycompany.app.main.MainApp.k1))) {
+                        this.C1 = 1;
+                        android.content.Context v2_1 = this.s1;
+                        if (v2_1 != null) {
+                            v2_1.setVisibility(8);
+                            this.s1 = 0;
+                            if (com.mycompany.app.pref.PrefRead.x) {
+                                com.mycompany.app.pref.PrefRead.x = 0;
+                                com.mycompany.app.pref.PrefSet.d(8, this.N0, "mGuideHand", 0);
+                            }
+                        }
+                        this.u0(Math.round((((float) this.D1) + v1_2)));
+                    }
+                }
+            }
+            return super.dispatchTouchEvent(p6);
+        } else {
+            return 0;
+        }
+    }
+
+    public final void onBackPressed()
+    {
+        if (!this.v1) {
+            if (this.E1 == com.mycompany.app.pref.PrefTts.G) {
+                super.onBackPressed();
+                return;
+            } else {
+                this.v0();
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void onConfigurationChanged(android.content.res.Configuration p4)
+    {
+        super.onConfigurationChanged(p4);
+        com.mycompany.app.main.MainApp.B1 = com.mycompany.app.main.MainUtil.L4(1, p4);
+        com.mycompany.app.main.MainApp.C1 = com.mycompany.app.main.MainUtil.L4(0, p4);
+        int v0_1 = com.mycompany.app.main.MainApp.B1;
+        if (this.F1 != v0_1) {
+            this.F1 = v0_1;
+            com.mycompany.app.view.MyRoundItem v4_1 = this.j1;
+            if (v4_1 != null) {
+                int v1_1;
+                int v0_2 = this.getWindow();
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    v1_1 = -460552;
+                } else {
+                    v1_1 = -16777216;
+                }
+                v4_1.b(v0_2, v1_1);
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    this.k1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_chevron_left_black_24);
+                    this.l1.setTextColor(-16777216);
+                    this.m1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_replay_black_4_20);
+                    this.n1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_done_black_4_20);
+                    this.o1.setBackgroundColor(-2434342);
+                    this.q1.setBackgroundColor(-1);
+                } else {
+                    this.k1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_chevron_left_dark_24);
+                    this.l1.setTextColor(-328966);
+                    this.m1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_replay_dark_4_20);
+                    this.n1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_done_dark_4_20);
+                    this.o1.setBackgroundColor(-12632257);
+                    this.q1.setBackgroundColor(-14606047);
+                }
+                this.p0();
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void onCreate(android.os.Bundle p6)
+    {
+        super.onCreate(p6);
+        com.mycompany.app.view.MyArrowView v6_1 = com.mycompany.app.pref.PrefTts.G;
+        if (v6_1 >= 50) {
+            if (v6_1 > 90) {
+                com.mycompany.app.pref.PrefTts.G = 90;
+            }
+        } else {
+            com.mycompany.app.pref.PrefTts.G = 50;
+        }
+        this.E1 = com.mycompany.app.pref.PrefTts.G;
+        this.F1 = com.mycompany.app.main.MainApp.B1;
+        com.mycompany.app.view.MyArrowView v6_28 = this.getIntent().getIntExtra("height", 0);
+        if (v6_28 == null) {
+            com.mycompany.app.view.MyArrowView v6_36 = com.mycompany.app.main.MainUtil.L(this);
+            if (v6_36 != null) {
+                v6_28 = v6_36.b;
+            } else {
+                v6_28 = 0;
+            }
+        }
+        this.w1 = v6_28;
+        com.mycompany.app.view.MyArrowView v6_37 = ((float) v6_28);
+        this.x1 = Math.round((1053609164 * v6_37));
+        this.y1 = Math.round((1056964608 * v6_37));
+        this.z1 = Math.round((v6_37 * 1036831952));
+        this.A1 = Math.round(((1065353216 - (((float) this.E1) / 1120403456)) * ((float) this.w1)));
+        this.setContentView(com.mycompany.app.soulbrowser.R$layout.setting_hand_area);
+        this.j1 = ((com.mycompany.app.view.MyStatusRelative) this.findViewById(com.mycompany.app.soulbrowser.R$id.main_layout));
+        this.k1 = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.title_icon));
+        this.l1 = ((android.widget.TextView) this.findViewById(com.mycompany.app.soulbrowser.R$id.title_text));
+        this.m1 = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_reset));
+        this.n1 = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_apply));
+        this.o1 = ((com.mycompany.app.view.MyRoundItem) this.findViewById(com.mycompany.app.soulbrowser.R$id.body_frame));
+        this.p1 = this.findViewById(com.mycompany.app.soulbrowser.R$id.area_line);
+        this.q1 = ((com.mycompany.app.view.MyRoundItem) this.findViewById(com.mycompany.app.soulbrowser.R$id.area_view));
+        this.r1 = ((android.widget.TextView) this.findViewById(com.mycompany.app.soulbrowser.R$id.area_text));
+        this.j1.setWindow(this.getWindow());
+        this.initMainScreenOn(this.j1);
+        this.o1.c(1, 1);
+        this.q1.c(1, 1);
+        if (!com.mycompany.app.main.MainApp.B1) {
+            this.k1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_chevron_left_black_24);
+            this.l1.setTextColor(-16777216);
+            this.m1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_replay_black_4_20);
+            this.n1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_done_black_4_20);
+            this.o1.setBackgroundColor(-2434342);
+            this.p1.setBackgroundColor(-12632257);
+            this.q1.setBackgroundColor(-1);
+            this.r1.setTextColor(-16777216);
+        } else {
+            this.k1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_chevron_left_dark_24);
+            this.l1.setTextColor(-328966);
+            this.m1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_replay_dark_4_20);
+            this.n1.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_done_dark_4_20);
+            this.o1.setBackgroundColor(-12632257);
+            this.p1.setBackgroundColor(-2434342);
+            this.q1.setBackgroundColor(-14606047);
+            this.r1.setTextColor(-328966);
+        }
+        this.k1.setOnClickListener(new com.mycompany.app.setting.SettingHandArea$1(this));
+        this.m1.setOnClickListener(new com.mycompany.app.setting.SettingHandArea$2(this));
+        this.n1.setOnClickListener(new com.mycompany.app.setting.SettingHandArea$3(this));
+        this.p1.setTranslationY(((float) this.z1));
+        this.u0(this.A1);
+        if (com.mycompany.app.pref.PrefRead.x) {
+            com.mycompany.app.view.MyArrowView v6_33 = ((com.mycompany.app.view.MyArrowView) this.findViewById(com.mycompany.app.soulbrowser.R$id.arrow_view));
+            this.s1 = v6_33;
+            v6_33.setTranslationY(((float) (this.A1 + com.mycompany.app.main.MainApp.Z0)));
+            this.s1.setVisibility(0);
+            this.s1.setType(4);
+        }
+        return;
+    }
+
+    public final void onDestroy()
+    {
+        super.onDestroy();
+        com.mycompany.app.view.MyArrowView v0_0 = this.k1;
+        if (v0_0 != null) {
+            v0_0.h();
+            this.k1 = 0;
+        }
+        com.mycompany.app.view.MyArrowView v0_5 = this.m1;
+        if (v0_5 != null) {
+            v0_5.h();
+            this.m1 = 0;
+        }
+        com.mycompany.app.view.MyArrowView v0_1 = this.n1;
+        if (v0_1 != null) {
+            v0_1.h();
+            this.n1 = 0;
+        }
+        com.mycompany.app.view.MyArrowView v0_2 = this.o1;
+        if (v0_2 != null) {
+            v0_2.a();
+            this.o1 = 0;
+        }
+        com.mycompany.app.view.MyArrowView v0_3 = this.q1;
+        if (v0_3 != null) {
+            v0_3.a();
+            this.q1 = 0;
+        }
+        com.mycompany.app.view.MyArrowView v0_4 = this.s1;
+        if (v0_4 != null) {
+            v0_4.m = 0;
+            v0_4.n = 0;
+            v0_4.o = 0;
+            v0_4.p = 0;
+            v0_4.q = 0;
+            this.s1 = 0;
+        }
+        this.j1 = 0;
+        this.l1 = 0;
+        this.p1 = 0;
+        this.r1 = 0;
+        return;
+    }
+
+    public final void onPause()
+    {
+        super.onPause();
+        if (this.isFinishing()) {
+            this.s0();
+            int v0_1 = this.u1;
+            if (v0_1 != 0) {
+                v0_1.dismiss();
+                this.u1 = 0;
+            }
+        }
+        return;
+    }
+
+    public final void s0()
+    {
+        int v0_0 = this.t1;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.t1 = 0;
+        }
+        return;
+    }
+
+    public final void t0(boolean p5)
+    {
+        if (!this.v1) {
+            this.v1 = 1;
+            android.content.Context v0_3 = this.E1;
+            if (v0_3 != com.mycompany.app.pref.PrefTts.G) {
+                com.mycompany.app.pref.PrefTts.G = v0_3;
+                if (p5 == 0) {
+                    com.mycompany.app.pref.PrefSet.i(this.N0, 12, "mHandTop2");
+                } else {
+                    com.mycompany.app.pref.PrefSet.f(this.N0, 12, v0_3, "mHandTop2");
+                }
+            }
+            if (p5 == 0) {
+                this.v1 = 0;
+            } else {
+                this.finish();
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void u0(int p4)
+    {
+        StringBuilder v0_0 = this.q1;
+        if (v0_0 != null) {
+            int v1_0 = this.z1;
+            if (p4 >= v1_0) {
+                v1_0 = this.y1;
+                if (p4 > v1_0) {
+                    p4 = v1_0;
+                }
+            }
+            this.A1 = p4;
+            StringBuilder v0_1 = this.A1;
+            if (Math.round(v0_0.getTranslationY()) != v0_1) {
+                this.q1.setTranslationY(((float) v0_1));
+                android.widget.TextView v4_7 = Math.round(((1065353216 - (((float) this.A1) / ((float) this.w1))) * 1120403456));
+                this.E1 = v4_7;
+                if (v4_7 >= 50) {
+                    if (v4_7 > 90) {
+                        this.E1 = 90;
+                    }
+                } else {
+                    this.E1 = 50;
+                }
+                com.google.android.gms.internal.ads.a.v(new StringBuilder(), this.E1, "%", this.r1);
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void v0()
+    {
+        if (this.t1 == null) {
+            com.mycompany.app.dialog.DialogSaveConfirm v0_2 = this.u1;
+            if (v0_2 == null) {
+                if (v0_2 != null) {
+                    v0_2.dismiss();
+                    this.u1 = 0;
+                }
+                com.mycompany.app.dialog.DialogSaveConfirm v0_1 = new com.mycompany.app.dialog.DialogSaveConfirm(this, new com.mycompany.app.setting.SettingHandArea$6(this));
+                this.u1 = v0_1;
+                v0_1.setOnDismissListener(new com.mycompany.app.setting.SettingHandArea$7(this));
+                return;
+            }
+        }
+        return;
+    }
+}

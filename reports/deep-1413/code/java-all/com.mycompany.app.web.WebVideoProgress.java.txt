@@ -1,0 +1,263 @@
+package com.mycompany.app.web;
+public class WebVideoProgress extends com.mycompany.app.view.MyFadeLinear {
+    public com.mycompany.app.view.MyProgressVideo A;
+    public float B;
+    public long C;
+    public float D;
+    public android.graphics.Paint E;
+    public android.graphics.RectF F;
+    public int G;
+    public int H;
+    public int I;
+    public boolean J;
+    public boolean v;
+    public int w;
+    public com.mycompany.app.view.MyProgressVideo$VideoProgListener x;
+    public android.widget.ImageView y;
+    public com.mycompany.app.view.MyTextView z;
+
+    public WebVideoProgress(android.content.Context p1, android.util.AttributeSet p2)
+    {
+        super(p1, p2);
+        return;
+    }
+
+    public final void c()
+    {
+        this.v = 0;
+        super.c();
+        com.mycompany.app.view.MyProgressVideo v1 = this.A;
+        if (v1 != null) {
+            v1.n = 0;
+            android.content.Context v0_1 = v1.o;
+            if (v0_1 != null) {
+                com.mycompany.app.view.MyProgressVideo$EventReceiver v3 = v1.C;
+                if (v3 != null) {
+                    v0_1.unregisterReceiver(v3);
+                    v1.C = 0;
+                }
+            }
+            v1.o = 0;
+            v1.q = 0;
+            v1.r = 0;
+            v1.t = 0;
+            v1.u = 0;
+            this.A = 0;
+        }
+        this.x = 0;
+        this.y = 0;
+        this.z = 0;
+        this.E = 0;
+        this.F = 0;
+        return;
+    }
+
+    public final void dispatchDraw(android.graphics.Canvas p5)
+    {
+        if (this.v) {
+            android.graphics.Paint v0_1 = this.E;
+            if (v0_1 != null) {
+                android.graphics.RectF v1 = this.F;
+                if (v1 != null) {
+                    float v2_0 = com.mycompany.app.main.MainApp.w1;
+                    p5.drawRoundRect(v1, ((float) v2_0), ((float) v2_0), v0_1);
+                }
+            }
+            super.dispatchDraw(p5);
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void f(int p4, com.mycompany.app.view.MyProgressVideo$VideoProgListener p5)
+    {
+        this.v = 1;
+        this.w = p4;
+        this.x = p5;
+        if (p4 != 3) {
+            if (p4 != 1) {
+                if (p4 == 2) {
+                    this.y = ((android.widget.ImageView) this.findViewById(com.mycompany.app.soulbrowser.R$id.volume_icon));
+                    this.z = ((com.mycompany.app.view.MyTextView) this.findViewById(com.mycompany.app.soulbrowser.R$id.volume_text));
+                    this.A = ((com.mycompany.app.view.MyProgressVideo) this.findViewById(com.mycompany.app.soulbrowser.R$id.volume_progress));
+                }
+            } else {
+                this.y = ((android.widget.ImageView) this.findViewById(com.mycompany.app.soulbrowser.R$id.bright_icon));
+                this.z = ((com.mycompany.app.view.MyTextView) this.findViewById(com.mycompany.app.soulbrowser.R$id.bright_text));
+                this.A = ((com.mycompany.app.view.MyProgressVideo) this.findViewById(com.mycompany.app.soulbrowser.R$id.bright_progress));
+            }
+        } else {
+            this.z = ((com.mycompany.app.view.MyTextView) this.findViewById(com.mycompany.app.soulbrowser.R$id.seek_text));
+            this.A = ((com.mycompany.app.view.MyProgressVideo) this.findViewById(com.mycompany.app.soulbrowser.R$id.seek_progress));
+        }
+        this.H = -123456;
+        this.A.c(this.getContext(), this.w, new com.mycompany.app.web.WebVideoProgress$1(this));
+        com.mycompany.app.view.MyProgressVideo v4_27 = new android.graphics.Paint();
+        this.E = v4_27;
+        v4_27.setAntiAlias(1);
+        this.E.setStyle(android.graphics.Paint$Style.FILL);
+        this.E.setColor(1627389952);
+        this.F = new android.graphics.RectF();
+        return;
+    }
+
+    public final void g(int p2, int p3)
+    {
+        if ((p2 != 0) && (p3 != 0)) {
+            android.view.ViewGroup$LayoutParams v0_0 = this.A;
+            if (v0_0 != null) {
+                android.view.ViewGroup$LayoutParams v0_1 = v0_0.getLayoutParams();
+                if (v0_1 != null) {
+                    int v2_1 = (Math.min(p2, p3) - (com.mycompany.app.main.MainApp.b1 * 2));
+                    if (v2_1 > 0) {
+                        v0_1.width = v2_1;
+                        this.G = (v2_1 + com.mycompany.app.main.MainApp.a1);
+                    } else {
+                        return;
+                    }
+                } else {
+                    return;
+                }
+            } else {
+                return;
+            }
+        }
+        return;
+    }
+
+    public int getProgress()
+    {
+        int v0_0 = this.A;
+        if (v0_0 != 0) {
+            return v0_0.getProgress();
+        } else {
+            return 0;
+        }
+    }
+
+    public final float h(android.view.MotionEvent p4, float p5)
+    {
+        if (this.A != null) {
+            this.setVisibility(0);
+            if (Float.compare(this.B, -1082130432) != 0) {
+                float v0_2;
+                if (this.w != 3) {
+                    v0_2 = (this.B - p5);
+                } else {
+                    v0_2 = (this.D + p5);
+                }
+                this.A.g(p4, v0_2);
+                if (v0_2 >= 0) {
+                    if (v0_2 <= this.A.getMaxSize()) {
+                        return this.B;
+                    } else {
+                        float v4_7 = this.A.getMaxSize();
+                        this.B = v4_7;
+                        if (this.w == 3) {
+                            this.D = v4_7;
+                        }
+                        return -1082130432;
+                    }
+                } else {
+                    this.B = 0;
+                    if (this.w == 3) {
+                        this.D = 0;
+                    }
+                    return -1082130432;
+                }
+            } else {
+                this.B = this.A.getSize();
+                return -1082130432;
+            }
+        } else {
+            return -1082130432;
+        }
+    }
+
+    public final void i()
+    {
+        if (this.w == 1) {
+            int v0_2;
+            if (!com.mycompany.app.pref.PrefVideo.r) {
+                if (this.H == -123456) {
+                    this.H = com.mycompany.app.main.MainUtil.p3(this.getContext());
+                }
+                v0_2 = this.H;
+            } else {
+                v0_2 = com.mycompany.app.pref.PrefVideo.s;
+            }
+            this.setProgress(v0_2);
+        }
+        this.j(0, 0);
+        return;
+    }
+
+    public final void invalidate()
+    {
+        if (this.v) {
+            super.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void j(long p3, long p5)
+    {
+        if (this.A != null) {
+            this.setVisibility(0);
+            this.B = -1082130432;
+            if (this.w == 3) {
+                if (p5 > p3) {
+                    p5 = p3;
+                }
+                this.C = p3;
+                com.mycompany.app.view.MyProgressVideo v0_1 = this.A;
+                float v3_3 = Math.round(((((float) p5) / ((float) p3)) * 1148846080));
+                if (v0_1.v == 0) {
+                    int v4_1 = v0_1.getLayoutParams();
+                    if (v4_1 != 0) {
+                        v0_1.d(v4_1.width, v0_1.getHeight());
+                    }
+                }
+                v0_1.a(v3_3);
+                this.D = v0_1.z;
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onSizeChanged(int p3, int p4, int p5, int p6)
+    {
+        super.onSizeChanged(p3, p4, p5, p6);
+        android.graphics.RectF v5_1 = this.F;
+        if (v5_1 != null) {
+            int v6_1 = this.G;
+            if (v6_1 <= 0) {
+                v5_1.set(0, 0, ((float) p3), ((float) p4));
+            } else {
+                float v3_1 = ((p3 - v6_1) / 2);
+                v5_1.set(((float) v3_1), 0, ((float) (v3_1 + v6_1)), ((float) p4));
+            }
+        }
+        return;
+    }
+
+    public void setProgress(int p4)
+    {
+        com.mycompany.app.view.MyTextView v0_0 = this.A;
+        if (v0_0 != null) {
+            String v4_2 = v0_0.a(p4);
+            com.mycompany.app.view.MyTextView v0_1 = this.z;
+            StringBuilder v1_1 = new StringBuilder("");
+            v1_1.append(v4_2);
+            v0_1.setText(v1_1.toString());
+            return;
+        } else {
+            return;
+        }
+    }
+}

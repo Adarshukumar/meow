@@ -1,0 +1,133 @@
+package com.mycompany.app.gdrive;
+public class GdriveAdapter extends androidx.recyclerview.widget.RecyclerView$Adapter {
+    public java.util.List c;
+    public com.mycompany.app.gdrive.GdriveAdapter$GdriveListener d;
+    public int e;
+
+    public final int b()
+    {
+        int v0_0 = this.e;
+        if (v0_0 == 0) {
+            int v0_1 = this.c;
+            if (v0_1 != 0) {
+                return v0_1.size();
+            } else {
+                return 0;
+            }
+        } else {
+            return v0_0;
+        }
+    }
+
+    public final long c(int p3)
+    {
+        return 0;
+    }
+
+    public final int d(int p1)
+    {
+        int v1_1 = this.s(p1);
+        if (v1_1 != 0) {
+            return v1_1.b;
+        } else {
+            return 0;
+        }
+    }
+
+    public final void l(androidx.recyclerview.widget.RecyclerView$ViewHolder p10, int p11)
+    {
+        boolean v0_0 = ((com.mycompany.app.gdrive.GdriveAdapter$GdriveHolder) p10).a;
+        if (v0_0) {
+            int v11_1 = this.s(p11);
+            if (v11_1 != 0) {
+                if ((v11_1.b == 2) && ((v0_0 instanceof android.widget.ImageView))) {
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        ((android.widget.ImageView) v0_0).setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_list_footer_black_24);
+                    } else {
+                        ((android.widget.ImageView) v0_0).setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_list_footer_dark_24);
+                    }
+                }
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    v0_0.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal);
+                } else {
+                    v0_0.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal_dark);
+                }
+                v0_0.setTag(((com.mycompany.app.gdrive.GdriveAdapter$GdriveHolder) p10));
+                v0_0.setOnClickListener(new com.mycompany.app.gdrive.GdriveAdapter$1(this));
+                if (((com.mycompany.app.gdrive.GdriveAdapter$GdriveHolder) p10).t != null) {
+                    com.mycompany.app.view.MyRoundImage v1_10 = ((com.mycompany.app.gdrive.GdriveAdapter$GdriveHolder) p10).u;
+                    android.widget.TextView v2_2 = ((com.mycompany.app.gdrive.GdriveAdapter$GdriveHolder) p10).x;
+                    android.widget.TextView v3 = ((com.mycompany.app.gdrive.GdriveAdapter$GdriveHolder) p10).w;
+                    com.mycompany.app.view.MyButtonImage v4 = ((com.mycompany.app.gdrive.GdriveAdapter$GdriveHolder) p10).y;
+                    if (!v11_1.i) {
+                        if (!com.mycompany.app.pref.PrefUtil.a(42)) {
+                            v3.setVisibility(8);
+                            v2_2.setVisibility(8);
+                        } else {
+                            v3.setText(v11_1.D);
+                            v2_2.setText(v11_1.E);
+                            v3.setVisibility(0);
+                            v2_2.setVisibility(0);
+                        }
+                        v1_10.o(v11_1.t, v11_1.u);
+                        v4.setVisibility(0);
+                        v4.setTag(((com.mycompany.app.gdrive.GdriveAdapter$GdriveHolder) p10));
+                        v4.setOnClickListener(new com.mycompany.app.gdrive.GdriveAdapter$2(this));
+                    } else {
+                        if (v11_1.b != 1) {
+                            v1_10.o(0, com.mycompany.app.soulbrowser.R$drawable.outline_folder_black_24);
+                        } else {
+                            v1_10.o(0, com.mycompany.app.soulbrowser.R$drawable.outline_shift_2_black_24);
+                        }
+                        v3.setVisibility(8);
+                        v2_2.setVisibility(8);
+                        v4.setVisibility(8);
+                        v4.setTag(0);
+                        v4.setOnClickListener(0);
+                    }
+                    int v10_2 = ((com.mycompany.app.gdrive.GdriveAdapter$GdriveHolder) p10).v;
+                    v10_2.setSingleLine(com.mycompany.app.pref.PrefUtil.c(42));
+                    v10_2.setText(v11_1.h);
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        v10_2.setTextColor(-16777216);
+                        v3.setTextColor(-10395295);
+                        v2_2.setTextColor(-10395295);
+                        v4.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_close_black_18);
+                        v4.setBgPreColor(-2039584);
+                    } else {
+                        v10_2.setTextColor(-328966);
+                        v3.setTextColor(-6184543);
+                        v2_2.setTextColor(-6184543);
+                        v4.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_close_dark_18);
+                        v4.setBgPreColor(-12632257);
+                    }
+                }
+            }
+        }
+        return;
+    }
+
+    public final androidx.recyclerview.widget.RecyclerView$ViewHolder m(androidx.recyclerview.widget.RecyclerView p4, int p5)
+    {
+        com.mycompany.app.gdrive.GdriveAdapter$GdriveHolder v4_1;
+        if (p5 != 2) {
+            v4_1 = new com.mycompany.app.gdrive.GdriveAdapter$GdriveHolder(com.mycompany.app.main.MainApp.o(p4.getContext()).inflate(com.mycompany.app.soulbrowser.R$layout.main_list_item_gdrive, p4, 0), p5);
+        } else {
+            com.mycompany.app.gdrive.GdriveAdapter$GdriveHolder v0_4 = new android.widget.ImageView(p4.getContext());
+            v0_4.setScaleType(android.widget.ImageView$ScaleType.CENTER_INSIDE);
+            v0_4.setLayoutParams(new android.view.ViewGroup$LayoutParams(-1, com.mycompany.app.main.MainApp.b1));
+            v4_1 = new com.mycompany.app.gdrive.GdriveAdapter$GdriveHolder(v0_4, p5);
+        }
+        return v4_1;
+    }
+
+    public final com.mycompany.app.main.MainItem$ChildItem s(int p2)
+    {
+        java.util.List v0_0 = this.c;
+        if ((v0_0 != null) && ((p2 >= null) && (p2 < v0_0.size()))) {
+            return ((com.mycompany.app.main.MainItem$ChildItem) this.c.get(p2));
+        } else {
+            return 0;
+        }
+    }
+}

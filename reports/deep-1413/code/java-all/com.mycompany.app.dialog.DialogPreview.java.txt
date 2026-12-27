@@ -1,0 +1,340 @@
+package com.mycompany.app.dialog;
+public class DialogPreview extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int L0;
+    public final com.bumptech.glide.request.RequestListener A0;
+    public String B0;
+    public String C0;
+    public String D0;
+    public String E0;
+    public String F0;
+    public String G0;
+    public String H0;
+    public String I0;
+    public String J0;
+    public String K0;
+    public com.mycompany.app.main.MainActivity S;
+    public android.content.Context T;
+    public com.mycompany.app.dialog.DialogPreview$PreviewListener U;
+    public String V;
+    public String W;
+    public String X;
+    public String Y;
+    public int Z;
+    public android.widget.RelativeLayout a0;
+    public com.mycompany.app.view.MyDialogRelative b0;
+    public android.widget.FrameLayout c0;
+    public com.mycompany.app.view.MyPlayerView d0;
+    public android.widget.ImageView e0;
+    public android.webkit.WebView f0;
+    public android.widget.TextView g0;
+    public com.mycompany.app.view.MyCoverView h0;
+    public com.mycompany.app.view.MyFadeFrame i0;
+    public com.mycompany.app.view.MyButtonImage j0;
+    public com.mycompany.app.view.MyButtonImage k0;
+    public com.mycompany.app.view.MyButtonImage l0;
+    public com.mycompany.app.view.MyButtonImage m0;
+    public com.mycompany.app.view.MyButtonImage n0;
+    public com.mycompany.app.view.MyFadeFrame o0;
+    public com.mycompany.app.zoom.ZoomImageAttacher p0;
+    public com.mycompany.app.zoom.ZoomVideoAttacher q0;
+    public android.view.GestureDetector r0;
+    public long s0;
+    public com.bumptech.glide.RequestManager t0;
+    public boolean u0;
+    public String v0;
+    public android.graphics.Bitmap w0;
+    public String x0;
+    public final com.bumptech.glide.request.RequestListener y0;
+    public String z0;
+
+    public DialogPreview(com.mycompany.app.main.MainActivity p2, String p3, String p4, android.graphics.Bitmap p5, String p6, com.mycompany.app.dialog.DialogPreview$PreviewListener p7)
+    {
+        super(p2);
+        super.y0 = new com.mycompany.app.dialog.DialogPreview$16(super);
+        super.A0 = new com.mycompany.app.dialog.DialogPreview$18(super);
+        super.S = p2;
+        super.T = super.getContext();
+        super.V = p3;
+        super.X = p4;
+        super.Y = p6;
+        super.U = p7;
+        if (!"blob:".equals(p6)) {
+            super.W = com.mycompany.app.main.MainUtil.L0(p3);
+        } else {
+            super.W = p3;
+        }
+        super.w0 = p5;
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_preview, new com.mycompany.app.dialog.DialogPreview$1(super));
+        return;
+    }
+
+    public final void A(String p4)
+    {
+        if (this.a0 != null) {
+            this.Z = 5;
+            if (this.d0 == null) {
+                com.mycompany.app.zoom.ZoomVideoAttacher v0_11 = new com.mycompany.app.view.MyPlayerView(this.S);
+                this.d0 = v0_11;
+                this.c0.addView(v0_11, -1, -1);
+                this.w();
+            }
+            this.d0.setListener(new com.mycompany.app.dialog.DialogPreview$26(this));
+            if ((this.q0 == null) && (this.d0 != null)) {
+                com.mycompany.app.zoom.ZoomVideoAttacher v0_5 = this.p0;
+                if (v0_5 != null) {
+                    v0_5.r();
+                    this.p0 = 0;
+                }
+                this.r0 = 0;
+                this.q0 = new com.mycompany.app.zoom.ZoomVideoAttacher(this.d0, new com.mycompany.app.dialog.DialogPreview$29(this));
+            }
+            this.d0.b(android.net.Uri.parse(p4), this.X);
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void B()
+    {
+        if (this.h0 != null) {
+            this.s0 = System.currentTimeMillis();
+            this.h0.setForeSize(com.mycompany.app.main.MainApp.s1);
+            this.h0.k(1);
+            this.h0.postDelayed(new com.mycompany.app.dialog.DialogPreview$14(this), 5000);
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.T != null) {
+            if (this.t0 != null) {
+                this.t0 = 0;
+            }
+            com.mycompany.app.zoom.ZoomVideoAttacher v0_15 = this.b0;
+            if (v0_15 != null) {
+                v0_15.c();
+                this.b0 = 0;
+            }
+            com.mycompany.app.zoom.ZoomVideoAttacher v0_1 = this.d0;
+            if (v0_1 != null) {
+                v0_1.c();
+                v0_1.c = 0;
+                v0_1.j = 0;
+                v0_1.k = 0;
+                v0_1.l = 0;
+                this.d0 = 0;
+            }
+            com.mycompany.app.zoom.ZoomVideoAttacher v0_3 = this.f0;
+            if (v0_3 != null) {
+                com.mycompany.app.main.MainUtil.l6(v0_3);
+                this.f0 = 0;
+            }
+            com.mycompany.app.zoom.ZoomVideoAttacher v0_4 = this.h0;
+            if (v0_4 != null) {
+                v0_4.g();
+                this.h0 = 0;
+            }
+            com.mycompany.app.zoom.ZoomVideoAttacher v0_5 = this.i0;
+            if (v0_5 != null) {
+                v0_5.d();
+                this.i0 = 0;
+            }
+            com.mycompany.app.zoom.ZoomVideoAttacher v0_6 = this.j0;
+            if (v0_6 != null) {
+                v0_6.h();
+                this.j0 = 0;
+            }
+            com.mycompany.app.zoom.ZoomVideoAttacher v0_7 = this.k0;
+            if (v0_7 != null) {
+                v0_7.h();
+                this.k0 = 0;
+            }
+            com.mycompany.app.zoom.ZoomVideoAttacher v0_9 = this.l0;
+            if (v0_9 != null) {
+                v0_9.h();
+                this.l0 = 0;
+            }
+            com.mycompany.app.zoom.ZoomVideoAttacher v0_10 = this.m0;
+            if (v0_10 != null) {
+                v0_10.h();
+                this.m0 = 0;
+            }
+            com.mycompany.app.zoom.ZoomVideoAttacher v0_11 = this.n0;
+            if (v0_11 != null) {
+                v0_11.h();
+                this.n0 = 0;
+            }
+            com.mycompany.app.zoom.ZoomVideoAttacher v0_12 = this.o0;
+            if (v0_12 != null) {
+                v0_12.d();
+                this.o0 = 0;
+            }
+            com.mycompany.app.zoom.ZoomVideoAttacher v0_13 = this.p0;
+            if (v0_13 != null) {
+                v0_13.r();
+                this.p0 = 0;
+            }
+            com.mycompany.app.zoom.ZoomVideoAttacher v0_14 = this.q0;
+            if (v0_14 != null) {
+                v0_14.j();
+                this.q0 = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.U = 0;
+            this.V = 0;
+            this.W = 0;
+            this.X = 0;
+            this.Y = 0;
+            this.a0 = 0;
+            this.c0 = 0;
+            this.e0 = 0;
+            this.g0 = 0;
+            this.r0 = 0;
+            this.v0 = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final boolean dispatchTouchEvent(android.view.MotionEvent p2)
+    {
+        android.view.GestureDetector v0 = this.r0;
+        if (v0 != null) {
+            v0.onTouchEvent(p2);
+        }
+        return super.dispatchTouchEvent(p2);
+    }
+
+    public final void t()
+    {
+        this.s0 = 0;
+        com.mycompany.app.view.MyCoverView v0_1 = this.g0;
+        if (v0_1 != null) {
+            v0_1.setVisibility(8);
+        }
+        com.mycompany.app.view.MyCoverView v0_2 = this.h0;
+        if (v0_2 != null) {
+            v0_2.d(1);
+        }
+        return;
+    }
+
+    public final void u(boolean p3)
+    {
+        if (this.c0 != null) {
+            if (this.Z != 6) {
+                if (p3 != null) {
+                    p3 = this.j();
+                }
+                android.view.ViewGroup$LayoutParams v0_1 = this.c0.getLayoutParams();
+                if (p3 == null) {
+                    v0_1.height = ((int) com.mycompany.app.main.MainUtil.E(this.T, 1134559232));
+                    com.mycompany.app.zoom.ZoomImageAttacher v3_4 = this.p0;
+                    if (v3_4 != null) {
+                        v3_4.v();
+                    }
+                } else {
+                    v0_1.height = ((int) com.mycompany.app.main.MainUtil.E(this.T, 1133248512));
+                    com.mycompany.app.zoom.ZoomImageAttacher v3_8 = this.p0;
+                    if (v3_8 != null) {
+                        v3_8.v();
+                    }
+                }
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void v()
+    {
+        com.mycompany.app.view.MyPlayerView v0_0 = this.f0;
+        if (v0_0 != null) {
+            v0_0.onPause();
+        }
+        com.mycompany.app.view.MyPlayerView v0_1 = this.d0;
+        if (v0_1 != null) {
+            v0_1.c();
+        }
+        return;
+    }
+
+    public final void w()
+    {
+        if ((com.mycompany.app.pref.PrefRead.o) && (this.o0 != null)) {
+            android.widget.FrameLayout v0_2 = this.c0;
+            if (v0_2 != null) {
+                v0_2.post(new com.mycompany.app.dialog.DialogPreview$13(this));
+            }
+        }
+        return;
+    }
+
+    public final void x()
+    {
+        com.mycompany.app.view.MyPlayerView v0_0 = this.f0;
+        if (v0_0 != null) {
+            v0_0.onResume();
+        }
+        com.mycompany.app.view.MyPlayerView v0_1 = this.d0;
+        if (v0_1 != null) {
+            v0_1.b(v0_1.k, v0_1.l);
+        }
+        return;
+    }
+
+    public final void y()
+    {
+        if ((this.p0 == null) && (this.e0 != null)) {
+            com.mycompany.app.zoom.ZoomImageAttacher v0_4 = this.q0;
+            if (v0_4 != null) {
+                v0_4.j();
+                this.q0 = 0;
+            }
+            this.r0 = 0;
+            this.p0 = new com.mycompany.app.zoom.ZoomImageAttacher(this.e0, new com.mycompany.app.dialog.DialogPreview$28(this));
+        }
+        return;
+    }
+
+    public final void z(String p3, String p4)
+    {
+        if (this.a0 != null) {
+            this.v0 = p4;
+            this.Z = 4;
+            if (this.e0 == null) {
+                boolean v4_8 = new android.widget.ImageView(this.S);
+                this.e0 = v4_8;
+                this.c0.addView(v4_8, -1, -1);
+                this.w();
+            }
+            boolean v4_1 = this.i0;
+            if (v4_1) {
+                v4_1.e(0);
+            }
+            this.B();
+            if (!com.mycompany.app.compress.Compress.I(com.mycompany.app.main.MainUtil.Z3(p3, 0, 0))) {
+                this.x0 = p3;
+                this.k(new com.mycompany.app.dialog.DialogPreview$15(this));
+                return;
+            } else {
+                this.z0 = p3;
+                this.k(new com.mycompany.app.dialog.DialogPreview$17(this));
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+}

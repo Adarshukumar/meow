@@ -1,0 +1,256 @@
+package com.mycompany.app.setting;
+public class SettingMedia extends com.mycompany.app.setting.SettingActivity {
+    public static final int[] I1;
+    public static final int[] J1;
+    public android.widget.PopupMenu D1;
+    public com.mycompany.app.dialog.DialogEditIcon E1;
+    public com.mycompany.app.dialog.DialogSetVideo F1;
+    public boolean G1;
+    public int H1;
+
+    static SettingMedia()
+    {
+        com.mycompany.app.setting.SettingMedia.I1 = new int[] {1, 2, 3, 0});
+        com.mycompany.app.setting.SettingMedia.J1 = new int[] {com.mycompany.app.soulbrowser.R$string.not_used, com.mycompany.app.soulbrowser.R$string.top_bar, com.mycompany.app.soulbrowser.R$string.bot_bar, com.mycompany.app.soulbrowser.R$string.float_button});
+        return;
+    }
+
+    public SettingMedia()
+    {
+        return;
+    }
+
+    public static boolean D0(android.content.Context p7)
+    {
+        if (p7 != null) {
+            int v3_1;
+            int v1_1 = com.mycompany.app.main.MainConst.m[5];
+            float v2_1 = com.mycompany.app.main.MainConst.l[5];
+            int v6 = 1;
+            if (com.mycompany.app.pref.PrefZone.k == 3) {
+                v3_1 = 0;
+            } else {
+                com.mycompany.app.pref.PrefZone.k = 3;
+                com.mycompany.app.pref.PrefSet.j(p7, 15, "mDownPos");
+                v3_1 = 1;
+            }
+            if ((com.mycompany.app.pref.PrefEditor.g != 0) || ((com.mycompany.app.pref.PrefEditor.h != v1_1) || (Float.compare(com.mycompany.app.pref.PrefEditor.i, v2_1) != 0))) {
+                com.mycompany.app.pref.PrefEditor.g = 0;
+                com.mycompany.app.pref.PrefEditor.h = v1_1;
+                com.mycompany.app.pref.PrefEditor.i = v2_1;
+                com.mycompany.app.pref.PrefEditor.j = com.mycompany.app.pref.PrefEditor.q(v1_1, 0);
+                int v3_7 = com.mycompany.app.pref.PrefEditor.r(p7);
+                v3_7.p("mIconAlpha");
+                v3_7.p("mIconColor");
+                v3_7.p("mIconPos");
+                v3_7.b();
+                v3_1 = 1;
+            }
+            if (!com.mycompany.app.pref.PrefZone.l) {
+                com.mycompany.app.pref.PrefZone.l = 1;
+                com.mycompany.app.pref.PrefSet.j(p7, 15, "mShowPip");
+                v3_1 = 1;
+            }
+            if (!com.mycompany.app.pref.PrefZone.m) {
+                com.mycompany.app.pref.PrefZone.m = 1;
+                com.mycompany.app.pref.PrefSet.j(p7, 15, "mShowFull");
+                v3_1 = 1;
+            }
+            if (!com.mycompany.app.pref.PrefZone.n) {
+                com.mycompany.app.pref.PrefZone.n = 1;
+                com.mycompany.app.pref.PrefSet.j(p7, 15, "mShowDown");
+                v3_1 = 1;
+            }
+            if ((!android.text.TextUtils.isEmpty(com.mycompany.app.pref.PrefAlbum.E)) || ((!android.text.TextUtils.isEmpty(com.mycompany.app.pref.PrefAlbum.F)) || (!android.text.TextUtils.isEmpty(com.mycompany.app.pref.PrefAlbum.G)))) {
+                com.mycompany.app.pref.PrefAlbum.E = "";
+                com.mycompany.app.pref.PrefAlbum.F = "";
+                com.mycompany.app.pref.PrefAlbum.G = "";
+                int v3_14 = com.mycompany.app.pref.PrefAlbum.q(p7, 0);
+                v3_14.p("mPlayName2");
+                v3_14.p("mPlayPkg2");
+                v3_14.p("mPlayCls2");
+                v3_14.b();
+                v3_1 = 1;
+            }
+            if (com.mycompany.app.pref.PrefZone.A) {
+                com.mycompany.app.pref.PrefZone.A = 0;
+                com.mycompany.app.pref.PrefSet.j(p7, 15, "mBackPlay");
+                v3_1 = 1;
+            }
+            if (!com.mycompany.app.pref.PrefWeb.A) {
+                com.mycompany.app.pref.PrefWeb.A = 1;
+                com.mycompany.app.pref.PrefSet.j(p7, 14, "mYoutubePip");
+                v3_1 = 1;
+            }
+            if (!com.mycompany.app.pref.PrefZtwo.O) {
+                com.mycompany.app.pref.PrefZtwo.O = 1;
+                com.mycompany.app.pref.PrefSet.j(p7, 16, "mAutoPlay");
+                v3_1 = 1;
+            }
+            if (!com.mycompany.app.pref.PrefZtwo.P) {
+                com.mycompany.app.pref.PrefZtwo.P = 1;
+                com.mycompany.app.pref.PrefSet.j(p7, 16, "mYouUnmute");
+                v3_1 = 1;
+            }
+            if (!com.mycompany.app.pref.PrefZtwo.Q) {
+                com.mycompany.app.pref.PrefZtwo.Q = 1;
+                com.mycompany.app.pref.PrefSet.j(p7, 16, "mYouSpdSave");
+                v3_1 = 1;
+            }
+            if (!com.mycompany.app.pref.PrefZtri.n) {
+                com.mycompany.app.pref.PrefZtri.n = 1;
+                com.mycompany.app.pref.PrefSet.j(p7, 17, "mYpipIcon");
+                v3_1 = 1;
+            }
+            if ((com.mycompany.app.pref.PrefEditor.s == 0) && ((com.mycompany.app.pref.PrefEditor.t == v1_1) && (Float.compare(com.mycompany.app.pref.PrefEditor.u, v2_1) == 0))) {
+                v6 = v3_1;
+            } else {
+                com.mycompany.app.pref.PrefEditor.s = 0;
+                com.mycompany.app.pref.PrefEditor.t = v1_1;
+                com.mycompany.app.pref.PrefEditor.u = v2_1;
+                com.mycompany.app.pref.PrefEditor.v = com.mycompany.app.pref.PrefEditor.q(v1_1, 0);
+                com.mycompany.app.pref.PrefEditor v7_1 = com.mycompany.app.pref.PrefEditor.r(p7);
+                v7_1.p("mYpipAlpha");
+                v7_1.p("mYpipColor");
+                v7_1.p("mYpipPos");
+                v7_1.b();
+            }
+            return v6;
+        } else {
+            return 0;
+        }
+    }
+
+    public final void E0(int p3)
+    {
+        com.mycompany.app.setting.SettingMedia$7 v0_0 = this.E1;
+        if ((v0_0 == null) && (this.F1 == null)) {
+            if (v0_0 != null) {
+                v0_0.dismiss();
+                this.E1 = 0;
+            }
+            com.mycompany.app.setting.SettingMedia$7 v0_1;
+            if (p3 != 14) {
+                v0_1 = 0;
+            } else {
+                v0_1 = 3;
+            }
+            this.H1 = p3;
+            com.mycompany.app.dialog.DialogEditIcon v3_2 = new com.mycompany.app.dialog.DialogEditIcon(this, v0_1, new com.mycompany.app.setting.SettingMedia$6(this));
+            this.E1 = v3_2;
+            v3_2.setOnDismissListener(new com.mycompany.app.setting.SettingMedia$7(this));
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onCreate(android.os.Bundle p5)
+    {
+        super.onCreate(p5);
+        this.A0(com.mycompany.app.soulbrowser.R$layout.setting_list, com.mycompany.app.soulbrowser.R$string.media);
+        this.u1 = com.mycompany.app.main.MainApp.x1;
+        this.z0(0, new com.mycompany.app.setting.SettingMedia$1(this));
+        com.mycompany.app.setting.SettingListAdapter v5_3 = new com.mycompany.app.setting.SettingListAdapter(((java.util.ArrayList) this.s0()), 0, this.s1, new com.mycompany.app.setting.SettingMedia$2(this));
+        this.t1 = v5_3;
+        this.r1.setAdapter(v5_3);
+        this.B0();
+        return;
+    }
+
+    public final void onPause()
+    {
+        super.onPause();
+        if (this.isFinishing()) {
+            android.widget.PopupMenu v0_2 = this.E1;
+            if (v0_2 != null) {
+                v0_2.dismiss();
+                this.E1 = 0;
+            }
+            android.widget.PopupMenu v0_3 = this.F1;
+            if (v0_3 != null) {
+                v0_3.dismiss();
+                this.F1 = 0;
+            }
+            android.widget.PopupMenu v0_0 = this.D1;
+            if (v0_0 != null) {
+                v0_0.dismiss();
+                this.D1 = 0;
+            }
+        }
+        return;
+    }
+
+    public final java.util.List s0()
+    {
+        int v8_2;
+        if (com.mycompany.app.pref.PrefZone.k != 3) {
+            v8_2 = 0;
+        } else {
+            v8_2 = com.mycompany.app.soulbrowser.R$string.long_move_guide;
+        }
+        java.util.ArrayList v1_4;
+        int v12_1 = com.mycompany.app.pref.PrefEditor.q(com.mycompany.app.pref.PrefEditor.h, com.mycompany.app.pref.PrefEditor.g);
+        java.util.ArrayList v1_2 = new StringBuilder();
+        v1_2.append(this.getString(com.mycompany.app.soulbrowser.R$string.video_down_guide_1));
+        v1_2.append("\n");
+        v1_2.append(this.getString(com.mycompany.app.soulbrowser.R$string.video_down_guide_2));
+        v1_2.append("\n");
+        v1_2.append(this.getString(com.mycompany.app.soulbrowser.R$string.cast_info_6));
+        boolean v16_2 = v1_2.toString();
+        if (!com.mycompany.app.main.MainApp.B1) {
+            v1_4 = com.mycompany.app.soulbrowser.R$drawable.outline_youtube_activity_black_24;
+        } else {
+            v1_4 = com.mycompany.app.soulbrowser.R$drawable.outline_youtube_activity_dark_24;
+        }
+        int v21 = v1_4;
+        int v25;
+        if (android.os.Build$VERSION.SDK_INT >= 26) {
+            v25 = 0;
+        } else {
+            v25 = com.mycompany.app.soulbrowser.R$string.pip_info;
+        }
+        int v29 = com.mycompany.app.pref.PrefEditor.q(com.mycompany.app.pref.PrefEditor.t, com.mycompany.app.pref.PrefEditor.s);
+        java.util.ArrayList v1_9 = new java.util.ArrayList();
+        v1_9.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(0, 1));
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v2_19 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v2_19(1, com.mycompany.app.soulbrowser.R$string.video_manager, com.mycompany.app.setting.SettingMedia.J1[com.mycompany.app.pref.PrefZone.k], v8_2, 1);
+        v1_9.add(v2_19);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v2_20 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v2_20(2, com.mycompany.app.soulbrowser.R$string.icon_color, v12_1, 0, 0);
+        v1_9.add(v2_20);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v2_21 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v2_21(3, com.mycompany.app.soulbrowser.R$string.detail_setting, 0, 0, 0);
+        v1_9.add(v2_21);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v2_22 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v2_22(4, 0, v16_2, 0, 2);
+        v1_9.add(v2_22);
+        v1_9.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(5, 0));
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v2_26 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v2_26(6, com.mycompany.app.soulbrowser.R$string.back_play, com.mycompany.app.soulbrowser.R$string.not_support_site, 1, com.mycompany.app.pref.PrefZone.A, 1);
+        v1_9.add(v2_26);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v2_0 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v2_0(7, com.mycompany.app.soulbrowser.R$string.back_play_info, 0, 1, 2);
+        v1_9.add(v2_0);
+        v1_9.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(8, 0));
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v2_3 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v2_3(9, 0, "YouTube", v21, 0);
+        v1_9.add(v2_3);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v2_4 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v2_4(10, com.mycompany.app.soulbrowser.R$string.youtube_auto, 0, 1, com.mycompany.app.pref.PrefZtwo.O, 1);
+        v1_9.add(v2_4);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v2_5 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v2_5(11, com.mycompany.app.soulbrowser.R$string.youtube_unmute, 0, 0, com.mycompany.app.pref.PrefZtwo.P, 1);
+        v1_9.add(v2_5);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v2_7 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v2_7(12, com.mycompany.app.soulbrowser.R$string.youtube_speed, 0, 0, com.mycompany.app.pref.PrefZtwo.Q, 1);
+        v1_9.add(v2_7);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v2_8 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v2_8(13, com.mycompany.app.soulbrowser.R$string.youtube_pip, v25, 0, com.mycompany.app.pref.PrefZtri.n, 1);
+        v1_9.add(v2_8);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v2_9 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v2_9(14, com.mycompany.app.soulbrowser.R$string.icon_color, v29, 2, 0);
+        com.mycompany.app.dialog.a.w(v1_9, v2_9, 15, 0);
+        return v1_9;
+    }
+}

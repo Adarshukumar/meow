@@ -1,0 +1,293 @@
+package com.mycompany.app.lock;
+public class FingerActivity extends com.mycompany.app.main.MainActivity {
+    public static final synthetic int e1;
+    public android.content.Context N0;
+    public com.mycompany.app.view.MyStatusRelative O0;
+    public android.widget.ImageView P0;
+    public com.mycompany.app.view.MyButtonText Q0;
+    public com.mycompany.app.view.MyButtonText R0;
+    public int S0;
+    public int T0;
+    public String U0;
+    public boolean V0;
+    public com.mycompany.app.dialog.DialogLockReset W0;
+    public boolean X0;
+    public boolean Y0;
+    public boolean Z0;
+    public boolean a1;
+    public java.util.concurrent.Executor b1;
+    public androidx.biometric.BiometricPrompt c1;
+    public androidx.biometric.BiometricPrompt$PromptInfo d1;
+
+    public FingerActivity()
+    {
+        return;
+    }
+
+    public static void j0(com.mycompany.app.lock.FingerActivity p2)
+    {
+        p2.Z0 = 0;
+        p2.a1 = 0;
+        com.mycompany.app.lock.FingerActivity$8 v0_3 = p2.T0;
+        if (v0_3 != 2) {
+            if (v0_3 != 3) {
+                if (com.mycompany.app.pref.PrefSecret.r) {
+                    p2.b0(new com.mycompany.app.lock.FingerActivity$8(p2));
+                } else {
+                    p2.o0();
+                }
+            } else {
+                p2.finish();
+            }
+        } else {
+            p2.o0();
+        }
+        return;
+    }
+
+    public final void k0(android.content.Intent p6)
+    {
+        if (p6 != 0) {
+            this.S0 = p6.getIntExtra("EXTRA_PASS", 0);
+            com.mycompany.app.lock.FingerActivity$6 v0_26 = p6.getIntExtra("EXTRA_TYPE", 0);
+            this.T0 = v0_26;
+            if (v0_26 != null) {
+                this.U0 = 0;
+            } else {
+                this.U0 = p6.getStringExtra("EXTRA_PATH");
+            }
+            if (this.T0 != 4) {
+                this.V0 = 0;
+            } else {
+                this.V0 = p6.getBooleanExtra("EXTRA_VOICE", 0);
+            }
+            this.X0 = com.mycompany.app.main.MainUtil.e(this.N0, 0);
+            int v6_21 = this.Q0;
+            if (v6_21 != 0) {
+                v6_21.s();
+                this.Q0 = 0;
+            }
+            int v6_22 = this.R0;
+            if (v6_22 != 0) {
+                v6_22.s();
+                this.R0 = 0;
+            }
+            this.O0 = 0;
+            this.P0 = 0;
+            com.mycompany.app.lock.FingerActivity$6 v0_11 = -460552;
+            if ((!this.X0) || (this.T0 == 0)) {
+                this.setContentView(com.mycompany.app.soulbrowser.R$layout.lock_finger_layout);
+                this.O0 = ((com.mycompany.app.view.MyStatusRelative) this.findViewById(com.mycompany.app.soulbrowser.R$id.main_layout));
+                this.P0 = ((android.widget.ImageView) this.findViewById(com.mycompany.app.soulbrowser.R$id.image_view));
+                int v6_32 = this.O0;
+                int v3_4 = this.getWindow();
+                if (com.mycompany.app.main.MainApp.B1) {
+                    v0_11 = -14606047;
+                }
+                v6_32.b(v3_4, v0_11);
+                this.initMainScreenOn(this.O0);
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    this.P0.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.outline_lock_black_84);
+                } else {
+                    this.P0.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.outline_lock_dark_84);
+                }
+                this.O0.setOnClickListener(new com.mycompany.app.lock.FingerActivity$4(this));
+                if (!this.X0) {
+                    this.Q0 = ((com.mycompany.app.view.MyButtonText) this.findViewById(com.mycompany.app.soulbrowser.R$id.finger_view));
+                    this.R0 = ((com.mycompany.app.view.MyButtonText) this.findViewById(com.mycompany.app.soulbrowser.R$id.normal_view));
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        this.Q0.setTextColor(-16777216);
+                        this.Q0.t(-2039584, -3092272);
+                        this.R0.setTextColor(-16777216);
+                        this.R0.t(-2039584, -3092272);
+                    } else {
+                        this.Q0.setTextColor(-328966);
+                        this.Q0.t(-15198184, -12632257);
+                        this.R0.setTextColor(-328966);
+                        this.R0.t(-15198184, -12632257);
+                    }
+                    int v6_8;
+                    int v6_6 = this.T0;
+                    if (v6_6 != 2) {
+                        if (v6_6 != 3) {
+                            if (!com.mycompany.app.pref.PrefSecret.r) {
+                                v6_8 = com.mycompany.app.soulbrowser.R$string.secret_reset;
+                            } else {
+                                v6_8 = com.mycompany.app.soulbrowser.R$string.normal_start;
+                            }
+                        } else {
+                            v6_8 = com.mycompany.app.soulbrowser.R$string.cancel;
+                        }
+                    } else {
+                        v6_8 = com.mycompany.app.soulbrowser.R$string.secret_reset;
+                    }
+                    this.Q0.setText(com.mycompany.app.soulbrowser.R$string.finger_print);
+                    this.R0.setText(v6_8);
+                    this.Q0.setVisibility(0);
+                    this.R0.setVisibility(0);
+                    this.Q0.setOnClickListener(new com.mycompany.app.lock.FingerActivity$5(this));
+                    this.R0.setOnClickListener(new com.mycompany.app.lock.FingerActivity$6(this));
+                }
+            } else {
+                int v6_14 = new com.mycompany.app.view.MyStatusRelative(this.N0);
+                if (com.mycompany.app.main.MainApp.B1) {
+                    v0_11 = -16777216;
+                }
+                v6_14.l = v0_11;
+                this.O0 = v6_14;
+                this.setContentView(v6_14);
+                this.O0.b(this.getWindow(), 0);
+                this.O0.setOnClickListener(new com.mycompany.app.lock.FingerActivity$3(this));
+            }
+            int v6_17 = this.E0;
+            if (v6_17 != 0) {
+                v6_17.post(new com.mycompany.app.lock.FingerActivity$1(this));
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void l0()
+    {
+        androidx.core.app.ActivityCompat.n(this);
+        android.content.Intent v0_1 = new android.content.Intent(this.getApplicationContext(), com.mycompany.app.widget.WidgetSearchActivity);
+        v0_1.putExtra("EXTRA_LOCK", 1);
+        v0_1.putExtra("EXTRA_VOICE", this.V0);
+        this.startActivity(v0_1);
+        return;
+    }
+
+    public final void m0()
+    {
+        int v0_0 = this.W0;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.W0 = 0;
+        }
+        return;
+    }
+
+    public final void n0()
+    {
+        if (this.X0) {
+            if (this.T0 != 0) {
+                this.finish();
+            } else {
+                this.moveTaskToBack(1);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void o0()
+    {
+        if (this.W0 == null) {
+            this.m0();
+            this.Z0 = 0;
+            this.a1 = 0;
+            com.mycompany.app.dialog.DialogLockReset v0_1 = new com.mycompany.app.dialog.DialogLockReset(this, this.S0, new com.mycompany.app.lock.FingerActivity$9(this));
+            this.W0 = v0_1;
+            v0_1.setOnDismissListener(new com.mycompany.app.lock.FingerActivity$10(this));
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onBackPressed()
+    {
+        if (this.T0 != 0) {
+            super.onBackPressed();
+        } else {
+            this.moveTaskToBack(1);
+        }
+        return;
+    }
+
+    public final void onCreate(android.os.Bundle p1)
+    {
+        super.onCreate(p1);
+        this.N0 = this.getApplicationContext();
+        this.k0(this.getIntent());
+        return;
+    }
+
+    public final void onDestroy()
+    {
+        super.onDestroy();
+        this.U0 = 0;
+        return;
+    }
+
+    public final void onNewIntent(android.content.Intent p1)
+    {
+        super.onNewIntent(p1);
+        this.k0(p1);
+        return;
+    }
+
+    public final void onPause()
+    {
+        super.onPause();
+        this.m0();
+        String v0_2 = this.Q0;
+        if (v0_2 != null) {
+            v0_2.s();
+            this.Q0 = 0;
+        }
+        String v0_7 = this.R0;
+        if (v0_7 != null) {
+            v0_7.s();
+            this.R0 = 0;
+        }
+        this.O0 = 0;
+        this.P0 = 0;
+        String v0_0 = this.c1;
+        if (v0_0 != null) {
+            String v0_1 = v0_0.a;
+            if (v0_1 != null) {
+                String v0_4 = ((androidx.biometric.BiometricFragment) v0_1.D("androidx.biometric.BiometricFragment"));
+                if (v0_4 != null) {
+                    v0_4.g(3);
+                } else {
+                    android.util.Log.e("BiometricPromptCompat", "Unable to cancel authentication. BiometricFragment not found.");
+                }
+            } else {
+                android.util.Log.e("BiometricPromptCompat", "Unable to start authentication. Client fragment manager was null.");
+            }
+            this.c1 = 0;
+        }
+        this.d1 = 0;
+        this.finish();
+        return;
+    }
+
+    public final void onResume()
+    {
+        super.onResume();
+        android.os.Handler v0 = this.E0;
+        if (v0 != null) {
+            v0.post(new com.mycompany.app.lock.FingerActivity$2(this));
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onWindowFocusChanged(boolean p2)
+    {
+        super.onWindowFocusChanged(p2);
+        this.Y0 = p2;
+        if ((this.Z0) && (p2 != 0)) {
+            this.n0();
+        }
+        this.Z0 = 0;
+        return;
+    }
+}

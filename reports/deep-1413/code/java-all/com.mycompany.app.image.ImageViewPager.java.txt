@@ -1,0 +1,86 @@
+package com.mycompany.app.image;
+public class ImageViewPager extends androidx.viewpager.widget.ViewPager {
+    public com.mycompany.app.image.ImageSizeListener l0;
+    public boolean m0;
+
+    public ImageViewPager(android.content.Context p3, android.util.AttributeSet p4)
+    {
+        super(p3, p4);
+        try {
+            reflect.Field v4_2 = androidx.viewpager.widget.ViewPager.getDeclaredField("r");
+        } catch (Exception v3_1) {
+            v3_1.printStackTrace();
+            return;
+        }
+        if (v4_2 == null) {
+            return;
+        } else {
+            v4_2.setAccessible(1);
+            v4_2.set(super, new com.mycompany.app.view.MyViewScroller(p3, new android.view.animation.LinearInterpolator()));
+            return;
+        }
+    }
+
+    public final boolean onInterceptTouchEvent(android.view.MotionEvent p3)
+    {
+        if (!this.m0) {
+            try {
+                return super.onInterceptTouchEvent(p3);
+            } catch (Exception v3_2) {
+                v3_2.printStackTrace();
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final void onSizeChanged(int p1, int p2, int p3, int p4)
+    {
+        super.onSizeChanged(p1, p2, p3, p4);
+        com.mycompany.app.image.ImageSizeListener v3_1 = this.l0;
+        if (v3_1 != null) {
+            v3_1.a(this, p1, p2);
+        }
+        return;
+    }
+
+    public final boolean onTouchEvent(android.view.MotionEvent p3)
+    {
+        if (!this.m0) {
+            try {
+                return super.onTouchEvent(p3);
+            } catch (Exception v3_2) {
+                v3_2.printStackTrace();
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public void setBlockTouch(boolean p1)
+    {
+        this.m0 = p1;
+        return;
+    }
+
+    public void setListener(com.mycompany.app.image.ImageSizeListener p1)
+    {
+        this.l0 = p1;
+        return;
+    }
+
+    public final void y()
+    {
+        android.database.DataSetObservable v0_0 = this.getAdapter();
+        if (v0_0 != null) {
+            Throwable v1_0 = v0_0.b;
+            if (v1_0 != null) {
+                v1_0.onChanged();
+            }
+            v0_0.a.notifyChanged();
+        }
+        return;
+    }
+}

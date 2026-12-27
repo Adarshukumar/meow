@@ -1,0 +1,136 @@
+package com.mycompany.app.dialog;
+public class DialogCast extends com.mycompany.app.view.MyDialogNormal {
+    public android.view.View A;
+    public android.content.Context u;
+    public android.view.ViewGroup v;
+    public android.widget.FrameLayout w;
+    public com.mycompany.app.wview.WebCastView x;
+    public androidx.mediarouter.app.MediaRouteButton y;
+    public android.widget.FrameLayout z;
+
+    public DialogCast(android.content.Context p1, int p2)
+    {
+        super(p1, p2);
+        if (p1 == null) {
+            super.u = super.getContext().getApplicationContext();
+        } else {
+            super.u = p1.getApplicationContext();
+        }
+        return;
+    }
+
+    public void dismiss()
+    {
+        this.c = 0;
+        if (this.u != null) {
+            this.h();
+            this.u = 0;
+            this.v = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public boolean dispatchTouchEvent(android.view.MotionEvent p3)
+    {
+        if (this.c) {
+            try {
+                return super.dispatchTouchEvent(p3);
+            } catch (Exception v3_2) {
+                v3_2.printStackTrace();
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final void g(com.mycompany.app.wview.WebCastView p3, androidx.mediarouter.app.MediaRouteButton p4, android.view.View p5)
+    {
+        if ((com.mycompany.app.pref.PrefMain.n) && (!com.mycompany.app.pref.PrefSync.g)) {
+            if ((p3 != null) && ((p4 != null) && ((p5 != 0) && ((this.x == null) && (this.v != null))))) {
+                this.x = p3;
+                this.y = p4;
+                this.A = p5;
+                try {
+                    com.mycompany.app.main.MainUtil.s6(p3);
+                    this.x.setMovable(0);
+                    android.content.Context v3_4 = ((android.widget.FrameLayout) this.v.findViewById(com.mycompany.app.soulbrowser.R$id.cast_frame_icon));
+                    this.w = v3_4;
+                    v3_4.addView(this.x, com.mycompany.app.main.MainApp.Z0, com.mycompany.app.main.MainApp.V0);
+                    this.w.setVisibility(0);
+                    com.mycompany.app.main.MainUtil.s6(this.A);
+                    android.content.Context v3_9 = ((android.widget.FrameLayout) this.v.findViewById(com.mycompany.app.soulbrowser.R$id.cast_frame_ctrl));
+                    this.z = v3_9;
+                    v3_9.addView(this.A, -1, -2);
+                    this.z.setVisibility(0);
+                    android.content.Context v3_11 = this.w;
+                } catch (android.content.Context v3_15) {
+                    v3_15.printStackTrace();
+                    this.h();
+                }
+                if (v3_11 != null) {
+                    if (this.y != null) {
+                        androidx.mediarouter.app.MediaRouteButton v4_4;
+                        int v5_5 = -16777216;
+                        if (!com.mycompany.app.main.MainApp.B1) {
+                            v4_4 = -460552;
+                        } else {
+                            v4_4 = -16777216;
+                        }
+                        v3_11.setBackgroundColor(v4_4);
+                        if (com.mycompany.app.main.MainApp.B1) {
+                            v5_5 = -328966;
+                        }
+                        com.mycompany.app.main.MainUtil.C6(v5_5, this.u, this.y);
+                    } else {
+                    }
+                }
+                android.content.Context v3_13 = this.y;
+                if (v3_13 != null) {
+                    try {
+                        com.google.android.gms.cast.framework.CastButtonFactory.a(this.u, v3_13);
+                    } catch (android.content.Context v3_14) {
+                        v3_14.printStackTrace();
+                    }
+                    this.y.post(new com.mycompany.app.dialog.DialogCast$1(this));
+                }
+            }
+            return;
+        } else {
+            this.h();
+            return;
+        }
+    }
+
+    public final void h()
+    {
+        android.widget.FrameLayout v0_0 = this.w;
+        if (v0_0 != null) {
+            try {
+                v0_0.removeAllViewsInLayout();
+            } catch (android.widget.FrameLayout v0_4) {
+                v0_4.printStackTrace();
+            }
+            this.w.setVisibility(4);
+            this.w.requestLayout();
+            this.w = 0;
+        }
+        android.widget.FrameLayout v0_1 = this.z;
+        if (v0_1 != null) {
+            try {
+                v0_1.removeAllViewsInLayout();
+            } catch (android.widget.FrameLayout v0_2) {
+                v0_2.printStackTrace();
+            }
+            this.z.setVisibility(8);
+            this.z = 0;
+        }
+        this.x = 0;
+        this.y = 0;
+        this.A = 0;
+        return;
+    }
+}

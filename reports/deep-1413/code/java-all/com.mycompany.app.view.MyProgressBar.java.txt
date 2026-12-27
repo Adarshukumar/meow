@@ -1,0 +1,521 @@
+package com.mycompany.app.view;
+public class MyProgressBar extends android.view.View {
+    public android.animation.ValueAnimator A;
+    public android.animation.ValueAnimator B;
+    public float C;
+    public float D;
+    public boolean E;
+    public boolean F;
+    public com.mycompany.app.view.MyProgressBar$MyProgressListener G;
+    public final Runnable H;
+    public boolean c;
+    public boolean j;
+    public boolean k;
+    public boolean l;
+    public int m;
+    public int n;
+    public int o;
+    public int p;
+    public android.graphics.Paint q;
+    public android.graphics.Paint r;
+    public int s;
+    public int t;
+    public int u;
+    public float v;
+    public float w;
+    public float x;
+    public boolean y;
+    public boolean z;
+
+    public MyProgressBar(android.content.Context p3)
+    {
+        super(p3);
+        super.H = new com.mycompany.app.view.MyProgressBar$1(super);
+        super.b(p3, 0, 1);
+        return;
+    }
+
+    public MyProgressBar(android.content.Context p2, android.util.AttributeSet p3)
+    {
+        super(p2, p3);
+        super.H = new com.mycompany.app.view.MyProgressBar$1(super);
+        super.b(p2, p3, 0);
+        return;
+    }
+
+    private void setProgress2(float p3)
+    {
+        this.v = p3;
+        if (p3 >= 0) {
+            float v0_2 = this.t;
+            if (p3 > ((float) v0_2)) {
+                this.v = ((float) v0_2);
+            }
+        } else {
+            this.v = 0;
+        }
+        this.x = (this.v * this.w);
+        this.invalidate();
+        return;
+    }
+
+    public final void a()
+    {
+        int v0_0 = this.A;
+        if (v0_0 != 0) {
+            v0_0.cancel();
+            this.A = 0;
+        }
+        int v0_1 = this.B;
+        if (v0_1 != 0) {
+            v0_1.cancel();
+            this.B = 0;
+        }
+        this.C = 0;
+        this.D = 0;
+        return;
+    }
+
+    public final void b(android.content.Context p3, android.util.AttributeSet p4, boolean p5)
+    {
+        this.c = com.mycompany.app.main.MainUtil.t5(p3);
+        this.j = 1;
+        if (p5 == null) {
+            this.n = 0;
+            this.p = com.mycompany.app.main.MainApp.q1;
+        } else {
+            this.k = 1;
+            this.l = 1;
+            this.F = 1;
+            this.p = (com.mycompany.app.main.MainApp.y1 / 2);
+        }
+        this.o = 0;
+        this.t = 100;
+        if (p4 != 0) {
+            android.graphics.Paint v3_1 = p3.obtainStyledAttributes(p4, com.mycompany.app.soulbrowser.R$styleable.MyProgress);
+            this.k = v3_1.getBoolean(com.mycompany.app.soulbrowser.R$styleable.MyProgress_progressHeader, 0);
+            this.l = v3_1.getBoolean(com.mycompany.app.soulbrowser.R$styleable.MyProgress_progressWeb, 0);
+            this.n = v3_1.getColor(com.mycompany.app.soulbrowser.R$styleable.MyProgress_progressColor, this.n);
+            this.p = v3_1.getDimensionPixelSize(com.mycompany.app.soulbrowser.R$styleable.MyProgress_progressHeight, this.p);
+            this.t = v3_1.getInteger(com.mycompany.app.soulbrowser.R$styleable.MyProgress_progressMax, this.t);
+            this.F = v3_1.getBoolean(com.mycompany.app.soulbrowser.R$styleable.MyProgress_progressSkip, 0);
+            v3_1.recycle();
+        }
+        this.m = this.n;
+        android.graphics.Paint v3_4 = new android.graphics.Paint();
+        this.q = v3_4;
+        v3_4.setAntiAlias(1);
+        int v4_14 = android.graphics.Paint$Style.FILL;
+        this.q.setStyle(v4_14);
+        if (!this.k) {
+            android.graphics.Paint v3_8 = new android.graphics.Paint();
+            this.r = v3_8;
+            v3_8.setAntiAlias(1);
+            this.r.setStyle(v4_14);
+            if (!com.mycompany.app.main.MainApp.B1) {
+                this.n = -13022805;
+                this.o = -1250068;
+                this.q.setColor(-13022805);
+                this.q.setAlpha(200);
+                this.r.setColor(this.o);
+            } else {
+                this.n = -328966;
+                this.o = -12632257;
+                this.q.setColor(-328966);
+                this.q.setAlpha(200);
+                this.r.setColor(this.o);
+            }
+        } else {
+            if (!com.mycompany.app.main.MainApp.B1) {
+                this.q.setColor(this.n);
+            } else {
+                this.n = -922746881;
+                this.q.setColor(-922746881);
+            }
+        }
+        return;
+    }
+
+    public final void c()
+    {
+        this.F = 0;
+        this.E = 0;
+        this.G = 0;
+        this.v = 0;
+        this.x = 0;
+        super.setVisibility(0);
+        return;
+    }
+
+    public final void d()
+    {
+        this.j = 0;
+        this.a();
+        this.q = 0;
+        this.r = 0;
+        this.G = 0;
+        return;
+    }
+
+    public final void e(int p11, int p12)
+    {
+        if ((!this.k) && ((com.mycompany.app.main.MainApp.B1) && (p11 == -13022805))) {
+            p11 = -328966;
+        }
+        android.graphics.LinearGradient v11_1;
+        if (this.n == p11) {
+            v11_1 = 0;
+        } else {
+            this.n = p11;
+            if (this.q == null) {
+                android.graphics.LinearGradient v11_4 = new android.graphics.Paint();
+                this.q = v11_4;
+                v11_4.setAntiAlias(1);
+                this.q.setStyle(android.graphics.Paint$Style.FILL);
+            }
+            this.q.setColor(this.n);
+            if (!this.k) {
+                this.q.setAlpha(200);
+            }
+            v11_1 = 1;
+        }
+        if ((!this.k) || (this.o == p12)) {
+            if (v11_1 != null) {
+                this.invalidate();
+            }
+        } else {
+            this.o = p12;
+            if (this.r == null) {
+                android.graphics.LinearGradient v11_11 = new android.graphics.Paint();
+                this.r = v11_11;
+                v11_11.setAntiAlias(1);
+                this.r.setStyle(android.graphics.Paint$Style.FILL);
+            }
+            if (!this.l) {
+                this.r.setColor(this.o);
+            } else {
+                android.graphics.LinearGradient v11_15 = this.o;
+                if (v11_15 == null) {
+                } else {
+                    android.graphics.Paint v12_3 = this.r;
+                    if (v12_3 != null) {
+                        float[] v8 = new float[3];
+                        v8 = {0, 1056964608, 1065353216};
+                        android.graphics.LinearGradient v11_17 = new android.graphics.LinearGradient;
+                        v11_17(0, 0, 0, ((float) com.mycompany.app.main.MainApp.y1), new int[] {v11_15, v11_15, 0}), v8, android.graphics.Shader$TileMode.REPEAT);
+                        v12_3.setShader(v11_17);
+                    }
+                }
+            }
+        }
+        return;
+    }
+
+    public final void f(boolean p2, boolean p3)
+    {
+        if ((this.y != p2) || (this.z != p3)) {
+            this.y = p2;
+            this.z = p3;
+            if (!p3) {
+                this.a();
+            } else {
+                this.g(1);
+            }
+            this.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void g(boolean p6)
+    {
+        android.animation.ValueAnimator v1_0 = this.s;
+        if (v1_0 != null) {
+            android.view.animation.AccelerateInterpolator v2_5;
+            if (!p6) {
+                v2_5 = this.B;
+            } else {
+                v2_5 = this.A;
+            }
+            if (v2_5 == null) {
+                android.animation.ValueAnimator v1_2 = ((float) v1_0);
+                int v3_0 = new float[2];
+                v3_0[0] = 0;
+                v3_0[1] = v1_2;
+                android.animation.ValueAnimator v1_1 = android.animation.ValueAnimator.ofFloat(v3_0);
+                if (!p6) {
+                    this.B = v1_1;
+                } else {
+                    this.A = v1_1;
+                    this.C = 0;
+                    this.D = 0;
+                }
+                v1_1.setDuration(1000);
+                if (android.os.Build$VERSION.SDK_INT >= 22) {
+                    android.view.animation.AccelerateInterpolator v2_3;
+                    if (!p6) {
+                        v2_3 = new android.view.animation.AccelerateInterpolator();
+                    } else {
+                        v2_3 = new android.view.animation.DecelerateInterpolator();
+                    }
+                    v1_1.setInterpolator(v2_3);
+                }
+                v1_1.setRepeatMode(1);
+                v1_1.setRepeatCount(-1);
+                v1_1.addUpdateListener(new com.mycompany.app.view.MyProgressBar$2(this, p6));
+                v1_1.start();
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public int getMax()
+    {
+        return this.t;
+    }
+
+    public float getProgress()
+    {
+        return this.v;
+    }
+
+    public final void h(boolean p4, int p5, com.mycompany.app.view.MyProgressBar$MyProgressListener p6)
+    {
+        this.u = p5;
+        if (p4 != null) {
+            if (this.G == null) {
+                this.E = 1;
+                this.G = p6;
+                this.v = 0;
+            } else {
+                return;
+            }
+        }
+        Runnable v4_10 = this.G;
+        if (v4_10 != null) {
+            if (this.v >= 1120403456) {
+                if (v4_10.c()) {
+                    this.v = 0;
+                } else {
+                    this.E = 0;
+                    Runnable v4_8 = this.G;
+                    if (v4_8 != null) {
+                        v4_8.a();
+                        this.setSkipDraw(1);
+                        return;
+                    } else {
+                        return;
+                    }
+                }
+            }
+            Runnable v4_3 = this.G.b();
+            if (v4_3 == null) {
+                this.setProgress2((this.v + ((float) this.u)));
+            } else {
+                this.setProgress2(((float) v4_3));
+            }
+            this.setSkipDraw(0);
+            Runnable v4_7 = this.H;
+            if (v4_7 != null) {
+                this.post(v4_7);
+            }
+            return;
+        } else {
+            this.E = 0;
+            return;
+        }
+    }
+
+    public final void invalidate()
+    {
+        if (this.j) {
+            super.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onDraw(android.graphics.Canvas p17)
+    {
+        if (this.j) {
+            void v16_1 = super.onDraw(p17);
+            if (!this.F) {
+                int v1_6 = v16_1.getWidth();
+                if (!this.y) {
+                    int v3_1;
+                    int v2_0 = this.c;
+                    if (v2_0 == 0) {
+                        v3_1 = this.x;
+                    } else {
+                        v3_1 = (((float) v1_6) - this.x);
+                    }
+                    android.graphics.Paint v9_4 = this.r;
+                    if (v9_4 != null) {
+                        if (!this.l) {
+                            if (v2_0 == 0) {
+                                p17.drawRect(v3_1, 0, ((float) v1_6), ((float) this.p), v9_4);
+                            } else {
+                                p17.drawRect(0, 0, v3_1, ((float) this.p), v9_4);
+                            }
+                        } else {
+                            if (this.o != 0) {
+                                p17.drawRect(0, 0, ((float) v1_6), ((float) v16_1.getHeight()), this.r);
+                            }
+                        }
+                    }
+                    android.graphics.Paint v9_6 = this.q;
+                    if (v9_6 != null) {
+                        if (!this.c) {
+                            p17.drawRect(0, 0, v3_1, ((float) this.p), v9_6);
+                        } else {
+                            p17.drawRect(v3_1, 0, ((float) v1_6), ((float) this.p), v9_6);
+                        }
+                    }
+                    return;
+                } else {
+                    if (this.z) {
+                        this.g(1);
+                    }
+                    int v2_9;
+                    int v3_6;
+                    if (!this.c) {
+                        v3_6 = this.C;
+                        v2_9 = this.D;
+                    } else {
+                        int v2_10 = ((float) v1_6);
+                        v3_6 = (v2_10 - this.D);
+                        v2_9 = (v2_10 - this.C);
+                    }
+                    android.graphics.Canvas v10_0 = v3_6;
+                    if (v10_0 <= v2_9) {
+                        if (v10_0 >= v2_9) {
+                            android.graphics.Paint v15 = this.r;
+                            if (v15 != null) {
+                                p17.drawRect(0, 0, ((float) v1_6), ((float) this.p), v15);
+                            }
+                        } else {
+                            float v8_10 = this.q;
+                            if (v8_10 != 0) {
+                                p17.drawRect(0, 0, v10_0, ((float) this.p), v8_10);
+                            }
+                            android.graphics.Paint v9_0 = this.r;
+                            if (v9_0 != null) {
+                                p17.drawRect(v10_0, 0, v2_9, ((float) this.p), v9_0);
+                            }
+                            android.graphics.Paint v9_1 = this.q;
+                            if (v9_1 != null) {
+                                p17.drawRect(v2_9, 0, ((float) v1_6), ((float) this.p), v9_1);
+                            }
+                        }
+                    } else {
+                        android.graphics.Paint v9_2 = this.r;
+                        if (v9_2 != null) {
+                            p17.drawRect(0, 0, v2_9, ((float) this.p), v9_2);
+                        }
+                        android.graphics.Paint v9_3 = this.q;
+                        if (v9_3 != null) {
+                            p17.drawRect(v2_9, 0, v10_0, ((float) this.p), v9_3);
+                        }
+                        float v8_4 = this.r;
+                        if (v8_4 != 0) {
+                            p17.drawRect(v10_0, 0, ((float) v1_6), ((float) this.p), v8_4);
+                        }
+                    }
+                    return;
+                }
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void onSizeChanged(int p1, int p2, int p3, int p4)
+    {
+        super.onSizeChanged(p1, p2, p3, p4);
+        this.s = p1;
+        if (this.t == 0) {
+            this.t = 1;
+        }
+        boolean v1_3 = (((float) p1) / ((float) this.t));
+        this.w = v1_3;
+        this.x = (this.v * v1_3);
+        if (this.z) {
+            this.a();
+            this.g(1);
+        }
+        return;
+    }
+
+    public void setIncrease(int p1)
+    {
+        this.u = p1;
+        return;
+    }
+
+    public void setMax(int p2)
+    {
+        if (this.t != p2) {
+            this.t = p2;
+            if (p2 == 0) {
+                this.t = 1;
+            }
+            float v2_1 = (((float) this.s) / ((float) this.t));
+            this.w = v2_1;
+            this.x = (this.v * v2_1);
+            this.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public void setProgress(float p2)
+    {
+        this.E = 0;
+        this.G = 0;
+        this.setProgress2(p2);
+        return;
+    }
+
+    public void setSkipDraw(boolean p2)
+    {
+        if (this.F != p2) {
+            this.F = p2;
+            int v0_1 = 0;
+            if (p2) {
+                this.a();
+                this.E = 0;
+                this.G = 0;
+            }
+            if (this.l) {
+                if (this.F) {
+                    v0_1 = 8;
+                }
+                super.setVisibility(v0_1);
+            }
+            this.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public void setVisibility(int p2)
+    {
+        if (p2 != 0) {
+            this.a();
+            this.E = 0;
+            this.G = 0;
+        }
+        super.setVisibility(p2);
+        return;
+    }
+}

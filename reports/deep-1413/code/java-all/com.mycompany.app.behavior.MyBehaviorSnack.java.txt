@@ -1,0 +1,25 @@
+package com.mycompany.app.behavior;
+public class MyBehaviorSnack extends androidx.coordinatorlayout.widget.CoordinatorLayout$Behavior {
+    public int c;
+
+    public final boolean h(android.view.View p1, android.view.View p2)
+    {
+        int v1_1;
+        if (p2.getId() != this.c) {
+            v1_1 = 0;
+        } else {
+            v1_1 = 1;
+        }
+        return v1_1;
+    }
+
+    public final boolean j(androidx.coordinatorlayout.widget.CoordinatorLayout p1, android.view.View p2, android.view.View p3)
+    {
+        if (p3 != 0) {
+            p2.setTranslationY(p3.getTranslationY());
+            return 1;
+        } else {
+            return 1;
+        }
+    }
+}

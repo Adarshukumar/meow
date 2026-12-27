@@ -1,0 +1,264 @@
+package com.mycompany.app.dialog;
+public class DialogEditUrl extends com.mycompany.app.view.MyDialogBottom {
+    public android.content.Context S;
+    public final int T;
+    public com.mycompany.app.dialog.DialogEditUrl$EditUrlListener U;
+    public com.mycompany.app.view.MyDialogLinear V;
+    public com.mycompany.app.view.MyRoundImage W;
+    public com.mycompany.app.view.MyEditText X;
+    public android.widget.TextView Y;
+    public com.mycompany.app.view.MyEditText Z;
+    public com.mycompany.app.view.MyLineFrame a0;
+    public android.widget.TextView b0;
+    public com.mycompany.app.view.MyEditText c0;
+    public com.mycompany.app.view.MyLineText d0;
+    public com.mycompany.app.dialog.DialogEditUrl$DialogTask e0;
+    public boolean f0;
+    public com.mycompany.app.web.WebClean g0;
+    public com.mycompany.app.main.MainItem$ChildItem h0;
+
+    public DialogEditUrl(com.mycompany.app.main.MainActivity p1, int p2, com.mycompany.app.main.MainItem$ChildItem p3, com.mycompany.app.dialog.DialogEditUrl$EditUrlListener p4)
+    {
+        super(p1);
+        int v1_3 = super.getContext();
+        super.S = v1_3;
+        super.T = p2;
+        super.U = p4;
+        if (p2 == 23) {
+            super.g0 = com.mycompany.app.main.MainApp.w(v1_3, 0);
+        }
+        super.h0 = p3;
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_edit_url, new com.mycompany.app.dialog.DialogEditUrl$1(super));
+        return;
+    }
+
+    public static void t(com.mycompany.app.dialog.DialogEditUrl p13, com.mycompany.app.main.MainItem$ChildItem p14)
+    {
+        if (p13.Z != null) {
+            String v0_2;
+            String v0_1 = p13.X;
+            if (v0_1 == null) {
+                v0_2 = 0;
+            } else {
+                v0_2 = com.mycompany.app.main.MainUtil.N0(v0_1, 1);
+                if (android.text.TextUtils.isEmpty(v0_2)) {
+                    com.mycompany.app.main.MainUtil.w6(p13.X);
+                    com.mycompany.app.main.MainUtil.x7(p13.S, com.mycompany.app.soulbrowser.R$string.input_name);
+                    return;
+                }
+            }
+            String v3_2 = com.mycompany.app.main.MainUtil.N0(p13.Z, 1);
+            int v5 = p13.T;
+            if (!android.text.TextUtils.isEmpty(v3_2)) {
+                String v3_3 = com.mycompany.app.main.MainUtil.o6(v3_2);
+                if (v5 != 22) {
+                    if ((v5 == 24) && (!android.webkit.URLUtil.isNetworkUrl(v3_3))) {
+                        com.mycompany.app.main.MainUtil.w6(p13.Z);
+                        com.mycompany.app.main.MainUtil.x7(p13.S, com.mycompany.app.soulbrowser.R$string.invalid_url);
+                        return;
+                    }
+                } else {
+                    if (("file:///android_asset/shortcut.html".equals(v3_3)) || ("about:blank".equals(v3_3))) {
+                        com.mycompany.app.main.MainUtil.w6(p13.Z);
+                        com.mycompany.app.main.MainUtil.x7(p13.S, com.mycompany.app.soulbrowser.R$string.not_supported_page);
+                        return;
+                    }
+                }
+                boolean v7_17 = p13.c0;
+                if (v7_17) {
+                    v0_2 = com.mycompany.app.main.MainUtil.N0(v7_17, 1);
+                    if (!android.text.TextUtils.isEmpty(v0_2)) {
+                        if (!android.webkit.URLUtil.isNetworkUrl(v0_2)) {
+                            com.mycompany.app.main.MainUtil.w6(p13.c0);
+                            com.mycompany.app.main.MainUtil.x7(p13.S, com.mycompany.app.soulbrowser.R$string.invalid_url);
+                            return;
+                        }
+                    } else {
+                        com.mycompany.app.main.MainUtil.w6(p13.c0);
+                        com.mycompany.app.main.MainUtil.x7(p13.S, com.mycompany.app.soulbrowser.R$string.input_url);
+                        return;
+                    }
+                }
+                if (!android.text.TextUtils.isEmpty(v3_3)) {
+                    int v4_0;
+                    if (v5 != 19) {
+                        if (v5 != 20) {
+                            if (v5 != 21) {
+                                if (v5 != 22) {
+                                    if (v5 != 23) {
+                                        if (v5 != 24) {
+                                            if (v5 != 26) {
+                                                if (v5 != 27) {
+                                                    if (v5 != 28) {
+                                                        if (v5 != 29) {
+                                                            v4_0 = 0;
+                                                        } else {
+                                                            v4_0 = com.mycompany.app.data.book.DataBookTrans.m(p13.S).a;
+                                                        }
+                                                    } else {
+                                                        v4_0 = com.mycompany.app.data.book.DataBookTmem.m(p13.S).a;
+                                                    }
+                                                } else {
+                                                    v4_0 = com.mycompany.app.data.book.DataBookJava.m(p13.S).a;
+                                                }
+                                            } else {
+                                                v4_0 = com.mycompany.app.data.book.DataBookGesture.m(p13.S).a;
+                                            }
+                                        } else {
+                                            v4_0 = com.mycompany.app.data.book.DataBookFilter.k(p13.S).a;
+                                        }
+                                    } else {
+                                        v4_0 = com.mycompany.app.data.book.DataBookBlock.k(p13.S).a;
+                                    }
+                                } else {
+                                    v4_0 = com.mycompany.app.data.book.DataBookLink.n(p13.S).a;
+                                }
+                            } else {
+                                v4_0 = com.mycompany.app.data.book.DataBookPop.m(p13.S).a;
+                            }
+                        } else {
+                            v4_0 = com.mycompany.app.data.book.DataBookOver.k(p13.S).a;
+                        }
+                    } else {
+                        v4_0 = com.mycompany.app.data.book.DataBookAds.m(p13.S).a;
+                    }
+                    if ((v4_0 != 0) && (!v4_0.isEmpty())) {
+                        if (v5 != 23) {
+                            int v4_7 = v4_0.iterator();
+                            while (v4_7.hasNext()) {
+                                boolean v7_3 = ((com.mycompany.app.main.MainItem$ChildItem) v4_7.next());
+                                if (((v7_3) && ((p14 == 0) || (p14.w != v7_3.w))) && (v3_3.equalsIgnoreCase(v7_3.g))) {
+                                }
+                            }
+                            int v4_10 = p13.e0;
+                            if (v4_10 != 0) {
+                                v4_10.c = 1;
+                            }
+                            p13.e0 = 0;
+                            com.mycompany.app.dialog.DialogEditUrl$DialogTask v1_1 = new com.mycompany.app.dialog.DialogEditUrl$DialogTask(p13, p14, v3_3, v0_2);
+                            p13.e0 = v1_1;
+                            v1_1.b(p13.S);
+                            return;
+                        } else {
+                            if (!android.text.TextUtils.isEmpty(v0_2)) {
+                                int v4_8 = v4_0.iterator();
+                                while (v4_8.hasNext()) {
+                                    boolean v7_9 = ((com.mycompany.app.main.MainItem$ChildItem) v4_8.next());
+                                    if (((v7_9) && ((p14 == 0) || (p14.w != v7_9.w))) && ((v3_3.equalsIgnoreCase(v7_9.g)) && (v0_2.equalsIgnoreCase(v7_9.h)))) {
+                                    }
+                                }
+                            }
+                        }
+                        int v14_1 = p13.c0;
+                        if (v14_1 == 0) {
+                            p13.Z.selectAll();
+                            com.mycompany.app.main.MainUtil.w6(p13.Z);
+                        } else {
+                            v14_1.selectAll();
+                            com.mycompany.app.main.MainUtil.w6(p13.c0);
+                        }
+                        if (v5 != 24) {
+                            com.mycompany.app.main.MainUtil.x7(p13.S, com.mycompany.app.soulbrowser.R$string.already_added);
+                            return;
+                        } else {
+                            com.mycompany.app.main.MainUtil.x7(p13.S, com.mycompany.app.soulbrowser.R$string.exist_url);
+                            return;
+                        }
+                    }
+                }
+            } else {
+                com.mycompany.app.main.MainUtil.w6(p13.Z);
+                if (v5 != 24) {
+                    com.mycompany.app.main.MainUtil.x7(p13.S, com.mycompany.app.soulbrowser.R$string.empty);
+                } else {
+                    com.mycompany.app.main.MainUtil.x7(p13.S, com.mycompany.app.soulbrowser.R$string.input_url);
+                }
+            }
+        }
+        return;
+    }
+
+    public final void cancel()
+    {
+        this.u();
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.S != null) {
+            int v0_2 = this.e0;
+            if (v0_2 != 0) {
+                v0_2.c = 1;
+            }
+            this.e0 = 0;
+            com.mycompany.app.view.MyLineText v1_0 = this.V;
+            if (v1_0 != null) {
+                v1_0.b();
+                this.V = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_1 = this.W;
+            if (v1_1 != null) {
+                v1_1.l();
+                this.W = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_2 = this.X;
+            if (v1_2 != null) {
+                v1_2.c();
+                this.X = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_3 = this.Z;
+            if (v1_3 != null) {
+                v1_3.c();
+                this.Z = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_4 = this.c0;
+            if (v1_4 != null) {
+                v1_4.c();
+                this.c0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_5 = this.d0;
+            if (v1_5 != null) {
+                v1_5.q();
+                this.d0 = 0;
+            }
+            this.S = 0;
+            this.U = 0;
+            this.Y = 0;
+            this.b0 = 0;
+            this.g0 = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void u()
+    {
+        int v0_0 = this.V;
+        if ((v0_0 != 0) && (this.e0 != null)) {
+            int v1_2;
+            v0_0.e(0, 0, 1, 0);
+            this.d0.setEnabled(0);
+            this.d0.setActivated(1);
+            this.d0.setText(com.mycompany.app.soulbrowser.R$string.canceling);
+            if (!com.mycompany.app.main.MainApp.B1) {
+                v1_2 = -2434342;
+            } else {
+                v1_2 = -8355712;
+            }
+            this.d0.setTextColor(v1_2);
+            int v0_3 = this.e0;
+            if (v0_3 != 0) {
+                v0_3.c = 1;
+            }
+            this.e0 = 0;
+            return;
+        } else {
+            this.dismiss();
+            return;
+        }
+    }
+}

@@ -1,0 +1,60 @@
+package com.mycompany.app.main;
+public class MainDownSvcNew extends android.app.job.JobService {
+    public com.mycompany.app.main.MainDownSvc c;
+
+    public MainDownSvcNew()
+    {
+        try {
+            Exception v0_1 = new androidx.work.Configuration$Builder();
+            v0_1.a = 0;
+            v0_1.b = 2147483647;
+        } catch (Exception v0_2) {
+            v0_2.printStackTrace();
+        }
+        return;
+    }
+
+    public final void onDestroy()
+    {
+        int v0_0 = this.c;
+        if (v0_0 != 0) {
+            v0_0.H();
+            this.c = 0;
+        }
+        super.onDestroy();
+        return;
+    }
+
+    public final boolean onStartJob(android.app.job.JobParameters p3)
+    {
+        com.mycompany.app.main.MainDownSvc v0_1 = new com.mycompany.app.main.MainDownSvc(this.getApplicationContext());
+        this.c = v0_1;
+        v0_1.e = this;
+        v0_1.f = p3;
+        v0_1.g = 1;
+        if (!v0_1.h) {
+            v0_1.h = 1;
+            v0_1.y(new com.mycompany.app.main.MainDownSvc$1(v0_1));
+        }
+        return 1;
+    }
+
+    public final boolean onStopJob(android.app.job.JobParameters p2)
+    {
+        p2 = this.c;
+        if (p2 != null) {
+            p2.I(0);
+        }
+        return 0;
+    }
+
+    public final void onTaskRemoved(android.content.Intent p2)
+    {
+        com.mycompany.app.main.MainDownSvc v0 = this.c;
+        if (v0 != null) {
+            v0.N();
+        }
+        super.onTaskRemoved(p2);
+        return;
+    }
+}

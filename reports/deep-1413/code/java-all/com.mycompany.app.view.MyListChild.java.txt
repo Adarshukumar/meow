@@ -1,0 +1,111 @@
+package com.mycompany.app.view;
+public class MyListChild extends android.widget.RelativeLayout {
+    public final boolean c;
+    public final android.graphics.Paint j;
+    public boolean k;
+    public boolean l;
+    public boolean m;
+    public final int n;
+    public boolean o;
+
+    public MyListChild(android.content.Context p1, android.util.AttributeSet p2)
+    {
+        int v2_3;
+        super(p1, p2);
+        super.c = 1;
+        super.o = com.mycompany.app.main.MainApp.B1;
+        int v2_7 = new android.graphics.Paint();
+        super.j = v2_7;
+        v2_7.setAntiAlias(1);
+        super.j.setStyle(android.graphics.Paint$Style.STROKE);
+        if (!com.mycompany.app.main.MainApp.B1) {
+            v2_3 = -2434342;
+        } else {
+            v2_3 = -12632257;
+        }
+        super.j.setColor(v2_3);
+        super.j.setStrokeWidth(1056964608);
+        super.n = com.mycompany.app.main.MainApp.f1;
+        return;
+    }
+
+    public final void a()
+    {
+        int v3_1;
+        com.mycompany.app.view.MyListChild$1 v0_0 = this.k;
+        if ((v0_0 == null) && (!this.l)) {
+            v3_1 = 0;
+        } else {
+            v3_1 = 1;
+        }
+        if (this.m != v3_1) {
+            this.m = v3_1;
+            if ((v0_0 != null) || (this.l)) {
+                this.setOutlineProvider(new com.mycompany.app.view.MyListChild$1(this));
+                this.setClipToOutline(1);
+                return;
+            } else {
+                this.setClipToOutline(0);
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void b(boolean p2, boolean p3)
+    {
+        if ((this.k != p2) || (this.l != p3)) {
+            this.k = p2;
+            this.l = p3;
+            this.a();
+            this.invalidateOutline();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void dispatchDraw(android.graphics.Canvas p10)
+    {
+        if (this.c) {
+            super.dispatchDraw(p10);
+            Exception v0_4 = this.j;
+            if (v0_4 != null) {
+                int v2_1 = com.mycompany.app.main.MainApp.B1;
+                if (this.o != v2_1) {
+                    int v1_0;
+                    this.o = v2_1;
+                    if (v2_1 == 0) {
+                        v1_0 = -2434342;
+                    } else {
+                        v1_0 = -12632257;
+                    }
+                    try {
+                        v0_4.setColor(v1_0);
+                    } catch (Exception v0_1) {
+                        v0_1.printStackTrace();
+                    }
+                }
+                int v2_0 = com.mycompany.app.main.MainApp.w1;
+                float v7 = (((float) this.getHeight()) - 1056964608);
+                p10.drawLine(((float) v2_0), v7, ((float) (this.getWidth() - v2_0)), v7, this.j);
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void invalidate()
+    {
+        if (this.c) {
+            super.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+}

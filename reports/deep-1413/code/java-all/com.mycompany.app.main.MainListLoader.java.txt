@@ -1,0 +1,135 @@
+package com.mycompany.app.main;
+public class MainListLoader {
+    public final android.content.Context a;
+    public final boolean b;
+    public java.util.ArrayList c;
+    public com.mycompany.app.main.MainListLoader$ListLoadListener d;
+    public com.bumptech.glide.RequestManager e;
+    public android.os.Handler f;
+    public java.util.concurrent.ExecutorService g;
+    public boolean h;
+    public com.mycompany.app.main.MainItem$ChildItem i;
+    public android.view.View j;
+    public android.graphics.Bitmap k;
+    public android.content.pm.PackageManager l;
+
+    public MainListLoader(android.content.Context p1, boolean p2, com.mycompany.app.main.MainListLoader$ListLoadListener p3)
+    {
+        this.a = p1;
+        this.b = p2;
+        this.d = p3;
+        this.f = new android.os.Handler(android.os.Looper.getMainLooper());
+        return;
+    }
+
+    public static android.graphics.Bitmap b(com.mycompany.app.main.MainItem$ChildItem p2)
+    {
+        if (!android.text.TextUtils.isEmpty(p2.g)) {
+            if (p2.c == 11) {
+                com.nostra13.universalimageloader.cache.memory.impl.LruMemoryCache v0_6 = p2.a;
+                if ((v0_6 == 18) || (v0_6 == 39)) {
+                    return com.mycompany.app.main.MainUtil.T3(com.mycompany.app.main.MainUtil.G1(p2.g));
+                }
+            }
+            return com.nostra13.universalimageloader.core.ImageLoader.g().h().a(com.nostra13.universalimageloader.utils.MemoryCacheUtils.a(2, p2.g));
+        } else {
+            return 0;
+        }
+    }
+
+    public static android.graphics.Bitmap c(String p1, boolean p2)
+    {
+        if (!android.text.TextUtils.isEmpty(p1)) {
+            com.nostra13.universalimageloader.cache.memory.impl.LruMemoryCache v2_4;
+            android.graphics.Bitmap v1_5 = android.support.v4.media.a.q(p1);
+            if (p2 == null) {
+                v2_4 = ".nor";
+            } else {
+                v2_4 = ".sec";
+            }
+            v1_5.append(v2_4);
+            return com.nostra13.universalimageloader.core.ImageLoader.g().h().a(com.nostra13.universalimageloader.utils.MemoryCacheUtils.a(2, v1_5.toString()));
+        } else {
+            return 0;
+        }
+    }
+
+    public static void f(String p1, android.graphics.Bitmap p2, boolean p3)
+    {
+        if (!android.text.TextUtils.isEmpty(p1)) {
+            com.nostra13.universalimageloader.cache.memory.impl.LruMemoryCache v3_4;
+            String v1_3 = android.support.v4.media.a.q(p1);
+            if (p3 == null) {
+                v3_4 = ".nor";
+            } else {
+                v3_4 = ".sec";
+            }
+            v1_3.append(v3_4);
+            com.nostra13.universalimageloader.core.ImageLoader.g().h().b(com.nostra13.universalimageloader.utils.MemoryCacheUtils.a(2, v1_3.toString()), p2);
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void a()
+    {
+        if (this.f != null) {
+            if (!this.h) {
+                this.h = 1;
+                Exception v0_5 = new com.mycompany.app.main.MainListLoader$1(this);
+                java.util.concurrent.ExecutorService v1_1 = this.g;
+                if (v1_1 != null) {
+                    try {
+                        v1_1.execute(v0_5);
+                    } catch (Exception v0_1) {
+                        v0_1.printStackTrace();
+                    }
+                } else {
+                    v1_1 = com.mycompany.app.main.MainApp.j(this.a);
+                    if (v1_1 != null) {
+                        this.g = v1_1;
+                    }
+                }
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void d(android.view.View p2, com.mycompany.app.main.MainItem$ChildItem p3)
+    {
+        if (p2 != null) {
+            if (this.c != null) {
+                com.mycompany.app.main.MainListLoader$LoadItem v0_4 = new com.mycompany.app.main.MainListLoader$LoadItem();
+                v0_4.a = p3;
+                v0_4.b = p2;
+                this.c.add(v0_4);
+                this.a();
+            } else {
+                this.c = new java.util.ArrayList();
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void e()
+    {
+        this.c = 0;
+        this.d = 0;
+        this.e = 0;
+        com.mycompany.app.main.MainUtil.n6(this.f);
+        this.f = 0;
+        this.g = 0;
+        this.i = 0;
+        this.j = 0;
+        this.k = 0;
+        this.l = 0;
+        return;
+    }
+}

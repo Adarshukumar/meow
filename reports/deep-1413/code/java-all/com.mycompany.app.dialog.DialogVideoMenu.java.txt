@@ -1,0 +1,167 @@
+package com.mycompany.app.dialog;
+public class DialogVideoMenu {
+    public android.app.Activity a;
+    public com.mycompany.app.dialog.DialogVideoMenu$VideoMenuListener b;
+    public com.mycompany.app.view.MyBrightRelative c;
+    public android.view.View d;
+    public final boolean e;
+    public com.mycompany.app.view.MyRoundLinear f;
+    public android.widget.FrameLayout g;
+    public com.mycompany.app.view.MyRoundLinear h;
+    public com.mycompany.app.view.MyButtonImage i;
+    public com.mycompany.app.view.MyButtonImage j;
+    public com.mycompany.app.view.MyButtonImage k;
+    public int l;
+    public int m;
+    public android.animation.ValueAnimator n;
+    public android.animation.ValueAnimator o;
+
+    public DialogVideoMenu(android.app.Activity p1, com.mycompany.app.view.MyBrightRelative p2, android.view.View p3, boolean p4, com.mycompany.app.dialog.DialogVideoMenu$VideoMenuListener p5)
+    {
+        this.a = p1;
+        this.b = p5;
+        this.c = p2;
+        this.d = p3;
+        this.e = p4;
+        new androidx.asynclayoutinflater.view.AsyncLayoutInflater(p1).a(com.mycompany.app.soulbrowser.R$layout.dialog_video_menu, 0, new com.mycompany.app.dialog.DialogVideoMenu$1(this));
+        return;
+    }
+
+    public final boolean a()
+    {
+        int v0_0 = this.f;
+        if ((v0_0 != 0) && (this.o == null)) {
+            v0_0.setPivotX(((float) this.l));
+            this.f.setPivotY(((float) this.m));
+            int v0_2 = new float[2];
+            v0_2 = {1065353216, 0};
+            int v0_3 = android.animation.ValueAnimator.ofFloat(v0_2);
+            this.o = v0_3;
+            v0_3.setDuration(200);
+            if (android.os.Build$VERSION.SDK_INT >= 22) {
+                com.mycompany.app.dialog.a.s(this.o);
+            }
+            this.o.addUpdateListener(new com.mycompany.app.dialog.DialogVideoMenu$12(this));
+            this.o.addListener(new com.mycompany.app.dialog.DialogVideoMenu$13(this));
+            int v0_8 = this.n;
+            if (v0_8 != 0) {
+                v0_8.cancel();
+                this.n = 0;
+            }
+            this.o.start();
+            return 1;
+        } else {
+            return 0;
+        }
+    }
+
+    public final android.widget.FrameLayout$LayoutParams b()
+    {
+        if ((!com.mycompany.app.pref.PrefZone.l) || ((!com.mycompany.app.pref.PrefZone.m) || (!com.mycompany.app.pref.PrefZone.n))) {
+            boolean v0_6 = 144;
+        } else {
+            v0_6 = 208;
+        }
+        int v7_4;
+        int v5_3;
+        int v8_2;
+        int v1_0 = this.c.getWidth();
+        android.widget.FrameLayout$LayoutParams v2_1 = this.c.getHeight();
+        boolean v0_3 = Math.round(com.mycompany.app.main.MainUtil.E(this.a, ((float) v0_6)));
+        int v3_1 = com.mycompany.app.main.MainApp.b1;
+        int v5_0 = new int[2];
+        this.c.getLocationOnScreen(v5_0);
+        int v6_1 = 0;
+        int v7_0 = v5_0[0];
+        int v9_0 = v5_0[1];
+        this.d.getLocationOnScreen(v5_0);
+        int v7_1 = com.mycompany.app.main.MainApp.Z0;
+        int v11_1 = ((v7_1 / 2) + (v5_0[0] - v7_0));
+        int v5_2 = (v5_0[1] - v9_0);
+        int v9_2 = (v11_1 - (v0_3 / 2));
+        int v10_3 = (v9_2 + v0_3);
+        if (com.mycompany.app.pref.PrefZone.k != 1) {
+            int v7_3 = (com.mycompany.app.main.MainApp.y1 + v5_2);
+            v7_4 = v5_2;
+            v5_3 = (v7_3 - v3_1);
+            v8_2 = v7_3;
+        } else {
+            v5_3 = (v5_2 + v7_1);
+            v8_2 = (v5_3 + v3_1);
+            v7_4 = v5_3;
+        }
+        if (v9_2 >= 0) {
+            if (v10_3 > v1_0) {
+                v9_2 = (v1_0 - v0_3);
+                v10_3 = v1_0;
+            }
+        } else {
+            v10_3 = v0_3;
+            v9_2 = 0;
+        }
+        if (v5_3 >= 0) {
+            if (v8_2 <= v2_1) {
+                v6_1 = v5_3;
+            } else {
+                v6_1 = (v2_1 - v3_1);
+            }
+        }
+        this.l = (v11_1 - v9_2);
+        if (v6_1 != 0) {
+            this.m = (v7_4 - v6_1);
+        } else {
+            this.m = ((com.mycompany.app.main.MainApp.Z0 / 2) + v7_4);
+        }
+        android.widget.FrameLayout$LayoutParams v2_6 = new android.widget.FrameLayout$LayoutParams(v0_3, v3_1);
+        if (!this.e) {
+            v2_6.leftMargin = v9_2;
+        } else {
+            v2_6.rightMargin = (v1_0 - v10_3);
+        }
+        v2_6.topMargin = v6_1;
+        return v2_6;
+    }
+
+    public final void c()
+    {
+        if (this.a != null) {
+            com.mycompany.app.view.MyButtonImage v0_4 = this.c;
+            if (v0_4 != null) {
+                v0_4.removeView(this.g);
+                this.c = 0;
+            }
+            this.f = 0;
+            this.g = 0;
+            com.mycompany.app.view.MyButtonImage v0_1 = this.b;
+            if (v0_1 != null) {
+                v0_1.a();
+                this.b = 0;
+            }
+            com.mycompany.app.view.MyButtonImage v0_2 = this.h;
+            if (v0_2 != null) {
+                v0_2.a();
+                this.h = 0;
+            }
+            com.mycompany.app.view.MyButtonImage v0_3 = this.i;
+            if (v0_3 != null) {
+                v0_3.h();
+                this.i = 0;
+            }
+            com.mycompany.app.view.MyButtonImage v0_5 = this.j;
+            if (v0_5 != null) {
+                v0_5.h();
+                this.j = 0;
+            }
+            com.mycompany.app.view.MyButtonImage v0_6 = this.k;
+            if (v0_6 != null) {
+                v0_6.h();
+                this.k = 0;
+            }
+            this.a = 0;
+            this.d = 0;
+            return;
+        } else {
+            return;
+        }
+    }
+}

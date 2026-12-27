@@ -1,0 +1,64 @@
+package com.mycompany.app.view;
+public class MyTextView extends androidx.appcompat.widget.AppCompatTextView {
+    public int p;
+    public final int q;
+    public int r;
+
+    public MyTextView(android.content.Context p2, android.util.AttributeSet p3)
+    {
+        super(p2, p3);
+        if (p3 != 0) {
+            int v2_4 = p2.obtainStyledAttributes(p3, com.mycompany.app.soulbrowser.R$styleable.MyTextView);
+            super.p = v2_4.getColor(com.mycompany.app.soulbrowser.R$styleable.MyTextView_outline, 0);
+            v2_4.recycle();
+        }
+        super.q = (com.mycompany.app.main.MainApp.y1 / 2);
+        super.r = 1234;
+        return;
+    }
+
+    public final void onDraw(android.graphics.Canvas p4)
+    {
+        if (this.p != 0) {
+            android.text.TextPaint v0_1 = this.getPaint();
+            if (v0_1 != null) {
+                android.content.res.ColorStateList v1 = this.getTextColors();
+                v0_1.setStyle(android.graphics.Paint$Style.STROKE);
+                v0_1.setStrokeJoin(android.graphics.Paint$Join.ROUND);
+                v0_1.setStrokeWidth(((float) this.q));
+                super.setTextColor(this.p);
+                super.onDraw(p4);
+                v0_1.setStyle(android.graphics.Paint$Style.FILL);
+                super.setTextColor(v1);
+                super.onDraw(p4);
+            } else {
+                super.onDraw(p4);
+                return;
+            }
+        } else {
+            super.onDraw(p4);
+            return;
+        }
+        return;
+    }
+
+    public void setOutlineColor(int p2)
+    {
+        if (this.p != p2) {
+            this.p = p2;
+            this.invalidate();
+        }
+        return;
+    }
+
+    public void setTextColor(int p2)
+    {
+        if (this.r != p2) {
+            this.r = p2;
+            super.setTextColor(p2);
+            return;
+        } else {
+            return;
+        }
+    }
+}

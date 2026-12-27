@@ -1,0 +1,159 @@
+package com.mycompany.app.quick;
+public class QuickAddAdapter extends androidx.recyclerview.widget.RecyclerView$Adapter {
+    public java.util.List c;
+    public com.mycompany.app.quick.QuickAddAdapter$QuickListListener d;
+    public com.mycompany.app.main.MainListLoader e;
+    public int f;
+
+    public QuickAddAdapter(android.content.Context p3, com.mycompany.app.quick.QuickAddAdapter$QuickListListener p4)
+    {
+        this.d = p4;
+        this.e = new com.mycompany.app.main.MainListLoader(p3, 0, new com.mycompany.app.quick.QuickAddAdapter$1(this));
+        return;
+    }
+
+    public static int s(com.mycompany.app.quick.QuickAddAdapter p1, android.view.View p2)
+    {
+        p1.getClass();
+        int v1_1 = 0;
+        if (p2 != null) {
+            android.view.View v2_2 = p2.getTag();
+            if ((v2_2 != null) && ((v2_2 instanceof com.mycompany.app.quick.QuickAddAdapter$QuickListHolder))) {
+                v1_1 = ((com.mycompany.app.quick.QuickAddAdapter$QuickListHolder) v2_2);
+            }
+        }
+        if ((v1_1 != 0) && (v1_1.a != null)) {
+            int v1_2 = v1_1.c();
+        } else {
+            v1_2 = -1;
+        }
+        return v1_2;
+    }
+
+    public final int b()
+    {
+        int v0_0 = this.f;
+        if (v0_0 == 0) {
+            int v0_1 = this.c;
+            if (v0_1 != 0) {
+                return v0_1.size();
+            } else {
+                return 0;
+            }
+        } else {
+            return v0_0;
+        }
+    }
+
+    public final long c(int p3)
+    {
+        return 0;
+    }
+
+    public final void l(androidx.recyclerview.widget.RecyclerView$ViewHolder p7, int p8)
+    {
+        if (((com.mycompany.app.quick.QuickAddAdapter$QuickListHolder) p7).a != null) {
+            com.mycompany.app.view.MyRoundImage v0_1 = ((com.mycompany.app.quick.QuickAddAdapter$QuickListHolder) p7).t;
+            if (v0_1 != null) {
+                String v1_2;
+                String v1_3 = this.c;
+                if ((v1_3 != null) && ((p8 >= null) && (p8 < v1_3.size()))) {
+                    v1_2 = ((com.mycompany.app.main.MainItem$ChildItem) this.c.get(p8));
+                } else {
+                    v1_2 = 0;
+                }
+                if (v1_2 != null) {
+                    v0_1.setTag(((com.mycompany.app.quick.QuickAddAdapter$QuickListHolder) p7));
+                    v0_1.setOnClickListener(new com.mycompany.app.quick.QuickAddAdapter$2(this));
+                    boolean v3_0 = ((com.mycompany.app.quick.QuickAddAdapter$QuickListHolder) p7).v;
+                    v3_0.setText(v1_2.h);
+                    android.widget.TextView v4 = ((com.mycompany.app.quick.QuickAddAdapter$QuickListHolder) p7).w;
+                    if (!v1_2.i) {
+                        v4.setText(v1_2.g);
+                        v4.setVisibility(0);
+                    } else {
+                        v4.setVisibility(8);
+                    }
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        v0_1.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal);
+                        v3_0.setTextColor(-16777216);
+                        v4.setTextColor(-10395295);
+                    } else {
+                        v0_1.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal_dark);
+                        v3_0.setTextColor(-328966);
+                        v4.setTextColor(-6184543);
+                    }
+                    v0_1.b();
+                    com.mycompany.app.view.MyRoundImage v0_2 = ((com.mycompany.app.quick.QuickAddAdapter$QuickListHolder) p7).u;
+                    v0_2.setTag(((com.mycompany.app.quick.QuickAddAdapter$QuickListHolder) p7));
+                    if (this.e != null) {
+                        if (!v1_2.i) {
+                            if (!android.text.TextUtils.isEmpty(v1_2.g)) {
+                                String v7_7 = new com.mycompany.app.main.MainItem$ChildItem();
+                                v7_7.a = v1_2.a;
+                                v7_7.c = 11;
+                                v7_7.g = v1_2.g;
+                                v7_7.h = v1_2.h;
+                                v7_7.x = v1_2.g;
+                                v7_7.w = v1_2.w;
+                                v7_7.H = p8;
+                                com.mycompany.app.main.MainListLoader v8_1 = com.mycompany.app.main.MainListLoader.b(v7_7);
+                                if (!com.mycompany.app.main.MainUtil.I5(v8_1)) {
+                                    v0_2.p(-460552, com.mycompany.app.soulbrowser.R$drawable.outline_public_black_24, v1_2.h);
+                                    this.e.d(v0_2, v7_7);
+                                } else {
+                                    v0_2.r(v1_2.g, 0);
+                                    v0_2.setImageBitmap(v8_1);
+                                }
+                            } else {
+                                v0_2.p(-460552, com.mycompany.app.soulbrowser.R$drawable.outline_public_black_24, v1_2.h);
+                            }
+                        } else {
+                            if (v1_2.b != 1) {
+                                v0_2.o(0, com.mycompany.app.soulbrowser.R$drawable.outline_folder_black_24);
+                            } else {
+                                v0_2.o(0, com.mycompany.app.soulbrowser.R$drawable.outline_shift_2_black_24);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return;
+    }
+
+    public final androidx.recyclerview.widget.RecyclerView$ViewHolder m(androidx.recyclerview.widget.RecyclerView p3, int p4)
+    {
+        android.widget.TextView v3_3 = com.mycompany.app.main.MainApp.o(p3.getContext()).inflate(com.mycompany.app.soulbrowser.R$layout.quick_add_list_item, p3, 0);
+        com.mycompany.app.quick.QuickAddAdapter$QuickListHolder v4_3 = new com.mycompany.app.quick.QuickAddAdapter$QuickListHolder(v3_3);
+        v4_3.t = ((com.mycompany.app.view.MyLineFrame) v3_3);
+        v4_3.u = ((com.mycompany.app.view.MyRoundImage) v3_3.findViewById(com.mycompany.app.soulbrowser.R$id.item_icon));
+        v4_3.v = ((android.widget.TextView) v3_3.findViewById(com.mycompany.app.soulbrowser.R$id.item_name));
+        v4_3.w = ((android.widget.TextView) v3_3.findViewById(com.mycompany.app.soulbrowser.R$id.item_info));
+        return v4_3;
+    }
+
+    public final void t()
+    {
+        this.f = this.b();
+        com.mycompany.app.main.MainListLoader v0_1 = this.e;
+        if (v0_1 != null) {
+            v0_1.e();
+            this.e = 0;
+        }
+        this.c = 0;
+        this.d = 0;
+        return;
+    }
+
+    public final void u(java.util.List p3)
+    {
+        com.mycompany.app.main.MainListLoader v0 = this.e;
+        if (v0 != null) {
+            v0.c = 0;
+        }
+        this.c = p3;
+        this.e();
+        return;
+    }
+}

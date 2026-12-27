@@ -1,0 +1,189 @@
+package com.mycompany.app.web;
+public class WebSnsLoad {
+    public final Runnable A;
+    public com.mycompany.app.main.MainActivity a;
+    public android.content.Context b;
+    public com.mycompany.app.web.WebSnsLoad$SnsLoadListener c;
+    public android.view.ViewGroup d;
+    public android.webkit.WebView e;
+    public final int f;
+    public final int g;
+    public String h;
+    public final int i;
+    public String j;
+    public String k;
+    public String l;
+    public com.mycompany.app.web.WebNestView m;
+    public final int n;
+    public String o;
+    public String p;
+    public boolean q;
+    public boolean r;
+    public int s;
+    public com.mycompany.app.web.WebSnsTask t;
+    public com.mycompany.app.web.WebSnsTwit u;
+    public com.mycompany.app.web.WebSnsInsta v;
+    public boolean w;
+    public String x;
+    public String y;
+    public String z;
+
+    public WebSnsLoad(com.mycompany.app.main.MainActivity p2, android.view.ViewGroup p3, com.mycompany.app.web.WebNestView p4, String p5, int p6, String p7, int p8, int p9, com.mycompany.app.web.WebSnsLoad$SnsLoadListener p10)
+    {
+        this.A = new com.mycompany.app.web.WebSnsLoad$16(this);
+        if ((p2 != null) && (p3 != null)) {
+            this.a = p2;
+            this.b = p2.getApplicationContext();
+            this.c = p10;
+            this.d = p3;
+            this.f = p6;
+            this.g = p8;
+            this.h = p5;
+            this.q = 1;
+            this.r = 0;
+            this.s = 0;
+            if (p8 != null) {
+                if (p8 != 1) {
+                    this.i = 0;
+                } else {
+                    this.i = 1;
+                    this.m = p4;
+                    this.n = p9;
+                    this.o = p7;
+                }
+                p3.post(new com.mycompany.app.web.WebSnsLoad$1(this));
+            } else {
+                this.i = 2;
+                if (this.u == null) {
+                    android.content.Context v8_1 = this.a;
+                    com.mycompany.app.web.WebSnsLoad$8 v9_2 = new com.mycompany.app.web.WebSnsLoad$8(this);
+                    com.mycompany.app.web.WebSnsTwit v7_3 = new com.mycompany.app.web.WebSnsTwit();
+                    if (v8_1 != null) {
+                        v7_3.a = v8_1;
+                        v7_3.b = v8_1.getApplicationContext();
+                        v7_3.c = v9_2;
+                        v7_3.d = p3;
+                        v7_3.f = p5;
+                        v7_3.g = com.mycompany.app.main.MainUtil.A2(0);
+                        v7_3.h = com.mycompany.app.main.MainUtil.A2(1);
+                        v7_3.i = com.mycompany.app.main.MainUtil.A2(2);
+                        v7_3.j = com.mycompany.app.main.MainUtil.A2(3);
+                        com.mycompany.app.web.WebSnsLoad$1 v2_8 = v7_3.d;
+                        if (v2_8 != null) {
+                            v2_8.post(new com.mycompany.app.web.WebSnsTwit$1(v7_3));
+                        }
+                    }
+                    this.u = v7_3;
+                }
+                return;
+            }
+        }
+        return;
+    }
+
+    public static void a(com.mycompany.app.web.WebSnsLoad p1, String p2)
+    {
+        if (p1.e != null) {
+            if (!com.mycompany.app.main.MainUtil.h5(p2)) {
+                if (!p1.w) {
+                    p1.w = 1;
+                    android.webkit.WebView v2_7 = p1.e;
+                    if (v2_7 != null) {
+                        v2_7.post(new com.mycompany.app.web.WebSnsLoad$4(p1));
+                    }
+                }
+            } else {
+                if (p1.w) {
+                    p1.w = 0;
+                    android.webkit.WebView v2_3 = p1.e;
+                    if (v2_3 != null) {
+                        v2_3.post(new com.mycompany.app.web.WebSnsLoad$3(p1));
+                    }
+                }
+            }
+        }
+        return;
+    }
+
+    public static void b(com.mycompany.app.web.WebSnsLoad p3)
+    {
+        if (p3.e != null) {
+            if (android.text.TextUtils.isEmpty(p3.k)) {
+                p3.k = com.mycompany.app.main.MainUtil.u2(p3.i);
+            }
+            String v0_2 = new StringBuilder();
+            v0_2.append(p3.k);
+            v0_2.append(p3.h);
+            v0_2.append("\';return ele.value;}else{return 0;}})();");
+            p3.e.evaluateJavascript(v0_2.toString(), new com.mycompany.app.web.WebSnsLoad$7(p3));
+        }
+        return;
+    }
+
+    public final void c()
+    {
+        if ((this.a != null) && ((this.d != null) && (this.e == null))) {
+            android.view.ViewGroup v0_12 = com.mycompany.app.main.MainUtil.w2(this.i);
+            this.j = v0_12;
+            if (android.webkit.URLUtil.isNetworkUrl(v0_12)) {
+                if (com.mycompany.app.pref.PrefPdf.q) {
+                    android.webkit.WebView.setWebContentsDebuggingEnabled(0);
+                }
+                android.view.ViewGroup v0_4 = new android.webkit.WebView(this.a);
+                this.e = v0_4;
+                com.mycompany.app.main.MainApp.G(this.b, v0_4);
+                this.e.setVisibility(4);
+                this.d.addView(this.e, 0, new android.view.ViewGroup$LayoutParams(-1, -1));
+                this.d.post(new com.mycompany.app.web.WebSnsLoad$2(this));
+            } else {
+                this.d(0);
+                return;
+            }
+        }
+        return;
+    }
+
+    public final void d(java.util.List p3)
+    {
+        if (this.q) {
+            this.q = 0;
+            this.r = 0;
+            this.s = 0;
+            com.mycompany.app.web.WebSnsLoad$SnsLoadListener v0_2 = this.c;
+            if (v0_2 != null) {
+                v0_2.a(this.f, p3);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void e(String p2)
+    {
+        this.x = p2;
+        android.view.ViewGroup v2_1 = this.d;
+        if (v2_1 != null) {
+            v2_1.post(new com.mycompany.app.web.WebSnsLoad$10(this));
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void f(String p2)
+    {
+        if (this.m != null) {
+            if (!android.text.TextUtils.isEmpty(p2)) {
+                this.y = p2;
+                com.mycompany.app.main.MainApp.H(this.b, new com.mycompany.app.web.WebSnsLoad$12(this));
+                return;
+            } else {
+                this.c();
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+}

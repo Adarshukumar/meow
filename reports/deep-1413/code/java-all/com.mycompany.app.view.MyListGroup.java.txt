@@ -1,0 +1,107 @@
+package com.mycompany.app.view;
+public class MyListGroup extends android.widget.RelativeLayout {
+    public boolean c;
+    public android.graphics.drawable.Drawable j;
+    public boolean k;
+    public float l;
+    public android.graphics.drawable.Drawable m;
+    public android.graphics.drawable.Drawable n;
+    public boolean o;
+
+    public MyListGroup(android.content.Context p2, android.util.AttributeSet p3)
+    {
+        super(p2, p3);
+        super.c = 1;
+        super.o = com.mycompany.app.main.MainApp.B1;
+        super.j = com.mycompany.app.main.MainUtil.R(p2, com.mycompany.app.soulbrowser.R$drawable.shadow_list_up);
+        super.k = 1;
+        super.l = ((float) com.mycompany.app.main.MainApp.f1);
+        if (!com.mycompany.app.main.MainApp.B1) {
+            super.m = com.mycompany.app.main.MainUtil.R(p2, com.mycompany.app.soulbrowser.R$drawable.round_top_left_w);
+            super.n = com.mycompany.app.main.MainUtil.R(p2, com.mycompany.app.soulbrowser.R$drawable.round_top_right_w);
+        } else {
+            super.m = com.mycompany.app.main.MainUtil.R(p2, com.mycompany.app.soulbrowser.R$drawable.round_top_left_d);
+            super.n = com.mycompany.app.main.MainUtil.R(p2, com.mycompany.app.soulbrowser.R$drawable.round_top_right_d);
+        }
+        return;
+    }
+
+    public final void dispatchDraw(android.graphics.Canvas p7)
+    {
+        if (this.c) {
+            super.dispatchDraw(p7);
+            if (this.l < ((float) com.mycompany.app.main.MainApp.f1)) {
+                android.graphics.drawable.Drawable v0_7 = this.getWidth();
+                float v1_0 = this.getHeight();
+                if (this.j != null) {
+                    android.graphics.drawable.Drawable v3_0 = com.mycompany.app.main.MainApp.B1;
+                    if (this.o != v3_0) {
+                        this.o = v3_0;
+                        android.graphics.drawable.Drawable v3_3;
+                        int v2_3;
+                        int v2_2 = this.getContext();
+                        if (!com.mycompany.app.main.MainApp.B1) {
+                            v3_3 = com.mycompany.app.main.MainUtil.R(v2_2, com.mycompany.app.soulbrowser.R$drawable.round_top_left_w);
+                            v2_3 = com.mycompany.app.main.MainUtil.R(v2_2, com.mycompany.app.soulbrowser.R$drawable.round_top_right_w);
+                        } else {
+                            v3_3 = com.mycompany.app.main.MainUtil.R(v2_2, com.mycompany.app.soulbrowser.R$drawable.round_top_left_d);
+                            v2_3 = com.mycompany.app.main.MainUtil.R(v2_2, com.mycompany.app.soulbrowser.R$drawable.round_top_right_d);
+                        }
+                        this.m = v3_3;
+                        this.n = v2_3;
+                        this.k = 1;
+                    }
+                    if (this.k) {
+                        this.k = 0;
+                        android.graphics.drawable.Drawable v3_6 = (v1_0 - com.mycompany.app.main.MainApp.f1);
+                        this.j.setBounds(0, v3_6, v0_7, (com.mycompany.app.main.MainApp.Y0 + v3_6));
+                        this.m.setBounds(0, v3_6, com.mycompany.app.main.MainApp.f1, v1_0);
+                        this.n.setBounds((v0_7 - com.mycompany.app.main.MainApp.f1), v3_6, v0_7, v1_0);
+                    }
+                    int v2_9 = this.l;
+                    if (v2_9 > 0) {
+                        p7.clipRect(0, 0, ((float) v0_7), (((float) v1_0) - v2_9));
+                    }
+                    this.j.draw(p7);
+                    this.m.draw(p7);
+                    this.n.draw(p7);
+                    return;
+                } else {
+                    return;
+                }
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void invalidate()
+    {
+        if (this.c) {
+            super.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onSizeChanged(int p1, int p2, int p3, int p4)
+    {
+        super.onSizeChanged(p1, p2, p3, p4);
+        this.k = 1;
+        return;
+    }
+
+    public void setShadowBottom(float p2)
+    {
+        if (Float.compare(this.l, p2) != 0) {
+            this.l = p2;
+            this.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+}

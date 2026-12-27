@@ -1,0 +1,1439 @@
+package com.mycompany.app.view;
+public class MyRoundImage extends android.widget.ImageView {
+    public static final synthetic int g0;
+    public float A;
+    public float B;
+    public String C;
+    public String D;
+    public boolean E;
+    public android.view.animation.AlphaAnimation F;
+    public int G;
+    public java.util.List H;
+    public boolean I;
+    public int J;
+    public android.graphics.Rect K;
+    public android.graphics.RectF L;
+    public android.graphics.Bitmap M;
+    public android.graphics.Bitmap N;
+    public android.graphics.Bitmap O;
+    public android.graphics.Bitmap P;
+    public String Q;
+    public String R;
+    public String S;
+    public String T;
+    public android.graphics.Paint U;
+    public android.graphics.Paint V;
+    public android.graphics.Paint W;
+    public android.graphics.Paint a0;
+    public android.graphics.Paint b0;
+    public boolean c;
+    public android.graphics.Paint c0;
+    public android.graphics.Paint d0;
+    public android.graphics.Paint e0;
+    public boolean f0;
+    public android.content.Context j;
+    public com.mycompany.app.image.ImageSizeListener k;
+    public int l;
+    public int m;
+    public float n;
+    public int o;
+    public android.graphics.Paint p;
+    public int q;
+    public int r;
+    public android.graphics.drawable.Drawable s;
+    public boolean t;
+    public android.animation.ValueAnimator u;
+    public android.animation.ValueAnimator v;
+    public float w;
+    public String x;
+    public android.graphics.Paint y;
+    public android.graphics.RectF z;
+
+    public MyRoundImage(android.content.Context p1, android.util.AttributeSet p2)
+    {
+        super(p1, p2);
+        super.f(p1, p2);
+        return;
+    }
+
+    public final void A(int p6, int p7, String p8)
+    {
+        int v8_1 = com.mycompany.app.main.MainUtil.q2(p8);
+        if (!android.text.TextUtils.isEmpty(v8_1)) {
+            this.D = 0;
+            this.l = 0;
+            this.r = 0;
+            this.s = 0;
+            this.z = 0;
+            this.a();
+            this.m();
+            super.setImageDrawable(0);
+            android.graphics.Paint v7_1 = this.q(p6);
+            int v1_0 = -10395295;
+            int v3_0 = -1;
+            android.graphics.Paint v4 = 1;
+            if (!v8_1.equals(this.x)) {
+                this.x = v8_1;
+                if (this.y == null) {
+                    android.graphics.Paint v7_8;
+                    int v8_5;
+                    android.graphics.Paint v7_4 = new android.graphics.Paint();
+                    this.y = v7_4;
+                    v7_4.setAntiAlias(1);
+                    this.y.setStyle(android.graphics.Paint$Style.FILL);
+                    this.y.setTextAlign(android.graphics.Paint$Align.CENTER);
+                    if (p6 == null) {
+                        v7_8 = ((float) com.mycompany.app.main.MainApp.w1);
+                        if (!this.j()) {
+                            v8_5 = -10395295;
+                        } else {
+                            v8_5 = -5197648;
+                        }
+                    } else {
+                        v7_8 = this.n;
+                        v8_5 = -1;
+                    }
+                    this.y.setTextSize(v7_8);
+                    this.y.setColor(v8_5);
+                    this.y.setTypeface(android.graphics.Typeface.create(android.graphics.Typeface.DEFAULT, 1));
+                }
+                v7_1 = 1;
+            }
+            int v8_8 = this.y;
+            if (v8_8 == 0) {
+                if (v7_1 != null) {
+                    this.invalidate();
+                }
+            } else {
+                android.graphics.Paint v6_2;
+                int v8_9 = v8_8.getTextSize();
+                android.graphics.Paint v0_5 = this.y.getColor();
+                if (p6 == null) {
+                    v6_2 = ((float) com.mycompany.app.main.MainApp.w1);
+                    if (this.j()) {
+                        v1_0 = -5197648;
+                    }
+                    v3_0 = v1_0;
+                } else {
+                    v6_2 = this.n;
+                }
+                if (Float.compare(v8_9, v6_2) == 0) {
+                    v4 = v7_1;
+                } else {
+                    this.y.setTextSize(v6_2);
+                }
+                if (v0_5 == v3_0) {
+                    v7_1 = v4;
+                } else {
+                    this.y.setColor(v3_0);
+                }
+            }
+            return;
+        } else {
+            this.p = 0;
+            this.setImageResource(p7);
+            return;
+        }
+    }
+
+    public final void B(android.graphics.Bitmap p2, int p3)
+    {
+        if (p3 != 0) {
+            if (p3 != 1) {
+                if (p3 != 2) {
+                    if (p3 == 3) {
+                        this.P = p2;
+                    }
+                } else {
+                    this.O = p2;
+                }
+            } else {
+                this.N = p2;
+            }
+        } else {
+            this.M = p2;
+        }
+        return;
+    }
+
+    public final void C(int p1, int p2, java.util.List p3, boolean p4)
+    {
+        this.G = p1;
+        this.H = p3;
+        this.I = p4;
+        if ((p1) && ((p3 != 0) && (!p3.isEmpty()))) {
+            boolean v1_4;
+            this.D = 0;
+            this.p = 0;
+            int v3_1 = 0;
+            this.r = 0;
+            this.s = 0;
+            this.x = 0;
+            this.y = 0;
+            this.z = 0;
+            this.a();
+            this.J = (com.mycompany.app.main.MainApp.y1 / 4);
+            if (this.l == p2) {
+                v1_4 = 0;
+            } else {
+                this.l = p2;
+                v1_4 = 1;
+            }
+            if ((!this.h(0)) && (!v1_4)) {
+                boolean v1_5 = 0;
+            } else {
+                v1_5 = 1;
+            }
+            if ((!this.h(1)) && (!v1_5)) {
+                boolean v1_6 = 0;
+            } else {
+                v1_6 = 1;
+            }
+            if ((this.h(2)) || (v1_6)) {
+                v3_1 = 1;
+            }
+            if ((this.h(3)) || (v3_1 != 0)) {
+                this.g();
+            }
+            return;
+        } else {
+            this.m();
+            return;
+        }
+    }
+
+    public final void a()
+    {
+        int v0_0 = this.F;
+        if (v0_0 != 0) {
+            v0_0.cancel();
+            this.F = 0;
+            this.clearAnimation();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void b(android.graphics.Canvas p5, int p6, int p7, int p8, int p9, android.graphics.Bitmap p10, int p11)
+    {
+        if ((p6 != 0) && (p7 != 0)) {
+            if (com.mycompany.app.main.MainUtil.I5(p10)) {
+                float v0_2 = this.K;
+                if ((v0_2 != 0) && (this.L != null)) {
+                    int v7_3;
+                    int v1_0 = (this.J * 2);
+                    if (p11 != 0) {
+                        int v6_2;
+                        if (p11 != 1) {
+                            if (p11 != 2) {
+                                v6_2 = ((p6 - p8) - v1_0);
+                                v1_0 = ((p7 - p9) - v1_0);
+                            } else {
+                                v7_3 = ((p7 - p9) - v1_0);
+                                v0_2.set(0, 0, p10.getWidth(), p10.getHeight());
+                                this.L.set(((float) v1_0), ((float) v7_3), ((float) (v1_0 + p8)), ((float) (v7_3 + p9)));
+                                p5.drawBitmap(p10, this.K, this.L, 0);
+                                return;
+                            }
+                        } else {
+                            v6_2 = ((p6 - p8) - v1_0);
+                        }
+                        v7_3 = v1_0;
+                        v1_0 = v6_2;
+                    } else {
+                        v7_3 = v1_0;
+                    }
+                }
+            } else {
+                return;
+            }
+        }
+        return;
+    }
+
+    public final void c(android.graphics.Canvas p7, int p8, int p9, int p10, int p11, String p12, android.graphics.Paint p13, android.graphics.Paint p14, int p15)
+    {
+        if ((p8 != 0) && (p9 != 0)) {
+            if (!android.text.TextUtils.isEmpty(p12)) {
+                if ((p13 != null) && (p14 != null)) {
+                    android.graphics.RectF v0_1 = this.L;
+                    if (v0_1 != null) {
+                        int v9_3;
+                        int v1_0 = (this.J * 2);
+                        float v3_1 = (((float) p10) / 1073741824);
+                        if (p15 != 0) {
+                            int v8_2;
+                            if (p15 != 1) {
+                                if (p15 != 2) {
+                                    v8_2 = ((p8 - p10) - v1_0);
+                                    v1_0 = ((p9 - p11) - v1_0);
+                                } else {
+                                    v9_3 = ((p9 - p11) - v1_0);
+                                    int v8_4 = ((float) v1_0);
+                                    float v15_1 = ((float) v9_3);
+                                    v0_1.set(v8_4, v15_1, ((float) (v1_0 + p10)), ((float) (v9_3 + p11)));
+                                    p7.drawRoundRect(this.L, v3_1, (((float) p11) / 1073741824), p13);
+                                    p14.setTextSize(v3_1);
+                                    p7.drawText(p12, (v8_4 + v3_1), ((v15_1 + v3_1) - ((p14.ascent() + p14.descent()) / 1073741824)), p14);
+                                    return;
+                                }
+                            } else {
+                                v8_2 = ((p8 - p10) - v1_0);
+                            }
+                            v9_3 = v1_0;
+                            v1_0 = v8_2;
+                        } else {
+                            v9_3 = v1_0;
+                        }
+                    }
+                }
+            } else {
+                return;
+            }
+        }
+        return;
+    }
+
+    public final int d(int p2)
+    {
+        if ((this.j()) && (p2 == -460552)) {
+            p2 = -11513776;
+        }
+        return p2;
+    }
+
+    public final int e(int p2)
+    {
+        if (this.j()) {
+            if (p2 != com.mycompany.app.soulbrowser.R$drawable.outline_note_black_24) {
+                if (p2 != com.mycompany.app.soulbrowser.R$drawable.outline_image_black_24) {
+                    if (p2 != com.mycompany.app.soulbrowser.R$drawable.baseline_play_arrow_black_24) {
+                        if (p2 != com.mycompany.app.soulbrowser.R$drawable.baseline_music_note_black_24) {
+                            if (p2 != com.mycompany.app.soulbrowser.R$drawable.outline_note_zip_black_24) {
+                                if (p2 != com.mycompany.app.soulbrowser.R$drawable.outline_verified_user_black_24) {
+                                    if (p2 != com.mycompany.app.soulbrowser.R$drawable.outline_local_library_black_24) {
+                                        if (p2 != com.mycompany.app.soulbrowser.R$drawable.outline_note_pdf_black_24) {
+                                            if (p2 != com.mycompany.app.soulbrowser.R$drawable.outline_description_black_24) {
+                                                if (p2 != com.mycompany.app.soulbrowser.R$drawable.outline_public_black_24) {
+                                                    if (p2 != com.mycompany.app.soulbrowser.R$drawable.outline_android_black_24) {
+                                                        if (p2 != com.mycompany.app.soulbrowser.R$drawable.outline_search_black_24) {
+                                                            if (p2 != com.mycompany.app.soulbrowser.R$drawable.outline_find_in_page_black_24) {
+                                                                if (p2 != com.mycompany.app.soulbrowser.R$drawable.outline_text_snippet_black_24) {
+                                                                    if (p2 != com.mycompany.app.soulbrowser.R$drawable.outline_home_black_24) {
+                                                                        if (p2 != com.mycompany.app.soulbrowser.R$drawable.outline_offline_pin_black_24) {
+                                                                            if (p2 != com.mycompany.app.soulbrowser.R$drawable.outline_shift_2_black_24) {
+                                                                                if (p2 == com.mycompany.app.soulbrowser.R$drawable.outline_folder_black_24) {
+                                                                                    p2 = com.mycompany.app.soulbrowser.R$drawable.outline_folder_dark_24;
+                                                                                }
+                                                                                return p2;
+                                                                            } else {
+                                                                                return com.mycompany.app.soulbrowser.R$drawable.outline_shift_2_dark_24;
+                                                                            }
+                                                                        } else {
+                                                                            return com.mycompany.app.soulbrowser.R$drawable.outline_offline_pin_dark_24;
+                                                                        }
+                                                                    } else {
+                                                                        return com.mycompany.app.soulbrowser.R$drawable.outline_home_dark_24;
+                                                                    }
+                                                                } else {
+                                                                    return com.mycompany.app.soulbrowser.R$drawable.outline_text_snippet_dark_24;
+                                                                }
+                                                            } else {
+                                                                return com.mycompany.app.soulbrowser.R$drawable.outline_find_in_page_dark_24;
+                                                            }
+                                                        } else {
+                                                            return com.mycompany.app.soulbrowser.R$drawable.outline_search_dark_24;
+                                                        }
+                                                    } else {
+                                                        return com.mycompany.app.soulbrowser.R$drawable.outline_android_dark_24;
+                                                    }
+                                                } else {
+                                                    return com.mycompany.app.soulbrowser.R$drawable.outline_public_dark_24;
+                                                }
+                                            } else {
+                                                return com.mycompany.app.soulbrowser.R$drawable.outline_description_dark_24;
+                                            }
+                                        } else {
+                                            return com.mycompany.app.soulbrowser.R$drawable.outline_note_pdf_dark_24;
+                                        }
+                                    } else {
+                                        return com.mycompany.app.soulbrowser.R$drawable.outline_local_library_dark_24;
+                                    }
+                                } else {
+                                    return com.mycompany.app.soulbrowser.R$drawable.outline_verified_user_dark_24;
+                                }
+                            } else {
+                                return com.mycompany.app.soulbrowser.R$drawable.outline_note_zip_dark_24;
+                            }
+                        } else {
+                            return com.mycompany.app.soulbrowser.R$drawable.baseline_music_note_dark_24;
+                        }
+                    } else {
+                        return com.mycompany.app.soulbrowser.R$drawable.baseline_play_arrow_dark_24;
+                    }
+                } else {
+                    return com.mycompany.app.soulbrowser.R$drawable.outline_image_dark_24;
+                }
+            } else {
+                return com.mycompany.app.soulbrowser.R$drawable.outline_note_dark_24;
+            }
+        } else {
+            return p2;
+        }
+    }
+
+    public final void f(android.content.Context p3, android.util.AttributeSet p4)
+    {
+        this.c = 1;
+        this.j = p3;
+        this.m = com.mycompany.app.main.MainApp.o1;
+        if (p4 != null) {
+            com.mycompany.app.view.MyRoundImage$1 v3_12 = p3.obtainStyledAttributes(p4, com.mycompany.app.soulbrowser.R$styleable.MyRoundImage);
+            this.m = v3_12.getDimensionPixelSize(com.mycompany.app.soulbrowser.R$styleable.MyRoundImage_rectRadius, this.m);
+            this.n = ((float) v3_12.getDimensionPixelSize(com.mycompany.app.soulbrowser.R$styleable.MyRoundImage_circleRadius, 0));
+            this.o = v3_12.getColor(com.mycompany.app.soulbrowser.R$styleable.MyRoundImage_circleColor, 0);
+            this.r = v3_12.getResourceId(com.mycompany.app.soulbrowser.R$styleable.MyRoundImage_imageRes, 0);
+            v3_12.recycle();
+        }
+        com.mycompany.app.view.MyRoundImage$1 v3_1 = this.o;
+        if (v3_1 != null) {
+            this.o = this.d(v3_1);
+            com.mycompany.app.view.MyRoundImage$1 v3_4 = new android.graphics.Paint();
+            this.p = v3_4;
+            v3_4.setAntiAlias(1);
+            this.p.setStyle(android.graphics.Paint$Style.FILL);
+            this.p.setColor(this.o);
+        }
+        com.mycompany.app.view.MyRoundImage$1 v3_7 = this.r;
+        if (v3_7 != null) {
+            com.mycompany.app.view.MyRoundImage$1 v3_8 = this.e(v3_7);
+            this.r = v3_8;
+            this.s = com.mycompany.app.main.MainUtil.R(this.j, v3_8);
+        }
+        this.t = 1;
+        this.setOutlineProvider(new com.mycompany.app.view.MyRoundImage$1(this));
+        this.setClipToOutline(1);
+        return;
+    }
+
+    public final void g()
+    {
+        if (this.c) {
+            if (this.K == null) {
+                this.K = new android.graphics.Rect();
+            }
+            if (this.L == null) {
+                this.L = new android.graphics.RectF();
+            }
+            this.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public String getPath()
+    {
+        return this.D;
+    }
+
+    public String getUrl()
+    {
+        return this.C;
+    }
+
+    public final boolean h(int p14)
+    {
+        int v0_0 = this.H;
+        if ((v0_0 != 0) && ((p14 >= 0) && (p14 < v0_0.size()))) {
+            int v0_2 = ((com.mycompany.app.quick.QuickAdapter$QuickSubItem) this.H.get(p14));
+            if (v0_2 != 0) {
+                if (!android.text.TextUtils.isEmpty(v0_2.b)) {
+                    com.mycompany.app.view.MyRoundImage$3 v3_2 = v0_2.d;
+                    if ((v3_2 == null) || (v3_2 == -460552)) {
+                        this.n(p14);
+                        com.mycompany.app.view.MyRoundImage$3 v1_2 = com.mycompany.app.main.MainListLoader.c(v0_2.b, this.I);
+                        if (!com.mycompany.app.main.MainUtil.I5(v1_2)) {
+                            int v0_3 = this.j;
+                            com.mycompany.app.view.MyRoundImage$3 v1_5 = new com.mycompany.app.view.MyRoundImage$3;
+                            v1_5(this, ((long) this.G), v0_2.a, v0_2.b, p14, com.mycompany.app.main.MainUtil.q2(v0_2.c), v0_2.d);
+                            com.mycompany.app.main.MainApp.H(v0_3, v1_5);
+                            return 0;
+                        } else {
+                            this.B(v1_2, p14);
+                            return 1;
+                        }
+                    } else {
+                        com.mycompany.app.view.MyRoundImage$3 v3_7 = com.mycompany.app.main.MainUtil.q2(v0_2.c);
+                        if (!android.text.TextUtils.isEmpty(v3_7)) {
+                            this.i(v0_2.d, p14, v3_7);
+                            return 1;
+                        } else {
+                            this.B(0, p14);
+                            this.n(p14);
+                            return 0;
+                        }
+                    }
+                } else {
+                    com.mycompany.app.view.MyRoundImage$3 v3_9 = com.mycompany.app.main.MainUtil.q2(v0_2.c);
+                    if (!android.text.TextUtils.isEmpty(v3_9)) {
+                        this.i(v0_2.d, p14, v3_9);
+                        return 1;
+                    } else {
+                        this.B(0, p14);
+                        this.n(p14);
+                        return 0;
+                    }
+                }
+            } else {
+                this.B(0, p14);
+                this.n(p14);
+                return 0;
+            }
+        } else {
+            this.B(0, p14);
+            this.n(p14);
+            return 0;
+        }
+    }
+
+    public final void i(int p4, int p5, String p6)
+    {
+        if (p4 == null) {
+            p4 = -65536;
+        }
+        this.B(0, p5);
+        if (p5 != null) {
+            if (p5 != 1) {
+                if (p5 != 2) {
+                    if (p5 == 3) {
+                        this.T = p6;
+                        if (this.a0 == null) {
+                            android.graphics.Typeface v5_13 = new android.graphics.Paint();
+                            this.a0 = v5_13;
+                            v5_13.setAntiAlias(1);
+                            this.a0.setStyle(android.graphics.Paint$Style.FILL);
+                        }
+                        this.a0.setColor(p4);
+                        if (this.e0 == null) {
+                            android.graphics.Paint v4_11 = new android.graphics.Paint();
+                            this.e0 = v4_11;
+                            v4_11.setAntiAlias(1);
+                            this.e0.setStyle(android.graphics.Paint$Style.FILL);
+                            this.e0.setTextAlign(android.graphics.Paint$Align.CENTER);
+                            this.e0.setTypeface(android.graphics.Typeface.create(android.graphics.Typeface.DEFAULT, 1));
+                        }
+                        this.e0.setColor(-1);
+                    }
+                } else {
+                    this.S = p6;
+                    if (this.W == null) {
+                        android.graphics.Typeface v5_22 = new android.graphics.Paint();
+                        this.W = v5_22;
+                        v5_22.setAntiAlias(1);
+                        this.W.setStyle(android.graphics.Paint$Style.FILL);
+                    }
+                    this.W.setColor(p4);
+                    if (this.d0 == null) {
+                        android.graphics.Paint v4_18 = new android.graphics.Paint();
+                        this.d0 = v4_18;
+                        v4_18.setAntiAlias(1);
+                        this.d0.setStyle(android.graphics.Paint$Style.FILL);
+                        this.d0.setTextAlign(android.graphics.Paint$Align.CENTER);
+                        this.d0.setTypeface(android.graphics.Typeface.create(android.graphics.Typeface.DEFAULT, 1));
+                    }
+                    this.d0.setColor(-1);
+                }
+            } else {
+                this.R = p6;
+                if (this.V == null) {
+                    android.graphics.Typeface v5_31 = new android.graphics.Paint();
+                    this.V = v5_31;
+                    v5_31.setAntiAlias(1);
+                    this.V.setStyle(android.graphics.Paint$Style.FILL);
+                }
+                this.V.setColor(p4);
+                if (this.c0 == null) {
+                    android.graphics.Paint v4_25 = new android.graphics.Paint();
+                    this.c0 = v4_25;
+                    v4_25.setAntiAlias(1);
+                    this.c0.setStyle(android.graphics.Paint$Style.FILL);
+                    this.c0.setTextAlign(android.graphics.Paint$Align.CENTER);
+                    this.c0.setTypeface(android.graphics.Typeface.create(android.graphics.Typeface.DEFAULT, 1));
+                }
+                this.c0.setColor(-1);
+            }
+        } else {
+            this.Q = p6;
+            if (this.U == null) {
+                android.graphics.Typeface v5_4 = new android.graphics.Paint();
+                this.U = v5_4;
+                v5_4.setAntiAlias(1);
+                this.U.setStyle(android.graphics.Paint$Style.FILL);
+            }
+            this.U.setColor(p4);
+            if (this.b0 == null) {
+                android.graphics.Paint v4_4 = new android.graphics.Paint();
+                this.b0 = v4_4;
+                v4_4.setAntiAlias(1);
+                this.b0.setStyle(android.graphics.Paint$Style.FILL);
+                this.b0.setTextAlign(android.graphics.Paint$Align.CENTER);
+                this.b0.setTypeface(android.graphics.Typeface.create(android.graphics.Typeface.DEFAULT, 1));
+            }
+            this.b0.setColor(-1);
+        }
+        return;
+    }
+
+    public final void invalidate()
+    {
+        if (this.c) {
+            super.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final boolean j()
+    {
+        if ((!com.mycompany.app.main.MainApp.B1) && (!this.f0)) {
+            int v0_2 = 0;
+        } else {
+            v0_2 = 1;
+        }
+        return v0_2;
+    }
+
+    public final void k()
+    {
+        if (this.c) {
+            this.post(new com.mycompany.app.view.MyRoundImage$8(this));
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void l()
+    {
+        this.c = 0;
+        this.a();
+        this.m();
+        int v0_2 = this.u;
+        if (v0_2 != 0) {
+            v0_2.cancel();
+            this.u = 0;
+        }
+        int v0_3 = this.v;
+        if (v0_3 != 0) {
+            v0_3.cancel();
+            this.v = 0;
+        }
+        this.w = 0;
+        this.k = 0;
+        this.p = 0;
+        this.s = 0;
+        this.x = 0;
+        this.y = 0;
+        this.z = 0;
+        this.C = 0;
+        this.D = 0;
+        return;
+    }
+
+    public final void m()
+    {
+        this.H = 0;
+        this.K = 0;
+        this.L = 0;
+        this.M = 0;
+        this.N = 0;
+        this.O = 0;
+        this.P = 0;
+        this.Q = 0;
+        this.R = 0;
+        this.S = 0;
+        this.T = 0;
+        this.U = 0;
+        this.V = 0;
+        this.W = 0;
+        this.a0 = 0;
+        this.b0 = 0;
+        this.c0 = 0;
+        this.d0 = 0;
+        this.e0 = 0;
+        return;
+    }
+
+    public final void n(int p3)
+    {
+        if (p3 != 0) {
+            if (p3 != 1) {
+                if (p3 != 2) {
+                    if (p3 == 3) {
+                        this.T = 0;
+                        this.a0 = 0;
+                        this.e0 = 0;
+                    }
+                } else {
+                    this.S = 0;
+                    this.W = 0;
+                    this.d0 = 0;
+                }
+            } else {
+                this.R = 0;
+                this.V = 0;
+                this.c0 = 0;
+            }
+        } else {
+            this.Q = 0;
+            this.U = 0;
+            this.b0 = 0;
+        }
+        return;
+    }
+
+    public final void o(int p6, int p7)
+    {
+        if (this.j != null) {
+            int v0_2;
+            if (this.y == null) {
+                v0_2 = 0;
+            } else {
+                v0_2 = 1;
+            }
+            boolean v6_1;
+            this.D = 0;
+            this.l = 0;
+            this.x = 0;
+            this.y = 0;
+            this.z = 0;
+            this.a();
+            this.m();
+            super.setImageDrawable(0);
+            if (p6 != -460552) {
+                v6_1 = this.d(p6);
+            } else {
+                v6_1 = 0;
+            }
+            int v7_1 = this.e(p7);
+            if (this.q(v6_1)) {
+                v0_2 = 1;
+            }
+            if ((v7_1 != 0) || (this.s == null)) {
+                if (this.r != v7_1) {
+                    this.r = v7_1;
+                    if (v7_1 != 0) {
+                        this.s = com.mycompany.app.main.MainUtil.R(this.j, v7_1);
+                    } else {
+                        this.s = 0;
+                    }
+                    this.t = 1;
+                }
+            } else {
+                this.r = 0;
+                this.s = 0;
+                this.t = 1;
+            }
+            if ((v0_2 != 0) || (this.t)) {
+                this.invalidate();
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onDetachedFromWindow()
+    {
+        this.a();
+        super.onDetachedFromWindow();
+        return;
+    }
+
+    public final void onDraw(android.graphics.Canvas p15)
+    {
+        if (this.c) {
+            android.graphics.drawable.Drawable v0_10 = this.l;
+            if (v0_10 != null) {
+                p15.drawColor(v0_10);
+            }
+            if (this.H == null) {
+                android.graphics.drawable.Drawable v0_22 = this.getDrawable();
+                if (v0_22 == null) {
+                    android.graphics.drawable.Drawable v0_1 = this.p;
+                    if (v0_1 != null) {
+                        p15.drawCircle(this.A, this.B, this.n, v0_1);
+                    }
+                    if (android.text.TextUtils.isEmpty(this.x)) {
+                        android.graphics.drawable.Drawable v0_11 = this.s;
+                        if (v0_11 != null) {
+                            if (this.t) {
+                                this.t = 0;
+                                if (v0_11 != null) {
+                                    com.mycompany.app.view.MyRoundImage v1_13 = v0_11.getIntrinsicWidth();
+                                    android.graphics.Canvas v2_10 = v0_11.getIntrinsicHeight();
+                                    int v3_16 = ((this.getWidth() - v1_13) / 2);
+                                    int v4_14 = ((this.getHeight() - v2_10) / 2);
+                                    v0_11.setBounds(v3_16, v4_14, (v1_13 + v3_16), (v2_10 + v4_14));
+                                }
+                            }
+                            if ((this.u != null) || (this.v != null)) {
+                                p15.scale(this.w, this.w, this.A, this.B);
+                            }
+                            this.s.draw(p15);
+                        }
+                        return;
+                    } else {
+                        android.graphics.drawable.Drawable v0_17 = this.y;
+                        if (v0_17 != null) {
+                            if (this.z == null) {
+                                p15.drawText(this.x, this.A, (this.B - ((this.y.ascent() + v0_17.descent()) / 1073741824)), this.y);
+                            } else {
+                                v0_17.setColor(-1);
+                                android.graphics.Canvas v2_17 = this.m;
+                                p15.drawRoundRect(this.z, ((float) v2_17), ((float) v2_17), this.y);
+                                android.graphics.drawable.Drawable v0_23 = (this.B - ((this.y.ascent() + this.y.descent()) / 1073741824));
+                                this.y.setColor(-9807617);
+                                p15.drawText(this.x, this.A, v0_23, this.y);
+                            }
+                        }
+                        return;
+                    }
+                } else {
+                    android.graphics.Canvas v2_23 = this.q;
+                    if (v2_23 != null) {
+                        p15.scale((((float) v2_23) / ((float) this.getWidth())), (((float) v2_23) / ((float) this.getWidth())), (((float) this.getWidth()) / 1073741824), (((float) this.getHeight()) / 1073741824));
+                    }
+                    if (!(v0_22 instanceof android.graphics.drawable.BitmapDrawable)) {
+                        super.onDraw(p15);
+                    } else {
+                        if (com.mycompany.app.main.MainUtil.I5(((android.graphics.drawable.BitmapDrawable) v0_22).getBitmap())) {
+                            super.onDraw(p15);
+                        }
+                    }
+                    return;
+                }
+            } else {
+                android.graphics.drawable.Drawable v0_6 = (this.J * 3);
+                int v11 = this.getWidth();
+                int v12 = this.getHeight();
+                int v13 = ((v11 / 2) - v0_6);
+                android.graphics.drawable.Drawable v0_7 = ((v12 / 2) - v0_6);
+                String v7_0 = this.M;
+                if (v7_0 == null) {
+                    this.c(p15, v11, v12, v13, v0_7, this.Q, this.U, this.b0, 0);
+                } else {
+                    this.b(p15, v11, v12, v13, v0_7, v7_0, 0);
+                }
+                String v7_2 = this.N;
+                if (v7_2 == null) {
+                    this.c(p15, v11, v12, v13, v0_7, this.R, this.V, this.c0, 1);
+                } else {
+                    this.b(p15, v11, v12, v13, v0_7, v7_2, 1);
+                }
+                String v7_4 = this.O;
+                if (v7_4 == null) {
+                    this.c(p15, v11, v12, v13, v0_7, this.S, this.W, this.d0, 2);
+                } else {
+                    this.b(p15, v11, v12, v13, v0_7, v7_4, 2);
+                }
+                String v7_6 = this.P;
+                if (v7_6 == null) {
+                    this.c(p15, v11, v12, v13, v0_7, this.T, this.a0, this.e0, 3);
+                } else {
+                    this.b(p15, v11, v12, v13, v0_7, v7_6, 3);
+                }
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void onSizeChanged(int p1, int p2, int p3, int p4)
+    {
+        super.onSizeChanged(p1, p2, p3, p4);
+        android.graphics.RectF v3_1 = this.k;
+        if (v3_1 != null) {
+            v3_1.a(this, p1, p2);
+        }
+        this.t = 1;
+        this.A = (((float) p1) / 1073741824);
+        this.B = (((float) p2) / 1073741824);
+        if (this.z != null) {
+            this.z = new android.graphics.RectF(0, 0, ((float) p1), ((float) p2));
+        }
+        return;
+    }
+
+    public final void p(int p5, int p6, String p7)
+    {
+        float v7_1 = com.mycompany.app.main.MainUtil.q2(p7);
+        float v1_0 = 0;
+        if (!android.text.TextUtils.isEmpty(v7_1)) {
+            this.D = 0;
+            this.l = 0;
+            this.r = 0;
+            this.s = 0;
+            this.z = 0;
+            this.a();
+            this.m();
+            super.setImageDrawable(0);
+            if (p5 != -460552) {
+                v1_0 = this.d(p5);
+            }
+            android.graphics.Paint v5_1 = this.q(v1_0);
+            int v0_0 = -16777216;
+            android.graphics.Paint v3 = 1;
+            if (!v7_1.equals(this.x)) {
+                this.x = v7_1;
+                if (this.y == null) {
+                    boolean v6_7;
+                    android.graphics.Paint v5_4 = new android.graphics.Paint();
+                    this.y = v5_4;
+                    v5_4.setAntiAlias(1);
+                    this.y.setStyle(android.graphics.Paint$Style.FILL);
+                    this.y.setTextAlign(android.graphics.Paint$Align.CENTER);
+                    if (v1_0 != 0) {
+                        v6_7 = this.n;
+                    } else {
+                        v6_7 = ((float) com.mycompany.app.main.MainApp.w1);
+                        if (this.n >= v6_7) {
+                        }
+                    }
+                    boolean v6_9;
+                    this.y.setTextSize(v6_7);
+                    if (!this.j()) {
+                        v6_9 = -16777216;
+                    } else {
+                        v6_9 = -328966;
+                    }
+                    this.y.setColor(v6_9);
+                    this.y.setTypeface(android.graphics.Typeface.create(android.graphics.Typeface.DEFAULT, 1));
+                }
+                v5_1 = 1;
+            }
+            boolean v6_13 = this.y;
+            if (!v6_13) {
+                if (v5_1 != null) {
+                    this.invalidate();
+                }
+            } else {
+                float v1_2;
+                boolean v6_14 = v6_13.getTextSize();
+                if (v1_0 != 0) {
+                    v1_2 = this.n;
+                } else {
+                    v1_2 = ((float) com.mycompany.app.main.MainApp.w1);
+                    if (this.n >= v1_2) {
+                    }
+                }
+                if (Float.compare(v6_14, v1_2) == 0) {
+                    v3 = v5_1;
+                } else {
+                    this.y.setTextSize(v1_2);
+                }
+                android.graphics.Paint v5_14 = this.y.getColor();
+                if (this.j()) {
+                    v0_0 = -328966;
+                }
+                if (v5_14 == v0_0) {
+                    v5_1 = v3;
+                } else {
+                    this.y.setColor(v0_0);
+                }
+            }
+            return;
+        } else {
+            this.o(0, p6);
+            return;
+        }
+    }
+
+    public final boolean q(int p4)
+    {
+        android.graphics.Paint v1_3;
+        int v0 = 1;
+        if (p4 == 0) {
+            if (this.p == null) {
+                v1_3 = 0;
+            } else {
+                this.p = 0;
+                v1_3 = 1;
+            }
+        } else {
+            if (this.p != null) {
+            } else {
+                android.graphics.Paint v1_0 = new android.graphics.Paint();
+                this.p = v1_0;
+                v1_0.setAntiAlias(1);
+                this.p.setStyle(android.graphics.Paint$Style.FILL);
+                this.p.setColor(p4);
+            }
+        }
+        if (this.o == p4) {
+            v0 = v1_3;
+        } else {
+            this.o = p4;
+            if (p4 != 0) {
+                if (this.p == null) {
+                    android.graphics.Paint v1_7 = new android.graphics.Paint();
+                    this.p = v1_7;
+                    v1_7.setAntiAlias(1);
+                    this.p.setStyle(android.graphics.Paint$Style.FILL);
+                }
+                this.p.setColor(p4);
+            }
+        }
+        return v0;
+    }
+
+    public final void r(String p2, boolean p3)
+    {
+        if ((android.text.TextUtils.isEmpty(this.D)) || (!this.D.equals(p2))) {
+            this.E = p3;
+        } else {
+            this.E = 0;
+        }
+        this.D = p2;
+        if (!this.E) {
+            this.a();
+        }
+        return;
+    }
+
+    public final void s()
+    {
+        this.D = 0;
+        this.l = 0;
+        this.a();
+        android.view.animation.AlphaAnimation v1_3 = new android.view.animation.AlphaAnimation(1065353216, 0);
+        this.F = v1_3;
+        v1_3.setDuration(400);
+        this.F.setInterpolator(new android.view.animation.DecelerateInterpolator());
+        this.F.setAnimationListener(new com.mycompany.app.view.MyRoundImage$2(this));
+        this.setVisibility(0);
+        this.startAnimation(this.F);
+        return;
+    }
+
+    public void setBackColor(int p1)
+    {
+        this.l = this.d(p1);
+        return;
+    }
+
+    public void setCircleColor(int p3)
+    {
+        this.D = 0;
+        this.l = 0;
+        this.a();
+        this.m();
+        boolean v3_2 = this.q(this.d(p3));
+        super.setImageDrawable(0);
+        if (v3_2) {
+            this.invalidate();
+        }
+        return;
+    }
+
+    public void setCircleImage(int p5)
+    {
+        if (this.j != null) {
+            this.D = 0;
+            this.l = 0;
+            this.x = 0;
+            this.y = 0;
+            this.z = 0;
+            this.a();
+            this.m();
+            super.setImageDrawable(0);
+            android.graphics.drawable.Drawable v5_1 = this.e(p5);
+            if ((v5_1 != null) || (this.s == null)) {
+                if (this.r != v5_1) {
+                    this.r = v5_1;
+                    if (v5_1 != null) {
+                        this.s = com.mycompany.app.main.MainUtil.R(this.j, v5_1);
+                    } else {
+                        this.s = 0;
+                    }
+                    this.t = 1;
+                }
+            } else {
+                this.r = 0;
+                this.s = 0;
+                this.t = 1;
+            }
+            if (this.t) {
+                this.invalidate();
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public void setCircleRadius(float p1)
+    {
+        this.n = p1;
+        return;
+    }
+
+    public void setDarkColor(boolean p1)
+    {
+        this.f0 = p1;
+        return;
+    }
+
+    public void setIconSmall(boolean p1)
+    {
+        if (p1 == 0) {
+            this.q = 0;
+        } else {
+            this.q = (com.mycompany.app.main.MainApp.x1 * 3);
+        }
+        return;
+    }
+
+    public void setImageBitmap(android.graphics.Bitmap p3)
+    {
+        this.x = 0;
+        this.y = 0;
+        this.z = 0;
+        this.a();
+        this.m();
+        if (com.mycompany.app.main.MainUtil.I5(p3)) {
+            super.setImageBitmap(p3);
+            if ((this.E) && (this.getVisibility() == 0)) {
+                android.view.animation.AlphaAnimation v3_4 = new android.view.animation.AlphaAnimation(0, 1065353216);
+                this.F = v3_4;
+                v3_4.setDuration(400);
+                this.F.setInterpolator(new android.view.animation.DecelerateInterpolator());
+                this.startAnimation(this.F);
+            }
+            return;
+        } else {
+            this.D = 0;
+            this.l = 0;
+            super.setImageDrawable(0);
+            return;
+        }
+    }
+
+    public void setImageDrawable(android.graphics.drawable.Drawable p3)
+    {
+        this.x = 0;
+        this.y = 0;
+        this.z = 0;
+        this.a();
+        this.m();
+        if (p3 != null) {
+            super.setImageDrawable(p3);
+            if ((this.E) && (this.getVisibility() == 0)) {
+                android.view.animation.AlphaAnimation v3_3 = new android.view.animation.AlphaAnimation(0, 1065353216);
+                this.F = v3_3;
+                v3_3.setDuration(400);
+                this.F.setInterpolator(new android.view.animation.DecelerateInterpolator());
+                this.startAnimation(this.F);
+            }
+            return;
+        } else {
+            this.D = 0;
+            this.l = 0;
+            super.setImageDrawable(0);
+            return;
+        }
+    }
+
+    public void setImageResource(int p3)
+    {
+        this.D = 0;
+        this.l = 0;
+        this.x = 0;
+        this.y = 0;
+        this.z = 0;
+        this.m();
+        super.setImageResource(p3);
+        return;
+    }
+
+    public void setListener(com.mycompany.app.image.ImageSizeListener p1)
+    {
+        this.k = p1;
+        return;
+    }
+
+    public void setUrl(String p1)
+    {
+        this.C = p1;
+        return;
+    }
+
+    public void setVisibility(int p1)
+    {
+        if (p1 != 0) {
+            this.a();
+        }
+        super.setVisibility(p1);
+        return;
+    }
+
+    public final void t(int p3)
+    {
+        this.D = 0;
+        this.l = this.d(1358954496);
+        this.x = 0;
+        this.y = 0;
+        this.z = 0;
+        this.m();
+        super.setImageResource(p3);
+        return;
+    }
+
+    public final void u(int p5, String p6)
+    {
+        if (p5 != 0) {
+            if ((this.j()) && (p5 == -460552)) {
+                p5 = -14606047;
+            }
+        } else {
+            if (!this.j()) {
+                p5 = -460552;
+            }
+        }
+        android.graphics.Paint v6_1 = com.mycompany.app.main.MainUtil.q2(p6);
+        if (android.text.TextUtils.isEmpty(v6_1)) {
+            v6_1 = "";
+        }
+        this.D = 0;
+        this.l = 0;
+        this.r = 0;
+        this.s = 0;
+        this.a();
+        this.m();
+        super.setImageDrawable(0);
+        int v2_2 = this.q(p5);
+        if (!v6_1.equals(this.x)) {
+            this.x = v6_1;
+            v2_2 = 1;
+            if (this.y == null) {
+                android.graphics.Paint v6_4 = new android.graphics.Paint();
+                this.y = v6_4;
+                v6_4.setAntiAlias(1);
+                this.y.setStyle(android.graphics.Paint$Style.FILL);
+                this.y.setTextAlign(android.graphics.Paint$Align.CENTER);
+                this.y.setTextSize(this.n);
+                this.y.setTypeface(android.graphics.Typeface.create(android.graphics.Typeface.DEFAULT, 1));
+            }
+        }
+        android.graphics.Paint v6_9 = this.y;
+        if (v6_9 != null) {
+            if ((p5 != 0) && ((p5 != -460552) && ((p5 != -11513776) && (p5 != -14606047)))) {
+                v6_9.setColor(-1);
+            } else {
+                int v5_3;
+                if (!this.j()) {
+                    v5_3 = -16777216;
+                } else {
+                    v5_3 = -328966;
+                }
+                v6_9.setColor(v5_3);
+            }
+        }
+        if (v2_2 != 0) {
+            this.invalidate();
+        }
+        return;
+    }
+
+    public final void v(String p6, int p7, boolean p8)
+    {
+        int v8_2;
+        boolean v1 = 1;
+        if ((!this.j()) && (!com.mycompany.app.main.MainUtil.N4(p8))) {
+            v8_2 = 0;
+        } else {
+            v8_2 = 1;
+        }
+        if (p7 != 0) {
+            if ((v8_2 != 0) && (p7 == -460552)) {
+                p7 = -14606047;
+            }
+        } else {
+            if (v8_2 == 0) {
+                p7 = -460552;
+            }
+        }
+        android.graphics.Paint v6_1 = com.mycompany.app.main.MainUtil.q2(p6);
+        if (android.text.TextUtils.isEmpty(v6_1)) {
+            v6_1 = "";
+        }
+        this.D = 0;
+        this.l = 0;
+        this.r = 0;
+        this.s = 0;
+        this.a();
+        this.m();
+        super.setImageDrawable(0);
+        android.graphics.Typeface v2_1 = this.q(p7);
+        if (v6_1.equals(this.x)) {
+            v1 = v2_1;
+        } else {
+            this.x = v6_1;
+            if (this.y == null) {
+                android.graphics.Paint v6_4 = new android.graphics.Paint();
+                this.y = v6_4;
+                v6_4.setAntiAlias(1);
+                this.y.setStyle(android.graphics.Paint$Style.FILL);
+                this.y.setTextAlign(android.graphics.Paint$Align.CENTER);
+                this.y.setTextSize(this.n);
+                this.y.setTypeface(android.graphics.Typeface.create(android.graphics.Typeface.DEFAULT, 1));
+            }
+        }
+        android.graphics.Paint v6_9 = this.y;
+        if (v6_9 != null) {
+            if ((p7 != 0) && ((p7 != -460552) && ((p7 != -11513776) && (p7 != -14606047)))) {
+                v6_9.setColor(-1);
+            } else {
+                int v7_2;
+                if (v8_2 == 0) {
+                    v7_2 = -16777216;
+                } else {
+                    v7_2 = -5197648;
+                }
+                v6_9.setColor(v7_2);
+            }
+        }
+        if (v1) {
+            this.invalidate();
+        }
+        return;
+    }
+
+    public final void w(android.graphics.Bitmap p3, int p4)
+    {
+        this.l = 0;
+        this.x = 0;
+        this.y = 0;
+        this.z = 0;
+        this.a();
+        this.m();
+        if (com.mycompany.app.main.MainUtil.I5(p3)) {
+            this.p = 0;
+            super.setImageBitmap(p3);
+            if ((this.E) && (this.getVisibility() == 0)) {
+                android.view.animation.AlphaAnimation v3_4 = new android.view.animation.AlphaAnimation(0, 1065353216);
+                this.F = v3_4;
+                v3_4.setDuration(400);
+                this.F.setInterpolator(new android.view.animation.DecelerateInterpolator());
+                this.startAnimation(this.F);
+            }
+            return;
+        } else {
+            this.D = 0;
+            android.view.animation.AlphaAnimation v3_8 = this.q(this.d(p4));
+            super.setImageDrawable(0);
+            if (v3_8 != null) {
+                this.invalidate();
+            }
+            return;
+        }
+    }
+
+    public final void x(int p3, int p4)
+    {
+        this.D = 0;
+        this.l = 0;
+        this.x = 0;
+        this.y = 0;
+        this.z = 0;
+        this.m();
+        this.q(this.d(p4));
+        super.setImageResource(p3);
+        return;
+    }
+
+    public final void y(int p5, int p6)
+    {
+        if (this.j != null) {
+            int v0_2;
+            if (this.y == null) {
+                v0_2 = 0;
+            } else {
+                v0_2 = 1;
+            }
+            this.D = 0;
+            this.l = 0;
+            this.x = 0;
+            this.y = 0;
+            this.z = 0;
+            this.a();
+            this.m();
+            super.setImageDrawable(0);
+            if (this.q(p5)) {
+                v0_2 = 1;
+            }
+            if ((p6 != 0) || (this.s == null)) {
+                if (this.r != p6) {
+                    this.r = p6;
+                    if (p6 != 0) {
+                        this.s = com.mycompany.app.main.MainUtil.R(this.j, p6);
+                    } else {
+                        this.s = 0;
+                    }
+                    this.t = 1;
+                }
+            } else {
+                this.r = 0;
+                this.s = 0;
+                this.t = 1;
+            }
+            if ((v0_2 != 0) || (this.t)) {
+                this.invalidate();
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void z(int p3, String p4)
+    {
+        float v4_1 = com.mycompany.app.main.MainUtil.q2(p4);
+        if (!android.text.TextUtils.isEmpty(v4_1)) {
+            this.D = 0;
+            this.l = 0;
+            this.p = 0;
+            this.r = 0;
+            this.s = 0;
+            this.a();
+            this.m();
+            super.setImageDrawable(0);
+            if (!v4_1.equals(this.x)) {
+                this.x = v4_1;
+                if (this.y == null) {
+                    android.graphics.RectF v3_5 = new android.graphics.Paint();
+                    this.y = v3_5;
+                    v3_5.setAntiAlias(1);
+                    this.y.setStyle(android.graphics.Paint$Style.FILL);
+                    this.y.setTextAlign(android.graphics.Paint$Align.CENTER);
+                    this.y.setTextSize(this.n);
+                    this.y.setTypeface(android.graphics.Typeface.create(android.graphics.Typeface.DEFAULT, 1));
+                }
+                if (this.z == null) {
+                    this.z = new android.graphics.RectF(0, 0, ((float) this.getWidth()), ((float) this.getHeight()));
+                }
+                this.invalidate();
+                return;
+            } else {
+                return;
+            }
+        } else {
+            this.setImageResource(p3);
+            return;
+        }
+    }
+}

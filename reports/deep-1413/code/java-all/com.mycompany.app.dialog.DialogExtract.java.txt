@@ -1,0 +1,542 @@
+package com.mycompany.app.dialog;
+public class DialogExtract extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int I0;
+    public long A0;
+    public String B0;
+    public String C0;
+    public java.util.ArrayList D0;
+    public boolean E0;
+    public com.mycompany.app.main.MainListLoader F0;
+    public boolean G0;
+    public final com.mycompany.app.compress.CompressUtil$CompressListener H0;
+    public android.content.Context S;
+    public final int T;
+    public java.util.List U;
+    public String V;
+    public com.mycompany.app.dialog.DialogSetFull$DialogApplyListener W;
+    public com.mycompany.app.view.MyDialogLinear X;
+    public android.widget.TextView Y;
+    public android.widget.LinearLayout Z;
+    public com.mycompany.app.view.MyRoundImage[] a0;
+    public android.widget.TextView[] b0;
+    public android.view.View[] c0;
+    public com.mycompany.app.view.MyEditText[] d0;
+    public android.view.View[] e0;
+    public android.widget.TextView[] f0;
+    public com.mycompany.app.view.MyProgressBar[] g0;
+    public android.widget.TextView[] h0;
+    public com.mycompany.app.view.MyProgressBar[] i0;
+    public android.widget.TextView[] j0;
+    public android.widget.TextView[] k0;
+    public android.widget.EditText[] l0;
+    public android.view.View[] m0;
+    public android.widget.TextView[] n0;
+    public android.widget.TextView[] o0;
+    public android.widget.TextView[] p0;
+    public com.mycompany.app.view.MyLineText q0;
+    public String[] r0;
+    public com.mycompany.app.dialog.DialogExtract$DialogTask s0;
+    public final int t0;
+    public int u0;
+    public int v0;
+    public int w0;
+    public int x0;
+    public int y0;
+    public int z0;
+
+    public DialogExtract(com.mycompany.app.main.MainActivity p1, int p2, java.util.List p3, String p4, com.mycompany.app.dialog.DialogSetFull$DialogApplyListener p5)
+    {
+        super(p1);
+        super.H0 = new com.mycompany.app.dialog.DialogExtract$8(super);
+        if (!android.text.TextUtils.isEmpty(p4)) {
+            if (!p3.isEmpty()) {
+                super.S = super.getContext();
+                super.T = p2;
+                super.U = p3;
+                super.V = p4;
+                super.W = p5;
+                super.t0 = p3.size();
+                super.d(com.mycompany.app.soulbrowser.R$layout.dialog_extract_layout, new com.mycompany.app.dialog.DialogExtract$1(super));
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public static void t(com.mycompany.app.dialog.DialogExtract p4, int p5, String p6, boolean p7)
+    {
+        if (p4.h0 != null) {
+            if (p7 == null) {
+                p4.l0[p4.u0].setVisibility(8);
+            } else {
+                p4.x(p4.a0[p5], p5);
+                p4.b0[p5].setText(p6);
+                p4.f0[p5].setText("100.00%");
+                p4.g0[p5].setProgress(1120403456);
+            }
+            android.widget.TextView v6_6 = new StringBuilder();
+            v6_6.append(p4.w0);
+            v6_6.append(" / ");
+            v6_6.append(p4.v0);
+            p4.h0[p5].setText(v6_6.toString());
+            p4.i0[p5].setMax(p4.v0);
+            p4.i0[p5].setProgress(((float) p4.w0));
+            android.widget.TextView v6_15 = p4.i0[p5].getProgress();
+            if (v6_15 > 0) {
+                android.widget.TextView v6_17 = ((long) (((((float) p4.i0[p5].getMax()) - v6_15) * ((float) (System.currentTimeMillis() - p4.A0))) / v6_15));
+                if ((v6_17 > 0) && (v6_17 < 1000)) {
+                    v6_17 = 1000;
+                }
+                p4.k0[p5].setText(com.mycompany.app.main.MainUtil.j2(v6_17));
+            }
+            com.google.android.gms.internal.ads.a.u(new StringBuilder(""), p4.x0, p4.j0[p5]);
+            if (p4.x0 > 0) {
+                p4.j0[p5].setTextColor(-769226);
+            }
+        }
+        return;
+    }
+
+    public static void u(com.mycompany.app.dialog.DialogExtract p6)
+    {
+        String v0_0 = p6.d0;
+        if (v0_0 != null) {
+            String v0_3 = v0_0.length;
+            com.mycompany.app.view.MyLineText v2_4 = 0;
+            while (v2_4 < v0_3) {
+                com.mycompany.app.view.MyEditText v4_6 = com.mycompany.app.main.MainUtil.N0(p6.d0[v2_4], 1);
+                p6.r0[v2_4] = v4_6;
+                if (!android.text.TextUtils.isEmpty(v4_6)) {
+                    com.mycompany.app.main.MainUtil.d3(v4_6);
+                    v2_4++;
+                } else {
+                    if (v0_3 > 1) {
+                        p6.d0[v2_4].clearFocus();
+                        com.mycompany.app.main.MainUtil.w6(p6.d0[v2_4]);
+                    }
+                    com.mycompany.app.main.MainUtil.x7(p6.S, com.mycompany.app.soulbrowser.R$string.input_name);
+                }
+            }
+            com.mycompany.app.view.MyLineText v2_5 = p6.W;
+            if (v2_5 != null) {
+                v2_5.a();
+            }
+            com.mycompany.app.view.MyLineText v2_0 = 0;
+            while (v2_0 < v0_3) {
+                p6.d0[v2_0].setDrawEline(0);
+                p6.d0[v2_0].setEnabled(0);
+                v2_0++;
+            }
+            p6.u0 = 0;
+            String v0_1 = p6.v(0);
+            if (v0_1 != null) {
+                String v1_0 = v0_1.g;
+                String v0_2 = v0_1.h;
+                com.mycompany.app.view.MyLineText v2_1 = p6.s0;
+                if (v2_1 != null) {
+                    v2_1.c = 1;
+                }
+                p6.s0 = 0;
+                com.mycompany.app.view.MyLineText v2_3 = p6.q0;
+                if (v2_3 != null) {
+                    v2_3.post(new com.mycompany.app.dialog.DialogExtract$5(p6, v1_0, v0_2));
+                }
+            }
+        }
+        return;
+    }
+
+    public final void cancel()
+    {
+        this.w();
+        return;
+    }
+
+    public final void dismiss()
+    {
+        int v0 = 0;
+        this.c = 0;
+        if (this.S != null) {
+            int v1_1 = this.s0;
+            if (v1_1 != 0) {
+                v1_1.c = 1;
+            }
+            this.s0 = 0;
+            int v2_0 = this.F0;
+            if (v2_0 != 0) {
+                v2_0.e();
+                this.F0 = 0;
+            }
+            int v2_1 = this.X;
+            if (v2_1 != 0) {
+                v2_1.b();
+                this.X = 0;
+            }
+            int v2_2 = this.q0;
+            if (v2_2 != 0) {
+                v2_2.q();
+                this.q0 = 0;
+            }
+            int v2_3 = this.a0;
+            if (v2_3 != 0) {
+                int v2_4 = v2_3.length;
+                com.mycompany.app.view.MyProgressBar[] v3_0 = 0;
+                while (v3_0 < v2_4) {
+                    com.mycompany.app.view.MyProgressBar[] v4_7 = this.a0[v3_0];
+                    if (v4_7 != null) {
+                        v4_7.l();
+                        this.a0[v3_0] = 0;
+                    }
+                    v3_0++;
+                }
+                this.a0 = 0;
+            }
+            int v2_5 = this.d0;
+            if (v2_5 != 0) {
+                int v2_6 = v2_5.length;
+                com.mycompany.app.view.MyProgressBar[] v3_1 = 0;
+                while (v3_1 < v2_6) {
+                    com.mycompany.app.view.MyProgressBar[] v4_4 = this.d0[v3_1];
+                    if (v4_4 != null) {
+                        v4_4.c();
+                        this.d0[v3_1] = 0;
+                    }
+                    v3_1++;
+                }
+                this.d0 = 0;
+            }
+            int v2_7 = this.g0;
+            if (v2_7 != 0) {
+                int v2_8 = v2_7.length;
+                com.mycompany.app.view.MyProgressBar[] v3_2 = 0;
+                while (v3_2 < v2_8) {
+                    com.mycompany.app.view.MyProgressBar[] v4_1 = this.g0[v3_2];
+                    if (v4_1 != null) {
+                        v4_1.d();
+                        this.g0[v3_2] = 0;
+                    }
+                    v3_2++;
+                }
+                this.g0 = 0;
+            }
+            int v2_9 = this.i0;
+            if (v2_9 != 0) {
+                int v2_10 = v2_9.length;
+                while (v0 < v2_10) {
+                    com.mycompany.app.view.MyProgressBar[] v3_4 = this.i0[v0];
+                    if (v3_4 != null) {
+                        v3_4.d();
+                        this.i0[v0] = 0;
+                    }
+                    v0++;
+                }
+                this.i0 = 0;
+            }
+            this.S = 0;
+            this.U = 0;
+            this.V = 0;
+            this.W = 0;
+            this.Y = 0;
+            this.Z = 0;
+            this.b0 = 0;
+            this.c0 = 0;
+            this.e0 = 0;
+            this.f0 = 0;
+            this.h0 = 0;
+            this.j0 = 0;
+            this.k0 = 0;
+            this.l0 = 0;
+            this.m0 = 0;
+            this.n0 = 0;
+            this.o0 = 0;
+            this.p0 = 0;
+            this.r0 = 0;
+            this.B0 = 0;
+            this.C0 = 0;
+            this.D0 = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final com.mycompany.app.main.MainItem$ChildItem v(int p3)
+    {
+        boolean v0_0 = this.U;
+        if ((v0_0) && ((p3 >= null) && (p3 < v0_0.size()))) {
+            com.mycompany.app.main.MainItem$ChildItem v3_1 = ((com.mycompany.app.main.MainItem$ChildItem) this.U.get(p3));
+            if ((v3_1 != null) && (!android.text.TextUtils.isEmpty(v3_1.g))) {
+                return v3_1;
+            }
+        }
+        return 0;
+    }
+
+    public final void w()
+    {
+        int v0_0 = this.X;
+        if ((v0_0 != 0) && (this.s0 != null)) {
+            int v1_2;
+            v0_0.e(0, 0, 1, 0);
+            this.q0.setEnabled(0);
+            this.q0.setActivated(1);
+            this.q0.setText(com.mycompany.app.soulbrowser.R$string.canceling);
+            if (!com.mycompany.app.main.MainApp.B1) {
+                v1_2 = -2434342;
+            } else {
+                v1_2 = -8355712;
+            }
+            this.q0.setTextColor(v1_2);
+            int v0_3 = this.s0;
+            if (v0_3 != 0) {
+                v0_3.c = 1;
+            }
+            this.s0 = 0;
+            return;
+        } else {
+            this.dismiss();
+            return;
+        }
+    }
+
+    public final void x(com.mycompany.app.view.MyRoundImage p8, int p9)
+    {
+        if (p8 != null) {
+            int v0_0 = this.U;
+            if ((v0_0 != 0) && ((p9 >= 0) && (p9 < v0_0.size()))) {
+                int v9_2 = ((com.mycompany.app.main.MainItem$ChildItem) this.U.get(p9));
+                if (v9_2 != 0) {
+                    int v0_1 = v9_2.c;
+                    if ((v0_1 == 1) || ((v0_1 == 2) || ((v0_1 == 3) || ((v0_1 == 4) || ((v0_1 == 5) || ((v0_1 == 6) || (v0_1 == 11))))))) {
+                        int v2_6 = new com.mycompany.app.main.MainItem$ChildItem();
+                        if (v0_1 == 11) {
+                            v2_6.a = this.T;
+                            v2_6.c = v0_1;
+                            int v0_2 = v9_2.x;
+                            v2_6.g = v0_2;
+                            v2_6.x = v0_2;
+                            v2_6.w = v9_2.w;
+                            v2_6.H = v9_2.H;
+                            v2_6.t = v9_2.t;
+                            v2_6.u = v9_2.u;
+                            v9_2 = v2_6;
+                        }
+                        if (!android.text.TextUtils.isEmpty(v9_2.g)) {
+                            int v0_7 = com.mycompany.app.main.MainListLoader.b(v9_2);
+                            if (!com.mycompany.app.main.MainUtil.I5(v0_7)) {
+                                if (this.F0 != null) {
+                                    p8.o(v9_2.t, v9_2.u);
+                                    p8.setTag(Integer.valueOf(v9_2.H));
+                                    this.F0.d(p8, v9_2);
+                                    return;
+                                } else {
+                                    return;
+                                }
+                            } else {
+                                if (v9_2.c == 4) {
+                                    p8.setBackColor(-460552);
+                                }
+                                p8.setImageBitmap(v0_7);
+                                return;
+                            }
+                        } else {
+                            p8.o(v9_2.t, v9_2.u);
+                            return;
+                        }
+                    } else {
+                        p8.o(v9_2.t, v9_2.u);
+                        return;
+                    }
+                } else {
+                    p8.o(-460552, com.mycompany.app.soulbrowser.R$drawable.outline_local_library_black_24);
+                    return;
+                }
+            } else {
+                p8.o(-460552, com.mycompany.app.soulbrowser.R$drawable.outline_local_library_black_24);
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void y(java.util.List p15)
+    {
+        if (this.Z != null) {
+            if ((p15 != null) && (!p15.isEmpty())) {
+                com.mycompany.app.dialog.DialogExtract$7 v0_5 = p15.size();
+                int v1_17 = new com.mycompany.app.view.MyRoundImage[v0_5];
+                this.a0 = v1_17;
+                int v1_0 = new androidx.appcompat.widget.AppCompatTextView[v0_5];
+                this.b0 = v1_0;
+                int v1_1 = new android.view.View[v0_5];
+                this.c0 = v1_1;
+                int v1_2 = new com.mycompany.app.view.MyEditText[v0_5];
+                this.d0 = v1_2;
+                int v1_3 = new android.view.View[v0_5];
+                this.e0 = v1_3;
+                int v1_4 = new androidx.appcompat.widget.AppCompatTextView[v0_5];
+                this.f0 = v1_4;
+                int v1_5 = new com.mycompany.app.view.MyProgressBar[v0_5];
+                this.g0 = v1_5;
+                int v1_6 = new androidx.appcompat.widget.AppCompatTextView[v0_5];
+                this.h0 = v1_6;
+                int v1_7 = new com.mycompany.app.view.MyProgressBar[v0_5];
+                this.i0 = v1_7;
+                int v1_8 = new androidx.appcompat.widget.AppCompatTextView[v0_5];
+                this.j0 = v1_8;
+                int v1_9 = new androidx.appcompat.widget.AppCompatTextView[v0_5];
+                this.k0 = v1_9;
+                int v1_10 = new com.mycompany.app.view.MyEditPure[v0_5];
+                this.l0 = v1_10;
+                int v1_11 = new android.view.View[v0_5];
+                this.m0 = v1_11;
+                int v1_12 = new androidx.appcompat.widget.AppCompatTextView[v0_5];
+                this.n0 = v1_12;
+                int v1_13 = new androidx.appcompat.widget.AppCompatTextView[v0_5];
+                this.o0 = v1_13;
+                int v1_14 = new androidx.appcompat.widget.AppCompatTextView[v0_5];
+                this.p0 = v1_14;
+                int v1_15 = new String[v0_5];
+                this.r0 = v1_15;
+                int v2 = 0;
+                while (v2 < v0_5) {
+                    android.view.ViewGroup$LayoutParams v4_15 = ((com.mycompany.app.main.MainItem$ChildItem) p15.get(v2));
+                    if ((v4_15 != null) && (!android.text.TextUtils.isEmpty(v4_15.g))) {
+                        android.view.View v5_4 = com.mycompany.app.main.MainApp.o(this.S).inflate(com.mycompany.app.soulbrowser.R$layout.dialog_extract_item, this.Z, 0);
+                        if (v2 == 0) {
+                            v5_4.findViewById(com.mycompany.app.soulbrowser.R$id.item_line).setVisibility(8);
+                        }
+                        this.a0[v2] = ((com.mycompany.app.view.MyRoundImage) v5_4.findViewById(com.mycompany.app.soulbrowser.R$id.icon_view));
+                        this.b0[v2] = ((android.widget.TextView) v5_4.findViewById(com.mycompany.app.soulbrowser.R$id.name_view));
+                        this.c0[v2] = v5_4.findViewById(com.mycompany.app.soulbrowser.R$id.edit_view);
+                        this.d0[v2] = ((com.mycompany.app.view.MyEditText) v5_4.findViewById(com.mycompany.app.soulbrowser.R$id.edit_text));
+                        this.e0[v2] = v5_4.findViewById(com.mycompany.app.soulbrowser.R$id.progress_view);
+                        this.f0[v2] = ((android.widget.TextView) v5_4.findViewById(com.mycompany.app.soulbrowser.R$id.progress_current_text));
+                        this.g0[v2] = ((com.mycompany.app.view.MyProgressBar) v5_4.findViewById(com.mycompany.app.soulbrowser.R$id.progress_current_seek));
+                        this.h0[v2] = ((android.widget.TextView) v5_4.findViewById(com.mycompany.app.soulbrowser.R$id.progress_total_text));
+                        this.i0[v2] = ((com.mycompany.app.view.MyProgressBar) v5_4.findViewById(com.mycompany.app.soulbrowser.R$id.progress_total_seek));
+                        this.j0[v2] = ((android.widget.TextView) v5_4.findViewById(com.mycompany.app.soulbrowser.R$id.progress_fail_text));
+                        this.k0[v2] = ((android.widget.TextView) v5_4.findViewById(com.mycompany.app.soulbrowser.R$id.progress_time_text));
+                        this.l0[v2] = ((android.widget.EditText) v5_4.findViewById(com.mycompany.app.soulbrowser.R$id.progress_edit));
+                        this.m0[v2] = v5_4.findViewById(com.mycompany.app.soulbrowser.R$id.result_view);
+                        this.n0[v2] = ((android.widget.TextView) v5_4.findViewById(com.mycompany.app.soulbrowser.R$id.result_total_text));
+                        this.o0[v2] = ((android.widget.TextView) v5_4.findViewById(com.mycompany.app.soulbrowser.R$id.result_fail_text));
+                        this.p0[v2] = ((android.widget.TextView) v5_4.findViewById(com.mycompany.app.soulbrowser.R$id.result_success_text));
+                        String v6_13 = com.mycompany.app.main.MainUtil.d3(com.mycompany.app.main.MainUtil.h1(v4_15.h));
+                        java.util.ArrayList v7_32 = this.V;
+                        if ((!android.text.TextUtils.isEmpty(v7_32)) && (!android.text.TextUtils.isEmpty(v6_13))) {
+                            String v8_2 = this.D0;
+                            if ((v8_2 != null) && (!v8_2.isEmpty())) {
+                                if (!v7_32.equals(this.C0)) {
+                                    this.C0 = v7_32;
+                                    java.util.ArrayList v7_33 = com.mycompany.app.main.MainUri.f(this.S, v7_32);
+                                    if ((v7_33 != null) && (v7_33.size() != 0)) {
+                                        this.D0 = new java.util.ArrayList();
+                                        java.util.ArrayList v7_34 = v7_33.iterator();
+                                        while (v7_34.hasNext()) {
+                                            String v8_18 = ((String) v7_34.next());
+                                            if (!android.text.TextUtils.isEmpty(v8_18)) {
+                                                this.D0.add(v8_18.toLowerCase(java.util.Locale.US));
+                                            }
+                                        }
+                                    } else {
+                                        this.D0 = 0;
+                                        java.util.ArrayList v7_48;
+                                        this.r0[v2] = v6_13;
+                                        this.x(this.a0[v2], v2);
+                                        this.b0[v2].setText(v4_15.h);
+                                        if (v2 != 0) {
+                                            v7_48 = -2434342;
+                                        } else {
+                                            v7_48 = -14784824;
+                                        }
+                                        this.d0[v2].setElineColor(v7_48);
+                                        this.d0[v2].setText(v6_13);
+                                        this.d0[v2].setSelectAllOnFocus(1);
+                                        this.d0[v2].setOnFocusChangeListener(new com.mycompany.app.dialog.DialogExtract$6(this));
+                                        if (com.mycompany.app.main.MainApp.B1) {
+                                            v5_4.findViewById(com.mycompany.app.soulbrowser.R$id.item_line).setBackgroundColor(-12632257);
+                                            ((android.widget.TextView) v5_4.findViewById(com.mycompany.app.soulbrowser.R$id.edit_title)).setTextColor(-6184543);
+                                            ((android.widget.TextView) v5_4.findViewById(com.mycompany.app.soulbrowser.R$id.progress_current_title)).setTextColor(-328966);
+                                            ((android.widget.TextView) v5_4.findViewById(com.mycompany.app.soulbrowser.R$id.progress_total_title)).setTextColor(-328966);
+                                            ((android.widget.TextView) v5_4.findViewById(com.mycompany.app.soulbrowser.R$id.progress_fail_title)).setTextColor(-328966);
+                                            ((android.widget.TextView) v5_4.findViewById(com.mycompany.app.soulbrowser.R$id.progress_time_title)).setTextColor(-328966);
+                                            ((android.widget.TextView) v5_4.findViewById(com.mycompany.app.soulbrowser.R$id.result_total_title)).setTextColor(-328966);
+                                            ((android.widget.TextView) v5_4.findViewById(com.mycompany.app.soulbrowser.R$id.result_fail_title)).setTextColor(-328966);
+                                            ((android.widget.TextView) v5_4.findViewById(com.mycompany.app.soulbrowser.R$id.result_success_title)).setTextColor(-328966);
+                                            this.b0[v2].setTextColor(-328966);
+                                            this.d0[v2].setTextColor(-328966);
+                                            this.f0[v2].setTextColor(-328966);
+                                            this.h0[v2].setTextColor(-328966);
+                                            this.j0[v2].setTextColor(-328966);
+                                            this.k0[v2].setTextColor(-328966);
+                                            this.l0[v2].setTextColor(-328966);
+                                            this.n0[v2].setTextColor(-328966);
+                                            this.o0[v2].setTextColor(-328966);
+                                            this.p0[v2].setTextColor(-328966);
+                                        }
+                                        this.Z.addView(v5_4, new android.view.ViewGroup$LayoutParams(-1, -2));
+                                        v2++;
+                                    }
+                                }
+                                if (!android.text.TextUtils.isEmpty(this.C0)) {
+                                    java.util.ArrayList v7_37 = this.D0;
+                                    if ((v7_37 != null) && ((!v7_37.isEmpty()) && (this.D0.contains(v6_13.toLowerCase(java.util.Locale.US))))) {
+                                        String v8_15;
+                                        int v11_2;
+                                        if (!v6_13.endsWith(")")) {
+                                            v8_15 = v6_13;
+                                            v11_2 = 1;
+                                        } else {
+                                            String v8_14 = v6_13.lastIndexOf(" (");
+                                            if ((v8_14 == -1) || (v8_14 >= (v6_13.length() - 3))) {
+                                            } else {
+                                                try {
+                                                    v11_2 = Integer.parseInt(v6_13.substring((v8_14 + 2), (v6_13.length() - 1)));
+                                                    try {
+                                                        v6_13 = v6_13.substring(0, v8_14);
+                                                    } catch (String v8_16) {
+                                                        v8_16.printStackTrace();
+                                                    }
+                                                    v8_15 = v6_13;
+                                                } catch (String v8_16) {
+                                                    v11_2 = 1;
+                                                }
+                                            }
+                                        }
+                                        do {
+                                            v11_2++;
+                                            String v6_15 = new StringBuilder();
+                                            v6_15.append(v8_15);
+                                            v6_15.append(" (");
+                                            v6_15.append(v11_2);
+                                            v6_15.append(")");
+                                            v6_13 = v6_15.toString();
+                                            int v12_3 = v6_13.toLowerCase(java.util.Locale.US);
+                                        } while(this.D0.contains(v12_3));
+                                        this.D0.add(v12_3);
+                                    }
+                                }
+                            } else {
+                                this.C0 = 0;
+                                this.D0 = 0;
+                            }
+                        } else {
+                            this.C0 = 0;
+                            this.D0 = 0;
+                        }
+                    }
+                }
+                this.d0[(v0_5 - 1)].setOnEditorActionListener(new com.mycompany.app.dialog.DialogExtract$7(this));
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+}

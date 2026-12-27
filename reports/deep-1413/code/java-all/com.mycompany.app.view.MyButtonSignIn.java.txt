@@ -1,0 +1,30 @@
+package com.mycompany.app.view;
+public class MyButtonSignIn extends androidx.appcompat.widget.AppCompatButton {
+
+    public MyButtonSignIn(android.content.Context p1, android.util.AttributeSet p2)
+    {
+        super(p1, p2);
+        super.setTransformationMethod(0);
+        super.setTextSize(1, 1096810496);
+        return;
+    }
+
+    public void setSignIn(boolean p2)
+    {
+        if (!com.mycompany.app.main.MainApp.B1) {
+            this.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_signin_light);
+            this.setTextColor(-16777216);
+        } else {
+            this.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_signin_dark);
+            this.setTextColor(-1);
+        }
+        int v2_1;
+        if (p2 == 0) {
+            v2_1 = com.mycompany.app.soulbrowser.R$string.login_google;
+        } else {
+            v2_1 = com.mycompany.app.soulbrowser.R$string.log_out;
+        }
+        this.setText(v2_1);
+        return;
+    }
+}

@@ -1,0 +1,414 @@
+package com.mycompany.app.quick;
+public class QuickSubView extends android.widget.FrameLayout {
+    public static final synthetic int j0;
+    public android.widget.LinearLayout A;
+    public com.mycompany.app.view.MyLineText B;
+    public android.widget.TextView C;
+    public com.mycompany.app.view.MyRecyclerView D;
+    public com.mycompany.app.quick.QuickAdapter E;
+    public com.mycompany.app.view.MyManagerGrid F;
+    public com.mycompany.app.quick.QuickDragHelper G;
+    public androidx.recyclerview.widget.ItemTouchHelper H;
+    public boolean I;
+    public int J;
+    public int K;
+    public com.mycompany.app.view.MyCoverView L;
+    public boolean M;
+    public boolean N;
+    public boolean O;
+    public android.view.View P;
+    public int Q;
+    public android.graphics.Rect R;
+    public android.graphics.drawable.BitmapDrawable S;
+    public boolean T;
+    public boolean U;
+    public int V;
+    public int W;
+    public int a0;
+    public int b0;
+    public com.mycompany.app.main.MainActivity c;
+    public int c0;
+    public int d0;
+    public int e0;
+    public int f0;
+    public int g0;
+    public int h0;
+    public int i0;
+    public android.content.Context j;
+    public com.mycompany.app.quick.QuickSubView$QuickSubListener k;
+    public int l;
+    public int m;
+    public int n;
+    public int o;
+    public String p;
+    public boolean q;
+    public boolean r;
+    public android.widget.RelativeLayout s;
+    public android.widget.TextView t;
+    public com.mycompany.app.view.MyButtonCheck u;
+    public android.view.View v;
+    public android.view.View w;
+    public android.view.View x;
+    public android.view.View y;
+    public android.view.View z;
+
+    public QuickSubView(android.content.Context p1, android.util.AttributeSet p2)
+    {
+        super(p1, p2);
+        super.N = 1;
+        super.j = p1;
+        return;
+    }
+
+    public static synthetic void a(com.mycompany.app.quick.QuickSubView p1)
+    {
+        p1.setEditView(1);
+        return;
+    }
+
+    private void setEditView(boolean p4)
+    {
+        com.mycompany.app.quick.QuickSubView$QuickSubListener v0_0 = this.E;
+        if (v0_0 != null) {
+            if (!p4) {
+                this.post(new com.mycompany.app.quick.QuickSubView$14(this));
+            } else {
+                this.f(v0_0.x(), this.E.z(), 0);
+                this.s.setVisibility(0);
+                this.A.setVisibility(0);
+                this.v.setVisibility(0);
+                this.w.setVisibility(0);
+                this.x.setVisibility(0);
+                this.y.setVisibility(0);
+                this.z.setVisibility(0);
+            }
+            com.mycompany.app.quick.QuickSubView$QuickSubListener v0_8 = this.k;
+            if (v0_8 != null) {
+                v0_8.f(p4);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final boolean b()
+    {
+        if (this.E != null) {
+            com.mycompany.app.main.MainApp.H(this.j, new com.mycompany.app.quick.QuickSubView$15(this));
+            return 1;
+        } else {
+            return 0;
+        }
+    }
+
+    public final void c()
+    {
+        if (this.D != null) {
+            com.mycompany.app.view.MyRecyclerView v0_2 = this.E;
+            if (v0_2 != null) {
+                if (v0_2.r) {
+                    this.setEditView(0);
+                }
+                this.D.s0(this.l, this.m, 0, new com.mycompany.app.quick.QuickSubView$12(this));
+                return;
+            }
+        }
+        com.mycompany.app.view.MyRecyclerView v0_1 = this.k;
+        if (v0_1 != null) {
+            v0_1.l();
+        }
+        return;
+    }
+
+    public final void d(com.mycompany.app.web.WebViewActivity p11, int p12, int p13, int p14, int p15, String p16, boolean p17, boolean p18, com.mycompany.app.quick.QuickSubView$QuickSubListener p19)
+    {
+        com.mycompany.app.quick.QuickSubView v0 = this;
+        this.c = p11;
+        this.k = p19;
+        this.l = p12;
+        this.m = p13;
+        this.n = p14;
+        this.o = p15;
+        this.p = p16;
+        this.q = p17;
+        this.r = p18;
+        this.s = ((android.widget.RelativeLayout) this.findViewById(com.mycompany.app.soulbrowser.R$id.header_view));
+        this.t = ((android.widget.TextView) this.findViewById(com.mycompany.app.soulbrowser.R$id.count_view));
+        this.u = ((com.mycompany.app.view.MyButtonCheck) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_check));
+        this.v = this.findViewById(com.mycompany.app.soulbrowser.R$id.shadow_view);
+        this.w = this.findViewById(com.mycompany.app.soulbrowser.R$id.round_top_1);
+        this.x = this.findViewById(com.mycompany.app.soulbrowser.R$id.round_top_2);
+        this.y = this.findViewById(com.mycompany.app.soulbrowser.R$id.round_bot_1);
+        this.z = this.findViewById(com.mycompany.app.soulbrowser.R$id.round_bot_2);
+        this.A = ((android.widget.LinearLayout) this.findViewById(com.mycompany.app.soulbrowser.R$id.button_view));
+        this.B = ((com.mycompany.app.view.MyLineText) this.findViewById(com.mycompany.app.soulbrowser.R$id.delete_view));
+        this.C = ((android.widget.TextView) this.findViewById(com.mycompany.app.soulbrowser.R$id.edit_view));
+        this.D = ((com.mycompany.app.view.MyRecyclerView) this.findViewById(com.mycompany.app.soulbrowser.R$id.grid_view));
+        this.setColor(0);
+        com.mycompany.app.view.MyRecyclerView v1_58 = this.s;
+        if (v1_58 != null) {
+            v1_58.setOutlineProvider(new com.mycompany.app.quick.QuickSubView$10());
+            this.s.setClipToOutline(1);
+        }
+        this.s.setElevation(((float) com.mycompany.app.main.MainApp.w1));
+        this.v.setElevation(((float) com.mycompany.app.main.MainApp.w1));
+        this.w.setElevation(((float) com.mycompany.app.main.MainApp.w1));
+        this.x.setElevation(((float) com.mycompany.app.main.MainApp.w1));
+        this.D.setRoundSize(com.mycompany.app.main.MainApp.x1);
+        this.D.setElevation(((float) com.mycompany.app.main.MainApp.w1));
+        this.setOnClickListener(new com.mycompany.app.quick.QuickSubView$1(this));
+        this.s.setOnClickListener(new com.mycompany.app.quick.QuickSubView$2());
+        this.D.setOnClickListener(new com.mycompany.app.quick.QuickSubView$3());
+        this.u.setOnClickListener(new com.mycompany.app.quick.QuickSubView$4(this));
+        this.B.setOnClickListener(new com.mycompany.app.quick.QuickSubView$5(this));
+        this.C.setOnClickListener(new com.mycompany.app.quick.QuickSubView$6(this));
+        com.mycompany.app.view.MyRecyclerView v1_13 = com.mycompany.app.db.book.DbBookQuick.b(this.j, this.p);
+        this.J = v1_13;
+        if (v1_13 != null) {
+            if (v1_13 >= 4) {
+                this.K = 4;
+            } else {
+                this.K = v1_13;
+            }
+        } else {
+            this.K = 1;
+        }
+        com.mycompany.app.view.MyRecyclerView v1_15 = new com.mycompany.app.view.MyManagerGrid(this.K);
+        this.F = v1_15;
+        com.mycompany.app.quick.QuickAdapter v2_2 = new com.mycompany.app.quick.QuickAdapter;
+        v2_2(this.c, this.j, 1, this.r, 0, 0, v1_15, new com.mycompany.app.quick.QuickSubView$7(this));
+        this.E = v2_2;
+        com.mycompany.app.view.MyRecyclerView v1_18 = new com.mycompany.app.quick.QuickDragHelper(this, new com.mycompany.app.quick.QuickSubView$8(this));
+        this.G = v1_18;
+        com.mycompany.app.quick.QuickAdapter v2_6 = new androidx.recyclerview.widget.ItemTouchHelper(v1_18);
+        this.H = v2_6;
+        v2_6.i(this.D);
+        this.D.setLayoutManager(this.F);
+        v0.D.setAdapter(v0.E);
+        return;
+    }
+
+    public final void dispatchDraw(android.graphics.Canvas p2)
+    {
+        if (this.N) {
+            super.dispatchDraw(p2);
+            android.graphics.drawable.BitmapDrawable v0_1 = this.S;
+            if (v0_1 != null) {
+                v0_1.draw(p2);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final boolean dispatchTouchEvent(android.view.MotionEvent p10)
+    {
+        if (this.N) {
+            this.f0 = ((int) p10.getX());
+            this.g0 = ((int) p10.getY());
+            int v0_5 = p10.getActionMasked();
+            if (v0_5 == 1) {
+                if (this.U) {
+                    this.U = 0;
+                    this.V = this.Q;
+                    int v0_4 = this.D;
+                    if ((v0_4 != 0) && (this.E != null)) {
+                        com.mycompany.app.quick.QuickSubView$16 v1_2 = v0_4.U0;
+                        if (v1_2 != null) {
+                            v1_2.cancel();
+                            v0_4.U0 = 0;
+                        }
+                        if (this.L == null) {
+                            int v0_8 = new com.mycompany.app.view.MyCoverView(this.j, Math.round((((float) com.mycompany.app.main.MainApp.w1) / 1090519040)), (com.mycompany.app.main.MainApp.w1 * 2));
+                            this.L = v0_8;
+                            v0_8.setVisibility(8);
+                            this.L.setBackColor(-1593835520);
+                            this.L.setOnClickListener(new com.mycompany.app.quick.QuickSubView$13());
+                            this.addView(this.L, -1, -1);
+                            this.L.l(1, 1065353216, 200);
+                        }
+                        com.mycompany.app.main.MainApp.H(this.j, new com.mycompany.app.quick.QuickSubView$16(this));
+                    }
+                }
+            } else {
+                if (v0_5 == 2) {
+                    int v0_14 = this.O;
+                    if (v0_14 != 0) {
+                        int v3_3 = this.P;
+                        if ((v3_3 != 0) && (v0_14 != 0)) {
+                            this.O = 0;
+                            this.d0 = v3_3.getWidth();
+                            int v0_16 = v3_3.getHeight();
+                            this.e0 = v0_16;
+                            int v0_17 = android.graphics.Bitmap.createBitmap(this.d0, v0_16, android.graphics.Bitmap$Config.ARGB_8888);
+                            v3_3.draw(new android.graphics.Canvas(v0_17));
+                            v3_3.setVisibility(4);
+                            this.S = new android.graphics.drawable.BitmapDrawable(this.getResources(), v0_17);
+                            int v5_11 = (v3_3.getLeft() + this.W);
+                            int v3_5 = (v3_3.getTop() + this.a0);
+                            this.h0 = (v5_11 - this.f0);
+                            this.i0 = (v3_5 - this.g0);
+                            int v0_27 = new android.graphics.Rect(v5_11, v3_5, (this.d0 + v5_11), (this.e0 + v3_5));
+                            this.R = v0_27;
+                            this.S.setBounds(v0_27);
+                            this.invalidate();
+                            this.T = 1;
+                        }
+                    }
+                    if (this.T) {
+                        int v0_29 = this.R;
+                        if (v0_29 != 0) {
+                            int v3_8 = (this.f0 + this.h0);
+                            int v5_14 = (this.g0 + this.i0);
+                            int v6_6 = (this.d0 + v3_8);
+                            int v7_3 = (this.e0 + v5_14);
+                            v0_29.set(v3_8, v5_14, v6_6, v7_3);
+                            this.S.setBounds(this.R);
+                            this.invalidate();
+                            if ((!this.U) && ((v6_6 < this.W) || ((v3_8 > this.b0) || ((v7_3 < this.a0) || (v5_14 > this.c0))))) {
+                                this.U = 1;
+                                if (this.D != null) {
+                                    this.setEditView(0);
+                                    this.D.s0(this.l, this.m, 0, 0);
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    if (v0_5 == 3) {
+                    }
+                }
+            }
+            return super.dispatchTouchEvent(p10);
+        } else {
+            return 0;
+        }
+    }
+
+    public final void e()
+    {
+        android.view.View v0 = this.P;
+        if (v0 != null) {
+            v0.setVisibility(0);
+            this.P = 0;
+        }
+        this.O = 0;
+        this.R = 0;
+        this.S = 0;
+        return;
+    }
+
+    public final void f(int p6, int p7, boolean p8)
+    {
+        if (this.t != null) {
+            int v1_0;
+            int v0_1;
+            if (!com.mycompany.app.main.MainUtil.N4(this.r)) {
+                this.u.k(com.mycompany.app.soulbrowser.R$drawable.baseline_check_box_black_24, com.mycompany.app.soulbrowser.R$drawable.outline_check_box_outline_blank_black_24);
+                v0_1 = -14784824;
+                v1_0 = -2434342;
+            } else {
+                this.u.k(com.mycompany.app.soulbrowser.R$drawable.baseline_check_box_dark_24, com.mycompany.app.soulbrowser.R$drawable.outline_check_box_outline_blank_dark_24);
+                v0_1 = -328966;
+                v1_0 = -8355712;
+            }
+            com.mycompany.app.view.MyLineText v7_1;
+            this.t.setText(com.mycompany.app.main.MainUtil.U2(p6, p7));
+            if (p6 < p7) {
+                v7_1 = 0;
+            } else {
+                v7_1 = 1;
+            }
+            this.u.l(v7_1, p8);
+            if (p6 <= null) {
+                this.B.setEnabled(0);
+                this.B.setTextColor(v1_0);
+            } else {
+                this.B.setEnabled(1);
+                this.B.setTextColor(v0_1);
+            }
+            if (p6 != 1) {
+                this.C.setEnabled(0);
+                this.C.setTextColor(v1_0);
+            } else {
+                this.C.setEnabled(1);
+                this.C.setTextColor(v0_1);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void g()
+    {
+        if (this.D != null) {
+            this.post(new com.mycompany.app.quick.QuickSubView$9(this));
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final boolean h()
+    {
+        int v0_0 = this.E;
+        if ((v0_0 != 0) && (v0_0.r)) {
+            v0_0.N(-1, 0);
+            this.setEditView(0);
+            return 1;
+        } else {
+            return 0;
+        }
+    }
+
+    public void setColor(boolean p4)
+    {
+        if (this.D != null) {
+            if (!com.mycompany.app.main.MainUtil.N4(this.r)) {
+                this.s.setBackgroundColor(-460552);
+                this.A.setBackgroundColor(-460552);
+                this.D.setBackgroundColor(-1);
+                this.t.setTextColor(-16777216);
+                this.w.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.round_top_left_g);
+                this.x.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.round_top_right_g);
+                this.y.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.round_bot_left_g);
+                this.z.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.round_bot_right_g);
+                this.B.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal);
+                this.B.setTextColor(-14784824);
+                this.C.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal);
+                this.C.setTextColor(-14784824);
+            } else {
+                this.s.setBackgroundColor(-16777216);
+                this.A.setBackgroundColor(-16777216);
+                this.D.setBackgroundColor(-14606047);
+                this.t.setTextColor(-328966);
+                this.w.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.round_top_left_b);
+                this.x.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.round_top_right_b);
+                this.y.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.round_bot_left_b);
+                this.z.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.round_bot_right_b);
+                this.B.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal_dark);
+                this.B.setTextColor(-328966);
+                this.C.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal_dark);
+                this.C.setTextColor(-328966);
+            }
+            if (p4 != null) {
+                com.mycompany.app.quick.QuickAdapter v4_1 = this.E;
+                if (v4_1 != null) {
+                    v4_1.e();
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public void setDragPos(int p1)
+    {
+        this.Q = p1;
+        return;
+    }
+}

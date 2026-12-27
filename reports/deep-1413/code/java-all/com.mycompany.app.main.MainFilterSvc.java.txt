@@ -1,0 +1,87 @@
+package com.mycompany.app.main;
+public class MainFilterSvc {
+    public android.content.Context a;
+    public com.mycompany.app.dialog.DialogSetDesk$SetDeskListener b;
+    public android.os.Handler c;
+    public com.mycompany.app.main.MainFilterSvc$DialogTask d;
+    public boolean e;
+    public boolean f;
+    public androidx.core.app.NotificationCompat$Builder g;
+    public long h;
+    public boolean i;
+    public com.mycompany.app.main.MainFilterSvc$EventReceiver j;
+    public com.mycompany.app.main.MainFilterDown k;
+
+    public MainFilterSvc(android.content.Context p1, com.mycompany.app.dialog.DialogSetDesk$SetDeskListener p2)
+    {
+        this.a = p1;
+        this.b = p2;
+        android.os.Handler v1_2 = new android.os.Handler(android.os.Looper.getMainLooper());
+        this.c = v1_2;
+        v1_2.post(new com.mycompany.app.main.MainFilterSvc$1(this));
+        return;
+    }
+
+    public final void a(int p3, java.util.List p4)
+    {
+        if (this.a != null) {
+            if ((!this.e) && ((p4 != null) && (p3 < p4.size()))) {
+                com.mycompany.app.main.MainFilterSvc$DialogTask v0_6 = this.d;
+                if (v0_6 != null) {
+                    v0_6.c = 1;
+                }
+                this.d = 0;
+                com.mycompany.app.main.MainFilterSvc$DialogTask v0_3 = new com.mycompany.app.main.MainFilterSvc$DialogTask(this, p4, p3);
+                this.d = v0_3;
+                v0_3.b(this.a);
+                return;
+            } else {
+                this.b();
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void b()
+    {
+        if (this.b != null) {
+            android.os.Handler v0_1 = this.c;
+            if (v0_1 != null) {
+                v0_1.post(new com.mycompany.app.main.MainFilterSvc$2(this));
+            }
+        }
+        return;
+    }
+
+    public final void c()
+    {
+        android.os.Handler v0_0 = this.a;
+        if (v0_0 != null) {
+            com.mycompany.app.main.MainFilterSvc$3 v1_2 = this.j;
+            if (v1_2 != null) {
+                v0_0.unregisterReceiver(v1_2);
+                this.j = 0;
+            }
+            android.os.Handler v0_3 = this.d;
+            if (v0_3 != null) {
+                v0_3.c = 1;
+            }
+            this.d = 0;
+            this.g = 0;
+            android.os.Handler v0_1 = this.a;
+            if (v0_1 != null) {
+                com.mycompany.app.main.MainApp.H(v0_1, new com.mycompany.app.main.MainFilterSvc$3(v0_1));
+            }
+            this.a = 0;
+            this.b = 0;
+            com.mycompany.app.main.MainUtil.n6(this.c);
+            this.c = 0;
+            this.k = 0;
+            return;
+        } else {
+            return;
+        }
+    }
+}

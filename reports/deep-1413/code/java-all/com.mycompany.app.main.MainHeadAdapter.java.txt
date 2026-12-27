@@ -1,0 +1,40 @@
+package com.mycompany.app.main;
+public class MainHeadAdapter extends androidx.recyclerview.widget.RecyclerView$Adapter {
+    public int c;
+    public com.mycompany.app.view.MyManagerGrid d;
+    public com.mycompany.app.main.MainSelectAdapter$MainSelectListener e;
+
+    public final int b()
+    {
+        return com.mycompany.app.main.MainConst.o.length;
+    }
+
+    public final void l(androidx.recyclerview.widget.RecyclerView$ViewHolder p3, int p4)
+    {
+        com.mycompany.app.view.MyButtonCheck v0_0 = ((com.mycompany.app.main.MainHeadAdapter$HeadHolder) p3).a;
+        if ((v0_0 != null) && ((v0_0 instanceof com.mycompany.app.view.MyButtonCheck))) {
+            int v3_3;
+            v0_0.setTag(((com.mycompany.app.main.MainHeadAdapter$HeadHolder) p3));
+            v0_0.setBackgroundColor(com.mycompany.app.main.MainConst.o[p4]);
+            v0_0.setOnClickListener(new com.mycompany.app.main.MainHeadAdapter$1(this));
+            if (this.c != ((com.mycompany.app.main.MainHeadAdapter$HeadHolder) p3).c()) {
+                v3_3 = 0;
+            } else {
+                v3_3 = 1;
+            }
+            ((com.mycompany.app.view.MyButtonCheck) v0_0).l(v3_3, 0);
+        }
+        return;
+    }
+
+    public final androidx.recyclerview.widget.RecyclerView$ViewHolder m(androidx.recyclerview.widget.RecyclerView p3, int p4)
+    {
+        com.mycompany.app.main.MainHeadAdapter$HeadHolder v3_5 = p3.getContext();
+        com.mycompany.app.view.MyButtonCheck v4_1 = new com.mycompany.app.view.MyButtonCheck(v3_5);
+        v4_1.g(v3_5, 0);
+        v4_1.k(com.mycompany.app.soulbrowser.R$drawable.outline_done_white_24, 0);
+        v4_1.setLayoutParams(new android.view.ViewGroup$LayoutParams(-1, com.mycompany.app.main.MainApp.Z0));
+        v4_1.setBgPreColor(1107296255);
+        return new com.mycompany.app.main.MainHeadAdapter$HeadHolder(v4_1);
+    }
+}

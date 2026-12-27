@@ -1,0 +1,211 @@
+package com.mycompany.app.cast;
+public class CastUtil {
+
+    public static com.google.android.gms.cast.MediaInfo a(android.content.Context p6, String p7, String p8, String p9, String p10, long p11, String p13, java.util.ArrayList p14)
+    {
+        if ((p6 != null) && (!android.text.TextUtils.isEmpty(p7))) {
+            try {
+                com.google.android.gms.cast.MediaMetadata v1_2 = new com.google.android.gms.cast.MediaMetadata(1);
+                long v3_1 = v1_2.j;
+            } catch (com.google.android.gms.cast.MediaInfo v6_12) {
+                v6_12.printStackTrace();
+            }
+            if (android.text.TextUtils.isEmpty(p9)) {
+                com.google.android.gms.cast.MediaInfo v6_1 = p6.getString(com.mycompany.app.soulbrowser.R$string.no_title);
+                com.google.android.gms.cast.MediaMetadata.Z0(1, "com.google.android.gms.cast.metadata.TITLE");
+                v3_1.putString("com.google.android.gms.cast.metadata.TITLE", v6_1);
+            } else {
+                com.google.android.gms.cast.MediaMetadata.Z0(1, "com.google.android.gms.cast.metadata.TITLE");
+                v3_1.putString("com.google.android.gms.cast.metadata.TITLE", p9);
+            }
+            if (android.text.TextUtils.isEmpty(p10)) {
+                com.google.android.gms.cast.MediaInfo v6_4 = com.mycompany.app.main.MainUtil.B1(p7, 0);
+                if (!android.text.TextUtils.isEmpty(v6_4)) {
+                    com.google.android.gms.cast.MediaMetadata.Z0(1, "com.google.android.gms.cast.metadata.SUBTITLE");
+                    v3_1.putString("com.google.android.gms.cast.metadata.SUBTITLE", v6_4);
+                }
+            } else {
+                com.google.android.gms.cast.MediaMetadata.Z0(1, "com.google.android.gms.cast.metadata.SUBTITLE");
+                v3_1.putString("com.google.android.gms.cast.metadata.SUBTITLE", p10);
+            }
+            if (!android.text.TextUtils.isEmpty(p8)) {
+                v1_2.c.add(new com.google.android.gms.common.images.WebImage(android.net.Uri.parse(p8)));
+            }
+            if (p11 < 0) {
+                p11 = 0;
+            }
+            if (p14 == null) {
+                com.google.android.gms.cast.MediaInfo$Builder v10_3 = new com.google.android.gms.cast.MediaInfo$Builder(p7);
+                v10_3.b = 1;
+                v10_3.c = p13;
+                v10_3.d = v1_2;
+                if (p11 < 0) {
+                    if (p11 != -1) {
+                        throw new IllegalArgumentException("Invalid stream duration");
+                    } else {
+                    }
+                }
+                v10_3.e = p11;
+                return v10_3.a();
+            } else {
+                com.google.android.gms.cast.MediaInfo$Builder v10_5 = new com.google.android.gms.cast.MediaInfo$Builder(p7);
+                v10_5.b = 1;
+                v10_5.c = p13;
+                v10_5.d = v1_2;
+                if (p11 < 0) {
+                    if (p11 != -1) {
+                        throw new IllegalArgumentException("Invalid stream duration");
+                    } else {
+                    }
+                }
+                v10_5.e = p11;
+                v10_5.f = p14;
+                return v10_5.a();
+            }
+        }
+        return 0;
+    }
+
+    public static boolean b(android.content.Context p16, String p17, java.util.List p18, int p19, String p20, com.google.android.gms.cast.framework.media.RemoteMediaClient p21)
+    {
+        if (p21 != null) {
+            Exception v2_1 = p18.size();
+            if (v2_1 != null) {
+                long v3_3 = new java.util.ArrayList();
+                int v4_2 = p18.iterator();
+                int v6_0 = 1;
+                while (v4_2.hasNext()) {
+                    String v11;
+                    String v9_1 = ((String) v4_2.next());
+                    if (v2_1 <= 1) {
+                        v11 = p17;
+                    } else {
+                        Exception v0_6 = new StringBuilder();
+                        v0_6.append(p17);
+                        v0_6.append(" (");
+                        v0_6.append(v6_0);
+                        v0_6.append(" / ");
+                        v0_6.append(v2_1);
+                        v0_6.append(") ");
+                        v11 = v0_6.toString();
+                    }
+                    Exception v0_9 = com.mycompany.app.cast.CastUtil.a(p16, v9_1, v9_1, p20, v11, 0, "image/*", 0);
+                    if (v0_9 != null) {
+                        try {
+                            v3_3.add(new com.google.android.gms.cast.MediaQueueItem$Builder(v0_9).a());
+                            v6_0++;
+                        } catch (Exception v0_11) {
+                            v0_11.printStackTrace();
+                        }
+                    }
+                }
+                Exception v0_1 = v3_3.size();
+                if (v0_1 != null) {
+                    Exception v2_0 = new com.google.android.gms.cast.MediaQueueItem[v0_1];
+                    long v3_0 = v3_3.iterator();
+                    int v4_0 = 0;
+                    while (v3_0.hasNext()) {
+                        v2_0[v4_0] = ((com.google.android.gms.cast.MediaQueueItem) v3_0.next());
+                        v4_0++;
+                    }
+                    Exception v0_2;
+                    if (p19 < v0_1) {
+                        v0_2 = p19;
+                    } else {
+                        v0_2 = (v0_1 - 1);
+                    }
+                    if (v0_2 < null) {
+                        v0_2 = 0;
+                    }
+                    try {
+                        p21.r(v2_0, v0_2, 1, -1);
+                        return 1;
+                    } catch (Exception v0_3) {
+                        v0_3.printStackTrace();
+                    }
+                } else {
+                    return 0;
+                }
+            } else {
+                return 0;
+            }
+        }
+        return 0;
+    }
+
+    public static boolean c(android.content.Context p14, String p15, String p16, String p17, String p18, long p19, long p21, String p23, com.google.android.gms.cast.framework.media.RemoteMediaClient p24)
+    {
+        if (p24 != null) {
+            String v12;
+            com.mycompany.app.cast.CastLocal v7_0;
+            com.mycompany.app.cast.CastLocal v6_0;
+            if (android.webkit.URLUtil.isNetworkUrl(p16)) {
+                if (!android.text.TextUtils.isEmpty(p23)) {
+                    v7_0 = p17;
+                    v6_0 = p16;
+                    v12 = p23;
+                } else {
+                    String v3_1 = com.mycompany.app.main.MainUtil.n2(p16);
+                    v7_0 = p17;
+                    if (!android.text.TextUtils.isEmpty(v3_1)) {
+                        v6_0 = p16;
+                        v12 = v3_1;
+                    } else {
+                        v6_0 = p16;
+                        v12 = "video/*";
+                    }
+                }
+            } else {
+                String v8_0;
+                com.mycompany.app.cast.CastLocal v0_3;
+                boolean vtmp3 = com.mycompany.app.cast.CastLocal.a().b(p14);
+                String v3_4 = com.mycompany.app.cast.CastLocal.a().a;
+                com.mycompany.app.cast.CastLocal v6_2 = 0;
+                if ((v3_4 != null) && (!android.text.TextUtils.isEmpty(p16))) {
+                    v8_0 = p23;
+                    v0_3 = v3_4.i(p16, p23, new com.nostra13.universalimageloader.cache.disc.naming.Md5FileNameGenerator().a(com.mycompany.app.cast.CastLocal v0_0));
+                } else {
+                    v8_0 = p23;
+                    v0_3 = 0;
+                }
+                String v3_6 = com.mycompany.app.cast.CastLocal.a().a;
+                if (v3_6 != null) {
+                    v6_2 = android.support.v4.media.a.p(new StringBuilder(), v3_6.m, "icon");
+                }
+                if (!android.text.TextUtils.isEmpty(p23)) {
+                    v7_0 = v6_2;
+                    v12 = v8_0;
+                } else {
+                    String v3_11 = com.mycompany.app.main.MainUtil.m2(p18);
+                    if (!android.text.TextUtils.isEmpty(v3_11)) {
+                        v12 = v3_11;
+                    } else {
+                        v12 = "video/*";
+                    }
+                    v7_0 = v6_2;
+                }
+                v6_0 = v0_3;
+            }
+            com.mycompany.app.cast.CastLocal v0_4 = com.mycompany.app.cast.CastUtil.a(p14, v6_0, v7_0, p18, p15, p19, v12, 0);
+            if (v0_4 != null) {
+                try {
+                    com.google.android.gms.cast.MediaQueueItem[] v4_2 = new com.google.android.gms.cast.MediaQueueItem$Builder(v0_4);
+                    v4_2.a.r.a.k = 1;
+                    com.google.android.gms.cast.MediaQueueItem[] v4_3 = new com.google.android.gms.cast.MediaQueueItem[1];
+                    v4_3[0] = v4_2.a();
+                    p24.r(v4_3, 0, com.mycompany.app.pref.PrefMain.o, p21);
+                    return 1;
+                } catch (com.mycompany.app.cast.CastLocal v0_10) {
+                    v0_10.printStackTrace();
+                    com.mycompany.app.cast.CastLocal.a().c();
+                    return 0;
+                }
+            } else {
+                com.mycompany.app.cast.CastLocal.a().c();
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+}

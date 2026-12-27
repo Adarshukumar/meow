@@ -1,0 +1,185 @@
+package com.mycompany.app.view;
+public class MyCircleView extends android.view.View {
+    public boolean c;
+    public android.content.Context j;
+    public int k;
+    public int l;
+    public int m;
+    public float n;
+    public android.graphics.Paint o;
+    public android.graphics.RectF p;
+    public android.graphics.Paint q;
+    public android.graphics.RectF r;
+    public float s;
+    public float t;
+    public float u;
+
+    public MyCircleView(android.content.Context p2)
+    {
+        super(p2);
+        super.c = 1;
+        super.j = p2;
+        return;
+    }
+
+    public MyCircleView(android.content.Context p1, android.util.AttributeSet p2)
+    {
+        super(p1, p2);
+        super.c = 1;
+        super.j = p1;
+        return;
+    }
+
+    public final void a(int p2, int p3, int p4, boolean p5)
+    {
+        this.k = p2;
+        this.l = p3;
+        if (p2 != 0) {
+            float v2_15 = new android.graphics.Paint();
+            this.o = v2_15;
+            v2_15.setAntiAlias(1);
+            this.o.setStyle(android.graphics.Paint$Style.FILL);
+            this.o.setColor(this.k);
+            this.o.setAlpha(com.mycompany.app.main.MainUtil.O2(this.l));
+            if (p5) {
+                this.p = new android.graphics.RectF();
+            }
+        }
+        int v3_5;
+        float v2_6 = new android.graphics.Paint();
+        this.q = v2_6;
+        v2_6.setAntiAlias(1);
+        this.q.setStyle(android.graphics.Paint$Style.STROKE);
+        this.q.setStrokeWidth(1082130432);
+        if (this.k != 0) {
+            v3_5 = -12632257;
+        } else {
+            v3_5 = -1;
+        }
+        this.q.setColor(v3_5);
+        if (p5) {
+            this.r = new android.graphics.RectF();
+            this.s = ((float) com.mycompany.app.main.MainApp.y1);
+        }
+        this.setSize(p4);
+        return;
+    }
+
+    public final void b(int p3, int p4)
+    {
+        android.graphics.Paint v0 = this.o;
+        if (v0 != null) {
+            if (this.k == p3) {
+                if (this.l != p4) {
+                    this.l = p4;
+                    v0.setAlpha(com.mycompany.app.main.MainUtil.O2(p4));
+                    this.invalidate();
+                }
+                return;
+            } else {
+                this.k = p3;
+                this.l = p4;
+                v0.setColor(p3);
+                this.o.setAlpha(com.mycompany.app.main.MainUtil.O2(this.l));
+                this.invalidate();
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void invalidate()
+    {
+        if (this.c) {
+            super.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onDraw(android.graphics.Canvas p6)
+    {
+        if (this.c) {
+            android.graphics.Paint v0_2 = this.o;
+            if (v0_2 != null) {
+                float v1_2 = this.p;
+                if (v1_2 == 0) {
+                    p6.drawCircle(this.t, this.u, this.n, v0_2);
+                } else {
+                    float v2_0 = com.mycompany.app.main.MainApp.o1;
+                    p6.drawRoundRect(v1_2, ((float) v2_0), ((float) v2_0), v0_2);
+                }
+            }
+            android.graphics.Paint v0_1 = this.q;
+            if (v0_1 != null) {
+                float v1_0 = this.r;
+                if (v1_0 == 0) {
+                    p6.drawCircle(this.t, this.u, (this.n + 1073741824), v0_1);
+                } else {
+                    float v2_3 = com.mycompany.app.main.MainApp.o1;
+                    p6.drawRoundRect(v1_0, ((float) v2_3), ((float) v2_3), v0_1);
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onSizeChanged(int p1, int p2, int p3, int p4)
+    {
+        super.onSizeChanged(p1, p2, p3, p4);
+        this.t = (((float) p1) / 1073741824);
+        this.u = (((float) p2) / 1073741824);
+        this.setSize(this.m);
+        return;
+    }
+
+    public void setColor(int p2)
+    {
+        if (this.k != p2) {
+            this.k = p2;
+            if (p2 == null) {
+                this.o = 0;
+            } else {
+                if (this.o == null) {
+                    android.graphics.Paint v2_6 = new android.graphics.Paint();
+                    this.o = v2_6;
+                    v2_6.setAntiAlias(1);
+                    this.o.setStyle(android.graphics.Paint$Style.FILL);
+                }
+                this.o.setColor(this.k);
+            }
+            this.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public void setSize(int p7)
+    {
+        if (p7 != null) {
+            this.m = p7;
+            if ((this.t != 0) && (this.u != 0)) {
+                android.graphics.RectF v7_3 = (com.mycompany.app.main.MainUtil.E(this.j, ((float) p7)) / 1073741824);
+                this.n = v7_3;
+                float v1_0 = this.p;
+                if (v1_0 != 0) {
+                    v1_0.set(this.s, (this.u - v7_3), (((float) this.getWidth()) - this.s), (this.u + this.n));
+                }
+                android.graphics.RectF v7_7 = this.r;
+                if (v7_7 != null) {
+                    v7_7.set((this.s - 1073741824), ((this.u - this.n) - 1073741824), ((((float) this.getWidth()) - this.s) + 1073741824), ((this.u + this.n) + 1073741824));
+                }
+                this.invalidate();
+            }
+            return;
+        } else {
+            this.n = this.t;
+            return;
+        }
+    }
+}

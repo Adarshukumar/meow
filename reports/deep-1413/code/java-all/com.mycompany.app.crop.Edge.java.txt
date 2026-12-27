@@ -1,0 +1,287 @@
+package com.mycompany.app.crop;
+public final enum class Edge extends java.lang.Enum {
+    public static final enum com.mycompany.app.crop.Edge j;
+    public static final enum com.mycompany.app.crop.Edge k;
+    public static final enum com.mycompany.app.crop.Edge l;
+    public static final enum com.mycompany.app.crop.Edge m;
+    public static final synthetic com.mycompany.app.crop.Edge[] n;
+    public float c;
+
+    static Edge()
+    {
+        com.mycompany.app.crop.Edge v4_1 = new com.mycompany.app.crop.Edge("START", 0);
+        com.mycompany.app.crop.Edge.j = v4_1;
+        com.mycompany.app.crop.Edge v5_0 = new com.mycompany.app.crop.Edge("TOP", 1);
+        com.mycompany.app.crop.Edge.k = v5_0;
+        com.mycompany.app.crop.Edge v6_1 = new com.mycompany.app.crop.Edge("END", 2);
+        com.mycompany.app.crop.Edge.l = v6_1;
+        com.mycompany.app.crop.Edge v7_2 = new com.mycompany.app.crop.Edge("BOTTOM", 3);
+        com.mycompany.app.crop.Edge.m = v7_2;
+        com.mycompany.app.crop.Edge[] v8_2 = new com.mycompany.app.crop.Edge[4];
+        v8_2[0] = v4_1;
+        v8_2[1] = v5_0;
+        v8_2[2] = v6_1;
+        v8_2[3] = v7_2;
+        com.mycompany.app.crop.Edge.n = v8_2;
+        return;
+    }
+
+    public static boolean d(float p1, float p2, float p3, float p4, android.graphics.RectF p5)
+    {
+        if ((p1 >= p5.top) && ((p2 >= p5.left) && ((p3 <= p5.bottom) && (p4 <= p5.right)))) {
+            int v1_3 = 0;
+        } else {
+            v1_3 = 1;
+        }
+        return v1_3;
+    }
+
+    public static com.mycompany.app.crop.Edge valueOf(String p1)
+    {
+        return ((com.mycompany.app.crop.Edge) Enum.valueOf(com.mycompany.app.crop.Edge, p1));
+    }
+
+    public static com.mycompany.app.crop.Edge[] values()
+    {
+        return ((com.mycompany.app.crop.Edge[]) com.mycompany.app.crop.Edge.n.clone());
+    }
+
+    public final void a(float p7)
+    {
+        float v0_1 = com.mycompany.app.crop.Edge.j.c;
+        float v1_1 = com.mycompany.app.crop.Edge.k.c;
+        float v2_7 = com.mycompany.app.crop.Edge.l.c;
+        int v3_5 = com.mycompany.app.crop.Edge.m.c;
+        int v4 = this.ordinal();
+        if (v4 == 0) {
+            this.c = (v2_7 - ((v3_5 - v1_1) * p7));
+        } else {
+            if (v4 == 1) {
+                this.c = (v3_5 - ((v2_7 - v0_1) / p7));
+            } else {
+                if (v4 == 2) {
+                    this.c = android.support.v4.media.a.a(v3_5, v1_1, p7, v0_1);
+                } else {
+                    if (v4 == 3) {
+                        this.c = (((v2_7 - v0_1) / p7) + v1_1);
+                    }
+                }
+            }
+        }
+        return;
+    }
+
+    public final void b(float p5, float p6, float p7, float p8, android.graphics.RectF p9)
+    {
+        int v0 = this.ordinal();
+        float v1_0 = 2139095040;
+        if (v0 == 0) {
+            float v6_3 = p9.left;
+            if ((p5 - v6_3) >= p7) {
+                float v6_1 = com.mycompany.app.crop.Edge.l.c;
+                int v7_1 = (v6_1 - 1109393408);
+                if (p5 < v7_1) {
+                    v7_1 = 2139095040;
+                }
+                if (((v6_1 - p5) / p8) <= 1109393408) {
+                    v1_0 = (v6_1 - (p8 * 1109393408));
+                }
+                v6_3 = Math.min(p5, Math.min(v7_1, v1_0));
+            }
+            this.c = v6_3;
+        } else {
+            if (v0 == 1) {
+                float v5_1 = p9.top;
+                if ((p6 - v5_1) >= p7) {
+                    float v5_3 = com.mycompany.app.crop.Edge.m.c;
+                    int v7_3 = (v5_3 - 1109393408);
+                    if (p6 < v7_3) {
+                        v7_3 = 2139095040;
+                    }
+                    if (((v5_3 - p6) * p8) <= 1109393408) {
+                        v1_0 = (v5_3 - (1109393408 / p8));
+                    }
+                    v5_1 = Math.min(p6, Math.min(v7_3, v1_0));
+                }
+                this.c = v5_1;
+            } else {
+                float v3_1 = -8388608;
+                if (v0 == 2) {
+                    float v6_4 = p9.right;
+                    if ((v6_4 - p5) >= p7) {
+                        float v6_6 = com.mycompany.app.crop.Edge.j.c;
+                        int v7_5 = (v6_6 + 1109393408);
+                        if (p5 > v7_5) {
+                            v7_5 = -8388608;
+                        }
+                        if (((p5 - v6_6) / p8) <= 1109393408) {
+                            v3_1 = ((p8 * 1109393408) + v6_6);
+                        }
+                        v6_4 = Math.max(p5, Math.max(v7_5, v3_1));
+                    }
+                    this.c = v6_4;
+                } else {
+                    if (v0 == 3) {
+                        float v5_6 = p9.bottom;
+                        if ((v5_6 - p6) >= p7) {
+                            float v5_8 = com.mycompany.app.crop.Edge.k.c;
+                            int v7_8 = (v5_8 + 1109393408);
+                            if (p6 > v7_8) {
+                                v7_8 = -8388608;
+                            }
+                            if (((p6 - v5_8) * p8) <= 1109393408) {
+                                v3_1 = ((1109393408 / p8) + v5_8);
+                            }
+                            v5_6 = Math.max(p6, Math.max(v3_1, v7_8));
+                        }
+                        this.c = v5_6;
+                    }
+                }
+            }
+        }
+        return;
+    }
+
+    public final boolean c(com.mycompany.app.crop.Edge p9, android.graphics.RectF p10, float p11)
+    {
+        float v1_0;
+        float v0_0 = p9.c;
+        float v1_4 = p9.ordinal();
+        if (v1_4 == 0) {
+            v1_0 = p10.left;
+        } else {
+            if (v1_4 == 1) {
+                v1_0 = p10.top;
+            } else {
+                if (v1_4 == 2) {
+                    v1_0 = p10.right;
+                } else {
+                    v1_0 = p10.bottom;
+                }
+            }
+        }
+        float v1_3 = (v1_0 - v0_0);
+        float v0_6 = this.ordinal();
+        com.mycompany.app.crop.Edge v4 = com.mycompany.app.crop.Edge.k;
+        com.mycompany.app.crop.Edge v5 = com.mycompany.app.crop.Edge.m;
+        com.mycompany.app.crop.Edge v6 = com.mycompany.app.crop.Edge.l;
+        if (v0_6 == 0) {
+            if (!p9.equals(v4)) {
+                if (p9.equals(v5)) {
+                    boolean v9_7 = p10.bottom;
+                    float v0_9 = (v4.c - v1_3);
+                    float v1_5 = v6.c;
+                    return com.mycompany.app.crop.Edge.d(v0_9, (v1_5 - ((v9_7 - v0_9) * p11)), v9_7, v1_5, p10);
+                }
+            } else {
+                boolean v9_9 = p10.top;
+                float v0_11 = (v5.c - v1_3);
+                float v1_6 = v6.c;
+                return com.mycompany.app.crop.Edge.d(v9_9, (v1_6 - ((v0_11 - v9_9) * p11)), v0_11, v1_6, p10);
+            }
+        } else {
+            com.mycompany.app.crop.Edge v7 = com.mycompany.app.crop.Edge.j;
+            if (v0_6 == 1) {
+                if (!p9.equals(v7)) {
+                    if (p9.equals(v6)) {
+                        boolean v9_12 = p10.right;
+                        float v0_14 = (v7.c - v1_3);
+                        float v1_7 = v5.c;
+                        return com.mycompany.app.crop.Edge.d((v1_7 - ((v9_12 - v0_14) / p11)), v0_14, v1_7, v9_12, p10);
+                    }
+                } else {
+                    boolean v9_14 = p10.left;
+                    float v0_16 = (v6.c - v1_3);
+                    float v1_8 = v5.c;
+                    return com.mycompany.app.crop.Edge.d((v1_8 - ((v0_16 - v9_14) / p11)), v9_14, v1_8, v0_16, p10);
+                }
+            } else {
+                if (v0_6 == 2) {
+                    if (!p9.equals(v4)) {
+                        if (p9.equals(v5)) {
+                            boolean v9_17 = p10.bottom;
+                            float v0_19 = (v4.c - v1_3);
+                            float v1_9 = v7.c;
+                            return com.mycompany.app.crop.Edge.d(v0_19, v1_9, v9_17, android.support.v4.media.a.a(v9_17, v0_19, p11, v1_9), p10);
+                        }
+                    } else {
+                        boolean v9_19 = p10.top;
+                        float v0_21 = (v5.c - v1_3);
+                        float v1_10 = v7.c;
+                        return com.mycompany.app.crop.Edge.d(v9_19, v1_10, v0_21, android.support.v4.media.a.a(v0_21, v9_19, p11, v1_10), p10);
+                    }
+                } else {
+                    if (v0_6 == 3) {
+                        if (!p9.equals(v7)) {
+                            if (p9.equals(v6)) {
+                                boolean v9_2 = p10.right;
+                                float v0_3 = (v7.c - v1_3);
+                                float v1_1 = v4.c;
+                                return com.mycompany.app.crop.Edge.d(v1_1, v0_3, (((v9_2 - v0_3) / p11) + v1_1), v9_2, p10);
+                            }
+                        } else {
+                            boolean v9_4 = p10.left;
+                            float v0_5 = (v6.c - v1_3);
+                            float v1_2 = v4.c;
+                            return com.mycompany.app.crop.Edge.d(v1_2, v9_4, (((v0_5 - v9_4) / p11) + v1_2), v0_5, p10);
+                        }
+                    }
+                }
+            }
+        }
+        return 1;
+    }
+
+    public final boolean e(android.graphics.RectF p5, float p6)
+    {
+        float v0_0 = this.ordinal();
+        int v1 = 0;
+        if (v0_0 == 0) {
+            if ((this.c - p5.left) < p6) {
+                v1 = 1;
+            }
+        } else {
+            if (v0_0 == 1) {
+                if ((this.c - p5.top) < p6) {
+                }
+            } else {
+                if (v0_0 == 2) {
+                    if ((p5.right - this.c) < p6) {
+                    }
+                } else {
+                    if ((p5.bottom - this.c) < p6) {
+                    }
+                }
+            }
+        }
+        return v1;
+    }
+
+    public final void f(float p2)
+    {
+        this.c = (this.c + p2);
+        return;
+    }
+
+    public final float g(android.graphics.RectF p4)
+    {
+        float v0 = this.c;
+        int v1 = this.ordinal();
+        if (v1 == 0) {
+            this.c = p4.left;
+        } else {
+            if (v1 == 1) {
+                this.c = p4.top;
+            } else {
+                if (v1 == 2) {
+                    this.c = p4.right;
+                } else {
+                    if (v1 == 3) {
+                        this.c = p4.bottom;
+                    }
+                }
+            }
+        }
+        return (this.c - v0);
+    }
+}

@@ -1,0 +1,192 @@
+package com.mycompany.app.dialog;
+public class DialogLoadHmg extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int o0;
+    public com.mycompany.app.main.MainActivity S;
+    public android.content.Context T;
+    public com.mycompany.app.dialog.DialogLoadImg$LoadImgListener U;
+    public com.mycompany.app.view.MyDialogLinear V;
+    public android.widget.TextView W;
+    public com.mycompany.app.view.MyProgressBar X;
+    public android.widget.TextView Y;
+    public com.mycompany.app.view.MyLineLinear Z;
+    public android.widget.TextView a0;
+    public com.mycompany.app.view.MyLineText b0;
+    public int c0;
+    public boolean d0;
+    public com.mycompany.app.web.WebHmgTask e0;
+    public com.mycompany.app.web.WebNestView f0;
+    public String g0;
+    public final boolean h0;
+    public final boolean i0;
+    public int j0;
+    public long k0;
+    public boolean l0;
+    public boolean m0;
+    public boolean n0;
+
+    public DialogLoadHmg(com.mycompany.app.main.MainActivity p1, com.mycompany.app.web.WebNestView p2, String p3, boolean p4, boolean p5, com.mycompany.app.dialog.DialogLoadImg$LoadImgListener p6)
+    {
+        super(p1);
+        super.S = p1;
+        super.T = super.getContext();
+        super.U = p6;
+        super.f0 = p2;
+        super.g0 = p3;
+        super.h0 = p4;
+        super.i0 = p5;
+        super.c0 = 0;
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_load_image, new com.mycompany.app.dialog.DialogLoadHmg$1(super));
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.T != null) {
+            com.mycompany.app.view.MyLineText v0_5 = this.e0;
+            if (v0_5 != null) {
+                v0_5.g();
+                this.e0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_6 = this.V;
+            if (v0_6 != null) {
+                v0_6.b();
+                this.V = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_1 = this.X;
+            if (v0_1 != null) {
+                v0_1.d();
+                this.X = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_2 = this.Z;
+            if (v0_2 != null) {
+                v0_2.a();
+                this.Z = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_4 = this.b0;
+            if (v0_4 != null) {
+                v0_4.q();
+                this.b0 = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.U = 0;
+            this.W = 0;
+            this.Y = 0;
+            this.a0 = 0;
+            this.f0 = 0;
+            this.g0 = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void t(boolean p3, boolean p4, boolean p5)
+    {
+        if (this.X != null) {
+            this.c0 = 2;
+            this.W.setVisibility(8);
+            this.X.setVisibility(8);
+            this.Y.setVisibility(0);
+            int v0_1 = -328966;
+            if (p3 == null) {
+                if (p4 == 0) {
+                    if (!p5) {
+                        this.Y.setText(com.mycompany.app.soulbrowser.R$string.no_image);
+                    } else {
+                        this.Y.setText(com.mycompany.app.soulbrowser.R$string.check_network);
+                    }
+                } else {
+                    this.Y.setText(com.mycompany.app.soulbrowser.R$string.server_error);
+                }
+                this.a0.setActivated(0);
+                this.a0.setText(com.mycompany.app.soulbrowser.R$string.retry);
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    v0_1 = -14784824;
+                }
+                this.a0.setTextColor(v0_1);
+                if (this.i0) {
+                    this.b0.setVisibility(0);
+                }
+                this.Z.setVisibility(0);
+            } else {
+                this.Y.setText(com.mycompany.app.soulbrowser.R$string.no_image);
+                this.a0.setActivated(1);
+                this.a0.setText(com.mycompany.app.soulbrowser.R$string.close);
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    v0_1 = -16777216;
+                }
+                this.a0.setTextColor(v0_1);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void u(int p10)
+    {
+        if (this.V != null) {
+            int v0_2 = this.c0;
+            if (v0_2 != 2) {
+                if (p10 != -1) {
+                    if (p10 != 100) {
+                        if (this.j0 != p10) {
+                            this.j0 = p10;
+                            this.k0 = 0;
+                            if (p10 < 30) {
+                                this.m.postDelayed(new com.mycompany.app.dialog.DialogLoadHmg$6(this), 400);
+                                return;
+                            }
+                        } else {
+                            if (!this.l0) {
+                                int v0_4 = System.currentTimeMillis();
+                                long v7 = this.k0;
+                                if (v7 != 0) {
+                                    if ((v0_4 - v7) > 5000) {
+                                        this.l0 = 1;
+                                        this.W.setText(com.mycompany.app.soulbrowser.R$string.server_delay);
+                                    }
+                                } else {
+                                    this.k0 = v0_4;
+                                }
+                            }
+                            this.m.postDelayed(new com.mycompany.app.dialog.DialogLoadHmg$5(this), 400);
+                            return;
+                        }
+                    }
+                } else {
+                    this.j0 = p10;
+                    this.m0 = 1;
+                }
+                if (v0_2 == 0) {
+                    this.c0 = 1;
+                    this.m.postDelayed(new com.mycompany.app.dialog.DialogLoadHmg$7(this), 200);
+                    if (!this.l0) {
+                        this.W.setText(com.mycompany.app.soulbrowser.R$string.loading);
+                    }
+                    int v1_6;
+                    this.Y.setVisibility(8);
+                    this.a0.setActivated(1);
+                    this.a0.setText(com.mycompany.app.soulbrowser.R$string.cancel);
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        v1_6 = -16777216;
+                    } else {
+                        v1_6 = -328966;
+                    }
+                    this.a0.setTextColor(v1_6);
+                    this.b0.setVisibility(8);
+                    return;
+                } else {
+                    return;
+                }
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+}

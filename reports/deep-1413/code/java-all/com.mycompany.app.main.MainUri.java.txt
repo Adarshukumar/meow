@@ -1,0 +1,607 @@
+package com.mycompany.app.main;
+public class MainUri {
+
+    public static String a(android.net.Uri p3)
+    {
+        try {
+            String v1 = android.provider.DocumentsContract.getTreeDocumentId(p3);
+        } catch (String v3_2) {
+            v3_2.printStackTrace();
+            return 0;
+        }
+        if (!android.text.TextUtils.isEmpty(v1)) {
+            String v3_3 = android.provider.DocumentsContract.buildDocumentUriUsingTree(p3, v1);
+            if (v3_3 != null) {
+                return v3_3.toString();
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public static boolean b(android.content.Context p5, String p6, String p7, boolean p8, boolean p9)
+    {
+        int v1 = 0;
+        if ((!android.text.TextUtils.isEmpty(p6)) && (!android.text.TextUtils.isEmpty(p7))) {
+            int v2_0;
+            byte[] v0_1 = 0;
+            if (p8 == 0) {
+                v2_0 = com.mycompany.app.main.MainUtil.Y0(p6);
+                Exception v5_1;
+                if (!p9) {
+                    v5_1 = com.mycompany.app.main.MainUtil.a1(p7, 0);
+                } else {
+                    v5_1 = p5.getContentResolver().openOutputStream(android.net.Uri.parse(p7));
+                }
+                if ((p8 == 0) && (p9)) {
+                    v0_1 = com.mycompany.app.main.MainUri.d(new java.io.File(p6).length());
+                }
+                int v6_3;
+                if (v0_1 == null) {
+                    v6_3 = 8192;
+                    v0_1 = new byte[8192];
+                } else {
+                    v6_3 = v0_1.length;
+                }
+                while(true) {
+                    int v7_4 = v2_0.read(v0_1, 0, v6_3);
+                    if (v7_4 == -1) {
+                        break;
+                    }
+                    v5_1.write(v0_1, 0, v7_4);
+                }
+                v1 = 1;
+            } else {
+                v2_0 = p5.getContentResolver().openInputStream(android.net.Uri.parse(p6));
+            }
+            if (v5_1 != null) {
+                try {
+                    v5_1.close();
+                } catch (Exception v5_3) {
+                    v5_3.printStackTrace();
+                }
+            }
+            if (v2_0 != 0) {
+                try {
+                    v2_0.close();
+                } catch (Exception v5_4) {
+                    v5_4.printStackTrace();
+                }
+            }
+        }
+        return v1;
+    }
+
+    public static com.mycompany.app.main.MainUri$UriItem c(android.content.Context p11, String p12, String p13, String p14)
+    {
+        android.net.Uri v2_0 = "application/octet-stream";
+        com.mycompany.app.main.MainUri$UriItem v3_0 = 0;
+        if (!com.mycompany.app.main.MainUri.q(p12)) {
+            if ((p11 != null) && (!android.text.TextUtils.isEmpty(p14))) {
+                if (!android.text.TextUtils.isEmpty(p12)) {
+                    Exception v0_3 = com.google.android.gms.internal.ads.f.i(p12);
+                    if (v0_3 != null) {
+                        android.content.ContentValues v4_1 = com.mycompany.app.main.MainUtil.T0(p14);
+                        String v5_0 = com.mycompany.app.main.MainUtil.l2(v4_1);
+                        if (!android.text.TextUtils.isEmpty(v5_0)) {
+                            if (!com.mycompany.app.compress.Compress.H(v4_1)) {
+                                v2_0 = v5_0;
+                            } else {
+                            }
+                        }
+                        android.content.ContentValues v4_0 = new android.content.ContentValues();
+                        if (!android.text.TextUtils.isEmpty(p13)) {
+                            com.mycompany.app.main.MainUri$UriItem v3_3 = new StringBuilder();
+                            v3_3.append(android.os.Environment.DIRECTORY_DOWNLOADS);
+                            v3_3.append("/");
+                            v3_3.append(p13);
+                            v4_0.put("relative_path", v3_3.toString());
+                        }
+                        v4_0.put("_display_name", p14);
+                        v4_0.put("mime_type", v2_0);
+                        android.net.Uri v2_2 = p11.getContentResolver().insert(v0_3, v4_0);
+                        if (v2_2 == null) {
+                            String v8 = p12;
+                            Exception v6_1 = v0_3;
+                        } else {
+                            v3_0 = com.mycompany.app.main.MainUriVol.c(p11, v2_2, p12, p13, 1);
+                            return v3_0;
+                        }
+                    }
+                } else {
+                    p12 = "external_primary";
+                }
+                v3_0 = com.mycompany.app.main.MainUriVol.b(p11, v6_1, v4_0, v8, p13, com.mycompany.app.main.MainUri.g(p14));
+            }
+            return v3_0;
+        } else {
+            if ((p11 != null) && (!android.text.TextUtils.isEmpty(p12))) {
+                try {
+                    com.mycompany.app.main.MainUri$NumItem v13_3 = android.net.Uri.parse(p12);
+                } catch (Exception v0_1) {
+                    v2_0 = 0;
+                    v0_1.printStackTrace();
+                    v3_0 = com.mycompany.app.main.MainUriDoc.c(p11, v3_0, p12, v2_0, com.mycompany.app.main.MainUri.g(p14));
+                }
+                if (v13_3 != null) {
+                    try {
+                        Exception v0_5 = com.mycompany.app.main.MainUtil.T0(p14);
+                        com.mycompany.app.main.MainUri$UriItem v3_7 = com.mycompany.app.main.MainUtil.l2(v0_5);
+                    } catch (Exception v0_1) {
+                        v2_0 = v3_7;
+                        v3_0 = v13_3;
+                    }
+                    if ((!android.text.TextUtils.isEmpty(v3_7)) && (!com.mycompany.app.compress.Compress.H(v0_5))) {
+                        v2_0 = v3_7;
+                    }
+                    try {
+                        v3_0 = android.provider.DocumentsContract.createDocument(p11.getContentResolver(), v13_3, v2_0, p14);
+                    } catch (Exception v0_1) {
+                    }
+                    if (v3_0 == null) {
+                    } else {
+                        try {
+                            v3_0 = com.mycompany.app.main.MainUriDoc.d(p11, v3_0, p12, 1);
+                        } catch (Exception v0_1) {
+                        }
+                    }
+                }
+            }
+            return v3_0;
+        }
+    }
+
+    public static byte[] d(long p4)
+    {
+        if (p4 > 8192) {
+            int v5;
+            if (p4 >= ((long) 40960)) {
+                v5 = 8192;
+            } else {
+                v5 = ((int) p4);
+            }
+            try {
+                Exception v4_1 = new byte[v5];
+                return v4_1;
+            } catch (Exception v4_3) {
+                v4_3.printStackTrace();
+                if (v5 > 8192) {
+                    try {
+                        Exception v4_4 = new byte[8192];
+                        return v4_4;
+                    } catch (Exception v4_6) {
+                        v4_6.printStackTrace();
+                    } catch (Exception v4_5) {
+                        v4_5.printStackTrace();
+                    }
+                }
+                Exception v4_7 = new byte[8192];
+                return v4_7;
+            } catch (Exception v4_2) {
+                v4_2.printStackTrace();
+            }
+        } else {
+            Exception v4_8 = new byte[8192];
+            return v4_8;
+        }
+    }
+
+    public static androidx.documentfile.provider.DocumentFile e(android.content.Context p2, String p3)
+    {
+        if ((p2 != null) && (!android.text.TextUtils.isEmpty(p3))) {
+            try {
+                return androidx.documentfile.provider.DocumentFile.b(p2, android.net.Uri.parse(p3));
+            } catch (Exception v2_1) {
+                v2_1.printStackTrace();
+            }
+        }
+        return 0;
+    }
+
+    public static java.util.ArrayList f(android.content.Context p9, String p10)
+    {
+        java.util.ArrayList v1_0 = 0;
+        if ((p9 != 0) && (!android.text.TextUtils.isEmpty(p10))) {
+            try {
+                Exception v10_4 = android.net.Uri.parse(p10);
+                int v9_1 = p9.getContentResolver().query(android.provider.DocumentsContract.buildChildDocumentsUriUsingTree(v10_4, android.provider.DocumentsContract.getTreeDocumentId(v10_4)), new String[] {"_display_name"}), 0, 0, 0);
+                try {
+                    if ((v9_1 == 0) || (!v9_1.moveToFirst())) {
+                        if (v9_1 != 0) {
+                            v9_1.close();
+                        }
+                    } else {
+                        Exception v10_3 = v9_1.getColumnIndex("_display_name");
+                        java.util.ArrayList v0_2 = new java.util.ArrayList();
+                        do {
+                            java.util.ArrayList v1_1 = v9_1.getString(v10_3);
+                            if (!android.text.TextUtils.isEmpty(v1_1)) {
+                                v0_2.add(v1_1);
+                            }
+                        } while(v9_1.moveToNext());
+                        v1_0 = v0_2;
+                    }
+                } catch (Exception v10_1) {
+                    v10_1.printStackTrace();
+                }
+            } catch (Exception v10_1) {
+                v9_1 = 0;
+            }
+        }
+        return v1_0;
+    }
+
+    public static com.mycompany.app.main.MainUri$NumItem g(String p8)
+    {
+        if (!android.text.TextUtils.isEmpty(p8)) {
+            String v4;
+            com.mycompany.app.main.MainUri$NumItem v0_3 = p8.lastIndexOf(".");
+            int v2_0 = 0;
+            String v3 = "";
+            if (v0_3 == -1) {
+                v4 = p8;
+            } else {
+                v4 = p8.substring(0, v0_3);
+                if (v0_3 < p8.length()) {
+                    v3 = p8.substring(v0_3);
+                }
+            }
+            if (v4.endsWith(")")) {
+                int v5_2 = v4.lastIndexOf(" (");
+                if ((v5_2 != -1) && (v5_2 < (v4.length() - 3))) {
+                    try {
+                        int v1_4 = Integer.parseInt(v4.substring((v5_2 + 2), (v4.length() - 1)));
+                        try {
+                            v4 = p8.substring(0, v5_2);
+                            v2_0 = v1_4;
+                        } catch (Exception v8_1) {
+                            v2_0 = v1_4;
+                            v8_1.printStackTrace();
+                        }
+                    } catch (Exception v8_1) {
+                    }
+                }
+            }
+            int v2_1 = (v2_0 + 1);
+            Exception v8_2 = android.support.v4.media.a.t(v4, " (");
+            int v1_6 = new StringBuilder(")");
+            v1_6.append(v3);
+            com.mycompany.app.main.MainUri$NumItem v0_5 = new com.mycompany.app.main.MainUri$NumItem();
+            v0_5.a = v4;
+            v0_5.b = v3;
+            v0_5.c = v8_2.toString();
+            v0_5.d = v1_6.toString();
+            v0_5.e = ((long) v2_1);
+            return v0_5;
+        } else {
+            return 0;
+        }
+    }
+
+    public static String h(android.content.Context p1, String p2)
+    {
+        if (!android.text.TextUtils.isEmpty(p2)) {
+            if (!com.mycompany.app.main.MainUri.q(p2)) {
+                return com.mycompany.app.main.MainUri.o(p1, p2);
+            } else {
+                return com.mycompany.app.main.MainUri.k(p1, p2);
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public static String i(android.content.Context p3, String p4)
+    {
+        String v1 = 0;
+        try {
+            Exception v3_1 = p3.getContentResolver().openFileDescriptor(android.net.Uri.parse(p4), "r");
+            try {
+                Exception v4_2 = new StringBuilder("/proc/self/fd/");
+                v4_2.append(v3_1.detachFd());
+                v1 = v4_2.toString();
+            } catch (Exception v4_3) {
+                v4_3.printStackTrace();
+            }
+            if (v3_1 != null) {
+                try {
+                    v3_1.close();
+                } catch (Exception v3_2) {
+                    v3_2.printStackTrace();
+                }
+            }
+            return v1;
+        } catch (Exception v4_3) {
+            v3_1 = 0;
+        }
+    }
+
+    public static com.mycompany.app.main.MainUri$UriItem j(android.content.Context p3, String p4, String p5)
+    {
+        if (!android.text.TextUtils.isEmpty(p4)) {
+            if (!com.mycompany.app.main.MainUri.p(p4)) {
+                return com.mycompany.app.main.MainUriDoc.d(p3, android.net.Uri.parse(p4), p5, 0);
+            } else {
+                return com.mycompany.app.main.MainUriVol.c(p3, android.net.Uri.parse(p4), p5, 0, 0);
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public static String k(android.content.Context p7, String p8)
+    {
+        if (!android.text.TextUtils.isEmpty(p8)) {
+            if (p8.endsWith("%3A")) {
+                if (!p8.endsWith("/tree/primary%3A/document/primary%3A")) {
+                    boolean v1_1 = p8.lastIndexOf("/");
+                    if ((v1_1) && (v1_1 < p8.length())) {
+                        boolean v1_2 = p8.substring(v1_1);
+                        int v3_2 = new StringBuilder("/tree");
+                        v3_2.append(v1_2);
+                        v3_2.append("/document");
+                        v3_2.append(v1_2);
+                        if (p8.endsWith(v3_2.toString())) {
+                            return p7.getString(com.mycompany.app.soulbrowser.R$string.storage_sdcard);
+                        }
+                    }
+                } else {
+                    return p7.getString(com.mycompany.app.soulbrowser.R$string.storage_device);
+                }
+            }
+            int v7_1 = com.mycompany.app.main.MainUri.e(p7, p8);
+            if ((v7_1 == 0) || (!v7_1.a())) {
+                int v5_0;
+                int v7_3 = p8.lastIndexOf("%2F");
+                int v0_2 = p8.lastIndexOf("%3A");
+                boolean v1_6 = p8.lastIndexOf("/");
+                int v2_1 = Math.max(Math.max(v7_3, v0_2), v1_6);
+                int v3_3 = 3;
+                if (v2_1 != v1_6) {
+                    v5_0 = 3;
+                } else {
+                    v5_0 = 1;
+                }
+                if (v2_1 >= 0) {
+                    int v6 = p8.length();
+                    int v5_1 = (v5_0 + v2_1);
+                    if (v5_1 >= v6) {
+                        if (v5_1 == v6) {
+                            int v7_4;
+                            if (v2_1 != v7_3) {
+                                if (v2_1 != v0_2) {
+                                    if (v2_1 != v1_6) {
+                                        v7_4 = 0;
+                                    } else {
+                                        v7_4 = Math.max(v7_3, v0_2);
+                                    }
+                                } else {
+                                    v7_4 = Math.max(v7_3, v1_6);
+                                }
+                            } else {
+                                v7_4 = Math.max(v0_2, v1_6);
+                            }
+                            if (v7_4 > 0) {
+                                if (v7_4 == v1_6) {
+                                    v3_3 = 1;
+                                }
+                                int v7_5 = (v7_4 + v3_3);
+                                if (v7_5 < v2_1) {
+                                    p8 = p8.substring(v7_5, v2_1);
+                                }
+                            }
+                        }
+                    } else {
+                        p8 = p8.substring(v5_1);
+                    }
+                }
+                return com.mycompany.app.main.MainUtil.B0(p8);
+            } else {
+                return v7_1.c();
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public static long l(android.content.Context p2, String p3)
+    {
+        try {
+            Exception v0_1 = p2.getContentResolver().openFileDescriptor(android.net.Uri.parse(p3), "r");
+            long v2_2 = v0_1.getStatSize();
+        } catch (long v2_1) {
+            v2_1.printStackTrace();
+            v2_2 = 0;
+        }
+        if (v0_1 != null) {
+            try {
+                v0_1.close();
+            } catch (Exception v0_0) {
+                v0_0.printStackTrace();
+            }
+        }
+        return v2_2;
+    }
+
+    public static String m(android.content.Context p1, String p2, java.util.List p3)
+    {
+        if (!android.text.TextUtils.isEmpty(p2)) {
+            if (!com.mycompany.app.main.MainUri.q(p2)) {
+                if ((!p3) || (p3.size() <= 0)) {
+                    if (android.os.Build$VERSION.SDK_INT < 29) {
+                        return "";
+                    } else {
+                        return "external_primary";
+                    }
+                } else {
+                    Exception v1_1 = p3.iterator();
+                    while (v1_1.hasNext()) {
+                        if (p2.equals(((String) v1_1.next()))) {
+                        }
+                    }
+                }
+            } else {
+                try {
+                    if ((p1 == null) || ((android.text.TextUtils.isEmpty(p2)) || (!androidx.documentfile.provider.DocumentFile.b(p1, android.net.Uri.parse(p2)).e()))) {
+                    }
+                } catch (Exception v1_4) {
+                    v1_4.printStackTrace();
+                }
+            }
+            return p2;
+        }
+    }
+
+    public static java.util.ArrayList n(android.content.Context p3)
+    {
+        if (android.os.Build$VERSION.SDK_INT >= 29) {
+            java.util.Iterator v3_2 = com.google.android.gms.internal.ads.f.m(p3);
+            if ((v3_2 != null) && (v3_2.size() != 0)) {
+                java.util.ArrayList v0_2 = new java.util.ArrayList();
+                java.util.Iterator v3_1 = v3_2.iterator();
+                while (v3_1.hasNext()) {
+                    String v1_3 = ((String) v3_1.next());
+                    if (!android.text.TextUtils.isEmpty(v1_3)) {
+                        if (!"external_primary".equals(v1_3)) {
+                            v0_2.add(v1_3);
+                        } else {
+                            v0_2.add(0, v1_3);
+                        }
+                    }
+                }
+                return v0_2;
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public static String o(android.content.Context p2, String p3)
+    {
+        StringBuilder v0_1 = new StringBuilder();
+        if (!"external_primary".equals(p3)) {
+            v0_1.append(p2.getString(com.mycompany.app.soulbrowser.R$string.storage_sdcard));
+        } else {
+            v0_1.append(p2.getString(com.mycompany.app.soulbrowser.R$string.storage_device));
+        }
+        v0_1.append("/");
+        v0_1.append(android.os.Environment.DIRECTORY_DOWNLOADS);
+        return v0_1.toString();
+    }
+
+    public static boolean p(String p3)
+    {
+        if (android.os.Build$VERSION.SDK_INT >= 29) {
+            if (!android.text.TextUtils.isEmpty(p3)) {
+                return p3.startsWith("content://media");
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public static boolean q(String p1)
+    {
+        if (!android.text.TextUtils.isEmpty(p1)) {
+            return p1.startsWith("content://");
+        } else {
+            return 0;
+        }
+    }
+
+    public static boolean r(android.content.Context p2, String p3)
+    {
+        boolean v0 = 0;
+        if ((p2 != null) && (!android.text.TextUtils.isEmpty(p3))) {
+            android.net.Uri v3_1 = android.net.Uri.parse(p3);
+            if (v3_1 != null) {
+                try {
+                    v0 = androidx.documentfile.provider.DocumentFile.b(p2, v3_1).f();
+                } catch (Exception v2_1) {
+                    v2_1.printStackTrace();
+                }
+            }
+        }
+        return v0;
+    }
+
+    public static boolean s(android.content.Context p1, String p2, String p3, boolean p4, boolean p5)
+    {
+        if (!com.mycompany.app.main.MainUri.p(p2)) {
+            boolean v3_1 = com.mycompany.app.main.MainUri.b(p1, p2, p3, p4, p5);
+            if (v3_1) {
+                com.mycompany.app.main.MainUtil.z(p1, p2);
+            }
+            return v3_1;
+        } else {
+            boolean v3_2 = com.mycompany.app.main.MainUri.b(p1, p2, p3, p4, p5);
+            if (v3_2) {
+                com.mycompany.app.main.MainUtil.z(p1, p2);
+            }
+            return v3_2;
+        }
+    }
+
+    public static com.mycompany.app.main.MainUri$UriItem t(android.content.Context p5, String p6, String p7)
+    {
+        com.mycompany.app.main.MainUri$UriItem v2 = 0;
+        if (!com.mycompany.app.main.MainUri.p(p6)) {
+            if ((p5 != null) && ((!android.text.TextUtils.isEmpty(p6)) && (!android.text.TextUtils.isEmpty(p7)))) {
+                try {
+                    Exception v6_2 = android.provider.DocumentsContract.renameDocument(p5.getContentResolver(), android.net.Uri.parse(p6), p7);
+                } catch (Exception v0_3) {
+                    v0_3.printStackTrace();
+                    v6_2 = v2;
+                    v2 = com.mycompany.app.main.MainUriDoc.e(p5, v6_2, com.mycompany.app.main.MainUri.g(p7));
+                }
+                if (v6_2 == null) {
+                } else {
+                    try {
+                        v2 = com.mycompany.app.main.MainUriDoc.d(p5, v6_2, 0, 0);
+                    } catch (Exception v0_3) {
+                        v2 = v6_2;
+                    }
+                }
+            }
+            return v2;
+        } else {
+            if ((p5 != null) && ((!android.text.TextUtils.isEmpty(p6)) && (!android.text.TextUtils.isEmpty(p7)))) {
+                try {
+                    Exception v0_6 = com.mycompany.app.main.MainUtil.T0(p7);
+                    String v3 = com.mycompany.app.main.MainUtil.l2(v0_6);
+                } catch (Exception v6_3) {
+                    v3 = 0;
+                    v6_3.printStackTrace();
+                    Exception v6_4 = v2;
+                    v2 = com.mycompany.app.main.MainUriVol.d(p5, v6_4, com.mycompany.app.main.MainUri.g(p7), v3);
+                }
+                if (android.text.TextUtils.isEmpty(v3)) {
+                    v3 = "application/octet-stream";
+                } else {
+                    if (com.mycompany.app.compress.Compress.H(v0_6)) {
+                    }
+                }
+                v6_4 = android.net.Uri.parse(p6);
+                try {
+                    Exception v0_9 = new android.content.ContentValues();
+                    v0_9.put("_display_name", p7);
+                    v0_9.put("mime_type", v3);
+                } catch (Exception v0_11) {
+                    v2 = v6_4;
+                    v6_3 = v0_11;
+                }
+                if (p5.getContentResolver().update(v6_4, v0_9, 0, 0) <= 0) {
+                } else {
+                    v2 = com.mycompany.app.main.MainUriVol.c(p5, v6_4, 0, 0, 0);
+                }
+            }
+            return v2;
+        }
+    }
+}

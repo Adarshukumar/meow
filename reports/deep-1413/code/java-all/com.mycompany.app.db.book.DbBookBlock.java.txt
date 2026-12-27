@@ -1,0 +1,84 @@
+package com.mycompany.app.db.book;
+public class DbBookBlock extends android.database.sqlite.SQLiteOpenHelper {
+    public static com.mycompany.app.db.book.DbBookBlock c;
+
+    public static com.mycompany.app.db.book.DbBookBlock a(android.content.Context p5)
+    {
+        if (com.mycompany.app.db.book.DbBookBlock.c == null) {
+            if (com.mycompany.app.db.book.DbBookBlock.c == null) {
+                com.mycompany.app.db.book.DbBookBlock.c = new com.mycompany.app.db.book.DbBookBlock(com.mycompany.app.main.MainUtil.Q(p5), "DbBookBlock.db", 0, 2);
+            }
+        }
+        return com.mycompany.app.db.book.DbBookBlock.c;
+    }
+
+    public static com.mycompany.app.main.MainItem$ChildItem b(android.content.Context p12, String p13, String p14)
+    {
+        if ((p12 != null) && ((!android.text.TextUtils.isEmpty(p13)) && (!android.text.TextUtils.isEmpty(p14)))) {
+            long v1_2 = System.currentTimeMillis();
+            String[] v7 = new String[] {p13, p14});
+            int v3_0 = com.mycompany.app.db.book.DbBookBlock.a(p12).getWritableDatabase();
+            long v4_0 = com.mycompany.app.db.DbUtil.d(v3_0, "DbBookBlock_table", 0, "_path=? AND _image=?", v7);
+            if (v4_0 != 0) {
+                String[] v5_1 = new android.content.ContentValues();
+                v5_1.put("_type", Integer.valueOf(0));
+                v5_1.put("_path", p13);
+                v5_1.put("_image", p14);
+                v5_1.put("_time", Long.valueOf(v1_2));
+                if (v4_0 != 1) {
+                    com.mycompany.app.db.DbUtil.e(v3_0, "DbBookBlock_table", v5_1);
+                } else {
+                    com.mycompany.app.db.DbUtil.h(v3_0, "DbBookBlock_table", v5_1, "_path=? AND _image=?", v7);
+                }
+            }
+            try {
+                long v4_3;
+                int v3_1 = com.mycompany.app.db.DbUtil.g(v3_0, "DbBookBlock_table", new String[] {"_id"}), "_path=? AND _image=?", v7, 0);
+                try {
+                    if ((v3_1 == 0) || (!v3_1.moveToFirst())) {
+                        v4_3 = 0;
+                        if (v3_1 != 0) {
+                            v3_1.close();
+                        }
+                        if (v4_3 > 0) {
+                            com.mycompany.app.main.MainItem$ChildItem v12_8 = new com.mycompany.app.main.MainItem$ChildItem();
+                            v12_8.w = v4_3;
+                            v12_8.g = p13;
+                            v12_8.h = p14;
+                            v12_8.y = v1_2;
+                            v12_8.c = 0;
+                            v12_8.t = -460552;
+                            v12_8.u = com.mycompany.app.soulbrowser.R$drawable.outline_public_black_24;
+                            v12_8.D = com.mycompany.app.main.MainUtil.r1(v1_2, 0, "yyyy.MM.dd");
+                            v12_8.E = com.mycompany.app.main.MainUtil.x1(p13, 0);
+                            return v12_8;
+                        } else {
+                            return 0;
+                        }
+                    } else {
+                        v4_3 = v3_1.getLong(v3_1.getColumnIndex("_id"));
+                    }
+                } catch (com.mycompany.app.main.MainItem$ChildItem v12_4) {
+                    v12_4.printStackTrace();
+                }
+            } catch (com.mycompany.app.main.MainItem$ChildItem v12_4) {
+                v3_1 = 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final void onCreate(android.database.sqlite.SQLiteDatabase p2)
+    {
+        p2.execSQL("CREATE TABLE DbBookBlock_table (_id INTEGER PRIMARY KEY, _type INTEGER, _path TEXT, _image TEXT, _icon BLOB, _time INTEGER, _rsv1 TEXT, _rsv2 TEXT, _rsv3 TEXT, _rsv4 INTEGER, _rsv5 INTEGER, _rsv6 INTEGER);");
+        return;
+    }
+
+    public final void onUpgrade(android.database.sqlite.SQLiteDatabase p1, int p2, int p3)
+    {
+        p1.execSQL("DROP TABLE IF EXISTS DbBookBlock_table");
+        p1.execSQL("CREATE TABLE DbBookBlock_table (_id INTEGER PRIMARY KEY, _type INTEGER, _path TEXT, _image TEXT, _icon BLOB, _time INTEGER, _rsv1 TEXT, _rsv2 TEXT, _rsv3 TEXT, _rsv4 INTEGER, _rsv5 INTEGER, _rsv6 INTEGER);");
+        return;
+    }
+}

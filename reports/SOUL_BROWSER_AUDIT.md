@@ -293,7 +293,21 @@ rea inspect-android-class  "<exact class, e.g. com.mycompany.app.web.WebViewActi
 rea decompile-all --help    # export pseudocode of the whole DEX set when a provider matches
 ```
 
-## 10. Repo layout on this branch
+## 10. Errata / deep-dive follow-up (1.4.13 code extraction)
+
+A full decompilation of the APKMirror 1.4.13 build (`reports/deep-1413/DEEP_DIVE_1413.md`,
+652 readable Java files + complete smali zip for all 7,436 Soul classes) refined two points:
+
+- **VPN mechanism:** `VpnAdapter` uses a **DNS-over-HTTPS transport**
+  (`Tun2socks.newDoHTransport(serverUrl, serverIps, …)` +
+  `connectIntraTunnel(tunFd, "10.111.222.3:53", …)`) with 18 preset providers or a
+  custom DoH URL/IPs — not a generic SOCKS5 proxy as §4's shorthand implied.
+- **Barcode (1.4.13):** legacy GMS Vision `CameraSource`/`BarcodeDetector`, not
+  ML Kit barcode-scanner UI. Newly verified extras: Google Drive backup
+  (`GdriveManager`), the `DownParse*` site-parser fleet (M3U8/Reddit/Vimeo/Kakao/
+  Dzen/…), and the `MainDownSvcOld` (Service) + `MainDownSvcNew` (JobService) pairing.
+
+## 11. Repo layout on this branch
 
 ```
 Soul Browser v1.4.86 (Premium).apk                         ← untouched, as received (TRUMods-signed mod)

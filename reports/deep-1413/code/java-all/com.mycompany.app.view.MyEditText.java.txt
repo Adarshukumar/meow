@@ -1,0 +1,261 @@
+package com.mycompany.app.view;
+public class MyEditText extends androidx.appcompat.widget.AppCompatEditText {
+    public int A;
+    public android.graphics.Paint B;
+    public android.graphics.Rect C;
+    public boolean o;
+    public boolean p;
+    public final boolean q;
+    public final boolean r;
+    public final boolean s;
+    public final boolean t;
+    public int u;
+    public final float v;
+    public android.graphics.Paint w;
+    public boolean x;
+    public final float y;
+    public final float z;
+
+    public MyEditText(android.content.Context p8, android.util.AttributeSet p9)
+    {
+        super(p8, p9);
+        super.o = 1;
+        if (p9 != null) {
+            android.content.res.TypedArray v9_1 = p8.obtainStyledAttributes(p9, com.mycompany.app.soulbrowser.R$styleable.MyLine);
+            int v2_0 = 0;
+            super.q = v9_1.getBoolean(com.mycompany.app.soulbrowser.R$styleable.MyLine_lineUp, 0);
+            super.r = v9_1.getBoolean(com.mycompany.app.soulbrowser.R$styleable.MyLine_lineDn, 0);
+            super.s = v9_1.getBoolean(com.mycompany.app.soulbrowser.R$styleable.MyLine_lineLt, 0);
+            super.t = v9_1.getBoolean(com.mycompany.app.soulbrowser.R$styleable.MyLine_lineRt, 0);
+            super.u = v9_1.getDimensionPixelSize(com.mycompany.app.soulbrowser.R$styleable.MyLine_linePad, 0);
+            if ((super.q) || ((super.r) || ((super.s) || (super.t)))) {
+                v2_0 = 1;
+            }
+            super.p = v2_0;
+            if (v2_0 != 0) {
+                int v2_2 = v9_1.getColor(com.mycompany.app.soulbrowser.R$styleable.MyLine_lineColor, -2434342);
+                float v4_2 = ((float) v9_1.getDimensionPixelSize(com.mycompany.app.soulbrowser.R$styleable.MyLine_lineSize, 1));
+                if ((v2_2 != 0) && (v4_2 != 0)) {
+                    if ((com.mycompany.app.main.MainApp.B1) && (v2_2 == -2434342)) {
+                        v2_2 = -12632257;
+                    }
+                    super.v = (v4_2 / 1073741824);
+                    android.graphics.Paint v5_5 = new android.graphics.Paint();
+                    super.w = v5_5;
+                    v5_5.setAntiAlias(1);
+                    super.w.setStyle(android.graphics.Paint$Style.STROKE);
+                    super.w.setColor(v2_2);
+                    super.w.setStrokeWidth(v4_2);
+                }
+            }
+            android.graphics.Paint v8_6;
+            super.x = 1;
+            super.z = com.mycompany.app.main.MainUtil.E(p8, 1073741824);
+            super.y = ((super.z / 1073741824) + com.mycompany.app.main.MainUtil.E(p8, 1102053376));
+            if (!com.mycompany.app.main.MainApp.B1) {
+                v8_6 = -14784824;
+            } else {
+                v8_6 = -328966;
+            }
+            super.A = v8_6;
+            android.graphics.Paint v8_8 = new android.graphics.Paint();
+            super.B = v8_8;
+            v8_8.setAntiAlias(1);
+            super.B.setStyle(android.graphics.Paint$Style.STROKE);
+            super.B.setColor(super.A);
+            if ((super.A != -2434342) && (!com.mycompany.app.main.MainApp.B1)) {
+                super.B.setStrokeWidth(super.z);
+            } else {
+                super.B.setStrokeWidth((super.z / 1073741824));
+            }
+            v9_1.recycle();
+        }
+        super.C = new android.graphics.Rect();
+        com.mycompany.app.main.MainUtil.G4(super);
+        return;
+    }
+
+    public final void c()
+    {
+        this.o = 0;
+        this.w = 0;
+        this.B = 0;
+        this.C = 0;
+        return;
+    }
+
+    public final void d()
+    {
+        android.graphics.Paint v0_0 = this.B;
+        if (v0_0 != null) {
+            float v1_0 = this.A;
+            int v3 = -12632257;
+            if (!com.mycompany.app.main.MainApp.B1) {
+                if (v1_0 != -328966) {
+                    if (v1_0 != -12632257) {
+                        v3 = v1_0;
+                    } else {
+                        v3 = -2434342;
+                    }
+                } else {
+                    v3 = -14784824;
+                }
+            } else {
+                if (v1_0 != -14784824) {
+                    if (v1_0 != -2434342) {
+                    }
+                } else {
+                    v3 = -328966;
+                }
+            }
+            if (v1_0 != v3) {
+                this.A = v3;
+                v0_0.setColor(v3);
+                if ((this.A != -2434342) && (!com.mycompany.app.main.MainApp.B1)) {
+                    this.B.setStrokeWidth(this.z);
+                } else {
+                    this.B.setStrokeWidth((this.z / 1073741824));
+                }
+                this.invalidate();
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void invalidate()
+    {
+        if (this.o) {
+            super.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onDraw(android.graphics.Canvas p12)
+    {
+        if (this.o) {
+            int v2_1;
+            super.onDraw(p12);
+            int v0_1 = this.getWidth();
+            float v1_0 = this.getHeight();
+            int v2_2 = this.C;
+            if (v2_2 == 0) {
+                v2_1 = 0;
+            } else {
+                p12.getClipBounds(v2_2);
+                v2_1 = this.C.left;
+            }
+            if (v2_1 != 0) {
+                p12.save();
+                p12.translate(((float) v2_1), 0);
+            }
+            if (this.p) {
+                float v9_0 = this.w;
+                if (v9_0 != 0) {
+                    if (this.q) {
+                        float v3_3 = this.u;
+                        float v8_0 = this.v;
+                        p12.drawLine(((float) v3_3), v8_0, ((float) (v0_1 - v3_3)), v8_0, v9_0);
+                    }
+                    if (this.r) {
+                        float v3_6 = this.u;
+                        float v4_2 = ((float) v1_0);
+                        float v6_1 = this.v;
+                        p12.drawLine(((float) v3_6), (v4_2 - v6_1), ((float) (v0_1 - v3_6)), (v4_2 - v6_1), this.w);
+                    }
+                    if (this.s) {
+                        int v7_3 = this.v;
+                        p12.drawLine(v7_3, 0, v7_3, ((float) v1_0), this.w);
+                    }
+                    if (this.t) {
+                        float v3_11 = ((float) v0_1);
+                        float v4_5 = this.v;
+                        p12.drawLine((v3_11 - v4_5), 0, (v3_11 - v4_5), ((float) v1_0), this.w);
+                    }
+                }
+            }
+            if (this.x) {
+                float v9_4 = this.B;
+                if (v9_4 != 0) {
+                    float v8_4 = ((((float) v1_0) / 1073741824) + this.y);
+                    p12.drawLine(0, v8_4, ((float) v0_1), v8_4, v9_4);
+                }
+            }
+            if (v2_1 != 0) {
+                p12.restore();
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public void setDrawEline(boolean p2)
+    {
+        if (this.x != p2) {
+            this.x = p2;
+            this.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public void setDrawLine(boolean p2)
+    {
+        if (this.p != p2) {
+            this.p = p2;
+            this.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public void setElineColor(int p4)
+    {
+        float v0_0 = this.B;
+        if (v0_0 != 0) {
+            if (com.mycompany.app.main.MainApp.B1) {
+                if (p4 != -14784824) {
+                    if (p4 == -2434342) {
+                        p4 = -12632257;
+                    }
+                } else {
+                    p4 = -328966;
+                }
+            }
+            if (this.A != p4) {
+                this.A = p4;
+                v0_0.setColor(p4);
+                if ((this.A != -2434342) && (!com.mycompany.app.main.MainApp.B1)) {
+                    this.B.setStrokeWidth(this.z);
+                } else {
+                    this.B.setStrokeWidth((this.z / 1073741824));
+                }
+                this.invalidate();
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public void setLinePad(int p2)
+    {
+        if (this.u != p2) {
+            this.u = p2;
+            this.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+}

@@ -1,0 +1,379 @@
+package com.mycompany.app.dialog;
+public class DialogListBook extends com.mycompany.app.view.MyDialogNormal {
+    public static final synthetic int E;
+    public com.mycompany.app.main.MainListView A;
+    public android.widget.PopupMenu B;
+    public com.mycompany.app.main.MainListView$ListViewConfig C;
+    public String D;
+    public com.mycompany.app.main.MainActivity u;
+    public android.content.Context v;
+    public final int w;
+    public String x;
+    public com.mycompany.app.dialog.DialogListBook$ListBookListener y;
+    public com.mycompany.app.view.MyStatusRelative z;
+
+    public DialogListBook(com.mycompany.app.main.MainActivity p2, com.mycompany.app.main.MainListView$ListViewConfig p3, String p4, com.mycompany.app.dialog.DialogListBook$ListBookListener p5)
+    {
+        int v0_1;
+        if (!com.mycompany.app.main.MainApp.B1) {
+            v0_1 = com.mycompany.app.soulbrowser.R$style.DialogFullTheme;
+        } else {
+            v0_1 = com.mycompany.app.soulbrowser.R$style.DialogFullBlack;
+        }
+        super(p2, v0_1);
+        super.u = p2;
+        super.v = super.getContext();
+        super.w = p3.a;
+        super.x = com.mycompany.app.main.MainUtil.o6(p4);
+        super.y = p5;
+        super.C = p3;
+        super.D = p4;
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_list_book, new com.mycompany.app.dialog.DialogListBook$1(super));
+        return;
+    }
+
+    public static void g(com.mycompany.app.dialog.DialogListBook p12, boolean p13)
+    {
+        if (p12.A != null) {
+            int v13_2;
+            if (p13 == 0) {
+                v13_2 = p12.x;
+            } else {
+                v13_2 = com.mycompany.app.main.MainUtil.B1(p12.x, 1);
+            }
+            if (!android.text.TextUtils.isEmpty(v13_2)) {
+                long v0_5;
+                long v0_2 = p12.w;
+                if (v0_2 != 19) {
+                    if (v0_2 != 20) {
+                        if (v0_2 != 21) {
+                            if (v0_2 != 22) {
+                                if (v0_2 != 26) {
+                                    if (v0_2 != 27) {
+                                        if (v0_2 != 28) {
+                                            if (v0_2 != 29) {
+                                                v0_5 = 0;
+                                            } else {
+                                                long v0_34 = p12.v;
+                                                if ((v0_34 != 0) && (!android.text.TextUtils.isEmpty(v13_2))) {
+                                                    try {
+                                                        android.database.Cursor v2_8 = com.mycompany.app.db.DbUtil.g(com.mycompany.app.db.book.DbBookTrans.b(v0_34).getWritableDatabase(), "DbBookTrans_table", new String[] {"_id"}), "_path=?", new String[] {v13_2}), 0);
+                                                    } catch (long v0_38) {
+                                                        v0_38.printStackTrace();
+                                                        v0_5 = 0;
+                                                        if (v2_8 != null) {
+                                                            v2_8.close();
+                                                        }
+                                                    }
+                                                    if ((v2_8 == null) || (!v2_8.moveToFirst())) {
+                                                    } else {
+                                                        v0_5 = v2_8.getLong(v2_8.getColumnIndex("_id"));
+                                                    }
+                                                }
+                                            }
+                                        } else {
+                                            long v0_40 = p12.v;
+                                            if ((v0_40 != 0) && (!android.text.TextUtils.isEmpty(v13_2))) {
+                                                try {
+                                                    android.database.Cursor v2_9 = com.mycompany.app.db.DbUtil.g(com.mycompany.app.db.book.DbBookTmem.b(v0_40).getWritableDatabase(), "DbBookTmem_table", new String[] {"_id"}), "_path=?", new String[] {v13_2}), 0);
+                                                } catch (long v0_43) {
+                                                    v0_43.printStackTrace();
+                                                    v0_5 = 0;
+                                                    if (v2_9 != null) {
+                                                        v2_9.close();
+                                                    }
+                                                }
+                                                if ((v2_9 == null) || (!v2_9.moveToFirst())) {
+                                                } else {
+                                                    v0_5 = v2_9.getLong(v2_9.getColumnIndex("_id"));
+                                                }
+                                            }
+                                        }
+                                    } else {
+                                        long v0_46 = p12.v;
+                                        if ((v0_46 != 0) && (!android.text.TextUtils.isEmpty(v13_2))) {
+                                            try {
+                                                android.database.Cursor v2_0 = com.mycompany.app.db.DbUtil.g(com.mycompany.app.db.book.DbBookJava.a(v0_46).getWritableDatabase(), "DbBookJava_table", new String[] {"_id"}), "_path=?", new String[] {v13_2}), 0);
+                                            } catch (long v0_4) {
+                                                v0_4.printStackTrace();
+                                                v0_5 = 0;
+                                                if (v2_0 != null) {
+                                                    v2_0.close();
+                                                }
+                                            }
+                                            if ((v2_0 == null) || (!v2_0.moveToFirst())) {
+                                            } else {
+                                                v0_5 = v2_0.getLong(v2_0.getColumnIndex("_id"));
+                                            }
+                                        }
+                                    }
+                                } else {
+                                    long v0_7 = p12.v;
+                                    if ((v0_7 != 0) && (!android.text.TextUtils.isEmpty(v13_2))) {
+                                        try {
+                                            android.database.Cursor v2_1 = com.mycompany.app.db.DbUtil.g(com.mycompany.app.db.book.DbBookGesture.a(v0_7).getWritableDatabase(), "DbBookGesture_table", new String[] {"_id"}), "_path=?", new String[] {v13_2}), 0);
+                                        } catch (long v0_10) {
+                                            v0_10.printStackTrace();
+                                            v0_5 = 0;
+                                            if (v2_1 != null) {
+                                                v2_1.close();
+                                            }
+                                        }
+                                        if ((v2_1 == null) || (!v2_1.moveToFirst())) {
+                                        } else {
+                                            v0_5 = v2_1.getLong(v2_1.getColumnIndex("_id"));
+                                        }
+                                    }
+                                }
+                            } else {
+                                long v0_12 = p12.v;
+                                if ((v0_12 != 0) && (!android.text.TextUtils.isEmpty(v13_2))) {
+                                    try {
+                                        android.database.Cursor v2_2 = com.mycompany.app.db.DbUtil.g(com.mycompany.app.db.book.DbBookLink.a(v0_12).getWritableDatabase(), "DbBookLink_table", new String[] {"_id"}), "_path=?", new String[] {v13_2}), 0);
+                                    } catch (long v0_15) {
+                                        v0_15.printStackTrace();
+                                        v0_5 = 0;
+                                        if (v2_2 != null) {
+                                            v2_2.close();
+                                        }
+                                    }
+                                    if ((v2_2 == null) || (!v2_2.moveToFirst())) {
+                                    } else {
+                                        v0_5 = v2_2.getLong(v2_2.getColumnIndex("_id"));
+                                    }
+                                }
+                            }
+                        } else {
+                            long v0_17 = p12.v;
+                            if ((v0_17 != 0) && (!android.text.TextUtils.isEmpty(v13_2))) {
+                                try {
+                                    android.database.Cursor v2_3 = com.mycompany.app.db.DbUtil.g(com.mycompany.app.db.book.DbBookPop.b(v0_17).getWritableDatabase(), "DbBookPop_table", new String[] {"_id"}), "_path=?", new String[] {v13_2}), 0);
+                                } catch (long v0_20) {
+                                    v0_20.printStackTrace();
+                                    v0_5 = 0;
+                                    if (v2_3 != null) {
+                                        v2_3.close();
+                                    }
+                                }
+                                if ((v2_3 == null) || (!v2_3.moveToFirst())) {
+                                } else {
+                                    v0_5 = v2_3.getLong(v2_3.getColumnIndex("_id"));
+                                }
+                            }
+                        }
+                    } else {
+                        long v0_22 = p12.v;
+                        if ((v0_22 != 0) && (!android.text.TextUtils.isEmpty(v13_2))) {
+                            try {
+                                android.database.Cursor v2_4 = com.mycompany.app.db.DbUtil.g(com.mycompany.app.db.book.DbBookOver.b(v0_22).getWritableDatabase(), "DbBookOver_table", new String[] {"_id"}), "_path=?", new String[] {v13_2}), 0);
+                            } catch (long v0_25) {
+                                v0_25.printStackTrace();
+                                v0_5 = 0;
+                                if (v2_4 != null) {
+                                    v2_4.close();
+                                }
+                            }
+                            if ((v2_4 == null) || (!v2_4.moveToFirst())) {
+                            } else {
+                                v0_5 = v2_4.getLong(v2_4.getColumnIndex("_id"));
+                            }
+                        }
+                    }
+                } else {
+                    long v0_27 = p12.v;
+                    if ((v0_27 != 0) && (!android.text.TextUtils.isEmpty(v13_2))) {
+                        try {
+                            android.database.Cursor v2_5 = com.mycompany.app.db.DbUtil.g(com.mycompany.app.db.book.DbBookAds.a(v0_27).getWritableDatabase(), "DbBookAds_table", new String[] {"_id"}), "_path=?", new String[] {v13_2}), 0);
+                        } catch (long v0_30) {
+                            v0_30.printStackTrace();
+                            v0_5 = 0;
+                            if (v2_5 != null) {
+                                v2_5.close();
+                            }
+                        }
+                        if ((v2_5 == null) || (!v2_5.moveToFirst())) {
+                        } else {
+                            v0_5 = v2_5.getLong(v2_5.getColumnIndex("_id"));
+                        }
+                    }
+                }
+                if (v0_5 <= 0) {
+                    long v0_33 = new com.mycompany.app.main.MainItem$ChildItem();
+                    v0_33.w = -1;
+                    v0_33.g = v13_2;
+                    v0_33.h = v13_2;
+                    p12.A.k0(v0_33);
+                } else {
+                    com.mycompany.app.main.MainUtil.x7(p12.v, com.mycompany.app.soulbrowser.R$string.already_added);
+                    p12.A.D(v0_5, 0);
+                }
+            } else {
+                com.mycompany.app.main.MainUtil.x7(p12.v, com.mycompany.app.soulbrowser.R$string.invalid_url);
+            }
+        }
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.v != null) {
+            int v1_2 = this.B;
+            if (v1_2 != 0) {
+                v1_2.dismiss();
+                this.B = 0;
+            }
+            int v1_3 = this.u;
+            if (v1_3 != 0) {
+                v1_3.c0(0, 0);
+                this.u = 0;
+            }
+            this.v = 0;
+            this.y = 0;
+            com.mycompany.app.main.MainListView v0_1 = this.A;
+            if (v0_1 != null) {
+                v0_1.J(1);
+                this.A.H();
+                this.A = 0;
+            }
+            this.x = 0;
+            this.z = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final boolean dispatchTouchEvent(android.view.MotionEvent p3)
+    {
+        if (this.c) {
+            com.mycompany.app.main.MainListView v0_1 = this.A;
+            if (v0_1 != null) {
+                v0_1.m(p3);
+                try {
+                    return super.dispatchTouchEvent(p3);
+                } catch (Exception v3_2) {
+                    v3_2.printStackTrace();
+                    return 0;
+                }
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final boolean h(int p4, int p5, android.content.Intent p6)
+    {
+        if (p4 != 9) {
+            return 0;
+        } else {
+            if ((p5 == -1) && (p6 != null)) {
+                int v5_7 = p6.getData();
+                if (v5_7 != 0) {
+                    String v6_1 = v5_7.toString();
+                    if (!android.text.TextUtils.isEmpty(v6_1)) {
+                        com.mycompany.app.main.MainUtil.R6(this.v, v5_7);
+                        int v5_2 = com.mycompany.app.main.MainUri.k(this.v, v6_1);
+                        if (this.A != null) {
+                            if (!android.text.TextUtils.isEmpty(v5_2)) {
+                                long v1_5 = v5_2.lastIndexOf(".");
+                                if ((v1_5 != -1) && (com.mycompany.app.compress.Compress.J(v5_2.substring((v1_5 + 1)).toLowerCase(java.util.Locale.US)))) {
+                                    if (com.mycompany.app.main.MainUri.r(this.v, v6_1)) {
+                                        this.A.g0(0, 1);
+                                        this.f(new com.mycompany.app.dialog.DialogListBook$7(this, v6_1, v5_2));
+                                    } else {
+                                        com.mycompany.app.main.MainUtil.x7(this.v, com.mycompany.app.soulbrowser.R$string.invalid_file);
+                                    }
+                                    return 1;
+                                }
+                            }
+                            com.mycompany.app.main.MainUtil.x7(this.v, com.mycompany.app.soulbrowser.R$string.invalid_file);
+                        }
+                    } else {
+                        com.mycompany.app.main.MainUtil.x7(this.v, com.mycompany.app.soulbrowser.R$string.invalid_file);
+                        return 1;
+                    }
+                } else {
+                    com.mycompany.app.main.MainUtil.x7(this.v, com.mycompany.app.soulbrowser.R$string.invalid_file);
+                    return 1;
+                }
+            }
+            return 1;
+        }
+    }
+
+    public final void i(android.content.res.Configuration p3)
+    {
+        android.view.Window v0_0 = this.A;
+        if (v0_0 != null) {
+            if (v0_0.T(p3)) {
+                com.mycompany.app.view.MyStatusRelative v3_2 = this.z;
+                if (v3_2 != null) {
+                    int v1_0;
+                    android.view.Window v0_1 = this.getWindow();
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        v1_0 = -460552;
+                    } else {
+                        v1_0 = -16777216;
+                    }
+                    v3_2.b(v0_1, v1_0);
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void j(boolean p2)
+    {
+        com.mycompany.app.main.MainListView v0 = this.A;
+        if (v0 != null) {
+            v0.J(p2);
+        }
+        return;
+    }
+
+    public final void k(boolean p3)
+    {
+        com.mycompany.app.main.MainListView v0 = this.A;
+        if (v0 != null) {
+            v0.K(p3, 0);
+        }
+        return;
+    }
+
+    public final void l(boolean p4)
+    {
+        com.mycompany.app.main.MainListView v0 = this.A;
+        if (v0 != null) {
+            v0.g0(0, p4);
+        }
+        return;
+    }
+
+    public final void m()
+    {
+        android.os.Handler v0 = this.m;
+        if (v0 != null) {
+            v0.post(new com.mycompany.app.dialog.DialogListBook$3(this));
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onBackPressed()
+    {
+        boolean v0_0 = this.A;
+        if ((!v0_0) || (!v0_0.G())) {
+            this.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+}

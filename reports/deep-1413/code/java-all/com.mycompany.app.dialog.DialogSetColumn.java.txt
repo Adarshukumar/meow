@@ -1,0 +1,144 @@
+package com.mycompany.app.dialog;
+public class DialogSetColumn extends com.mycompany.app.view.MyDialogBottom {
+    public static final int[] c0;
+    public static final int[] d0;
+    public android.app.Activity S;
+    public android.content.Context T;
+    public com.mycompany.app.dialog.DialogSetFull$DialogApplyListener U;
+    public final boolean V;
+    public com.mycompany.app.view.MyRecyclerView W;
+    public com.mycompany.app.view.MyLineText X;
+    public com.mycompany.app.setting.SettingListAdapter Y;
+    public android.widget.PopupMenu Z;
+    public int a0;
+    public int b0;
+
+    static DialogSetColumn()
+    {
+        int[] v0_1 = new int[6];
+        v0_1 = {2, 3, 4, 5, 6, 7};
+        com.mycompany.app.dialog.DialogSetColumn.c0 = v0_1;
+        int[] v0_3 = new int[9];
+        v0_3 = {2, 3, 4, 5, 6, 7, 8, 9, 10};
+        com.mycompany.app.dialog.DialogSetColumn.d0 = v0_3;
+        return;
+    }
+
+    public DialogSetColumn(com.mycompany.app.setting.CastActivity p1, boolean p2)
+    {
+        super(p1);
+        super.S = p1;
+        super.T = super.getContext();
+        super.U = 0;
+        super.V = p2;
+        if (p2 == null) {
+            super.a0 = com.mycompany.app.pref.PrefZtri.b0;
+            super.b0 = com.mycompany.app.pref.PrefZtri.c0;
+        } else {
+            super.a0 = com.mycompany.app.pref.PrefMain.s;
+        }
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_set_list, new com.mycompany.app.dialog.DialogSetColumn$1(super));
+        return;
+    }
+
+    public static String t(int p1)
+    {
+        return android.support.v4.media.a.f("", p1);
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.T != null) {
+            com.mycompany.app.setting.SettingListAdapter v0_4 = this.Z;
+            if (v0_4 != null) {
+                v0_4.dismiss();
+                this.Z = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_5 = this.W;
+            if (v0_5 != null) {
+                v0_5.m0();
+                this.W = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_1 = this.X;
+            if (v0_1 != null) {
+                v0_1.q();
+                this.X = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_2 = this.Y;
+            if (v0_2 != null) {
+                v0_2.w();
+                this.Y = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.U = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void u(com.mycompany.app.setting.SettingListAdapter$ViewHolder p7, int p8)
+    {
+        com.mycompany.app.dialog.DialogSetColumn$4 v0_0 = this.Z;
+        if (v0_0 == null) {
+            if (v0_0 != null) {
+                v0_0.dismiss();
+                this.Z = 0;
+            }
+            if (p7 != null) {
+                android.os.Handler v7_6 = p7.C;
+                if (v7_6 != null) {
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        this.Z = new android.widget.PopupMenu(this.S, v7_6);
+                    } else {
+                        this.Z = new android.widget.PopupMenu(new android.view.ContextThemeWrapper(this.S, com.mycompany.app.soulbrowser.R$style.MenuThemeDark), v7_6);
+                    }
+                    android.os.Handler v7_2 = this.Z.getMenu();
+                    if (p8 != 1) {
+                        int v2_1 = 0;
+                        while (v2_1 < 6) {
+                            int v3_4;
+                            int v3_3 = com.mycompany.app.dialog.DialogSetColumn.c0[v2_1];
+                            android.view.MenuItem v4_2 = v7_2.add(0, v2_1, 0, com.mycompany.app.dialog.DialogSetColumn.t(v3_3)).setCheckable(1);
+                            if (this.a0 != v3_3) {
+                                v3_4 = 0;
+                            } else {
+                                v3_4 = 1;
+                            }
+                            v4_2.setChecked(v3_4);
+                            v2_1++;
+                        }
+                    } else {
+                        int v2_2 = 0;
+                        while (v2_2 < 9) {
+                            int v3_8;
+                            int v3_7 = com.mycompany.app.dialog.DialogSetColumn.d0[v2_2];
+                            android.view.MenuItem v4_5 = v7_2.add(0, v2_2, 0, com.mycompany.app.dialog.DialogSetColumn.t(v3_7)).setCheckable(1);
+                            if (this.b0 != v3_7) {
+                                v3_8 = 0;
+                            } else {
+                                v3_8 = 1;
+                            }
+                            v4_5.setChecked(v3_8);
+                            v2_2++;
+                        }
+                    }
+                    this.Z.setOnMenuItemClickListener(new com.mycompany.app.dialog.DialogSetColumn$4(this, p8));
+                    this.Z.setOnDismissListener(new com.mycompany.app.dialog.DialogSetColumn$5(this));
+                    android.os.Handler v7_5 = this.m;
+                    if (v7_5 != null) {
+                        v7_5.post(new com.mycompany.app.dialog.DialogSetColumn$6(this));
+                    } else {
+                        return;
+                    }
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+}

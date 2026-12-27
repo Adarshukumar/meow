@@ -1,0 +1,341 @@
+package com.mycompany.app.dialog;
+public class DialogWebBookSave extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int o0;
+    public com.mycompany.app.main.MainActivity S;
+    public android.content.Context T;
+    public com.mycompany.app.view.MyDialogLinear U;
+    public com.mycompany.app.view.MyRoundImage V;
+    public android.widget.TextView W;
+    public com.mycompany.app.view.MyLineLinear X;
+    public android.widget.TextView Y;
+    public com.mycompany.app.view.MyEditText Z;
+    public com.mycompany.app.view.MyLineRelative a0;
+    public android.widget.TextView b0;
+    public android.widget.TextView c0;
+    public String d0;
+    public String e0;
+    public String f0;
+    public boolean g0;
+    public com.mycompany.app.dialog.DialogWebBookSave$DialogTask h0;
+    public java.util.List i0;
+    public boolean j0;
+    public boolean k0;
+    public java.util.List l0;
+    public String m0;
+    public android.widget.PopupMenu n0;
+
+    public static void t(com.mycompany.app.dialog.DialogWebBookSave p4)
+    {
+        if ((p4.T != null) && (p4.Z != null)) {
+            if (!android.text.TextUtils.isEmpty(com.mycompany.app.pref.PrefPath.o)) {
+                int v0_1 = com.mycompany.app.main.MainUtil.N0(p4.Z, 1);
+                if (!android.text.TextUtils.isEmpty(v0_1)) {
+                    com.mycompany.app.dialog.DialogWebBookSave$DialogTask v2_1 = v0_1.getBytes();
+                    if ((v2_1 == null) || (v2_1.length <= 200)) {
+                        int v0_4 = com.mycompany.app.main.MainUtil.d3(v0_1.concat(".html"));
+                        com.mycompany.app.main.MainUtil.C4(p4.T, p4.Z);
+                        com.mycompany.app.dialog.DialogWebBookSave$DialogTask v2_5 = p4.h0;
+                        if (v2_5 != null) {
+                            v2_5.c = 1;
+                        }
+                        p4.h0 = 0;
+                        com.mycompany.app.dialog.DialogWebBookSave$DialogTask v1_2 = new com.mycompany.app.dialog.DialogWebBookSave$DialogTask(p4, v0_4);
+                        p4.h0 = v1_2;
+                        v1_2.b(p4.T);
+                    } else {
+                        com.mycompany.app.main.MainUtil.x7(p4.T, com.mycompany.app.soulbrowser.R$string.long_name);
+                    }
+                } else {
+                    com.mycompany.app.main.MainUtil.x7(p4.T, com.mycompany.app.soulbrowser.R$string.input_name);
+                }
+            } else {
+                com.mycompany.app.main.MainUtil.x7(p4.T, com.mycompany.app.soulbrowser.R$string.select_dir);
+            }
+        }
+        return;
+    }
+
+    public static String u(long p4, android.content.Context p6, String p7)
+    {
+        if ((p4 > 0) || (!android.text.TextUtils.isEmpty(p7))) {
+            String v4_1;
+            android.graphics.Bitmap v7_1 = com.mycompany.app.main.MainUtil.T3(com.mycompany.app.main.MainUtil.G1(p7));
+            if (!com.mycompany.app.main.MainUtil.I5(v7_1)) {
+                v4_1 = com.mycompany.app.db.book.DbBookWeb.e(p6, p4);
+            } else {
+                String v4_3 = new java.io.ByteArrayOutputStream();
+                v7_1.compress(android.graphics.Bitmap$CompressFormat.PNG, 0, v4_3);
+                v4_1 = v4_3.toByteArray();
+            }
+            return com.mycompany.app.main.MainUtil.g0(v4_1);
+        } else {
+            return 0;
+        }
+    }
+
+    public final void cancel()
+    {
+        this.y();
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.T != null) {
+            int v0_2 = this.h0;
+            if (v0_2 != 0) {
+                v0_2.c = 1;
+            }
+            this.h0 = 0;
+            com.mycompany.app.view.MyLineRelative v1_0 = this.n0;
+            if (v1_0 != null) {
+                v1_0.dismiss();
+                this.n0 = 0;
+            }
+            com.mycompany.app.view.MyLineRelative v1_1 = this.U;
+            if (v1_1 != null) {
+                v1_1.b();
+                this.U = 0;
+            }
+            com.mycompany.app.view.MyLineRelative v1_2 = this.V;
+            if (v1_2 != null) {
+                v1_2.l();
+                this.V = 0;
+            }
+            com.mycompany.app.view.MyLineRelative v1_3 = this.X;
+            if (v1_3 != null) {
+                v1_3.a();
+                this.X = 0;
+            }
+            com.mycompany.app.view.MyLineRelative v1_4 = this.Z;
+            if (v1_4 != null) {
+                v1_4.c();
+                this.Z = 0;
+            }
+            com.mycompany.app.view.MyLineRelative v1_5 = this.a0;
+            if (v1_5 != null) {
+                v1_5.a();
+                this.a0 = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.W = 0;
+            this.Y = 0;
+            this.b0 = 0;
+            this.c0 = 0;
+            this.d0 = 0;
+            this.e0 = 0;
+            this.f0 = 0;
+            this.i0 = 0;
+            this.l0 = 0;
+            this.m0 = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final java.util.ArrayList v(String p18)
+    {
+        if (!android.text.TextUtils.isEmpty(p18)) {
+            int v4_1;
+            java.util.ArrayList v2_2 = new java.util.ArrayList();
+            int v8_0 = new String[2];
+            if (!com.mycompany.app.pref.PrefSync.h) {
+                v4_1 = "0";
+            } else {
+                v4_1 = "1";
+            }
+            v8_0[0] = v4_1;
+            int v11_2 = 1;
+            v8_0[1] = p18;
+            try {
+                int v4_5 = com.mycompany.app.db.DbUtil.g(com.mycompany.app.db.book.DbBookWeb.g(this.T).getWritableDatabase(), "DbBookWeb_table", 0, "_secret=? AND _dir=?", v8_0, 0);
+            } catch (com.mycompany.app.dialog.DialogWebBookSave$SortHtml v0_1) {
+                v4_5 = 0;
+                v0_1.printStackTrace();
+                if (v4_5 != 0) {
+                    v4_5.close();
+                }
+                if (!this.x()) {
+                    if (!v2_2.isEmpty()) {
+                        com.mycompany.app.main.MainUtil.m(v2_2, new com.mycompany.app.dialog.DialogWebBookSave$SortHtml());
+                    }
+                    return v2_2;
+                } else {
+                    return 0;
+                }
+            }
+            if ((v4_5 == 0) || (!v4_5.moveToFirst())) {
+            } else {
+                int v5_3 = v4_5.getColumnIndex("_id");
+                int v6_2 = v4_5.getColumnIndex("_isdir");
+                int v7_1 = v4_5.getColumnIndex("_path");
+                int v8_2 = v4_5.getColumnIndex("_title");
+                int v9_2 = v4_5.getColumnIndex("_time");
+                int v13_1 = v4_5.getColumnIndex("_rsv4");
+                while(true) {
+                    StringBuilder v15_1;
+                    com.mycompany.app.dialog.DialogWebBookSave$HtmlItem v14_1 = new com.mycompany.app.dialog.DialogWebBookSave$HtmlItem();
+                    if (v4_5.getInt(v6_2) != v11_2) {
+                        v15_1 = 0;
+                    } else {
+                        v15_1 = 1;
+                    }
+                    v14_1.b = v15_1;
+                    v14_1.e = v4_5.getString(v8_2);
+                    if (!v14_1.b) {
+                        int v10_1 = v4_5.getString(v7_1);
+                        v14_1.d = v10_1;
+                        if (!android.text.TextUtils.isEmpty(v10_1)) {
+                            v14_1.f = com.mycompany.app.main.MainUtil.X3(v14_1.d);
+                            v14_1.g = v4_5.getLong(v5_3);
+                            v14_1.h = v4_5.getLong(v9_2);
+                            v14_1.i = v4_5.getLong(v13_1);
+                            v2_2.add(v14_1);
+                        } else {
+                        }
+                    } else {
+                        StringBuilder v15_5 = new StringBuilder();
+                        if (!p18.equals("/")) {
+                            v15_5.append(p18);
+                        }
+                        v15_5.append("/");
+                        v15_5.append(v14_1.e);
+                        v14_1.d = v15_5.toString();
+                    }
+                    if ((this.x()) || (!v4_5.moveToNext())) {
+                        break;
+                    }
+                    v11_2 = 1;
+                }
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final void w(java.util.List p3)
+    {
+        if ((p3 != null) && (!p3.isEmpty())) {
+            java.util.Iterator v3_1 = p3.iterator();
+            while (v3_1.hasNext()) {
+                java.util.ArrayList v0_1 = ((com.mycompany.app.dialog.DialogWebBookSave$HtmlItem) v3_1.next());
+                if (!this.x()) {
+                    if (v0_1.b) {
+                        boolean v1_3 = this.v(v0_1.d);
+                        v0_1.j = v1_3;
+                        if ((v1_3) && (!v1_3.isEmpty())) {
+                            this.w(v0_1.j);
+                        }
+                    }
+                } else {
+                    return;
+                }
+            }
+        }
+        return;
+    }
+
+    public final boolean x()
+    {
+        int v1 = 1;
+        if (!this.k0) {
+            boolean v0_1 = this.h0;
+            if ((!v0_1) || (!v0_1.c)) {
+                v1 = 0;
+            }
+            return v1;
+        } else {
+            return 1;
+        }
+    }
+
+    public final void y()
+    {
+        if ((this.c0 != null) && (this.h0 != null)) {
+            com.mycompany.app.dialog.DialogWebBookSave$DialogTask v1_2;
+            this.Z.setEnabled(0);
+            this.a0.setEnabled(0);
+            this.c0.setEnabled(0);
+            this.c0.setText(com.mycompany.app.soulbrowser.R$string.canceling);
+            if (!com.mycompany.app.main.MainApp.B1) {
+                v1_2 = -2434342;
+            } else {
+                v1_2 = -8355712;
+            }
+            this.c0.setTextColor(v1_2);
+            this.k0 = 1;
+            com.mycompany.app.dialog.DialogWebBookSave$DialogTask v1_3 = this.h0;
+            if (v1_3 != null) {
+                v1_3.c = 1;
+            }
+            this.h0 = 0;
+            return;
+        } else {
+            this.dismiss();
+            return;
+        }
+    }
+
+    public final boolean z(android.content.Context p9, java.io.BufferedWriter p10, java.util.List p11, int p12)
+    {
+        int v0 = 0;
+        if ((p11 != null) && (!p11.isEmpty())) {
+            String v1_3 = new StringBuilder();
+            String v2_9 = 0;
+            while (v2_9 < p12) {
+                v1_3.append("    ");
+                v2_9++;
+            }
+            String v1_0 = v1_3.toString();
+            String v2_1 = new StringBuilder();
+            v2_1.append(v1_0);
+            v2_1.append("<DL><p>\n");
+            p10.write(v2_1.toString());
+            String v11_1 = p11.iterator();
+            while (v11_1.hasNext()) {
+                String v2_5 = ((com.mycompany.app.dialog.DialogWebBookSave$HtmlItem) v11_1.next());
+                if (!this.x()) {
+                    if (!v2_5.b) {
+                        String v3_3 = com.mycompany.app.dialog.DialogWebBookSave.u(v2_5.g, p9, v2_5.f);
+                        StringBuilder v4_3 = new StringBuilder();
+                        v4_3.append(v1_0);
+                        v4_3.append("    <DT><A HREF=\"");
+                        v4_3.append(v2_5.d);
+                        v4_3.append("\" ADD_DATE=\"");
+                        v4_3.append(v2_5.h);
+                        v4_3.append("\" ICON=\"");
+                        v4_3.append(v3_3);
+                        v4_3.append("\">");
+                        v4_3.append(v2_5.e);
+                        v4_3.append("</A>\n");
+                        p10.write(v4_3.toString());
+                    } else {
+                        StringBuilder v4_5 = new StringBuilder();
+                        v4_5.append(v1_0);
+                        v4_5.append("    <DT><H3 ADD_DATE=\"");
+                        v4_5.append(v2_5.h);
+                        v4_5.append("\" LAST_MODIFIED=\"");
+                        v4_5.append(v2_5.h);
+                        v4_5.append("\">");
+                        v4_5.append(v2_5.e);
+                        v4_5.append("</H3>\n");
+                        p10.write(v4_5.toString());
+                        this.z(p9, p10, v2_5.j, (1 + p12));
+                    }
+                } else {
+                    return 0;
+                }
+            }
+            String v9_2 = new StringBuilder();
+            v9_2.append(v1_0);
+            v9_2.append("</DL><p>\n");
+            p10.write(v9_2.toString());
+            v0 = 1;
+        }
+        return v0;
+    }
+}

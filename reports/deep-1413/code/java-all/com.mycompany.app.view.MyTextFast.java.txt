@@ -1,0 +1,97 @@
+package com.mycompany.app.view;
+public class MyTextFast extends androidx.appcompat.widget.AppCompatTextView {
+    public int p;
+    public float q;
+    public int r;
+    public android.graphics.Paint s;
+    public android.graphics.RectF t;
+
+    public MyTextFast(android.content.Context p1, android.util.AttributeSet p2)
+    {
+        super(p1, p2);
+        super.p = 1234;
+        return;
+    }
+
+    private void setBackColor(int p4)
+    {
+        if (this.r != p4) {
+            this.r = p4;
+            if (p4 == 0) {
+                this.s = 0;
+                this.t = 0;
+            } else {
+                this.q = (com.mycompany.app.main.MainUtil.E(this.getContext(), 1065353216) + ((float) com.mycompany.app.main.MainApp.x1));
+                if (this.s == null) {
+                    float v4_3 = new android.graphics.Paint();
+                    this.s = v4_3;
+                    v4_3.setAntiAlias(1);
+                    this.s.setStyle(android.graphics.Paint$Style.FILL);
+                }
+                this.s.setColor(this.r);
+                if (this.t == null) {
+                    this.t = new android.graphics.RectF();
+                }
+                float v4_9 = this.getWidth();
+                float v0_7 = this.getHeight();
+                if ((v4_9 != 0) && (v0_7 != 0)) {
+                    this.t.set(0, 0, ((float) v4_9), (((float) v0_7) + this.q));
+                } else {
+                    return;
+                }
+            }
+            this.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onDraw(android.graphics.Canvas p4)
+    {
+        android.graphics.RectF v0 = this.t;
+        if (v0 != null) {
+            android.graphics.Paint v1 = this.s;
+            if (v1 != null) {
+                p4.drawRoundRect(v0, this.q, this.q, v1);
+            }
+        }
+        super.onDraw(p4);
+        return;
+    }
+
+    public final void onSizeChanged(int p1, int p2, int p3, int p4)
+    {
+        super.onSizeChanged(p1, p2, p3, p4);
+        android.graphics.RectF v3_1 = this.t;
+        if (v3_1 != null) {
+            v3_1.set(0, 0, ((float) p1), (((float) p2) + this.q));
+        }
+        return;
+    }
+
+    public final void q(int p1, boolean p2)
+    {
+        if (!p2) {
+            this.setBackColor(p1);
+        } else {
+            if (p1 != 0) {
+                this.setBackgroundColor(p1);
+            } else {
+                this.setBackground(0);
+            }
+        }
+        return;
+    }
+
+    public void setTextColor(int p2)
+    {
+        if (this.p != p2) {
+            this.p = p2;
+            super.setTextColor(p2);
+            return;
+        } else {
+            return;
+        }
+    }
+}

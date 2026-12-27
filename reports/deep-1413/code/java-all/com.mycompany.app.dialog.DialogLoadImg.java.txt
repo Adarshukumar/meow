@@ -1,0 +1,272 @@
+package com.mycompany.app.dialog;
+public class DialogLoadImg extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int u0;
+    public com.mycompany.app.main.MainActivity S;
+    public android.content.Context T;
+    public com.mycompany.app.dialog.DialogLoadImg$LoadImgListener U;
+    public com.mycompany.app.view.MyDialogLinear V;
+    public android.widget.TextView W;
+    public com.mycompany.app.view.MyProgressBar X;
+    public android.widget.TextView Y;
+    public com.mycompany.app.view.MyLineLinear Z;
+    public android.widget.TextView a0;
+    public com.mycompany.app.view.MyLineText b0;
+    public int c0;
+    public int d0;
+    public boolean e0;
+    public boolean f0;
+    public String g0;
+    public java.util.List h0;
+    public final boolean i0;
+    public final boolean j0;
+    public boolean k0;
+    public long l0;
+    public int m0;
+    public int n0;
+    public long o0;
+    public boolean p0;
+    public int q0;
+    public boolean r0;
+    public int s0;
+    public final Runnable t0;
+
+    public DialogLoadImg(com.mycompany.app.main.MainActivity p2, String p3, boolean p4, boolean p5, int p6, com.mycompany.app.dialog.DialogLoadImg$LoadImgListener p7)
+    {
+        super(p2);
+        super.t0 = new com.mycompany.app.dialog.DialogLoadImg$7(super);
+        super.S = p2;
+        super.T = super.getContext();
+        super.U = p7;
+        super.g0 = p3;
+        super.i0 = p4;
+        super.j0 = p5;
+        super.c0 = p6;
+        int v2_1 = 0;
+        super.d0 = 0;
+        if (p6 == 2) {
+            v2_1 = 1;
+        }
+        super.e0 = v2_1;
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_load_image, new com.mycompany.app.dialog.DialogLoadImg$1(super));
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.T != null) {
+            com.mycompany.app.web.WebLoadTask v1_1 = com.mycompany.app.web.WebLoadTask.h();
+            v1_1.e = 0;
+            int v2_1 = v1_1.c;
+            if (v2_1 != 0) {
+                v2_1.c = 1;
+            }
+            v1_1.c = 0;
+            v1_1.a = 0;
+            v1_1.b = 0;
+            v1_1.d = 0;
+            v1_1.e = 0;
+            com.mycompany.app.view.MyLineText v0_1 = this.V;
+            if (v0_1 != null) {
+                v0_1.b();
+                this.V = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_2 = this.X;
+            if (v0_2 != null) {
+                v0_2.d();
+                this.X = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_3 = this.Z;
+            if (v0_3 != null) {
+                v0_3.a();
+                this.Z = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_4 = this.b0;
+            if (v0_4 != null) {
+                v0_4.q();
+                this.b0 = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.U = 0;
+            this.W = 0;
+            this.Y = 0;
+            this.a0 = 0;
+            this.g0 = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void t(boolean p3, boolean p4, boolean p5)
+    {
+        if (this.X != null) {
+            this.d0 = 2;
+            this.W.setVisibility(8);
+            this.X.setVisibility(8);
+            this.Y.setVisibility(0);
+            int v0_1 = -328966;
+            if (p3 == null) {
+                if (p4 == 0) {
+                    if (!p5) {
+                        this.Y.setText(com.mycompany.app.soulbrowser.R$string.no_image);
+                    } else {
+                        this.Y.setText(com.mycompany.app.soulbrowser.R$string.check_network);
+                    }
+                } else {
+                    this.Y.setText(com.mycompany.app.soulbrowser.R$string.server_error);
+                }
+                this.a0.setActivated(0);
+                this.a0.setText(com.mycompany.app.soulbrowser.R$string.retry);
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    v0_1 = -14784824;
+                }
+                this.a0.setTextColor(v0_1);
+                if (this.j0) {
+                    this.b0.setVisibility(0);
+                }
+                this.Z.setVisibility(0);
+            } else {
+                this.Y.setText(com.mycompany.app.soulbrowser.R$string.no_image);
+                this.a0.setActivated(1);
+                this.a0.setText(com.mycompany.app.soulbrowser.R$string.close);
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    v0_1 = -16777216;
+                }
+                this.a0.setTextColor(v0_1);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void u(int p8)
+    {
+        if (this.V != null) {
+            if (this.d0 != 2) {
+                if (p8 != -1) {
+                    if (p8 != 100) {
+                        if (this.n0 != p8) {
+                            this.n0 = p8;
+                            this.o0 = 0;
+                            if (p8 < 30) {
+                                return;
+                            }
+                        } else {
+                            if (!this.p0) {
+                                int v0_2 = System.currentTimeMillis();
+                                long v5 = this.o0;
+                                if (v5 != 0) {
+                                    if ((v0_2 - v5) > 5000) {
+                                        this.p0 = 1;
+                                        this.W.setText(com.mycompany.app.soulbrowser.R$string.server_delay);
+                                    }
+                                } else {
+                                    this.o0 = v0_2;
+                                }
+                            }
+                            return;
+                        }
+                    }
+                } else {
+                    int v1_5;
+                    int v1_4 = com.mycompany.app.web.WebLoadTask.h().a;
+                    if (v1_4 != 0) {
+                        v1_5 = v1_4.getProgress();
+                    } else {
+                        v1_5 = 0;
+                    }
+                    this.m0 = v1_5;
+                    this.n0 = p8;
+                    this.q0 = 0;
+                }
+                if (this.d0 == 0) {
+                    if (this.c0 != 0) {
+                        if (!this.k0) {
+                            this.d0 = 1;
+                            this.m.postDelayed(new com.mycompany.app.dialog.DialogLoadImg$5(this), 200);
+                        } else {
+                            this.k0 = 0;
+                        }
+                    } else {
+                        com.mycompany.app.view.MyLineText v8_9 = com.mycompany.app.web.WebLoadTask.h();
+                        int v1_7 = this.g0;
+                        v8_9.e = 0;
+                        int v0_8 = v8_9.a;
+                        if (v0_8 != 0) {
+                            v0_8.loadUrl(v1_7);
+                        } else {
+                            com.mycompany.app.view.MyLineText v8_10 = v8_9.b;
+                            if (v8_10 != null) {
+                                v8_10.a();
+                            }
+                        }
+                    }
+                    if (!this.p0) {
+                        this.W.setText(com.mycompany.app.soulbrowser.R$string.loading);
+                    }
+                    int v1_10;
+                    this.Y.setVisibility(8);
+                    this.a0.setActivated(1);
+                    this.a0.setText(com.mycompany.app.soulbrowser.R$string.cancel);
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        v1_10 = -16777216;
+                    } else {
+                        v1_10 = -328966;
+                    }
+                    this.a0.setTextColor(v1_10);
+                    this.b0.setVisibility(8);
+                    return;
+                } else {
+                    return;
+                }
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void v(int p7, boolean p8)
+    {
+        this.s0 = p7;
+        if (!this.f0) {
+            long v0_7 = this.X;
+            if (v0_7 != 0) {
+                if (p8 == null) {
+                    com.mycompany.app.view.MyProgressBar v8_1 = Math.round(v0_7.getProgress());
+                    if (v8_1 == 100) {
+                        long v0_2 = this.q0;
+                        if ((v0_2 > 0) && (v0_2 < 3)) {
+                            this.q0 = (v0_2 + 1);
+                            v8_1 = -1;
+                        }
+                    }
+                    this.u(this.m0);
+                    if (v8_1 < p7) {
+                        long v2_1 = System.currentTimeMillis();
+                        if ((v8_1 == -1) || ((v2_1 - this.l0) > 1)) {
+                            this.X.setProgress(((float) (v8_1 + 1)));
+                        }
+                        this.l0 = v2_1;
+                    }
+                    com.mycompany.app.view.MyProgressBar v7_3 = this.t0;
+                    if ((v7_3 != null) && (this.X.getVisibility() == 0)) {
+                        this.X.post(v7_3);
+                    }
+                } else {
+                    this.W.setVisibility(0);
+                    this.X.setProgress(0);
+                    this.X.setVisibility(0);
+                    this.v(Math.max(p7, 50), 0);
+                    return;
+                }
+            }
+        }
+        return;
+    }
+}

@@ -1,0 +1,123 @@
+package com.mycompany.app.fragment;
+public class FragmentDragView extends com.mycompany.app.drag.DragListView {
+    public com.mycompany.app.fragment.FragmentExpandView$FragmentScrollListener q0;
+    public int r0;
+    public int s0;
+    public int t0;
+    public int u0;
+    public int v0;
+
+    public FragmentDragView(android.content.Context p1, android.util.AttributeSet p2)
+    {
+        super(p1, p2);
+        super.x();
+        return;
+    }
+
+    public static void w(com.mycompany.app.fragment.FragmentDragView p8, int p9, int p10, int p11)
+    {
+        int v4 = (p9 - p8.s0);
+        p8.s0 = p9;
+        int v2 = p8.r0;
+        if (v2 != 0) {
+            if (v4 <= 0) {
+                if (v4 < 0) {
+                    p8.t0 = 2;
+                }
+            } else {
+                p8.t0 = 1;
+            }
+        }
+        com.mycompany.app.fragment.FragmentExpandView$FragmentScrollListener v1 = p8.q0;
+        if (v1 != null) {
+            v1.b(v2, p9, v4, p8.t0, p10, p11);
+        }
+        return;
+    }
+
+    public final int computeVerticalScrollExtent()
+    {
+        return super.computeVerticalScrollExtent();
+    }
+
+    public final int computeVerticalScrollOffset()
+    {
+        return super.computeVerticalScrollOffset();
+    }
+
+    public final int computeVerticalScrollRange()
+    {
+        return super.computeVerticalScrollRange();
+    }
+
+    public final void dispatchDraw(android.graphics.Canvas p2)
+    {
+        int v0 = this.v0;
+        if (v0 != 0) {
+            p2.drawColor(v0);
+        }
+        super.dispatchDraw(p2);
+        return;
+    }
+
+    public final boolean dispatchTouchEvent(android.view.MotionEvent p2)
+    {
+        if (p2.getActionMasked() == 0) {
+            this.t0 = 0;
+        }
+        return super.dispatchTouchEvent(p2);
+    }
+
+    public final void onSizeChanged(int p1, int p2, int p3, int p4)
+    {
+        super.onSizeChanged(p1, p2, p3, p4);
+        com.mycompany.app.fragment.FragmentExpandView$FragmentScrollListener v1_1 = this.q0;
+        if (v1_1 != null) {
+            v1_1.a(this.r0, 0);
+        }
+        return;
+    }
+
+    public void setBackColor(int p2)
+    {
+        if (this.v0 != p2) {
+            this.v0 = p2;
+            this.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public void setFragmentScrollListener(com.mycompany.app.fragment.FragmentExpandView$FragmentScrollListener p1)
+    {
+        this.q0 = p1;
+        return;
+    }
+
+    public void setVisibility(int p2)
+    {
+        if (p2 != 0) {
+            this.setOnScrollListener(0);
+        } else {
+            this.x();
+        }
+        super.setVisibility(p2);
+        return;
+    }
+
+    public final void x()
+    {
+        this.r0 = 0;
+        this.s0 = 0;
+        this.t0 = 0;
+        if (android.os.Build$VERSION.SDK_INT < 31) {
+            this.setOverScrollMode(2);
+        }
+        this.u0 = com.mycompany.app.main.MainApp.f1;
+        this.setOutlineProvider(new com.mycompany.app.fragment.FragmentDragView$2(this));
+        this.setClipToOutline(1);
+        this.setOnScrollListener(new com.mycompany.app.fragment.FragmentDragView$1(this));
+        return;
+    }
+}

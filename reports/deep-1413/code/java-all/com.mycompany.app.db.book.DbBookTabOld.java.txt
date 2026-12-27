@@ -1,0 +1,126 @@
+package com.mycompany.app.db.book;
+public class DbBookTabOld extends android.database.sqlite.SQLiteOpenHelper {
+    public static com.mycompany.app.db.book.DbBookTabOld c;
+
+    public static com.mycompany.app.db.book.DbBookTabOld a(android.content.Context p5)
+    {
+        if (com.mycompany.app.db.book.DbBookTabOld.c == null) {
+            if (com.mycompany.app.db.book.DbBookTabOld.c == null) {
+                com.mycompany.app.db.book.DbBookTabOld.c = new com.mycompany.app.db.book.DbBookTabOld(com.mycompany.app.main.MainUtil.Q(p5), "DbBookTab2.db", 0, 1);
+            }
+        }
+        return com.mycompany.app.db.book.DbBookTabOld.c;
+    }
+
+    public static void b(android.content.Context p18, boolean p19)
+    {
+        long v1_0 = "_desk";
+        String v2 = "_title";
+        if (p18 != null) {
+            Exception v0_0;
+            com.mycompany.app.db.book.DbBookTabOld$TabOldItem v7_3 = new java.util.ArrayList();
+            long v12_0 = new String[1];
+            if (!p19) {
+                v0_0 = "0";
+            } else {
+                v0_0 = "1";
+            }
+            v12_0[0] = v0_0;
+            try {
+                String v17;
+                String v16;
+                long v14_1 = com.mycompany.app.db.DbUtil.g(com.mycompany.app.db.book.DbBookTabOld.a(p18).getWritableDatabase(), "DbBookTab2_table", 0, "_secret=?", v12_0, "_index ASC");
+            } catch (Exception v0_4) {
+                v16 = "_desk";
+                v17 = "_title";
+                v0_4.printStackTrace();
+                if (v14_1 != 0) {
+                    v14_1.close();
+                }
+                if (!v7_3.isEmpty()) {
+                    Exception v0_11 = v7_3.iterator();
+                    long v1_1 = -1;
+                    while (v0_11.hasNext()) {
+                        com.mycompany.app.db.book.DbBookTabOld$TabOldItem v7_1 = ((com.mycompany.app.db.book.DbBookTabOld$TabOldItem) v0_11.next());
+                        if (v7_1 != null) {
+                            v7_1.b = v1_1;
+                            long v8_1 = new android.content.ContentValues();
+                            v8_1.put("_secret", Integer.valueOf(p19));
+                            v8_1.put("_uid", Long.valueOf(v7_1.a));
+                            v8_1.put("_pid", Long.valueOf(v7_1.b));
+                            v8_1.put("_gid", Long.valueOf(v7_1.c));
+                            v8_1.put("_gname", v7_1.d);
+                            v8_1.put("_color", Integer.valueOf(v7_1.e));
+                            v8_1.put("_path", v7_1.f);
+                            String v10_3 = v17;
+                            v8_1.put(v10_3, v7_1.g);
+                            String v11_0 = v16;
+                            v8_1.put(v11_0, Integer.valueOf(v7_1.h));
+                            if (com.mycompany.app.db.DbUtil.e(com.mycompany.app.db.book.DbBookTab.b(p18).getWritableDatabase(), "DbBookTab3_table", v8_1) != 0) {
+                                v1_1 = v7_1.a;
+                            }
+                            v17 = v10_3;
+                            v16 = v11_0;
+                        }
+                    }
+                    return;
+                } else {
+                    return;
+                }
+            }
+            if ((v14_1 == 0) || (!v14_1.moveToFirst())) {
+                v16 = "_desk";
+                v17 = "_title";
+            } else {
+                long v8_5 = v14_1.getColumnIndex("_rsv4");
+                android.database.sqlite.SQLiteDatabase v9_17 = v14_1.getColumnIndex("_gid");
+                String v10_5 = v14_1.getColumnIndex("_gname");
+                String v11_2 = v14_1.getColumnIndex("_color");
+                long v12_3 = v14_1.getColumnIndex("_path");
+                int v13_1 = v14_1.getColumnIndex("_title");
+                int v15 = v14_1.getColumnIndex("_desk");
+                try {
+                    while(true) {
+                        Exception v0_6 = new com.mycompany.app.db.book.DbBookTabOld$TabOldItem();
+                        v16 = v1_0;
+                        v17 = v2;
+                        v1_0 = v16;
+                        v2 = v17;
+                    }
+                } catch (Exception v0_7) {
+                    v16 = v1_0;
+                    v17 = v2;
+                    try {
+                        v0_7.printStackTrace();
+                    } catch (Exception v0_4) {
+                    }
+                    if (v14_1.moveToNext()) {
+                    }
+                }
+                v0_6.a = v14_1.getLong(v8_5);
+                v0_6.c = v14_1.getLong(v9_17);
+                v0_6.d = v14_1.getString(v10_5);
+                v0_6.e = v14_1.getInt(v11_2);
+                v0_6.f = v14_1.getString(v12_3);
+                v0_6.g = v14_1.getString(v13_1);
+                v0_6.h = v14_1.getInt(v15);
+                v7_3.add(v0_6);
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void onCreate(android.database.sqlite.SQLiteDatabase p2)
+    {
+        p2.execSQL("CREATE TABLE DbBookTab2_table (_id INTEGER PRIMARY KEY, _secret INTEGER, _gid INTEGER, _gname TEXT, _color INTEGER, _index INTEGER, _path TEXT, _title TEXT, _state TEXT, _desk INTEGER, _ikey TEXT, _icon BLOB, _tkey TEXT, _thumb BLOB, _rsv1 TEXT, _rsv2 TEXT, _rsv3 TEXT, _rsv4 INTEGER, _rsv5 INTEGER, _rsv6 INTEGER);");
+        return;
+    }
+
+    public final void onUpgrade(android.database.sqlite.SQLiteDatabase p1, int p2, int p3)
+    {
+        p1.execSQL("DROP TABLE IF EXISTS DbBookTab2_table");
+        p1.execSQL("CREATE TABLE DbBookTab2_table (_id INTEGER PRIMARY KEY, _secret INTEGER, _gid INTEGER, _gname TEXT, _color INTEGER, _index INTEGER, _path TEXT, _title TEXT, _state TEXT, _desk INTEGER, _ikey TEXT, _icon BLOB, _tkey TEXT, _thumb BLOB, _rsv1 TEXT, _rsv2 TEXT, _rsv3 TEXT, _rsv4 INTEGER, _rsv5 INTEGER, _rsv6 INTEGER);");
+        return;
+    }
+}

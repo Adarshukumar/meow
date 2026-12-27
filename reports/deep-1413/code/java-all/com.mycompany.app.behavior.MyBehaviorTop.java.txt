@@ -1,0 +1,35 @@
+package com.mycompany.app.behavior;
+public class MyBehaviorTop extends androidx.coordinatorlayout.widget.CoordinatorLayout$Behavior {
+    public boolean c;
+
+    public MyBehaviorTop(android.content.Context p1, android.util.AttributeSet p2)
+    {
+        return;
+    }
+
+    public final boolean h(android.view.View p1, android.view.View p2)
+    {
+        return (p2 instanceof com.google.android.material.appbar.AppBarLayout);
+    }
+
+    public final boolean j(androidx.coordinatorlayout.widget.CoordinatorLayout p4, android.view.View p5, android.view.View p6)
+    {
+        if (p6 != 0) {
+            if ((!com.mycompany.app.pref.PrefWeb.r) && ((!this.c) && (p5.getVisibility() != 8))) {
+                float v0_0 = p5.getHeight();
+                if (v0_0 != 0) {
+                    p5.setTranslationY(((((float) p6.getTop()) / ((float) p6.getHeight())) * ((float) v0_0)));
+                    return 1;
+                } else {
+                    p5.setTranslationY(0);
+                    return 1;
+                }
+            } else {
+                p5.setTranslationY(0);
+                return 1;
+            }
+        } else {
+            return 1;
+        }
+    }
+}

@@ -1,0 +1,211 @@
+package com.mycompany.app.main;
+public class MainWebDestroy {
+    public final Object a;
+    public android.os.Handler b;
+    public com.mycompany.app.main.MainWebDestroy$WebBusyListener c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public boolean g;
+    public boolean h;
+    public boolean i;
+    public int j;
+    public java.util.ArrayList k;
+    public com.mycompany.app.main.MainWebDestroy$DelItem l;
+    public com.mycompany.app.main.MainWebDestroy$DelItem m;
+
+    public MainWebDestroy(android.os.Handler p2, com.mycompany.app.main.MainWebDestroy$WebBusyListener p3)
+    {
+        this.a = new Object();
+        this.b = p2;
+        this.c = p3;
+        if (p2 == null) {
+            this.b = new android.os.Handler(android.os.Looper.getMainLooper());
+        }
+        return;
+    }
+
+    public final void a(java.util.List p3)
+    {
+        if ((p3 != 0) && (!p3.isEmpty())) {
+            if (this.k == null) {
+                this.k = new java.util.ArrayList();
+            }
+            com.mycompany.app.main.MainWebDestroy$DelItem v1_1 = new com.mycompany.app.main.MainWebDestroy$DelItem();
+            v1_1.a = p3;
+            this.k.add(v1_1);
+            if ((!this.h) && (!this.h())) {
+                this.d(0);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void b(android.webkit.WebView p4)
+    {
+        if (p4 != 0) {
+            p4.onPause();
+            p4.setVisibility(8);
+            if (this.k == null) {
+                this.k = new java.util.ArrayList();
+            }
+            java.util.ArrayList v1_0 = this.k;
+            com.mycompany.app.main.MainWebDestroy$DelItem v2_1 = new com.mycompany.app.main.MainWebDestroy$DelItem();
+            v2_1.b = p4;
+            v1_0.add(v2_1);
+            if ((!this.h) && (!this.h())) {
+                this.d(0);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void c()
+    {
+        this.d = 0;
+        this.e = 0;
+        this.d(0);
+        return;
+    }
+
+    public final void d(boolean p4)
+    {
+        if (!this.d) {
+            long v0_1;
+            this.d = 1;
+            this.f = p4;
+            if (p4 == null) {
+                if (!this.g()) {
+                    v0_1 = 500;
+                } else {
+                    v0_1 = 800;
+                }
+            } else {
+                v0_1 = 1200;
+            }
+            android.os.Handler v4_1 = this.b;
+            if (v4_1 != null) {
+                v4_1.postDelayed(new com.mycompany.app.main.MainWebDestroy$1(this), v0_1);
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final com.mycompany.app.main.MainWebDestroy$DelItem e()
+    {
+        com.mycompany.app.main.MainWebDestroy$DelItem v1_10 = ((com.mycompany.app.main.MainWebDestroy$DelItem) this.k.get(0));
+        if (v1_10 != null) {
+            com.mycompany.app.view.MyAdNative v2_7 = v1_10.a;
+            if ((v2_7 == null) || (this.j >= v2_7.size())) {
+                com.mycompany.app.view.MyAdNative v2_0 = v1_10.b;
+                if (v2_0 == null) {
+                    com.mycompany.app.view.MyAdNative v2_1 = v1_10.c;
+                    if (v2_1 == null) {
+                        return 0;
+                    } else {
+                        v1_10.c = 0;
+                        com.mycompany.app.main.MainWebDestroy$DelItem v1_2 = new com.mycompany.app.main.MainWebDestroy$DelItem();
+                        v1_2.c = v2_1;
+                        return v1_2;
+                    }
+                } else {
+                    v1_10.b = 0;
+                    com.mycompany.app.main.MainWebDestroy$DelItem v1_4 = new com.mycompany.app.main.MainWebDestroy$DelItem();
+                    v1_4.b = v2_0;
+                    return v1_4;
+                }
+            } else {
+                com.mycompany.app.main.MainWebDestroy$DelItem v1_7 = ((android.webkit.WebView) v2_7.get(this.j));
+                this.j = (this.j + 1);
+                com.mycompany.app.view.MyAdNative v2_6 = new com.mycompany.app.main.MainWebDestroy$DelItem();
+                v2_6.b = v1_7;
+                return v2_6;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final com.mycompany.app.main.MainWebDestroy$DelItem f()
+    {
+        com.mycompany.app.main.MainWebDestroy$DelItem v0 = 0;
+        boolean v1_0 = this.k;
+        if ((v1_0) && (!v1_0.isEmpty())) {
+            if (this.j >= 0) {
+                if (!this.h) {
+                    if (!this.h()) {
+                        if (!this.g()) {
+                            boolean v1_3 = this.e();
+                            if (!v1_3) {
+                                this.k.remove(0);
+                                this.j = 0;
+                                if (!this.k.isEmpty()) {
+                                    v0 = this.e();
+                                } else {
+                                    this.i();
+                                    return 0;
+                                }
+                            } else {
+                                return v1_3;
+                            }
+                        } else {
+                            this.i = 1;
+                            return 0;
+                        }
+                    } else {
+                    }
+                }
+                return v0;
+            } else {
+            }
+        }
+        this.i();
+        return 0;
+    }
+
+    public final boolean g()
+    {
+        if (!this.g) {
+            boolean v0_2 = this.c;
+            if (v0_2) {
+                return v0_2.a();
+            } else {
+                return 0;
+            }
+        } else {
+            this.g = 0;
+            return 1;
+        }
+    }
+
+    public final boolean h()
+    {
+        boolean v0_0 = this.c;
+        if (v0_0) {
+            return v0_0.b();
+        } else {
+            return 0;
+        }
+    }
+
+    public final void i()
+    {
+        this.d = 0;
+        this.e = 0;
+        this.f = 0;
+        this.g = 0;
+        this.h = 0;
+        this.i = 0;
+        this.j = 0;
+        this.k = 0;
+        return;
+    }
+}

@@ -1,0 +1,129 @@
+package com.mycompany.app.main;
+public class NewsMenuAdapter extends androidx.recyclerview.widget.RecyclerView$Adapter {
+    public static final int[] e;
+    public static final int[] f;
+    public static final int[] g;
+    public static final int[] h;
+    public static final int[] i;
+    public int c;
+    public com.mycompany.app.setting.SettingListAdapter$SettingListener d;
+
+    static NewsMenuAdapter()
+    {
+        int v2 = com.mycompany.app.soulbrowser.R$string.news_topic_nation;
+        int v4 = com.mycompany.app.soulbrowser.R$string.news_topic_tech;
+        int v6 = com.mycompany.app.soulbrowser.R$string.news_topic_sports;
+        int v8 = com.mycompany.app.soulbrowser.R$string.news_topic_health;
+        com.mycompany.app.main.NewsMenuAdapter.e = new int[] {com.mycompany.app.soulbrowser.R$string.news_topic_headline, com.mycompany.app.soulbrowser.R$string.search_url});
+        int v3 = com.mycompany.app.soulbrowser.R$drawable.outline_travel_explore_black_24;
+        int v5 = com.mycompany.app.soulbrowser.R$drawable.outline_rocket_launch_black_24;
+        int v7 = com.mycompany.app.soulbrowser.R$drawable.outline_sports_handball_black_24;
+        int v9 = com.mycompany.app.soulbrowser.R$drawable.outline_cardiology_black_24;
+        com.mycompany.app.main.NewsMenuAdapter.f = new int[] {com.mycompany.app.soulbrowser.R$drawable.outline_newspaper_black_24, com.mycompany.app.soulbrowser.R$drawable.outline_search_black_24});
+        v3 = com.mycompany.app.soulbrowser.R$drawable.outline_travel_explore_dark_24;
+        v5 = com.mycompany.app.soulbrowser.R$drawable.outline_rocket_launch_dark_24;
+        v7 = com.mycompany.app.soulbrowser.R$drawable.outline_sports_handball_dark_24;
+        v9 = com.mycompany.app.soulbrowser.R$drawable.outline_cardiology_dark_24;
+        com.mycompany.app.main.NewsMenuAdapter.g = new int[] {com.mycompany.app.soulbrowser.R$drawable.outline_newspaper_dark_24, com.mycompany.app.soulbrowser.R$drawable.outline_search_dark_24});
+        v3 = com.mycompany.app.soulbrowser.R$drawable.outline_travel_explore_2_white_24;
+        v5 = com.mycompany.app.soulbrowser.R$drawable.outline_rocket_launch_2_white_24;
+        v7 = com.mycompany.app.soulbrowser.R$drawable.outline_sports_handball_2_white_24;
+        v9 = com.mycompany.app.soulbrowser.R$drawable.outline_cardiology_2_white_24;
+        com.mycompany.app.main.NewsMenuAdapter.h = new int[] {com.mycompany.app.soulbrowser.R$drawable.outline_newspaper_2_white_24, com.mycompany.app.soulbrowser.R$drawable.outline_search_2_white_24});
+        int[] v0_6 = new int[10];
+        v0_6 = {-65536, -10011977, -12627531, -16611119, -16757440, -13730510, -7508381, -9079435, -10453621, -16777216};
+        com.mycompany.app.main.NewsMenuAdapter.i = v0_6;
+        return;
+    }
+
+    public final int b()
+    {
+        return 10;
+    }
+
+    public final long c(int p3)
+    {
+        if ((p3 >= 0) && (p3 < 10)) {
+            return ((long) com.mycompany.app.main.NewsMenuAdapter.e[p3]);
+        } else {
+            return -1;
+        }
+    }
+
+    public final void l(androidx.recyclerview.widget.RecyclerView$ViewHolder p7, int p8)
+    {
+        android.view.View v0 = ((com.mycompany.app.main.NewsMenuAdapter$ListHolder) p7).a;
+        if (v0 != null) {
+            v0.setTag(((com.mycompany.app.main.NewsMenuAdapter$ListHolder) p7));
+            v0.setOnClickListener(new com.mycompany.app.main.NewsMenuAdapter$1(this));
+            int v2_1 = ((com.mycompany.app.main.NewsMenuAdapter$ListHolder) p7).t;
+            if (p8 != com.mycompany.app.pref.PrefZtwo.L) {
+                v2_1.setVisibility(8);
+            } else {
+                int v1_2;
+                int v1_1 = com.mycompany.app.main.NewsMenuAdapter.i;
+                if ((p8 >= 0) && (p8 < 10)) {
+                    v1_2 = v1_1[p8];
+                } else {
+                    v1_2 = v1_1[0];
+                }
+                v2_1.setColor(v1_2);
+                v2_1.setVisibility(0);
+            }
+            int v1_5;
+            int v2_0 = this.c;
+            if (p8 != com.mycompany.app.pref.PrefZtwo.L) {
+                if (v2_0 != 0) {
+                    int v1_4 = com.mycompany.app.main.NewsMenuAdapter.g;
+                    if ((p8 >= 0) && (p8 < 10)) {
+                        v1_5 = v1_4[p8];
+                    } else {
+                        v1_5 = v1_4[0];
+                    }
+                } else {
+                    int v1_6 = com.mycompany.app.main.NewsMenuAdapter.f;
+                    if ((p8 >= 0) && (p8 < 10)) {
+                        v1_5 = v1_6[p8];
+                    } else {
+                        v1_5 = v1_6[0];
+                    }
+                }
+            } else {
+                int v1_7 = com.mycompany.app.main.NewsMenuAdapter.h;
+                if ((p8 >= 0) && (p8 < 10)) {
+                    v1_5 = v1_7[p8];
+                } else {
+                    v1_5 = v1_7[0];
+                }
+            }
+            int v8_1;
+            ((com.mycompany.app.main.NewsMenuAdapter$ListHolder) p7).u.setBackgroundResource(v1_5);
+            int v1_9 = com.mycompany.app.main.NewsMenuAdapter.e;
+            if ((p8 >= 0) && (p8 < 10)) {
+                v8_1 = v1_9[p8];
+            } else {
+                v8_1 = v1_9[0];
+            }
+            android.widget.TextView v7_2 = ((com.mycompany.app.main.NewsMenuAdapter$ListHolder) p7).v;
+            v7_2.setText(v8_1);
+            if (v2_0 != 0) {
+                v0.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal_dark);
+                v7_2.setTextColor(-328966);
+            } else {
+                v0.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal);
+                v7_2.setTextColor(-16777216);
+            }
+        }
+        return;
+    }
+
+    public final androidx.recyclerview.widget.RecyclerView$ViewHolder m(androidx.recyclerview.widget.RecyclerView p3, int p4)
+    {
+        android.widget.TextView v3_3 = com.mycompany.app.main.MainApp.o(p3.getContext()).inflate(com.mycompany.app.soulbrowser.R$layout.news_menu_item, p3, 0);
+        com.mycompany.app.main.NewsMenuAdapter$ListHolder v4_3 = new com.mycompany.app.main.NewsMenuAdapter$ListHolder(v3_3);
+        v4_3.t = ((com.mycompany.app.view.MyCircleView) v3_3.findViewById(com.mycompany.app.soulbrowser.R$id.back_view));
+        v4_3.u = ((android.widget.ImageView) v3_3.findViewById(com.mycompany.app.soulbrowser.R$id.icon_view));
+        v4_3.v = ((android.widget.TextView) v3_3.findViewById(com.mycompany.app.soulbrowser.R$id.name_view));
+        return v4_3;
+    }
+}

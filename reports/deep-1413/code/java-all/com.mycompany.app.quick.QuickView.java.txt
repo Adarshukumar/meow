@@ -1,0 +1,1069 @@
+package com.mycompany.app.quick;
+public class QuickView extends android.widget.RelativeLayout {
+    public static final String[] n0;
+    public boolean A;
+    public boolean B;
+    public int C;
+    public boolean D;
+    public int E;
+    public boolean F;
+    public boolean G;
+    public boolean H;
+    public boolean I;
+    public boolean J;
+    public boolean K;
+    public boolean L;
+    public com.mycompany.app.view.MyCoverView M;
+    public int N;
+    public int O;
+    public boolean P;
+    public boolean Q;
+    public String R;
+    public int S;
+    public boolean T;
+    public String U;
+    public long V;
+    public boolean W;
+    public boolean a0;
+    public java.util.concurrent.ExecutorService b0;
+    public com.mycompany.app.main.MainActivity c;
+    public java.text.SimpleDateFormat c0;
+    public java.time.format.DateTimeFormatter d0;
+    public String e0;
+    public long f0;
+    public boolean g0;
+    public boolean h0;
+    public boolean i0;
+    public final android.content.Context j;
+    public boolean j0;
+    public android.os.Handler k;
+    public boolean k0;
+    public boolean l;
+    public boolean l0;
+    public boolean m;
+    public boolean m0;
+    public com.mycompany.app.quick.QuickView$QuickViewListener n;
+    public com.mycompany.app.view.MyButtonImage o;
+    public com.mycompany.app.view.MyRecyclerView p;
+    public com.mycompany.app.quick.QuickAdapter q;
+    public com.mycompany.app.view.MyManagerGrid r;
+    public com.mycompany.app.quick.QuickDragHelper s;
+    public androidx.recyclerview.widget.ItemTouchHelper t;
+    public boolean u;
+    public com.mycompany.app.quick.QuickControl v;
+    public boolean w;
+    public int x;
+    public int y;
+    public boolean z;
+
+    static QuickView()
+    {
+        String v2 = "NATION";
+        String v4 = "TECHNOLOGY";
+        String v6 = "SPORTS";
+        com.mycompany.app.quick.QuickView.n0 = new String[] {"", "HEALTH"});
+        return;
+    }
+
+    public QuickView(android.content.Context p1, android.util.AttributeSet p2)
+    {
+        super(p1, p2);
+        super.j = p1;
+        return;
+    }
+
+    public static void a(com.mycompany.app.quick.QuickView p2)
+    {
+        if (p2.D) {
+            com.mycompany.app.view.MyRecyclerView v0_4 = p2.q;
+            if ((v0_4 != null) && ((v0_4.b() != 0) && ((p2.q.D() - 1) > 0))) {
+                p2.D = 0;
+                p2.p.post(new com.mycompany.app.quick.QuickView$10(p2));
+            }
+        }
+        return;
+    }
+
+    public static void b(com.mycompany.app.quick.QuickView p2)
+    {
+        if ((p2.B) && (p2.r != null)) {
+            int v0_3 = p2.q;
+            if (v0_3 != 0) {
+                int v0_5 = (v0_3.D() - 1);
+                if (v0_5 > 0) {
+                    p2.r.k1(0, (- v0_5));
+                }
+            }
+        }
+        return;
+    }
+
+    public static synthetic java.util.List c(com.mycompany.app.quick.QuickView p0)
+    {
+        return p0.getNewsList();
+    }
+
+    public static synthetic void d(com.mycompany.app.quick.QuickView p0, boolean p1)
+    {
+        p0.setButtonView(p1);
+        return;
+    }
+
+    private java.util.List getNewsList()
+    {
+        com.mycompany.app.quick.QuickView$SortNews v0_0 = com.mycompany.app.quick.QuickView.o();
+        java.util.ArrayList v1_2 = 0;
+        try {
+            com.mycompany.app.quick.QuickAdapter$QuickItem v2_1 = org.jsoup.Jsoup.connect(this.n(v0_0)).parser(org.jsoup.parser.Parser.xmlParser()).get();
+        } catch (com.mycompany.app.quick.QuickAdapter$QuickItem v2_16) {
+            v2_16.printStackTrace();
+            v2_1 = 0;
+        } catch (com.mycompany.app.quick.QuickAdapter$QuickItem v2_9) {
+            v2_9.printStackTrace();
+        } catch (com.mycompany.app.quick.QuickAdapter$QuickItem v2_2) {
+            v2_2.printStackTrace();
+        }
+        int v4 = 0;
+        if (v2_1 != null) {
+            com.mycompany.app.quick.QuickAdapter$QuickItem v2_17 = v2_1.select("item");
+            if (v2_17 != null) {
+                java.util.ArrayList v5_2 = new java.util.ArrayList();
+                com.mycompany.app.quick.QuickAdapter$QuickItem v2_18 = v2_17.iterator();
+                while (v2_18.hasNext()) {
+                    String v6_3 = ((org.jsoup.nodes.Element) v2_18.next());
+                    if (v6_3 != null) {
+                        String v7_2 = v6_3.getElementsByTag("title").html();
+                        if (!android.text.TextUtils.isEmpty(v7_2)) {
+                            String v8_1 = com.mycompany.app.main.MainUtil.K(v7_2);
+                            if (v8_1 != null) {
+                                String v8_2 = v8_1.toString();
+                                if (!android.text.TextUtils.isEmpty(v8_2)) {
+                                    v7_2 = v8_2;
+                                }
+                            }
+                            String v8_5 = v6_3.getElementsByTag("link").html();
+                            if (!android.text.TextUtils.isEmpty(v8_5)) {
+                                String v9_4 = v6_3.getElementsByTag("source").html();
+                                if (android.text.TextUtils.isEmpty(v9_4)) {
+                                    if (v0_0 != null) {
+                                        v9_4 = com.mycompany.app.main.MainUtil.D1(v8_5, 0);
+                                    } else {
+                                    }
+                                }
+                                String v6_0 = v6_3.getElementsByTag("pubDate").html();
+                                String v10_4 = 0;
+                                if ((v6_0 != null) && ((v6_0.length() > 4) && (v6_0.endsWith(" GMT")))) {
+                                    v6_0 = v6_0.substring(0, (v6_0.length() - 4));
+                                    long v12_0 = this.k(v6_0);
+                                    if (v12_0 != 0) {
+                                        if (this.e0 == null) {
+                                            this.e0 = com.mycompany.app.main.MainUtil.A0("EEE, dd MMM yyyy HH:mm:ss");
+                                        }
+                                        String v10_3 = com.mycompany.app.main.MainUtil.r1(v12_0, this.e0, "EEE, dd MMM yyyy HH:mm:ss");
+                                        if (!android.text.TextUtils.isEmpty(v10_3)) {
+                                            v6_0 = v10_3;
+                                        }
+                                    }
+                                    v10_4 = v12_0;
+                                }
+                                long v12_2 = new com.mycompany.app.quick.QuickAdapter$QuickItem();
+                                v12_2.a = 6;
+                                v12_2.f = v7_2;
+                                v12_2.n = v9_4;
+                                v12_2.e = v8_5;
+                                v12_2.o = v10_4;
+                                v12_2.p = v6_0;
+                                v5_2.add(v12_2);
+                            } else {
+                            }
+                        } else {
+                        }
+                    } else {
+                    }
+                }
+                if (!v5_2.isEmpty()) {
+                    com.mycompany.app.main.MainUtil.m(v5_2, new com.mycompany.app.quick.QuickView$SortNews());
+                }
+                v1_2 = v5_2;
+            } else {
+            }
+        }
+        if ((v1_2 != null) && (!v1_2.isEmpty())) {
+            com.mycompany.app.quick.QuickAdapter$QuickItem v2_5 = new com.mycompany.app.quick.QuickAdapter$QuickItem();
+            v2_5.a = 4;
+            v1_2.add(0, v2_5);
+            com.mycompany.app.quick.QuickAdapter$QuickItem v2_7 = new com.mycompany.app.quick.QuickAdapter$QuickItem();
+            v2_7.a = 7;
+            v1_2.add(v2_7);
+            com.mycompany.app.quick.QuickView$SortNews v0_3 = v1_2.iterator();
+            while (v0_3.hasNext()) {
+                com.mycompany.app.quick.QuickAdapter$QuickItem v2_11 = ((com.mycompany.app.quick.QuickAdapter$QuickItem) v0_3.next());
+                if (v2_11 != null) {
+                    v2_11.l = v4;
+                    v4++;
+                }
+            }
+            return v1_2;
+        } else {
+            java.util.ArrayList v1_1 = new java.util.ArrayList();
+            com.mycompany.app.quick.QuickAdapter$QuickItem v2_13 = new com.mycompany.app.quick.QuickAdapter$QuickItem();
+            v2_13.a = 4;
+            v2_13.l = 0;
+            v1_1.add(v2_13);
+            com.mycompany.app.quick.QuickAdapter$QuickItem v2_15 = new com.mycompany.app.quick.QuickAdapter$QuickItem();
+            v2_15.a = 5;
+            v2_15.l = 1;
+            v1_1.add(v2_15);
+            com.mycompany.app.quick.QuickAdapter$QuickItem v3_3 = new com.mycompany.app.quick.QuickAdapter$QuickItem();
+            v3_3.a = 7;
+            v2_15.l = 2;
+            v1_1.add(v3_3);
+            return v1_1;
+        }
+    }
+
+    public static String m(android.content.Context p8, String[] p9)
+    {
+        if (p9 != null) {
+            int v1_1 = com.mycompany.app.pref.PrefZtwo.I;
+            if ((v1_1 < 0) || (v1_1 >= p9.length)) {
+                int v5;
+                int v1_2 = com.mycompany.app.main.MainApp.k();
+                if (v1_2 != 0) {
+                    String v3_0 = v1_2.getLanguage();
+                    if (!android.text.TextUtils.isEmpty(v3_0)) {
+                        int v1_0 = v1_2.getCountry();
+                        if (!android.text.TextUtils.isEmpty(v1_0)) {
+                            v5 = 0;
+                            while (v5 < p9.length) {
+                                boolean v6_0 = p9[v5];
+                                if ((!v6_0.startsWith(v3_0)) || (!v6_0.startsWith(v1_0, (v6_0.lastIndexOf("=") + 1)))) {
+                                    v5++;
+                                }
+                            }
+                            v5 = -1;
+                        }
+                    }
+                }
+                if (v5 != -1) {
+                    v1_1 = v5;
+                } else {
+                    v1_1 = 27;
+                }
+                if (com.mycompany.app.pref.PrefZtwo.I != v1_1) {
+                    com.mycompany.app.pref.PrefZtwo.I = v1_1;
+                    com.mycompany.app.pref.PrefSet.f(p8, 16, v1_1, "mNewsLang2");
+                }
+            }
+            if ((v1_1 < 0) || (v1_1 >= p9.length)) {
+                return "en-US&gl=US&ceid=US:en";
+            } else {
+                return p9[v1_1];
+            }
+        } else {
+            return "en-US&gl=US&ceid=US:en";
+        }
+    }
+
+    public static boolean o()
+    {
+        if (!android.text.TextUtils.isEmpty(com.mycompany.app.pref.PrefZtwo.G)) {
+            return ("https://news.google.com/rss".equals(com.mycompany.app.pref.PrefZtwo.G) ^ 1);
+        } else {
+            return 0;
+        }
+    }
+
+    private void setButtonView(boolean p4)
+    {
+        if (this.q != null) {
+            int v0_5 = this.o;
+            if (v0_5 != 0) {
+                int v1_2;
+                if (!this.l) {
+                    v1_2 = 8;
+                } else {
+                    v1_2 = 0;
+                }
+                v0_5.setVisibility(v1_2);
+                if (!this.q.r) {
+                    this.y();
+                    this.o.setEnabled(1);
+                    if ((com.mycompany.app.pref.PrefSync.h) && ((p4 != null) && (this.q.z() == 0))) {
+                        com.mycompany.app.main.MainUtil.x7(this.j, com.mycompany.app.soulbrowser.R$string.import_no_quick);
+                    }
+                } else {
+                    this.o.setEnabled(0);
+                    return;
+                }
+            }
+        }
+        return;
+    }
+
+    public final void A(boolean p3, boolean p4)
+    {
+        if (this.r != null) {
+            com.mycompany.app.view.MyRecyclerView v0_1 = this.p;
+            if (v0_1 != null) {
+                v0_1.post(new com.mycompany.app.quick.QuickView$11(this, p4, p3));
+            }
+        }
+        return;
+    }
+
+    public final void B()
+    {
+        if (this.p != null) {
+            this.p();
+            if ((this.x != com.mycompany.app.pref.PrefZtri.b0) || ((this.y != com.mycompany.app.pref.PrefZtri.c0) || ((this.z != com.mycompany.app.pref.PrefPdf.B) || ((this.A != com.mycompany.app.pref.PrefZtri.a0) || ((this.B != this.r()) || (this.C != this.l(0))))))) {
+                this.i();
+            }
+            if (this.w != com.mycompany.app.pref.PrefZtri.Y) {
+                this.t(this.l);
+            }
+            long v3_1;
+            long v0_8 = com.mycompany.app.pref.PrefZtwo.F;
+            if ((v0_8 == 0) || (!com.mycompany.app.pref.PrefZtwo.J)) {
+                v3_1 = 0;
+            } else {
+                v3_1 = 1;
+            }
+            String v4;
+            if (v3_1 == 0) {
+                v4 = "";
+            } else {
+                v4 = com.mycompany.app.pref.PrefZtwo.K;
+            }
+            if ((this.Q) && ((v0_8 == 0) && (this.l))) {
+                com.nostra13.universalimageloader.core.ImageLoader.g().n();
+            }
+            if ((this.Q == com.mycompany.app.pref.PrefZtwo.F) && ((this.S == com.mycompany.app.pref.PrefZtwo.I) && ((this.T == v3_1) && ((com.mycompany.app.main.MainUtil.V4(this.U, v4)) && ((com.mycompany.app.main.MainUtil.V4(this.R, com.mycompany.app.pref.PrefZtwo.G)) && (this.V == com.mycompany.app.data.DataNews.a(this.j).c)))))) {
+                if ((com.mycompany.app.pref.PrefZtwo.F) && ((this.l) && ((this.V != 0) && (System.currentTimeMillis() > (this.V + 1800000))))) {
+                    this.s(1);
+                }
+            } else {
+                this.g(0);
+            }
+            if ((this.F) && (!com.mycompany.app.pref.PrefZtri.X)) {
+                this.F = 0;
+                long v0_28 = this.o;
+                if (v0_28 != 0) {
+                    v0_28.setNoti(0);
+                }
+            }
+            this.setVisibility(0);
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final boolean C()
+    {
+        int v0_0 = this.q;
+        if ((v0_0 != 0) && (this.n != null)) {
+            if (v0_0.r) {
+                v0_0.N(-1, 0);
+                this.setButtonView(0);
+                this.n.f(0);
+                return 1;
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final boolean dispatchTouchEvent(android.view.MotionEvent p6)
+    {
+        if (!this.q()) {
+            this.f0 = 0;
+            return super.dispatchTouchEvent(p6);
+        } else {
+            if (p6 != 0) {
+                long v6_1 = p6.getActionMasked();
+                if (v6_1 != 0) {
+                    if (((v6_1 == 1) || (v6_1 == 3)) && ((System.currentTimeMillis() - this.f0) > 500)) {
+                        this.p();
+                    }
+                } else {
+                    if (this.f0 == 0) {
+                        this.f0 = System.currentTimeMillis();
+                    }
+                }
+            }
+            return 1;
+        }
+    }
+
+    public final void e(String p2, int p3, int p4, String p5)
+    {
+        com.mycompany.app.quick.QuickAdapter v0 = this.q;
+        if (v0 != null) {
+            v0.t(p2, p3, p4, p5);
+            this.setButtonView(0);
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void f()
+    {
+        if (this.r()) {
+            com.mycompany.app.quick.QuickAdapter v0_1 = this.q;
+            if (v0_1 != null) {
+                if ((this.w != com.mycompany.app.pref.PrefZtri.Y) || (this.Q != com.mycompany.app.pref.PrefZtwo.F)) {
+                    v0_1.O(this.l(this.p.getHeight()), 1);
+                }
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void g(boolean p5)
+    {
+        if (this.q != null) {
+            long v2_1;
+            this.f();
+            boolean v0_3 = com.mycompany.app.pref.PrefZtwo.F;
+            this.Q = v0_3;
+            this.R = com.mycompany.app.pref.PrefZtwo.G;
+            this.S = com.mycompany.app.pref.PrefZtwo.I;
+            if ((!v0_3) || (!com.mycompany.app.pref.PrefZtwo.J)) {
+                v2_1 = 0;
+            } else {
+                v2_1 = 1;
+            }
+            long v2_2;
+            this.T = v2_1;
+            if (v2_1 == 0) {
+                v2_2 = "";
+            } else {
+                v2_2 = com.mycompany.app.pref.PrefZtwo.K;
+            }
+            this.U = v2_2;
+            if ((!v0_3) || (!this.l)) {
+                this.V = 0;
+                this.x();
+                this.q.U(0, 1);
+                this.I = 1;
+            } else {
+                if (!this.a0) {
+                    this.s(p5);
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void h(boolean p3)
+    {
+        com.mycompany.app.view.MyManagerGrid v0 = this.r;
+        if (v0 != null) {
+            int v3_1;
+            if (p3 == 0) {
+                v3_1 = this.x;
+            } else {
+                v3_1 = this.y;
+            }
+            if (v3_1 != 0) {
+                if (v0.F != v3_1) {
+                    v0.x1(v3_1);
+                }
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void i()
+    {
+        if (this.q != null) {
+            if (com.mycompany.app.pref.PrefZtri.b0 == 0) {
+                com.mycompany.app.pref.PrefZtri.b0 = 5;
+            }
+            if (com.mycompany.app.pref.PrefZtri.c0 == 0) {
+                com.mycompany.app.pref.PrefZtri.c0 = 5;
+            }
+            com.mycompany.app.quick.QuickAdapter v0_9;
+            this.x = com.mycompany.app.pref.PrefZtri.b0;
+            this.y = com.mycompany.app.pref.PrefZtri.c0;
+            this.z = com.mycompany.app.pref.PrefPdf.B;
+            this.A = com.mycompany.app.pref.PrefZtri.a0;
+            this.B = this.r();
+            this.C = this.l(0);
+            com.mycompany.app.quick.QuickAdapter v0_8 = this.n;
+            if (v0_8 != null) {
+                v0_9 = v0_8.b();
+            } else {
+                v0_9 = com.mycompany.app.main.MainUtil.s5(this.j);
+            }
+            this.h(v0_9);
+            this.q.O(this.l(this.p.getHeight()), this.B);
+            this.q.P();
+            this.x();
+            this.q.e();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final boolean j()
+    {
+        if (this.q != null) {
+            this.m0 = 1;
+            this.w(new com.mycompany.app.quick.QuickView$16(this));
+            return 1;
+        } else {
+            return 0;
+        }
+    }
+
+    public final long k(String p4)
+    {
+        if (this.c0 == null) {
+            this.c0 = new java.text.SimpleDateFormat("EEE, dd MMM yyyy HH:mm:ss", java.util.Locale.US);
+        }
+        return this.c0.parse(p4).getTime();
+    }
+
+    public final int l(int p2)
+    {
+        if (this.l) {
+            if (!com.mycompany.app.pref.PrefWeb.r) {
+                p2 -= com.mycompany.app.main.MainUtil.t3();
+            }
+            if (!com.mycompany.app.pref.PrefWeb.s) {
+                p2 -= com.mycompany.app.main.MainUtil.i0();
+            }
+            return p2;
+        } else {
+            return p2;
+        }
+    }
+
+    public final String n(boolean p4)
+    {
+        if (p4 == null) {
+            String v4_2 = new StringBuilder("https://news.google.com/rss");
+            String v0_11 = com.mycompany.app.pref.PrefZtwo.L;
+            if (v0_11 != 9) {
+                if (v0_11 != null) {
+                    v4_2.append("/headlines/section/topic/");
+                    v4_2.append(com.mycompany.app.quick.QuickView.n0[com.mycompany.app.pref.PrefZtwo.L]);
+                }
+            } else {
+                v4_2.append("/search?q=");
+                v4_2.append(com.mycompany.app.pref.PrefZtwo.M);
+            }
+            if (com.mycompany.app.pref.PrefZtwo.L != 9) {
+                v4_2.append("?hl=");
+            } else {
+                v4_2.append("&hl=");
+            }
+            v4_2.append(com.mycompany.app.quick.QuickView.m(this.j, this.getResources().getStringArray(com.mycompany.app.soulbrowser.R$array.news_code)));
+            return v4_2.toString();
+        } else {
+            return com.mycompany.app.pref.PrefZtwo.G;
+        }
+    }
+
+    public final void p()
+    {
+        this.f0 = 0;
+        this.g0 = 0;
+        this.h0 = 0;
+        this.i0 = 0;
+        this.j0 = 0;
+        this.k0 = 0;
+        this.l0 = 0;
+        this.m0 = 0;
+        return;
+    }
+
+    public final boolean q()
+    {
+        if ((!this.g0) && ((!this.h0) && ((!this.i0) && ((!this.j0) && ((!this.k0) && ((!this.l0) && (!this.m0))))))) {
+            int v0_3 = 0;
+        } else {
+            v0_3 = 1;
+        }
+        return v0_3;
+    }
+
+    public final boolean r()
+    {
+        if ((!com.mycompany.app.pref.PrefZtwo.u) || (!this.l)) {
+            int v0_2 = 0;
+        } else {
+            v0_2 = 1;
+        }
+        return v0_2;
+    }
+
+    public final void s(boolean p9)
+    {
+        if (this.q != null) {
+            if (p9 == null) {
+                com.mycompany.app.quick.QuickView$20 v9_8 = com.mycompany.app.data.DataNews.a(this.j).a;
+                if ((v9_8 != null) && (!v9_8.isEmpty())) {
+                    this.V = com.mycompany.app.data.DataNews.a(this.j).c;
+                    this.x();
+                    this.q.U(v9_8, 1);
+                    this.I = 1;
+                    com.mycompany.app.quick.QuickView$20 v9_1 = this.n;
+                    if (v9_1 != null) {
+                        v9_1.o(0);
+                    }
+                    return;
+                }
+            }
+            if (!this.W) {
+                this.W = 1;
+                this.j0 = 1;
+                this.postDelayed(new com.mycompany.app.quick.QuickView$19(this), 200);
+                com.mycompany.app.quick.QuickView$20 v9_5 = this.q;
+                int v2_6 = this.V;
+                int v4_2 = com.mycompany.app.data.DataNews.a(this.j).c;
+                if (v9_5.f != null) {
+                    int v6_1 = v9_5.q;
+                    if ((v6_1 == 0) || (v6_1.size() <= 2)) {
+                        int v2_8 = new java.util.ArrayList();
+                        long v3_1 = new com.mycompany.app.quick.QuickAdapter$QuickItem();
+                        v3_1.a = 4;
+                        v3_1.l = 0;
+                        v2_8.add(v3_1);
+                        java.util.List v0_3 = new com.mycompany.app.quick.QuickAdapter$QuickItem();
+                        v0_3.a = 5;
+                        v0_3.l = 1;
+                        v0_3.q = 1;
+                        v2_8.add(v0_3);
+                        long v3_4 = new com.mycompany.app.quick.QuickAdapter$QuickItem();
+                        v3_4.a = 7;
+                        v0_3.l = 2;
+                        v2_8.add(v3_4);
+                        long v3_5 = com.mycompany.app.data.DataNews.a(v9_5.f).c(v2_8);
+                        v9_5.q = v2_8;
+                        if (v9_5.u == null) {
+                            v9_5.u = new android.os.Handler(android.os.Looper.getMainLooper());
+                        }
+                        v9_5.e();
+                        v2_6 = v3_5;
+                    } else {
+                        if (v2_6 != v4_2) {
+                            v9_5.U(com.mycompany.app.data.DataNews.a(v9_5.f).a, 1);
+                        }
+                        v2_6 = v4_2;
+                    }
+                }
+                this.V = v2_6;
+                com.mycompany.app.quick.QuickView$20 v9_9 = this.n;
+                if (v9_9 != null) {
+                    v9_9.o(1);
+                }
+                this.w(new com.mycompany.app.quick.QuickView$20(this));
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public void setColor(boolean p3)
+    {
+        if (this.p != null) {
+            if (!this.l) {
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    this.setBackgroundColor(-1);
+                } else {
+                    this.setBackgroundColor(-14606047);
+                }
+            } else {
+                if (!com.mycompany.app.pref.PrefWeb.M) {
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        this.setBackgroundColor(-1);
+                    } else {
+                        this.setBackgroundColor(-16777216);
+                    }
+                } else {
+                    this.setBackground(0);
+                }
+            }
+            this.y();
+            if (p3 != null) {
+                com.mycompany.app.quick.QuickAdapter v3_1 = this.q;
+                if (v3_1 != null) {
+                    v3_1.h = this.l;
+                    this.x();
+                    this.q.e();
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public void setQuickControl(com.mycompany.app.quick.QuickControl p3)
+    {
+        this.v = p3;
+        int v0_0 = this.q;
+        if ((v0_0 != 0) && (p3 != null)) {
+            p3.b(v0_0.x(), this.q.z());
+        }
+        return;
+    }
+
+    public void setQuickEditMode(int p5)
+    {
+        com.mycompany.app.quick.QuickView$12 v0_0 = this.q;
+        if ((v0_0 != null) && ((this.n != null) && (this.p != null))) {
+            if (!v0_0.r) {
+                v0_0.r = 1;
+                long v1_0 = v0_0.A(p5);
+                if ((v1_0 != 0) && (v1_0.a == 0)) {
+                    v1_0.i = 1;
+                }
+                v0_0.e();
+            }
+            this.setButtonView(0);
+            this.n.f(1);
+            this.E = p5;
+            this.p.postDelayed(new com.mycompany.app.quick.QuickView$12(this), 200);
+        }
+        return;
+    }
+
+    public void setQuickSearch(boolean p2)
+    {
+        if (this.k != null) {
+            if (p2) {
+                this.C();
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void t(boolean p4)
+    {
+        if (!this.m) {
+            if (this.q != null) {
+                int v0_2 = this.n;
+                if (v0_2 != 0) {
+                    if (p4) {
+                        if (!this.G) {
+                            if (v0_2.l()) {
+                                this.G = 0;
+                                this.H = 1;
+                                return;
+                            }
+                        } else {
+                            this.G = 0;
+                            this.H = 0;
+                            boolean v4_14 = this.k;
+                            if (v4_14) {
+                                v4_14.post(new com.mycompany.app.quick.QuickView$13(this));
+                                return;
+                            } else {
+                                return;
+                            }
+                        }
+                    }
+                    this.G = 0;
+                    this.H = 0;
+                    if ((!this.l) || (!this.n.a())) {
+                        this.f();
+                        boolean v4_5 = com.mycompany.app.pref.PrefZtri.Y;
+                        this.w = v4_5;
+                        if (v4_5) {
+                            if (!this.J) {
+                                this.J = 1;
+                                this.h0 = 1;
+                                this.w(new com.mycompany.app.quick.QuickView$15(this));
+                                return;
+                            } else {
+                                return;
+                            }
+                        } else {
+                            this.J = 0;
+                            if (this.q != null) {
+                                this.x();
+                                this.q.S(0, 1);
+                                this.I = 1;
+                                this.setButtonView(0);
+                                if (this.a0) {
+                                    this.a0 = 0;
+                                    if (com.mycompany.app.pref.PrefZtwo.F) {
+                                        this.s(0);
+                                    }
+                                }
+                                return;
+                            } else {
+                                return;
+                            }
+                        }
+                    } else {
+                        boolean v4_13 = this.k;
+                        if (v4_13) {
+                            v4_13.postDelayed(new com.mycompany.app.quick.QuickView$14(this), 200);
+                            return;
+                        } else {
+                            return;
+                        }
+                    }
+                } else {
+                    return;
+                }
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final boolean u()
+    {
+        if (this.p != null) {
+            if (this.getVisibility() == 0) {
+                if (!this.q()) {
+                    this.f0 = 0;
+                    return this.C();
+                } else {
+                    if (this.f0 != 0) {
+                        if ((System.currentTimeMillis() - this.f0) > 500) {
+                            this.p();
+                        }
+                    } else {
+                        this.f0 = System.currentTimeMillis();
+                    }
+                    return 1;
+                }
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final void v()
+    {
+        if ((com.mycompany.app.pref.PrefZtwo.F) && (this.l)) {
+            com.nostra13.universalimageloader.core.ImageLoader.g().n();
+        }
+        android.os.Handler v0_8 = this.o;
+        if (v0_8 != null) {
+            v0_8.h();
+            this.o = 0;
+        }
+        android.os.Handler v0_1 = this.p;
+        if (v0_1 != null) {
+            v0_1.m0();
+            this.p = 0;
+        }
+        android.os.Handler v0_2 = this.q;
+        if (v0_2 != null) {
+            v0_2.I();
+            this.q = 0;
+        }
+        android.os.Handler v0_4 = this.s;
+        if (v0_4 != null) {
+            v0_4.d = 0;
+            v0_4.g = 0;
+            v0_4.h = 0;
+            this.s = 0;
+        }
+        android.os.Handler v0_5 = this.M;
+        if (v0_5 != null) {
+            v0_5.g();
+            this.M = 0;
+        }
+        this.c = 0;
+        com.mycompany.app.main.MainUtil.n6(this.k);
+        this.k = 0;
+        this.n = 0;
+        this.r = 0;
+        this.t = 0;
+        this.v = 0;
+        this.R = 0;
+        this.b0 = 0;
+        this.c0 = 0;
+        this.d0 = 0;
+        this.e0 = 0;
+        return;
+    }
+
+    public final void w(Runnable p2)
+    {
+        java.util.concurrent.ExecutorService v0_0 = this.b0;
+        if (v0_0 == null) {
+            v0_0 = com.mycompany.app.main.MainApp.j(this.j);
+            if (v0_0 != null) {
+                this.b0 = v0_0;
+            } else {
+                return;
+            }
+        }
+        try {
+            v0_0.execute(p2);
+        } catch (Exception v2_1) {
+            v2_1.printStackTrace();
+        }
+        return;
+    }
+
+    public final void x()
+    {
+        this.g0 = 1;
+        this.postDelayed(new com.mycompany.app.quick.QuickView$21(this), 200);
+        return;
+    }
+
+    public final void y()
+    {
+        if (this.o != null) {
+            if (!com.mycompany.app.main.MainUtil.g5(this.l)) {
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    this.o.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_arrow_drop_down_black_24);
+                    this.o.setMaxAlpha(1065353216);
+                    this.o.i(0, -2039584);
+                } else {
+                    this.o.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_arrow_drop_down_dark_24);
+                    this.o.setMaxAlpha(1065353216);
+                    this.o.i(0, -12632257);
+                }
+            } else {
+                if ((!com.mycompany.app.main.MainApp.B1) && (!com.mycompany.app.pref.PrefWeb.N)) {
+                    this.o.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_arrow_drop_down_black_24);
+                    this.o.setMaxAlpha(1065353216);
+                    this.o.j(((float) com.mycompany.app.main.MainApp.x1), 1);
+                    this.o.i(-1, -1586137739);
+                } else {
+                    this.o.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_arrow_drop_down_dark_24);
+                    this.o.setMaxAlpha(1065353216);
+                    this.o.j(((float) com.mycompany.app.main.MainApp.x1), 1);
+                    this.o.i(-16777216, -1586137739);
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void z(com.mycompany.app.main.MainActivity p10, boolean p11, com.mycompany.app.quick.QuickView$QuickViewListener p12)
+    {
+        this.c = p10;
+        this.l = p11;
+        this.n = p12;
+        this.o = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.setting_view));
+        this.p = ((com.mycompany.app.view.MyRecyclerView) this.findViewById(com.mycompany.app.soulbrowser.R$id.grid_view));
+        this.k = new android.os.Handler(android.os.Looper.getMainLooper());
+        com.mycompany.app.quick.QuickView$8 v11_15 = 5;
+        if (com.mycompany.app.pref.PrefZtri.b0 == 0) {
+            com.mycompany.app.pref.PrefZtri.b0 = 5;
+        }
+        if (com.mycompany.app.pref.PrefZtri.c0 == 0) {
+            com.mycompany.app.pref.PrefZtri.c0 = 5;
+        }
+        int v12_10;
+        this.w = com.mycompany.app.pref.PrefZtri.Y;
+        this.x = com.mycompany.app.pref.PrefZtri.b0;
+        this.y = com.mycompany.app.pref.PrefZtri.c0;
+        this.z = com.mycompany.app.pref.PrefPdf.B;
+        this.A = com.mycompany.app.pref.PrefZtri.a0;
+        this.B = this.r();
+        this.C = this.l(0);
+        this.D = this.B;
+        this.E = -1;
+        int v12_8 = com.mycompany.app.pref.PrefZtwo.F;
+        this.Q = v12_8;
+        this.R = com.mycompany.app.pref.PrefZtwo.G;
+        this.S = com.mycompany.app.pref.PrefZtwo.I;
+        if ((v12_8 == 0) || (!com.mycompany.app.pref.PrefZtwo.J)) {
+            v12_10 = 0;
+        } else {
+            v12_10 = 1;
+        }
+        int v12_11;
+        this.T = v12_10;
+        if (v12_10 == 0) {
+            v12_11 = "";
+        } else {
+            v12_11 = com.mycompany.app.pref.PrefZtwo.K;
+        }
+        this.U = v12_11;
+        this.setColor(0);
+        this.setOnClickListener(new com.mycompany.app.quick.QuickView$1());
+        if (com.mycompany.app.pref.PrefZtri.X) {
+            this.F = 1;
+            this.o.setNoti(1);
+        }
+        int v12_18;
+        this.o.setOnClickListener(new com.mycompany.app.quick.QuickView$2(this));
+        int v12_17 = this.n;
+        if (v12_17 != 0) {
+            v12_18 = v12_17.b();
+        } else {
+            v12_18 = com.mycompany.app.main.MainUtil.s5(this.j);
+        }
+        int v12_20;
+        if (v12_18 == 0) {
+            v12_20 = this.x;
+        } else {
+            v12_20 = this.y;
+        }
+        if (v12_20 != 0) {
+            v11_15 = v12_20;
+        }
+        int v3;
+        int v12_22 = new com.mycompany.app.view.MyManagerGrid(v11_15);
+        this.r = v12_22;
+        v12_22.K = new com.mycompany.app.quick.QuickView$3(this);
+        this.x();
+        boolean v4 = this.l;
+        if (!v4) {
+            v3 = 3;
+        } else {
+            v3 = 0;
+        }
+        boolean v10_2 = new com.mycompany.app.quick.QuickAdapter;
+        v10_2(this.c, this.j, v3, v4, 0, this, this.r, new com.mycompany.app.quick.QuickView$4(this));
+        this.q = v10_2;
+        v10_2.n = new com.mycompany.app.quick.QuickView$5(this);
+        boolean v10_5 = new com.mycompany.app.quick.QuickDragHelper(0, new com.mycompany.app.quick.QuickView$6(this));
+        this.s = v10_5;
+        com.mycompany.app.quick.QuickView$8 v11_6 = new androidx.recyclerview.widget.ItemTouchHelper(v10_5);
+        this.t = v11_6;
+        v11_6.i(this.p);
+        this.q.O(this.l(this.p.getHeight()), this.B);
+        this.p.setSizeListener(new com.mycompany.app.quick.QuickView$7(this));
+        this.p.setLayoutManager(this.r);
+        this.p.setAdapter(this.q);
+        this.p.h(new com.mycompany.app.quick.QuickView$8(this));
+        if (this.l) {
+            this.a0 = com.mycompany.app.pref.PrefZtwo.F;
+            this.B();
+            this.t(this.l);
+        }
+        return;
+    }
+}

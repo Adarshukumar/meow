@@ -1,0 +1,198 @@
+package com.mycompany.app.dialog;
+public class DialogAdNative extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int g0;
+    public com.mycompany.app.main.MainActivity S;
+    public android.content.Context T;
+    public final boolean U;
+    public com.mycompany.app.dialog.DialogAdNative$DialogAdListener V;
+    public android.widget.RelativeLayout W;
+    public com.mycompany.app.view.MyDialogRelative X;
+    public com.mycompany.app.view.MyAdFrame Y;
+    public com.mycompany.app.view.MyAdNative Z;
+    public boolean a0;
+    public android.widget.RelativeLayout b0;
+    public android.widget.ImageView c0;
+    public com.mycompany.app.view.MyCoverView d0;
+    public android.widget.TextView e0;
+    public int f0;
+
+    public DialogAdNative(com.mycompany.app.main.MainActivity p2, boolean p3, com.mycompany.app.dialog.DialogAdNative$DialogAdListener p4)
+    {
+        int v0;
+        if (p3 == null) {
+            v0 = 0;
+        } else {
+            v0 = com.mycompany.app.soulbrowser.R$style.DialogNoaniTheme;
+        }
+        super(p2, v0);
+        super.S = p2;
+        super.T = super.getContext();
+        super.U = p3;
+        super.V = p4;
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_ad_native, new com.mycompany.app.dialog.DialogAdNative$1(super));
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.T != null) {
+            com.mycompany.app.view.MyCoverView v0_4 = this.X;
+            if (v0_4 != null) {
+                v0_4.c();
+                this.X = 0;
+            }
+            com.mycompany.app.view.MyCoverView v0_5 = this.Y;
+            if (v0_5 != null) {
+                v0_5.j = 0;
+                this.Y = 0;
+            }
+            this.Z = 0;
+            com.mycompany.app.main.MainApp.g(this.T);
+            com.mycompany.app.view.MyCoverView v0_2 = this.d0;
+            if (v0_2 != null) {
+                v0_2.g();
+                this.d0 = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.V = 0;
+            this.W = 0;
+            this.b0 = 0;
+            this.c0 = 0;
+            this.e0 = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void t()
+    {
+        if (this.d0 != null) {
+            if (!this.U) {
+                this.c0.setImageResource(com.mycompany.app.soulbrowser.R$drawable.ads_empty);
+                this.e0.setText(com.mycompany.app.soulbrowser.R$string.ads_retry);
+                android.widget.TextView v0_1 = this.Z;
+                if (v0_1 != null) {
+                    v0_1.setVisibility(8);
+                }
+                this.b0.setVisibility(0);
+                this.c0.setVisibility(0);
+                this.d0.setVisibility(8);
+                this.e0.setVisibility(0);
+                return;
+            } else {
+                this.dismiss();
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void u()
+    {
+        if (this.Y != null) {
+            int v0_4 = this.Z;
+            if (v0_4 != 0) {
+                int v1_3;
+                if (v0_4.x != 0) {
+                    v1_3 = 0;
+                } else {
+                    v1_3 = 1;
+                }
+                if (v1_3 == 0) {
+                    if (v0_4.l()) {
+                        this.Y.a(this.Z);
+                        this.Z.setDarkMode(1);
+                        this.Z.setVisibility(0);
+                        this.b0.setVisibility(8);
+                        this.c0.setVisibility(8);
+                        this.d0.setVisibility(8);
+                        this.e0.setVisibility(8);
+                        return;
+                    } else {
+                        this.t();
+                        return;
+                    }
+                } else {
+                    if (this.d0 != null) {
+                        if (!this.U) {
+                            this.e0.setText(com.mycompany.app.soulbrowser.R$string.waiting);
+                            int v0_13 = this.Z;
+                            if (v0_13 != 0) {
+                                v0_13.setVisibility(8);
+                            }
+                            this.b0.setVisibility(0);
+                            this.c0.setVisibility(8);
+                            this.d0.setVisibility(0);
+                            this.e0.setVisibility(0);
+                            this.v(10);
+                        } else {
+                            this.dismiss();
+                        }
+                    }
+                    return;
+                }
+            } else {
+                this.t();
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void v(int p4)
+    {
+        com.mycompany.app.dialog.DialogAdNative$7 v0_0 = this.d0;
+        if (v0_0 != null) {
+            if (v0_0.getVisibility() == 0) {
+                this.f0 = p4;
+                if (p4 > null) {
+                    long v1_1;
+                    android.os.Handler v4_4 = new StringBuilder("");
+                    v4_4.append(this.f0);
+                    com.mycompany.app.dialog.DialogAdNative$7 v0_2 = this.d0;
+                    android.os.Handler v4_1 = v4_4.toString();
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        v1_1 = -16777216;
+                    } else {
+                        v1_1 = -328966;
+                    }
+                    v0_2.i(v1_1, com.mycompany.app.main.MainApp.Z0, v4_1);
+                    this.m.postDelayed(new com.mycompany.app.dialog.DialogAdNative$7(this), 1400);
+                    return;
+                } else {
+                    this.t();
+                    return;
+                }
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void w()
+    {
+        com.mycompany.app.view.MyAdFrame v0_0 = this.V;
+        if ((v0_0 == null) || (v0_0.a())) {
+            com.mycompany.app.view.MyAdFrame v0_2 = this.Y;
+            if ((v0_2 != null) && (this.Z == null)) {
+                if (!this.a0) {
+                    this.a0 = 1;
+                    v0_2.post(new com.mycompany.app.dialog.DialogAdNative$5(this));
+                } else {
+                    return;
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+}

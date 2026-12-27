@@ -1,0 +1,199 @@
+package com.mycompany.app.db.book;
+public class DbBookRecent extends android.database.sqlite.SQLiteOpenHelper {
+    public static com.mycompany.app.db.book.DbBookRecent c;
+
+    public static void a(android.content.Context p15, boolean p16)
+    {
+        if (p15 != null) {
+            android.database.sqlite.SQLiteDatabase v0_0 = com.mycompany.app.pref.PrefZtwo.U;
+            if (v0_0 != -1) {
+                if (v0_0 != null) {
+                    String[] v2_0;
+                    String[] v6 = new String[1];
+                    String v9 = "0";
+                    if (!p16) {
+                        v2_0 = "0";
+                    } else {
+                        v2_0 = "1";
+                    }
+                    v6[0] = v2_0;
+                    try {
+                        android.database.sqlite.SQLiteDatabase v0_4;
+                        android.database.Cursor v14 = com.mycompany.app.db.DbUtil.g(com.mycompany.app.db.book.DbBookRecent.d(p15).getWritableDatabase(), "DbBookRecent_table", new String[] {"_time"}), "_secret=?", v6, "_time DESC");
+                    } catch (android.database.sqlite.SQLiteDatabase v0_3) {
+                        v0_3.printStackTrace();
+                        v0_4 = 0;
+                        if (v14 != null) {
+                            v14.close();
+                        }
+                        if (v0_4 > 0) {
+                            String[] v2_6 = new String[2];
+                            if (p16) {
+                                v9 = "1";
+                            }
+                            v2_6[0] = v9;
+                            v2_6[1] = Long.toString(v0_4);
+                            com.mycompany.app.db.DbUtil.a(com.mycompany.app.db.book.DbBookRecent.d(p15).getWritableDatabase(), "DbBookRecent_table", "_secret=? AND _time<?", v2_6);
+                            return;
+                        } else {
+                            return;
+                        }
+                    }
+                    if ((v14 == null) || ((v14.getCount() <= v0_0) || (!v14.moveToPosition((v0_0 - 1))))) {
+                    } else {
+                        v0_4 = v14.getLong(v14.getColumnIndex("_time"));
+                    }
+                } else {
+                    com.mycompany.app.db.book.DbBookRecent.g(p15, p16);
+                    return;
+                }
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public static java.io.File b(android.content.Context p13, String p14)
+    {
+        if ((p13 != null) && (!android.text.TextUtils.isEmpty(p14))) {
+            int v4_1 = 0;
+            try {
+                java.io.OutputStream v9_1;
+                java.io.BufferedWriter v8_1;
+                java.io.File v13_2 = com.mycompany.app.db.DbUtil.g(com.mycompany.app.db.book.DbBookRecent.d(p13).getWritableDatabase(), "DbBookRecent_table", 0, 0, 0, 0);
+                try {
+                    if ((v13_2 == null) || (!v13_2.moveToFirst())) {
+                        v8_1 = 0;
+                        v9_1 = 0;
+                        if (v13_2 != null) {
+                            v13_2.close();
+                        }
+                        if (v8_1 != null) {
+                            try {
+                                v8_1.close();
+                            } catch (java.io.File v13_3) {
+                                v13_3.printStackTrace();
+                            }
+                        }
+                        if (v9_1 != null) {
+                            try {
+                                v9_1.close();
+                            } catch (java.io.File v13_4) {
+                                v13_4.printStackTrace();
+                            }
+                        }
+                        if (v4_1 != 0) {
+                            return new java.io.File(p14);
+                        } else {
+                            java.io.File v13_8 = new java.io.File(p14);
+                            if (v13_8.exists()) {
+                                v13_8.delete();
+                            }
+                            return 0;
+                        }
+                    } else {
+                        int v5_2 = v13_2.getColumnIndex("_secret");
+                        int v6_1 = v13_2.getColumnIndex("_title");
+                        int v7_1 = v13_2.getColumnIndex("_time");
+                        v8_1 = 0;
+                        v9_1 = 0;
+                        do {
+                            if (v8_1 == null) {
+                                try {
+                                    v9_1 = com.mycompany.app.main.MainUtil.a1(p14, 0);
+                                    v8_1 = new java.io.BufferedWriter(new java.io.OutputStreamWriter(v9_1, java.nio.charset.StandardCharsets.UTF_8));
+                                } catch (int v10_3) {
+                                    v10_3.printStackTrace();
+                                }
+                                if (v8_1 == null) {
+                                }
+                            }
+                            if (com.mycompany.app.main.MainUtil.Z(v8_1)) {
+                                if (com.mycompany.app.main.MainUtil.Y(v8_1, "_secret", v13_2.getInt(v5_2))) {
+                                    if (com.mycompany.app.main.MainUtil.b0(v8_1, "_title", v13_2.getString(v6_1))) {
+                                        if (com.mycompany.app.main.MainUtil.a0(v8_1, "_time", v13_2.getLong(v7_1))) {
+                                        }
+                                    } else {
+                                    }
+                                } else {
+                                }
+                            } else {
+                            }
+                        } while(
+    public static com.mycompany.app.db.book.DbBookRecent d(android.content.Context p5)
+    {
+        if (com.mycompany.app.db.book.DbBookRecent.c == null) {
+            if (com.mycompany.app.db.book.DbBookRecent.c == null) {
+                com.mycompany.app.db.book.DbBookRecent.c = new com.mycompany.app.db.book.DbBookRecent(com.mycompany.app.main.MainUtil.Q(p5), "DbBookRecent.db", 0, 1);
+            }
+        }
+        return com.mycompany.app.db.book.DbBookRecent.c;
+    }
+
+    public static void e(android.content.Context p2)
+    {
+        if (p2 != null) {
+            com.mycompany.app.db.DbUtil.a(com.mycompany.app.db.book.DbBookRecent.d(p2).getWritableDatabase(), "DbBookRecent_table", 0, 0);
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public static void g(android.content.Context p2, boolean p3)
+    {
+        if (p2 != null) {
+            String v3_2;
+            String[] v0_1 = new String[1];
+            if (p3 == null) {
+                v3_2 = "0";
+            } else {
+                v3_2 = "1";
+            }
+            v0_1[0] = v3_2;
+            com.mycompany.app.db.DbUtil.a(com.mycompany.app.db.book.DbBookRecent.d(p2).getWritableDatabase(), "DbBookRecent_table", "_secret=?", v0_1);
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public static void h(android.content.Context p1, String p2)
+    {
+        android.content.Context v1_1 = com.mycompany.app.main.MainUtil.Q(p1);
+        if (v1_1 != null) {
+            com.mycompany.app.main.MainApp.H(v1_1, new com.mycompany.app.db.book.DbBookRecent$1(v1_1, p2));
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public static boolean i()
+    {
+        int v1 = 0;
+        if (com.mycompany.app.pref.PrefZtwo.U != 0) {
+            if ((!com.mycompany.app.pref.PrefSync.h) || (com.mycompany.app.pref.PrefZtwo.V)) {
+                v1 = 1;
+            }
+            return v1;
+        } else {
+            return 0;
+        }
+    }
+
+    public final void onCreate(android.database.sqlite.SQLiteDatabase p2)
+    {
+        p2.execSQL("CREATE TABLE DbBookRecent_table (_id INTEGER PRIMARY KEY, _secret INTEGER, _title TEXT, _time INTEGER, _rsv1 TEXT, _rsv2 TEXT, _rsv3 TEXT, _rsv4 INTEGER, _rsv5 INTEGER, _rsv6 INTEGER);");
+        return;
+    }
+
+    public final void onUpgrade(android.database.sqlite.SQLiteDatabase p1, int p2, int p3)
+    {
+        p1.execSQL("DROP TABLE IF EXISTS DbBookRecent_table");
+        p1.execSQL("CREATE TABLE DbBookRecent_table (_id INTEGER PRIMARY KEY, _secret INTEGER, _title TEXT, _time INTEGER, _rsv1 TEXT, _rsv2 TEXT, _rsv3 TEXT, _rsv4 INTEGER, _rsv5 INTEGER, _rsv6 INTEGER);");
+        return;
+    }
+}

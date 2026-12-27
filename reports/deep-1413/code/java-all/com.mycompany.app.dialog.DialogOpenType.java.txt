@@ -1,0 +1,55 @@
+package com.mycompany.app.dialog;
+public class DialogOpenType extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int Z;
+    public android.app.Activity S;
+    public android.content.Context T;
+    public String U;
+    public final boolean V;
+    public com.mycompany.app.view.MyDialogLinear W;
+    public com.mycompany.app.view.MyRecyclerView X;
+    public com.mycompany.app.main.MainSelectAdapter Y;
+
+    public DialogOpenType(android.app.Activity p2, int p3, String p4, boolean p5)
+    {
+        super(p2, p3);
+        super.x = 0;
+        if (p3 != null) {
+            super.y = 1;
+        }
+        super.S = p2;
+        super.T = super.getContext();
+        super.U = p4;
+        super.V = p5;
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_set_list, new com.mycompany.app.dialog.DialogOpenType$1(super));
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.T != null) {
+            com.mycompany.app.main.MainSelectAdapter v0_3 = this.W;
+            if (v0_3 != null) {
+                v0_3.b();
+                this.W = 0;
+            }
+            com.mycompany.app.main.MainSelectAdapter v0_4 = this.X;
+            if (v0_4 != null) {
+                v0_4.m0();
+                this.X = 0;
+            }
+            com.mycompany.app.main.MainSelectAdapter v0_1 = this.Y;
+            if (v0_1 != null) {
+                v0_1.t();
+                this.Y = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.U = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+}

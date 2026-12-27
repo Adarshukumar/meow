@@ -1,0 +1,216 @@
+package com.mycompany.app.data;
+public class DataUtil {
+
+    public static void a(android.content.Context p1, int p2, com.mycompany.app.main.MainUri$UriItem p3)
+    {
+        if (p2 != null) {
+            if (p2 != 1) {
+                if (p2 != 2) {
+                    if (p2 == 3) {
+                        com.mycompany.app.data.DataCmp.m(p1).a(p1, p3);
+                        com.mycompany.app.db.DbCmp.d(p1, p3);
+                    }
+                } else {
+                    com.mycompany.app.data.DataPdf.m(p1).a(p1, p3);
+                    com.mycompany.app.db.DbPdf.d(p1, p3);
+                }
+            } else {
+                com.mycompany.app.data.DataAlbum.m(p1).a(p1, p3);
+                com.mycompany.app.db.DbAlbum.b(p1, p3);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public static void b(android.content.Context p2, com.mycompany.app.main.MainUri$UriItem p3)
+    {
+        int v0 = p3.a;
+        if (v0 != 1) {
+            if (v0 != 2) {
+                if (v0 == 3) {
+                    com.mycompany.app.db.DbCmp.d(p2, p3);
+                }
+            } else {
+                com.mycompany.app.db.DbPdf.d(p2, p3);
+            }
+        } else {
+            com.mycompany.app.db.DbAlbum.b(p2, p3);
+        }
+        return;
+    }
+
+    public static void c(android.content.Context p2, int p3, String p4)
+    {
+        if (p3 != 1) {
+            if (p3 != 2) {
+                if (p3 == 3) {
+                    com.mycompany.app.data.DataCmp.m(p2).c(p4);
+                    com.mycompany.app.db.DbCmp.e(p2, p4);
+                    if ((p2 != null) && (!android.text.TextUtils.isEmpty(p4))) {
+                        com.mycompany.app.db.DbUtil.a(com.mycompany.app.db.book.DbBookCmp.a(p2).getWritableDatabase(), "DbBookCmp_table", "_path=?", new String[] {p4}));
+                    }
+                }
+            } else {
+                com.mycompany.app.data.DataPdf.m(p2).c(p4);
+                com.mycompany.app.db.DbPdf.e(p2, p4);
+                if ((p2 != null) && (!android.text.TextUtils.isEmpty(p4))) {
+                    com.mycompany.app.db.DbUtil.a(com.mycompany.app.db.book.DbBookPdf.a(p2).getWritableDatabase(), "DbBookPdf_table", "_path=?", new String[] {p4}));
+                }
+            }
+        } else {
+            com.mycompany.app.data.DataAlbum.m(p2).c(p4);
+            com.mycompany.app.db.DbAlbum.d(p2, p4);
+            if ((p2 != null) && (!android.text.TextUtils.isEmpty(p4))) {
+                com.mycompany.app.db.DbUtil.a(com.mycompany.app.db.book.DbBookAlbum.a(p2).getWritableDatabase(), "DbBookAlbum_table", "_path=?", new String[] {p4}));
+            }
+        }
+        return;
+    }
+
+    public static int d(String p2)
+    {
+        boolean v2_1 = com.mycompany.app.main.MainUtil.U0(p2);
+        int v0 = 0;
+        if (v2_1) {
+            if (!com.mycompany.app.compress.Compress.w(v2_1)) {
+                if (!com.mycompany.app.compress.Compress.G(v2_1)) {
+                    if (com.mycompany.app.compress.Compress.z(v2_1)) {
+                        v0 = 3;
+                    }
+                } else {
+                    v0 = 2;
+                }
+            } else {
+                v0 = 1;
+            }
+            return v0;
+        } else {
+            return 0;
+        }
+    }
+
+    public static void e(android.content.Context p8, int p9, int p10, String p11, String p12, com.mycompany.app.main.MainUri$UriItem p13)
+    {
+        if (!android.text.TextUtils.isEmpty(p11)) {
+            String v3_0;
+            if (p9 != 1) {
+                if (p9 != 2) {
+                    if (p9 != 3) {
+                        v3_0 = 0;
+                    } else {
+                        v3_0 = com.mycompany.app.pref.PrefPath.h;
+                    }
+                } else {
+                    v3_0 = com.mycompany.app.pref.PrefPath.i;
+                }
+            } else {
+                v3_0 = com.mycompany.app.pref.PrefPath.g;
+            }
+            if (!android.text.TextUtils.isEmpty(v3_0)) {
+                int v4_1 = p11;
+                while (v4_1.endsWith("/")) {
+                    v4_1 = com.google.android.gms.internal.ads.a.l(v4_1, 1, 0);
+                }
+                if (android.text.TextUtils.isEmpty(v4_1)) {
+                    if (p9 == p10) {
+                        if (p10 != 1) {
+                            if (p10 != 2) {
+                                if (p10 == 3) {
+                                    com.mycompany.app.data.DataCmp.m(p8).l(p11, p12, p13.f, p10);
+                                    String[] v9_12 = p13.f;
+                                    if ((p8 != null) && (!android.text.TextUtils.isEmpty(p11))) {
+                                        android.content.ContentValues v10_16 = new String[] {p11});
+                                        com.nostra13.universalimageloader.core.ImageLoader.g().m(p11);
+                                        android.content.ContentValues v0_11 = new android.content.ContentValues();
+                                        v0_11.put("_path", p12);
+                                        v0_11.put("_name", v9_12);
+                                        com.mycompany.app.db.DbUtil.h(com.mycompany.app.db.DbCmp.b(p8).getWritableDatabase(), "DbCmp_table", v0_11, "_path=?", v10_16);
+                                    }
+                                    String[] v9_15 = p13.f;
+                                    if ((p8 != null) && ((!android.text.TextUtils.isEmpty(p11)) && (!android.text.TextUtils.isEmpty(p12)))) {
+                                        android.content.ContentValues v10_20 = new android.content.ContentValues();
+                                        v10_20.put("_path", p12);
+                                        v10_20.put("_name", v9_15);
+                                        com.mycompany.app.db.DbUtil.h(com.mycompany.app.db.book.DbBookCmp.a(p8).getWritableDatabase(), "DbBookCmp_table", v10_20, "_path=?", new String[] {p11}));
+                                    }
+                                }
+                            } else {
+                                com.mycompany.app.data.DataPdf.m(p8).l(p11, p12, p13.f, p10);
+                                android.content.ContentValues v10_1 = p13.f;
+                                if ((p8 != null) && (!android.text.TextUtils.isEmpty(p11))) {
+                                    android.content.ContentValues v0_3 = new String[] {p11});
+                                    com.nostra13.universalimageloader.core.ImageLoader.g().m(p11);
+                                    String v1_3 = new android.content.ContentValues();
+                                    v1_3.put("_path", p12);
+                                    v1_3.put("_name", v10_1);
+                                    v1_3.put("_icon", com.mycompany.app.main.MainUtil.g2(p8, p12));
+                                    com.mycompany.app.db.DbUtil.h(com.mycompany.app.db.DbPdf.b(p8).getWritableDatabase(), "DbPdf_table", v1_3, "_path=?", v0_3);
+                                }
+                                String[] v9_4 = p13.f;
+                                if ((p8 != null) && ((!android.text.TextUtils.isEmpty(p11)) && (!android.text.TextUtils.isEmpty(p12)))) {
+                                    android.content.ContentValues v10_7 = new android.content.ContentValues();
+                                    v10_7.put("_path", p12);
+                                    v10_7.put("_name", v9_4);
+                                    com.mycompany.app.db.DbUtil.h(com.mycompany.app.db.book.DbBookPdf.a(p8).getWritableDatabase(), "DbBookPdf_table", v10_7, "_path=?", new String[] {p11}));
+                                }
+                            }
+                        } else {
+                            com.mycompany.app.data.DataAlbum.m(p8).l(p11, p12, p13.f, p10);
+                            android.content.ContentValues v10_8 = p13.f;
+                            if ((p8 != null) && (!android.text.TextUtils.isEmpty(p11))) {
+                                android.content.ContentValues v0_6 = new String[] {p11});
+                                com.nostra13.universalimageloader.core.ImageLoader.g().m(p11);
+                                String v1_7 = new android.content.ContentValues();
+                                v1_7.put("_path", p12);
+                                v1_7.put("_name", v10_8);
+                                v1_7.put("_icon", com.mycompany.app.main.MainUtil.g2(p8, p12));
+                                com.mycompany.app.db.DbUtil.h(com.mycompany.app.db.DbAlbum.a(p8).getWritableDatabase(), "DbAlbum_table", v1_7, "_path=?", v0_6);
+                            }
+                            String[] v9_8 = p13.f;
+                            if ((p8 != null) && ((!android.text.TextUtils.isEmpty(p11)) && (!android.text.TextUtils.isEmpty(p12)))) {
+                                android.content.ContentValues v10_14 = new android.content.ContentValues();
+                                v10_14.put("_path", p12);
+                                v10_14.put("_name", v9_8);
+                                com.mycompany.app.db.DbUtil.h(com.mycompany.app.db.book.DbBookAlbum.a(p8).getWritableDatabase(), "DbBookAlbum_table", v10_14, "_path=?", new String[] {p11}));
+                            }
+                        }
+                        return;
+                    } else {
+                        com.mycompany.app.data.DataUtil.c(p8, p9, p11);
+                        com.mycompany.app.data.DataUtil.a(p8, p10, p13);
+                        return;
+                    }
+                }
+                while (v3_0.endsWith("/")) {
+                    v3_0 = com.google.android.gms.internal.ads.a.l(v3_0, 1, 0);
+                }
+                if ((!android.text.TextUtils.isEmpty(v3_0)) && (v4_1.equals(v3_0))) {
+                    String v3_2;
+                    if (p9 == p10) {
+                        v3_2 = p12;
+                    } else {
+                        v3_2 = "";
+                    }
+                    if (p9 != 1) {
+                        if (p9 != 2) {
+                            if (p9 == 3) {
+                                com.mycompany.app.pref.PrefPath.h = v3_2;
+                                com.mycompany.app.pref.PrefSet.c(6, p8, "mCmpPath", v3_2);
+                            }
+                        } else {
+                            com.mycompany.app.pref.PrefPath.i = v3_2;
+                            com.mycompany.app.pref.PrefSet.c(6, p8, "mPdfPath", v3_2);
+                        }
+                    } else {
+                        com.mycompany.app.pref.PrefPath.g = v3_2;
+                        com.mycompany.app.pref.PrefSet.c(6, p8, "mAlbumPath", v3_2);
+                    }
+                }
+            }
+        } else {
+            return;
+        }
+    }
+}

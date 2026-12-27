@@ -1,0 +1,156 @@
+package com.mycompany.app.editor.core;
+public class PhotoEditorView extends android.widget.RelativeLayout {
+    public final int c;
+    public final int j;
+    public final int k;
+    public android.widget.ImageView l;
+    public com.mycompany.app.editor.core.PhotoEffectView m;
+    public com.mycompany.app.editor.core.PhotoDrawView n;
+    public int o;
+    public android.graphics.Bitmap p;
+
+    public PhotoEditorView(android.content.Context p4, android.util.AttributeSet p5)
+    {
+        super(p4, p5);
+        super.c = android.view.View.generateViewId();
+        super.j = android.view.View.generateViewId();
+        super.k = android.view.View.generateViewId();
+        super.o = 0;
+        int v0_1 = new android.widget.ImageView(p4);
+        super.l = v0_1;
+        v0_1.setId(super.c);
+        super.l.setAdjustViewBounds(1);
+        int v0_4 = new com.mycompany.app.editor.core.PhotoEffectView(p4);
+        v0_4.c = new com.mycompany.app.editor.core.TextureRenderer();
+        int[] v2 = new int[2];
+        v0_4.j = v2;
+        v0_4.q = 0;
+        v0_4.setEGLContextClientVersion(2);
+        v0_4.setRenderer(v0_4);
+        v0_4.setRenderMode(0);
+        v0_4.requestRender();
+        super.m = v0_4;
+        v0_4.setId(super.j);
+        super.m.setVisibility(8);
+        android.widget.RelativeLayout$LayoutParams v5_6 = new com.mycompany.app.editor.core.PhotoDrawView(p4, 0);
+        v5_6.a(p4);
+        v5_6.a(p4);
+        super.n = v5_6;
+        v5_6.setId(super.k);
+        super.addView(super.l, super.b(super.c));
+        super.addView(super.m, super.b(super.j));
+        super.addView(super.n, super.b(super.k));
+        return;
+    }
+
+    public static synthetic android.graphics.Bitmap a(com.mycompany.app.editor.core.PhotoEditorView p0)
+    {
+        return p0.getImageBitmap();
+    }
+
+    private android.graphics.Bitmap getImageBitmap()
+    {
+        android.graphics.Bitmap v0_0 = this.l;
+        if (v0_0 != null) {
+            android.graphics.Bitmap v0_2 = v0_0.getDrawable();
+            if (v0_2 != null) {
+                if (!(v0_2 instanceof android.graphics.drawable.BitmapDrawable)) {
+                    return 0;
+                } else {
+                    return ((android.graphics.drawable.BitmapDrawable) v0_2).getBitmap();
+                }
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final android.widget.RelativeLayout$LayoutParams b(int p4)
+    {
+        android.widget.RelativeLayout$LayoutParams v0_1 = new android.widget.RelativeLayout$LayoutParams(-1, -2);
+        v0_1.addRule(13, -1);
+        int v1_5 = this.c;
+        if (p4 != v1_5) {
+            v0_1.addRule(18, v1_5);
+            v0_1.addRule(19, this.c);
+            v0_1.addRule(6, this.c);
+            v0_1.addRule(8, this.c);
+        }
+        return v0_1;
+    }
+
+    public com.mycompany.app.editor.core.PhotoDrawView getDrawView()
+    {
+        return this.n;
+    }
+
+    public android.widget.ImageView getImageView()
+    {
+        return this.l;
+    }
+
+    public void setEffectType(int p3)
+    {
+        int v0_0 = this.m;
+        if (v0_0 != 0) {
+            if (this.o != p3) {
+                this.o = p3;
+                v0_0.setEffectType(p3);
+                if (this.o != 0) {
+                    this.m.setVisibility(0);
+                } else {
+                    this.m.setVisibility(8);
+                }
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public void setImageBitmap(android.graphics.Bitmap p6)
+    {
+        if (this.l != null) {
+            if (com.mycompany.app.main.MainUtil.I5(p6)) {
+                float v0_12 = ((android.view.View) this.getParent());
+                int v1 = 0;
+                if (v0_12 != 0) {
+                    float v2_0 = v0_12.getMeasuredWidth();
+                    float v0_1 = v0_12.getMeasuredHeight();
+                    if ((v2_0 > 0) && ((v0_1 > 0) && ((((float) p6.getHeight()) / ((float) p6.getWidth())) > (((float) v0_1) / ((float) v2_0))))) {
+                        v1 = 1;
+                    }
+                }
+                float v0_6 = this.getLayoutParams();
+                if (v0_6 != 0) {
+                    if (v1 == 0) {
+                        v0_6.width = -1;
+                        v0_6.height = -2;
+                    } else {
+                        v0_6.width = -2;
+                        v0_6.height = -1;
+                    }
+                }
+                float v0_8 = this.l.getLayoutParams();
+                if (v0_8 != 0) {
+                    if (v1 == 0) {
+                        v0_8.width = -1;
+                        v0_8.height = -2;
+                    } else {
+                        v0_8.width = -2;
+                        v0_8.height = -1;
+                    }
+                }
+            }
+            this.l.setImageBitmap(p6);
+            this.m.setImageBitmap(p6);
+            return;
+        } else {
+            return;
+        }
+    }
+}

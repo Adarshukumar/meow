@@ -1,0 +1,180 @@
+package com.mycompany.app.dialog;
+public class DialogListGdrive extends com.mycompany.app.view.MyDialogNormal {
+    public static final synthetic int R;
+    public com.mycompany.app.view.MyButtonImage A;
+    public android.widget.TextView B;
+    public com.mycompany.app.view.MyButtonImage C;
+    public com.mycompany.app.view.MyButtonImage D;
+    public com.mycompany.app.view.MyRecyclerView E;
+    public com.mycompany.app.view.MyManagerLinear F;
+    public com.mycompany.app.gdrive.GdriveAdapter G;
+    public com.mycompany.app.dialog.DialogListGdrive$ListTask H;
+    public com.mycompany.app.dialog.DialogListGdrive$SortTask I;
+    public com.mycompany.app.view.MyScrollBar J;
+    public com.mycompany.app.view.MyFadeImage K;
+    public com.mycompany.app.view.MyCoverView L;
+    public String M;
+    public android.widget.PopupMenu N;
+    public com.mycompany.app.dialog.DialogSetSort O;
+    public com.mycompany.app.view.MyDialogBottom P;
+    public String Q;
+    public com.mycompany.app.main.MainActivity u;
+    public android.content.Context v;
+    public com.mycompany.app.dialog.DialogPrintPage$PathChangeListener w;
+    public com.mycompany.app.gdrive.GdriveManager x;
+    public final int y;
+    public com.mycompany.app.view.MyStatusRelative z;
+
+    public DialogListGdrive(com.mycompany.app.setting.SettingBackup p2, com.mycompany.app.gdrive.GdriveManager p3, com.mycompany.app.dialog.DialogPrintPage$PathChangeListener p4)
+    {
+        int v0_1;
+        if (!com.mycompany.app.main.MainApp.B1) {
+            v0_1 = com.mycompany.app.soulbrowser.R$style.DialogFullTheme;
+        } else {
+            v0_1 = com.mycompany.app.soulbrowser.R$style.DialogFullBlack;
+        }
+        super(p2, v0_1);
+        super.u = p2;
+        super.v = super.getContext();
+        super.w = p4;
+        super.x = p3;
+        super.y = 42;
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_list_gdrive, new com.mycompany.app.dialog.DialogListGdrive$1(super));
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.v != null) {
+            int v1_1 = this.H;
+            if (v1_1 != 0) {
+                v1_1.c = 1;
+            }
+            this.H = 0;
+            int v3_0 = this.I;
+            if (v3_0 != 0) {
+                v3_0.c = 1;
+            }
+            this.I = 0;
+            com.mycompany.app.main.MainActivity v2_0 = this.O;
+            if (v2_0 != null) {
+                v2_0.dismiss();
+                this.O = 0;
+            }
+            this.h();
+            com.mycompany.app.main.MainActivity v2_1 = this.N;
+            if (v2_1 != null) {
+                v2_1.dismiss();
+                this.N = 0;
+            }
+            com.mycompany.app.main.MainActivity v2_2 = this.A;
+            if (v2_2 != null) {
+                v2_2.h();
+                this.A = 0;
+            }
+            com.mycompany.app.main.MainActivity v2_3 = this.C;
+            if (v2_3 != null) {
+                v2_3.h();
+                this.C = 0;
+            }
+            com.mycompany.app.main.MainActivity v2_4 = this.D;
+            if (v2_4 != null) {
+                v2_4.h();
+                this.D = 0;
+            }
+            com.mycompany.app.main.MainActivity v2_5 = this.E;
+            if (v2_5 != null) {
+                v2_5.m0();
+                this.E = 0;
+            }
+            com.mycompany.app.main.MainActivity v2_6 = this.G;
+            if (v2_6 != null) {
+                v2_6.e = v2_6.b();
+                v2_6.c = 0;
+                v2_6.d = 0;
+                this.G = 0;
+            }
+            com.mycompany.app.main.MainActivity v2_7 = this.J;
+            if (v2_7 != null) {
+                v2_7.g();
+                this.J = 0;
+            }
+            com.mycompany.app.main.MainActivity v2_9 = this.K;
+            if (v2_9 != null) {
+                v2_9.c();
+                this.K = 0;
+            }
+            com.mycompany.app.main.MainActivity v2_10 = this.L;
+            if (v2_10 != null) {
+                v2_10.g();
+                this.L = 0;
+            }
+            com.mycompany.app.main.MainActivity v2_11 = this.u;
+            if (v2_11 != null) {
+                v2_11.c0(0, 0);
+                this.u = 0;
+            }
+            this.v = 0;
+            this.w = 0;
+            this.x = 0;
+            this.z = 0;
+            this.B = 0;
+            this.F = 0;
+            this.M = 0;
+            this.Q = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final boolean dispatchTouchEvent(android.view.MotionEvent p3)
+    {
+        if (this.c) {
+            try {
+                return super.dispatchTouchEvent(p3);
+            } catch (Exception v3_2) {
+                v3_2.printStackTrace();
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final void g(String p3)
+    {
+        com.mycompany.app.dialog.DialogListGdrive$ListTask v0_0 = this.H;
+        if (v0_0 != null) {
+            v0_0.c = 1;
+        }
+        this.H = 0;
+        com.mycompany.app.dialog.DialogListGdrive$ListTask v0_3 = new com.mycompany.app.dialog.DialogListGdrive$ListTask(this, p3);
+        this.H = v0_3;
+        v0_3.b(this.v);
+        return;
+    }
+
+    public final void h()
+    {
+        int v0_0 = this.P;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.P = 0;
+        }
+        return;
+    }
+
+    public final void onBackPressed()
+    {
+        if ((android.text.TextUtils.isEmpty(this.M)) || ("/".equals(this.M))) {
+            this.dismiss();
+            return;
+        } else {
+            this.g(com.mycompany.app.main.MainUtil.b1(0, this.M));
+            return;
+        }
+    }
+}

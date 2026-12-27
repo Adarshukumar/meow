@@ -1,0 +1,105 @@
+package com.mycompany.app.web;
+public class WebTabGridItem extends android.widget.FrameLayout {
+    public final int c;
+    public final int j;
+    public float k;
+    public android.graphics.Paint l;
+    public android.graphics.RectF m;
+    public float n;
+    public com.mycompany.app.web.WebTabGridItem$TabGridListener o;
+
+    public WebTabGridItem(android.content.Context p1, android.util.AttributeSet p2)
+    {
+        super(p1, p2);
+        super.c = com.mycompany.app.main.MainApp.x1;
+        if (com.mycompany.app.pref.PrefZone.w != 0) {
+            super.j = 0;
+            super.n = 0;
+        } else {
+            int v1_9 = com.mycompany.app.main.MainApp.j1;
+            super.j = v1_9;
+            super.n = ((float) v1_9);
+            super.setOutlineProvider(new com.mycompany.app.web.WebTabGridItem$1(super));
+            super.setClipToOutline(1);
+        }
+        return;
+    }
+
+    public final void a(int p4, int p5, boolean p6)
+    {
+        if (p4 == null) {
+            this.l = 0;
+            this.m = 0;
+        } else {
+            if (this.l == null) {
+                float v1_5 = new android.graphics.Paint();
+                this.l = v1_5;
+                v1_5.setAntiAlias(1);
+                this.l.setStyle(android.graphics.Paint$Style.STROKE);
+            }
+            this.l.setColor(p4);
+            this.l.setStrokeWidth(((float) p5));
+            float v5_2 = (((float) p5) / 1073741824);
+            if ((com.mycompany.app.pref.PrefZone.w != 0) && (p6 == 0)) {
+                this.n = v5_2;
+                this.m = 0;
+            } else {
+                this.k = (((float) this.c) - com.mycompany.app.main.MainUtil.E(this.getContext(), 1065353216));
+                if (com.mycompany.app.pref.PrefZone.w != 0) {
+                    this.n = v5_2;
+                } else {
+                    this.n = (((float) com.mycompany.app.main.MainApp.j1) + v5_2);
+                }
+                if (this.m == null) {
+                    this.m = new android.graphics.RectF();
+                }
+                this.m.set(this.n, this.n, (((float) this.getWidth()) - this.n), (((float) this.getHeight()) - this.n));
+            }
+        }
+        this.invalidate();
+        return;
+    }
+
+    public final void dispatchDraw(android.graphics.Canvas p8)
+    {
+        super.dispatchDraw(p8);
+        float v0_0 = this.l;
+        if (v0_0 != 0) {
+            android.graphics.Canvas v1_4 = this.m;
+            if (v1_4 == null) {
+                p8.drawLine(((float) com.mycompany.app.main.MainApp.w1), (((float) this.getHeight()) - this.n), ((float) (this.getWidth() - com.mycompany.app.main.MainApp.w1)), (((float) this.getHeight()) - this.n), this.l);
+            } else {
+                p8.drawRoundRect(v1_4, this.k, this.k, v0_0);
+            }
+        }
+        return;
+    }
+
+    public final boolean dispatchTouchEvent(android.view.MotionEvent p2)
+    {
+        if (p2.getActionMasked() == 0) {
+            com.mycompany.app.web.WebTabGridItem$TabGridListener v0_1 = this.o;
+            if (v0_1 != null) {
+                v0_1.a();
+            }
+        }
+        return super.dispatchTouchEvent(p2);
+    }
+
+    public final void onSizeChanged(int p1, int p2, int p3, int p4)
+    {
+        super.onSizeChanged(p1, p2, p3, p4);
+        android.graphics.RectF v3_1 = this.m;
+        if (v3_1 != null) {
+            float v4_1 = this.n;
+            v3_1.set(v4_1, v4_1, (((float) p1) - v4_1), (((float) p2) - v4_1));
+        }
+        return;
+    }
+
+    public void setListener(com.mycompany.app.web.WebTabGridItem$TabGridListener p1)
+    {
+        this.o = p1;
+        return;
+    }
+}

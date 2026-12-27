@@ -1,0 +1,54 @@
+package com.mycompany.app.dialog;
+public class DialogSetUrl extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int Z;
+    public android.content.Context S;
+    public com.mycompany.app.dialog.DialogSeekAudio$DialogSeekListener T;
+    public com.mycompany.app.view.MyDialogLinear U;
+    public com.mycompany.app.view.MyRecyclerView V;
+    public com.mycompany.app.main.MainSelectAdapter W;
+    public final boolean X;
+    public final boolean Y;
+
+    public DialogSetUrl(android.app.Activity p1, int p2, boolean p3, boolean p4, com.mycompany.app.dialog.DialogSeekAudio$DialogSeekListener p5)
+    {
+        super(p1, p2);
+        super.x = 0;
+        if (p2 != null) {
+            super.y = 1;
+        }
+        super.S = super.getContext();
+        super.T = p5;
+        super.X = p3;
+        super.Y = p4;
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_set_list, new com.mycompany.app.dialog.DialogSetUrl$1(super));
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.S != null) {
+            com.mycompany.app.main.MainSelectAdapter v0_3 = this.U;
+            if (v0_3 != null) {
+                v0_3.b();
+                this.U = 0;
+            }
+            com.mycompany.app.main.MainSelectAdapter v0_4 = this.V;
+            if (v0_4 != null) {
+                v0_4.m0();
+                this.V = 0;
+            }
+            com.mycompany.app.main.MainSelectAdapter v0_1 = this.W;
+            if (v0_1 != null) {
+                v0_1.t();
+                this.W = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+}

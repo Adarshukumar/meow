@@ -1,0 +1,156 @@
+package com.mycompany.app.view;
+public class MyViewPager extends androidx.viewpager.widget.ViewPager {
+    public int l0;
+    public com.mycompany.app.main.MainActivity m0;
+    public int n0;
+    public boolean o0;
+    public boolean p0;
+    public boolean q0;
+
+    public MyViewPager(android.content.Context p1, android.util.AttributeSet p2)
+    {
+        super(p1, p2);
+        super.y();
+        return;
+    }
+
+    private int getScreenHeight()
+    {
+        int v0_0 = this.m0;
+        int v1 = 0;
+        if (v0_0 != 0) {
+            int v0_2 = v0_0.A0;
+            if (v0_2 != 0) {
+                return v0_2.y;
+            } else {
+                return 0;
+            }
+        } else {
+            int v0_1 = com.mycompany.app.main.MainUtil.c3(this.getContext());
+            if (v0_1 != 0) {
+                v1 = v0_1.y;
+            }
+            return v1;
+        }
+    }
+
+    public final boolean onInterceptTouchEvent(android.view.MotionEvent p3)
+    {
+        if ((!this.p0) && (!this.q0)) {
+            try {
+                return super.onInterceptTouchEvent(p3);
+            } catch (Exception v3_2) {
+                v3_2.printStackTrace();
+            }
+        }
+        return 0;
+    }
+
+    public final void onMeasure(int p9, int p10)
+    {
+        if (this.l0 != 0) {
+            int v5;
+            int v0_1 = 0;
+            int v1_2 = android.view.View$MeasureSpec.makeMeasureSpec(0, 0);
+            int v2 = this.getChildCount();
+            if (this.l0 != 2) {
+                int v3_0 = 0;
+                while (v0_1 < v2) {
+                    android.view.View v4_0 = this.getChildAt(v0_1);
+                    v4_0.measure(p9, v1_2);
+                    android.view.View v4_1 = v4_0.getMeasuredHeight();
+                    if (v4_1 > v3_0) {
+                        v3_0 = v4_1;
+                    }
+                    v0_1++;
+                }
+                v5 = v3_0;
+            } else {
+                int v3_1 = -1;
+                android.view.View v4_2 = 0;
+                v5 = 0;
+                while (v4_2 < v2) {
+                    int v6_1 = this.getChildAt(v4_2);
+                    v6_1.measure(p9, v1_2);
+                    int v6_2 = v6_1.getMeasuredHeight();
+                    if (!this.o0) {
+                        if (v6_2 > v5) {
+                            v3_1 = v4_2;
+                            v5 = v6_2;
+                        }
+                    } else {
+                        if ((v5 == 0) || (v6_2 < v5)) {
+                        }
+                    }
+                    v4_2++;
+                }
+                int v1_0 = 0;
+                while (v1_0 < v2) {
+                    android.view.View v4_3 = this.getChildAt(v1_0);
+                    if (v3_1 != v1_0) {
+                        v4_3.setVisibility(4);
+                    } else {
+                        v4_3.setVisibility(0);
+                    }
+                    v1_0++;
+                }
+            }
+            if (this.m0 != null) {
+                int v0_4 = (this.getScreenHeight() - this.n0);
+                if ((v0_4 > 0) && (v5 > v0_4)) {
+                    super.onMeasure(p9, p10);
+                    return;
+                }
+            }
+            super.onMeasure(p9, android.view.View$MeasureSpec.makeMeasureSpec(v5, 1073741824));
+            return;
+        } else {
+            super.onMeasure(p9, p10);
+            return;
+        }
+    }
+
+    public final boolean onTouchEvent(android.view.MotionEvent p3)
+    {
+        if ((!this.p0) && (!this.q0)) {
+            try {
+                return super.onTouchEvent(p3);
+            } catch (Exception v3_2) {
+                v3_2.printStackTrace();
+            }
+        }
+        return 0;
+    }
+
+    public void setBlockTouch(boolean p1)
+    {
+        this.p0 = p1;
+        return;
+    }
+
+    public void setCurrentMin(boolean p1)
+    {
+        this.o0 = p1;
+        return;
+    }
+
+    public void setEditMode(boolean p1)
+    {
+        this.q0 = p1;
+        return;
+    }
+
+    public void setWrapType(int p1)
+    {
+        this.l0 = p1;
+        return;
+    }
+
+    public final void y()
+    {
+        if (android.os.Build$VERSION.SDK_INT < 31) {
+            this.setOverScrollMode(2);
+        }
+        return;
+    }
+}

@@ -1,0 +1,500 @@
+package com.mycompany.app.view;
+public class MyTabFrame extends android.widget.FrameLayout {
+    public boolean A;
+    public android.graphics.RectF B;
+    public int C;
+    public int D;
+    public android.graphics.Paint E;
+    public android.animation.ValueAnimator F;
+    public android.animation.ValueAnimator G;
+    public float H;
+    public boolean I;
+    public android.view.View$OnClickListener J;
+    public android.view.View$OnLongClickListener K;
+    public com.mycompany.app.view.MyFadeListener L;
+    public android.animation.ValueAnimator M;
+    public boolean N;
+    public boolean c;
+    public boolean j;
+    public int k;
+    public android.graphics.RectF l;
+    public int m;
+    public android.graphics.Paint n;
+    public android.graphics.RectF o;
+    public float p;
+    public float q;
+    public int r;
+    public android.graphics.Paint s;
+    public int t;
+    public int u;
+    public android.graphics.RectF v;
+    public int w;
+    public android.graphics.Paint x;
+    public float y;
+    public float z;
+
+    public MyTabFrame(android.content.Context p1, android.util.AttributeSet p2)
+    {
+        super(p1, p2);
+        super.c(p1);
+        return;
+    }
+
+    public final void a()
+    {
+        android.animation.ValueAnimator v0_0 = this.F;
+        if (v0_0 != null) {
+            v0_0.cancel();
+            this.F = 0;
+        }
+        android.animation.ValueAnimator v0_1 = this.G;
+        if (v0_1 != null) {
+            v0_1.cancel();
+            this.G = 0;
+        }
+        android.animation.ValueAnimator v0_2 = this.M;
+        if (v0_2 != null) {
+            v0_2.cancel();
+            this.M = 0;
+        }
+        return;
+    }
+
+    public final void b()
+    {
+        int v1 = 1;
+        int v2 = 0;
+        if (this.I) {
+            this.I = 0;
+            v2 = 1;
+        }
+        android.animation.ValueAnimator v0_2 = this.F;
+        if (v0_2 == null) {
+            v1 = v2;
+        } else {
+            v0_2.cancel();
+            this.F = 0;
+        }
+        android.animation.ValueAnimator v0_1 = this.G;
+        if (v0_1 == null) {
+            if (v1 != 0) {
+                this.invalidate();
+            }
+        } else {
+            v0_1.cancel();
+            this.G = 0;
+        }
+        return;
+    }
+
+    public final void c(android.content.Context p3)
+    {
+        this.c = com.mycompany.app.main.MainUtil.t5(p3);
+        this.j = 1;
+        this.k = (com.mycompany.app.main.MainApp.U0 / 2);
+        android.graphics.RectF v3_8 = com.mycompany.app.main.MainApp.y1;
+        this.p = (((float) v3_8) / 1073741824);
+        this.q = ((float) v3_8);
+        this.B = new android.graphics.RectF();
+        return;
+    }
+
+    public final void d(int p5, int p6)
+    {
+        android.graphics.RectF v0 = this.l;
+        if (v0 != null) {
+            float v1_1;
+            float v1_2 = this.k;
+            if ((p6 - v1_2) < com.mycompany.app.main.MainApp.x1) {
+                v1_1 = (((float) (p6 - v1_2)) / 1073741824);
+            } else {
+                v1_1 = ((float) com.mycompany.app.main.MainApp.y1);
+            }
+            int v2_0 = com.mycompany.app.main.MainApp.y1;
+            v0.set(((float) v2_0), v1_1, ((float) (p5 - v2_0)), (((float) p6) - v1_1));
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void dispatchDraw(android.graphics.Canvas p5)
+    {
+        if (this.j) {
+            android.graphics.RectF v0_2 = this.n;
+            if (v0_2 != null) {
+                android.graphics.Paint v1_10 = this.l;
+                if (v1_10 != null) {
+                    float v2_9 = com.mycompany.app.main.MainApp.w1;
+                    p5.drawRoundRect(v1_10, ((float) v2_9), ((float) v2_9), v0_2);
+                }
+            }
+            android.graphics.RectF v0_1 = this.E;
+            if ((v0_1 != null) && ((this.I) || ((this.F != null) || (this.G != null)))) {
+                v0_1.setAlpha(Math.round((((this.H - 1061997773) * ((float) this.D)) * 1084227584)));
+                if (this.B != null) {
+                    p5.save();
+                    p5.scale(this.H, this.H, this.y, this.z);
+                    android.graphics.Paint v1_8 = com.mycompany.app.main.MainApp.w1;
+                    p5.drawRoundRect(this.B, ((float) v1_8), ((float) v1_8), this.E);
+                    p5.restore();
+                }
+            }
+            super.dispatchDraw(p5);
+            android.graphics.RectF v0_6 = this.o;
+            if (v0_6 != null) {
+                android.graphics.Paint v1_11 = this.s;
+                if (v1_11 != null) {
+                    float v2_6 = com.mycompany.app.main.MainApp.w1;
+                    p5.drawRoundRect(v0_6, ((float) v2_6), ((float) v2_6), v1_11);
+                }
+            }
+            android.graphics.RectF v0_7 = this.v;
+            if (v0_7 != null) {
+                android.graphics.Paint v1_12 = this.x;
+                if (v1_12 != null) {
+                    p5.drawRoundRect(v0_7, this.p, this.p, v1_12);
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final boolean e(int p4, boolean p5, boolean p6)
+    {
+        if (this.r != p4) {
+            this.r = p4;
+            if (p5 != 0) {
+                int v5_3 = ((float) com.mycompany.app.main.MainApp.g1);
+                this.p = v5_3;
+                this.q = (v5_3 / 1073741824);
+            }
+            if (p4 == null) {
+                this.o = 0;
+                this.s = 0;
+            } else {
+                if (this.o == null) {
+                    this.o = new android.graphics.RectF();
+                }
+                android.graphics.Paint v4_5 = this.getWidth();
+                int v1 = this.getHeight();
+                if ((v4_5 != null) && (v1 != 0)) {
+                    this.y = (((float) v4_5) / 1073741824);
+                    this.z = (((float) v1) / 1073741824);
+                    this.f(v4_5, v1);
+                }
+                if (this.s == null) {
+                    android.graphics.Paint v4_8 = new android.graphics.Paint();
+                    this.s = v4_8;
+                    v4_8.setAntiAlias(1);
+                    this.s.setStyle(android.graphics.Paint$Style.STROKE);
+                    this.s.setStrokeWidth(this.p);
+                }
+                this.s.setColor(this.r);
+            }
+            if (p6) {
+                this.invalidate();
+            }
+            return 1;
+        } else {
+            return 0;
+        }
+    }
+
+    public final void f(int p4, int p5)
+    {
+        if (this.o != null) {
+            float v0_1;
+            float v0_2 = this.k;
+            if ((p5 - v0_2) < com.mycompany.app.main.MainApp.x1) {
+                v0_1 = Math.max((((float) (p5 - v0_2)) / 1073741824), (this.p / 1073741824));
+            } else {
+                v0_1 = this.q;
+            }
+            float v2_2 = this.q;
+            this.o.set(v2_2, v0_1, (((float) p4) - v2_2), (((float) p5) - v0_1));
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void g(int p5, int p6)
+    {
+        float v0_0 = this.u;
+        if ((v0_0 != 0) && (this.v != null)) {
+            float v1_7 = (com.mycompany.app.main.MainApp.y1 + com.mycompany.app.main.MainApp.w1);
+            float v0_2 = Math.round((((float) (p5 - (v1_7 * 2))) / ((float) v0_0)));
+            float v2_3 = ((this.t * v0_2) + v1_7);
+            if (v0_2 < 2) {
+                v0_2 = 2;
+            }
+            float v3_1 = (v2_3 + v0_2);
+            float v1_1 = (p5 - v1_7);
+            if (v3_1 > v1_1) {
+                v2_3 = (v1_1 - v0_2);
+                v3_1 = v1_1;
+            }
+            if (this.c) {
+                v2_3 = (p5 - v2_3);
+                v3_1 = (p5 - v3_1);
+            }
+            android.graphics.RectF v5_5;
+            android.graphics.RectF v5_1 = this.k;
+            if ((p6 - v5_1) < com.mycompany.app.main.MainApp.x1) {
+                v5_5 = Math.max((((float) (p6 - v5_1)) / 1073741824), (this.p / 1073741824));
+            } else {
+                v5_5 = this.q;
+            }
+            float v6_2 = (((float) p6) - v5_5);
+            float v1_6 = this.p;
+            this.v.set(((float) v2_3), (v6_2 - v1_6), ((float) v3_1), (v6_2 + v1_6));
+        }
+        return;
+    }
+
+    public final void h(int p3, int p4, boolean p5, com.mycompany.app.view.MyFadeListener p6)
+    {
+        if (this.M == null) {
+            this.N = (p5 ^ 1);
+            this.L = p6;
+            this.setPivotX(((float) p3));
+            this.setPivotY(((float) p4));
+            if (p5 == 0) {
+                com.mycompany.app.view.MyTabFrame$6 v4_2 = new float[2];
+                v4_2 = {1065353216, 0};
+                com.mycompany.app.view.MyTabFrame$6 v4_3 = android.animation.ValueAnimator.ofFloat(v4_2);
+                this.M = v4_3;
+                if (android.os.Build$VERSION.SDK_INT >= 22) {
+                    com.mycompany.app.dialog.a.s(v4_3);
+                }
+            } else {
+                this.setAlpha(0);
+                this.setScaleX(0);
+                this.setScaleY(0);
+                this.setVisibility(0);
+                com.mycompany.app.view.MyTabFrame$6 v4_5 = new float[2];
+                v4_5 = {0, 1065353216};
+                com.mycompany.app.view.MyTabFrame$6 v4_6 = android.animation.ValueAnimator.ofFloat(v4_5);
+                this.M = v4_6;
+                if (android.os.Build$VERSION.SDK_INT >= 22) {
+                    com.mycompany.app.dialog.a.z(v4_6);
+                }
+            }
+            this.M.setDuration(200);
+            this.M.addUpdateListener(new com.mycompany.app.view.MyTabFrame$5(this));
+            this.M.addListener(new com.mycompany.app.view.MyTabFrame$6(this));
+            this.M.start();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void i()
+    {
+        if (this.E != null) {
+            if (this.G == null) {
+                android.animation.ValueAnimator v0_8 = this.H;
+                if (v0_8 > 1061997773) {
+                    if (!this.A) {
+                        float[] v2_1 = new float[2];
+                        v2_1[0] = v0_8;
+                        v2_1[1] = 1061997773;
+                        android.animation.ValueAnimator v0_2 = android.animation.ValueAnimator.ofFloat(v2_1);
+                        this.G = v0_2;
+                        v0_2.setDuration(200);
+                        this.G.addUpdateListener(new com.mycompany.app.view.MyTabFrame$3(this));
+                        this.G.addListener(new com.mycompany.app.view.MyTabFrame$4(this));
+                        android.animation.ValueAnimator v0_6 = this.F;
+                        if (v0_6 != null) {
+                            v0_6.cancel();
+                        }
+                        this.G.start();
+                        return;
+                    } else {
+                        this.H = 1061997773;
+                        this.invalidate();
+                        return;
+                    }
+                } else {
+                    return;
+                }
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void invalidate()
+    {
+        if (this.j) {
+            super.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final boolean isPressed()
+    {
+        if ((!this.I) && (!super.isPressed())) {
+            int v0_2 = 0;
+        } else {
+            v0_2 = 1;
+        }
+        return v0_2;
+    }
+
+    public final void onDetachedFromWindow()
+    {
+        this.a();
+        super.onDetachedFromWindow();
+        return;
+    }
+
+    public final void onSizeChanged(int p2, int p3, int p4, int p5)
+    {
+        super.onSizeChanged(p2, p3, p4, p5);
+        this.y = (((float) p2) / 1073741824);
+        this.z = (((float) p3) / 1073741824);
+        this.d(p2, p3);
+        this.f(p2, p3);
+        this.g(p2, p3);
+        android.graphics.RectF v2_1 = this.B;
+        if (v2_1 != null) {
+            v2_1.set(0, 0, ((float) p2), ((float) p3));
+        }
+        return;
+    }
+
+    public final boolean onTouchEvent(android.view.MotionEvent p6)
+    {
+        if ((this.J != null) && ((this.isEnabled()) && ((this.isClickable()) && (this.E != null)))) {
+            com.mycompany.app.view.MyTabFrame$2 v1_2 = p6.getActionMasked();
+            if (v1_2 == null) {
+                if (com.mycompany.app.main.MainUtil.f5(this.B, ((int) p6.getX()), ((int) p6.getY()))) {
+                    this.I = 1;
+                    if ((this.E != null) && (this.F == null)) {
+                        if (!this.A) {
+                            this.H = 1061997773;
+                            android.animation.ValueAnimator v0_1 = new float[2];
+                            v0_1 = {1061997773, 1065353216};
+                            android.animation.ValueAnimator v0_2 = android.animation.ValueAnimator.ofFloat(v0_1);
+                            this.F = v0_2;
+                            v0_2.setDuration(200);
+                            this.F.addUpdateListener(new com.mycompany.app.view.MyTabFrame$1(this));
+                            this.F.addListener(new com.mycompany.app.view.MyTabFrame$2(this));
+                            android.animation.ValueAnimator v0_5 = this.G;
+                            if (v0_5 != null) {
+                                v0_5.cancel();
+                            }
+                            this.F.start();
+                        } else {
+                            this.H = 1065353216;
+                            this.invalidate();
+                        }
+                    }
+                }
+            } else {
+                if (v1_2 == 1) {
+                    if ((this.I) && (this.J != null)) {
+                        this.post(new com.mycompany.app.view.MyTabFrame$9(this));
+                    }
+                } else {
+                    if (v1_2 == 2) {
+                        if ((!this.I) || (com.mycompany.app.main.MainUtil.f5(this.B, ((int) p6.getX()), ((int) p6.getY())))) {
+                            return super.onTouchEvent(p6);
+                        } else {
+                            this.I = 0;
+                            this.i();
+                            return super.onTouchEvent(p6);
+                        }
+                    } else {
+                        if (v1_2 != 3) {
+                            return super.onTouchEvent(p6);
+                        }
+                    }
+                }
+                if (this.I) {
+                    this.I = 0;
+                    this.i();
+                }
+            }
+            return super.onTouchEvent(p6);
+        } else {
+            this.I = 0;
+            return super.onTouchEvent(p6);
+        }
+    }
+
+    public void setBgPreColor(int p2)
+    {
+        if (this.C != p2) {
+            this.C = p2;
+            if (p2 == 0) {
+                this.E = 0;
+            } else {
+                int v2_7 = new android.graphics.Paint();
+                this.E = v2_7;
+                v2_7.setAntiAlias(1);
+                this.E.setStyle(android.graphics.Paint$Style.FILL);
+                this.E.setColor(this.C);
+                this.D = this.E.getAlpha();
+            }
+            this.invalidate();
+        }
+        return;
+    }
+
+    public void setClickable(boolean p1)
+    {
+        super.setClickable(p1);
+        if (!p1) {
+            this.b();
+        }
+        return;
+    }
+
+    public void setEnabled(boolean p1)
+    {
+        super.setEnabled(p1);
+        if (!p1) {
+            this.b();
+        }
+        return;
+    }
+
+    public void setNoAnim(boolean p1)
+    {
+        this.A = p1;
+        return;
+    }
+
+    public void setOnClickListener(android.view.View$OnClickListener p1)
+    {
+        this.J = p1;
+        super.setOnClickListener(new com.mycompany.app.view.MyTabFrame$7());
+        return;
+    }
+
+    public void setOnLongClickListener(android.view.View$OnLongClickListener p1)
+    {
+        this.K = p1;
+        super.setOnLongClickListener(new com.mycompany.app.view.MyTabFrame$8(this));
+        return;
+    }
+
+    public void setVisibility(int p1)
+    {
+        super.setVisibility(p1);
+        if (p1 != 0) {
+            this.b();
+        }
+        return;
+    }
+}

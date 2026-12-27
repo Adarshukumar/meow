@@ -1,0 +1,127 @@
+package com.mycompany.app.db.book;
+public class DbBookOver extends android.database.sqlite.SQLiteOpenHelper {
+    public static com.mycompany.app.db.book.DbBookOver c;
+
+    public static java.io.File a(android.content.Context p16, String p17)
+    {
+        if ((p16 != null) && (!android.text.TextUtils.isEmpty(p17))) {
+            int v7_2 = 0;
+            try {
+                int v7_0;
+                java.io.OutputStream v14;
+                java.io.BufferedWriter v13_1;
+                int v8_1 = com.mycompany.app.db.DbUtil.g(com.mycompany.app.db.book.DbBookOver.b(p16).getWritableDatabase(), "DbBookOver_table", 0, 0, 0, 0);
+                try {
+                    if ((v8_1 == 0) || (!v8_1.moveToFirst())) {
+                        v7_0 = 0;
+                        v13_1 = 0;
+                        v14 = 0;
+                        if (v8_1 != 0) {
+                            v8_1.close();
+                        }
+                        if (v13_1 != null) {
+                            try {
+                                v13_1.close();
+                            } catch (Exception v0_21) {
+                                v0_21.printStackTrace();
+                            }
+                        }
+                        if (v14 != null) {
+                            try {
+                                v14.close();
+                            } catch (Exception v0_0) {
+                                v0_0.printStackTrace();
+                            }
+                        }
+                        if (v7_0 != 0) {
+                            return new java.io.File(p17);
+                        } else {
+                            Exception v0_4 = new java.io.File(p17);
+                            if (v0_4.exists()) {
+                                v0_4.delete();
+                            }
+                            return 0;
+                        }
+                    } else {
+                        int v9_1 = v8_1.getColumnIndex("_path");
+                        int v10_1 = v8_1.getColumnIndex("_title");
+                        int v11_1 = v8_1.getColumnIndex("_icon");
+                        int v12_1 = v8_1.getColumnIndex("_time");
+                        v13_1 = 0;
+                        v14 = 0;
+                        while(true) {
+                            if (v13_1 != null) {
+                                if (com.mycompany.app.main.MainUtil.Z(v13_1)) {
+                                    if (com.mycompany.app.main.MainUtil.b0(v13_1, "_path", v8_1.getString(v9_1))) {
+                                        if (com.mycompany.app.main.MainUtil.b0(v13_1, "_title", v8_1.getString(v10_1))) {
+                                            if (com.mycompany.app.main.MainUtil.X(v13_1, "_icon", v8_1.getBlob(v11_1))) {
+                                                if (com.mycompany.app.main.MainUtil.a0(v13_1, "_time", v8_1.getLong(v12_1))) {
+                                                    try {
+                                                        if (!v8_1.moveToNext()) {
+                                                            break;
+                                                        }
+                                                        v7_2 = 0;
+                                                    } catch (Exception v0_6) {
+                                                        v7_0 = 1;
+                                                        v0_6.printStackTrace();
+                                                    }
+                                                }
+                                            } else {
+                                            }
+                                        } else {
+                                        }
+                                    } else {
+                                    }
+                                } else {
+                                }
+                            } else {
+                                try {
+                                    v14 = com.mycompany.app.main.MainUtil.a1(p17, v7_2);
+                                    v13_1 = new java.io.BufferedWriter(new java.io.OutputStreamWriter(v14, java.nio.charset.StandardCharsets.UTF_8));
+                                } catch (Exception v0_10) {
+                                    v0_10.printStackTrace();
+                                }
+                                if (v13_1 != null) {
+                                }
+                            }
+                            v7_0 = 0;
+                        }
+                        v7_0 = 1;
+                    }
+                } catch (Exception v0_6) {
+                    v7_0 = 0;
+                    v13_1 = 0;
+                    v14 = 0;
+                }
+            } catch (Exception v0_6) {
+                v7_0 = 0;
+                v8_1 = 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public static com.mycompany.app.db.book.DbBookOver b(android.content.Context p5)
+    {
+        if (com.mycompany.app.db.book.DbBookOver.c == null) {
+            if (com.mycompany.app.db.book.DbBookOver.c == null) {
+                com.mycompany.app.db.book.DbBookOver.c = new com.mycompany.app.db.book.DbBookOver(com.mycompany.app.main.MainUtil.Q(p5), "DbBookOver.db", 0, 1);
+            }
+        }
+        return com.mycompany.app.db.book.DbBookOver.c;
+    }
+
+    public final void onCreate(android.database.sqlite.SQLiteDatabase p2)
+    {
+        p2.execSQL("CREATE TABLE DbBookOver_table (_id INTEGER PRIMARY KEY, _path TEXT, _title TEXT, _icon BLOB, _time INTEGER, _rsv1 TEXT, _rsv2 TEXT, _rsv3 TEXT, _rsv4 INTEGER, _rsv5 INTEGER, _rsv6 INTEGER);");
+        return;
+    }
+
+    public final void onUpgrade(android.database.sqlite.SQLiteDatabase p1, int p2, int p3)
+    {
+        p1.execSQL("DROP TABLE IF EXISTS DbBookOver_table");
+        p1.execSQL("CREATE TABLE DbBookOver_table (_id INTEGER PRIMARY KEY, _path TEXT, _title TEXT, _icon BLOB, _time INTEGER, _rsv1 TEXT, _rsv2 TEXT, _rsv3 TEXT, _rsv4 INTEGER, _rsv5 INTEGER, _rsv6 INTEGER);");
+        return;
+    }
+}

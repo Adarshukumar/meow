@@ -1,0 +1,78 @@
+package com.mycompany.app.dialog;
+public class DialogQuickIcon extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int a0;
+    public android.content.Context S;
+    public com.mycompany.app.dialog.DialogQuickIcon$QuickLoadListener T;
+    public String U;
+    public com.mycompany.app.view.MyRoundImage V;
+    public android.widget.TextView W;
+    public com.mycompany.app.view.MyCoverView X;
+    public com.mycompany.app.view.MyLineText Y;
+    public android.graphics.Bitmap Z;
+
+    public DialogQuickIcon(com.mycompany.app.main.MainActivity p1, String p2, com.mycompany.app.dialog.DialogQuickIcon$QuickLoadListener p3)
+    {
+        super(p1);
+        super.S = super.getContext();
+        super.T = p3;
+        super.U = p2;
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_quick_icon, new com.mycompany.app.dialog.DialogQuickIcon$1(super));
+        return;
+    }
+
+    public static void t(com.mycompany.app.dialog.DialogQuickIcon p2)
+    {
+        int v0_0 = p2.X;
+        if (v0_0 != 0) {
+            v0_0.d(0);
+            if (!com.mycompany.app.main.MainUtil.I5(p2.Z)) {
+                int v1_1;
+                p2.W.setVisibility(0);
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    v1_1 = -16777216;
+                } else {
+                    v1_1 = -328966;
+                }
+                p2.W.setTextColor(v1_1);
+                p2.W.setText(com.mycompany.app.soulbrowser.R$string.no_icon);
+                p2.Y.setText(com.mycompany.app.soulbrowser.R$string.ok);
+            } else {
+                p2.V.setVisibility(0);
+                p2.V.setImageBitmap(p2.Z);
+                p2.Y.setText(com.mycompany.app.soulbrowser.R$string.apply);
+            }
+        }
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.S != null) {
+            com.mycompany.app.view.MyLineText v0_3 = this.V;
+            if (v0_3 != null) {
+                v0_3.l();
+                this.V = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_4 = this.X;
+            if (v0_4 != null) {
+                v0_4.g();
+                this.X = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_1 = this.Y;
+            if (v0_1 != null) {
+                v0_1.q();
+                this.Y = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.U = 0;
+            this.W = 0;
+            this.Z = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+}

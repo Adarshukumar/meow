@@ -1,0 +1,250 @@
+package com.mycompany.app.web;
+public class WebClipView extends android.widget.FrameLayout {
+    public android.content.Context c;
+    public boolean j;
+    public boolean k;
+    public boolean l;
+    public boolean m;
+    public boolean n;
+    public boolean o;
+    public boolean p;
+    public com.mycompany.app.web.WebClipView$WebClipListener q;
+    public android.widget.TextView r;
+    public android.widget.ImageView s;
+    public com.mycompany.app.view.MyButtonImage t;
+    public com.mycompany.app.view.MyButtonImage u;
+    public boolean v;
+    public boolean w;
+    public String x;
+    public boolean y;
+    public java.util.concurrent.ExecutorService z;
+
+    public WebClipView(android.content.Context p1, android.util.AttributeSet p2)
+    {
+        super(p1, p2);
+        super.c = p1;
+        return;
+    }
+
+    public final void a()
+    {
+        if (this.v) {
+            this.v = 0;
+            this.e();
+            int v0_2 = this.r;
+            if (v0_2 != 0) {
+                v0_2.setText(com.mycompany.app.soulbrowser.R$string.copied_text);
+            }
+        }
+        this.x = 0;
+        return;
+    }
+
+    public final void b()
+    {
+        com.mycompany.app.view.MyButtonImage v0_0 = this.t;
+        if (v0_0 != null) {
+            v0_0.h();
+            this.t = 0;
+        }
+        com.mycompany.app.view.MyButtonImage v0_1 = this.u;
+        if (v0_1 != null) {
+            v0_1.h();
+            this.u = 0;
+        }
+        this.c = 0;
+        this.q = 0;
+        this.r = 0;
+        this.s = 0;
+        this.x = 0;
+        this.z = 0;
+        return;
+    }
+
+    public final void c()
+    {
+        if ((!this.w) && (this.r != null)) {
+            this.w = 1;
+            this.x = com.mycompany.app.main.MainUtil.p0(this.c);
+            if ((this.v) && (this.r != null)) {
+                this.post(new com.mycompany.app.web.WebClipView$6(this));
+                return;
+            } else {
+                this.w = 0;
+            }
+        }
+        return;
+    }
+
+    public final void d(Runnable p2)
+    {
+        java.util.concurrent.ExecutorService v0_0 = this.z;
+        if (v0_0 == null) {
+            v0_0 = com.mycompany.app.main.MainApp.j(this.c);
+            if (v0_0 != null) {
+                this.z = v0_0;
+            } else {
+                return;
+            }
+        }
+        try {
+            v0_0.execute(p2);
+        } catch (Exception v2_1) {
+            v2_1.printStackTrace();
+        }
+        return;
+    }
+
+    public final void e()
+    {
+        if (this.t != null) {
+            if (!com.mycompany.app.main.MainUtil.N4(this.j)) {
+                if (!this.v) {
+                    this.t.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_visibility_black_20);
+                } else {
+                    this.t.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_visibility_off_black_20);
+                }
+                this.t.setBgPreColor(-2039584);
+            } else {
+                if (!this.v) {
+                    this.t.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_visibility_dark_20);
+                } else {
+                    this.t.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_visibility_off_dark_20);
+                }
+                this.t.setBgPreColor(-12632257);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void f(boolean p3, boolean p4, boolean p5, boolean p6)
+    {
+        this.v = 0;
+        this.x = 0;
+        if (p3) {
+            if (this.r == null) {
+                this.r = ((android.widget.TextView) this.findViewById(com.mycompany.app.soulbrowser.R$id.text_view));
+                this.s = ((android.widget.ImageView) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_view));
+                this.t = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.show_view));
+                this.u = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.edit_view));
+                this.setColor(this.j);
+                this.r.setOnClickListener(new com.mycompany.app.web.WebClipView$1(this));
+                this.t.setOnClickListener(new com.mycompany.app.web.WebClipView$2(this));
+                this.u.setOnClickListener(new com.mycompany.app.web.WebClipView$3(this));
+            }
+            if ((this.j != p4) || ((this.k != p6) || ((this.l != com.mycompany.app.pref.PrefWeb.M) || ((this.m != com.mycompany.app.pref.PrefWeb.N) || ((this.n != com.mycompany.app.main.MainApp.B1) || (this.o != p5)))))) {
+                this.j = p4;
+                this.k = p6;
+                this.l = com.mycompany.app.pref.PrefWeb.M;
+                this.m = com.mycompany.app.pref.PrefWeb.N;
+                this.n = com.mycompany.app.main.MainApp.B1;
+                this.o = p5;
+                this.setColor(p4);
+            }
+            boolean v3_25 = this.r;
+            if (v3_25) {
+                v3_25.setText(com.mycompany.app.soulbrowser.R$string.copied_text);
+            }
+            this.setVisibility(0);
+            return;
+        } else {
+            this.e();
+            boolean v3_27 = this.r;
+            if (v3_27) {
+                v3_27.setText(0);
+            }
+            this.setVisibility(8);
+            return;
+        }
+    }
+
+    public void setColor(boolean p2)
+    {
+        if (this.r != null) {
+            this.j = p2;
+            this.l = com.mycompany.app.pref.PrefWeb.M;
+            this.m = com.mycompany.app.pref.PrefWeb.N;
+            this.n = com.mycompany.app.main.MainApp.B1;
+            if (!this.p) {
+                this.setRoundClip(this.k);
+                if ((!com.mycompany.app.main.MainApp.B1) && (!this.j)) {
+                    this.setBackgroundColor(553648128);
+                } else {
+                    this.setBackgroundColor(-2130706432);
+                }
+            }
+            if (!com.mycompany.app.main.MainUtil.N4(this.j)) {
+                this.r.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_list_back);
+                this.r.setTextColor(-16777216);
+                this.s.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_content_copy_black_20);
+                if (!this.o) {
+                    this.u.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_north_west_black_20);
+                } else {
+                    this.u.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_south_west_black_20);
+                }
+                this.u.setBgPreColor(-2039584);
+            } else {
+                this.r.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_list_back_dark);
+                this.r.setTextColor(-6184543);
+                this.s.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_content_copy_dark_20);
+                if (!this.o) {
+                    this.u.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_north_west_dark_20);
+                } else {
+                    this.u.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_south_west_dark_20);
+                }
+                this.u.setBgPreColor(-12632257);
+            }
+            this.e();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public void setInvisible(boolean p2)
+    {
+        if (p2 == 0) {
+            if (this.getVisibility() == 4) {
+                this.setVisibility(0);
+            }
+        } else {
+            if (this.getVisibility() == 0) {
+                this.setVisibility(4);
+                this.a();
+            }
+        }
+        return;
+    }
+
+    public void setRoundClip(boolean p3)
+    {
+        if (this.r != null) {
+            this.k = p3;
+            android.widget.TextView v3_6 = com.mycompany.app.main.MainUtil.g5(this.j);
+            if ((!this.k) || (v3_6 != null)) {
+                if (v3_6 == null) {
+                    this.setPadding(0, 0, 0, 0);
+                } else {
+                    this.setPadding(com.mycompany.app.main.MainApp.y1, 0, com.mycompany.app.main.MainApp.y1, 0);
+                }
+                this.r.setOutlineProvider(new com.mycompany.app.web.WebClipView$4(this));
+                this.r.setClipToOutline(1);
+                return;
+            } else {
+                this.setPadding(0, 0, 0, 0);
+                this.r.setClipToOutline(0);
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public void setWidget(boolean p1)
+    {
+        this.p = p1;
+        return;
+    }
+}

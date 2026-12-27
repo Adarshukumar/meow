@@ -1,0 +1,89 @@
+package com.mycompany.app.async;
+public abstract class MyAsyncTask {
+    public android.content.Context a;
+    public android.os.Handler b;
+    public boolean c;
+    public java.util.concurrent.ExecutorService d;
+
+    public void a()
+    {
+        return;
+    }
+
+    public final void b(android.content.Context p2)
+    {
+        this.a = p2;
+        if (this.b == null) {
+            this.b = new android.os.Handler(android.os.Looper.getMainLooper());
+        }
+        android.os.Handler v2_4 = this.b;
+        if (v2_4 != null) {
+            v2_4.post(new com.mycompany.app.async.MyAsyncTask$1(this));
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void c(android.content.Context p2)
+    {
+        this.a = p2;
+        if (this.b == null) {
+            this.b = new android.os.Handler(android.os.Looper.getMainLooper());
+        }
+        if (this.b != null) {
+            Exception v2_3 = new com.mycompany.app.async.MyAsyncTask$2(this);
+            java.util.concurrent.ExecutorService v0_0 = this.d;
+            if (v0_0 != null) {
+                try {
+                    v0_0.execute(v2_3);
+                } catch (Exception v2_4) {
+                    v2_4.printStackTrace();
+                }
+            } else {
+                v0_0 = com.mycompany.app.main.MainApp.j(this.a);
+                if (v0_0 != null) {
+                    this.d = v0_0;
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public void d()
+    {
+        return;
+    }
+
+    public void e()
+    {
+        return;
+    }
+
+    public void f()
+    {
+        return;
+    }
+
+    public void g()
+    {
+        return;
+    }
+
+    public final void h()
+    {
+        if (!this.c) {
+            android.os.Handler v0_1 = this.b;
+            if (v0_1 != null) {
+                v0_1.post(new com.mycompany.app.async.MyAsyncTask$3(this));
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+}

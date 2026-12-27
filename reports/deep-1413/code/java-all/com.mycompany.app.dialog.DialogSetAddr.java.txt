@@ -1,0 +1,221 @@
+package com.mycompany.app.dialog;
+public class DialogSetAddr extends com.mycompany.app.view.MyDialogBottom {
+    public static final int[] m0;
+    public android.app.Activity S;
+    public android.content.Context T;
+    public com.mycompany.app.view.MyAddrView U;
+    public com.mycompany.app.view.MyRecyclerView V;
+    public android.widget.TextView W;
+    public android.widget.LinearLayout X;
+    public com.mycompany.app.view.MyButtonImage[] Y;
+    public android.widget.RelativeLayout Z;
+    public android.widget.TextView a0;
+    public android.widget.TextView b0;
+    public android.widget.TextView c0;
+    public com.mycompany.app.view.MyLineText d0;
+    public com.mycompany.app.main.AddrIconAdapter e0;
+    public com.mycompany.app.view.MyManagerLinear f0;
+    public com.mycompany.app.quick.MenuDragHelper g0;
+    public androidx.recyclerview.widget.ItemTouchHelper h0;
+    public boolean i0;
+    public int[] j0;
+    public com.mycompany.app.view.MyDialogBottom k0;
+    public boolean l0;
+
+    static DialogSetAddr()
+    {
+        com.mycompany.app.dialog.DialogSetAddr.m0 = new int[] {com.mycompany.app.soulbrowser.R$id.icon_view_1, com.mycompany.app.soulbrowser.R$id.icon_view_2, com.mycompany.app.soulbrowser.R$id.icon_view_3});
+        return;
+    }
+
+    public DialogSetAddr(com.mycompany.app.setting.SettingCustom p2)
+    {
+        super(p2);
+        super.S = p2;
+        super.T = super.getContext();
+        super.j0 = com.mycompany.app.main.MainUtil.S1(com.mycompany.app.pref.PrefMain.A);
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_set_addr, new com.mycompany.app.dialog.DialogSetAddr$1(super));
+        return;
+    }
+
+    public static void t(com.mycompany.app.dialog.DialogSetAddr p7, boolean p8)
+    {
+        int v0_0 = p7.e0;
+        if (v0_0 != 0) {
+            int v3_3;
+            String v1_0 = p7.j0;
+            if (v1_0 == null) {
+                v3_3 = 0;
+            } else {
+                v3_3 = v1_0.length;
+            }
+            int v4_1;
+            int v4_3 = v0_0.f;
+            if (v4_3 != 0) {
+                v4_1 = (v4_3.size() - v0_0.c);
+                if (v4_1 < 0) {
+                    v4_1 = 0;
+                }
+            }
+            if (v3_3 == v4_1) {
+                if (v4_1 != 0) {
+                    int v3_0 = 0;
+                    while (v3_0 < v4_1) {
+                        int v5_3 = ((com.mycompany.app.main.MenuIconAdapter$MainMenuItem) v0_0.f.get((v0_0.c + v3_0)));
+                        if ((v5_3 == 0) || (v1_0[v3_0] == v5_3.a)) {
+                            v3_0++;
+                        } else {
+                            String v1_3;
+                            int v0_1 = p7.e0;
+                            String v1_1 = v0_1.f;
+                            if (v1_1 != null) {
+                                v1_3 = (v1_1.size() - v0_1.c);
+                                if (v1_3 < null) {
+                                    v1_3 = 0;
+                                }
+                            }
+                            int v0_2;
+                            if (v1_3 != null) {
+                                int v3_2 = new int[v1_3];
+                                int v4_2 = 0;
+                                while (v4_2 < v1_3) {
+                                    int v5_7 = ((com.mycompany.app.main.MenuIconAdapter$MainMenuItem) v0_1.f.get((v0_1.c + v4_2)));
+                                    if (v5_7 != 0) {
+                                        int v5_8 = v5_7.a;
+                                        if ((v5_8 >= 0) && (v5_8 < 3)) {
+                                            v3_2[v4_2] = v5_8;
+                                        }
+                                    }
+                                    v4_2++;
+                                }
+                                v0_2 = v3_2;
+                            } else {
+                                v0_2 = 0;
+                            }
+                            com.mycompany.app.pref.PrefMain.A = com.mycompany.app.main.MainUtil.T1(v0_2);
+                            int v0_5 = com.mycompany.app.pref.PrefMain.q(p7.T, 0);
+                            if (!p8) {
+                                v0_5.p("mAddrItems2");
+                            } else {
+                                v0_5.o("mAddrItems2", com.mycompany.app.pref.PrefMain.A);
+                            }
+                            v0_5.a();
+                            break;
+                        }
+                    }
+                }
+            }
+            if (p8) {
+                p7.dismiss();
+            }
+        }
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.T != null) {
+            this.u();
+            com.mycompany.app.quick.MenuDragHelper v0_6 = this.U;
+            if (v0_6 != null) {
+                v0_6.b();
+                this.U = 0;
+            }
+            com.mycompany.app.quick.MenuDragHelper v0_1 = this.V;
+            if (v0_1 != null) {
+                v0_1.m0();
+                this.V = 0;
+            }
+            com.mycompany.app.quick.MenuDragHelper v0_2 = this.d0;
+            if (v0_2 != null) {
+                v0_2.q();
+                this.d0 = 0;
+            }
+            com.mycompany.app.quick.MenuDragHelper v0_3 = this.e0;
+            if (v0_3 != null) {
+                v0_3.i = v0_3.b();
+                v0_3.d = 0;
+                v0_3.e = 0;
+                v0_3.f = 0;
+                v0_3.g = 0;
+                this.e0 = 0;
+            }
+            com.mycompany.app.quick.MenuDragHelper v0_5 = this.g0;
+            if (v0_5 != null) {
+                v0_5.d = 0;
+                this.g0 = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.W = 0;
+            this.X = 0;
+            this.Y = 0;
+            this.Z = 0;
+            this.a0 = 0;
+            this.b0 = 0;
+            this.c0 = 0;
+            this.f0 = 0;
+            this.h0 = 0;
+            this.j0 = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void u()
+    {
+        int v0_0 = this.k0;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.k0 = 0;
+        }
+        return;
+    }
+
+    public final void v()
+    {
+        android.widget.RelativeLayout v0_0 = this.e0;
+        if ((v0_0 != null) && (this.W != null)) {
+            android.widget.RelativeLayout v0_4 = v0_0.g;
+            if ((v0_4 != null) && (!v0_4.isEmpty())) {
+                int v2_0 = com.mycompany.app.main.MainUtil.r0(0, 0);
+                int v3_1 = com.mycompany.app.view.MyIconView.d(v2_0, 0, 1);
+                int v4 = com.mycompany.app.main.MainUtil.H1(v2_0, 0);
+                int v5 = v0_4.size();
+                int v6 = 0;
+                while (v6 < 3) {
+                    com.mycompany.app.view.MyButtonImage v9_1 = this.Y[v6];
+                    if (v9_1 != null) {
+                        if (v6 < v5) {
+                            int v10_1 = ((com.mycompany.app.main.MenuIconAdapter$MainMenuItem) v0_4.get(v6));
+                            if (v10_1 != 0) {
+                                int v10_2 = v10_1.a;
+                                if ((v10_2 >= 0) && (v10_2 < 3)) {
+                                    v9_1.setImageResource(com.mycompany.app.main.MainUtil.N(v10_2, v2_0));
+                                    v9_1.i(v3_1, v4);
+                                    v9_1.setVisibility(0);
+                                    v6++;
+                                }
+                            }
+                            v9_1.setVisibility(4);
+                        } else {
+                            v9_1.setVisibility(4);
+                        }
+                    }
+                }
+                this.W.setVisibility(0);
+                this.X.setVisibility(0);
+                this.Z.setVisibility(4);
+                return;
+            } else {
+                this.W.setVisibility(8);
+                this.X.setVisibility(8);
+                this.Z.setVisibility(0);
+            }
+        }
+        return;
+    }
+}

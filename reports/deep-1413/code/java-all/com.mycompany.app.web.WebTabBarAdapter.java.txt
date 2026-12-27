@@ -1,0 +1,1103 @@
+package com.mycompany.app.web;
+public class WebTabBarAdapter extends androidx.recyclerview.widget.RecyclerView$Adapter {
+    public android.content.Context c;
+    public com.mycompany.app.view.MyRecyclerView d;
+    public com.mycompany.app.view.MyManagerLinear e;
+    public java.util.List f;
+    public int g;
+    public java.util.ArrayList h;
+    public int i;
+    public final int j;
+    public boolean k;
+    public com.mycompany.app.web.WebTabBarAdapter$TabBarListener l;
+    public int m;
+    public int n;
+    public int o;
+    public boolean p;
+    public int q;
+    public boolean r;
+    public boolean s;
+    public com.mycompany.app.main.MainListLoader t;
+    public int u;
+
+    public WebTabBarAdapter(android.content.Context p3, java.util.List p4, int p5, boolean p6, int p7, int p8, com.mycompany.app.web.WebTabBarAdapter$TabBarListener p9)
+    {
+        if (com.mycompany.app.main.MainUtil.h(p7, p6)) {
+            p7 = 0;
+            p8 = 0;
+        }
+        this.c = p3;
+        this.j = -1;
+        this.k = com.mycompany.app.main.MainUtil.N4(p6);
+        this.m = p7;
+        if (p7 == 0) {
+            p8 = 0;
+        }
+        this.n = p8;
+        this.o = com.mycompany.app.main.MainUtil.r0(p7, p6);
+        this.l = p9;
+        this.I(p5, p4);
+        this.t = new com.mycompany.app.main.MainListLoader(this.c, 0, new com.mycompany.app.web.WebTabBarAdapter$1(this));
+        return;
+    }
+
+    public static int A(com.mycompany.app.web.WebTabAdapter$WebTabItem p1)
+    {
+        int v0_0 = p1.q;
+        if (v0_0 != 0) {
+            if (v0_0.size() != 0) {
+                return ((com.mycompany.app.web.WebTabAdapter$WebTabItem) p1.q.get(0)).h;
+            } else {
+                return p1.h;
+            }
+        } else {
+            return p1.h;
+        }
+    }
+
+    public static com.mycompany.app.web.WebTabBarAdapter$WebTabBarHolder D(android.view.View p2)
+    {
+        if (p2 != null) {
+            com.mycompany.app.web.WebTabBarAdapter$WebTabBarHolder v2_1 = p2.getTag();
+            if (v2_1 != null) {
+                if ((v2_1 instanceof com.mycompany.app.web.WebTabBarAdapter$WebTabBarHolder)) {
+                    return ((com.mycompany.app.web.WebTabBarAdapter$WebTabBarHolder) v2_1);
+                } else {
+                    return 0;
+                }
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public static int v(int p4, boolean p5)
+    {
+        if (p4 == 0) {
+            p4 = -65536;
+        }
+        int v2 = 0;
+        while (v2 < com.mycompany.app.main.MainConst.W.length) {
+            if (p4 != com.mycompany.app.main.MainConst.W[v2]) {
+                v2++;
+            } else {
+                if ((p4 != -16777216) || (!p5)) {
+                    return com.mycompany.app.main.MainConst.X[v2];
+                } else {
+                    return com.mycompany.app.soulbrowser.R$drawable.baseline_folder_2_black_24;
+                }
+            }
+        }
+        return com.mycompany.app.main.MainConst.X[0];
+    }
+
+    public static int w(int p3, java.util.List p4, int p5)
+    {
+        int v0 = p5;
+        while (p5 > -1) {
+            int v1_4 = ((com.mycompany.app.web.WebTabAdapter$WebTabItem) p4.get(p5));
+            if (v1_4 != 0) {
+                int v2_4 = v1_4.q;
+                if (v2_4 == 0) {
+                    if (v1_4.h == p3) {
+                        return v0;
+                    }
+                } else {
+                    int v1_2 = v2_4.iterator();
+                    while (v1_2.hasNext()) {
+                        int v2_2 = ((com.mycompany.app.web.WebTabAdapter$WebTabItem) v1_2.next());
+                        if ((v2_2 != 0) && (v2_2.h == p3)) {
+                            return v0;
+                        }
+                    }
+                }
+                v0--;
+            }
+            p5--;
+        }
+        return -1;
+    }
+
+    public static int x(int p3, java.util.List p4, int p5, int p6)
+    {
+        int v0 = p6;
+        while (p6 < p5) {
+            int v1_3 = ((com.mycompany.app.web.WebTabAdapter$WebTabItem) p4.get(p6));
+            if (v1_3 != 0) {
+                int v2_4 = v1_3.q;
+                if (v2_4 == 0) {
+                    if (v1_3.h == p3) {
+                        return v0;
+                    }
+                } else {
+                    int v1_1 = v2_4.iterator();
+                    while (v1_1.hasNext()) {
+                        int v2_2 = ((com.mycompany.app.web.WebTabAdapter$WebTabItem) v1_1.next());
+                        if ((v2_2 != 0) && (v2_2.h == p3)) {
+                            return v0;
+                        }
+                    }
+                }
+                v0++;
+            }
+            p6++;
+        }
+        return -1;
+    }
+
+    public final com.mycompany.app.web.WebTabAdapter$WebTabItem B(int p3)
+    {
+        try {
+            java.util.List v1_0 = this.f;
+        } catch (com.mycompany.app.web.WebTabAdapter$WebTabItem v3_2) {
+            v3_2.printStackTrace();
+            return 0;
+        }
+        if ((v1_0 != null) && (p3 >= null)) {
+            if (p3 < v1_0.size()) {
+                return ((com.mycompany.app.web.WebTabAdapter$WebTabItem) this.f.get(p3));
+            } else {
+            }
+        }
+        return 0;
+    }
+
+    public final int C(boolean p2)
+    {
+        if (p2 == 0) {
+            if (this.o != 0) {
+                return -1040187393;
+            } else {
+                return -16777216;
+            }
+        } else {
+            if (this.j == -1) {
+                return -328966;
+            } else {
+                return -1;
+            }
+        }
+    }
+
+    public final void E(com.mycompany.app.web.WebTabBarAdapter$WebTabBarHolder p22, int p23)
+    {
+        if (p22.a != null) {
+            com.mycompany.app.view.MyTabFrame v8 = p22.t;
+            if (v8 != null) {
+                com.mycompany.app.web.WebTabAdapter$WebTabItem v9 = this.y(p23);
+                if (v9 != null) {
+                    int v1_2 = this.B(com.mycompany.app.web.WebTabBarAdapter.A(v9));
+                    if (v1_2 != 0) {
+                        int v3_3;
+                        int v6_6;
+                        float v5_2;
+                        v8.setTag(p22);
+                        int v2_1 = p22.u;
+                        v2_1.setTag(p22);
+                        com.mycompany.app.view.MyButtonImage v10 = p22.w;
+                        v10.setTag(p22);
+                        if (!this.p) {
+                            v3_3 = com.mycompany.app.pref.PrefPdf.z;
+                            v5_2 = com.mycompany.app.pref.PrefWeb.u;
+                            v6_6 = com.mycompany.app.pref.PrefPdf.y;
+                        } else {
+                            v3_3 = this.q;
+                            v5_2 = this.r;
+                            v6_6 = this.s;
+                        }
+                        int v11_4 = v5_2;
+                        boolean v12 = v6_6;
+                        if (p22.x != v3_3) {
+                            p22.x = v3_3;
+                            float v5_11 = ((androidx.recyclerview.widget.RecyclerView$LayoutParams) v8.getLayoutParams());
+                            if (v5_11.width != v3_3) {
+                                v5_11.width = v3_3;
+                                v8.requestLayout();
+                            }
+                        }
+                        int v3_4;
+                        if (!v12) {
+                            v3_4 = com.mycompany.app.main.MainApp.x1;
+                        } else {
+                            v3_4 = (com.mycompany.app.main.MainApp.w1 * 2);
+                        }
+                        com.mycompany.app.view.MyTextFast v13 = p22.v;
+                        if (p22.y != v3_4) {
+                            p22.y = v3_4;
+                            float v5_14 = ((android.widget.FrameLayout$LayoutParams) v13.getLayoutParams());
+                            if (v5_14.getMarginEnd() != v3_4) {
+                                v5_14.setMarginEnd(v3_4);
+                                v13.requestLayout();
+                            }
+                        }
+                        int v3_6;
+                        int v14_6 = this.j;
+                        if (v14_6 == -1) {
+                            v3_6 = this.i;
+                        } else {
+                            v3_6 = v14_6;
+                        }
+                        int v16_1;
+                        if (p23 != v3_6) {
+                            v16_1 = 0;
+                        } else {
+                            v16_1 = 1;
+                        }
+                        if ((v16_1 == 0) || ((v11_4 != 0) && (v14_6 == -1))) {
+                            int v3_7 = 0;
+                        } else {
+                            v3_7 = 1;
+                        }
+                        float v5_0;
+                        int v22_1;
+                        int v0_6;
+                        float v5_15 = v9.q;
+                        if (v5_15 == 0) {
+                            int v6_9 = com.mycompany.app.web.WebViewActivity.y2(this.c, v1_2);
+                            v22_1 = v3_7;
+                            int v15_3 = v6_9;
+                            this.J(v1_2, p22.u, v6_9, p23, v22_1, 0);
+                            v13.setText(v15_3);
+                            v0_6 = 0;
+                            v5_0 = 0;
+                        } else {
+                            int v0_42 = v1_2.g;
+                            if (v0_42 == 0) {
+                                v0_42 = -65536;
+                            }
+                            float v5_17;
+                            int v4_10 = v5_15.size();
+                            if ((v16_1 == 0) || (v14_6 != -1)) {
+                                v5_17 = 0;
+                            } else {
+                                v5_17 = (this.g - com.mycompany.app.web.WebTabBarAdapter.A(v9));
+                            }
+                            int v6_0;
+                            if (this.o == 0) {
+                                v6_0 = 0;
+                            } else {
+                                v6_0 = 1;
+                            }
+                            v2_1.c(com.mycompany.app.web.WebTabBarAdapter.v(v0_42, v6_0), v4_10);
+                            if (android.text.TextUtils.isEmpty(v1_2.f)) {
+                                v13.setText(com.mycompany.app.soulbrowser.R$string.group_title);
+                            } else {
+                                v13.setText(v1_2.f);
+                            }
+                            v22_1 = v3_7;
+                            v0_6 = v5_17;
+                            v5_0 = v4_10;
+                        }
+                        float v5_1;
+                        int v0_7;
+                        if (v14_6 == -1) {
+                            v8.setAlpha(1065353216);
+                            v5_1 = v0_6;
+                            v0_7 = v5_0;
+                        } else {
+                            int v0_8;
+                            if (v16_1 == 0) {
+                                v0_8 = 1045220557;
+                            } else {
+                                v0_8 = 1065353216;
+                            }
+                            v8.setAlpha(v0_8);
+                            v0_7 = 0;
+                            v5_1 = -1234;
+                        }
+                        int v1_3;
+                        int v3_1;
+                        int v6_3;
+                        int v4_0 = this.o;
+                        if (v16_1 == 0) {
+                            int v0_9;
+                            v3_1 = 1;
+                            if (v5_1 == -1234) {
+                                v0_9 = 0;
+                            } else {
+                                if (v4_0 != 0) {
+                                    if (v4_0 != 1) {
+                                        v0_9 = this.n;
+                                    } else {
+                                        v0_9 = -14606047;
+                                    }
+                                } else {
+                                    v0_9 = -460552;
+                                }
+                            }
+                            v1_3 = v0_9;
+                            v0_7 = 0;
+                            v6_3 = 0;
+                        } else {
+                            if (v5_1 != -1234) {
+                                if (v11_4 == 0) {
+                                    v3_1 = 1;
+                                    if (v4_0 != 0) {
+                                        v1_3 = 1644167167;
+                                    } else {
+                                        v1_3 = -10395295;
+                                    }
+                                } else {
+                                    int v1_4 = com.mycompany.app.pref.PrefEditor.E;
+                                    if ((v1_4 == -16777216) && (com.mycompany.app.main.MainApp.B1)) {
+                                        v1_4 = -5197648;
+                                    }
+                                    int v15_0;
+                                    if (v4_0 != 0) {
+                                        v3_1 = 1;
+                                        if (v4_0 != 1) {
+                                            v15_0 = v4_0;
+                                        } else {
+                                            v15_0 = -16777216;
+                                        }
+                                    } else {
+                                        v3_1 = 1;
+                                        v15_0 = -1;
+                                    }
+                                    v6_3 = v1_4;
+                                    v1_3 = v15_0;
+                                }
+                            } else {
+                                v1_3 = -5854742;
+                                v3_1 = 1;
+                            }
+                        }
+                        int v1_5;
+                        int v19;
+                        if (v8.m == v1_3) {
+                            v1_5 = 0;
+                            v19 = 0;
+                        } else {
+                            v8.m = v1_3;
+                            if (v1_3 == 0) {
+                                v8.l = 0;
+                                v8.n = 0;
+                            } else {
+                                if (v8.l == null) {
+                                    v8.l = new android.graphics.RectF();
+                                }
+                                int v1_9 = v8.getWidth();
+                                int v11_1 = v8.getHeight();
+                                if ((v1_9 != 0) && (v11_1 != 0)) {
+                                    v8.y = (((float) v1_9) / 1073741824);
+                                    v8.z = (((float) v11_1) / 1073741824);
+                                    v8.d(v1_9, v11_1);
+                                }
+                                if (v8.n == null) {
+                                    int v1_12 = new android.graphics.Paint();
+                                    v8.n = v1_12;
+                                    v1_12.setAntiAlias(v3_1);
+                                    v8.n.setStyle(android.graphics.Paint$Style.FILL);
+                                }
+                                v8.n.setColor(v8.m);
+                            }
+                            v1_5 = 0;
+                            v19 = 1;
+                        }
+                        int v6_5;
+                        if (!v8.e(v6_3, v1_5, v1_5)) {
+                            v6_5 = v19;
+                        } else {
+                            v6_5 = 1;
+                        }
+                        if (v0_7 != 0) {
+                            if (v5_1 >= 0) {
+                                if (v5_1 >= v0_7) {
+                                    v5_1 = (v0_7 - 1);
+                                }
+                            } else {
+                                v5_1 = 0;
+                            }
+                            int v14_5;
+                            if (v4_0 != 0) {
+                                v14_5 = -4144960;
+                            } else {
+                                v14_5 = -16777216;
+                            }
+                            if ((v8.t == v5_1) && (v8.u == v0_7)) {
+                                int v0_10 = 0;
+                            } else {
+                                v8.t = v5_1;
+                                v8.u = v0_7;
+                                v0_10 = 1;
+                            }
+                            if (v8.v == null) {
+                                v8.v = new android.graphics.RectF();
+                                v0_10 = 1;
+                            }
+                            if (v8.x == null) {
+                                int v0_14 = new android.graphics.Paint();
+                                v8.x = v0_14;
+                                v0_14.setAntiAlias(v3_1);
+                                v8.x.setStyle(android.graphics.Paint$Style.FILL);
+                                v8.x.setColor(v14_5);
+                                v8.w = v14_5;
+                                v0_10 = 1;
+                            }
+                            if (v8.w == v14_5) {
+                                if (v0_10 == 0) {
+                                    if (v6_5 == 0) {
+                                        float v5_7;
+                                        if (!v12) {
+                                            v5_7 = 8;
+                                        } else {
+                                            v5_7 = 0;
+                                        }
+                                        v10.setVisibility(v5_7);
+                                        if ((this.p) || (!com.mycompany.app.main.MainUtil.x4())) {
+                                            v10.setNoAnim(v1_5);
+                                        } else {
+                                            v10.setNoAnim(v3_1);
+                                        }
+                                        v8.setOnClickListener(new com.mycompany.app.web.WebTabBarAdapter$4(this));
+                                        v8.setOnLongClickListener(new com.mycompany.app.web.WebTabBarAdapter$5(this));
+                                        v10.setOnClickListener(new com.mycompany.app.web.WebTabBarAdapter$6(this));
+                                        float v5_9 = v22_1;
+                                        v13.setTextColor(this.C(v5_9));
+                                        int v0_32 = com.mycompany.app.main.MainUtil.H1(this.o, this.n);
+                                        v8.setBgPreColor(v0_32);
+                                        v10.setBgPreColor(v0_32);
+                                        if ((this.o != 0) || (v5_9 != 0)) {
+                                            if (v9.q == null) {
+                                                v10.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_close_dark_18);
+                                            } else {
+                                                v10.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_more_vert_dark_20);
+                                            }
+                                        } else {
+                                            if (v9.q == null) {
+                                                v10.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_close_black_18);
+                                            } else {
+                                                v10.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_more_vert_black_20);
+                                            }
+                                        }
+                                        if (v5_9 == 0) {
+                                            v10.setMaxAlpha(1065353216);
+                                        } else {
+                                            v10.setMaxAlpha(1063675494);
+                                        }
+                                        return;
+                                    } else {
+                                        v8.invalidate();
+                                    }
+                                }
+                            } else {
+                                v8.w = v14_5;
+                                v8.x.setColor(v14_5);
+                            }
+                            int v0_18 = v8.getWidth();
+                            int v4_8 = v8.getHeight();
+                            if ((v0_18 == 0) || (v4_8 == 0)) {
+                            } else {
+                                v8.y = (((float) v0_18) / 1073741824);
+                                v8.z = (((float) v4_8) / 1073741824);
+                                v8.g(v0_18, v4_8);
+                            }
+                        } else {
+                            if ((v8.u == 0) && ((v8.v == null) && (v8.x == null))) {
+                            } else {
+                                v8.t = v1_5;
+                                v8.u = v1_5;
+                                v8.v = 0;
+                                v8.x = 0;
+                            }
+                        }
+                    } else {
+                        return;
+                    }
+                } else {
+                    return;
+                }
+            }
+        }
+        return;
+    }
+
+    public final void F()
+    {
+        this.u = this.b();
+        com.mycompany.app.main.MainListLoader v0_1 = this.t;
+        if (v0_1 != null) {
+            v0_1.e();
+            this.t = 0;
+        }
+        this.c = 0;
+        this.d = 0;
+        this.e = 0;
+        this.l = 0;
+        this.f = 0;
+        this.h = 0;
+        return;
+    }
+
+    public final boolean G(int p3, int p4)
+    {
+        com.mycompany.app.web.WebTabAdapter$WebTabItem v0_0 = this.h;
+        if (v0_0 != null) {
+            if ((p3 >= 0) && (p4 >= 0)) {
+                com.mycompany.app.web.WebTabAdapter$WebTabItem v0_3 = v0_0.size();
+                if ((p3 < v0_3) && (p4 < v0_3)) {
+                    com.mycompany.app.web.WebTabAdapter$WebTabItem v0_2 = ((com.mycompany.app.web.WebTabAdapter$WebTabItem) this.h.remove(p3));
+                    if (v0_2 != null) {
+                        this.h.add(p4, v0_2);
+                        this.h(p3, p4);
+                        return 1;
+                    } else {
+                        return 0;
+                    }
+                }
+            }
+            return 0;
+        } else {
+            return 0;
+        }
+    }
+
+    public final void H(int p19, java.util.List p20)
+    {
+        this.f = p20;
+        this.g = p19;
+        int v3 = -1;
+        if ((p20 != null) && (!p20.isEmpty())) {
+            java.util.ArrayList v5_1 = new java.util.ArrayList();
+            int v2_0 = p20.iterator();
+            long v10_0 = 0;
+            java.util.ArrayList v9_0 = 0;
+            int v12 = 0;
+            while (v2_0.hasNext()) {
+                com.mycompany.app.web.WebTabAdapter$WebTabItem v13_2 = ((com.mycompany.app.web.WebTabAdapter$WebTabItem) v2_0.next());
+                if (v13_2 != null) {
+                    com.mycompany.app.web.WebTabAdapter$WebTabItem v15_1 = new com.mycompany.app.web.WebTabAdapter$WebTabItem();
+                    java.util.ArrayList v16 = v5_1;
+                    v15_1.d = v13_2.d;
+                    v15_1.h = v13_2.h;
+                    if (v9_0 == null) {
+                        v5_1 = v16;
+                    } else {
+                        long v4_2 = v13_2.e;
+                        if ((v4_2 != 0) && (v4_2 == v10_0)) {
+                        } else {
+                            long v4_5;
+                            if (v9_0.size() != 1) {
+                                v4_5 = new com.mycompany.app.web.WebTabAdapter$WebTabItem();
+                                v4_5.q = v9_0;
+                            } else {
+                                v4_5 = ((com.mycompany.app.web.WebTabAdapter$WebTabItem) v9_0.get(0));
+                                v4_5.q = 0;
+                            }
+                            v4_5.i = v12;
+                            v5_1 = v16;
+                            v5_1.add(v4_5);
+                            v12++;
+                            v9_0 = 0;
+                        }
+                    }
+                    if (p19 == v13_2.h) {
+                        v3 = v12;
+                    }
+                    if (v13_2.e == 0) {
+                        v15_1.i = v12;
+                        v5_1.add(v15_1);
+                        v12++;
+                    } else {
+                        if (v9_0 == null) {
+                            v9_0 = new java.util.ArrayList();
+                        }
+                        v9_0.add(v15_1);
+                    }
+                    v10_0 = v13_2.e;
+                }
+            }
+            if (v9_0 != null) {
+                com.mycompany.app.web.WebTabAdapter$WebTabItem v1_3;
+                if (v9_0.size() != 1) {
+                    v1_3 = new com.mycompany.app.web.WebTabAdapter$WebTabItem();
+                    v1_3.q = v9_0;
+                } else {
+                    v1_3 = ((com.mycompany.app.web.WebTabAdapter$WebTabItem) v9_0.get(0));
+                    v1_3.q = 0;
+                }
+                v5_1.add(v1_3);
+            }
+            this.h = v5_1;
+            this.i = v3;
+            return;
+        } else {
+            this.h = 0;
+            this.i = -1;
+            return;
+        }
+    }
+
+    public final void I(int p1, java.util.List p2)
+    {
+        try {
+            this.H(p1, p2);
+        } catch (com.mycompany.app.web.WebTabBarAdapter$TabBarListener v1_1) {
+            v1_1.printStackTrace();
+            if (this.l == null) {
+            } else {
+                this.l.e();
+            }
+        }
+        return;
+    }
+
+    public final void J(com.mycompany.app.web.WebTabAdapter$WebTabItem p5, com.mycompany.app.view.MyTextImage p6, String p7, int p8, boolean p9, android.graphics.Bitmap p10)
+    {
+        if ((p6 != null) && (this.t != null)) {
+            if (!android.text.TextUtils.isEmpty(p5.j)) {
+                if ((!p5.j.startsWith("file:///")) && (!p5.j.startsWith("/data/"))) {
+                    com.mycompany.app.main.MainItem$ChildItem v0_5 = new com.mycompany.app.main.MainItem$ChildItem();
+                    v0_5.a = 39;
+                    v0_5.c = 11;
+                    v0_5.w = p5.c;
+                    v0_5.g = p5.j;
+                    v0_5.H = p8;
+                    if (!com.mycompany.app.main.MainUtil.I5(p10)) {
+                        p10 = com.mycompany.app.main.MainListLoader.b(v0_5);
+                    }
+                    if (!com.mycompany.app.main.MainUtil.I5(p10)) {
+                        if ((this.o != 0) || (p9)) {
+                            p6.b(com.mycompany.app.soulbrowser.R$drawable.outline_public_dark_24, this.C(p9), p7);
+                        } else {
+                            p6.b(com.mycompany.app.soulbrowser.R$drawable.outline_public_black_24, this.C(p9), p7);
+                        }
+                        p6.setAlpha(1065353216);
+                        this.t.d(p6, v0_5);
+                        return;
+                    } else {
+                        p6.setImageBitmap(p10);
+                        p6.setAlpha(1065353216);
+                        return;
+                    }
+                } else {
+                    if (!"file:///android_asset/shortcut.html".equals(p5.j)) {
+                        if ((this.o != 0) || (p9)) {
+                            p6.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_offline_pin_dark_24);
+                        } else {
+                            p6.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_offline_pin_black_24);
+                        }
+                    } else {
+                        if ((this.o != 0) || (p9)) {
+                            p6.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_home_dark_24);
+                        } else {
+                            p6.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_home_black_24);
+                        }
+                    }
+                    if (!p9) {
+                        p6.setAlpha(1065353216);
+                    } else {
+                        p6.setAlpha(1063675494);
+                    }
+                }
+            } else {
+                if ((this.o != 0) || (p9)) {
+                    p6.b(com.mycompany.app.soulbrowser.R$drawable.outline_public_dark_24, this.C(p9), p7);
+                } else {
+                    p6.b(com.mycompany.app.soulbrowser.R$drawable.outline_public_black_24, this.C(p9), p7);
+                }
+                p6.setAlpha(1065353216);
+                return;
+            }
+        }
+        return;
+    }
+
+    public final void K(java.util.List p4, int p5, boolean p6, int p7, int p8, boolean p9)
+    {
+        int v1 = 0;
+        if (com.mycompany.app.main.MainUtil.h(p7, p6)) {
+            p7 = 0;
+            p8 = 0;
+        }
+        com.mycompany.app.main.MainListLoader v0_1 = this.t;
+        if (v0_1 != null) {
+            v0_1.c = 0;
+        }
+        if (p9) {
+            this.I(p5, p4);
+        } else {
+            boolean v9_1 = this.f;
+            if ((v9_1) && (!v9_1.isEmpty())) {
+                this.i = this.z(p5);
+                this.g = p5;
+            }
+        }
+        this.k = com.mycompany.app.main.MainUtil.N4(p6);
+        this.m = p7;
+        if (p7 != 0) {
+            v1 = p8;
+        }
+        this.n = v1;
+        this.o = com.mycompany.app.main.MainUtil.r0(p7, p6);
+        com.mycompany.app.view.MyRecyclerView v4_4 = this.d;
+        if (v4_4 != null) {
+            v4_4.post(new com.mycompany.app.web.WebTabBarAdapter$2(this));
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void L(boolean p21)
+    {
+        long v1_0 = this.h;
+        java.util.ArrayList v2_1 = 0;
+        if ((v1_0 != 0) && (!v1_0.isEmpty())) {
+            java.util.ArrayList v5_2 = new java.util.ArrayList();
+            long v1_1 = v1_0.iterator();
+            int v6_0 = -1;
+            int v8 = -1;
+            int v9_0 = -1;
+            int v10_1 = 0;
+            int v11 = -1;
+            int v12 = 0;
+            int v13 = 0;
+            while (v1_1.hasNext()) {
+                com.mycompany.app.web.WebTabAdapter$WebTabItem v14_2 = ((com.mycompany.app.web.WebTabAdapter$WebTabItem) v1_1.next());
+                if (v14_2 != null) {
+                    com.mycompany.app.web.WebTabAdapter$WebTabItem v15_2 = v14_2.q;
+                    if (v15_2 != null) {
+                        int v3_2 = v15_2.iterator();
+                        boolean v4_3 = 0;
+                        while (v3_2.hasNext()) {
+                            com.mycompany.app.web.WebTabAdapter$WebTabItem v15_5 = ((com.mycompany.app.web.WebTabAdapter$WebTabItem) v3_2.next());
+                            long v16_2 = v1_1;
+                            long v1_13 = this.B(v15_5.h);
+                            if (v1_13 != 0) {
+                                int v10_3;
+                                int v17 = v3_2;
+                                if (this.g != v1_13.h) {
+                                    v10_3 = v10_1;
+                                } else {
+                                    v10_3 = v12;
+                                    v11 = v13;
+                                }
+                                int v3_1;
+                                int v18_0;
+                                v1_13.d = v6_0;
+                                v1_13.h = v12;
+                                v15_5.h = v12;
+                                if (v15_5.n) {
+                                    v3_1 = v10_3;
+                                    v18_0 = v11;
+                                    v15_5.d = v6_0;
+                                    v15_5.n = 0;
+                                    if (v2_1 == null) {
+                                        v2_1 = new java.util.ArrayList();
+                                    }
+                                    boolean v4_2 = new com.mycompany.app.web.WebTabAdapter$WebTabItem();
+                                    v4_2.c = v1_13.c;
+                                    v4_2.d = v1_13.d;
+                                    v4_2.e = v1_13.e;
+                                    v4_2.f = v1_13.f;
+                                    v4_2.g = v1_13.g;
+                                    v4_2.h = v1_13.h;
+                                    v2_1.add(v4_2);
+                                    v4_3 = p21;
+                                } else {
+                                    v3_1 = v10_3;
+                                    v18_0 = v11;
+                                    if (v15_5.d != v6_0) {
+                                    }
+                                }
+                                v5_2.add(v1_13);
+                                v6_0 = v1_13.c;
+                                v12++;
+                                v10_1 = v3_1;
+                                v1_1 = v16_2;
+                                v3_2 = v17;
+                                v11 = v18_0;
+                            } else {
+                                v1_1 = v16_2;
+                            }
+                        }
+                        long v16_1 = v1_1;
+                        int v18_1 = v10_1;
+                        if ((v4_3) || (v14_2.i != v13)) {
+                            v14_2.i = v13;
+                            if (p21) {
+                                if ((v8 == -1) || (v13 < v8)) {
+                                    v8 = v13;
+                                }
+                                if ((v9_0 == -1) || (v13 > v9_0)) {
+                                    v9_0 = v13;
+                                }
+                            }
+                        }
+                        v13++;
+                        v1_1 = v16_1;
+                        v10_1 = v18_1;
+                    } else {
+                        com.mycompany.app.web.WebTabAdapter$WebTabItem v15_1 = this.B(v14_2.h);
+                        if (v15_1 != null) {
+                            if (this.g == v15_1.h) {
+                                v10_1 = v12;
+                                v11 = v13;
+                            }
+                            int v3_6;
+                            v15_1.d = v6_0;
+                            v15_1.h = v12;
+                            v14_2.h = v12;
+                            if ((!v14_2.n) && (v14_2.d == v6_0)) {
+                                v3_6 = 0;
+                            } else {
+                                v14_2.d = v6_0;
+                                v14_2.n = 0;
+                                if (v2_1 == null) {
+                                    v2_1 = new java.util.ArrayList();
+                                }
+                                int v3_9 = new com.mycompany.app.web.WebTabAdapter$WebTabItem();
+                                v3_9.c = v15_1.c;
+                                v3_9.d = v15_1.d;
+                                v3_9.e = v15_1.e;
+                                v3_9.f = v15_1.f;
+                                v3_9.g = v15_1.g;
+                                v3_9.h = v15_1.h;
+                                v2_1.add(v3_9);
+                                v3_6 = p21;
+                            }
+                            if ((v3_6 != 0) || (v14_2.i != v13)) {
+                                v14_2.i = v13;
+                                if (p21) {
+                                    if ((v8 == -1) || (v13 < v8)) {
+                                        v8 = v13;
+                                    }
+                                    if ((v9_0 == -1) || (v13 > v9_0)) {
+                                        v9_0 = v13;
+                                    }
+                                }
+                            }
+                            v5_2.add(v15_1);
+                            v6_0 = v15_1.c;
+                            v12++;
+                            v13++;
+                        } else {
+                        }
+                    }
+                }
+            }
+            if ((v8 != -1) && ((v9_0 != -1) && ((v8 >= 0) && (v9_0 >= v8)))) {
+                long v1_4 = this.h;
+                if ((v1_4 != 0) && (v9_0 < v1_4.size())) {
+                    long v1_6 = this.d;
+                    if (v1_6 != 0) {
+                        v1_6.post(new com.mycompany.app.web.WebTabBarAdapter$7(this, v8, ((v9_0 - v8) + 1)));
+                    }
+                }
+            }
+            if ((v2_1 != null) && (!v2_1.isEmpty())) {
+                com.mycompany.app.db.book.DbBookTab.B(this.c, v2_1);
+            }
+            this.f = v5_2;
+            this.g = v10_1;
+            this.i = v11;
+            long v1_9 = this.l;
+            if (v1_9 != 0) {
+                v1_9.d(v10_1, v5_2);
+            }
+            return;
+        } else {
+            this.f = 0;
+            this.g = 0;
+            this.i = -1;
+            int v3_13 = this.l;
+            if (v3_13 != 0) {
+                v3_13.d(0, 0);
+            }
+            return;
+        }
+    }
+
+    public final void M(boolean p2)
+    {
+        this.r = p2;
+        int v2_1 = this.h;
+        if (v2_1 != 0) {
+            int v0 = this.i;
+            if ((v0 >= 0) && (v0 < v2_1.size())) {
+                this.u(this.i);
+            }
+        }
+        return;
+    }
+
+    public final int b()
+    {
+        int v0_0 = this.u;
+        if (v0_0 == 0) {
+            int v0_1 = this.h;
+            if (v0_1 != 0) {
+                return v0_1.size();
+            } else {
+                return 0;
+            }
+        } else {
+            return v0_0;
+        }
+    }
+
+    public final bridge synthetic void l(androidx.recyclerview.widget.RecyclerView$ViewHolder p1, int p2)
+    {
+        this.E(((com.mycompany.app.web.WebTabBarAdapter$WebTabBarHolder) p1), p2);
+        return;
+    }
+
+    public final androidx.recyclerview.widget.RecyclerView$ViewHolder m(androidx.recyclerview.widget.RecyclerView p3, int p4)
+    {
+        int v3_4 = com.mycompany.app.main.MainApp.o(p3.getContext()).inflate(com.mycompany.app.soulbrowser.R$layout.web_tab_bar_item, p3, 0);
+        com.mycompany.app.web.WebTabBarAdapter$WebTabBarHolder v4_3 = new com.mycompany.app.web.WebTabBarAdapter$WebTabBarHolder(v3_4);
+        v4_3.t = ((com.mycompany.app.view.MyTabFrame) v3_4);
+        v4_3.x = com.mycompany.app.main.MainApp.T0;
+        v4_3.y = (com.mycompany.app.main.MainApp.w1 * 2);
+        com.mycompany.app.view.MyTextImage v0_7 = ((com.mycompany.app.view.MyTextImage) v3_4.findViewById(com.mycompany.app.soulbrowser.R$id.item_icon));
+        v4_3.u = v0_7;
+        v4_3.v = ((com.mycompany.app.view.MyTextFast) v3_4.findViewById(com.mycompany.app.soulbrowser.R$id.item_name));
+        v4_3.w = ((com.mycompany.app.view.MyButtonImage) v3_4.findViewById(com.mycompany.app.soulbrowser.R$id.item_delete));
+        v0_7.setRoundClip(1);
+        return v4_3;
+    }
+
+    public final void s(int p4, int p5, java.util.List p6)
+    {
+        int v1_1;
+        int v0 = this.i;
+        int v5_1 = this.z(p5);
+        int v1_0 = this.h;
+        int v2 = 0;
+        if (v1_0 == 0) {
+            v1_1 = 0;
+        } else {
+            v1_1 = v1_0.size();
+        }
+        this.I(p4, p6);
+        int v4_1 = this.h;
+        if (v4_1 != 0) {
+            v2 = v4_1.size();
+        }
+        if ((v2 < v1_1) && ((v5_1 >= 0) && (v5_1 < v1_1))) {
+            this.j(v5_1);
+        }
+        if (v0 != this.i) {
+            if ((v0 >= 0) && (v0 < v1_1)) {
+                this.u(v0);
+            }
+            int v4_3 = this.i;
+            if ((v4_3 >= 0) && (v4_3 < v2)) {
+                this.u(v4_3);
+            }
+        }
+        return;
+    }
+
+    public final void t()
+    {
+        int v0_0 = this.e;
+        if (v0_0 != 0) {
+            int v1 = v0_0.U0();
+            int v0_2 = (v0_0.V0() + 1);
+            while (v1 < v0_2) {
+                this.u(v1);
+                v1++;
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void u(int p3)
+    {
+        com.mycompany.app.web.WebTabBarAdapter$WebTabBarHolder v0_0 = this.e;
+        if (v0_0 != null) {
+            com.mycompany.app.web.WebTabBarAdapter$WebTabBarHolder v0_1 = v0_0.x(p3);
+            if (v0_1 != null) {
+                com.mycompany.app.web.WebTabBarAdapter$WebTabBarHolder v0_2 = com.mycompany.app.web.WebTabBarAdapter.D(v0_1);
+                if (v0_2 != null) {
+                    if (v0_2.c() == p3) {
+                        this.E(v0_2, p3);
+                        return;
+                    } else {
+                        return;
+                    }
+                } else {
+                    return;
+                }
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final com.mycompany.app.web.WebTabAdapter$WebTabItem y(int p3)
+    {
+        try {
+            java.util.ArrayList v1_0 = this.h;
+        } catch (com.mycompany.app.web.WebTabAdapter$WebTabItem v3_2) {
+            v3_2.printStackTrace();
+            return 0;
+        }
+        if ((v1_0 != null) && (p3 >= null)) {
+            if (p3 < v1_0.size()) {
+                return ((com.mycompany.app.web.WebTabAdapter$WebTabItem) this.h.get(p3));
+            } else {
+            }
+        }
+        return 0;
+    }
+
+    public final int z(int p6)
+    {
+        java.util.ArrayList v0 = this.h;
+        if (v0 != null) {
+            int v2_1 = v0.size();
+            if (v2_1 != 0) {
+                int v3_2 = this.f;
+                if (v3_2 != 0) {
+                    if (v3_2.size() != 0) {
+                        int v3_0 = this.g;
+                        if (v3_0 != p6) {
+                            int v4_0 = this.i;
+                            if (v4_0 >= 0) {
+                                if (v4_0 >= v2_1) {
+                                    v4_0 = (v2_1 - 1);
+                                }
+                            } else {
+                                v4_0 = 0;
+                            }
+                            if (v3_0 >= p6) {
+                                int v3_1 = com.mycompany.app.web.WebTabBarAdapter.w(p6, v0, v4_0);
+                                if (v3_1 == -1) {
+                                    return com.mycompany.app.web.WebTabBarAdapter.x(p6, v0, v2_1, (v4_0 + 1));
+                                } else {
+                                    return v3_1;
+                                }
+                            } else {
+                                int v2_0 = com.mycompany.app.web.WebTabBarAdapter.x(p6, v0, v2_1, v4_0);
+                                if (v2_0 == -1) {
+                                    return com.mycompany.app.web.WebTabBarAdapter.w(p6, v0, (v4_0 - 1));
+                                } else {
+                                    return v2_0;
+                                }
+                            }
+                        } else {
+                            return this.i;
+                        }
+                    } else {
+                        return -1;
+                    }
+                } else {
+                    return -1;
+                }
+            } else {
+                return -1;
+            }
+        } else {
+            return -1;
+        }
+    }
+}

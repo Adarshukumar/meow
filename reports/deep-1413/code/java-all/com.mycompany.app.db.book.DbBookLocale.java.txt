@@ -1,0 +1,52 @@
+package com.mycompany.app.db.book;
+public class DbBookLocale extends android.database.sqlite.SQLiteOpenHelper {
+    public static com.mycompany.app.db.book.DbBookLocale c;
+
+    public static com.mycompany.app.db.book.DbBookLocale a(android.content.Context p5)
+    {
+        if (com.mycompany.app.db.book.DbBookLocale.c == null) {
+            if (com.mycompany.app.db.book.DbBookLocale.c == null) {
+                com.mycompany.app.db.book.DbBookLocale.c = new com.mycompany.app.db.book.DbBookLocale(com.mycompany.app.main.MainUtil.Q(p5), "DbBookLocale.db", 0, 1);
+            }
+        }
+        return com.mycompany.app.db.book.DbBookLocale.c;
+    }
+
+    public static java.util.ArrayList b(android.content.Context p8, String p9)
+    {
+        if ((p8 != 0) && (!android.text.TextUtils.isEmpty(p9))) {
+            String[] v6 = new String[] {p9});
+            java.util.ArrayList v9_2 = new java.util.ArrayList();
+            android.database.Cursor v0_1 = com.mycompany.app.db.DbUtil.g(com.mycompany.app.db.book.DbBookLocale.a(p8).getWritableDatabase(), "DbBookLocale_table", new String[] {"_name"}), "_code=?", v6, "_index ASC");
+            if ((v0_1 == null) || (!v0_1.moveToFirst())) {
+                if (v0_1 != null) {
+                    v0_1.close();
+                }
+                return v9_2;
+            } else {
+                int v8_3 = v0_1.getColumnIndex("_name");
+                do {
+                    boolean v1_0 = v0_1.getString(v8_3);
+                    if (!android.text.TextUtils.isEmpty(v1_0)) {
+                        v9_2.add(v1_0);
+                    }
+                } while(v0_1.moveToNext());
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final void onCreate(android.database.sqlite.SQLiteDatabase p2)
+    {
+        p2.execSQL("CREATE TABLE DbBookLocale_table (_id INTEGER PRIMARY KEY, _code TEXT, _index INTEGER, _name TEXT, _rsv1 TEXT, _rsv2 TEXT, _rsv3 TEXT, _rsv4 INTEGER, _rsv5 INTEGER, _rsv6 INTEGER);");
+        return;
+    }
+
+    public final void onUpgrade(android.database.sqlite.SQLiteDatabase p1, int p2, int p3)
+    {
+        p1.execSQL("DROP TABLE IF EXISTS DbBookLocale_table");
+        p1.execSQL("CREATE TABLE DbBookLocale_table (_id INTEGER PRIMARY KEY, _code TEXT, _index INTEGER, _name TEXT, _rsv1 TEXT, _rsv2 TEXT, _rsv3 TEXT, _rsv4 INTEGER, _rsv5 INTEGER, _rsv6 INTEGER);");
+        return;
+    }
+}

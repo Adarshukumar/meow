@@ -1,0 +1,70 @@
+package com.mycompany.app.dialog;
+public class DialogEditMemo extends com.mycompany.app.view.MyDialogBottom {
+    public android.content.Context S;
+    public com.mycompany.app.dialog.DialogWebBookEdit$BookEditListener T;
+    public final int U;
+    public long V;
+    public com.mycompany.app.view.MyDialogLinear W;
+    public com.mycompany.app.view.MyRoundFrame X;
+    public android.widget.EditText Y;
+    public com.mycompany.app.view.MyRoundFrame Z;
+    public android.widget.EditText a0;
+    public com.mycompany.app.view.MyLineText b0;
+    public com.mycompany.app.dialog.DialogEditMemo$DialogTask c0;
+    public boolean d0;
+    public String e0;
+    public String f0;
+
+    public DialogEditMemo(com.mycompany.app.main.MainActivity p1, int p2, long p3, String p5, String p6, com.mycompany.app.dialog.DialogWebBookEdit$BookEditListener p7)
+    {
+        super(p1);
+        super.S = super.getContext();
+        super.T = p7;
+        super.U = p2;
+        super.V = p3;
+        super.e0 = p5;
+        super.f0 = p6;
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_edit_memo, new com.mycompany.app.dialog.DialogEditMemo$1(super));
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.S != null) {
+            int v0_2 = this.c0;
+            if (v0_2 != 0) {
+                v0_2.c = 1;
+            }
+            this.c0 = 0;
+            com.mycompany.app.view.MyLineText v1_0 = this.W;
+            if (v1_0 != null) {
+                v1_0.b();
+                this.W = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_1 = this.X;
+            if (v1_1 != null) {
+                v1_1.a();
+                this.X = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_2 = this.Z;
+            if (v1_2 != null) {
+                v1_2.a();
+                this.Z = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_3 = this.b0;
+            if (v1_3 != null) {
+                v1_3.q();
+                this.b0 = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.Y = 0;
+            this.a0 = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+}

@@ -1,0 +1,44 @@
+package com.mycompany.app.data;
+public class DataNews {
+    public java.util.List a;
+    public String b;
+    public long c;
+
+    public static com.mycompany.app.data.DataNews a(android.content.Context p2)
+    {
+        Throwable v2_1 = com.mycompany.app.main.MainApp.q(p2);
+        if (v2_1 != null) {
+            if (v2_1.i0 == null) {
+                if (v2_1.i0 == null) {
+                    v2_1.i0 = new com.mycompany.app.data.DataNews();
+                }
+            }
+            return v2_1.i0;
+        } else {
+            return new com.mycompany.app.data.DataNews();
+        }
+    }
+
+    public final com.mycompany.app.quick.QuickAdapter$QuickItem b(int p2)
+    {
+        if (p2 >= null) {
+            java.util.List v0_0 = this.a;
+            if ((v0_0 != null) && (p2 < v0_0.size())) {
+                return ((com.mycompany.app.quick.QuickAdapter$QuickItem) this.a.get(p2));
+            }
+        }
+        return 0;
+    }
+
+    public final long c(java.util.List p3)
+    {
+        this.a = p3;
+        this.b = 0;
+        if ((p3) && (!p3.isEmpty())) {
+            this.c = System.currentTimeMillis();
+        } else {
+            this.c = 0;
+        }
+        return this.c;
+    }
+}

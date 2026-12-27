@@ -1,0 +1,323 @@
+package com.mycompany.app.help;
+public class PayHelper implements com.android.billingclient.api.BillingClientStateListener, com.android.billingclient.api.PurchasesUpdatedListener {
+    public static final String[] g;
+    public static final String[] h;
+    public final android.content.Context a;
+    public com.android.billingclient.api.BillingClient b;
+    public com.mycompany.app.help.PayHelper$PayListener c;
+    public int d;
+    public int e;
+    public java.util.concurrent.ExecutorService f;
+
+    static PayHelper()
+    {
+        com.mycompany.app.help.PayHelper.g = new String[] {"soul_remove_ads", "soul_donate_1", "soul_donate_2", "soul_donate_3"});
+        com.mycompany.app.help.PayHelper.h = new String[] {"soul_remove_ads", "soul_donation_1", "soul_donation_2"});
+        return;
+    }
+
+    public PayHelper(android.content.Context p1, boolean p2, com.mycompany.app.help.PayHelper$PayListener p3)
+    {
+        this.a = p1;
+        this.c = p3;
+        this.d = 0;
+        this.e = 0;
+        try {
+            com.android.billingclient.api.BillingClient$Builder v3_3 = new com.android.billingclient.api.BillingClient$Builder(p1);
+            v3_3.a = new com.android.billingclient.api.zzcn();
+            v3_3.c = this;
+            this.b = v3_3.a();
+        } catch (com.android.billingclient.api.BillingClient v1_2) {
+            v1_2.printStackTrace();
+        }
+        com.android.billingclient.api.BillingClient v1_3 = this.b;
+        try {
+            if ((v1_3 != null) && (!v1_3.c())) {
+                this.b.h(this);
+            }
+        } catch (com.android.billingclient.api.BillingClient v1_5) {
+            v1_5.printStackTrace();
+        }
+        this.i(p2);
+        return;
+    }
+
+    public static void a(com.mycompany.app.help.PayHelper p7, java.util.List p8, boolean p9, boolean p10)
+    {
+        int v0_1;
+        int v1 = 1;
+        if (p7.d != 2) {
+            v0_1 = 0;
+        } else {
+            v0_1 = 1;
+        }
+        if ((p8 != null) && (!p8.isEmpty())) {
+            java.util.Iterator v8_1 = p8.iterator();
+            while (v8_1.hasNext()) {
+                IllegalArgumentException v3_2 = ((com.android.billingclient.api.Purchase) v8_1.next());
+                if (v3_2 != null) {
+                    String v4_0 = v3_2.c;
+                    if (v4_0.optInt("purchaseState", 1) != 4) {
+                        if (v0_1 == 0) {
+                            IllegalArgumentException v3_3 = v3_2.a();
+                            if (!v3_3.isEmpty()) {
+                                IllegalArgumentException v3_4 = v3_3.iterator();
+                                while (v3_4.hasNext()) {
+                                    if ("soul_remove_ads".equals(((String) v3_4.next()))) {
+                                        v0_1 = 1;
+                                        break;
+                                    }
+                                }
+                            }
+                        }
+                        if (p7.b != null) {
+                            IllegalArgumentException v3_8 = v4_0.optString("token", v4_0.optString("purchaseToken"));
+                            if (v3_8 == null) {
+                                throw new IllegalArgumentException("Purchase token must be set");
+                            } else {
+                                String v4_3 = new com.android.billingclient.api.ConsumeParams();
+                                v4_3.a = v3_8;
+                                p7.b.a(v4_3, new com.mycompany.app.help.PayHelper$5());
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        if (p7.d != 2) {
+            v1 = v0_1;
+        }
+        if ((v1 != 0) || (!p9)) {
+            p7.c(v1, p10);
+        } else {
+            p7.h(p10);
+        }
+        return;
+    }
+
+    public final void b(com.android.billingclient.api.BillingResult p1, java.util.List p2)
+    {
+        if (p1 != null) {
+            com.mycompany.app.help.PayHelper$PayListener v1_1 = p1.a;
+            if (v1_1 != null) {
+                if (v1_1 != 7) {
+                    if (v1_1 == -1) {
+                        com.mycompany.app.help.PayHelper$PayListener v1_6 = this.c;
+                        if (v1_6 != null) {
+                            v1_6.a();
+                        }
+                    }
+                    return;
+                } else {
+                    this.j(new com.mycompany.app.help.PayHelper$8(this));
+                    return;
+                }
+            } else {
+                this.j(new com.mycompany.app.help.PayHelper$7(this, p2));
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void c(boolean p12, boolean p13)
+    {
+        com.android.billingclient.api.QueryProductDetailsParams$Product v1_0 = this.a;
+        if (!com.mycompany.app.pref.PrefPdf.H) {
+            if (p12 != null) {
+                long v6_2 = System.currentTimeMillis();
+                long v8_0 = com.mycompany.app.pref.PrefPdf.G;
+                if (v8_0 > 0) {
+                    if ((v6_2 - v8_0) > 172800000) {
+                        com.mycompany.app.pref.PrefPdf.H = 1;
+                        com.mycompany.app.pref.PrefSet.d(7, v1_0, "mPayConfirm", 1);
+                    }
+                } else {
+                    com.mycompany.app.pref.PrefPdf.G = v6_2;
+                    com.mycompany.app.pref.PrefSet.b(7, v6_2, v1_0, "mPayTime");
+                }
+            } else {
+                if (com.mycompany.app.pref.PrefPdf.G != 0) {
+                    com.mycompany.app.pref.PrefPdf.G = 0;
+                    com.mycompany.app.pref.PrefSet.b(7, 0, v1_0, "mPayTime");
+                }
+            }
+        }
+        if (!com.mycompany.app.pref.PrefPdf.H) {
+            if (p12 == null) {
+                this.d = 1;
+            } else {
+                this.d = 2;
+            }
+        } else {
+            this.d = 2;
+        }
+        com.android.billingclient.api.BillingClient v12_1 = 0;
+        this.e = 0;
+        com.mycompany.app.help.PayHelper$4 v0_4 = this.d;
+        com.android.billingclient.api.QueryProductDetailsParams$Product v1_1 = com.mycompany.app.main.MainApp.q(v1_0);
+        if (v1_1 != null) {
+            if (!com.mycompany.app.pref.PrefPdf.H) {
+                v1_1.j = v0_4;
+            } else {
+                v1_1.j = 2;
+            }
+        }
+        com.mycompany.app.help.PayHelper$4 v0_6 = this.c;
+        if (v0_6 != null) {
+            if ((v0_6.b(this.d)) && (p13 != null)) {
+                com.android.billingclient.api.QueryProductDetailsParams v13_2 = new java.util.ArrayList();
+                while (v12_1 < 3) {
+                    com.android.billingclient.api.QueryProductDetailsParams$Product v1_4 = com.mycompany.app.help.PayHelper.h[v12_1];
+                    com.android.billingclient.api.QueryProductDetailsParams$Product$Builder v2_3 = new com.android.billingclient.api.QueryProductDetailsParams$Product$Builder();
+                    v2_3.a = v1_4;
+                    v2_3.b = "inapp";
+                    v13_2.add(v2_3.a());
+                    v12_1++;
+                }
+                com.android.billingclient.api.BillingClient v12_3 = new com.android.billingclient.api.QueryProductDetailsParams$Builder();
+                v12_3.a(v13_2);
+                this.b.e(new com.android.billingclient.api.QueryProductDetailsParams(v12_3), new com.mycompany.app.help.PayHelper$4(this));
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void d(com.android.billingclient.api.BillingResult p1)
+    {
+        if (p1 != null) {
+            if (p1.a == 0) {
+                this.j(new com.mycompany.app.help.PayHelper$6(this));
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void e()
+    {
+        com.mycompany.app.help.PayHelper$PayListener v0 = this.c;
+        if (v0 != null) {
+            v0.a();
+        }
+        return;
+    }
+
+    public final void f()
+    {
+        int v0_0 = this.b;
+        if (v0_0 != 0) {
+            try {
+                if (v0_0.c()) {
+                    this.b.b();
+                }
+            } catch (int v0_2) {
+                v0_2.printStackTrace();
+            }
+            this.b = 0;
+            this.c = 0;
+            this.f = 0;
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void g(android.os.Handler p4)
+    {
+        if (p4 != null) {
+            com.mycompany.app.help.PayHelper$1 v0_1 = (this.e + 1);
+            this.e = v0_1;
+            if (v0_1 <= 10) {
+                p4.postDelayed(new com.mycompany.app.help.PayHelper$1(this), 5000);
+                return;
+            } else {
+                com.mycompany.app.help.PayHelper$PayListener v4_1 = this.c;
+                if (v4_1 != null) {
+                    v4_1.d();
+                }
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void h(boolean p5)
+    {
+        if (this.b != null) {
+            if (p5 != null) {
+                int v0_1;
+                if (!com.mycompany.app.pref.PrefPdf.H) {
+                    int v0_7 = com.mycompany.app.main.MainApp.q(this.a);
+                    if (v0_7 != 0) {
+                        v0_1 = v0_7.j;
+                    } else {
+                        v0_1 = 0;
+                    }
+                } else {
+                    v0_1 = 2;
+                }
+                if (v0_1 != 0) {
+                    int v0_6;
+                    if (v0_1 != 2) {
+                        v0_6 = 0;
+                    } else {
+                        v0_6 = 1;
+                    }
+                    this.c(v0_6, p5);
+                    this.h(0);
+                    return;
+                }
+            }
+            try {
+                int v0_3 = new com.android.billingclient.api.QueryPurchaseHistoryParams$Builder();
+                v0_3.a = "inapp";
+                this.b.f(new com.android.billingclient.api.QueryPurchaseHistoryParams(v0_3), new com.mycompany.app.help.PayHelper$3(this, p5));
+            } catch (Exception v5_1) {
+                v5_1.printStackTrace();
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void i(boolean p4)
+    {
+        com.android.billingclient.api.BillingClient v0_0 = this.b;
+        if ((v0_0 != null) && (v0_0.c())) {
+            try {
+                com.android.billingclient.api.BillingClient v0_4 = new com.android.billingclient.api.QueryPurchasesParams$Builder();
+                v0_4.a = "inapp";
+                this.b.g(new com.android.billingclient.api.QueryPurchasesParams(v0_4), new com.mycompany.app.help.PayHelper$2(this, p4));
+            } catch (Exception v4_1) {
+                v4_1.printStackTrace();
+            }
+        }
+        return;
+    }
+
+    public final void j(Runnable p2)
+    {
+        java.util.concurrent.ExecutorService v0_0 = this.f;
+        if (v0_0 == null) {
+            v0_0 = com.mycompany.app.main.MainApp.j(this.a);
+            if (v0_0 != null) {
+                this.f = v0_0;
+            } else {
+                return;
+            }
+        }
+        try {
+            v0_0.execute(p2);
+        } catch (Exception v2_1) {
+            v2_1.printStackTrace();
+        }
+        return;
+    }
+}

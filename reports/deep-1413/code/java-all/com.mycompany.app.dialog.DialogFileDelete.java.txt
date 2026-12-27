@@ -1,0 +1,235 @@
+package com.mycompany.app.dialog;
+public class DialogFileDelete extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int A0;
+    public android.content.Context S;
+    public final int T;
+    public java.util.List U;
+    public final int V;
+    public final int W;
+    public com.mycompany.app.dialog.DialogFileDelete$FileDeleteListener X;
+    public com.mycompany.app.view.MyDialogLinear Y;
+    public com.mycompany.app.view.MyRoundImage Z;
+    public android.widget.TextView a0;
+    public com.mycompany.app.view.MyEditText b0;
+    public com.mycompany.app.view.MyLineFrame c0;
+    public android.widget.TextView d0;
+    public com.mycompany.app.view.MyProgressBar e0;
+    public android.widget.TextView f0;
+    public com.mycompany.app.view.MyProgressBar g0;
+    public android.widget.TextView h0;
+    public android.widget.TextView i0;
+    public com.mycompany.app.view.MyLineFrame j0;
+    public android.widget.TextView k0;
+    public android.widget.TextView l0;
+    public android.widget.TextView m0;
+    public com.mycompany.app.view.MyLineText n0;
+    public com.mycompany.app.dialog.DialogFileDelete$DialogTask o0;
+    public com.mycompany.app.dialog.DialogFileDelete$EventHandler p0;
+    public int q0;
+    public int r0;
+    public int s0;
+    public long t0;
+    public long u0;
+    public String v0;
+    public String w0;
+    public com.mycompany.app.main.MainItem$ChildItem x0;
+    public boolean y0;
+    public boolean z0;
+
+    public DialogFileDelete(com.mycompany.app.main.MainActivity p1, int p2, java.util.List p3, com.mycompany.app.dialog.DialogFileDelete$FileDeleteListener p4)
+    {
+        super(p1);
+        if ((p3 != 0) && (!p3.isEmpty())) {
+            super.S = super.getContext();
+            super.T = p2;
+            super.U = p3;
+            super.X = p4;
+            if (p2 != 1) {
+                if (p2 != 2) {
+                    if (p2 != 3) {
+                        super.V = -460552;
+                        super.W = com.mycompany.app.soulbrowser.R$drawable.outline_note_black_24;
+                    } else {
+                        super.V = -460552;
+                        super.W = com.mycompany.app.soulbrowser.R$drawable.outline_note_zip_black_24;
+                    }
+                } else {
+                    super.V = -460552;
+                    super.W = com.mycompany.app.soulbrowser.R$drawable.outline_note_pdf_black_24;
+                }
+            } else {
+                super.V = -460552;
+                super.W = com.mycompany.app.soulbrowser.R$drawable.outline_local_library_black_24;
+            }
+            super.d(com.mycompany.app.soulbrowser.R$layout.dialog_edit_file, new com.mycompany.app.dialog.DialogFileDelete$1(super));
+        }
+        return;
+    }
+
+    public final void cancel()
+    {
+        this.t();
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.S != null) {
+            int v0_2 = this.o0;
+            if (v0_2 != 0) {
+                v0_2.c = 1;
+            }
+            this.o0 = 0;
+            com.mycompany.app.view.MyLineText v1_0 = this.Y;
+            if (v1_0 != null) {
+                v1_0.b();
+                this.Y = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_1 = this.Z;
+            if (v1_1 != null) {
+                v1_1.l();
+                this.Z = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_2 = this.b0;
+            if (v1_2 != null) {
+                v1_2.c();
+                this.b0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_3 = this.c0;
+            if (v1_3 != null) {
+                v1_3.a();
+                this.c0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_4 = this.e0;
+            if (v1_4 != null) {
+                v1_4.d();
+                this.e0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_5 = this.g0;
+            if (v1_5 != null) {
+                v1_5.d();
+                this.g0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_6 = this.j0;
+            if (v1_6 != null) {
+                v1_6.a();
+                this.j0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_7 = this.n0;
+            if (v1_7 != null) {
+                v1_7.q();
+                this.n0 = 0;
+            }
+            this.S = 0;
+            this.U = 0;
+            this.X = 0;
+            this.a0 = 0;
+            this.d0 = 0;
+            this.f0 = 0;
+            this.h0 = 0;
+            this.i0 = 0;
+            this.k0 = 0;
+            this.l0 = 0;
+            this.m0 = 0;
+            this.v0 = 0;
+            this.w0 = 0;
+            this.x0 = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void t()
+    {
+        int v0_0 = this.Y;
+        if ((v0_0 != 0) && (this.o0 != null)) {
+            int v3_2;
+            v0_0.e(0, 0, 1, 0);
+            this.n0.setEnabled(0);
+            this.n0.setActivated(1);
+            this.n0.setText(com.mycompany.app.soulbrowser.R$string.canceling);
+            if (!com.mycompany.app.main.MainApp.B1) {
+                v3_2 = -2434342;
+            } else {
+                v3_2 = -8355712;
+            }
+            this.n0.setTextColor(v3_2);
+            this.n0.setVisibility(0);
+            int v0_4 = this.o0;
+            if (v0_4 != 0) {
+                v0_4.c = 1;
+            }
+            this.o0 = 0;
+            return;
+        } else {
+            this.dismiss();
+            return;
+        }
+    }
+
+    public final void u(java.util.List p7)
+    {
+        if ((!this.y0) && (this.Z != null)) {
+            int v0_9 = this.x0;
+            if ((v0_9 == 0) && (p7 != null)) {
+                int v0_3 = ((com.mycompany.app.main.MainItem$ChildItem) p7.get(0));
+                if (v0_3 != 0) {
+                    com.nostra13.universalimageloader.core.ImageLoader v2_1 = new com.mycompany.app.main.MainItem$ChildItem();
+                    this.x0 = v2_1;
+                    v2_1.q = p7.size();
+                    com.mycompany.app.main.MainItem$ViewItem v7_2 = this.x0;
+                    v7_2.c = v0_3.c;
+                    v7_2.g = v0_3.g;
+                    v7_2.w = v0_3.w;
+                    v7_2.x = v0_3.x;
+                    if (v7_2.q != 1) {
+                        v7_2.t = this.V;
+                        v7_2.u = this.W;
+                        int v0_8 = new StringBuilder();
+                        v0_8.append(this.x0.q);
+                        v7_2.h = com.mycompany.app.dialog.a.m(this.S, com.mycompany.app.soulbrowser.R$string.items, v0_8);
+                    } else {
+                        v7_2.t = v0_3.t;
+                        v7_2.u = v0_3.u;
+                        v7_2.h = v0_3.h;
+                    }
+                    v0_9 = this.x0;
+                } else {
+                    v0_9 = this.x0;
+                }
+            }
+            if (v0_9 != 0) {
+                this.Z.o(v0_9.t, v0_9.u);
+                this.a0.setText(v0_9.h);
+                if (v0_9.q == 1) {
+                    this.y0 = 1;
+                    com.mycompany.app.main.MainItem$ViewItem v7_6 = this.Z;
+                    if (v7_6 != null) {
+                        com.nostra13.universalimageloader.core.ImageLoader v2_14 = v0_9.g;
+                        this.v0 = v2_14;
+                        com.mycompany.app.view.MyRoundImage v3_2 = v0_9.c;
+                        if ((v3_2 == 1) || ((v3_2 == 2) || ((v3_2 == 3) || ((v3_2 == 4) || ((v3_2 == 5) || ((v3_2 == 6) || (v3_2 == 11))))))) {
+                            com.mycompany.app.main.MainItem$ViewItem v7_8 = new com.mycompany.app.main.MainItem$ViewItem();
+                            v7_8.a = v3_2;
+                            v7_8.q = v2_14;
+                            v7_8.s = v0_9.x;
+                            v7_8.t = 2;
+                            com.nostra13.universalimageloader.core.ImageLoader v2_17 = new com.nostra13.universalimageloader.core.DisplayImageOptions$Builder();
+                            v2_17.h = 1;
+                            v2_17.a(android.graphics.Bitmap$Config.RGB_565);
+                            com.nostra13.universalimageloader.core.ImageLoader.g().d(v7_8, this.Z, new com.nostra13.universalimageloader.core.DisplayImageOptions(v2_17), new com.mycompany.app.dialog.DialogFileDelete$4(this, v0_9, v7_8));
+                        } else {
+                            v7_6.o(v0_9.t, v0_9.u);
+                        }
+                    }
+                }
+            } else {
+                return;
+            }
+        }
+        return;
+    }
+}

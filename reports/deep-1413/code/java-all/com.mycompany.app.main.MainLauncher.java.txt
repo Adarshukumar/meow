@@ -1,0 +1,128 @@
+package com.mycompany.app.main;
+public class MainLauncher extends com.mycompany.app.main.MainActivity {
+    public static final synthetic int P0;
+    public android.content.Intent N0;
+    public com.mycompany.app.dialog.DialogOpenType O0;
+
+    public MainLauncher()
+    {
+        return;
+    }
+
+    public static void j0(com.mycompany.app.main.MainLauncher p9)
+    {
+        int v0_0 = p9.N0;
+        p9.N0 = 0;
+        if (v0_0 != 0) {
+            com.mycompany.app.dialog.DialogOpenType v3_0 = v0_0.getStringExtra("EXTRA_NOTI");
+            if (!android.text.TextUtils.isEmpty(v3_0)) {
+                int v0_1 = v0_0.getStringExtra("EXTRA_TYPE");
+                if (android.os.Build$VERSION.SDK_INT >= 26) {
+                    int v6_2;
+                    int v5_1 = p9.getApplicationContext();
+                    int v6_1 = com.mycompany.app.main.MainApp.q(v5_1);
+                    if (v6_1 != 0) {
+                        v6_2 = v6_1.m;
+                    } else {
+                        v6_2 = 0;
+                    }
+                    if ((android.text.TextUtils.isEmpty(v6_2) ^ 1) != 0) {
+                        int v6_6 = new android.content.Intent(v5_1, com.mycompany.app.video.VideoActivity);
+                        v6_6.putExtra("EXTRA_NOTI", v3_0);
+                        if (!android.text.TextUtils.isEmpty(v0_1)) {
+                            v6_6.putExtra("EXTRA_TYPE", v0_1);
+                        }
+                        v6_6.addFlags(537001984);
+                        p9.startActivity(v6_6);
+                        p9.finish();
+                        return;
+                    }
+                }
+                if (!com.mycompany.app.main.MainUtil.d(p9, v3_0, v0_1, 0, 0)) {
+                    int v0_3 = p9.O0;
+                    if (v0_3 == 0) {
+                        if (v0_3 != 0) {
+                            v0_3.dismiss();
+                            p9.O0 = 0;
+                        }
+                        int v0_4 = com.mycompany.app.soulbrowser.R$style.DialogExpandTheme;
+                        if (p9.Z()) {
+                            v0_4 = 0;
+                        }
+                        com.mycompany.app.dialog.DialogOpenType v1_3 = new com.mycompany.app.dialog.DialogOpenType(p9, v0_4, v3_0, 0);
+                        p9.O0 = v1_3;
+                        v1_3.setOnDismissListener(new com.mycompany.app.main.MainLauncher$3(p9));
+                        if (v0_4 == 0) {
+                            return;
+                        } else {
+                            p9.O0.q(0, 0, 0, 0, 1);
+                            return;
+                        }
+                    }
+                } else {
+                    p9.finish();
+                    return;
+                }
+            } else {
+                com.mycompany.app.main.MainUtil.x7(p9, com.mycompany.app.soulbrowser.R$string.not_supported);
+                p9.finish();
+            }
+        }
+        return;
+    }
+
+    public final void onConfigurationChanged(android.content.res.Configuration p1)
+    {
+        super.onConfigurationChanged(p1);
+        int v1_1 = this.O0;
+        if (v1_1 != 0) {
+            v1_1.dismiss();
+            this.O0 = 0;
+        }
+        return;
+    }
+
+    public final void onCreate(android.os.Bundle p2)
+    {
+        super.onCreate(p2);
+        this.N0 = this.getIntent();
+        android.os.Handler v2_2 = this.E0;
+        if (v2_2 != null) {
+            v2_2.post(new com.mycompany.app.main.MainLauncher$1(this));
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onDestroy()
+    {
+        super.onDestroy();
+        this.N0 = 0;
+        return;
+    }
+
+    public final void onNewIntent(android.content.Intent p2)
+    {
+        super.onNewIntent(p2);
+        this.N0 = p2;
+        android.os.Handler v2_1 = this.E0;
+        if (v2_1 != null) {
+            v2_1.post(new com.mycompany.app.main.MainLauncher$2(this));
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onPause()
+    {
+        super.onPause();
+        int v0_0 = this.O0;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.O0 = 0;
+        }
+        return;
+    }
+}

@@ -1,0 +1,257 @@
+package com.mycompany.app.dialog;
+public class DialogSetVpn extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int g0;
+    public com.mycompany.app.main.MainActivity S;
+    public android.content.Context T;
+    public com.mycompany.app.dialog.DialogPrintPage$PathChangeListener U;
+    public com.mycompany.app.view.MyDialogLinear V;
+    public com.mycompany.app.view.MyRecyclerView W;
+    public com.mycompany.app.setting.SettingListAdapter X;
+    public int Y;
+    public android.widget.PopupMenu Z;
+    public android.widget.PopupMenu a0;
+    public String[] b0;
+    public String[] c0;
+    public com.mycompany.app.dialog.DialogEditVpn d0;
+    public boolean e0;
+    public boolean f0;
+
+    public DialogSetVpn(com.mycompany.app.web.WebViewActivity p1, com.mycompany.app.dialog.DialogPrintPage$PathChangeListener p2)
+    {
+        super(p1);
+        super.S = p1;
+        super.T = super.getContext();
+        super.U = p2;
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_set_list, new com.mycompany.app.dialog.DialogSetVpn$1(super));
+        return;
+    }
+
+    public static void t(com.mycompany.app.dialog.DialogSetVpn p7, com.mycompany.app.setting.SettingListAdapter$ViewHolder p8, boolean p9)
+    {
+        if (p7.S != null) {
+            int v0_5 = p7.a0;
+            if (v0_5 == 0) {
+                if (v0_5 != 0) {
+                    v0_5.dismiss();
+                    p7.a0 = 0;
+                }
+                if (p8 != null) {
+                    android.os.Handler v8_6 = p8.C;
+                    if (v8_6 != null) {
+                        int v0_1 = p7.b0;
+                        if ((v0_1 == 0) || (v0_1.length != 18)) {
+                            int v0_6 = p7.T.getResources().getStringArray(com.mycompany.app.soulbrowser.R$array.names);
+                            p7.b0 = v0_6;
+                            if ((v0_6 == 0) || (v0_6.length != 18)) {
+                                return;
+                            }
+                        }
+                        if (!com.mycompany.app.main.MainApp.B1) {
+                            p7.a0 = new android.widget.PopupMenu(p7.S, v8_6);
+                        } else {
+                            p7.a0 = new android.widget.PopupMenu(new android.view.ContextThemeWrapper(p7.S, com.mycompany.app.soulbrowser.R$style.MenuThemeDark), v8_6);
+                        }
+                        int v2_4;
+                        int v3_1;
+                        android.os.Handler v8_2 = p7.a0.getMenu();
+                        int v0_13 = 16;
+                        if (p9 == null) {
+                            v3_1 = (com.mycompany.app.pref.PrefTts.w - 16);
+                            v0_13 = 2;
+                            v2_4 = 16;
+                        } else {
+                            v3_1 = com.mycompany.app.pref.PrefTts.w;
+                            v2_4 = 0;
+                        }
+                        int v4 = 0;
+                        while (v4 < v0_13) {
+                            int v6_1 = 1;
+                            android.view.MenuItem vtmp5 = v8_2.add(0, v4, 0, p7.b0[(v4 + v2_4)]).setCheckable(1);
+                            if (v3_1 != v4) {
+                                v6_1 = 0;
+                            }
+                            vtmp5.setChecked(v6_1);
+                            v4++;
+                        }
+                        p7.a0.setOnMenuItemClickListener(new com.mycompany.app.dialog.DialogSetVpn$8(p7, v0_13, p9));
+                        p7.a0.setOnDismissListener(new com.mycompany.app.dialog.DialogSetVpn$9(p7));
+                        android.os.Handler v8_5 = p7.m;
+                        if (v8_5 != null) {
+                            v8_5.post(new com.mycompany.app.dialog.DialogSetVpn$10(p7));
+                        }
+                    }
+                }
+            }
+        }
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        com.mycompany.app.setting.SettingListAdapter v0_3 = this.T;
+        if (v0_3 != null) {
+            com.mycompany.app.setting.SettingListAdapter v0_7 = com.mycompany.app.main.MainApp.q(v0_3);
+            if (v0_7 != null) {
+                v0_7.L = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_8 = this.Z;
+            if (v0_8 != null) {
+                v0_8.dismiss();
+                this.Z = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_1 = this.a0;
+            if (v0_1 != null) {
+                v0_1.dismiss();
+                this.a0 = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_2 = this.d0;
+            if (v0_2 != null) {
+                v0_2.dismiss();
+                this.d0 = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_4 = this.V;
+            if (v0_4 != null) {
+                v0_4.b();
+                this.V = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_5 = this.W;
+            if (v0_5 != null) {
+                v0_5.m0();
+                this.W = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_6 = this.X;
+            if (v0_6 != null) {
+                v0_6.w();
+                this.X = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.U = 0;
+            this.b0 = 0;
+            this.c0 = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final String u()
+    {
+        if (this.T != null) {
+            if ((com.mycompany.app.pref.PrefTts.w != -1) || (android.text.TextUtils.isEmpty(com.mycompany.app.pref.PrefTts.x))) {
+                int v0_1 = com.mycompany.app.pref.PrefTts.w;
+                if ((v0_1 >= 0) && (v0_1 < 18)) {
+                    int v0_2 = this.b0;
+                    if ((v0_2 == 0) || (v0_2.length != 18)) {
+                        int v0_6 = this.T.getResources().getStringArray(com.mycompany.app.soulbrowser.R$array.names);
+                        this.b0 = v0_6;
+                        if ((v0_6 == 0) || (v0_6.length != 18)) {
+                            return 0;
+                        }
+                    }
+                    return this.b0[com.mycompany.app.pref.PrefTts.w];
+                } else {
+                    com.mycompany.app.pref.PrefTts.w = 0;
+                    return this.T.getString(com.mycompany.app.soulbrowser.R$string.name0);
+                }
+            } else {
+                return com.mycompany.app.pref.PrefTts.x;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final String v()
+    {
+        if (this.T != null) {
+            if ((com.mycompany.app.pref.PrefTts.w != -1) || (android.text.TextUtils.isEmpty(com.mycompany.app.pref.PrefTts.x))) {
+                int v0_1 = com.mycompany.app.pref.PrefTts.w;
+                if ((v0_1 >= 0) && (v0_1 < 18)) {
+                    int v0_2 = this.c0;
+                    if ((v0_2 == 0) || (v0_2.length != 18)) {
+                        int v0_6 = this.T.getResources().getStringArray(com.mycompany.app.soulbrowser.R$array.server_websites);
+                        this.c0 = v0_6;
+                        if ((v0_6 == 0) || (v0_6.length != 18)) {
+                            return 0;
+                        }
+                    }
+                    return this.c0[com.mycompany.app.pref.PrefTts.w];
+                } else {
+                    com.mycompany.app.pref.PrefTts.w = 0;
+                    return this.T.getString(com.mycompany.app.soulbrowser.R$string.website0);
+                }
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final void w(int p7, boolean p8)
+    {
+        if (this.X != null) {
+            if (this.Y != p7) {
+                com.mycompany.app.main.MainApp v7_1;
+                this.Y = p7;
+                if ((p7 != 1) && (p7 != 2)) {
+                    v7_1 = 0;
+                } else {
+                    v7_1 = 1;
+                }
+                if (com.mycompany.app.pref.PrefTts.v != v7_1) {
+                    com.mycompany.app.pref.PrefTts.v = v7_1;
+                    com.mycompany.app.pref.PrefSet.d(12, this.T, "mVpnMode", v7_1);
+                    this.X.x(0, com.mycompany.app.pref.PrefTts.v);
+                }
+                com.mycompany.app.main.MainApp v7_3 = this.Y;
+                if (v7_3 != 1) {
+                    if (v7_3 != 2) {
+                        if (v7_3 != 3) {
+                            if (v7_3 == null) {
+                                this.x(0);
+                                com.mycompany.app.main.MainApp v7_5 = com.mycompany.app.main.MainApp.q(this.T);
+                                if (v7_5 != null) {
+                                    v7_5.O();
+                                }
+                            }
+                        } else {
+                            this.x(1);
+                        }
+                    } else {
+                        this.x(0);
+                        if (p8 != 0) {
+                            com.mycompany.app.main.MainUtil.x7(this.T, com.mycompany.app.soulbrowser.R$string.vpn_active);
+                        }
+                    }
+                } else {
+                    this.x(1);
+                }
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void x(boolean p4)
+    {
+        com.mycompany.app.dialog.DialogSetVpn$3 v0_0 = this.X;
+        if ((v0_0 != null) && (this.V != null)) {
+            this.e0 = p4;
+            v0_0.y(p4);
+            if ((this.e0) && (!this.f0)) {
+                this.m.postDelayed(new com.mycompany.app.dialog.DialogSetVpn$3(this), 1000);
+                return;
+            } else {
+                this.V.e(0, 0, 0, 0);
+            }
+        }
+        return;
+    }
+}

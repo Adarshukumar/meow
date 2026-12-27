@@ -1,0 +1,548 @@
+package com.mycompany.app.view;
+public class MyCoverView extends android.view.View {
+    public int A;
+    public String B;
+    public android.graphics.Paint C;
+    public com.mycompany.app.view.MyFadeListener D;
+    public boolean c;
+    public boolean j;
+    public int k;
+    public android.animation.ValueAnimator l;
+    public android.animation.ValueAnimator m;
+    public float n;
+    public com.mycompany.app.view.MyProgressDrawable o;
+    public int p;
+    public int q;
+    public int r;
+    public int s;
+    public android.graphics.Paint t;
+    public float u;
+    public float v;
+    public long w;
+    public boolean x;
+    public boolean y;
+    public android.text.StaticLayout z;
+
+    public MyCoverView(android.content.Context p7, int p8, int p9)
+    {
+        super(p7);
+        super.e(-328966, p8, p9, p7, 0);
+        return;
+    }
+
+    public MyCoverView(android.content.Context p8, android.util.AttributeSet p9)
+    {
+        int v2;
+        super(p8, p9);
+        if (!com.mycompany.app.main.MainApp.B1) {
+            v2 = -13022805;
+        } else {
+            v2 = -328966;
+        }
+        super.e(v2, com.mycompany.app.main.MainApp.r1, com.mycompany.app.main.MainApp.s1, p8, p9);
+        return;
+    }
+
+    public static synthetic void a(com.mycompany.app.view.MyCoverView p0, int p1)
+    {
+        p0.setOnlyVisibility(p1);
+        return;
+    }
+
+    private void setOnlyVisibility(int p3)
+    {
+        this.w = 0;
+        if (p3 == 0) {
+            this.x = 0;
+        }
+        super.setVisibility(p3);
+        return;
+    }
+
+    public final void b()
+    {
+        if (this.l == null) {
+            if ((this.getVisibility() != 0) || (this.m != null)) {
+                com.mycompany.app.view.MyCoverView$2 v1_1;
+                if (this.getVisibility() != 0) {
+                    v1_1 = 0;
+                } else {
+                    v1_1 = this.getAlpha();
+                }
+                this.setOnlyVisibility(0);
+                float v2_0 = this.n;
+                if (v1_1 < v2_0) {
+                    float[] v3_2 = new float[2];
+                    v3_2[0] = v1_1;
+                    v3_2[1] = v2_0;
+                    android.animation.ValueAnimator v0_2 = android.animation.ValueAnimator.ofFloat(v3_2);
+                    this.l = v0_2;
+                    v0_2.setDuration(((long) ((this.n - v1_1) * ((float) this.k))));
+                    this.l.addUpdateListener(new com.mycompany.app.view.MyCoverView$1(this));
+                    this.l.addListener(new com.mycompany.app.view.MyCoverView$2(this));
+                    android.animation.ValueAnimator v0_5 = this.m;
+                    if (v0_5 != null) {
+                        v0_5.cancel();
+                        this.m = 0;
+                    }
+                    this.l.start();
+                    return;
+                } else {
+                    return;
+                }
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void c(com.mycompany.app.view.MyProgressDrawable p3, int p4, int p5)
+    {
+        if (p3 != null) {
+            int v0_2 = ((this.getWidth() - p4) / 2);
+            int v1_2 = ((this.getHeight() - p5) / 2);
+            p3.setBounds(v0_2, v1_2, (p4 + v0_2), (p5 + v1_2));
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void d(boolean p5)
+    {
+        this.w = 0;
+        if (p5 != null) {
+            if (this.m == null) {
+                if (this.getVisibility() == 0) {
+                    android.animation.ValueAnimator v5_1 = this.getAlpha();
+                    com.mycompany.app.view.MyCoverView$4 v1_1 = new float[2];
+                    v1_1[0] = v5_1;
+                    v1_1[1] = 0;
+                    com.mycompany.app.view.MyCoverView$4 v1_2 = android.animation.ValueAnimator.ofFloat(v1_1);
+                    this.m = v1_2;
+                    v1_2.setDuration(((long) (v5_1 * ((float) this.k))));
+                    this.m.addUpdateListener(new com.mycompany.app.view.MyCoverView$3(this));
+                    this.m.addListener(new com.mycompany.app.view.MyCoverView$4(this));
+                    android.animation.ValueAnimator v5_5 = this.l;
+                    if (v5_5 != null) {
+                        v5_5.cancel();
+                        this.l = 0;
+                    }
+                    this.m.start();
+                } else {
+                    this.z = 0;
+                }
+            }
+            return;
+        } else {
+            this.z = 0;
+            this.setVisibility(8);
+            return;
+        }
+    }
+
+    public final boolean dispatchTouchEvent(android.view.MotionEvent p2)
+    {
+        if (!this.j) {
+            return super.dispatchTouchEvent(p2);
+        } else {
+            return 1;
+        }
+    }
+
+    public final void e(int p3, int p4, int p5, android.content.Context p6, android.util.AttributeSet p7)
+    {
+        this.c = 1;
+        this.k = 600;
+        this.q = p3;
+        this.s = p5;
+        this.r = Math.round(((((float) p5) / 1073741824) + ((float) com.mycompany.app.main.MainApp.y1)));
+        this.j = 0;
+        if (p7 != null) {
+            android.graphics.Paint v3_5 = p6.obtainStyledAttributes(p7, com.mycompany.app.soulbrowser.R$styleable.MyCover);
+            this.p = v3_5.getColor(com.mycompany.app.soulbrowser.R$styleable.MyCover_backCircle, this.p);
+            this.q = v3_5.getColor(com.mycompany.app.soulbrowser.R$styleable.MyCover_foreCircle, this.q);
+            p4 = v3_5.getDimensionPixelSize(com.mycompany.app.soulbrowser.R$styleable.MyCover_foreBorder, p4);
+            this.j = v3_5.getBoolean(com.mycompany.app.soulbrowser.R$styleable.MyCover_blockTouch, this.j);
+            v3_5.recycle();
+        }
+        android.graphics.Paint v3_7 = new com.mycompany.app.view.MyProgressDrawable(((float) p4), this.q);
+        this.o = v3_7;
+        v3_7.setCallback(this);
+        if (this.p != 0) {
+            android.graphics.Paint v3_10 = new android.graphics.Paint();
+            this.t = v3_10;
+            v3_10.setAntiAlias(1);
+            this.t.setStyle(android.graphics.Paint$Style.FILL);
+            this.t.setColor(this.p);
+        }
+        return;
+    }
+
+    public final boolean f()
+    {
+        if (((this.getVisibility() != 0) && (this.w <= 0)) || (this.m != null)) {
+            int v0_1 = 0;
+        } else {
+            v0_1 = 1;
+        }
+        return v0_1;
+    }
+
+    public final void g()
+    {
+        this.c = 0;
+        com.mycompany.app.view.MyProgressDrawable v0_2 = this.l;
+        if (v0_2 != null) {
+            v0_2.cancel();
+            this.l = 0;
+        }
+        com.mycompany.app.view.MyProgressDrawable v0_3 = this.m;
+        if (v0_3 != null) {
+            v0_3.cancel();
+            this.m = 0;
+        }
+        com.mycompany.app.view.MyProgressDrawable v0_1 = this.o;
+        if (v0_1 != null) {
+            v0_1.stop();
+            this.o = 0;
+        }
+        this.t = 0;
+        this.z = 0;
+        this.B = 0;
+        this.C = 0;
+        this.D = 0;
+        return;
+    }
+
+    public final void h(int p6, String p7)
+    {
+        if (android.text.TextUtils.isEmpty(p7)) {
+            this.z = 0;
+            this.A = 0;
+        } else {
+            int v0_1 = (this.getWidth() - com.mycompany.app.main.MainApp.b1);
+            if (v0_1 > 0) {
+                android.graphics.Typeface v3_5;
+                android.text.TextPaint v1_1 = new android.text.TextPaint();
+                v1_1.setAntiAlias(1);
+                v1_1.setTextSize(((float) (com.mycompany.app.main.MainApp.b1 / 2)));
+                if (com.mycompany.app.pref.PrefImage.A <= 1045220557) {
+                    v3_5 = -16777216;
+                } else {
+                    v3_5 = -1;
+                }
+                v1_1.setColor(v3_5);
+                v1_1.setTypeface(android.graphics.Typeface.create(android.graphics.Typeface.DEFAULT, 1));
+                this.z = com.mycompany.app.main.MainUtil.k3(p7, v1_1, v0_1, android.text.Layout$Alignment.ALIGN_CENTER);
+                this.A = p6;
+            }
+        }
+        this.invalidate();
+        return;
+    }
+
+    public final void i(int p3, int p4, String p5)
+    {
+        android.graphics.Typeface v5_9;
+        android.graphics.Typeface v1 = 1;
+        if (com.mycompany.app.main.MainUtil.V4(this.B, p5)) {
+            v5_9 = 0;
+        } else {
+            this.B = p5;
+            v5_9 = 1;
+        }
+        if (this.C != null) {
+            v1 = v5_9;
+        } else {
+            android.graphics.Typeface v5_2 = new android.graphics.Paint();
+            this.C = v5_2;
+            v5_2.setAntiAlias(1);
+            this.C.setStyle(android.graphics.Paint$Style.FILL);
+            this.C.setTextAlign(android.graphics.Paint$Align.CENTER);
+            this.C.setTextSize(((float) com.mycompany.app.main.MainApp.w1));
+            this.C.setColor(p3);
+            this.C.setTypeface(android.graphics.Typeface.create(android.graphics.Typeface.DEFAULT, 1));
+        }
+        if (this.s == p4) {
+            if (v1 != null) {
+                this.invalidate();
+            }
+        } else {
+            this.s = p4;
+            this.r = Math.round(((((float) p4) / 1073741824) + ((float) com.mycompany.app.main.MainApp.y1)));
+            this.c(this.o, this.s, this.s);
+        }
+        return;
+    }
+
+    public final void invalidate()
+    {
+        if (this.c) {
+            super.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void j()
+    {
+        this.l(1, 1056964608, 0);
+        return;
+    }
+
+    public final void k(boolean p4)
+    {
+        this.l(p4, 1065353216, 0);
+        return;
+    }
+
+    public final void l(boolean p5, float p6, long p7)
+    {
+        boolean v0 = this.x;
+        this.x = 0;
+        this.n = p6;
+        this.w = 0;
+        if (p5 != null) {
+            if (p7 <= 0) {
+                this.b();
+                if (v0) {
+                    this.invalidate();
+                }
+                return;
+            } else {
+                if ((this.getVisibility() != 0) || (this.m != null)) {
+                    this.w = p7;
+                    this.postDelayed(new com.mycompany.app.view.MyCoverView$5(this, v0), p7);
+                    return;
+                } else {
+                    if (v0) {
+                        this.invalidate();
+                    }
+                    return;
+                }
+            }
+        } else {
+            this.setVisibility(0);
+            return;
+        }
+    }
+
+    public final void onDetachedFromWindow()
+    {
+        android.animation.ValueAnimator v0_0 = this.l;
+        if (v0_0 != null) {
+            v0_0.cancel();
+            this.l = 0;
+        }
+        android.animation.ValueAnimator v0_1 = this.m;
+        if (v0_1 != null) {
+            v0_1.cancel();
+            this.m = 0;
+        }
+        super.onDetachedFromWindow();
+        return;
+    }
+
+    public final void onDraw(android.graphics.Canvas p7)
+    {
+        if (this.c) {
+            if ((!this.y) && (this.o != null)) {
+                if ((this.C != null) && (!android.text.TextUtils.isEmpty(this.B))) {
+                    if (this.u == 0) {
+                        this.u = (((float) this.getWidth()) / 1073741824);
+                    }
+                    if (this.v == 0) {
+                        this.v = (((float) this.getHeight()) / 1073741824);
+                    }
+                    p7.drawText(this.B, this.u, (this.v - ((this.C.ascent() + this.C.descent()) / 1073741824)), this.C);
+                }
+                if (this.z == null) {
+                    if (this.x) {
+                        p7.drawColor(-14606047);
+                        return;
+                    }
+                } else {
+                    float v0_22 = this.A;
+                    if (v0_22 != 0) {
+                        p7.drawColor(v0_22);
+                    }
+                    float v0_27 = (((float) (this.getWidth() - this.z.getWidth())) / 1073741824);
+                    android.graphics.Paint v3_9 = (((float) (this.getHeight() - this.z.getHeight())) / 1073741824);
+                    p7.translate(v0_27, v3_9);
+                    this.z.draw(p7);
+                    p7.translate((- v0_27), (- v3_9));
+                    if (this.x) {
+                        return;
+                    }
+                }
+                if (this.t != null) {
+                    if (this.u == 0) {
+                        this.u = (((float) this.getWidth()) / 1073741824);
+                    }
+                    if (this.v == 0) {
+                        this.v = (((float) this.getHeight()) / 1073741824);
+                    }
+                    p7.drawCircle(this.u, this.v, ((float) this.r), this.t);
+                }
+                this.o.start();
+                this.o.draw(p7);
+                this.invalidate();
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onSizeChanged(int p1, int p2, int p3, int p4)
+    {
+        super.onSizeChanged(p1, p2, p3, p4);
+        if (this.t != null) {
+            this.u = (((float) p1) / 1073741824);
+            this.v = (((float) p2) / 1073741824);
+        }
+        this.c(this.o, this.s, this.s);
+        return;
+    }
+
+    public final void onVisibilityChanged(android.view.View p1, int p2)
+    {
+        super.onVisibilityChanged(p1, p2);
+        com.mycompany.app.view.MyProgressDrawable v1_1 = this.o;
+        if (v1_1 != null) {
+            if (p2 != 0) {
+                v1_1.stop();
+            } else {
+                v1_1.start();
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public void setAnimTime(int p1)
+    {
+        this.k = p1;
+        return;
+    }
+
+    public void setBackColor(int p2)
+    {
+        if (this.p != p2) {
+            this.p = p2;
+            if (p2 == null) {
+                this.t = 0;
+            } else {
+                if (this.t == null) {
+                    android.graphics.Paint v2_6 = new android.graphics.Paint();
+                    this.t = v2_6;
+                    v2_6.setAntiAlias(1);
+                    this.t.setStyle(android.graphics.Paint$Style.FILL);
+                }
+                this.t.setColor(this.p);
+            }
+            this.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public void setBlockTouch(boolean p1)
+    {
+        this.j = p1;
+        return;
+    }
+
+    public void setColor(int p4)
+    {
+        com.mycompany.app.view.MyProgressDrawable v0 = this.o;
+        if (v0 != null) {
+            if ((com.mycompany.app.main.MainApp.B1) && (p4 == -13022805)) {
+                p4 = -328966;
+            }
+            if (this.q != p4) {
+                this.q = p4;
+                android.graphics.Paint v1_0 = v0.m;
+                if ((v1_0 != null) && (v0.r != p4)) {
+                    v0.r = p4;
+                    v1_0.setColor(p4);
+                }
+                this.invalidate();
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public void setForeSize(int p2)
+    {
+        if (this.s != p2) {
+            this.s = p2;
+            this.r = Math.round(((((float) p2) / 1073741824) + ((float) com.mycompany.app.main.MainApp.y1)));
+            this.c(this.o, this.s, this.s);
+            this.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public void setListener(com.mycompany.app.view.MyFadeListener p1)
+    {
+        this.D = p1;
+        return;
+    }
+
+    public void setSkipDraw(boolean p2)
+    {
+        if (this.y != p2) {
+            this.y = p2;
+            this.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public void setVisibility(int p4)
+    {
+        this.w = 0;
+        if (p4 == 0) {
+            this.x = 0;
+        }
+        com.mycompany.app.view.MyFadeListener v1_4 = this.l;
+        if (v1_4 != null) {
+            v1_4.cancel();
+            this.l = 0;
+        }
+        com.mycompany.app.view.MyFadeListener v1_0 = this.m;
+        if (v1_0 != null) {
+            v1_0.cancel();
+            this.m = 0;
+        }
+        this.setAlpha(1065353216);
+        if (this.getVisibility() != p4) {
+            com.mycompany.app.view.MyFadeListener v1_3 = this.D;
+            if (v1_3 != null) {
+                int v2_0;
+                if (p4 != 0) {
+                    v2_0 = 0;
+                } else {
+                    v2_0 = 1;
+                }
+                v1_3.b(v2_0, 0);
+            }
+        }
+        super.setVisibility(p4);
+        return;
+    }
+}

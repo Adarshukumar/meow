@@ -1,0 +1,81 @@
+package com.mycompany.app.main;
+public class InitialSearch {
+    public static final char[] a;
+
+    static InitialSearch()
+    {
+        char[] v0_1 = new char[19];
+        v0_1 = {12593, 12594, 12596, 12599, 12600, 12601, 12609, 12610, 12611, 12613, 12614, 12615, 12616, 12617, 12618, 12619, 12620, 12621, 12622};
+        com.mycompany.app.main.InitialSearch.a = v0_1;
+        return;
+    }
+
+    public static String a(String p16, String p17, String p18)
+    {
+        char v3_0 = 0;
+        if ((p16 != null) && ((p17 != null) && (p18 != null))) {
+            int v4 = p18.length();
+            int v5_1 = (p17.length() - v4);
+            if (v5_1 >= 0) {
+                StringBuilder v8_0 = 0;
+                int v7 = 0;
+                while (v7 <= v5_1) {
+                    int v9 = 0;
+                    while (v9 < v4) {
+                        int v10 = (v9 + v7);
+                        int v11_0 = p17.charAt(v10);
+                        char v12 = p18.charAt(v9);
+                        if ((44032 > v11_0) || (v11_0 > 55203)) {
+                            if (v11_0 != v12) {
+                                v8_0 = 0;
+                                break;
+                            } else {
+                                if (v8_0 == null) {
+                                    v8_0 = new StringBuilder();
+                                }
+                                v8_0.append(p16.charAt(v10));
+                            }
+                        } else {
+                            char[] v14_1 = com.mycompany.app.main.InitialSearch.a;
+                            int v15 = 0;
+                            while (v15 < 19) {
+                                if (v14_1[v15] != v12) {
+                                    v15++;
+                                } else {
+                                    char v3_3;
+                                    int v11_2 = ((v11_0 - 44032) / 588);
+                                    if ((v11_2 >= 0) && (v11_2 < 19)) {
+                                        v3_3 = v14_1[v11_2];
+                                    } else {
+                                        v3_3 = 0;
+                                    }
+                                    if (v3_3 != v12) {
+                                    } else {
+                                        if (v8_0 == null) {
+                                            v8_0 = new StringBuilder();
+                                        }
+                                        v8_0.append(p16.charAt(v10));
+                                    }
+                                }
+                            }
+                        }
+                        v9++;
+                    }
+                    if (v9 != v4) {
+                        v3_0 = 0;
+                        v7++;
+                    } else {
+                        if (v8_0 != null) {
+                            return v8_0.toString();
+                        } else {
+                            return 0;
+                        }
+                    }
+                }
+            } else {
+                return 0;
+            }
+        }
+        return v3_0;
+    }
+}

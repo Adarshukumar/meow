@@ -1,0 +1,2171 @@
+package com.mycompany.app.ocr;
+public class OcrDetector {
+    public static final String[] Q;
+    public android.graphics.Bitmap A;
+    public int B;
+    public int C;
+    public float D;
+    public float E;
+    public android.graphics.Bitmap F;
+    public int G;
+    public com.google.mlkit.vision.text.Text H;
+    public java.util.ArrayList I;
+    public java.util.ArrayList J;
+    public android.graphics.Bitmap K;
+    public android.graphics.Canvas L;
+    public boolean M;
+    public com.mycompany.app.main.MainTransOcr N;
+    public boolean O;
+    public com.mycompany.app.dialog.DialogOcrLoad P;
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public double[] h;
+    public int[] i;
+    public int[] j;
+    public int[] k;
+    public int[] l;
+    public com.mycompany.app.main.MainActivity m;
+    public android.view.ViewGroup n;
+    public com.mycompany.app.ocr.OcrDetector$OcrListener o;
+    public android.os.Handler p;
+    public int q;
+    public int r;
+    public android.graphics.Paint s;
+    public com.mycompany.app.ocr.OcrExecutor t;
+    public com.google.mlkit.vision.text.internal.TextRecognizerImpl u;
+    public int v;
+    public com.google.mlkit.vision.common.InputImage w;
+    public java.util.List x;
+    public String y;
+    public String z;
+
+    static OcrDetector()
+    {
+        com.mycompany.app.ocr.OcrDetector.Q = new String[] {"en", "zh", "hi", "ja", "ko"});
+        return;
+    }
+
+    public static boolean C(int p3, int p4, int p5)
+    {
+        if (Math.abs((p3 - p4)) <= 10) {
+            if (Math.abs((p4 - p5)) <= 10) {
+                if (Math.abs((p5 - p3)) <= 10) {
+                    return 1;
+                } else {
+                    return 0;
+                }
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public static boolean D(float p1)
+    {
+        int v1_2;
+        int v1_3 = (Math.abs(p1) % 1119092736);
+        if ((v1_3 <= 1084227584) || (v1_3 >= 1118437376)) {
+            v1_2 = 0;
+        } else {
+            v1_2 = 1;
+        }
+        return v1_2;
+    }
+
+    public static String E(String p2)
+    {
+        if (!android.text.TextUtils.isEmpty(p2)) {
+            String v2_3 = android.support.v4.media.a.t(p2, "/sbtrans_");
+            v2_3.append(com.mycompany.app.pref.PrefAlbum.v);
+            v2_3.append("_");
+            v2_3.append(com.mycompany.app.pref.PrefAlbum.t);
+            v2_3.append("_");
+            v2_3.append(com.mycompany.app.pref.PrefAlbum.w);
+            v2_3.append("_");
+            v2_3.append(com.mycompany.app.pref.PrefAlbum.x);
+            return v2_3.toString();
+        } else {
+            return 0;
+        }
+    }
+
+    public static void a(com.mycompany.app.ocr.OcrDetector p9, com.google.mlkit.vision.text.Text p10)
+    {
+        int v0_0 = p9.x;
+        if (v0_0 != 0) {
+            v0_0.add(p10);
+            int v10_12 = p9.x.size();
+            if (v10_12 >= 5) {
+                String v1 = 0;
+                com.google.mlkit.vision.text.Text v2 = 0;
+                float v3 = 0;
+                int v4 = 0;
+                while (v4 < v10_12) {
+                    try {
+                        com.google.mlkit.vision.text.Text v5_2 = ((com.google.mlkit.vision.text.Text) p9.x.get(v4));
+                    } catch (int v10_1) {
+                        v10_1.printStackTrace();
+                    }
+                    if (v5_2 != null) {
+                        String v6_1 = com.mycompany.app.ocr.OcrDetector.Q[v4];
+                        float v7 = com.mycompany.app.ocr.OcrDetector.i(v5_2, v6_1);
+                        if (v7 > v3) {
+                            v2 = v5_2;
+                            v1 = v6_1;
+                            v3 = v7;
+                        }
+                    } else {
+                    }
+                    v4++;
+                }
+                if ((!"en".equals(v1)) && (!"hi".equals(v1))) {
+                    if ((!"zh".equals(v1)) && (!"ja".equals(v1))) {
+                        p9.G = 0;
+                    } else {
+                        p9.G = 2;
+                    }
+                } else {
+                    p9.G = 1;
+                }
+                p9.L(v2);
+            } else {
+                p9.I(v10_12);
+            }
+        } else {
+            p9.M(3);
+        }
+        return;
+    }
+
+    public static void b(com.mycompany.app.ocr.OcrDetector p3)
+    {
+        p3.getClass();
+        float v0_0 = com.mycompany.app.pref.PrefAlbum.v;
+        if ((v0_0 != 0) && (v0_0 != 2)) {
+            if ((v0_0 == 1) || (v0_0 == 3)) {
+                p3.G = 2;
+            }
+        } else {
+            p3.G = 1;
+        }
+        if (Float.compare(p3.E, 0) == 0) {
+            p3.E = 1065353216;
+        }
+        float v0_4 = p3.E;
+        p3.a = (1109393408 * v0_4);
+        p3.b = (1103101952 * v0_4);
+        p3.c = (1090519040 * v0_4);
+        p3.d = (1101004800 * v0_4);
+        p3.e = (1112014848 * v0_4);
+        float v0_5 = (v0_4 * 1086324736);
+        p3.f = v0_5;
+        p3.g = v0_5;
+        return;
+    }
+
+    public static void c(com.mycompany.app.ocr.OcrDetector p18)
+    {
+        java.util.ArrayList v1_0 = p18.H;
+        if (v1_0 != null) {
+            java.util.ArrayList v1_7 = java.util.Collections.unmodifiableList(v1_0.a);
+            if (v1_7 != null) {
+                int v2_3 = new java.util.ArrayList();
+                java.util.ArrayList v3_0 = new java.util.ArrayList();
+                java.util.ArrayList v1_1 = v1_7.iterator();
+                int v5_0 = 0;
+                while (v1_1.hasNext()) {
+                    java.util.Iterator v6_4 = ((com.google.mlkit.vision.text.Text$TextBlock) v1_1.next());
+                    if (v6_4 != null) {
+                        try {
+                            float v11_9 = v6_4.d;
+                        } catch (Throwable v0_1) {
+                            throw v0_1;
+                        }
+                        if (v11_9 != 0) {
+                            java.util.Iterator v6_5 = v11_9.iterator();
+                            while (v6_5.hasNext()) {
+                                float v11_12 = ((com.google.mlkit.vision.text.Text$Line) v6_5.next());
+                                if (v11_12 != 0) {
+                                    int v14_15;
+                                    com.mycompany.app.ocr.OcrDetector$OcrItem v12_10 = v11_12.a();
+                                    String v13_10 = 0;
+                                    if (v12_10 != null) {
+                                        v12_10.sort();
+                                        v14_15 = new android.graphics.RectF(v12_10);
+                                        float v15_5 = p18.D;
+                                        v14_15.left = (v14_15.left * v15_5);
+                                        v14_15.right = (v14_15.right * v15_5);
+                                        v14_15.top = (v14_15.top * v15_5);
+                                        v14_15.bottom = (v14_15.bottom * v15_5);
+                                    } else {
+                                        v14_15 = 0;
+                                    }
+                                    if (v14_15 != 0) {
+                                        com.mycompany.app.ocr.OcrDetector$OcrItem v12_19 = v11_12.c();
+                                        if (!android.text.TextUtils.isEmpty(v12_19)) {
+                                            v13_10 = v12_19.replace("\n", " ").replace("|", " ");
+                                        }
+                                        if (v13_10 != null) {
+                                            android.graphics.RectF v4_11;
+                                            float v11_13 = v11_12.f;
+                                            com.mycompany.app.ocr.OcrDetector$OcrItem v12_22 = (Math.abs(v11_13) % 1127481344);
+                                            if (p18.G != 2) {
+                                                if ((v12_22 <= 1116471296) || (v12_22 >= 1121714176)) {
+                                                    v4_11 = 0;
+                                                } else {
+                                                    v4_11 = 1;
+                                                }
+                                            } else {
+                                                if ((v12_22 <= 1110704128) || (v12_22 >= 1124532224)) {
+                                                }
+                                            }
+                                            com.mycompany.app.ocr.OcrDetector$OcrItem v12_23;
+                                            if (v4_11 == null) {
+                                                v12_23 = v14_15.height();
+                                            } else {
+                                                float v11_14 = (v11_13 % 1127481344);
+                                                if (v11_14 <= 0) {
+                                                    v11_13 = (v11_14 + 1119092736);
+                                                } else {
+                                                    v11_13 = (v11_14 - 1119092736);
+                                                }
+                                                v12_23 = v14_15.width();
+                                            }
+                                            if (com.mycompany.app.ocr.OcrDetector.D(v11_13)) {
+                                                com.mycompany.app.ocr.OcrDetector$OcrItem v16_2 = ((v14_15.height() + v14_15.width()) / ((float) v13_10.length()));
+                                                float v15_13 = p18.c;
+                                                if (v16_2 < v15_13) {
+                                                    v16_2 = v15_13;
+                                                }
+                                                if (v16_2 < v12_23) {
+                                                    com.mycompany.app.ocr.OcrDetector$OcrItem v12_27 = ((v12_23 - v16_2) / 1073741824);
+                                                    if (v4_11 == null) {
+                                                        v14_15.top = (v14_15.top + v12_27);
+                                                        v14_15.bottom = (v14_15.bottom - v12_27);
+                                                    } else {
+                                                        v14_15.left = (v14_15.left + v12_27);
+                                                        v14_15.right = (v14_15.right - v12_27);
+                                                    }
+                                                    v12_23 = v16_2;
+                                                }
+                                            }
+                                            float v15_24 = new com.mycompany.app.ocr.OcrDetector$OcrItem();
+                                            v15_24.a = v5_0;
+                                            v15_24.g = v11_13;
+                                            v15_24.h = v4_11;
+                                            v15_24.i = v12_23;
+                                            v15_24.j = v14_15;
+                                            v15_24.k = v13_10;
+                                            v2_3.add(v15_24);
+                                            com.mycompany.app.ocr.OcrDetector$OcrItem v12_29 = new com.mycompany.app.ocr.OcrDetector$RectItem();
+                                            v12_29.a = v5_0;
+                                            v12_29.j = v11_13;
+                                            v12_29.k = v4_11;
+                                            v12_29.m = new android.graphics.RectF(v14_15);
+                                            v3_0.add(v12_29);
+                                            v5_0++;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                java.util.ArrayList v1_2 = v2_3.size();
+                if (v1_2 >= 2) {
+                    android.graphics.RectF v4_1 = v2_3.iterator();
+                    int v5_2 = 1;
+                    while (v4_1.hasNext()) {
+                        java.util.Iterator v6_2 = ((com.mycompany.app.ocr.OcrDetector$OcrItem) v4_1.next());
+                        if (v6_2 != null) {
+                            int v9_1 = v2_3.iterator();
+                            while (v9_1.hasNext()) {
+                                float v11_6 = ((com.mycompany.app.ocr.OcrDetector$OcrItem) v9_1.next());
+                                if ((v11_6 != 0) && ((!v11_6.equals(v6_2)) && (p18.w(v6_2, v11_6, 1) != 0))) {
+                                    com.mycompany.app.ocr.OcrDetector$OcrItem v12_8 = v6_2.f;
+                                    if (v12_8 != null) {
+                                        String v13_9 = v11_6.f;
+                                        if (v13_9 != null) {
+                                            if (v12_8 != v13_9) {
+                                                if (v12_8 >= v13_9) {
+                                                    float v11_7 = v2_3.iterator();
+                                                    while (v11_7.hasNext()) {
+                                                        int v14_10 = ((com.mycompany.app.ocr.OcrDetector$OcrItem) v11_7.next());
+                                                        if (v14_10.f == v12_8) {
+                                                            v14_10.f = v13_9;
+                                                        }
+                                                    }
+                                                } else {
+                                                    float v11_8 = v2_3.iterator();
+                                                    while (v11_8.hasNext()) {
+                                                        int v14_13 = ((com.mycompany.app.ocr.OcrDetector$OcrItem) v11_8.next());
+                                                        if (v14_13.f == v13_9) {
+                                                            v14_13.f = v12_8;
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                    if (v12_8 == null) {
+                                        com.mycompany.app.ocr.OcrDetector$OcrItem v12_9 = v11_6.f;
+                                        if (v12_9 == null) {
+                                            v6_2.f = v5_2;
+                                            v11_6.f = v5_2;
+                                        } else {
+                                            v6_2.f = v12_9;
+                                        }
+                                    } else {
+                                        v11_6.f = v12_8;
+                                    }
+                                }
+                            }
+                            v5_2++;
+                        }
+                    }
+                    com.mycompany.app.main.MainUtil.m(v2_3, new com.mycompany.app.ocr.OcrDetector$SortOcr());
+                    android.graphics.RectF v4_15 = new java.util.ArrayList();
+                    int v5_1 = 0;
+                    while (v5_1 < v1_2) {
+                        java.util.Iterator v6_9 = ((com.mycompany.app.ocr.OcrDetector$OcrItem) v2_3.get(v5_1));
+                        if (v6_9 != null) {
+                            int v9_0 = (v5_1 + 1);
+                            while (v9_0 < v1_2) {
+                                float v11_16 = ((com.mycompany.app.ocr.OcrDetector$OcrItem) v2_3.get(v9_0));
+                                if (v11_16 == 0) {
+                                    break;
+                                }
+                                com.mycompany.app.ocr.OcrDetector$OcrItem v12_30 = v11_16.f;
+                                if ((v12_30 == null) || (v12_30 != v6_9.f)) {
+                                    break;
+                                }
+                                com.mycompany.app.ocr.OcrDetector$OcrItem v12_31 = v6_9.j;
+                                if (v12_31 != null) {
+                                    String v13_14 = v11_16.j;
+                                    if (v13_14 != null) {
+                                        v6_9.g = ((v6_9.g + v11_16.g) / 1073741824);
+                                        v6_9.i = ((v6_9.i + v11_16.i) / 1073741824);
+                                        v12_31.union(v13_14);
+                                        com.mycompany.app.ocr.OcrDetector$OcrItem v12_1 = new StringBuilder();
+                                        if ((v6_9.k.length() <= 1) || (!v6_9.k.endsWith("-"))) {
+                                            v12_1.append(v6_9.k);
+                                            v12_1.append(" ");
+                                            v12_1.append(v11_16.k);
+                                        } else {
+                                            String v13_6 = v6_9.k;
+                                            v12_1.append(v13_6.substring(0, (v13_6.length() - 1)));
+                                            v12_1.append(v11_16.k);
+                                        }
+                                        v6_9.k = v12_1.toString();
+                                        com.mycompany.app.ocr.OcrDetector$OcrItem v12_3 = v6_9.b;
+                                        if (v12_3 != null) {
+                                            v12_3.add(Integer.valueOf(v11_16.a));
+                                        } else {
+                                            com.mycompany.app.ocr.OcrDetector$OcrItem v12_5 = new java.util.ArrayList();
+                                            v6_9.b = v12_5;
+                                            v12_5.add(Integer.valueOf(v11_16.a));
+                                        }
+                                        v5_1++;
+                                    }
+                                }
+                                v9_0++;
+                            }
+                            v4_15.add(v6_9);
+                        }
+                        v5_1++;
+                    }
+                    java.util.ArrayList v1_6 = new java.util.ArrayList();
+                    int v2_0 = v4_15.iterator();
+                    while (v2_0.hasNext()) {
+                        int v5_9 = ((com.mycompany.app.ocr.OcrDetector$OcrItem) v2_0.next());
+                        if (v5_9 != 0) {
+                            java.util.Iterator v6_7 = v4_15.iterator();
+                            while (v6_7.hasNext()) {
+                                boolean v7_3 = ((com.mycompany.app.ocr.OcrDetector$OcrItem) v6_7.next());
+                                if ((v7_3) && (!v7_3.equals(v5_9))) {
+                                    android.graphics.RectF v8_2 = v5_9.j;
+                                    if (v8_2 != null) {
+                                        boolean v7_4 = v7_3.j;
+                                        if ((v7_4) && (v7_4.contains(v8_2))) {
+                                        }
+                                    }
+                                }
+                            }
+                            v1_6.add(v5_9);
+                        }
+                    }
+                    int v2_1 = v1_6.size();
+                    android.graphics.RectF v4_18 = 0;
+                    while (v4_18 < v2_1) {
+                        int v5_7 = ((com.mycompany.app.ocr.OcrDetector$OcrItem) v1_6.get(v4_18));
+                        if (v5_7 != 0) {
+                            v5_7.f = v4_18;
+                        }
+                        v4_18++;
+                    }
+                    p18.I = v3_0;
+                    p18.J = v1_6;
+                } else {
+                    android.graphics.RectF v4_0 = 0;
+                    while (v4_0 < v1_2) {
+                        int v5_4 = ((com.mycompany.app.ocr.OcrDetector$OcrItem) v2_3.get(v4_0));
+                        if (v5_4 != 0) {
+                            v5_4.f = v4_0;
+                        }
+                        v4_0++;
+                    }
+                    p18.I = v3_0;
+                    p18.J = v2_3;
+                }
+            }
+        }
+        return;
+    }
+
+    public static void d(com.mycompany.app.ocr.OcrDetector p5)
+    {
+        if (p5.n != null) {
+            com.mycompany.app.main.MainTransOcr v0_3 = p5.J;
+            if ((v0_3 != null) && (!v0_3.isEmpty())) {
+                com.mycompany.app.main.MainTransOcr v0_5 = p5.N;
+                if (v0_5 == null) {
+                    p5.N = new com.mycompany.app.main.MainTransOcr(p5.m, p5.n, p5.J, new com.mycompany.app.ocr.OcrDetector$7(p5));
+                } else {
+                    v0_5.e(p5.J);
+                }
+            } else {
+                p5.M(1);
+            }
+        }
+        return;
+    }
+
+    public static void e(com.mycompany.app.ocr.OcrDetector p8)
+    {
+        if (p8.m != null) {
+            java.util.Iterator v0_1 = p8.F;
+            if (com.mycompany.app.main.MainUtil.I5(v0_1)) {
+                if ((p8.I != null) && (p8.J != null)) {
+                    android.graphics.Bitmap v1_1 = android.graphics.Bitmap.createBitmap(p8.B, p8.C, android.graphics.Bitmap$Config.ARGB_8888);
+                    android.graphics.Canvas v3_2 = new android.graphics.Canvas(v1_1);
+                    com.mycompany.app.ocr.OcrDetector$RectItem v4_2 = new android.graphics.Paint();
+                    v4_2.setAntiAlias(1);
+                    v4_2.setFilterBitmap(1);
+                    if (p8.B == v0_1.getWidth()) {
+                        v3_2.drawBitmap(v0_1, 0, 0, v4_2);
+                    } else {
+                        float v5_4 = (((float) p8.B) / ((float) v0_1.getWidth()));
+                        v3_2.save();
+                        v3_2.scale(v5_4, v5_4);
+                        v3_2.drawBitmap(v0_1, 0, 0, v4_2);
+                        v3_2.restore();
+                    }
+                    p8.l(v1_1);
+                    p8.s();
+                    java.util.Iterator v0_3 = p8.I.iterator();
+                    while (v0_3.hasNext()) {
+                        p8.n(v1_1, v3_2, ((com.mycompany.app.ocr.OcrDetector$RectItem) v0_3.next()));
+                    }
+                    p8.K = v1_1;
+                    p8.L = v3_2;
+                } else {
+                    p8.M(3);
+                }
+            } else {
+                p8.M(3);
+            }
+        }
+        return;
+    }
+
+    public static void f(com.mycompany.app.ocr.OcrDetector p12)
+    {
+        if ((p12.m != null) && ((p12.M) && (p12.O))) {
+            p12.M = 0;
+            p12.O = 0;
+            android.graphics.Bitmap v1 = p12.K;
+            android.graphics.Canvas v2 = p12.L;
+            if ((v1 != null) && (v2 != null)) {
+                java.util.Iterator v4_0 = p12.F;
+                if (com.mycompany.app.main.MainUtil.I5(v4_0)) {
+                    if ((p12.I != null) && (p12.J != null)) {
+                        com.mycompany.app.ocr.OcrDetector$OcrItem v5_4 = android.graphics.Bitmap.createBitmap(p12.B, p12.C, android.graphics.Bitmap$Config.ARGB_8888);
+                        android.graphics.Canvas v6_2 = new android.graphics.Canvas(v5_4);
+                        android.graphics.Paint v7_2 = new android.graphics.Paint();
+                        v7_2.setAntiAlias(1);
+                        v7_2.setFilterBitmap(1);
+                        if (p12.B == v4_0.getWidth()) {
+                            v6_2.drawBitmap(v4_0, 0, 0, v7_2);
+                        } else {
+                            com.mycompany.app.ocr.OcrDetector$RectItem v9_13 = (((float) p12.B) / ((float) v4_0.getWidth()));
+                            v6_2.save();
+                            v6_2.scale(v9_13, v9_13);
+                            v6_2.drawBitmap(v4_0, 0, 0, v7_2);
+                            v6_2.restore();
+                        }
+                        java.util.Iterator v4_2 = p12.J.iterator();
+                        while (v4_2.hasNext()) {
+                            p12.m(((com.mycompany.app.ocr.OcrDetector$OcrItem) v4_2.next()));
+                        }
+                        java.util.Iterator v4_4 = p12.J.iterator();
+                        while (v4_4.hasNext()) {
+                            p12.h(((com.mycompany.app.ocr.OcrDetector$OcrItem) v4_4.next()));
+                        }
+                        java.util.Iterator v4_6 = p12.J.iterator();
+                        while (v4_6.hasNext()) {
+                            p12.h(((com.mycompany.app.ocr.OcrDetector$OcrItem) v4_6.next()));
+                        }
+                        java.util.Iterator v4_8 = p12.J.iterator();
+                        while (v4_8.hasNext()) {
+                            p12.p(v6_2, ((com.mycompany.app.ocr.OcrDetector$OcrItem) v4_8.next()));
+                        }
+                        java.util.Iterator v4_10 = new android.graphics.Paint();
+                        v4_10.setAntiAlias(1);
+                        v4_10.setFilterBitmap(1);
+                        v4_10.setXfermode(new android.graphics.PorterDuffXfermode(android.graphics.PorterDuff$Mode.CLEAR));
+                        java.util.Iterator v8_4 = p12.I.iterator();
+                        while (v8_4.hasNext()) {
+                            com.mycompany.app.ocr.OcrDetector.o(v6_2, ((com.mycompany.app.ocr.OcrDetector$RectItem) v8_4.next()), v4_10);
+                        }
+                        v2.drawBitmap(v5_4, 0, 0, v7_2);
+                        java.util.Iterator v4_12 = p12.J.iterator();
+                        while (v4_12.hasNext()) {
+                            com.mycompany.app.ocr.OcrDetector.q(v2, ((com.mycompany.app.ocr.OcrDetector$OcrItem) v4_12.next()));
+                        }
+                        p12.J(v1);
+                        p12.M(0);
+                    } else {
+                        p12.M(3);
+                    }
+                } else {
+                    p12.M(3);
+                }
+            } else {
+                p12.M(3);
+            }
+        }
+        return;
+    }
+
+    public static void g(com.mycompany.app.ocr.OcrDetector$RectItem p1, com.mycompany.app.ocr.OcrDetector$ColorItem p2, boolean p3)
+    {
+        if (p3 == 0) {
+            p1.b = (p1.b + p2.e);
+            p1.c = (p1.c + p2.f);
+            p1.d = (p1.d + p2.g);
+            p1.e = (p1.e + p2.h);
+        } else {
+            p1.b = (p1.b + p2.a);
+            p1.c = (p1.c + p2.b);
+            p1.d = (p1.d + p2.c);
+            p1.e = (p1.e + p2.d);
+        }
+        return;
+    }
+
+    public static float i(com.google.mlkit.vision.text.Text p7, String p8)
+    {
+        int v7_4 = java.util.Collections.unmodifiableList(p7.a);
+        if (v7_4 != 0) {
+            java.util.HashMap v1_1 = new java.util.HashMap();
+            int v7_10 = v7_4.iterator();
+            while (v7_10.hasNext()) {
+                String v2_3 = ((com.google.mlkit.vision.text.Text$TextBlock) v7_10.next());
+                if (v2_3 != null) {
+                    try {
+                        Float v3_1 = v2_3.d;
+                    } catch (int v7_9) {
+                        throw v7_9;
+                    }
+                    if (v3_1 != null) {
+                        String v2_4 = v3_1.iterator();
+                        while (v2_4.hasNext()) {
+                            Float v3_4 = ((com.google.mlkit.vision.text.Text$Line) v2_4.next());
+                            if (v3_4 != null) {
+                                String v4_3 = v3_4.b();
+                                if ((!android.text.TextUtils.isEmpty(v4_3)) && (!v4_3.startsWith("und"))) {
+                                    float v5_7;
+                                    if (!v1_1.containsKey(v4_3)) {
+                                        v5_7 = 0;
+                                    } else {
+                                        v5_7 = ((Float) v1_1.get(v4_3)).floatValue();
+                                    }
+                                    v1_1.put(v4_3, Float.valueOf((v5_7 + v3_4.e)));
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            int v7_2 = v1_1.keySet();
+            if (v7_2 != 0) {
+                int v7_3 = v7_2.iterator();
+                String v2_1 = 0;
+                Float v3_0 = 0;
+                while (v7_3.hasNext()) {
+                    String v4_2 = ((String) v7_3.next());
+                    float v5_2 = ((Float) v1_1.get(v4_2)).floatValue();
+                    if (v5_2 > v3_0) {
+                        v2_1 = v4_2;
+                        v3_0 = v5_2;
+                    }
+                }
+                if (v2_1 != null) {
+                    if (!"en".equals(p8)) {
+                        if (!v2_1.equals(p8)) {
+                            return 0;
+                        }
+                    } else {
+                        int v7_8 = 1;
+                        while (v7_8 < 5) {
+                            if (!v2_1.equals(com.mycompany.app.ocr.OcrDetector.Q[v7_8])) {
+                                v7_8++;
+                            } else {
+                                return 0;
+                            }
+                        }
+                    }
+                    return v3_0;
+                } else {
+                    return 0;
+                }
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public static void o(android.graphics.Canvas p6, com.mycompany.app.ocr.OcrDetector$RectItem p7, android.graphics.Paint p8)
+    {
+        if (p7 != 0) {
+            android.graphics.RectF v0 = p7.m;
+            if (v0 != null) {
+                if (!com.mycompany.app.ocr.OcrDetector.D(p7.j)) {
+                    p6.drawRoundRect(v0, p7.n, p7.n, p8);
+                } else {
+                    p6.save();
+                    p6.rotate(p7.j, ((v0.width() / 1073741824) + v0.left), ((v0.height() / 1073741824) + v0.top));
+                    p6.drawRoundRect(v0, p7.n, p7.n, p8);
+                    p6.restore();
+                }
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public static void q(android.graphics.Canvas p4, com.mycompany.app.ocr.OcrDetector$OcrItem p5)
+    {
+        if ((p5 != null) && ((p5.n != null) && (p5.o != null))) {
+            android.text.StaticLayout v0_5 = p5.j;
+            if (v0_5 != null) {
+                p4.save();
+                p4.translate(v0_5.left, v0_5.top);
+                if (com.mycompany.app.ocr.OcrDetector.D(p5.g)) {
+                    p4.rotate(p5.g, (v0_5.width() / 1073741824), (v0_5.height() / 1073741824));
+                }
+                p5.n.draw(p4);
+                p5.o.draw(p4);
+                p4.restore();
+            } else {
+                return;
+            }
+        }
+        return;
+    }
+
+    public static int v(float p3, float p4, float p5, float p6, float p7, float p8, int p9, int p10, int p11, boolean p12)
+    {
+        if ((p5 > p6) || (p7 < p8)) {
+            float v0_2 = p5 cmp p6;
+            if ((v0_2 < 0) || (p7 > p8)) {
+                if ((p7 <= p6) || (p7 >= p8)) {
+                    if ((v0_2 <= 0) || (p5 >= p8)) {
+                        return 0;
+                    } else {
+                        if (p12) {
+                            float v5_1 = (p8 - p5);
+                            if (v5_1 >= (p7 - p8)) {
+                                if (v5_1 < (p3 - p4)) {
+                                    return 0;
+                                }
+                            } else {
+                                return 0;
+                            }
+                        }
+                        return (p9 | p11);
+                    }
+                } else {
+                    if (p12) {
+                        float v7_2 = (p7 - p6);
+                        if (v7_2 >= (p6 - p5)) {
+                            if (v7_2 < (p3 - p4)) {
+                                return 0;
+                            }
+                        } else {
+                            return 0;
+                        }
+                    }
+                    return (p9 | p10);
+                }
+            } else {
+                return p9;
+            }
+        } else {
+            return p9;
+        }
+    }
+
+    public static float y(int p2)
+    {
+        if (p2 >= 1) {
+            if (p2 > 9) {
+                p2 = 9;
+            }
+        } else {
+            p2 = 1;
+        }
+        return android.support.v4.media.a.a(((float) p2), 1065353216, 1056964608, 1065353216);
+    }
+
+    public final void A(android.graphics.RectF p7, android.graphics.RectF p8)
+    {
+        if (p7 != 0) {
+            float v1_0 = this.C;
+            int v2_0 = p7.left;
+            if (v2_0 >= 0) {
+                float v4_5 = p7.right;
+                int v0_5 = ((float) this.B);
+                if (v4_5 <= v0_5) {
+                    v2_0 = 0;
+                } else {
+                    float v4_0 = (v4_5 - v0_5);
+                    p7.right = v0_5;
+                    p7.left = (v2_0 - v4_0);
+                    v2_0 = v4_0;
+                }
+            } else {
+                p7.left = 0;
+                p7.right = (p7.right - v2_0);
+            }
+            int v0_3 = p7.top;
+            if (v0_3 >= 0) {
+                float v4_2 = p7.bottom;
+                float v1_1 = ((float) v1_0);
+                if (v4_2 <= v1_1) {
+                    v0_3 = 0;
+                } else {
+                    float v4_3 = (v4_2 - v1_1);
+                    p7.bottom = v1_1;
+                    p7.top = (v0_3 - v4_3);
+                    v0_3 = v4_3;
+                }
+            } else {
+                p7.top = 0;
+                p7.bottom = (p7.bottom - v0_3);
+            }
+            if (p8 != null) {
+                if ((Float.compare(v2_0, 0) != 0) || (Float.compare(v0_3, 0) != 0)) {
+                    p8.left = (p8.left - v2_0);
+                    p8.right = (p8.right - v2_0);
+                    p8.top = (p8.top - v0_3);
+                    p8.bottom = (p8.bottom - v0_3);
+                    return;
+                } else {
+                    return;
+                }
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final boolean B(int p5, int p6, int p7)
+    {
+        if (this.h == null) {
+            double v0_3 = new double[3];
+            this.h = v0_3;
+        }
+        androidx.core.graphics.ColorUtils.c(p5, p6, p7, this.h);
+        int v6_1 = 1;
+        if ((this.h[1] / 4636737291354636288) >= 4602678819172646912) {
+            v6_1 = 0;
+        }
+        return v6_1;
+    }
+
+    public final void F()
+    {
+        this.z();
+        this.O();
+        this.v = 0;
+        this.w = 0;
+        this.x = 0;
+        this.H();
+        com.mycompany.app.main.MainTransOcr v1 = this.N;
+        if (v1 != null) {
+            v1.b();
+            this.N = 0;
+        }
+        this.m = 0;
+        this.n = 0;
+        this.o = 0;
+        this.s = 0;
+        return;
+    }
+
+    public final void G()
+    {
+        int v0_0 = this.p;
+        if (v0_0 != 0) {
+            com.mycompany.app.main.MainUtil.n6(v0_0);
+            this.p = 0;
+        }
+        return;
+    }
+
+    public final void H()
+    {
+        this.y = 0;
+        this.z = 0;
+        this.A = 0;
+        this.B = 0;
+        this.C = 0;
+        this.D = 0;
+        this.E = 0;
+        this.F = 0;
+        this.G = 0;
+        this.H = 0;
+        this.I = 0;
+        this.J = 0;
+        this.K = 0;
+        this.L = 0;
+        this.h = 0;
+        this.i = 0;
+        this.j = 0;
+        this.k = 0;
+        this.l = 0;
+        return;
+    }
+
+    public final void I(int p3)
+    {
+        if (this.m != null) {
+            this.O();
+            android.view.ViewGroup v0_1 = this.n;
+            if (v0_1 != null) {
+                v0_1.post(new com.mycompany.app.ocr.OcrDetector$3(this, p3));
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void J(android.graphics.Bitmap p3)
+    {
+        if ((!android.text.TextUtils.isEmpty(this.z)) && (com.mycompany.app.main.MainUtil.I5(p3))) {
+            com.nostra13.universalimageloader.core.ImageLoader.g().h().b(com.nostra13.universalimageloader.utils.MemoryCacheUtils.a(512, this.z), p3);
+            try {
+                com.nostra13.universalimageloader.core.ImageLoader.g().f().a(this.z, p3);
+            } catch (Exception v3_1) {
+                v3_1.printStackTrace();
+            }
+        }
+        return;
+    }
+
+    public final void K()
+    {
+        this.q = com.mycompany.app.pref.PrefAlbum.x;
+        if (this.s == null) {
+            android.graphics.Paint v0_3 = new android.graphics.Paint();
+            this.s = v0_3;
+            v0_3.setStyle(android.graphics.Paint$Style.FILL);
+        }
+        return;
+    }
+
+    public final void L(com.google.mlkit.vision.text.Text p4)
+    {
+        com.mycompany.app.main.MainActivity v0 = this.m;
+        if (v0 != null) {
+            this.v = 0;
+            this.w = 0;
+            this.x = 0;
+            this.A = 0;
+            this.H = p4;
+            this.M = 0;
+            this.O = 0;
+            if (p4 != null) {
+                v0.b0(new com.mycompany.app.ocr.OcrDetector$6(this));
+                return;
+            } else {
+                this.M(1);
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void M(int p3)
+    {
+        android.view.ViewGroup v0 = this.n;
+        if (v0 != null) {
+            v0.post(new com.mycompany.app.ocr.OcrDetector$2(this, p3));
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void N(String p2, String p3, android.graphics.Bitmap p4)
+    {
+        if (this.m != null) {
+            this.v = 0;
+            this.w = 0;
+            this.x = 0;
+            this.H();
+            this.y = p2;
+            this.z = p3;
+            this.A = p4;
+            if (com.mycompany.app.pref.PrefAlbum.v == 5) {
+                this.x = new java.util.ArrayList();
+            }
+            this.I(com.mycompany.app.pref.PrefAlbum.v);
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void O()
+    {
+        this.G();
+        com.google.mlkit.vision.text.internal.TextRecognizerImpl v0_0 = this.t;
+        if (v0_0 != null) {
+            v0_0.c = 0;
+            this.t = 0;
+        }
+        com.google.mlkit.vision.text.internal.TextRecognizerImpl v0_1 = this.u;
+        if (v0_1 != null) {
+            v0_1.close();
+            this.u = 0;
+        }
+        return;
+    }
+
+    public final void h(com.mycompany.app.ocr.OcrDetector$OcrItem p8)
+    {
+        if ((p8 != 0) && (p8.j != null)) {
+            android.graphics.RectF v0_3 = this.J.iterator();
+            float v2_0 = 0;
+            while (v0_3.hasNext()) {
+                float v3_0 = ((com.mycompany.app.ocr.OcrDetector$OcrItem) v0_3.next());
+                if ((v3_0 != 0) && (v3_0.f != p8.f)) {
+                    v2_0 = this.w(p8, v3_0, 0);
+                    if (v2_0 != 0) {
+                    }
+                }
+                if (v3_0 != 0) {
+                    float v3_4;
+                    float v4_3;
+                    float v3_5;
+                    android.graphics.RectF v0_1 = p8.j;
+                    android.graphics.RectF v1_0 = v3_0.j;
+                    if ((v2_0 & 8) != 8) {
+                        if ((v2_0 & 16) != 16) {
+                            v3_4 = 0;
+                        } else {
+                            v3_5 = v1_0.left;
+                            v4_3 = v0_1.right;
+                            v3_4 = (v3_5 - v4_3);
+                        }
+                    } else {
+                        v3_5 = v1_0.right;
+                        v4_3 = v0_1.left;
+                    }
+                    float v2_3;
+                    float v4_6;
+                    float v2_2;
+                    if ((v2_0 & 2) != 2) {
+                        if ((v2_0 & 4) != 4) {
+                            v2_2 = 0;
+                        } else {
+                            v2_3 = v1_0.top;
+                            v4_6 = v0_1.bottom;
+                            v2_2 = (v2_3 - v4_6);
+                        }
+                    } else {
+                        v2_3 = v1_0.bottom;
+                        v4_6 = v0_1.top;
+                    }
+                    float v3_6 = (v3_4 / 1073741824);
+                    float v2_4 = (v2_2 / 1073741824);
+                    if (Float.compare(v3_6, 0) != 0) {
+                        if (Float.compare(v2_4, 0) != 0) {
+                            float v4_10 = Math.abs(v3_6);
+                            float v5_2 = Math.abs(v2_4);
+                            if (v4_10 >= v5_2) {
+                                if (v5_2 >= v4_10) {
+                                    if (!p8.h) {
+                                        v0_1.top = (v0_1.top + v2_4);
+                                        v0_1.bottom = (v0_1.bottom + v2_4);
+                                        v1_0.top = (v1_0.top - v2_4);
+                                        v1_0.bottom = (v1_0.bottom - v2_4);
+                                    } else {
+                                        v0_1.left = (v0_1.left + v3_6);
+                                        v0_1.right = (v0_1.right + v3_6);
+                                        v1_0.left = (v1_0.left - v3_6);
+                                        v1_0.right = (v1_0.right - v3_6);
+                                    }
+                                    this.A(v0_1, v1_0);
+                                    this.A(v1_0, v0_1);
+                                } else {
+                                    v0_1.top = (v0_1.top + v2_4);
+                                    v0_1.bottom = (v0_1.bottom + v2_4);
+                                    v1_0.top = (v1_0.top - v2_4);
+                                    v1_0.bottom = (v1_0.bottom - v2_4);
+                                    this.A(v0_1, v1_0);
+                                    this.A(v1_0, v0_1);
+                                    return;
+                                }
+                            } else {
+                                v0_1.left = (v0_1.left + v3_6);
+                                v0_1.right = (v0_1.right + v3_6);
+                                v1_0.left = (v1_0.left - v3_6);
+                                v1_0.right = (v1_0.right - v3_6);
+                                this.A(v0_1, v1_0);
+                                this.A(v1_0, v0_1);
+                                return;
+                            }
+                        } else {
+                            v0_1.left = (v0_1.left + v3_6);
+                            v0_1.right = (v0_1.right + v3_6);
+                            v1_0.left = (v1_0.left - v3_6);
+                            v1_0.right = (v1_0.right - v3_6);
+                            this.A(v0_1, v1_0);
+                            this.A(v1_0, v0_1);
+                            return;
+                        }
+                    } else {
+                        v0_1.top = (v0_1.top + v2_4);
+                        v0_1.bottom = (v0_1.bottom + v2_4);
+                        v1_0.top = (v1_0.top - v2_4);
+                        v1_0.bottom = (v1_0.bottom - v2_4);
+                        this.A(v0_1, v1_0);
+                        this.A(v1_0, v0_1);
+                        return;
+                    }
+                } else {
+                    return;
+                }
+            }
+            v3_0 = 0;
+        }
+        return;
+    }
+
+    public final void j(com.mycompany.app.ocr.OcrDetector$OcrItem p14)
+    {
+        if (p14 != null) {
+            float v0_0 = this.r(p14);
+            if ((v0_0 != 0) && (!v0_0.isEmpty())) {
+                float v1_5 = v0_0.iterator();
+                int v2 = 0;
+                int v3_0 = 0;
+                float v4_0 = 0;
+                int v5_0 = 0;
+                int v6 = 0;
+                int v7 = 0;
+                int v8 = 0;
+                int v9 = 0;
+                int v10 = 0;
+                while (v1_5.hasNext()) {
+                    int v11_2 = ((com.mycompany.app.ocr.OcrDetector$RectItem) v1_5.next());
+                    if (v11_2 != 0) {
+                        if (!v11_2.f) {
+                            v5_0 += v11_2.b;
+                            v6 += v11_2.c;
+                            v7 += v11_2.d;
+                            v4_0 += v11_2.e;
+                        } else {
+                            v8 += v11_2.b;
+                            v9 += v11_2.c;
+                            v10 += v11_2.d;
+                            v3_0 += v11_2.e;
+                        }
+                    }
+                }
+                if (v3_0 > v4_0) {
+                    v2 = 1;
+                }
+                if (v2 == 0) {
+                    v3_0 = v4_0;
+                } else {
+                    v5_0 = v8;
+                    v6 = v9;
+                    v7 = v10;
+                }
+                if (v3_0 != 0) {
+                    float v1_0 = ((float) v3_0);
+                    int v3_3 = ((int) (((float) v5_0) / v1_0));
+                    float v4_3 = ((int) (((float) v6) / v1_0));
+                    float v1_1 = ((int) (((float) v7) / v1_0));
+                    int v5_3 = android.graphics.Color.rgb(v3_3, v4_3, v1_1);
+                    float v1_2 = com.mycompany.app.ocr.OcrDetector.C(v3_3, v4_3, v1_1);
+                    float v0_1 = v0_0.iterator();
+                    while (v0_1.hasNext()) {
+                        int v3_7 = ((com.mycompany.app.ocr.OcrDetector$RectItem) v0_1.next());
+                        if (v3_7 != 0) {
+                            v3_7.f = v2;
+                            v3_7.g = v1_2;
+                            v3_7.i = v5_3;
+                            v3_7.l = p14.i;
+                        }
+                    }
+                    if (p14.i >= this.a) {
+                        if (v2 == 0) {
+                            p14.c = -1;
+                            p14.d = -16777216;
+                        } else {
+                            p14.c = -16777216;
+                            p14.d = -1;
+                        }
+                    } else {
+                        p14.c = -1;
+                        p14.d = -16777216;
+                    }
+                    p14.e = v5_3;
+                } else {
+                    return;
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void k(android.graphics.Bitmap p23, com.mycompany.app.ocr.OcrDetector$RectItem p24)
+    {
+        if (p24 != null) {
+            boolean v0_5 = p24.m;
+            if (v0_5) {
+                if (p23 != null) {
+                    int v15;
+                    int v16;
+                    int v9 = 0;
+                    int v10_0 = Math.max(Math.round(v0_5.left), 0);
+                    int v11_1 = Math.min(Math.round(v0_5.right), this.B);
+                    int v12_0 = Math.max(Math.round(v0_5.top), 0);
+                    int v13 = Math.min(Math.round(v0_5.bottom), this.C);
+                    com.mycompany.app.ocr.OcrDetector$ColorItem v1_9 = v0_5.width();
+                    boolean v0_6 = v0_5.height();
+                    int v14_0 = 4;
+                    if (v1_9 <= (v0_6 * 1073741824)) {
+                        v15 = 4;
+                        if (v0_6 <= (v1_9 * 1073741824)) {
+                            v16 = 4;
+                        } else {
+                            v16 = 8;
+                        }
+                    } else {
+                        v15 = 8;
+                    }
+                    com.mycompany.app.ocr.OcrDetector$ColorItem v6_3 = new com.mycompany.app.ocr.OcrDetector$ColorItem();
+                    int v5_1 = new com.mycompany.app.ocr.OcrDetector$ColorItem();
+                    com.mycompany.app.ocr.OcrDetector$ColorItem v4_2 = new com.mycompany.app.ocr.OcrDetector$ColorItem();
+                    int v3_4 = new com.mycompany.app.ocr.OcrDetector$ColorItem();
+                    com.mycompany.app.ocr.OcrDetector$ColorItem v1_4 = 1;
+                    while (v1_4 < v14_0) {
+                        int v18 = v1_4;
+                        com.mycompany.app.ocr.OcrDetector$ColorItem v1_1 = v10_0;
+                        int v2_0 = v11_1;
+                        com.mycompany.app.ocr.OcrDetector$ColorItem v19_0 = v3_4;
+                        com.mycompany.app.ocr.OcrDetector$ColorItem v17_1 = v4_2;
+                        com.mycompany.app.ocr.OcrDetector$ColorItem v4_0 = v15;
+                        com.mycompany.app.ocr.OcrDetector$ColorItem v20_0 = v5_1;
+                        com.mycompany.app.ocr.OcrDetector$ColorItem v21 = v6_3;
+                        this.t(v1_1, v2_0, (v12_0 - v1_4), v4_0, p23, v6_3);
+                        this.t(v1_1, v2_0, (v13 + v18), v4_0, p23, v20_0);
+                        com.mycompany.app.ocr.OcrDetector$ColorItem v1_3 = v12_0;
+                        int v2_2 = v13;
+                        com.mycompany.app.ocr.OcrDetector$ColorItem v4_1 = v16;
+                        this.x(v1_3, v2_2, (v10_0 - v18), v4_1, p23, v17_1);
+                        this.x(v1_3, v2_2, (v11_1 + v18), v4_1, p23, v19_0);
+                        v1_4 = (v18 + 1);
+                        v4_2 = v17_1;
+                        v3_4 = v19_0;
+                        v5_1 = v20_0;
+                        v6_3 = v21;
+                        v14_0 = 4;
+                    }
+                    int v2_6;
+                    com.mycompany.app.ocr.OcrDetector$ColorItem v1_13;
+                    com.mycompany.app.ocr.OcrDetector$ColorItem v19_1 = v3_4;
+                    com.mycompany.app.ocr.OcrDetector$ColorItem v17_2 = v4_2;
+                    com.mycompany.app.ocr.OcrDetector$ColorItem v20_1 = v5_1;
+                    boolean v0_8 = v6_3;
+                    if (v0_8.d <= v0_8.h) {
+                        v1_13 = v20_1;
+                        v2_6 = 0;
+                    } else {
+                        v1_13 = v20_1;
+                        v2_6 = 1;
+                    }
+                    com.mycompany.app.ocr.OcrDetector$ColorItem v4_5;
+                    int v3_9;
+                    if (v1_13.d <= v1_13.h) {
+                        v4_5 = v17_2;
+                        v3_9 = 0;
+                    } else {
+                        v4_5 = v17_2;
+                        v3_9 = 1;
+                    }
+                    com.mycompany.app.ocr.OcrDetector$ColorItem v6_6;
+                    int v5_4;
+                    if (v4_5.d <= v4_5.h) {
+                        v6_6 = v19_1;
+                        v5_4 = 0;
+                    } else {
+                        v6_6 = v19_1;
+                        v5_4 = 1;
+                    }
+                    int v10_2;
+                    if (v6_6.d <= v6_6.h) {
+                        v10_2 = 0;
+                    } else {
+                        v10_2 = 1;
+                    }
+                    int v12_1;
+                    int v11_3 = (v2_6 ^ 1);
+                    if (v3_9 == 0) {
+                        v11_3++;
+                        v12_1 = v2_6;
+                    } else {
+                        v12_1 = (v2_6 + 1);
+                    }
+                    if (v5_4 == 0) {
+                        v11_3++;
+                    } else {
+                        v12_1++;
+                    }
+                    if (v10_2 == 0) {
+                        v11_3++;
+                    } else {
+                        v12_1++;
+                    }
+                    int v11_0;
+                    if (v12_1 <= v11_3) {
+                        v11_0 = 0;
+                    } else {
+                        v11_0 = 1;
+                    }
+                    p24.f = v11_0;
+                    if (v11_0 == 0) {
+                        if (v2_6 == 0) {
+                            com.mycompany.app.ocr.OcrDetector.g(p24, v0_8, 0);
+                        }
+                        if (v3_9 == 0) {
+                            com.mycompany.app.ocr.OcrDetector.g(p24, v1_13, 0);
+                        }
+                        if (v5_4 == 0) {
+                            com.mycompany.app.ocr.OcrDetector.g(p24, v4_5, 0);
+                        }
+                        if (v10_2 == 0) {
+                            com.mycompany.app.ocr.OcrDetector.g(p24, v6_6, 0);
+                        }
+                    } else {
+                        if (v2_6 != 0) {
+                            com.mycompany.app.ocr.OcrDetector.g(p24, v0_8, 1);
+                        }
+                        if (v3_9 != 0) {
+                            com.mycompany.app.ocr.OcrDetector.g(p24, v1_13, 1);
+                        }
+                        if (v5_4 != 0) {
+                            com.mycompany.app.ocr.OcrDetector.g(p24, v4_5, 1);
+                        }
+                        if (v10_2 != 0) {
+                            com.mycompany.app.ocr.OcrDetector.g(p24, v6_6, 1);
+                        }
+                    }
+                    if ((v0_8.i) || ((v1_13.i) || ((v4_5.i) || (v6_6.i)))) {
+                        v9 = 1;
+                    }
+                    p24.h = v9;
+                    return;
+                } else {
+                    return;
+                }
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void l(android.graphics.Bitmap p5)
+    {
+        com.mycompany.app.main.MainUtil.m(this.I, new com.mycompany.app.ocr.OcrDetector$SortRect());
+        if (this.q != 2) {
+            java.util.Iterator v5_5 = this.J.iterator();
+            while (v5_5.hasNext()) {
+                com.mycompany.app.ocr.OcrDetector$OcrItem v0_3 = ((com.mycompany.app.ocr.OcrDetector$OcrItem) v5_5.next());
+                if (v0_3 != null) {
+                    java.util.Iterator v1_1 = this.r(v0_3);
+                    if (v1_1 != null) {
+                        if (!v1_1.isEmpty()) {
+                            java.util.Iterator v1_3 = v1_1.iterator();
+                            while (v1_3.hasNext()) {
+                                com.mycompany.app.ocr.OcrDetector$RectItem v2_3 = ((com.mycompany.app.ocr.OcrDetector$RectItem) v1_3.next());
+                                if (v2_3 != null) {
+                                    v2_3.l = v0_3.i;
+                                } else {
+                                }
+                            }
+                        } else {
+                        }
+                    }
+                } else {
+                }
+            }
+            return;
+        } else {
+            com.mycompany.app.ocr.OcrDetector$OcrItem v0_5 = this.I.iterator();
+            while (v0_5.hasNext()) {
+                this.k(p5, ((com.mycompany.app.ocr.OcrDetector$RectItem) v0_5.next()));
+            }
+            java.util.Iterator v5_2 = this.J.iterator();
+            while (v5_2.hasNext()) {
+                this.j(((com.mycompany.app.ocr.OcrDetector$OcrItem) v5_2.next()));
+            }
+            return;
+        }
+    }
+
+    public final void m(com.mycompany.app.ocr.OcrDetector$OcrItem p18)
+    {
+        if ((p18 != null) && ((p18.j != null) && (!android.text.TextUtils.isEmpty(p18.l)))) {
+            if (this.m != null) {
+                int v6_0;
+                android.text.Layout$Alignment v7_0;
+                float v2_0 = p18.i;
+                android.graphics.RectF v3 = p18.j;
+                float v4_0 = v3.width();
+                float v5 = v3.height();
+                if ((p18.i <= this.a) && ((this.G != 1) && ((p18.h) || (!"\ud55c\uad6d\uc5b4".equals(com.mycompany.app.pref.PrefAlbum.t))))) {
+                    int v6_13 = this.e;
+                    android.text.Layout$Alignment v7_6 = (v6_13 / 1073741824);
+                    int v11_4 = new android.graphics.RectF(p18.j);
+                    v11_4.left = (v11_4.left - v7_6);
+                    v11_4.right = (v11_4.right + v7_6);
+                    android.text.Layout$Alignment v7_8 = new com.mycompany.app.ocr.OcrDetector$OcrItem();
+                    v7_8.f = p18.f;
+                    v7_8.h = p18.h;
+                    v7_8.i = p18.i;
+                    v7_8.j = v11_4;
+                    int v12_27 = this.J.iterator();
+                    while (v12_27.hasNext()) {
+                        float v13_3 = ((com.mycompany.app.ocr.OcrDetector$OcrItem) v12_27.next());
+                        if ((v13_3 != 0) && (v13_3.f != v7_8.f)) {
+                            android.text.Layout$Alignment v7_11;
+                            String v8_17;
+                            int v10_6 = this.w(v7_8, v13_3, 0);
+                            if ((v10_6 & 8) != 8) {
+                                if ((v10_6 & 16) == 16) {
+                                    v7_11 = v13_3.j.left;
+                                    v8_17 = v11_4.right;
+                                }
+                            } else {
+                                v7_11 = v13_3.j.right;
+                                v8_17 = v11_4.left;
+                            }
+                            android.text.Layout$Alignment v7_9 = (v7_11 - v8_17);
+                        }
+                        android.text.Layout$Alignment v7_13;
+                        if (v7_9 <= 0) {
+                            v7_13 = v6_13;
+                        } else {
+                            v7_13 = (v6_13 - (v7_9 * 1073741824));
+                            String v8_19 = this.d;
+                            if (v7_13 < v8_19) {
+                                v7_13 = v8_19;
+                            }
+                            if (v2_0 > this.c) {
+                                v2_0 -= 1065353216;
+                            }
+                        }
+                        v7_0 = v6_13;
+                        v6_0 = v7_13;
+                    }
+                    v7_9 = 0;
+                } else {
+                    v6_0 = this.d;
+                    v7_0 = v6_0;
+                }
+                int v6_2 = Math.round((v6_0 + v4_0));
+                android.text.Layout$Alignment v7_2 = Math.round((v7_0 + v5));
+                String v8_0 = this.B;
+                if (v6_2 > v8_0) {
+                    v6_2 = v8_0;
+                }
+                String v8_1 = this.C;
+                if (v7_2 > v8_1) {
+                    v7_2 = v8_1;
+                }
+                String v8_6;
+                String v8_2 = this.q;
+                int v10_0 = -16777216;
+                int v11_0 = -1;
+                if (v8_2 != null) {
+                    if (v8_2 != 1) {
+                        if (v2_0 >= this.a) {
+                            String v8_5 = p18.c;
+                            if (v8_5 != null) {
+                                v11_0 = v8_5;
+                            }
+                            v8_6 = p18.d;
+                            if (v8_6 != null) {
+                                v10_0 = v11_0;
+                            } else {
+                                v10_0 = v11_0;
+                                v8_6 = -16777216;
+                            }
+                        } else {
+                            v8_6 = -16777216;
+                            v10_0 = -1;
+                        }
+                    } else {
+                        v8_6 = -1;
+                    }
+                }
+                int v11_2 = new android.text.TextPaint();
+                v11_2.setAntiAlias(1);
+                v11_2.setStyle(android.graphics.Paint$Style.STROKE);
+                v11_2.setStrokeJoin(android.graphics.Paint$Join.ROUND);
+                v11_2.setStrokeWidth(this.g);
+                v11_2.setColor(v10_0);
+                v11_2.setTextSize(v2_0);
+                int v10_2 = new android.text.TextPaint();
+                v10_2.setAntiAlias(1);
+                v10_2.setColor(v8_6);
+                v10_2.setTextSize(v2_0);
+                int v12_6 = android.text.Layout$Alignment.ALIGN_CENTER;
+                if (com.mycompany.app.main.MainUtil.k3(p18.l, v11_2, v6_2, v12_6) != null) {
+                    String v8_10 = com.mycompany.app.main.MainUtil.k3(p18.l, v10_2, v6_2, v12_6);
+                    if (v8_10 != null) {
+                        float v13_0;
+                        String v8_11 = v8_10.getHeight();
+                        if ((v8_11 >= v7_2) || (p18.h)) {
+                            if (v8_11 <= v7_2) {
+                                v13_0 = v2_0;
+                            } else {
+                                String v8_12 = this.c;
+                                if (v2_0 <= v8_12) {
+                                } else {
+                                    v13_0 = v2_0;
+                                    do {
+                                        v13_0 -= 1065353216;
+                                        if (v13_0 >= v8_12) {
+                                            v11_2.setTextSize(v13_0);
+                                            v10_2.setTextSize(v13_0);
+                                            android.text.Layout$Alignment v15_0 = android.text.Layout$Alignment.ALIGN_CENTER;
+                                            if (com.mycompany.app.main.MainUtil.k3(p18.l, v11_2, v6_2, v15_0) != null) {
+                                                int v14_4 = com.mycompany.app.main.MainUtil.k3(p18.l, v10_2, v6_2, v15_0);
+                                                if (v14_4 != 0) {
+                                                }
+                                            } else {
+                                                return;
+                                            }
+                                        }
+                                    } while(v14_4.getHeight() >= v7_2);
+                                }
+                            }
+                        } else {
+                            String v8_13 = this.b;
+                            if (v2_0 >= v8_13) {
+                            } else {
+                                v13_0 = v2_0;
+                                do {
+                                    v13_0 += 1065353216;
+                                    if (v13_0 <= v8_13) {
+                                        v11_2.setTextSize(v13_0);
+                                        v10_2.setTextSize(v13_0);
+                                        int v14_6 = android.text.Layout$Alignment.ALIGN_CENTER;
+                                        if (com.mycompany.app.main.MainUtil.k3(p18.l, v11_2, v6_2, v14_6) != null) {
+                                            int v12_16 = com.mycompany.app.main.MainUtil.k3(p18.l, v10_2, v6_2, v14_6);
+                                            if (v12_16 != 0) {
+                                            }
+                                        } else {
+                                            return;
+                                        }
+                                    }
+                                } while(v12_16.getHeight() <= v7_2);
+                            }
+                        }
+                        if (Float.compare(v13_0, v2_0) != 0) {
+                            v11_2.setTextSize(v13_0);
+                            v10_2.setTextSize(v13_0);
+                        }
+                        android.text.Layout$Alignment v7_4 = android.text.Layout$Alignment.ALIGN_CENTER;
+                        float v2_3 = com.mycompany.app.main.MainUtil.k3(p18.l, v11_2, v6_2, v7_4);
+                        if (v2_3 != 0) {
+                            int v6_5 = com.mycompany.app.main.MainUtil.k3(p18.l, v10_2, v6_2, v7_4);
+                            if (v6_5 != 0) {
+                                p18.n = v2_3;
+                                p18.o = v6_5;
+                                int v1_1 = v6_5.getWidth();
+                                float v2_4 = v6_5.getHeight();
+                                int v1_2 = ((float) v1_1);
+                                if ((Float.compare(v1_2, v4_0) != 0) || (Float.compare(((float) v2_4), v5) != 0)) {
+                                    int v1_4 = ((v1_2 - v4_0) / 1073741824);
+                                    float v2_7 = ((((float) v2_4) - v5) / 1073741824);
+                                    v3.left = (v3.left - v1_4);
+                                    v3.right = (v3.right + v1_4);
+                                    v3.top = (v3.top - v2_7);
+                                    v3.bottom = (v3.bottom + v2_7);
+                                    this.A(v3, 0);
+                                } else {
+                                    return;
+                                }
+                            } else {
+                                return;
+                            }
+                        } else {
+                            return;
+                        }
+                    } else {
+                        return;
+                    }
+                } else {
+                    return;
+                }
+            } else {
+                return;
+            }
+        }
+        return;
+    }
+
+    public final void n(android.graphics.Bitmap p27, android.graphics.Canvas p28, com.mycompany.app.ocr.OcrDetector$RectItem p29)
+    {
+        int v1_0 = p27;
+        if (p29 != null) {
+            android.graphics.Bitmap v4_9 = p29.m;
+            if (v4_9 != null) {
+                int v5_16 = this.q;
+                int v7_0 = -1;
+                if (v5_16 != 0) {
+                    if (v5_16 != 1) {
+                        int v5_2 = p29.i;
+                        if (v5_2 != 0) {
+                            v7_0 = v5_2;
+                        }
+                    } else {
+                        v7_0 = -16777216;
+                    }
+                }
+                int v5_7 = com.mycompany.app.ocr.OcrDetector.D(p29.j);
+                if ((v5_7 == 0) && ((!p29.k) && ((p29.h) && (this.q == 2)))) {
+                    if (p27 != null) {
+                        int v2_3 = Math.max(Math.round(v4_9.left), 0);
+                        int v9_5 = Math.min(Math.round(v4_9.right), this.B);
+                        int v10_0 = Math.max(Math.round(v4_9.top), 0);
+                        int[] v11_9 = Math.min(Math.round(v4_9.bottom), this.C);
+                        int v12_3 = (v9_5 - v2_3);
+                        if (v12_3 == 0) {
+                            v12_3 = 1;
+                        }
+                        int v13_6 = this.l;
+                        if ((v13_6 != 0) && (v13_6.length >= v12_3)) {
+                            android.graphics.Bitmap v4_13;
+                            int v13_0 = (v12_3 - 1);
+                            int v14_3 = this.f;
+                            if (v4_9.width() <= (v4_9.height() * 1073741824)) {
+                                v4_13 = 4;
+                            } else {
+                                v4_13 = 8;
+                            }
+                            int v8_3 = android.graphics.Color.red(v7_0);
+                            int v15_2 = android.graphics.Color.green(v7_0);
+                            int v6_9 = android.graphics.Color.blue(v7_0);
+                            int v5_3 = Math.min(Math.round((((float) v10_0) + v14_3)), v11_9);
+                            int v14_0 = v10_0;
+                            int v16 = v14_0;
+                            int v17 = v11_9;
+                            int[] v11_0 = 0;
+                            while (v14_0 < v5_3) {
+                                int v18_1 = v5_3;
+                                int v20 = v12_3;
+                                int v19 = v13_0;
+                                int v0_13 = 0;
+                                int v3_15 = 0;
+                                int v12_6 = 0;
+                                int v13_4 = 0;
+                                int v5_11 = v2_3;
+                                while (v5_11 < v9_5) {
+                                    int v21_1 = p27.getPixel(v5_11, v14_0);
+                                    v12_6 = (android.graphics.Color.red(v21_1) + v12_6);
+                                    v3_15 = (android.graphics.Color.green(v21_1) + v3_15);
+                                    v0_13 = (android.graphics.Color.blue(v21_1) + v0_13);
+                                    v13_4++;
+                                    v5_11 += v4_13;
+                                }
+                                int v5_20 = ((float) v13_4);
+                                int v12_2 = ((int) (((float) v12_6) / v5_20));
+                                int v3_2 = ((int) (((float) v3_15) / v5_20));
+                                int v0_3 = ((int) (((float) v0_13) / v5_20));
+                                if ((v8_3 != v12_2) || ((v15_2 != v3_2) || (v6_9 != v0_3))) {
+                                    int v0_6 = (((v6_9 - v0_3) * (v6_9 - v0_3)) + (((v15_2 - v3_2) * (v15_2 - v3_2)) + ((v8_3 - v12_2) * (v8_3 - v12_2))));
+                                    if (v14_0 != v10_0) {
+                                        if (v0_6 < v11_0) {
+                                            v11_0 = v0_6;
+                                            v10_0 = v14_0;
+                                        }
+                                    } else {
+                                        v11_0 = v0_6;
+                                    }
+                                    v14_0++;
+                                    int v3 = p29;
+                                    v5_3 = v18_1;
+                                    v13_0 = v19;
+                                    v12_3 = v20;
+                                }
+                                int v0_7 = android.graphics.Color.red(v7_0);
+                                int v3_6 = android.graphics.Color.green(v7_0);
+                                android.graphics.Bitmap v4_0 = android.graphics.Color.blue(v7_0);
+                                int v5_4 = v2_3;
+                                int v6_0 = v7_0;
+                                int v8_0 = 0;
+                                int v10_1 = 0;
+                                int[] v11_1 = 0;
+                                int v12_4 = 0;
+                                while (v5_4 < v9_5) {
+                                    int v13_2 = v1_0.getPixel(v5_4, v14_0);
+                                    int v15_0 = android.graphics.Color.red(v13_2);
+                                    int v18_0 = v0_7;
+                                    int v0_11 = android.graphics.Color.green(v13_2);
+                                    int v21_0 = v3_6;
+                                    int v3_14 = android.graphics.Color.blue(v13_2);
+                                    int v22_0 = (v5_4 - v2_3);
+                                    int v24 = v4_0;
+                                    int v23 = v13_2;
+                                    this.l[v22_0] = 0;
+                                    int v28_1 = v14_0;
+                                    if ((p29.f == this.B(v15_0, v0_11, v3_14)) && (p29.g == com.mycompany.app.ocr.OcrDetector.C(v15_0, v0_11, v3_14))) {
+                                        if (v8_0 != 0) {
+                                            v24 = v3_14;
+                                            v3_6 = v0_11;
+                                            v0_7 = v15_0;
+                                        } else {
+                                            v11_1 = v0_11;
+                                            v12_4 = v3_14;
+                                            v24 = v12_4;
+                                            v10_1 = v15_0;
+                                            v6_0 = v23;
+                                            v8_0 = 1;
+                                            v3_6 = v11_1;
+                                            v0_7 = v10_1;
+                                        }
+                                    } else {
+                                        if (v8_0 == 0) {
+                                            this.l[v22_0] = 1;
+                                        }
+                                        v0_7 = v18_0;
+                                        v3_6 = v21_0;
+                                    }
+                                    this.i[v22_0] = v0_7;
+                                    this.j[v22_0] = v3_6;
+                                    this.k[v22_0] = v24;
+                                    v5_4++;
+                                    v1_0 = p27;
+                                    v14_0 = v28_1;
+                                    v4_0 = v24;
+                                }
+                                if (v6_0 != v7_0) {
+                                    int v6_1 = v20;
+                                    int v0_8 = 0;
+                                    while ((v0_8 < v6_1) && (this.l[v0_8] == 1)) {
+                                        this.i[v0_8] = v10_1;
+                                        this.j[v0_8] = v11_1;
+                                        this.k[v0_8] = v12_4;
+                                        v0_8++;
+                                    }
+                                }
+                                int v0_9 = v2_3;
+                                while (v0_9 < v9_5) {
+                                    int v1_4 = (v0_9 - v2_3);
+                                    int v3_10 = (v1_4 - 30);
+                                    int v5_6 = 0;
+                                    int v6_2 = 0;
+                                    int v7_1 = 0;
+                                    int v8_1 = 0;
+                                    while (v3_10 < (v1_4 + 31)) {
+                                        int v10_3;
+                                        int v12_5;
+                                        if (v3_10 >= 0) {
+                                            v12_5 = v19;
+                                            if (v3_10 <= v12_5) {
+                                                v10_3 = v3_10;
+                                            } else {
+                                                v10_3 = v12_5;
+                                            }
+                                        } else {
+                                            v12_5 = v19;
+                                            v10_3 = 0;
+                                        }
+                                        v6_2 += this.i[v10_3];
+                                        v7_1 += this.j[v10_3];
+                                        v8_1 += this.k[v10_3];
+                                        v5_6++;
+                                        v3_10 += 3;
+                                        v19 = v12_5;
+                                    }
+                                    int v3_11 = ((float) v5_6);
+                                    this.l[v1_4] = android.graphics.Color.rgb(((int) (((float) v6_2) / v3_11)), ((int) (((float) v7_1) / v3_11)), ((int) (((float) v8_1) / v3_11)));
+                                    v0_9++;
+                                }
+                                int v10_2 = v16;
+                                int v0_10 = v17;
+                                while (v10_2 < v0_10) {
+                                    int v1_3 = v2_3;
+                                    while (v1_3 < v9_5) {
+                                        p27.setPixel(v1_3, v10_2, this.l[(v1_3 - v2_3)]);
+                                        v1_3++;
+                                    }
+                                    v10_2++;
+                                }
+                            }
+                            v20 = v12_3;
+                            v19 = v13_0;
+                            v14_0 = v10_0;
+                        }
+                        return;
+                    } else {
+                        return;
+                    }
+                } else {
+                    if (this.r != v7_0) {
+                        this.r = v7_0;
+                        this.s.setColor(v7_0);
+                    }
+                    int v1_16 = this.s;
+                    if (v5_7 == 0) {
+                        p28.drawRect(v4_9, v1_16);
+                    } else {
+                        p28.save();
+                        p28.rotate(p29.j, ((v4_9.width() / 1073741824) + v4_9.left), ((v4_9.height() / 1073741824) + v4_9.top));
+                        p28.drawRect(v4_9, v1_16);
+                        p28.restore();
+                    }
+                    return;
+                }
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void p(android.graphics.Canvas p11, com.mycompany.app.ocr.OcrDetector$OcrItem p12)
+    {
+        if (p12 != 0) {
+            android.text.StaticLayout v0 = p12.o;
+            if (v0 != null) {
+                android.graphics.RectF v1_0 = p12.j;
+                if (v1_0 != null) {
+                    int v2_0 = v0.getLineCount();
+                    if (v2_0 >= 2) {
+                        int v2_1 = (v2_0 - 1);
+                        android.graphics.RectF v4_0 = p12.e;
+                        if (this.r != v4_0) {
+                            this.r = v4_0;
+                            this.s.setColor(v4_0);
+                        }
+                        p11.save();
+                        p11.translate(v1_0.left, v1_0.top);
+                        if (com.mycompany.app.ocr.OcrDetector.D(p12.g)) {
+                            p11.rotate(p12.g, (v1_0.width() / 1073741824), (v1_0.height() / 1073741824));
+                        }
+                        float v12_2 = (p12.i / 1073741824);
+                        android.graphics.RectF v1_4 = new android.graphics.RectF();
+                        android.graphics.RectF v3_7 = new android.graphics.RectF();
+                        android.graphics.RectF v4_4 = new android.graphics.RectF();
+                        int v5_2 = 0;
+                        while (v5_2 < v2_1) {
+                            v1_4.left = v0.getLineLeft(v5_2);
+                            v1_4.top = ((float) v0.getLineTop(v5_2));
+                            v1_4.right = v0.getLineRight(v5_2);
+                            v1_4.bottom = ((float) v0.getLineBottom(v5_2));
+                            v1_4.sort();
+                            v5_2++;
+                            v3_7.left = v0.getLineLeft(v5_2);
+                            v3_7.top = ((float) v0.getLineTop(v5_2));
+                            v3_7.right = v0.getLineRight(v5_2);
+                            v3_7.bottom = ((float) v0.getLineBottom(v5_2));
+                            v3_7.sort();
+                            v4_4.left = Math.max(v1_4.left, v3_7.left);
+                            v4_4.top = v1_4.bottom;
+                            android.graphics.Paint v6_18 = Math.min(v1_4.right, v3_7.right);
+                            float v7_2 = v3_7.top;
+                            float v8_1 = (v4_4.left + v12_2);
+                            v4_4.left = v8_1;
+                            float v9_1 = (v4_4.top - v12_2);
+                            v4_4.top = v9_1;
+                            android.graphics.Paint v6_19 = (v6_18 - v12_2);
+                            v4_4.right = v6_19;
+                            float v7_3 = (v7_2 + v12_2);
+                            v4_4.bottom = v7_3;
+                            if ((v8_1 < v6_19) && (v9_1 < v7_3)) {
+                                p11.drawRect(v4_4, this.s);
+                            }
+                        }
+                        p11.restore();
+                        return;
+                    } else {
+                        return;
+                    }
+                } else {
+                    return;
+                }
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final java.util.ArrayList r(com.mycompany.app.ocr.OcrDetector$OcrItem p7)
+    {
+        if (p7 != 0) {
+            java.util.ArrayList v0_1 = new java.util.ArrayList();
+            java.util.Iterator v1_1 = this.I.iterator();
+            while (v1_1.hasNext()) {
+                com.mycompany.app.ocr.OcrDetector$RectItem v2_1 = ((com.mycompany.app.ocr.OcrDetector$RectItem) v1_1.next());
+                if (v2_1 != null) {
+                    if (v2_1.a != p7.a) {
+                        java.util.Iterator v3_1 = p7.b;
+                        if (v3_1 != null) {
+                            java.util.Iterator v3_2 = v3_1.iterator();
+                            while (v3_2.hasNext()) {
+                                if (v2_1.a == ((Integer) v3_2.next()).intValue()) {
+                                    v0_1.add(v2_1);
+                                    break;
+                                }
+                            }
+                        }
+                    } else {
+                        v0_1.add(v2_1);
+                    }
+                }
+            }
+            return v0_1;
+        } else {
+            return 0;
+        }
+    }
+
+    public final void s()
+    {
+        int[] v0_6 = this.I.iterator();
+        int v2 = 0;
+        while (v0_6.hasNext()) {
+            int v4_1;
+            int v3_1 = ((com.mycompany.app.ocr.OcrDetector$RectItem) v0_6.next());
+            if (v3_1 != 0) {
+                int v4_2 = v3_1.m;
+                if (v4_2 != 0) {
+                    int v5_0 = this.f;
+                    int v6_1 = (v4_2.left - v5_0);
+                    v4_2.left = v6_1;
+                    float v7_1 = (v4_2.right + v5_0);
+                    v4_2.right = v7_1;
+                    float v8_1 = (v4_2.top - v5_0);
+                    v4_2.top = v8_1;
+                    float v9_1 = (v4_2.bottom + v5_0);
+                    v4_2.bottom = v9_1;
+                    float v10_1 = (1073741824 * v5_0);
+                    float v11_0 = v3_1.l;
+                    boolean v12_1 = (v11_0 / this.b);
+                    if (v12_1 > 1065353216) {
+                        v10_1 *= v12_1;
+                    }
+                    v3_1.n = v10_1;
+                    boolean v12_2 = v3_1.h;
+                    if ((v12_2) && (v11_0 > this.a)) {
+                        float v10_2 = (v10_1 - v5_0);
+                        if (!v3_1.k) {
+                            v4_2.left = (v6_1 - v10_2);
+                            v4_2.right = (v7_1 + v10_2);
+                        } else {
+                            v4_2.top = (v8_1 - v10_2);
+                            v4_2.bottom = (v9_1 + v10_2);
+                        }
+                    }
+                    if ((!v3_1.k) && ((v12_2) && ((this.q == 2) && (!com.mycompany.app.ocr.OcrDetector.D(v3_1.j))))) {
+                        v4_1 = (Math.min(Math.round(v4_2.right), this.B) - Math.max(Math.round(v4_2.left), 0));
+                        if (v4_1 == 0) {
+                            v4_1 = 1;
+                        }
+                    } else {
+                        v4_1 = 0;
+                    }
+                }
+            }
+            v2 = Math.max(v2, v4_1);
+        }
+        if (v2 != 0) {
+            int[] v0_13 = this.i;
+            if ((v0_13 == null) || (v0_13.length < v2)) {
+                int[] v0_2 = new int[v2];
+                this.i = v0_2;
+            }
+            int[] v0_3 = this.j;
+            if ((v0_3 == null) || (v0_3.length < v2)) {
+                int[] v0_5 = new int[v2];
+                this.j = v0_5;
+            }
+            int[] v0_7 = this.k;
+            if ((v0_7 == null) || (v0_7.length < v2)) {
+                int[] v0_9 = new int[v2];
+                this.k = v0_9;
+            }
+            int[] v0_10 = this.l;
+            if ((v0_10 == null) || (v0_10.length < v2)) {
+                int[] v0_12 = new int[v2];
+                this.l = v0_12;
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void t(int p5, int p6, int p7, int p8, android.graphics.Bitmap p9, com.mycompany.app.ocr.OcrDetector$ColorItem p10)
+    {
+        if ((p7 >= 0) && (p7 < this.C)) {
+            while (p5 < p6) {
+                int v0_4 = p9.getPixel(p5, p7);
+                int v1 = android.graphics.Color.red(v0_4);
+                int v2 = android.graphics.Color.green(v0_4);
+                int v0_1 = android.graphics.Color.blue(v0_4);
+                if (!this.B(v1, v2, v0_1)) {
+                    p10.e = (p10.e + v1);
+                    p10.f = (p10.f + v2);
+                    p10.g = (p10.g + v0_1);
+                    p10.h = (p10.h + 1);
+                } else {
+                    p10.a = (p10.a + v1);
+                    p10.b = (p10.b + v2);
+                    p10.c = (p10.c + v0_1);
+                    p10.d = (p10.d + 1);
+                }
+                if (!p10.i) {
+                    p10.i = (com.mycompany.app.ocr.OcrDetector.C(v1, v2, v0_1) ^ 1);
+                }
+                p5 += p8;
+            }
+        }
+        return;
+    }
+
+    public final android.graphics.Bitmap u(android.graphics.Bitmap p11)
+    {
+        if (com.mycompany.app.main.MainUtil.I5(p11)) {
+            float v4_0;
+            float v3_0;
+            android.graphics.Bitmap v0_2 = p11.getWidth();
+            int v2_1 = p11.getHeight();
+            if (v0_2 <= v2_1) {
+                v3_0 = ((float) v0_2);
+                v4_0 = ((float) v2_1);
+            } else {
+                v3_0 = ((float) v2_1);
+                v4_0 = ((float) v0_2);
+            }
+            float v3_1;
+            float v8_1;
+            float v5 = ((float) v0_2);
+            float v6_0 = ((float) v2_1);
+            if (v4_0 <= 1166016512) {
+                if (v3_0 >= 1149239296) {
+                    v3_1 = v5;
+                } else {
+                    float v3_2 = (1149239296 / v3_0);
+                    float v9_2 = (v5 * v3_2);
+                    v6_0 *= v3_2;
+                    float v4_1 = (v4_0 * v3_2);
+                    if (v4_1 <= 1166016512) {
+                        v3_1 = v9_2;
+                    } else {
+                        v8_1 = (1166016512 / v4_1);
+                        v3_1 = (v9_2 * v8_1);
+                        v6_0 *= v8_1;
+                    }
+                }
+            } else {
+                v8_1 = (1166016512 / v4_0);
+                v3_1 = (v5 * v8_1);
+            }
+            float v4_4;
+            float v4_3 = com.mycompany.app.ocr.OcrDetector.y(com.mycompany.app.pref.PrefAlbum.w);
+            float v3_4 = (v3_1 * v4_3);
+            float v6_1 = (v6_0 * v4_3);
+            if (v0_2 <= v2_1) {
+                v4_4 = v5;
+            } else {
+                v4_4 = ((float) (v0_2 / 2));
+            }
+            this.B = v0_2;
+            this.C = v2_1;
+            this.D = (v5 / v3_4);
+            this.E = (v4_4 / 1149239296);
+            if (Float.compare(v3_4, v5) != 0) {
+                android.graphics.Bitmap v0_5 = com.mycompany.app.main.MainUtil.X2(Math.round(v3_4), Math.round(v6_1), p11);
+                if (com.mycompany.app.main.MainUtil.I5(v0_5)) {
+                    p11 = v0_5;
+                }
+            }
+            return p11;
+        } else {
+            return 0;
+        }
+    }
+
+    public final int w(com.mycompany.app.ocr.OcrDetector$OcrItem p17, com.mycompany.app.ocr.OcrDetector$OcrItem p18, boolean p19)
+    {
+        float v3_1 = p17.j;
+        float v4_1 = p18.j;
+        if ((v3_1 != 0) && (v4_1 != 0)) {
+            float v6_8;
+            if (!p19) {
+                v6_8 = 0;
+            } else {
+                if (p17.h == p18.h) {
+                    if (Math.abs((p17.g - p18.g)) <= 1092616192) {
+                        v6_8 = Math.min(p17.i, p18.i);
+                        boolean v2_2 = Math.abs((p17.i - p18.i));
+                        if ((v2_2 <= v6_8) && (v2_2 <= this.d)) {
+                            if (!p17.h) {
+                                boolean v2_6 = new android.graphics.RectF(v3_1);
+                                float v9_3 = this.d;
+                                v2_6.top = (v2_6.top - v9_3);
+                                v2_6.bottom = (v2_6.bottom + v9_3);
+                                if (android.graphics.RectF.intersects(v2_6, v4_1)) {
+                                    return 32;
+                                }
+                            } else {
+                                if (android.graphics.RectF.intersects(v3_1, v4_1)) {
+                                    return 32;
+                                }
+                            }
+                        } else {
+                            return 0;
+                        }
+                    } else {
+                        return 0;
+                    }
+                } else {
+                    return 0;
+                }
+            }
+            if (!p17.h) {
+                int v1_6 = v3_1.top;
+                boolean v2_9 = v3_1.bottom;
+                float v7_11 = (v2_9 + v6_8);
+                float v8_7 = v4_1.top;
+                float v9_4 = v3_1.left;
+                float v10_3 = v4_1.left;
+                float v3_2 = v3_1.right;
+                float v11_1 = v4_1.right;
+                if ((v1_6 >= v8_7) || (v7_11 <= v8_7)) {
+                    float v4_2 = v4_1.bottom;
+                    float v7_12 = (v1_6 - v6_8);
+                    if ((v2_9 > v4_2) && (v7_12 < v4_2)) {
+                        return com.mycompany.app.ocr.OcrDetector.v(v4_2, v7_12, v9_4, v10_3, v3_2, v11_1, 2, 16, 8, p19);
+                    }
+                } else {
+                    return com.mycompany.app.ocr.OcrDetector.v(v7_11, v8_7, v9_4, v10_3, v3_2, v11_1, 4, 16, 8, p19);
+                }
+            } else {
+                int v1_11 = v3_1.left;
+                boolean v2_10 = v3_1.right;
+                float v7_14 = (v2_10 + v6_8);
+                float v8_0 = v4_1.left;
+                float v9_0 = v3_1.top;
+                float v10_0 = v4_1.top;
+                float v3_0 = v3_1.bottom;
+                float v11_0 = v4_1.bottom;
+                if ((v1_11 >= v8_0) || (v7_14 <= v8_0)) {
+                    float v4_0 = v4_1.right;
+                    float v7_1 = (v1_11 - v6_8);
+                    if ((v2_10 > v4_0) && (v7_1 < v4_0)) {
+                        return com.mycompany.app.ocr.OcrDetector.v(v4_0, v7_1, v9_0, v10_0, v3_0, v11_0, 8, 4, 2, p19);
+                    }
+                } else {
+                    return com.mycompany.app.ocr.OcrDetector.v(v7_14, v8_0, v9_0, v10_0, v3_0, v11_0, 16, 4, 2, p19);
+                }
+            }
+        }
+        return 0;
+    }
+
+    public final void x(int p5, int p6, int p7, int p8, android.graphics.Bitmap p9, com.mycompany.app.ocr.OcrDetector$ColorItem p10)
+    {
+        if ((p7 >= 0) && (p7 < this.B)) {
+            while (p5 < p6) {
+                int v0_4 = p9.getPixel(p7, p5);
+                int v1 = android.graphics.Color.red(v0_4);
+                int v2 = android.graphics.Color.green(v0_4);
+                int v0_1 = android.graphics.Color.blue(v0_4);
+                if (!this.B(v1, v2, v0_1)) {
+                    p10.e = (p10.e + v1);
+                    p10.f = (p10.f + v2);
+                    p10.g = (p10.g + v0_1);
+                    p10.h = (p10.h + 1);
+                } else {
+                    p10.a = (p10.a + v1);
+                    p10.b = (p10.b + v2);
+                    p10.c = (p10.c + v0_1);
+                    p10.d = (p10.d + 1);
+                }
+                if (!p10.i) {
+                    p10.i = (com.mycompany.app.ocr.OcrDetector.C(v1, v2, v0_1) ^ 1);
+                }
+                p5 += p8;
+            }
+        }
+        return;
+    }
+
+    public final void z()
+    {
+        int v0_0 = this.P;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.P = 0;
+        }
+        return;
+    }
+}

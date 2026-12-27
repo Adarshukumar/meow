@@ -1,0 +1,163 @@
+package com.mycompany.app.db.book;
+public class DbTabThumb extends android.database.sqlite.SQLiteOpenHelper {
+    public static com.mycompany.app.db.book.DbTabThumb c;
+
+    public static java.io.File a(android.content.Context p16, String p17)
+    {
+        if ((p16 != null) && (!android.text.TextUtils.isEmpty(p17))) {
+            int v7_2 = 0;
+            try {
+                java.io.OutputStream v14;
+                java.io.BufferedWriter v13_1;
+                int v7_0;
+                int v8_1 = com.mycompany.app.db.DbUtil.g(com.mycompany.app.db.book.DbTabThumb.b(p16).getWritableDatabase(), "DbTabThumb_table", 0, 0, 0, 0);
+                try {
+                    if ((v8_1 == 0) || (!v8_1.moveToFirst())) {
+                        v7_0 = 0;
+                        v13_1 = 0;
+                        v14 = 0;
+                        if (v8_1 != 0) {
+                            v8_1.close();
+                        }
+                        if (v13_1 != null) {
+                            try {
+                                v13_1.close();
+                            } catch (Exception v0_21) {
+                                v0_21.printStackTrace();
+                            }
+                        }
+                        if (v14 != null) {
+                            try {
+                                v14.close();
+                            } catch (Exception v0_0) {
+                                v0_0.printStackTrace();
+                            }
+                        }
+                        if (v7_0 != 0) {
+                            return new java.io.File(p17);
+                        } else {
+                            Exception v0_4 = new java.io.File(p17);
+                            if (v0_4.exists()) {
+                                v0_4.delete();
+                            }
+                            return 0;
+                        }
+                    } else {
+                        int v9_1 = v8_1.getColumnIndex("_secret");
+                        int v10_1 = v8_1.getColumnIndex("_uid");
+                        int v11_1 = v8_1.getColumnIndex("_tkey");
+                        int v12_1 = v8_1.getColumnIndex("_thumb");
+                        v13_1 = 0;
+                        v14 = 0;
+                        while(true) {
+                            if (v13_1 != null) {
+                                if (com.mycompany.app.main.MainUtil.Z(v13_1)) {
+                                    if (com.mycompany.app.main.MainUtil.Y(v13_1, "_secret", v8_1.getInt(v9_1))) {
+                                        if (com.mycompany.app.main.MainUtil.a0(v13_1, "_uid", v8_1.getLong(v10_1))) {
+                                            if (com.mycompany.app.main.MainUtil.b0(v13_1, "_tkey", v8_1.getString(v11_1))) {
+                                                if (com.mycompany.app.main.MainUtil.X(v13_1, "_thumb", v8_1.getBlob(v12_1))) {
+                                                    try {
+                                                        if (!v8_1.moveToNext()) {
+                                                            break;
+                                                        }
+                                                        v7_2 = 0;
+                                                    } catch (Exception v0_6) {
+                                                        v7_0 = 1;
+                                                        v0_6.printStackTrace();
+                                                    }
+                                                }
+                                            } else {
+                                            }
+                                        } else {
+                                        }
+                                    } else {
+                                    }
+                                } else {
+                                }
+                            } else {
+                                try {
+                                    v14 = com.mycompany.app.main.MainUtil.a1(p17, v7_2);
+                                    v13_1 = new java.io.BufferedWriter(new java.io.OutputStreamWriter(v14, java.nio.charset.StandardCharsets.UTF_8));
+                                } catch (Exception v0_10) {
+                                    v0_10.printStackTrace();
+                                }
+                                if (v13_1 != null) {
+                                }
+                            }
+                            v7_0 = 0;
+                        }
+                        v7_0 = 1;
+                    }
+                } catch (Exception v0_6) {
+                    v7_0 = 0;
+                    v13_1 = 0;
+                    v14 = 0;
+                }
+            } catch (Exception v0_6) {
+                v7_0 = 0;
+                v8_1 = 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public static com.mycompany.app.db.book.DbTabThumb b(android.content.Context p5)
+    {
+        if (com.mycompany.app.db.book.DbTabThumb.c == null) {
+            if (com.mycompany.app.db.book.DbTabThumb.c == null) {
+                com.mycompany.app.db.book.DbTabThumb.c = new com.mycompany.app.db.book.DbTabThumb(com.mycompany.app.main.MainUtil.Q(p5), "DbTabThumb.db", 0, 1);
+            }
+        }
+        return com.mycompany.app.db.book.DbTabThumb.c;
+    }
+
+    public static android.graphics.Bitmap d(android.content.Context p8, long p9)
+    {
+        if ((p8 != null) && (p9 > 0)) {
+            try {
+                byte[] v9_4;
+                android.graphics.Bitmap v8_2 = com.mycompany.app.db.DbUtil.g(com.mycompany.app.db.book.DbTabThumb.b(p8).getWritableDatabase(), "DbTabThumb_table", new String[] {"_thumb"}), "_uid=?", new String[] {Long.toString(p9)}), 0);
+                try {
+                    if ((v8_2 == null) || (!v8_2.moveToFirst())) {
+                        v9_4 = 0;
+                        if (v8_2 != null) {
+                            v8_2.close();
+                        }
+                        if ((v9_4 != null) && (v9_4.length > 0)) {
+                            return com.mycompany.app.main.BitmapUtil.a(v9_4, v9_4.length);
+                        }
+                    } else {
+                        v9_4 = v8_2.getBlob(v8_2.getColumnIndex("_thumb"));
+                    }
+                } catch (byte[] v9_2) {
+                    v9_2.printStackTrace();
+                }
+            } catch (byte[] v9_2) {
+                v8_2 = 0;
+            }
+        }
+        return 0;
+    }
+
+    public static void e(android.content.Context p1, String p2, String[] p3)
+    {
+        if (p1 != null) {
+            com.mycompany.app.db.DbUtil.a(com.mycompany.app.db.book.DbTabThumb.b(p1).getWritableDatabase(), "DbTabThumb_table", p2, p3);
+        }
+        return;
+    }
+
+    public final void onCreate(android.database.sqlite.SQLiteDatabase p2)
+    {
+        p2.execSQL("CREATE TABLE DbTabThumb_table (_id INTEGER PRIMARY KEY, _secret INTEGER, _uid INTEGER, _tkey TEXT, _thumb BLOB, _rsv1 TEXT, _rsv2 TEXT, _rsv3 TEXT, _rsv4 INTEGER, _rsv5 INTEGER, _rsv6 INTEGER);");
+        return;
+    }
+
+    public final void onUpgrade(android.database.sqlite.SQLiteDatabase p1, int p2, int p3)
+    {
+        p1.execSQL("DROP TABLE IF EXISTS DbTabThumb_table");
+        p1.execSQL("CREATE TABLE DbTabThumb_table (_id INTEGER PRIMARY KEY, _secret INTEGER, _uid INTEGER, _tkey TEXT, _thumb BLOB, _rsv1 TEXT, _rsv2 TEXT, _rsv3 TEXT, _rsv4 INTEGER, _rsv5 INTEGER, _rsv6 INTEGER);");
+        return;
+    }
+}

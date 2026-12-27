@@ -1,0 +1,113 @@
+package com.mycompany.app.view;
+public class MyPlayerView extends android.view.TextureView {
+    public android.content.Context c;
+    public com.mycompany.app.view.MyPlayerView$PlayerViewListener j;
+    public android.net.Uri k;
+    public String l;
+    public android.view.Surface m;
+    public android.media.MediaPlayer n;
+    public com.mycompany.app.view.MyPlayerView$PlayTask o;
+    public boolean p;
+    public int q;
+    public int r;
+    public int s;
+    public int t;
+    public android.media.MediaPlayer u;
+
+    public MyPlayerView(com.mycompany.app.main.MainActivity p1)
+    {
+        super(p1);
+        super.c = p1;
+        super.setSurfaceTextureListener(new com.mycompany.app.view.MyPlayerView$1(super));
+        return;
+    }
+
+    public static void a(com.mycompany.app.view.MyPlayerView p5)
+    {
+        float v0_0 = p5.n;
+        if (v0_0 != 0) {
+            float v0_1 = v0_0.getVideoWidth();
+            float v1_3 = p5.n.getVideoHeight();
+            if ((v0_1 != 0) && (v1_3 != 0)) {
+                float v2_0 = p5.getParent();
+                if ((v2_0 != 0) && ((v2_0 instanceof android.view.ViewGroup))) {
+                    float v2_1 = ((android.view.ViewGroup) v2_0);
+                    int v3_1 = v2_1.getWidth();
+                    float v2_2 = v2_1.getHeight();
+                    if ((v3_1 != 0) && ((v2_2 != 0) && ((p5.q != v3_1) || ((p5.r != v2_2) || ((p5.s != v0_1) || (p5.t != v1_3)))))) {
+                        p5.q = v3_1;
+                        p5.r = v2_2;
+                        p5.s = v0_1;
+                        p5.t = v1_3;
+                        float v1_1 = (((float) v1_3) / ((float) v0_1));
+                        float v0_5 = ((int) (((float) v3_1) * v1_1));
+                        if (v0_5 <= v2_2) {
+                            v2_2 = v0_5;
+                        } else {
+                            v3_1 = ((int) (((float) v2_2) / v1_1));
+                        }
+                        com.mycompany.app.view.MyPlayerView$PlayerViewListener v5_1 = p5.j;
+                        if (v5_1 != null) {
+                            v5_1.a(v3_1, v2_2);
+                        }
+                    }
+                }
+            }
+        }
+        return;
+    }
+
+    public final void b(android.net.Uri p2, String p3)
+    {
+        this.k = p2;
+        this.l = p3;
+        if ((p2 != null) && ((this.n == null) && (this.m != null))) {
+            this.p = 0;
+            com.mycompany.app.view.MyPlayerView$PlayTask v2_15 = this.j;
+            if (v2_15 != null) {
+                v2_15.b(1);
+            }
+            com.mycompany.app.view.MyPlayerView$PlayTask v2_2 = new android.media.MediaPlayer();
+            this.n = v2_2;
+            v2_2.setSurface(this.m);
+            this.n.setOnPreparedListener(new com.mycompany.app.view.MyPlayerView$2(this));
+            this.n.setOnSeekCompleteListener(new com.mycompany.app.view.MyPlayerView$3(this));
+            this.n.setOnVideoSizeChangedListener(new com.mycompany.app.view.MyPlayerView$4(this));
+            this.n.setOnCompletionListener(new com.mycompany.app.view.MyPlayerView$5(this));
+            this.n.setOnErrorListener(new com.mycompany.app.view.MyPlayerView$6(this));
+            com.mycompany.app.view.MyPlayerView$PlayTask v2_9 = this.o;
+            if (v2_9 != null) {
+                v2_9.c = 1;
+            }
+            this.o = 0;
+            com.mycompany.app.view.MyPlayerView$PlayTask v2_12 = new com.mycompany.app.view.MyPlayerView$PlayTask(this);
+            this.o = v2_12;
+            v2_12.b(this.c);
+        }
+        return;
+    }
+
+    public final void c()
+    {
+        android.content.Context v0_0 = this.o;
+        if (v0_0 != null) {
+            v0_0.c = 1;
+        }
+        this.o = 0;
+        com.mycompany.app.view.MyPlayerView$8 v1_3 = this.n;
+        this.u = v1_3;
+        this.n = 0;
+        if (v1_3 != null) {
+            com.mycompany.app.main.MainApp.H(this.c, new com.mycompany.app.view.MyPlayerView$8(this));
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public void setListener(com.mycompany.app.view.MyPlayerView$PlayerViewListener p1)
+    {
+        this.j = p1;
+        return;
+    }
+}

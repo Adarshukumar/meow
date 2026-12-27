@@ -1,0 +1,431 @@
+package com.mycompany.app.main;
+public class MainMusicActivity extends com.mycompany.app.main.MainActivity {
+    public static final synthetic int i1;
+    public android.content.Context N0;
+    public android.net.Uri O0;
+    public String P0;
+    public com.mycompany.app.view.MyButtonImage Q0;
+    public com.mycompany.app.view.MyButtonImage R0;
+    public android.widget.TextView S0;
+    public android.widget.SeekBar T0;
+    public android.widget.TextView U0;
+    public android.widget.TextView V0;
+    public boolean W0;
+    public android.media.MediaPlayer X0;
+    public com.mycompany.app.main.MainMusicActivity$PlayTask Y0;
+    public boolean Z0;
+    public boolean a1;
+    public boolean b1;
+    public int c1;
+    public com.mycompany.app.main.MainMusicActivity$EventHandler d1;
+    public com.mycompany.app.main.MainMusicActivity$EventReceiver e1;
+    public boolean f1;
+    public android.media.MediaPlayer g1;
+    public final android.widget.SeekBar$OnSeekBarChangeListener h1;
+
+    public MainMusicActivity()
+    {
+        this.h1 = new com.mycompany.app.main.MainMusicActivity$10(this);
+        return;
+    }
+
+    public final void j0()
+    {
+        com.mycompany.app.main.MainMusicActivity$EventReceiver v0_0 = this.d1;
+        if (v0_0 != null) {
+            v0_0.removeMessages(0);
+            this.d1 = 0;
+        }
+        com.mycompany.app.main.MainMusicActivity$EventReceiver v0_1 = this.e1;
+        if (v0_1 != null) {
+            this.unregisterReceiver(v0_1);
+            this.e1 = 0;
+        }
+        this.n0();
+        return;
+    }
+
+    public final void k0()
+    {
+        if (!this.a1) {
+            if ((!this.Z0) || ((this.b1) || (!this.X0.isPlaying()))) {
+                this.b1 = 0;
+                this.o0(1, 0);
+            } else {
+                this.b1 = 1;
+                this.o0(0, 0);
+            }
+        } else {
+            this.l0();
+        }
+        return;
+    }
+
+    public final void l0()
+    {
+        this.n0();
+        com.mycompany.app.main.MainMusicActivity$PlayTask v0_4 = new android.media.MediaPlayer();
+        this.X0 = v0_4;
+        v0_4.setOnPreparedListener(new com.mycompany.app.main.MainMusicActivity$4(this));
+        this.X0.setOnSeekCompleteListener(new com.mycompany.app.main.MainMusicActivity$5(this));
+        this.X0.setOnCompletionListener(new com.mycompany.app.main.MainMusicActivity$6(this));
+        this.X0.setOnErrorListener(new com.mycompany.app.main.MainMusicActivity$7(this));
+        com.mycompany.app.main.MainMusicActivity$PlayTask v0_3 = this.Y0;
+        if (v0_3 != null) {
+            v0_3.c = 1;
+        }
+        this.Y0 = 0;
+        com.mycompany.app.main.MainMusicActivity$PlayTask v0_7 = new com.mycompany.app.main.MainMusicActivity$PlayTask(this);
+        this.Y0 = v0_7;
+        v0_7.b(this.N0);
+        return;
+    }
+
+    public final void m0(int p7)
+    {
+        if (this.T0 != null) {
+            android.widget.TextView v0_7;
+            if (this.Z0) {
+                v0_7 = this.X0.getDuration();
+                if (v0_7 < null) {
+                    v0_7 = 0;
+                }
+            }
+            if (v0_7 > null) {
+                if (v0_7 >= 1000) {
+                    this.T0.setMax(1000);
+                    String v7_4 = Math.round(((((float) p7) / 1148846080) * ((float) v0_7)));
+                    long v2_3 = ((long) v0_7);
+                    this.U0.setText(com.mycompany.app.main.MainUtil.h2(v2_3, v2_3));
+                    this.V0.setText(com.mycompany.app.main.MainUtil.h2(v2_3, ((long) v7_4)));
+                } else {
+                    this.T0.setMax(1);
+                    this.U0.setText("00:01");
+                    this.V0.setText("00:00");
+                }
+            } else {
+                this.p0();
+                this.T0.setMax(0);
+                this.U0.setText("00:00");
+                this.V0.setText("00:00");
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void n0()
+    {
+        com.mycompany.app.main.MainMusicActivity$8 v0_0 = this.Y0;
+        if (v0_0 != null) {
+            v0_0.c = 1;
+        }
+        this.Y0 = 0;
+        this.Z0 = 0;
+        this.a1 = 0;
+        this.b1 = 0;
+        this.c1 = -1;
+        android.media.MediaPlayer v1_1 = this.X0;
+        this.g1 = v1_1;
+        this.X0 = 0;
+        if (v1_1 != null) {
+            this.b0(new com.mycompany.app.main.MainMusicActivity$8(this));
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void o0(boolean p3, boolean p4)
+    {
+        String v0_0 = this.X0;
+        if ((v0_0 != null) && (this.Z0)) {
+            if (p3 == null) {
+                if (v0_0.isPlaying()) {
+                    this.X0.pause();
+                }
+            } else {
+                if (!this.b1) {
+                    this.c1 = -1;
+                    this.f1 = 1;
+                    android.widget.SeekBar v3_5 = new android.content.Intent("com.mycompany.app.soulbrowser.ACTION_MUSIC_PAUSE");
+                    v3_5.setPackage(this.getPackageName());
+                    this.sendBroadcast(v3_5);
+                    if (!this.X0.isPlaying()) {
+                        this.X0.start();
+                    }
+                }
+            }
+            if (p4 != null) {
+                android.widget.SeekBar v3_9 = this.T0;
+                if (v3_9 != null) {
+                    v3_9.post(new com.mycompany.app.main.MainMusicActivity$9(this));
+                } else {
+                    return;
+                }
+            } else {
+                this.q0();
+                return;
+            }
+        }
+        return;
+    }
+
+    public final void onCreate(android.os.Bundle p3)
+    {
+        super.onCreate(p3);
+        this.N0 = this.getApplicationContext();
+        android.content.IntentFilter v3_45 = this.getIntent().getData();
+        this.O0 = v3_45;
+        if (v3_45 != null) {
+            com.mycompany.app.main.MainUtil.A7(this.N0);
+            android.content.IntentFilter v3_11 = this.getWindow();
+            if (v3_11 != null) {
+                com.mycompany.app.main.MainMusicActivity$EventReceiver v0_12 = v3_11.getAttributes();
+                v0_12.gravity = 80;
+                v3_11.setAttributes(v0_12);
+            }
+            this.setContentView(com.mycompany.app.soulbrowser.R$layout.music_dialog);
+            this.Q0 = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_play));
+            this.R0 = ((com.mycompany.app.view.MyButtonImage) this.findViewById(com.mycompany.app.soulbrowser.R$id.icon_close));
+            this.S0 = ((android.widget.TextView) this.findViewById(com.mycompany.app.soulbrowser.R$id.name_view));
+            this.T0 = ((android.widget.SeekBar) this.findViewById(com.mycompany.app.soulbrowser.R$id.seek_bar));
+            this.U0 = ((android.widget.TextView) this.findViewById(com.mycompany.app.soulbrowser.R$id.total_time));
+            this.V0 = ((android.widget.TextView) this.findViewById(com.mycompany.app.soulbrowser.R$id.current_time));
+            if (!com.mycompany.app.main.MainApp.B1) {
+                this.Q0.setImageResource(com.mycompany.app.soulbrowser.R$drawable.baseline_play_arrow_black_24);
+                this.R0.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_close_black_24);
+                this.S0.setTextColor(-16777216);
+                this.U0.setTextColor(-16777216);
+                this.V0.setTextColor(-16777216);
+                this.T0.setProgressDrawable(com.mycompany.app.main.MainUtil.R(this.N0, com.mycompany.app.soulbrowser.R$drawable.seek_progress_b));
+                this.T0.setThumb(com.mycompany.app.main.MainUtil.R(this.N0, com.mycompany.app.soulbrowser.R$drawable.seek_thumb_b));
+            } else {
+                this.Q0.setImageResource(com.mycompany.app.soulbrowser.R$drawable.baseline_play_arrow_dark_24);
+                this.R0.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_close_dark_24);
+                this.S0.setTextColor(-328966);
+                this.U0.setTextColor(-328966);
+                this.V0.setTextColor(-328966);
+                this.T0.setProgressDrawable(com.mycompany.app.main.MainUtil.R(this.N0, com.mycompany.app.soulbrowser.R$drawable.seek_progress_d));
+                this.T0.setThumb(com.mycompany.app.main.MainUtil.R(this.N0, com.mycompany.app.soulbrowser.R$drawable.seek_thumb_d));
+            }
+            this.T0.setSplitTrack(0);
+            this.Q0.setOnClickListener(new com.mycompany.app.main.MainMusicActivity$1(this));
+            this.R0.setOnClickListener(new com.mycompany.app.main.MainMusicActivity$2(this));
+            this.T0.setMax(1000);
+            this.T0.setOnSeekBarChangeListener(this.h1);
+            this.T0.setOnTouchListener(new com.mycompany.app.main.MainMusicActivity$3(this));
+            this.d1 = new com.mycompany.app.main.MainMusicActivity$EventHandler(this);
+            if (this.e1 == null) {
+                this.e1 = new com.mycompany.app.main.MainMusicActivity$EventReceiver(this);
+                android.content.IntentFilter v3_15 = new android.content.IntentFilter();
+                v3_15.addAction("com.mycompany.app.soulbrowser.ACTION_MUSIC_PAUSE");
+                androidx.core.content.ContextCompat.j(this, this.e1, v3_15);
+            }
+            this.l0();
+            return;
+        } else {
+            com.mycompany.app.main.MainUtil.x7(this, com.mycompany.app.soulbrowser.R$string.invalid_path);
+            this.finish();
+            return;
+        }
+    }
+
+    public final void onDestroy()
+    {
+        super.onDestroy();
+        this.j0();
+        com.mycompany.app.view.MyButtonImage v0_0 = this.Q0;
+        if (v0_0 != null) {
+            v0_0.h();
+            this.Q0 = 0;
+        }
+        com.mycompany.app.view.MyButtonImage v0_1 = this.R0;
+        if (v0_1 != null) {
+            v0_1.h();
+            this.R0 = 0;
+        }
+        this.N0 = 0;
+        this.O0 = 0;
+        this.P0 = 0;
+        this.S0 = 0;
+        this.T0 = 0;
+        this.U0 = 0;
+        this.V0 = 0;
+        return;
+    }
+
+    public final boolean onKeyDown(int p4, android.view.KeyEvent p5)
+    {
+        if ((p4 == 79) || (p4 == 85)) {
+            if (!this.W0) {
+                this.k0();
+                return 1;
+            } else {
+                return 1;
+            }
+        } else {
+            if (p4 != 86) {
+                if (p4 == 126) {
+                    if (!this.W0) {
+                        this.b1 = 0;
+                        this.o0(1, 0);
+                        return 1;
+                    } else {
+                        return 1;
+                    }
+                } else {
+                    if (p4 != 127) {
+                        return super.onKeyDown(p4, p5);
+                    }
+                }
+            }
+            if (!this.W0) {
+                this.b1 = 1;
+                this.o0(0, 0);
+                return 1;
+            } else {
+                return 1;
+            }
+        }
+    }
+
+    public final void onPause()
+    {
+        super.onPause();
+        if (this.isFinishing()) {
+            this.j0();
+            com.mycompany.app.main.MainApp.K1 = 0;
+        }
+        return;
+    }
+
+    public final void onResume()
+    {
+        super.onResume();
+        return;
+    }
+
+    public final void p0()
+    {
+        com.mycompany.app.view.MyButtonImage v0_0 = this.Q0;
+        if (v0_0 != null) {
+            if (!this.a1) {
+                if (!this.b1) {
+                    int v1_0;
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        v1_0 = com.mycompany.app.soulbrowser.R$drawable.baseline_pause_black_24;
+                    } else {
+                        v1_0 = com.mycompany.app.soulbrowser.R$drawable.baseline_pause_dark_24;
+                    }
+                    v0_0.setImageResource(v1_0);
+                    this.Q0.setVisibility(0);
+                } else {
+                    int v1_2;
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        v1_2 = com.mycompany.app.soulbrowser.R$drawable.baseline_play_arrow_black_24;
+                    } else {
+                        v1_2 = com.mycompany.app.soulbrowser.R$drawable.baseline_play_arrow_dark_24;
+                    }
+                    v0_0.setImageResource(v1_2);
+                    this.Q0.setVisibility(0);
+                }
+            } else {
+                int v1_5;
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    v1_5 = com.mycompany.app.soulbrowser.R$drawable.outline_error_black_24;
+                } else {
+                    v1_5 = com.mycompany.app.soulbrowser.R$drawable.outline_error_dark_24;
+                }
+                v0_0.setImageResource(v1_5);
+                this.Q0.setVisibility(0);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void q0()
+    {
+        android.widget.TextView v0_0 = this.d1;
+        if ((v0_0 != null) && (this.T0 != null)) {
+            v0_0.removeMessages(0);
+            if (!this.W0) {
+                if (!this.a1) {
+                    if ((this.Z0) && (this.c1 == -1)) {
+                        android.widget.TextView v0_6;
+                        this.p0();
+                        if (this.Z0) {
+                            v0_6 = this.X0.getDuration();
+                            if (v0_6 < null) {
+                                v0_6 = 0;
+                            }
+                        }
+                        int v3_1;
+                        if (this.Z0) {
+                            v3_1 = this.c1;
+                            if (v3_1 == -1) {
+                                int v2_4 = this.X0;
+                                if (v2_4 != 0) {
+                                    v3_1 = v2_4.getCurrentPosition();
+                                    if (v3_1 < 0) {
+                                        v3_1 = 0;
+                                    }
+                                }
+                            }
+                        }
+                        this.d1.sendEmptyMessageDelayed(0, ((long) (1000 - (v3_1 % 1000))));
+                        if (v0_6 > null) {
+                            if (v0_6 >= 1000) {
+                                this.T0.setMax(1000);
+                                if (v3_1 <= v0_6) {
+                                    this.T0.setProgress(Math.round(((((float) v3_1) * 1148846080) / ((float) v0_6))));
+                                } else {
+                                    this.T0.setProgress(1000);
+                                }
+                                long v4_5 = ((long) v0_6);
+                                this.U0.setText(com.mycompany.app.main.MainUtil.h2(v4_5, v4_5));
+                                this.V0.setText(com.mycompany.app.main.MainUtil.h2(v4_5, ((long) v3_1)));
+                            } else {
+                                this.T0.setMax(v0_6);
+                                if (v3_1 <= v0_6) {
+                                    this.T0.setProgress(v3_1);
+                                } else {
+                                    this.T0.setProgress(v0_6);
+                                }
+                                this.U0.setText("00:01");
+                                this.V0.setText("00:00");
+                            }
+                        } else {
+                            this.T0.setMax(0);
+                            this.T0.setProgress(0);
+                            this.U0.setText("00:00");
+                            this.V0.setText("00:00");
+                        }
+                        return;
+                    } else {
+                        android.widget.TextView v0_18 = com.mycompany.app.main.MainUtil.h2(((long) 0), ((long) 0));
+                        this.T0.setMax(0);
+                        this.T0.setProgress(0);
+                        this.U0.setText(v0_18);
+                        this.V0.setText(v0_18);
+                        this.d1.sendEmptyMessageDelayed(0, 1000);
+                    }
+                } else {
+                    this.p0();
+                    android.widget.TextView v0_2 = com.mycompany.app.main.MainUtil.h2(((long) 0), ((long) 0));
+                    this.T0.setMax(0);
+                    this.T0.setProgress(0);
+                    this.U0.setText(v0_2);
+                    this.V0.setText(v0_2);
+                    return;
+                }
+            } else {
+                return;
+            }
+        }
+        return;
+    }
+}

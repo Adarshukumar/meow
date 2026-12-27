@@ -1,0 +1,329 @@
+package com.mycompany.app.dialog;
+public class DialogSetFilter extends com.mycompany.app.view.MyDialogBottom {
+    public static final String[][] g0;
+    public static final String[][] h0;
+    public static final String[][] i0;
+    public com.mycompany.app.main.MainActivity S;
+    public android.content.Context T;
+    public com.mycompany.app.dialog.DialogSetFilter$SetFilterListener U;
+    public final boolean V;
+    public boolean[] W;
+    public android.widget.ImageView X;
+    public android.widget.TextView Y;
+    public android.widget.TextView Z;
+    public com.mycompany.app.view.MyButtonCheck a0;
+    public com.mycompany.app.view.MyRecyclerView b0;
+    public com.mycompany.app.view.MyLineText c0;
+    public com.mycompany.app.setting.SettingListAdapter d0;
+    public com.mycompany.app.view.MyDialogBottom e0;
+    public com.mycompany.app.dialog.DialogWebView f0;
+
+    static DialogSetFilter()
+    {
+        String[] v5_36 = new String[][45];
+        v5_36[0] = new String[] {"EasyList", "https://easylist-downloads.adblockplus.org/easylist.txt", "abp", 0});
+        v5_36[1] = new String[] {"EasyPrivacy", "https://easylist-downloads.adblockplus.org/easyprivacy.txt", "abp", 0});
+        v5_36[2] = new String[] {"EasyList Cookie List", "https://easylist-downloads.adblockplus.org/fanboy-cookiemonster.txt", "abp", 0});
+        v5_36[3] = new String[] {"Fanboy\'s Annoyance List", "https://easylist-downloads.adblockplus.org/fanboy-annoyance.txt", "abp", 0});
+        v5_36[4] = new String[] {"Fanboy\'s Notifications Blocking List", "https://easylist-downloads.adblockplus.org/fanboy-notifications.txt", "abp", 0});
+        v5_36[5] = new String[] {"Fanboy\'s Social Blocking List", "https://easylist-downloads.adblockplus.org/fanboy-social.txt", "abp", 0});
+        v5_36[6] = new String[] {"ABP filters", "https://easylist-downloads.adblockplus.org/abp-filters-anti-cv.txt", "https://github.com/abp-filters/abp-filters-anti-cv", 0});
+        v5_36[7] = new String[] {"CPBL Filters for Adblock Plus", "https://raw.githubusercontent.com/bongochong/CombinedPrivacyBlockLists/master/cpbl-abp-list.txt", "https://git.io/JTTLB", 0});
+        v5_36[8] = new String[] {"NoCoin", "https://raw.githubusercontent.com/hoshsadiq/adblock-nocoin-list/master/nocoin.txt", "https://github.com/hoshsadiq/adblock-nocoin-list", 0});
+        v5_36[9] = new String[] {"Spam404", "https://raw.githubusercontent.com/Spam404/lists/master/adblock-list.txt", "https://www.spam404.com", 0});
+        v5_36[10] = new String[] {"ABPindo", "https://easylist-downloads.adblockplus.org/abpindo.txt", "https://github.com/ABPindo/indonesianadblockrules", "Bahasa Indonesia, Melayu"});
+        v5_36[11] = new String[] {"EasyList Czech and Slovak", "https://raw.github.com/tomasko126/easylistczechandslovak/master/filters.txt", "https://adblock.sk", "\u010ce\u0161tina, Sloven\u010dina"});
+        v5_36[12] = new String[] {"EasyList Germany", "https://easylist-downloads.adblockplus.org/easylistgermany.txt", "abp", "Deutsch"});
+        v5_36[13] = new String[] {"Raajje Adlist", "https://raw.githubusercontent.com/evenxzero/Raajje-AdList/master/filter.txt", "https://github.com/evenxzero/Raajje-AdList", "Dhivehi"});
+        v5_36[14] = new String[] {"Eesti saitidele kohandatud filter", "https://adblock.ee/list.php", "https://adblock.ee", "Eesti keel"});
+        v5_36[15] = new String[] {"Estonian filters by Gurud.ee", "https://gurud.ee/ab.txt", "https://gurud.ee", "Eesti keel"});
+        v5_36[16] = new String[] {"Peter Lowe\'s list", "https://pgl.yoyo.org/adservers/serverlist.php?hostformat=adblockplus&mimetype=plaintext", "https://pgl.yoyo.org/adservers", "English"});
+        v5_36[17] = new String[] {"Colombian filters by yecarrillo", "https://raw.githubusercontent.com/yecarrillo/adblock-colombia/master/adblock_co.txt", "https://github.com/yecarrillo/adblock-colombia", "Espa\u00f1ol"});
+        v5_36[18] = new String[] {"EasyList Spanish", "https://easylist-downloads.adblockplus.org/easylistspanish.txt", "abp", "Espa\u00f1ol"});
+        v5_36[19] = new String[] {"Tiswagos Liri AdBlockList", "https://raw.githubusercontent.com/Xaival/AdBlockList/main/Adblock_list.txt", "https://github.com/Xaival/AdBlockList", "Espa\u00f1ol"});
+        v5_36[20] = new String[] {"Liste FR", "https://easylist-downloads.adblockplus.org/liste_fr.txt", "https://forums.lanik.us/viewforum.php?f=91", "Fran\u00e7ais"});
+        v5_36[21] = new String[] {"EasyList Italy", "https://easylist-downloads.adblockplus.org/easylistitaly.txt", "abp", "Italiano"});
+        v5_36[22] = new String[] {"Xfiles", "https://raw.githubusercontent.com/gioxx/xfiles/master/filtri.txt", "https://xfiles.noads.it", "Italiano"});
+        v5_36[23] = new String[] {"Icelandic ABP List", "https://adblock.gardar.net/is.abp.txt", "https://adblock.gardar.net", "\u00cdslenska"});
+        v5_36[24] = new String[] {"Latvian List", "https://raw.githubusercontent.com/Latvian-List/adblock-latvian/master/lists/latvian-list.txt", "https://github.com/Latvian-List/adblock-latvian", "Latvie\u0161u valoda"});
+        v5_36[25] = new String[] {"EasyList Lithuania", "https://easylist-downloads.adblockplus.org/easylistlithuania.txt", "https://github.com/EasyList-Lithuania/easylist_lithuania", "Lietuvi\u0173 kalba"});
+        v5_36[26] = new String[] {"hufilter", "https://raw.githubusercontent.com/hufilter/hufilter/master/hufilter-abp.txt", "https://github.com/hufilter/hufilter/wiki", "Magyar"});
+        v5_36[27] = new String[] {"EasyList Dutch", "https://easylist-downloads.adblockplus.org/easylistdutch.txt", "abp", "Nederlands"});
+        v5_36[28] = new String[] {"Dandelion Sprout\'s Nordic Filters", "https://raw.githubusercontent.com/DandelionSprout/adfilt/master/NorwegianExperimentalList%20alternate%20versions/NordicFiltersABP-Inclusion.txt", "https://github.com/DandelionSprout/adfilt", "Norsk, Norsk, Norsk, Dansk, \u00cdslenska, F\u00f8royskt, Kalaallisut"});
+        v5_36[29] = new String[] {"EasyList Polish", "https://easylist-downloads.adblockplus.org/easylistpolish.txt", "abp", "Polski"});
+        v5_36[30] = new String[] {"EasyList Portuguese", "https://easylist-downloads.adblockplus.org/easylistportuguese.txt", "abp", "Portugu\u00eas"});
+        v5_36[31] = new String[] {"RU AdList", "https://easylist-downloads.adblockplus.org/advblock.txt", "https://forums.lanik.us/viewforum.php?f=102", "\u0420\u0443\u0441\u0441\u043a\u0438\u0439, \u0423\u043a\u0440\u0430\u0457\u043d\u0441\u044c\u043a\u0430"});
+        v5_36[32] = new String[] {"ROList", "https://easylist-downloads.adblockplus.org/rolist.txt", "https://zoso.ro/rolist", "Rom\u00e2nesc"});
+        v5_36[33] = new String[] {"ABPVN List", "https://easylist-downloads.adblockplus.org/abpvn.txt", "https://abpvn.com", "Ti\u1ebfng Vi\u1ec7t"});
+        v5_36[34] = new String[] {"void.gr", "https://www.void.gr/kargig/void-gr-filters.txt", "https://github.com/kargig/greek-adblockplus-filter", "\u03b5\u03bb\u03bb\u03b7\u03bd\u03b9\u03ba\u03ac"});
+        v5_36[35] = new String[] {"Bulgarian list", "https://stanev.org/abp/adblock_bg.txt", "https://stanev.org/abp", "\u0431\u044a\u043b\u0433\u0430\u0440\u0441\u043a\u0438"});
+        v5_36[36] = new String[] {"EasyList Hebrew", "https://raw.githubusercontent.com/easylist/EasyListHebrew/master/EasyListHebrew.txt", "https://github.com/easylist/EasyListHebrew", "\u05e2\u05d1\u05e8\u05d9\u05ea"});
+        v5_36[37] = new String[] {"Liste AR", "https://easylist-downloads.adblockplus.org/Liste_AR.txt", "https://code.google.com/p/liste-ar-adblock", "\u0627\u0644\u0639\u0631\u0628\u064a\u0629"});
+        v5_36[38] = new String[] {"AdBlockFarsi", "https://raw.githubusercontent.com/SlashArash/adblockfa/master/adblockfa.txt", "https://github.com/SlashArash/adblockfa", "\u0641\u0627\u0631\u0633\u06cc"});
+        v5_36[39] = new String[] {"IndianList", "https://easylist-downloads.adblockplus.org/indianlist.txt", "abp", "\u09ac\u09be\u0982\u09b2\u09be (\u09ad\u09be\u09b0\u09a4), \u0a97\u0ac1\u0a9c\u0ab0\u0abe\u0aa4\u0ac0 (\u0aad\u0abe\u0ab0\u0aa4), \u092d\u093e\u0930\u0924\u0940\u092f, \u0a2a\u0a70\u0a1c\u0a3e\u0a2c\u0a40 (\u0a2d\u0a3e\u0a30\u0a24), \u0985\u09b8\u09ae\u09c0\u09af\u09bc\u09be, \u092e\u0930\u093e\u0920\u0940, \u0d2e\u0d32\u0d2f\u0d3e\u0d33\u0d02, \u0c24\u0c46\u0c32\u0c41\u0c17\u0c41, \u0c95\u0ca8\u0ccd\u0ca8\u0ca1, \u0b13\u0b21\u0b3c\u0b3f\u0b06, \u0928\u0947\u092a\u093e\u0932\u0940, \u0dc3\u0dd2\u0d82\u0dc4\u0dbd"});
+        v5_36[40] = new String[] {"EasyList China", "https://easylist-downloads.adblockplus.org/easylistchina.txt", "https://github.com/easylist/easylistchina", "\u4e2d\u6587"});
+        v5_36[41] = new String[] {"CJX\'s Annoyance List", "https://easylist-downloads.adblockplus.org/cjx-annoyance.txt", "https://github.com/cjx82630/cjxlist", "Removes self-promotion and privacy protection, \u4e2d\u6587"});
+        v5_36[42] = new String[] {"ABP Japanese Filters", "https://raw.githubusercontent.com/k2jp/abp-japanese-filters/master/abpjf.txt", "https://github.com/k2jp/abp-japanese-filters", "\u65e5\u672c\u8a9e"});
+        v5_36[43] = new String[] {"KoreanList", "https://easylist-downloads.adblockplus.org/koreanlist.txt", "https://forums.lanik.us/viewforum.php?f=111", "\ud55c\uad6d\uc5b4"});
+        v5_36[44] = new String[] {"YousList", "https://raw.githubusercontent.com/yous/YousList/master/youslist.txt", "https://github.com/yous/YousList", "\ud55c\uad6d\uc5b4"});
+        com.mycompany.app.dialog.DialogSetFilter.g0 = v5_36;
+        String[][] v15_36 = new String[][17];
+        v15_36[0] = new String[] {"Base filter", "filter_2_Base"});
+        v15_36[1] = new String[] {"Mobile ads filter", "filter_11_Mobile"});
+        v15_36[2] = new String[] {"Annoyances filter", "filter_14_Annoyances"});
+        v15_36[3] = new String[] {"DNS filter", "filter_15_DnsFilter"});
+        v15_36[4] = new String[] {"Filter unblocking search ads and self-promotions", "filter_10_Useful"});
+        v15_36[5] = new String[] {"Social media filter", "filter_4_Social"});
+        v15_36[6] = new String[] {"Tracking Protection filter", "filter_3_Spyware"});
+        v15_36[7] = new String[] {"URL Tracking filter", "filter_17_TrackParam"});
+        v15_36[8] = new String[] {"Experimental filter", "filter_5_Experimental"});
+        v15_36[9] = new String[] {"Chinese filter", "filter_224_Chinese"});
+        v15_36[10] = new String[] {"Dutch filter", "filter_8_Dutch"});
+        v15_36[11] = new String[] {"French filter", "filter_16_French"});
+        v15_36[12] = new String[] {"German filter", "filter_6_German"});
+        v15_36[13] = new String[] {"Japanese filter", "filter_7_Japanese"});
+        v15_36[14] = new String[] {"Russian filter", "filter_1_Russian"});
+        v15_36[15] = new String[] {"Spanish/Portuguese filter", "filter_9_Spanish"});
+        v15_36[16] = new String[] {"Turkish filter", "filter_13_Turkish"});
+        com.mycompany.app.dialog.DialogSetFilter.h0 = v15_36;
+        String[][] v12_9 = new String[][12];
+        v12_9[0] = new String[] {"https://easylist.to/easylist/easylist.txt", "https://easylist-downloads.adblockplus.org/easylist.txt"});
+        v12_9[1] = new String[] {"https://easylist.to/easylist/easyprivacy.txt", "https://easylist-downloads.adblockplus.org/easyprivacy.txt"});
+        v12_9[2] = new String[] {"https://secure.fanboy.co.nz/fanboy-cookiemonster.txt", "https://easylist-downloads.adblockplus.org/fanboy-cookiemonster.txt"});
+        v12_9[3] = new String[] {"https://secure.fanboy.co.nz/fanboy-annoyance.txt", "https://easylist-downloads.adblockplus.org/fanboy-annoyance.txt"});
+        v12_9[4] = new String[] {"https://easylist.to/easylist/fanboy-social.txt", "https://easylist-downloads.adblockplus.org/fanboy-social.txt"});
+        v12_9[5] = new String[] {"https://raw.githubusercontent.com/ABPindo/indonesianadblockrules/master/subscriptions/abpindo.txt", "https://easylist-downloads.adblockplus.org/abpindo.txt"});
+        v12_9[6] = new String[] {"https://notabug.org/latvian-list/adblock-latvian/raw/master/lists/latvian-list.txt", "https://raw.githubusercontent.com/Latvian-List/adblock-latvian/master/lists/latvian-list.txt"});
+        v12_9[7] = new String[] {"https://raw.githubusercontent.com/EasyList-Lithuania/easylist_lithuania/master/easylistlithuania.txt", "https://easylist-downloads.adblockplus.org/easylistlithuania.txt"});
+        v12_9[8] = new String[] {"https://www.zoso.ro/pages/rolist.txt", "https://easylist-downloads.adblockplus.org/rolist.txt"});
+        v12_9[9] = new String[] {"https://raw.githubusercontent.com/abpvn/abpvn/master/filter/abpvn.txt", "https://easylist-downloads.adblockplus.org/abpvn.txt"});
+        v12_9[10] = new String[] {"https://raw.githubusercontent.com/cjx82630/cjxlist/master/cjx-annoyance.txt", "https://easylist-downloads.adblockplus.org/cjx-annoyance.txt"});
+        v12_9[11] = new String[] {"https://raw.githubusercontent.com/AdguardTeam/FiltersRegistry/master/filters/filter_2_English/filter.txt", "https://raw.githubusercontent.com/AdguardTeam/FiltersRegistry/master/filters/filter_2_Base/filter.txt"});
+        com.mycompany.app.dialog.DialogSetFilter.i0 = v12_9;
+        return;
+    }
+
+    public DialogSetFilter(com.mycompany.app.main.MainActivity p1, boolean p2, com.mycompany.app.dialog.DialogSetFilter$SetFilterListener p3)
+    {
+        super(p1);
+        super.S = p1;
+        super.T = super.getContext();
+        super.U = p3;
+        super.V = p2;
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_set_filter, new com.mycompany.app.dialog.DialogSetFilter$1(super));
+        return;
+    }
+
+    public static void t(android.content.Context p8, java.util.HashMap p9)
+    {
+        if (!p9.isEmpty()) {
+            try {
+                java.util.Iterator v0_1 = p9.keySet();
+            } catch (Exception v8_1) {
+                v8_1.printStackTrace();
+                return;
+            }
+            if (v0_1 != null) {
+                java.util.Iterator v0_2 = v0_1.iterator();
+                while (v0_2.hasNext()) {
+                    String v1_1 = ((String) v0_2.next());
+                    if (!android.text.TextUtils.isEmpty(v1_1)) {
+                        String v2_2 = ((String) p9.get(v1_1));
+                        if (!android.text.TextUtils.isEmpty(v2_2)) {
+                            if ((p8 != null) && (!android.text.TextUtils.isEmpty(v1_1))) {
+                                if (!android.text.TextUtils.isEmpty(v2_2)) {
+                                    android.content.ContentValues v3_4 = new android.content.ContentValues();
+                                    v3_4.put("_path", v2_2);
+                                    com.mycompany.app.db.DbUtil.h(com.mycompany.app.db.book.DbBookFilter.g(p8).getWritableDatabase(), "DbBookFilter_table", v3_4, "_path=?", new String[] {v1_1}));
+                                } else {
+                                }
+                            }
+                            com.mycompany.app.main.MainUtil.W5(p8, com.mycompany.app.main.MainUtil.H3(p8, v1_1), com.mycompany.app.main.MainUtil.H3(p8, v2_2));
+                        } else {
+                        }
+                    } else {
+                    }
+                }
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public static String u(int p2)
+    {
+        if ((p2 >= null) && (p2 < 17)) {
+            return android.support.v4.media.a.p(new StringBuilder("https://raw.githubusercontent.com/AdguardTeam/FiltersRegistry/master/filters/"), com.mycompany.app.dialog.DialogSetFilter.h0[p2][1], "/filter.txt");
+        } else {
+            return 0;
+        }
+    }
+
+    public static String v(String p7)
+    {
+        if (!android.text.TextUtils.isEmpty(p7)) {
+            int v0_2 = com.mycompany.app.main.MainUtil.U1(p7);
+            if (!android.text.TextUtils.isEmpty(v0_2)) {
+                if ((android.text.TextUtils.isEmpty(v0_2)) || (!v0_2.startsWith("https://raw.githubusercontent.com/AdguardTeam/"))) {
+                    int v2_4 = 0;
+                    while (v2_4 < 45) {
+                        if (!v0_2.equals(com.mycompany.app.dialog.DialogSetFilter.g0[v2_4][1])) {
+                            v2_4++;
+                        } else {
+                            return v0_2;
+                        }
+                    }
+                } else {
+                    int v2_3 = 0;
+                    while (v2_3 < 17) {
+                        if (!v0_2.equals(com.mycompany.app.dialog.DialogSetFilter.u(v2_3))) {
+                            v2_3++;
+                        } else {
+                            return v0_2;
+                        }
+                    }
+                }
+            }
+            int v0_1 = 0;
+            while(true) {
+                int v2_5 = com.mycompany.app.dialog.DialogSetFilter.i0;
+                if (v0_1 >= 12) {
+                    break;
+                }
+                if (!v2_5[v0_1][0].equals(p7)) {
+                    v0_1++;
+                }
+                if ((v0_1 >= 0) && (v0_1 < 12)) {
+                    return v2_5[v0_1][1];
+                } else {
+                    return 0;
+                }
+            }
+            v0_1 = -1;
+        } else {
+            return 0;
+        }
+    }
+
+    public static boolean x(String p4)
+    {
+        if (!android.text.TextUtils.isEmpty(p4)) {
+            if ((p4.endsWith("filter-AdGuard.txt")) || (p4.endsWith("filter-uBlockOrigin.txt"))) {
+                if (!p4.startsWith("https://raw.githubusercontent.com/")) {
+                    if ((p4.startsWith("https://cdn.jsdelivr.net/gh/")) && (p4.startsWith("List-KR/List-KR@master/", 28))) {
+                        return 1;
+                    }
+                } else {
+                    if (p4.startsWith("List-KR/List-KR/master/", 34)) {
+                        return 1;
+                    }
+                }
+                return 0;
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.T != null) {
+            this.w();
+            com.mycompany.app.setting.SettingListAdapter v0_6 = this.f0;
+            if (v0_6 != null) {
+                v0_6.dismiss();
+                this.f0 = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_1 = this.a0;
+            if (v0_1 != null) {
+                v0_1.h();
+                this.a0 = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_2 = this.b0;
+            if (v0_2 != null) {
+                v0_2.m0();
+                this.b0 = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_3 = this.c0;
+            if (v0_3 != null) {
+                v0_3.q();
+                this.c0 = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_5 = this.d0;
+            if (v0_5 != null) {
+                v0_5.w();
+                this.d0 = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.U = 0;
+            this.X = 0;
+            this.Y = 0;
+            this.Z = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void w()
+    {
+        int v0_0 = this.e0;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.e0 = 0;
+        }
+        return;
+    }
+
+    public final void y(boolean p10)
+    {
+        if (this.c0 != null) {
+            int v0_3 = this.W;
+            if (v0_3 != 0) {
+                int v4 = 0;
+                int v5 = 0;
+                int v6 = 1;
+                int v7 = 0;
+                while (v4 < v0_3.length) {
+                    if (v0_3[v4] == 0) {
+                        v6 = 0;
+                    } else {
+                        v5++;
+                        v7 = 1;
+                    }
+                    v4++;
+                }
+                this.Z.setText(com.mycompany.app.main.MainUtil.U2(v5, this.W.length));
+                this.a0.l(v6, p10);
+                if (v7 == 0) {
+                    int v0_5;
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        v0_5 = -2434342;
+                    } else {
+                        v0_5 = -8355712;
+                    }
+                    this.c0.setTextColor(v0_5);
+                    this.c0.setEnabled(0);
+                } else {
+                    int v0_7;
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        v0_7 = -14784824;
+                    } else {
+                        v0_7 = -328966;
+                    }
+                    this.c0.setTextColor(v0_7);
+                    this.c0.setEnabled(1);
+                }
+            }
+        }
+        return;
+    }
+}

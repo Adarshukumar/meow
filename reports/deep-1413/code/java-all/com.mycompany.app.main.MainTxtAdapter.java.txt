@@ -1,0 +1,129 @@
+package com.mycompany.app.main;
+public class MainTxtAdapter extends androidx.recyclerview.widget.RecyclerView$Adapter {
+    public int c;
+    public int d;
+    public java.util.List e;
+    public boolean f;
+    public android.graphics.Typeface g;
+    public int h;
+    public int i;
+    public int j;
+
+    public final int b()
+    {
+        int v0_0 = this.j;
+        if (v0_0 == 0) {
+            int v0_1 = this.e;
+            if (v0_1 != 0) {
+                return v0_1.size();
+            } else {
+                return 0;
+            }
+        } else {
+            return v0_0;
+        }
+    }
+
+    public final long c(int p3)
+    {
+        return 0;
+    }
+
+    public final int d(int p4)
+    {
+        if (this.f) {
+            int v0_3 = this.e;
+            if ((v0_3 == 0) || ((p4 < 0) || ((p4 >= v0_3.size()) || (p4 != (this.e.size() - 1))))) {
+                return 0;
+            } else {
+                return 1;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final void l(androidx.recyclerview.widget.RecyclerView$ViewHolder p4, int p5)
+    {
+        if (((com.mycompany.app.main.MainTxtAdapter$ViewHolder) p4).a != null) {
+            int v0_4 = this.e;
+            if ((v0_4 != 0) && ((p5 >= 0) && (p5 < v0_4.size()))) {
+                android.widget.TextView v4_2 = ((com.mycompany.app.main.MainTxtAdapter$ViewHolder) p4).t;
+                if (v4_2 != null) {
+                    v4_2.setText(((CharSequence) this.e.get(p5)));
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        v4_2.setTextColor(-16777216);
+                    } else {
+                        v4_2.setTextColor(-328966);
+                    }
+                    float v5_8 = (((float) this.h) / 1120403456);
+                    if (!this.f) {
+                        if (v5_8 > 0) {
+                            v4_2.setTextSize(1, (v5_8 * 1094713344));
+                        }
+                    } else {
+                        if (v5_8 > 0) {
+                            v4_2.setTextSize(1, (v5_8 * 1099956224));
+                        }
+                        v4_2.setTypeface(this.g);
+                    }
+                }
+            }
+        }
+        return;
+    }
+
+    public final androidx.recyclerview.widget.RecyclerView$ViewHolder m(androidx.recyclerview.widget.RecyclerView p4, int p5)
+    {
+        com.mycompany.app.main.MainTxtAdapter$ViewHolder v4_2;
+        if (p5 != 1) {
+            int v1_3;
+            com.mycompany.app.main.MainTxtAdapter$ViewHolder v0_6 = com.mycompany.app.main.MainApp.o(p4.getContext());
+            if (!this.f) {
+                v1_3 = com.mycompany.app.soulbrowser.R$layout.main_list_item_txt;
+            } else {
+                v1_3 = com.mycompany.app.soulbrowser.R$layout.main_list_item_txt2;
+            }
+            v4_2 = new com.mycompany.app.main.MainTxtAdapter$ViewHolder(v0_6.inflate(v1_3, p4, 0), p5);
+        } else {
+            com.mycompany.app.main.MainTxtAdapter$ViewHolder v0_4 = new android.view.View(p4.getContext());
+            v0_4.setLayoutParams(new android.widget.AbsListView$LayoutParams(-1, (com.mycompany.app.main.MainApp.x1 * 10)));
+            v4_2 = new com.mycompany.app.main.MainTxtAdapter$ViewHolder(v0_4, p5);
+        }
+        return v4_2;
+    }
+
+    public final int s(android.view.ScaleGestureDetector p4)
+    {
+        if (this.h == 0) {
+            this.h = 100;
+        }
+        if (p4 != 0) {
+            int v4_2 = Math.round((1120403456 / ((1065353216 - p4.getScaleFactor()) + (1120403456 / ((float) this.h)))));
+            this.h = v4_2;
+            return this.t(v4_2);
+        } else {
+            return this.h;
+        }
+    }
+
+    public final int t(int p2)
+    {
+        this.h = p2;
+        int v0_0 = this.c;
+        if (p2 >= v0_0) {
+            int v0_1 = this.d;
+            if (p2 > v0_1) {
+                this.h = v0_1;
+            }
+        } else {
+            this.h = v0_0;
+        }
+        int v0_2 = this.h;
+        if (this.i != v0_2) {
+            this.i = v0_2;
+            this.e();
+        }
+        return this.h;
+    }
+}

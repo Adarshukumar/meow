@@ -1,0 +1,338 @@
+package com.mycompany.app.dialog;
+public class DialogQuickEdit extends com.mycompany.app.view.MyDialogBottom {
+    public static final int[] y0;
+    public com.mycompany.app.main.MainActivity S;
+    public android.content.Context T;
+    public com.mycompany.app.dialog.DialogQuickEdit$QuickEditListener U;
+    public final boolean V;
+    public final boolean W;
+    public String X;
+    public String Y;
+    public boolean Z;
+    public android.graphics.Bitmap a0;
+    public boolean b0;
+    public final int c0;
+    public int d0;
+    public java.util.List e0;
+    public boolean f0;
+    public boolean g0;
+    public com.mycompany.app.view.MyDialogLinear h0;
+    public com.mycompany.app.view.MyRoundImage i0;
+    public com.mycompany.app.view.MyLineView j0;
+    public android.view.View k0;
+    public com.mycompany.app.view.MyEditText l0;
+    public android.widget.TextView m0;
+    public com.mycompany.app.view.MyEditText n0;
+    public com.mycompany.app.view.MyLineText o0;
+    public com.mycompany.app.dialog.DialogQuickEdit$DialogTask p0;
+    public boolean q0;
+    public com.mycompany.app.main.MainListLoader r0;
+    public android.widget.PopupMenu s0;
+    public android.net.Uri t0;
+    public String u0;
+    public com.mycompany.app.dialog.DialogQuickIcon v0;
+    public com.mycompany.app.view.MyDialogBottom w0;
+    public android.graphics.Bitmap x0;
+
+    static DialogQuickEdit()
+    {
+        int v2 = com.mycompany.app.soulbrowser.R$id.item_02;
+        int v4 = com.mycompany.app.soulbrowser.R$id.item_04;
+        int v6 = com.mycompany.app.soulbrowser.R$id.item_06;
+        int v8 = com.mycompany.app.soulbrowser.R$id.item_08;
+        int v10 = com.mycompany.app.soulbrowser.R$id.item_10;
+        int v12 = com.mycompany.app.soulbrowser.R$id.item_12;
+        int v14 = com.mycompany.app.soulbrowser.R$id.item_14;
+        com.mycompany.app.dialog.DialogQuickEdit.y0 = new int[] {com.mycompany.app.soulbrowser.R$id.item_00, com.mycompany.app.soulbrowser.R$id.item_15});
+        return;
+    }
+
+    public DialogQuickEdit(com.mycompany.app.main.MainActivity p1, boolean p2, String p3, String p4, android.graphics.Bitmap p5, int p6, boolean p7, java.util.List p8, com.mycompany.app.dialog.DialogQuickEdit$QuickEditListener p9)
+    {
+        super(p1);
+        super.S = p1;
+        super.T = super.getContext();
+        super.U = p9;
+        super.V = p7;
+        super.W = p2;
+        super.X = p3;
+        super.Y = p4;
+        super.c0 = p6;
+        super.e0 = p8;
+        super.x0 = p5;
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_edit_url, new com.mycompany.app.dialog.DialogQuickEdit$1(super));
+        return;
+    }
+
+    public static void t(com.mycompany.app.dialog.DialogQuickEdit p6)
+    {
+        int v0_0 = p6.l0;
+        if (v0_0 != 0) {
+            int v0_4 = com.mycompany.app.main.MainUtil.N0(v0_0, 1);
+            boolean v3_6 = p6.c0;
+            if (!p6.W) {
+                if (!android.text.TextUtils.isEmpty(v0_4)) {
+                    boolean v2_2 = com.mycompany.app.main.MainUtil.N0(p6.n0, 1);
+                    if (!android.text.TextUtils.isEmpty(v2_2)) {
+                        if ((!p6.V) || (!v2_2.equals(p6.X))) {
+                            if (com.mycompany.app.db.book.DbBookQuick.p(p6.T, v2_2)) {
+                                p6.n0.selectAll();
+                                com.mycompany.app.main.MainUtil.w6(p6.n0);
+                                com.mycompany.app.main.MainUtil.x7(p6.T, com.mycompany.app.soulbrowser.R$string.already_added);
+                                return;
+                            }
+                        } else {
+                            if ((!p6.b0) && ((p6.d0 == v3_6) && ((p6.g0 == p6.f0) && (v0_4.equals(p6.Y))))) {
+                                p6.dismiss();
+                                return;
+                            }
+                        }
+                        boolean v3_5 = p6.X;
+                        boolean v5_7 = p6.p0;
+                        if (v5_7) {
+                            v5_7.c = 1;
+                        }
+                        p6.p0 = 0;
+                        com.mycompany.app.dialog.DialogQuickEdit$DialogTask v1_2 = new com.mycompany.app.dialog.DialogQuickEdit$DialogTask(p6, v3_5, v2_2, v0_4);
+                        p6.p0 = v1_2;
+                        v1_2.b(p6.T);
+                    } else {
+                        com.mycompany.app.main.MainUtil.w6(p6.n0);
+                        com.mycompany.app.main.MainUtil.x7(p6.T, com.mycompany.app.soulbrowser.R$string.input_url);
+                    }
+                } else {
+                    com.mycompany.app.main.MainUtil.w6(p6.l0);
+                    com.mycompany.app.main.MainUtil.x7(p6.T, com.mycompany.app.soulbrowser.R$string.input_name);
+                }
+            } else {
+                if ((p6.b0) || ((p6.d0 != v3_6) || ((p6.g0 != p6.f0) || (!v0_4.equals(p6.Y))))) {
+                    boolean v2_9 = p6.X;
+                    boolean v3_8 = p6.p0;
+                    if (v3_8) {
+                        v3_8.c = 1;
+                    }
+                    p6.p0 = 0;
+                    com.mycompany.app.dialog.DialogQuickEdit$DialogTask v1_4 = new com.mycompany.app.dialog.DialogQuickEdit$DialogTask(p6, v2_9, v2_9, v0_4);
+                    p6.p0 = v1_4;
+                    v1_4.b(p6.T);
+                } else {
+                    p6.dismiss();
+                }
+            }
+        }
+        return;
+    }
+
+    public final void cancel()
+    {
+        this.v();
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.T != null) {
+            int v0_2 = this.p0;
+            if (v0_2 != 0) {
+                v0_2.c = 1;
+            }
+            this.p0 = 0;
+            com.mycompany.app.view.MyLineText v1_0 = this.v0;
+            if (v1_0 != null) {
+                v1_0.dismiss();
+                this.v0 = 0;
+            }
+            this.u();
+            com.mycompany.app.view.MyLineText v1_1 = this.s0;
+            if (v1_1 != null) {
+                v1_1.dismiss();
+                this.s0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_2 = this.r0;
+            if (v1_2 != null) {
+                v1_2.e();
+                this.r0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_3 = this.h0;
+            if (v1_3 != null) {
+                v1_3.b();
+                this.h0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_4 = this.i0;
+            if (v1_4 != null) {
+                v1_4.l();
+                this.i0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_5 = this.j0;
+            if (v1_5 != null) {
+                v1_5.a();
+                this.j0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_6 = this.l0;
+            if (v1_6 != null) {
+                v1_6.c();
+                this.l0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_7 = this.n0;
+            if (v1_7 != null) {
+                v1_7.c();
+                this.n0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_8 = this.o0;
+            if (v1_8 != null) {
+                v1_8.q();
+                this.o0 = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.U = 0;
+            this.X = 0;
+            this.Y = 0;
+            this.a0 = 0;
+            this.e0 = 0;
+            this.k0 = 0;
+            this.m0 = 0;
+            this.t0 = 0;
+            this.u0 = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void u()
+    {
+        int v0_0 = this.w0;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.w0 = 0;
+        }
+        return;
+    }
+
+    public final void v()
+    {
+        int v0_0 = this.h0;
+        if ((v0_0 != 0) && (this.p0 != null)) {
+            int v1_2;
+            v0_0.e(0, 0, 1, 0);
+            this.o0.setEnabled(0);
+            this.o0.setActivated(1);
+            this.o0.setText(com.mycompany.app.soulbrowser.R$string.canceling);
+            if (!com.mycompany.app.main.MainApp.B1) {
+                v1_2 = -2434342;
+            } else {
+                v1_2 = -8355712;
+            }
+            this.o0.setTextColor(v1_2);
+            int v0_3 = this.p0;
+            if (v0_3 != 0) {
+                v0_3.c = 1;
+            }
+            this.p0 = 0;
+            return;
+        } else {
+            this.dismiss();
+            return;
+        }
+    }
+
+    public final void w(String p4)
+    {
+        com.mycompany.app.view.MyRoundImage v0_0 = this.i0;
+        if (v0_0 != null) {
+            if (!this.W) {
+                if ((this.d0 != 0) || (!android.text.TextUtils.isEmpty(p4))) {
+                    if (this.d0 == 0) {
+                        this.d0 = com.mycompany.app.db.book.DbBookQuick.k();
+                    }
+                    this.i0.u(this.d0, p4);
+                } else {
+                    this.i0.o(0, com.mycompany.app.soulbrowser.R$drawable.outline_public_black_24);
+                }
+            } else {
+                if (this.d0 == 0) {
+                    this.d0 = -65536;
+                }
+                v0_0.o(0, com.mycompany.app.db.book.DbBookQuick.e(this.d0));
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void x(String p5, String p6, android.graphics.Bitmap p7, int p8, int p9)
+    {
+        if (this.i0 != null) {
+            this.g0 = 0;
+            if (!android.text.TextUtils.isEmpty(p5)) {
+                if (!com.mycompany.app.main.MainUtil.I5(p7)) {
+                    int v7_1 = -460552;
+                    if ((p8 == null) || (p8 == -460552)) {
+                        com.mycompany.app.main.MainItem$ChildItem v8_2 = new com.mycompany.app.main.MainItem$ChildItem();
+                        v8_2.a = p9;
+                        v8_2.g = p5;
+                        v8_2.x = p5;
+                        com.mycompany.app.dialog.DialogQuickEdit$9 v1_0 = com.mycompany.app.pref.PrefSync.h;
+                        v8_2.L = v1_0;
+                        if (p9) {
+                            v8_2.c = 11;
+                        } else {
+                            v8_2.c = 1;
+                        }
+                        com.mycompany.app.main.MainListLoader v5_1;
+                        if (p9 != 32) {
+                            v5_1 = com.mycompany.app.main.MainListLoader.b(v8_2);
+                        } else {
+                            v5_1 = com.mycompany.app.main.MainListLoader.c(p5, v1_0);
+                        }
+                        if (!com.mycompany.app.main.MainUtil.I5(v5_1)) {
+                            this.r0 = new com.mycompany.app.main.MainListLoader(this.T, 0, new com.mycompany.app.dialog.DialogQuickEdit$9(this));
+                            if (!this.W) {
+                                if (com.mycompany.app.main.MainApp.B1) {
+                                    v7_1 = -11513776;
+                                }
+                                this.i0.u(v7_1, p6);
+                            } else {
+                                this.i0.o(0, com.mycompany.app.db.book.DbBookQuick.e(-65536));
+                            }
+                            this.i0.setTag(Integer.valueOf(0));
+                            this.r0.d(this.i0, v8_2);
+                            return;
+                        } else {
+                            this.Z = 1;
+                            this.a0 = v5_1;
+                            this.d0 = 0;
+                            this.i0.setBackColor(0);
+                            this.i0.setImageBitmap(v5_1);
+                            return;
+                        }
+                    } else {
+                        this.Z = 0;
+                        this.a0 = 0;
+                        this.d0 = p8;
+                        this.w(p6);
+                        return;
+                    }
+                } else {
+                    this.Z = 1;
+                    this.a0 = p7;
+                    this.d0 = 0;
+                    this.i0.setBackColor(0);
+                    this.i0.setImageBitmap(p7);
+                    return;
+                }
+            } else {
+                this.Z = 0;
+                this.a0 = 0;
+                this.w(p6);
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+}

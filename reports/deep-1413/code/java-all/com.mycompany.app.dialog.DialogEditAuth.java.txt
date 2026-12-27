@@ -1,0 +1,87 @@
+package com.mycompany.app.dialog;
+public class DialogEditAuth extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int b0;
+    public android.content.Context S;
+    public android.webkit.HttpAuthHandler T;
+    public android.widget.TextView U;
+    public com.mycompany.app.view.MyEditText V;
+    public android.widget.TextView W;
+    public com.mycompany.app.view.MyEditText X;
+    public com.mycompany.app.view.MyButtonCheck Y;
+    public com.mycompany.app.view.MyLineText Z;
+    public boolean a0;
+
+    public DialogEditAuth(com.mycompany.app.web.WebViewActivity p1, android.webkit.HttpAuthHandler p2)
+    {
+        super(p1);
+        super.S = super.getContext();
+        super.T = p2;
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_edit_auth, new com.mycompany.app.dialog.DialogEditAuth$1(super));
+        return;
+    }
+
+    public static void t(com.mycompany.app.dialog.DialogEditAuth p3)
+    {
+        int v0_0 = p3.V;
+        if (v0_0 != 0) {
+            int v0_6 = com.mycompany.app.main.MainUtil.N0(v0_0, 1);
+            if (!android.text.TextUtils.isEmpty(v0_6)) {
+                String v1_0 = com.mycompany.app.main.MainUtil.N0(p3.X, 1);
+                if (!android.text.TextUtils.isEmpty(v1_0)) {
+                    android.webkit.HttpAuthHandler v2_1 = p3.T;
+                    if (v2_1 != null) {
+                        v2_1.proceed(v0_6, v1_0);
+                        p3.T = 0;
+                    }
+                    p3.dismiss();
+                } else {
+                    com.mycompany.app.main.MainUtil.w6(p3.X);
+                    com.mycompany.app.main.MainUtil.x7(p3.S, com.mycompany.app.soulbrowser.R$string.input_password);
+                }
+            } else {
+                com.mycompany.app.main.MainUtil.w6(p3.V);
+                com.mycompany.app.main.MainUtil.x7(p3.S, com.mycompany.app.soulbrowser.R$string.input_name);
+            }
+        }
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.S != null) {
+            com.mycompany.app.view.MyLineText v0_5 = this.T;
+            if (v0_5 != null) {
+                v0_5.cancel();
+                this.T = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_6 = this.V;
+            if (v0_6 != null) {
+                v0_6.c();
+                this.V = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_1 = this.X;
+            if (v0_1 != null) {
+                v0_1.c();
+                this.X = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_2 = this.Y;
+            if (v0_2 != null) {
+                v0_2.h();
+                this.Y = 0;
+            }
+            com.mycompany.app.view.MyLineText v0_4 = this.Z;
+            if (v0_4 != null) {
+                v0_4.q();
+                this.Z = 0;
+            }
+            this.S = 0;
+            this.U = 0;
+            this.W = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+}

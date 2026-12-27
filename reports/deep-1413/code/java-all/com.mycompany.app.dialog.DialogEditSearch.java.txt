@@ -1,0 +1,187 @@
+package com.mycompany.app.dialog;
+public class DialogEditSearch extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int s0;
+    public com.mycompany.app.main.MainActivity S;
+    public android.content.Context T;
+    public com.mycompany.app.dialog.DialogWebBookEdit$BookEditListener U;
+    public final long V;
+    public String W;
+    public String X;
+    public final int Y;
+    public int Z;
+    public android.graphics.Bitmap a0;
+    public boolean b0;
+    public com.mycompany.app.view.MyDialogLinear c0;
+    public com.mycompany.app.view.MyRoundImage d0;
+    public com.mycompany.app.view.MyLineView e0;
+    public com.mycompany.app.view.MyEditText f0;
+    public com.mycompany.app.view.MyRoundFrame g0;
+    public android.widget.EditText h0;
+    public com.mycompany.app.view.MyLineText i0;
+    public com.mycompany.app.dialog.DialogEditSearch$DialogTask j0;
+    public boolean k0;
+    public com.mycompany.app.main.MainListLoader l0;
+    public android.widget.PopupMenu m0;
+    public android.net.Uri n0;
+    public String o0;
+    public com.mycompany.app.dialog.DialogQuickIcon p0;
+    public com.mycompany.app.view.MyDialogBottom q0;
+    public String r0;
+
+    public DialogEditSearch(com.mycompany.app.main.MainActivity p1, long p2, String p4, String p5, int p6, com.mycompany.app.dialog.DialogWebBookEdit$BookEditListener p7)
+    {
+        super(p1);
+        super.S = p1;
+        super.T = super.getContext();
+        super.U = p7;
+        super.V = p2;
+        super.W = p4;
+        super.X = p5;
+        super.Y = p6;
+        super.Z = p6;
+        if (p6 == 0) {
+            super.Z = -65536;
+        }
+        super.r0 = p5;
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_edit_search, new com.mycompany.app.dialog.DialogEditSearch$1(super));
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.T != null) {
+            int v0_2 = this.j0;
+            if (v0_2 != 0) {
+                v0_2.c = 1;
+            }
+            this.j0 = 0;
+            com.mycompany.app.view.MyLineText v1_0 = this.p0;
+            if (v1_0 != null) {
+                v1_0.dismiss();
+                this.p0 = 0;
+            }
+            this.t();
+            com.mycompany.app.view.MyLineText v1_1 = this.m0;
+            if (v1_1 != null) {
+                v1_1.dismiss();
+                this.m0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_2 = this.l0;
+            if (v1_2 != null) {
+                v1_2.e();
+                this.l0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_3 = this.c0;
+            if (v1_3 != null) {
+                v1_3.b();
+                this.c0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_4 = this.d0;
+            if (v1_4 != null) {
+                v1_4.l();
+                this.d0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_5 = this.e0;
+            if (v1_5 != null) {
+                v1_5.a();
+                this.e0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_6 = this.f0;
+            if (v1_6 != null) {
+                v1_6.c();
+                this.f0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_7 = this.g0;
+            if (v1_7 != null) {
+                v1_7.a();
+                this.g0 = 0;
+            }
+            com.mycompany.app.view.MyLineText v1_8 = this.i0;
+            if (v1_8 != null) {
+                v1_8.q();
+                this.i0 = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.U = 0;
+            this.W = 0;
+            this.X = 0;
+            this.h0 = 0;
+            this.n0 = 0;
+            this.o0 = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void t()
+    {
+        int v0_0 = this.q0;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.q0 = 0;
+        }
+        return;
+    }
+
+    public final void u()
+    {
+        com.mycompany.app.view.MyRoundImage v0 = this.d0;
+        if (v0 != null) {
+            if (this.Z == 0) {
+                this.Z = -65536;
+            }
+            v0.o(this.Z, com.mycompany.app.soulbrowser.R$drawable.outline_search_dark_24);
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void v(int p3, int p4, String p5)
+    {
+        if (this.d0 != null) {
+            if (!android.text.TextUtils.isEmpty(p5)) {
+                if ((p3 == null) || (p3 == -460552)) {
+                    com.mycompany.app.view.MyRoundImage v3_1 = new com.mycompany.app.main.MainItem$ChildItem();
+                    v3_1.a = p4;
+                    v3_1.g = p5;
+                    v3_1.x = p5;
+                    if (p4 != null) {
+                        v3_1.c = 11;
+                    } else {
+                        v3_1.c = 1;
+                    }
+                    com.mycompany.app.main.MainListLoader v4_3 = com.mycompany.app.db.book.DbBookSearch.b(p5);
+                    if (!com.mycompany.app.main.MainUtil.I5(v4_3)) {
+                        this.l0 = new com.mycompany.app.main.MainListLoader(this.T, 0, new com.mycompany.app.dialog.DialogEditSearch$7(this));
+                        this.d0.o(this.Z, com.mycompany.app.soulbrowser.R$drawable.outline_search_dark_24);
+                        this.d0.setTag(Integer.valueOf(0));
+                        this.l0.d(this.d0, v3_1);
+                        return;
+                    } else {
+                        this.a0 = v4_3;
+                        this.Z = 0;
+                        this.d0.setBackColor(0);
+                        this.d0.setImageBitmap(v4_3);
+                        return;
+                    }
+                } else {
+                    this.a0 = 0;
+                    this.Z = p3;
+                    this.u();
+                    return;
+                }
+            } else {
+                this.a0 = 0;
+                this.u();
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+}

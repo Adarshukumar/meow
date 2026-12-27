@@ -107,6 +107,9 @@
 <h2>REA cross-check (morluto/rea)</h2>
 <div class="ok">✅ <code>rea-agents@7.2.0 inspect-apk-signature</code> ran on all 3 APKs — Evidence in <code>data/rea/</code> (v1/v2/v3 agree; strongest scheme v3). ⛔ Android class/manifest inspection needs the jadx-headless-mcp JAR + JDK (absent here, REA doctor in <code>data/rea/doctor.txt</code>) — those facts were extracted directly by <code>analysis/analyze_apks.py</code> from the same APK bytes. Run <code>npx rea-agents setup</code> on your PC to finish the decompile-level pass — steps in audit §9.</div>
 
+<h2>🔬 Deep dive — APKMirror 1.4.13 code extraction</h2>
+<div class="ok">Full code extracted from the Play-signed 1.4.13 build: <a href="deep-1413/DEEP_DIVE_1413.md">DEEP_DIVE_1413.md</a> traces startup → WebView/tabs → JS bridge (27 callbacks) → adblock → downloads/torrent → DoH-VPN → settings UI patterns, with integrity results (<b>33/34 checks pass</b>; 1 expected absence — no PublicSuffixDatabase asset in this version). Code: <code>deep-1413/code/java-all/</code> (652 readable Java files) · <code>deep-1413/code/soul-smali-1.4.13.zip</code> (all 7,436 classes) · <code>deep-1413/data/behavior-index.json</code> (per-class calls/strings).</div>
+
 <h2>Evidence files</h2>
 <div class="card mono" style="white-space:pre-line">data/summary.json — 3-APK comparison
 data/*&lt;version&gt;*.json — manifest, components, classes, URLs, DDL, layouts per APK

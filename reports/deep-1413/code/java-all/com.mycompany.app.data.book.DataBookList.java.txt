@@ -1,0 +1,191 @@
+package com.mycompany.app.data.book;
+public abstract class DataBookList {
+    public java.util.List a;
+    public java.util.List b;
+
+    public final void a(com.mycompany.app.main.MainItem$ChildItem p6)
+    {
+        if (p6 != null) {
+            Long v0_0 = p6.w;
+            if (v0_0 > 0) {
+                if (p6.a == 8) {
+                    v0_0 = (- v0_0);
+                }
+                if (this.a == null) {
+                    this.a = new java.util.ArrayList();
+                }
+                java.util.List v2_2 = this.b;
+                if (v2_2 != null) {
+                    if (v2_2.contains(Long.valueOf(v0_0))) {
+                        return;
+                    }
+                } else {
+                    this.b = new java.util.ArrayList();
+                }
+                this.a.add(p6);
+                this.b.add(Long.valueOf(v0_0));
+            }
+        }
+        return;
+    }
+
+    public final void b(long p4)
+    {
+        if (p4 != 0) {
+            java.util.List v0_1 = this.b;
+            if ((v0_1 != null) && (!v0_1.isEmpty())) {
+                int v4_2 = this.b.indexOf(Long.valueOf(p4));
+                if (v4_2 >= 0) {
+                    java.util.List v5_0 = this.a;
+                    if ((v5_0 != null) && (v4_2 < v5_0.size())) {
+                        this.a.remove(v4_2);
+                    }
+                    java.util.List v5_3 = this.b;
+                    if ((v5_3 != null) && (v4_2 < v5_3.size())) {
+                        this.b.remove(v4_2);
+                    }
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void c()
+    {
+        if (!android.text.TextUtils.isEmpty("sb_user_filter_path")) {
+            java.util.Iterator v1_2 = this.a.iterator();
+            while (v1_2.hasNext()) {
+                com.mycompany.app.main.MainItem$ChildItem v2_1 = ((com.mycompany.app.main.MainItem$ChildItem) v1_2.next());
+                if ((v2_1 != null) && ("sb_user_filter_path".equals(v2_1.g))) {
+                    this.b(v2_1.w);
+                    break;
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final int d()
+    {
+        int v0_0 = this.b;
+        if (v0_0 != 0) {
+            return v0_0.size();
+        } else {
+            return 0;
+        }
+    }
+
+    public final com.mycompany.app.main.MainItem$ChildItem e(long p5)
+    {
+        if (p5 > 0) {
+            java.util.List v0_1 = this.b;
+            if ((v0_1 != null) && (!v0_1.isEmpty())) {
+                com.mycompany.app.main.MainItem$ChildItem v5_2 = this.b.indexOf(Long.valueOf(p5));
+                if (v5_2 >= null) {
+                    java.util.List v6_0 = this.a;
+                    if ((v6_0 != null) && (v5_2 < v6_0.size())) {
+                        return ((com.mycompany.app.main.MainItem$ChildItem) this.a.get(v5_2));
+                    }
+                }
+            }
+            return 0;
+        } else {
+            return 0;
+        }
+    }
+
+    public final void f()
+    {
+        this.a = 0;
+        this.b = 0;
+        return;
+    }
+
+    public final void g(android.content.Context p2, boolean p3)
+    {
+        com.mycompany.app.data.book.DataBookSearch v2_1 = com.mycompany.app.data.book.DataBookSearch.a(p2);
+        if (v2_1 != null) {
+            if (p3 == null) {
+                this.a = 0;
+                this.b = 0;
+            } else {
+                this.a = v2_1.a;
+                this.b = v2_1.b;
+            }
+            v2_1.a = 0;
+            v2_1.b = 0;
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void h(long p4, int p6, String p7, String p8)
+    {
+        if ((p4 > 0) && (!android.text.TextUtils.isEmpty(p7))) {
+            int v0_5 = this.a;
+            if ((v0_5 != 0) && (!v0_5.isEmpty())) {
+                int v0_1 = this.b;
+                if ((v0_1 != 0) && (!v0_1.isEmpty())) {
+                    if (p6 == 8) {
+                        p4 = (- p4);
+                    }
+                    com.mycompany.app.main.MainItem$ChildItem v4_2 = this.b.indexOf(Long.valueOf(p4));
+                    if ((v4_2 >= null) && (v4_2 < this.a.size())) {
+                        com.mycompany.app.main.MainItem$ChildItem v4_4 = ((com.mycompany.app.main.MainItem$ChildItem) this.a.get(v4_2));
+                        v4_4.a = p6;
+                        v4_4.g = p7;
+                        if (p6 != 8) {
+                            v4_4.h = p8;
+                        } else {
+                            v4_4.h = com.mycompany.app.main.MainUtil.h1(p8);
+                            v4_4.x = com.mycompany.app.main.MainUtil.X3(p7);
+                        }
+                    }
+                }
+            }
+        }
+        return;
+    }
+
+    public final void i(android.content.Context p3)
+    {
+        com.mycompany.app.data.book.DataBookSearch v3_1 = com.mycompany.app.data.book.DataBookSearch.a(p3);
+        java.util.List v1 = this.b;
+        v3_1.a = this.a;
+        v3_1.b = v1;
+        return;
+    }
+
+    public final void j(com.mycompany.app.main.MainItem$ChildItem p6)
+    {
+        if ((p6 != null) && (p6.w > 0)) {
+            int v0_8 = this.a;
+            if ((v0_8 != 0) && (!v0_8.isEmpty())) {
+                int v0_1 = this.b;
+                if ((v0_1 != 0) && (!v0_1.isEmpty())) {
+                    int v0_4;
+                    if (p6.a != 8) {
+                        v0_4 = p6.w;
+                    } else {
+                        v0_4 = (- p6.w);
+                    }
+                    int v0_7 = this.b.indexOf(Long.valueOf(v0_4));
+                    if ((v0_7 >= 0) && (v0_7 < this.a.size())) {
+                        this.a.set(v0_7, p6);
+                        return;
+                    } else {
+                        this.a(p6);
+                        return;
+                    }
+                }
+            }
+            this.a(p6);
+        }
+        return;
+    }
+}

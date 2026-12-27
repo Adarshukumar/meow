@@ -1,0 +1,295 @@
+package com.mycompany.app.setting;
+public class SettingTrans extends com.mycompany.app.setting.SettingActivity {
+    public static final int[] O1;
+    public static final int[] P1;
+    public static final int[] Q1;
+    public boolean D1;
+    public String E1;
+    public android.widget.PopupMenu F1;
+    public android.widget.PopupMenu G1;
+    public com.mycompany.app.dialog.DialogSeekSimple H1;
+    public com.mycompany.app.dialog.DialogWebView I1;
+    public com.mycompany.app.dialog.DialogTransLang J1;
+    public android.widget.PopupMenu K1;
+    public com.mycompany.app.dialog.DialogEditIcon L1;
+    public com.mycompany.app.dialog.DialogListBook M1;
+    public int N1;
+
+    static SettingTrans()
+    {
+        com.mycompany.app.setting.SettingTrans.O1 = new int[] {1, 3, 2, 0});
+        com.mycompany.app.setting.SettingTrans.P1 = new int[] {com.mycompany.app.soulbrowser.R$string.not_used, com.mycompany.app.soulbrowser.R$string.trans_auto, com.mycompany.app.soulbrowser.R$string.trans_icon, com.mycompany.app.soulbrowser.R$string.trans_always});
+        com.mycompany.app.setting.SettingTrans.Q1 = new int[] {0, com.mycompany.app.soulbrowser.R$string.trans_auto_info, com.mycompany.app.soulbrowser.R$string.trans_icon_info, com.mycompany.app.soulbrowser.R$string.trans_always_info});
+        return;
+    }
+
+    public SettingTrans()
+    {
+        return;
+    }
+
+    public static void D0(com.mycompany.app.setting.SettingTrans p3, int p4)
+    {
+        p3.getClass();
+        if (com.mycompany.app.pref.PrefZtwo.Y != p4) {
+            com.mycompany.app.pref.PrefZtwo.Y = p4;
+            com.mycompany.app.pref.PrefSet.f(p3.N0, 16, p4, "mRecentTrans");
+            int v0_4 = p3.t1;
+            if (v0_4 != 0) {
+                v0_4.D(3, p3.F0(p4));
+            }
+            com.mycompany.app.setting.SettingTrans$12 v4_2 = com.mycompany.app.pref.PrefZtwo.Y;
+            if ((v4_2 != -1) && (v4_2 < p3.N1)) {
+                p3.b0(new com.mycompany.app.setting.SettingTrans$12(p3));
+            }
+        }
+        return;
+    }
+
+    public static boolean E0(android.content.Context p7)
+    {
+        if (p7 != null) {
+            int v4_0;
+            int v1_1 = com.mycompany.app.main.MainConst.m[5];
+            float v3_1 = com.mycompany.app.main.MainConst.l[5];
+            int v5 = 1;
+            if (com.mycompany.app.pref.PrefAlbum.q == 0) {
+                v4_0 = 0;
+            } else {
+                com.mycompany.app.pref.PrefAlbum.q = 0;
+                com.mycompany.app.pref.PrefSet.j(p7, 0, "mTransMode");
+                v4_0 = 1;
+            }
+            if (com.mycompany.app.pref.PrefZtwo.Y != 5) {
+                com.mycompany.app.pref.PrefZtwo.Y = 5;
+                com.mycompany.app.pref.PrefSet.j(p7, 16, "mRecentTrans");
+                v4_0 = 1;
+            }
+            if (com.mycompany.app.pref.PrefAlbum.r) {
+                com.mycompany.app.pref.PrefAlbum.r = 0;
+                com.mycompany.app.pref.PrefSet.j(p7, 0, "mTransPage");
+                v4_0 = 1;
+            }
+            if ((com.mycompany.app.pref.PrefEditor.X == 0) && ((com.mycompany.app.pref.PrefEditor.Y == v1_1) && (Float.compare(com.mycompany.app.pref.PrefEditor.Z, v3_1) == 0))) {
+                v5 = v4_0;
+            } else {
+                com.mycompany.app.pref.PrefEditor.X = 0;
+                com.mycompany.app.pref.PrefEditor.Y = v1_1;
+                com.mycompany.app.pref.PrefEditor.Z = v3_1;
+                com.mycompany.app.pref.PrefEditor.a0 = com.mycompany.app.pref.PrefEditor.q(v1_1, 0);
+                com.mycompany.app.pref.PrefEditor v7_1 = com.mycompany.app.pref.PrefEditor.r(p7);
+                v7_1.p("mTrnsAlpha");
+                v7_1.p("mTrnsColor");
+                v7_1.p("mTrnsPos");
+                v7_1.b();
+            }
+            return v5;
+        } else {
+            return 0;
+        }
+    }
+
+    public final String F0(int p2)
+    {
+        if (p2 >= null) {
+            if (p2 != null) {
+                return android.support.v4.media.a.f("", p2);
+            } else {
+                return this.getString(com.mycompany.app.soulbrowser.R$string.history_zero);
+            }
+        } else {
+            return this.getString(com.mycompany.app.soulbrowser.R$string.history_none);
+        }
+    }
+
+    public final void G0()
+    {
+        int v0_0 = this.J1;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.J1 = 0;
+        }
+        return;
+    }
+
+    public final void H0()
+    {
+        int v0_0 = this.I1;
+        if (v0_0 != 0) {
+            v0_0.dismiss();
+            this.I1 = 0;
+        }
+        return;
+    }
+
+    public final boolean I0()
+    {
+        if (this.H1 == null) {
+            if (this.I1 == null) {
+                if (this.J1 == null) {
+                    if (this.L1 == null) {
+                        if (this.M1 == null) {
+                            return 0;
+                        } else {
+                            return 1;
+                        }
+                    } else {
+                        return 1;
+                    }
+                } else {
+                    return 1;
+                }
+            } else {
+                return 1;
+            }
+        } else {
+            return 1;
+        }
+    }
+
+    public final void onConfigurationChanged(android.content.res.Configuration p2)
+    {
+        super.onConfigurationChanged(p2);
+        com.mycompany.app.dialog.DialogListBook v0 = this.M1;
+        if (v0 != null) {
+            v0.i(p2);
+        }
+        return;
+    }
+
+    public final void onCreate(android.os.Bundle p5)
+    {
+        super.onCreate(p5);
+        this.D1 = 1;
+        this.E1 = this.getIntent().getStringExtra("EXTRA_PATH");
+        this.A0(com.mycompany.app.soulbrowser.R$layout.setting_list, com.mycompany.app.soulbrowser.R$string.translator);
+        this.u1 = com.mycompany.app.main.MainApp.x1;
+        this.z0(2, new com.mycompany.app.setting.SettingTrans$1(this));
+        this.y0(0, new com.mycompany.app.setting.SettingTrans$2(this));
+        com.mycompany.app.setting.SettingListAdapter v5_8 = new com.mycompany.app.setting.SettingListAdapter(((java.util.ArrayList) this.s0()), 0, this.s1, new com.mycompany.app.setting.SettingTrans$3(this));
+        this.t1 = v5_8;
+        this.r1.setAdapter(v5_8);
+        this.B0();
+        return;
+    }
+
+    public final void onDestroy()
+    {
+        super.onDestroy();
+        this.E1 = 0;
+        return;
+    }
+
+    public final void onPause()
+    {
+        super.onPause();
+        if (!this.isFinishing()) {
+            com.mycompany.app.dialog.DialogListBook v0_6 = this.M1;
+            if (v0_6 != null) {
+                v0_6.j(0);
+            }
+        } else {
+            com.mycompany.app.dialog.DialogListBook v0_7 = this.F1;
+            if (v0_7 != null) {
+                v0_7.dismiss();
+                this.F1 = 0;
+            }
+            com.mycompany.app.dialog.DialogListBook v0_0 = this.G1;
+            if (v0_0 != null) {
+                v0_0.dismiss();
+                this.G1 = 0;
+            }
+            com.mycompany.app.dialog.DialogListBook v0_1 = this.K1;
+            if (v0_1 != null) {
+                v0_1.dismiss();
+                this.K1 = 0;
+            }
+            com.mycompany.app.dialog.DialogListBook v0_3 = this.H1;
+            if (v0_3 != null) {
+                v0_3.dismiss();
+                this.H1 = 0;
+            }
+            this.H0();
+            this.G0();
+            com.mycompany.app.dialog.DialogListBook v0_4 = this.L1;
+            if (v0_4 != null) {
+                v0_4.dismiss();
+                this.L1 = 0;
+            }
+            com.mycompany.app.dialog.DialogListBook v0_5 = this.M1;
+            if (v0_5 != null) {
+                v0_5.dismiss();
+                this.M1 = 0;
+            }
+        }
+        return;
+    }
+
+    public final void onResume()
+    {
+        super.onResume();
+        if (!this.D1) {
+            int v0_1 = this.M1;
+            if (v0_1 != 0) {
+                v0_1.k(1);
+            }
+        }
+        this.D1 = 0;
+        return;
+    }
+
+    public final java.util.List s0()
+    {
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v0_1;
+        if (!com.mycompany.app.main.MainApp.B1) {
+            v0_1 = com.mycompany.app.soulbrowser.R$drawable.trans_logo_regular_color;
+        } else {
+            v0_1 = com.mycompany.app.soulbrowser.R$drawable.trans_logo_regular_white;
+        }
+        int v2_0;
+        int v2_2 = com.mycompany.app.pref.PrefAlbum.q;
+        int v6_1 = com.mycompany.app.setting.SettingTrans.P1[v2_2];
+        int v7_1 = com.mycompany.app.setting.SettingTrans.Q1[v2_2];
+        java.util.ArrayList v1_6 = com.mycompany.app.pref.PrefAlbum.r;
+        if (v1_6 == null) {
+            v2_0 = com.mycompany.app.soulbrowser.R$string.address_bar;
+        } else {
+            v2_0 = com.mycompany.app.soulbrowser.R$string.float_button;
+        }
+        int v11 = v2_0;
+        int v12;
+        if (v1_6 == null) {
+            v12 = 0;
+        } else {
+            v12 = com.mycompany.app.soulbrowser.R$string.long_move_guide;
+        }
+        int v16 = com.mycompany.app.pref.PrefEditor.q(com.mycompany.app.pref.PrefEditor.Y, com.mycompany.app.pref.PrefEditor.X);
+        java.util.ArrayList v1_3 = new java.util.ArrayList();
+        int v3_2 = new com.mycompany.app.setting.SettingListAdapter$SettingItem();
+        v3_2.a = 24;
+        v3_2.b = 0;
+        v3_2.u = v0_1;
+        v1_3.add(v3_2);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v0_2 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v0_2(1, com.mycompany.app.soulbrowser.R$string.trans_detect, v6_1, v7_1, 1);
+        v1_3.add(v0_2);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v0_3 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v0_3(2, com.mycompany.app.soulbrowser.R$string.locale, com.mycompany.app.pref.PrefAlbum.t, 0, 0);
+        v1_3.add(v0_3);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v0_4 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v0_4(3, com.mycompany.app.soulbrowser.R$string.recent_lang, this.F0(com.mycompany.app.pref.PrefZtwo.Y), 0, 2);
+        v1_3.add(v0_4);
+        v1_3.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(4, 0));
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v0_7 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v0_7(5, com.mycompany.app.soulbrowser.R$string.icon_pos, v11, v12, 1);
+        v1_3.add(v0_7);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v0_8 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v0_8(6, com.mycompany.app.soulbrowser.R$string.icon_color, v16, 2, 0);
+        v1_3.add(v0_8);
+        v1_3.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(7, 0));
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v0_11 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v0_11(8, com.mycompany.app.soulbrowser.R$string.trans_except, 0, com.mycompany.app.soulbrowser.R$string.trans_except_info, 3);
+        com.mycompany.app.dialog.a.w(v1_3, v0_11, 9, 0);
+        return v1_3;
+    }
+}

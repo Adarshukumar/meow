@@ -1,0 +1,414 @@
+package com.mycompany.app.setting;
+public class SettingCustom extends com.mycompany.app.setting.SettingActivity {
+    public static final int[] N1;
+    public String D1;
+    public android.widget.PopupMenu E1;
+    public android.widget.PopupMenu F1;
+    public android.widget.PopupMenu G1;
+    public com.mycompany.app.dialog.DialogSetFull H1;
+    public com.mycompany.app.dialog.DialogSetSuggest I1;
+    public com.mycompany.app.dialog.DialogSetAddr J1;
+    public com.mycompany.app.dialog.DialogSeekSimple K1;
+    public com.mycompany.app.dialog.DialogEditIcon L1;
+    public com.mycompany.app.dialog.DialogEditIcon M1;
+
+    static SettingCustom()
+    {
+        com.mycompany.app.setting.SettingCustom.N1 = new int[] {com.mycompany.app.soulbrowser.R$string.domain_name, com.mycompany.app.soulbrowser.R$string.url, com.mycompany.app.soulbrowser.R$string.title});
+        return;
+    }
+
+    public SettingCustom()
+    {
+        return;
+    }
+
+    public static boolean D0(android.content.Context p9)
+    {
+        if (p9 != null) {
+            boolean v1_17 = com.mycompany.app.main.MainConst.m[5];
+            int v3_3 = com.mycompany.app.main.MainConst.l[5];
+            int v5 = 1;
+            if ((!com.mycompany.app.pref.PrefWeb.p) || ((!com.mycompany.app.pref.PrefWeb.q) || ((com.mycompany.app.pref.PrefWeb.r) || (com.mycompany.app.pref.PrefWeb.s)))) {
+                com.mycompany.app.pref.PrefWeb.p = 1;
+                com.mycompany.app.pref.PrefWeb.q = 1;
+                com.mycompany.app.pref.PrefWeb.r = 0;
+                com.mycompany.app.pref.PrefWeb.s = 0;
+                int v4_5 = com.mycompany.app.pref.PrefWeb.q(p9, 0);
+                v4_5.p("mShowStatus");
+                v4_5.p("mShowNavi");
+                v4_5.p("mFixTop");
+                v4_5.p("mFixBot");
+                v4_5.b();
+            }
+            if ((com.mycompany.app.pref.PrefTts.C != 0) || (com.mycompany.app.pref.PrefTts.D != 0)) {
+                com.mycompany.app.pref.PrefTts.C = 0;
+                com.mycompany.app.pref.PrefTts.D = 0;
+                int v4_8 = com.mycompany.app.pref.PrefTts.q(p9, 0);
+                v4_8.p("mWebLand1");
+                v4_8.p("mWebLand2");
+                v4_8.b();
+            }
+            int v4_1;
+            if (com.mycompany.app.pref.PrefPdf.C == 0) {
+                v4_1 = 0;
+            } else {
+                com.mycompany.app.pref.PrefPdf.C = 0;
+                com.mycompany.app.pref.PrefSet.j(p9, 7, "mAddrType2");
+                v4_1 = 1;
+            }
+            if (!com.mycompany.app.main.MainUtil.V4(com.mycompany.app.pref.PrefMain.A, "0,1,2")) {
+                com.mycompany.app.pref.PrefMain.A = "0,1,2";
+                com.mycompany.app.pref.PrefSet.j(p9, 5, "mAddrItems2");
+            }
+            int v2_14;
+            if (!com.mycompany.app.main.MainUtil.I4()) {
+                v2_14 = 2;
+            } else {
+                v2_14 = 1;
+            }
+            if ((com.mycompany.app.pref.PrefWeb.O != v2_14) || (com.mycompany.app.pref.PrefWeb.P != 14)) {
+                com.mycompany.app.pref.PrefWeb.O = v2_14;
+                com.mycompany.app.pref.PrefWeb.P = 14;
+                int v2_15 = com.mycompany.app.pref.PrefWeb.q(p9, 0);
+                v2_15.p("mSugEng");
+                v2_15.p("mSugType3");
+                v2_15.b();
+                v4_1 = 1;
+            }
+            if (com.mycompany.app.pref.PrefZtwo.x) {
+                com.mycompany.app.pref.PrefZtwo.x = 0;
+                com.mycompany.app.pref.PrefSet.j(p9, 16, "mAutoComp");
+                v4_1 = 1;
+            }
+            if (com.mycompany.app.pref.PrefZtwo.U != 20) {
+                com.mycompany.app.pref.PrefZtwo.U = 20;
+                com.mycompany.app.pref.PrefSet.j(p9, 16, "mRecentLimit");
+                v4_1 = 1;
+            }
+            if (com.mycompany.app.pref.PrefZtwo.V) {
+                com.mycompany.app.pref.PrefZtwo.V = 0;
+                com.mycompany.app.pref.PrefSet.j(p9, 16, "mRecentSecret");
+                v4_1 = 1;
+            }
+            if (com.mycompany.app.pref.PrefZtri.B) {
+                com.mycompany.app.pref.PrefZtri.B = 0;
+                com.mycompany.app.pref.PrefSet.j(p9, 17, "mHandIcon");
+                v4_1 = 1;
+            }
+            if ((com.mycompany.app.pref.PrefEditor.P != 0) || ((com.mycompany.app.pref.PrefEditor.Q != v1_17) || (Float.compare(com.mycompany.app.pref.PrefEditor.R, v3_3) != 0))) {
+                com.mycompany.app.pref.PrefEditor.P = 0;
+                com.mycompany.app.pref.PrefEditor.Q = v1_17;
+                com.mycompany.app.pref.PrefEditor.R = v3_3;
+                com.mycompany.app.pref.PrefEditor.S = com.mycompany.app.pref.PrefEditor.q(v1_17, 0);
+                boolean v1_1 = com.mycompany.app.pref.PrefEditor.r(p9);
+                v1_1.p("mHandAlpha");
+                v1_1.p("mHandColor");
+                v1_1.p("mHandPos");
+                v1_1.b();
+                v4_1 = 1;
+            }
+            if (com.mycompany.app.pref.PrefTts.G != 60) {
+                com.mycompany.app.pref.PrefTts.G = 60;
+                com.mycompany.app.pref.PrefSet.j(p9, 12, "mHandTop2");
+            }
+            if (!com.mycompany.app.pref.PrefZone.t) {
+                com.mycompany.app.pref.PrefZone.t = 1;
+                com.mycompany.app.pref.PrefSet.j(p9, 15, "mPullRefresh");
+                v4_1 = 1;
+            }
+            if (com.mycompany.app.pref.PrefZone.s != 2) {
+                com.mycompany.app.pref.PrefZone.s = 2;
+                com.mycompany.app.pref.PrefSet.j(p9, 15, "mShowUpPos");
+            }
+            if (com.mycompany.app.pref.PrefEditor.K != 25) {
+                com.mycompany.app.pref.PrefEditor.K = 25;
+                com.mycompany.app.pref.PrefSet.j(p9, 1, "mUpAlpha");
+            }
+            boolean v1_11;
+            if (!com.mycompany.app.main.MainUtil.t5(p9)) {
+                v1_11 = 3;
+            } else {
+                v1_11 = 1;
+            }
+            if (com.mycompany.app.pref.PrefZone.r != v1_11) {
+                com.mycompany.app.pref.PrefZone.r = v1_11;
+                com.mycompany.app.pref.PrefSet.j(p9, 15, "mScrollPos");
+                v4_1 = 1;
+            }
+            if (com.mycompany.app.pref.PrefZone.v) {
+                com.mycompany.app.pref.PrefZone.v = 0;
+                com.mycompany.app.pref.PrefSet.j(p9, 15, "mVolScroll");
+                v4_1 = 1;
+            }
+            if (!com.mycompany.app.pref.PrefZtwo.z) {
+                v5 = v4_1;
+            } else {
+                com.mycompany.app.pref.PrefZtwo.z = 0;
+                com.mycompany.app.pref.PrefSet.j(p9, 16, "mScrollAnim");
+            }
+            com.mycompany.app.setting.SettingFloat.E0(p9);
+            return v5;
+        } else {
+            return 0;
+        }
+    }
+
+    public final String E0(int p2)
+    {
+        if (p2 >= null) {
+            if (p2 != null) {
+                return android.support.v4.media.a.f("", p2);
+            } else {
+                return this.getString(com.mycompany.app.soulbrowser.R$string.history_zero);
+            }
+        } else {
+            return this.getString(com.mycompany.app.soulbrowser.R$string.history_none);
+        }
+    }
+
+    public final String F0()
+    {
+        String v0_0 = com.mycompany.app.pref.PrefWeb.O;
+        if ((v0_0 != null) || (com.mycompany.app.pref.PrefWeb.P != 0)) {
+            String v0_2;
+            if (v0_0 != 1) {
+                if (v0_0 != 2) {
+                    v0_2 = 0;
+                } else {
+                    v0_2 = new StringBuilder();
+                    v0_2.append(this.getString(com.mycompany.app.soulbrowser.R$string.google));
+                }
+            } else {
+                v0_2 = new StringBuilder();
+                v0_2.append(this.getString(com.mycompany.app.soulbrowser.R$string.duckduckgo));
+            }
+            if ((com.mycompany.app.pref.PrefWeb.P & 2) == 2) {
+                if (v0_2 != null) {
+                    v0_2.append(", ");
+                } else {
+                    v0_2 = new StringBuilder();
+                }
+                v0_2.append(this.getString(com.mycompany.app.soulbrowser.R$string.recent_search));
+            }
+            if ((com.mycompany.app.pref.PrefWeb.P & 4) == 4) {
+                if (v0_2 != null) {
+                    v0_2.append(", ");
+                } else {
+                    v0_2 = new StringBuilder();
+                }
+                v0_2.append(this.getString(com.mycompany.app.soulbrowser.R$string.history));
+            }
+            if ((com.mycompany.app.pref.PrefWeb.P & 8) == 8) {
+                if (v0_2 != null) {
+                    v0_2.append(", ");
+                } else {
+                    v0_2 = new StringBuilder();
+                }
+                v0_2.append(this.getString(com.mycompany.app.soulbrowser.R$string.bookmark));
+            }
+            if ((com.mycompany.app.pref.PrefWeb.P & 16) == 16) {
+                if (v0_2 != null) {
+                    v0_2.append(", ");
+                } else {
+                    v0_2 = new StringBuilder();
+                }
+                v0_2.append(this.getString(com.mycompany.app.soulbrowser.R$string.quick_access));
+            }
+            if (v0_2 != null) {
+                return v0_2.toString();
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final boolean G0()
+    {
+        if (this.H1 == null) {
+            if (this.I1 == null) {
+                if (this.J1 == null) {
+                    if (this.K1 == null) {
+                        if (this.L1 == null) {
+                            if (this.M1 == null) {
+                                return 0;
+                            } else {
+                                return 1;
+                            }
+                        } else {
+                            return 1;
+                        }
+                    } else {
+                        return 1;
+                    }
+                } else {
+                    return 1;
+                }
+            } else {
+                return 1;
+            }
+        } else {
+            return 1;
+        }
+    }
+
+    public final void onConfigurationChanged(android.content.res.Configuration p2)
+    {
+        super.onConfigurationChanged(p2);
+        com.mycompany.app.dialog.DialogEditIcon v2_1 = this.H1;
+        if (v2_1 == null) {
+            com.mycompany.app.dialog.DialogEditIcon v2_2 = this.M1;
+            if (v2_2 != null) {
+                v2_2.v(this.Z());
+            }
+        } else {
+            v2_1.t(this.Z());
+        }
+        return;
+    }
+
+    public final void onCreate(android.os.Bundle p5)
+    {
+        super.onCreate(p5);
+        this.D1 = this.getIntent().getStringExtra("EXTRA_PATH");
+        this.A0(com.mycompany.app.soulbrowser.R$layout.setting_list, com.mycompany.app.soulbrowser.R$string.composition);
+        this.u1 = com.mycompany.app.main.MainApp.x1;
+        this.z0(0, new com.mycompany.app.setting.SettingCustom$1(this));
+        com.mycompany.app.setting.SettingListAdapter v5_6 = new com.mycompany.app.setting.SettingListAdapter(((java.util.ArrayList) this.s0()), 0, this.s1, new com.mycompany.app.setting.SettingCustom$2(this));
+        this.t1 = v5_6;
+        this.r1.setAdapter(v5_6);
+        this.B0();
+        return;
+    }
+
+    public final void onDestroy()
+    {
+        super.onDestroy();
+        this.D1 = 0;
+        return;
+    }
+
+    public final void onPause()
+    {
+        super.onPause();
+        if (this.isFinishing()) {
+            android.widget.PopupMenu v0_8 = this.H1;
+            if (v0_8 != null) {
+                v0_8.dismiss();
+                this.H1 = 0;
+            }
+            android.widget.PopupMenu v0_9 = this.I1;
+            if (v0_9 != null) {
+                v0_9.dismiss();
+                this.I1 = 0;
+            }
+            android.widget.PopupMenu v0_0 = this.J1;
+            if (v0_0 != null) {
+                v0_0.dismiss();
+                this.J1 = 0;
+            }
+            android.widget.PopupMenu v0_1 = this.K1;
+            if (v0_1 != null) {
+                v0_1.dismiss();
+                this.K1 = 0;
+            }
+            android.widget.PopupMenu v0_3 = this.L1;
+            if (v0_3 != null) {
+                v0_3.dismiss();
+                this.L1 = 0;
+            }
+            android.widget.PopupMenu v0_4 = this.M1;
+            if (v0_4 != null) {
+                v0_4.dismiss();
+                this.M1 = 0;
+            }
+            android.widget.PopupMenu v0_5 = this.E1;
+            if (v0_5 != null) {
+                v0_5.dismiss();
+                this.E1 = 0;
+            }
+            android.widget.PopupMenu v0_6 = this.F1;
+            if (v0_6 != null) {
+                v0_6.dismiss();
+                this.F1 = 0;
+            }
+            android.widget.PopupMenu v0_7 = this.G1;
+            if (v0_7 != null) {
+                v0_7.dismiss();
+                this.G1 = 0;
+            }
+        }
+        return;
+    }
+
+    public final java.util.List s0()
+    {
+        int v9_5;
+        if (com.mycompany.app.pref.PrefZtwo.U != 0) {
+            v9_5 = 0;
+        } else {
+            v9_5 = 1;
+        }
+        int v13_2 = com.mycompany.app.pref.PrefEditor.q(com.mycompany.app.pref.PrefEditor.Q, com.mycompany.app.pref.PrefEditor.P);
+        java.util.ArrayList v0_2 = new java.util.ArrayList();
+        v0_2.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(0, 1));
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_9 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v1_9(1, com.mycompany.app.soulbrowser.R$string.full_tool, 0, 0, 1);
+        v0_2.add(v1_9);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_14 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v1_14(2, com.mycompany.app.soulbrowser.R$string.land_mode, 0, 0, 0);
+        v0_2.add(v1_14);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_15 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v1_15(3, com.mycompany.app.soulbrowser.R$string.float_button, 0, 0, 2);
+        v0_2.add(v1_15);
+        v0_2.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(4, 0));
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_18 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v1_18(5, com.mycompany.app.soulbrowser.R$string.address_label, com.mycompany.app.setting.SettingCustom.N1[com.mycompany.app.pref.PrefPdf.C], 0, 1);
+        v0_2.add(v1_18);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_19 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v1_19(6, com.mycompany.app.soulbrowser.R$string.address_icon, 0, 0, 0);
+        v0_2.add(v1_19);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_20 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v1_20(7, com.mycompany.app.soulbrowser.R$string.search_suggest, this.F0(), 0, 0);
+        v0_2.add(v1_20);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_21 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v1_21(8, com.mycompany.app.soulbrowser.R$string.auto_comp, 0, 2, com.mycompany.app.pref.PrefZtwo.x, 1);
+        v0_2.add(v1_21);
+        v0_2.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(9, 0));
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_24 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v1_24(10, com.mycompany.app.soulbrowser.R$string.recent_search, this.E0(com.mycompany.app.pref.PrefZtwo.U), 0, 1);
+        v0_2.add(v1_24);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_25 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v1_25(11, com.mycompany.app.soulbrowser.R$string.recent_secret, 0, com.mycompany.app.pref.PrefZtwo.V, v9_5, v9_5, 2);
+        v0_2.add(v1_25);
+        v0_2.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(12, 0));
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_3 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v1_3(13, com.mycompany.app.soulbrowser.R$string.onehand_icon, com.mycompany.app.soulbrowser.R$string.long_move_guide, 1, com.mycompany.app.pref.PrefZtri.B, 1);
+        v0_2.add(v1_3);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_4 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v1_4(14, com.mycompany.app.soulbrowser.R$string.icon_color, v13_2, 0, 0);
+        v0_2.add(v1_4);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_5 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v1_5(15, com.mycompany.app.soulbrowser.R$string.onehand_area, 0, 0, 2);
+        v0_2.add(v1_5);
+        v0_2.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(16, 0));
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_8 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v1_8(17, com.mycompany.app.soulbrowser.R$string.pull_refresh, 0, 1, com.mycompany.app.pref.PrefZone.t, 1);
+        v0_2.add(v1_8);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_10 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v1_10(18, com.mycompany.app.soulbrowser.R$string.show_up, 0, 0, 0);
+        v0_2.add(v1_10);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_11 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v1_11(19, com.mycompany.app.soulbrowser.R$string.show_scroll, com.mycompany.app.main.MainConst.I[com.mycompany.app.pref.PrefZone.r], 0, 0);
+        v0_2.add(v1_11);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_12 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v1_12(20, com.mycompany.app.soulbrowser.R$string.vol_scroll, 0, 0, com.mycompany.app.pref.PrefZone.v, 1);
+        v0_2.add(v1_12);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_13 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v1_13(21, com.mycompany.app.soulbrowser.R$string.use_scroll_anim, 0, 2, com.mycompany.app.pref.PrefZtwo.z, 1);
+        com.mycompany.app.dialog.a.w(v0_2, v1_13, 22, 0);
+        return v0_2;
+    }
+}

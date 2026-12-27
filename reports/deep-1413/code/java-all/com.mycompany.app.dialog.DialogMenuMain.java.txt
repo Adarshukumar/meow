@@ -1,0 +1,253 @@
+package com.mycompany.app.dialog;
+public class DialogMenuMain extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int u0;
+    public android.app.Activity S;
+    public android.content.Context T;
+    public com.mycompany.app.dialog.DialogMenuMain$DownMenuListener U;
+    public int[] V;
+    public int[] W;
+    public final int X;
+    public final boolean Y;
+    public final boolean Z;
+    public final int a0;
+    public int b0;
+    public com.mycompany.app.view.MyDialogRelative c0;
+    public com.mycompany.app.view.MyButtonImage d0;
+    public android.widget.TextView e0;
+    public com.mycompany.app.view.MyButtonImage f0;
+    public com.mycompany.app.view.MyButtonImage g0;
+    public com.mycompany.app.view.MyButtonImage h0;
+    public com.mycompany.app.view.MyRecyclerView i0;
+    public com.mycompany.app.main.MenuListAdapter j0;
+    public com.mycompany.app.view.MyRecyclerView k0;
+    public com.mycompany.app.main.MenuIconAdapter l0;
+    public com.mycompany.app.view.MyViewPager m0;
+    public int n0;
+    public int o0;
+    public int p0;
+    public com.google.android.material.tabs.TabLayout q0;
+    public com.mycompany.app.view.MyBarView r0;
+    public android.widget.PopupMenu s0;
+    public final int t0;
+
+    public DialogMenuMain(android.app.Activity p1, int p2, int[] p3, int[] p4, boolean p5, boolean p6, int p7, boolean p8, com.mycompany.app.dialog.DialogMenuMain$DownMenuListener p9)
+    {
+        com.mycompany.app.dialog.DialogMenuMain$1 v2_1;
+        super(p1, p2);
+        super.S = p1;
+        super.T = super.getContext();
+        super.U = p9;
+        super.V = p3;
+        super.W = p4;
+        super.Y = p6;
+        super.Z = p8;
+        int v1_1 = 0;
+        if (p4 == null) {
+            v2_1 = 0;
+        } else {
+            v2_1 = p4.length;
+        }
+        super.X = v2_1;
+        if (v2_1 != null) {
+            v1_1 = com.mycompany.app.pref.PrefPdf.u;
+        }
+        super.x = v1_1;
+        int v1_2 = com.mycompany.app.pref.PrefMain.s;
+        super.a0 = v1_2;
+        if (v1_2 == 0) {
+            super.a0 = 5;
+            com.mycompany.app.pref.PrefMain.s = 5;
+        }
+        super.b0 = com.mycompany.app.pref.PrefMain.t;
+        if (!p5) {
+            int v3_1 = com.mycompany.app.pref.PrefMain.r;
+            if ((v3_1 == 1) || (v3_1 == 2)) {
+                super.D = 1;
+            }
+            super.y = 1;
+        }
+        int v1_7;
+        super.t0 = p7;
+        int v3_2 = com.mycompany.app.pref.PrefMain.r;
+        if (v3_2 != 1) {
+            if (v3_2 != 2) {
+                v1_7 = com.mycompany.app.soulbrowser.R$layout.dialog_web_menu_page;
+            } else {
+                v1_7 = com.mycompany.app.soulbrowser.R$layout.dialog_web_menu_expand;
+            }
+        } else {
+            v1_7 = com.mycompany.app.soulbrowser.R$layout.dialog_web_menu_expand;
+        }
+        super.d(v1_7, new com.mycompany.app.dialog.DialogMenuMain$1(super));
+        return;
+    }
+
+    public static void t(com.mycompany.app.dialog.DialogMenuMain p5, int p6)
+    {
+        if (p5.c0 != null) {
+            if ((p5.u != null) && (com.mycompany.app.main.MainUtil.i1() == 0)) {
+                android.view.View v0_4 = new android.view.View(p5.T);
+                android.view.View v1_1 = new android.view.View(p5.T);
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    v0_4.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.round_bot_left_g);
+                    v1_1.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.round_bot_right_g);
+                } else {
+                    v0_4.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.round_bot_left_b);
+                    v1_1.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.round_bot_right_b);
+                }
+                androidx.coordinatorlayout.widget.CoordinatorLayout$LayoutParams v2_7 = new androidx.coordinatorlayout.widget.CoordinatorLayout$LayoutParams(com.mycompany.app.main.MainApp.f1, com.mycompany.app.main.MainApp.f1);
+                v2_7.c = 8388691;
+                v2_7.bottomMargin = p6;
+                androidx.coordinatorlayout.widget.CoordinatorLayout$LayoutParams v3_3 = new androidx.coordinatorlayout.widget.CoordinatorLayout$LayoutParams(com.mycompany.app.main.MainApp.f1, com.mycompany.app.main.MainApp.f1);
+                v3_3.c = 8388693;
+                v3_3.bottomMargin = p6;
+                try {
+                    p5.u.addView(v0_4, v2_7);
+                    p5.u.addView(v1_1, v3_3);
+                } catch (Exception v6_3) {
+                    v6_3.printStackTrace();
+                }
+            }
+            p5.show();
+        }
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        com.mycompany.app.view.MyBarView v0_3 = this.T;
+        if (v0_3 != null) {
+            int v2_1 = this.b0;
+            if (com.mycompany.app.pref.PrefMain.t != v2_1) {
+                com.mycompany.app.pref.PrefMain.t = v2_1;
+                com.mycompany.app.pref.PrefSet.f(v0_3, 5, v2_1, "mMenuPage");
+            }
+            com.mycompany.app.view.MyBarView v0_1 = this.s0;
+            if (v0_1 != null) {
+                v0_1.dismiss();
+                this.s0 = 0;
+            }
+            com.mycompany.app.view.MyBarView v0_2 = this.c0;
+            if (v0_2 != null) {
+                v0_2.c();
+                this.c0 = 0;
+            }
+            com.mycompany.app.view.MyBarView v0_4 = this.d0;
+            if (v0_4 != null) {
+                v0_4.h();
+                this.d0 = 0;
+            }
+            com.mycompany.app.view.MyBarView v0_5 = this.f0;
+            if (v0_5 != null) {
+                v0_5.h();
+                this.f0 = 0;
+            }
+            com.mycompany.app.view.MyBarView v0_6 = this.g0;
+            if (v0_6 != null) {
+                v0_6.h();
+                this.g0 = 0;
+            }
+            com.mycompany.app.view.MyBarView v0_7 = this.h0;
+            if (v0_7 != null) {
+                v0_7.h();
+                this.h0 = 0;
+            }
+            com.mycompany.app.view.MyBarView v0_8 = this.i0;
+            if (v0_8 != null) {
+                v0_8.m0();
+                this.i0 = 0;
+            }
+            com.mycompany.app.view.MyBarView v0_9 = this.j0;
+            if (v0_9 != null) {
+                v0_9.e = v0_9.b();
+                v0_9.c = 0;
+                v0_9.d = 0;
+                this.j0 = 0;
+            }
+            com.mycompany.app.view.MyBarView v0_10 = this.k0;
+            if (v0_10 != null) {
+                v0_10.m0();
+                this.k0 = 0;
+            }
+            com.mycompany.app.view.MyBarView v0_11 = this.l0;
+            if (v0_11 != null) {
+                v0_11.z();
+                this.l0 = 0;
+            }
+            com.mycompany.app.view.MyBarView v0_12 = this.r0;
+            if (v0_12 != null) {
+                v0_12.c();
+                this.r0 = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.U = 0;
+            this.V = 0;
+            this.W = 0;
+            this.e0 = 0;
+            this.m0 = 0;
+            this.q0 = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void u()
+    {
+        if ((this.u != null) && (this.c0 != null)) {
+            if (this.X != 0) {
+                com.mycompany.app.dialog.DialogMenuMain$6 v1_1;
+                android.os.Handler v0_11 = new com.mycompany.app.view.MyBarView(this.T);
+                this.r0 = v0_11;
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    v1_1 = -460552;
+                } else {
+                    v1_1 = -16777216;
+                }
+                v0_11.setBackgroundColor(v1_1);
+                this.r0.setFilterColor(com.mycompany.app.main.MainUtil.i1());
+                android.os.Handler v0_4 = new androidx.coordinatorlayout.widget.CoordinatorLayout$LayoutParams(-1, com.mycompany.app.pref.PrefPdf.u);
+                v0_4.c = 80;
+                try {
+                    this.u.addView(this.r0, v0_4);
+                    android.os.Handler v0_5 = this.m;
+                } catch (android.os.Handler v0_6) {
+                    v0_6.printStackTrace();
+                    android.os.Handler v0_7 = this.m;
+                    if (v0_7 != null) {
+                        v0_7.post(new com.mycompany.app.dialog.DialogMenuMain$6(this));
+                    }
+                }
+                if (v0_5 != null) {
+                    v0_5.post(new com.mycompany.app.dialog.DialogMenuMain$18(this));
+                    return;
+                } else {
+                    return;
+                }
+            } else {
+                android.os.Handler v0_9 = this.m;
+                if (v0_9 != null) {
+                    v0_9.post(new com.mycompany.app.dialog.DialogMenuMain$17(this));
+                    return;
+                } else {
+                    return;
+                }
+            }
+        }
+        return;
+    }
+
+    public final void v(int p3)
+    {
+        com.mycompany.app.view.MyButtonImage v0 = this.d0;
+        if (v0 != null) {
+            v0.post(new com.mycompany.app.dialog.DialogMenuMain$7(this, p3));
+            return;
+        } else {
+            return;
+        }
+    }
+}

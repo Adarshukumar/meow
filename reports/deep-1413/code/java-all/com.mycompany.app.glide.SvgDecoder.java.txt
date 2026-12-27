@@ -1,0 +1,20 @@
+package com.mycompany.app.glide;
+public class SvgDecoder implements com.bumptech.glide.load.ResourceDecoder {
+
+    public final bridge synthetic boolean a(Object p1, com.bumptech.glide.load.Options p2)
+    {
+        return 1;
+    }
+
+    public final com.bumptech.glide.load.engine.Resource b(Object p1, int p2, int p3, com.bumptech.glide.load.Options p4)
+    {
+        com.caverock.androidsvg.SVGParseException v1_3 = com.caverock.androidsvg.SVG.c(((java.io.InputStream) p1));
+        if (p2 != -2147483648) {
+            v1_3.h(((float) p2));
+        }
+        if (p3 != -2147483648) {
+            v1_3.g(((float) p3));
+        }
+        return new com.bumptech.glide.load.resource.SimpleResource(v1_3);
+    }
+}

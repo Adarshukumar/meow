@@ -1,0 +1,31 @@
+package com.mycompany.app.drag;
+public class DragListCheckable extends com.mycompany.app.drag.DragListItem implements android.widget.Checkable {
+
+    public final boolean isChecked()
+    {
+        boolean v0 = 0;
+        android.widget.Checkable v1_0 = this.getChildAt(0);
+        if ((v1_0 instanceof android.widget.Checkable)) {
+            v0 = ((android.widget.Checkable) v1_0).isChecked();
+        }
+        return v0;
+    }
+
+    public void setChecked(boolean p3)
+    {
+        android.widget.Checkable v0_1 = this.getChildAt(0);
+        if ((v0_1 instanceof android.widget.Checkable)) {
+            ((android.widget.Checkable) v0_1).setChecked(p3);
+        }
+        return;
+    }
+
+    public final void toggle()
+    {
+        android.widget.Checkable v0_1 = this.getChildAt(0);
+        if ((v0_1 instanceof android.widget.Checkable)) {
+            ((android.widget.Checkable) v0_1).toggle();
+        }
+        return;
+    }
+}

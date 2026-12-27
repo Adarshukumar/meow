@@ -1,0 +1,139 @@
+package com.mycompany.app.main;
+public class MainDragAdapter extends android.widget.ArrayAdapter {
+    public android.content.Context c;
+    public com.mycompany.app.fragment.FragmentDragView j;
+    public java.util.List k;
+    public com.mycompany.app.main.MainDragAdapter$MainDragListener l;
+    public int m;
+
+    public final com.mycompany.app.main.MainDragAdapter$MainDragItem a(int p2)
+    {
+        java.util.List v0_0 = this.k;
+        if ((v0_0 != null) && ((p2 >= null) && (p2 < v0_0.size()))) {
+            return ((com.mycompany.app.main.MainDragAdapter$MainDragItem) this.k.get(p2));
+        } else {
+            return 0;
+        }
+    }
+
+    public final boolean b(int p6)
+    {
+        int v1_0 = 0;
+        if (this.j != null) {
+            com.mycompany.app.main.MainDragAdapter$MainDragItem v0_1 = this.a(p6);
+            if (v0_1 != null) {
+                int v2_2 = this.j.getChildCount();
+                while (v1_0 < v2_2) {
+                    com.mycompany.app.main.MainDragAdapter$ViewHolder v3_2 = this.j.getChildAt(v1_0);
+                    if (v3_2 != null) {
+                        com.mycompany.app.main.MainDragAdapter$ViewHolder v3_3 = v3_2.getTag();
+                        if ((v3_3 != null) && ((v3_3 instanceof com.mycompany.app.main.MainDragAdapter$ViewHolder))) {
+                            com.mycompany.app.main.MainDragAdapter$ViewHolder v3_0 = ((com.mycompany.app.main.MainDragAdapter$ViewHolder) v3_3);
+                            if (v3_0.a == p6) {
+                                if (v3_0 != null) {
+                                    boolean v6_1 = v3_0.d;
+                                    if (v6_1) {
+                                        int v1_2 = (v0_1.d ^ 1);
+                                        v0_1.d = v1_2;
+                                        v6_1.b(v1_2, 1);
+                                    }
+                                }
+                                return v0_1.d;
+                            }
+                        }
+                    }
+                    v1_0++;
+                }
+                v3_0 = 0;
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final int getCount()
+    {
+        int v0_0 = this.m;
+        if (v0_0 == 0) {
+            int v0_1 = this.k;
+            if (v0_1 != 0) {
+                return v0_1.size();
+            } else {
+                return 0;
+            }
+        } else {
+            return v0_0;
+        }
+    }
+
+    public final bridge synthetic Object getItem(int p1)
+    {
+        return this.a(p1);
+    }
+
+    public final long getItemId(int p3)
+    {
+        int v3_1 = this.a(p3);
+        if (v3_1 != 0) {
+            return ((long) v3_1.a);
+        } else {
+            return 0;
+        }
+    }
+
+    public final android.view.View getView(int p5, android.view.View p6, android.view.ViewGroup p7)
+    {
+        int v7_2;
+        if (p6 != null) {
+            v7_2 = ((com.mycompany.app.main.MainDragAdapter$ViewHolder) p6.getTag());
+        } else {
+            p6 = com.mycompany.app.main.MainApp.o(this.c).inflate(com.mycompany.app.soulbrowser.R$layout.main_list_item_drag, p7, 0);
+            v7_2 = new com.mycompany.app.main.MainDragAdapter$ViewHolder();
+            v7_2.b = ((android.widget.ImageView) p6.findViewById(com.mycompany.app.soulbrowser.R$id.icon_view));
+            v7_2.c = ((android.widget.TextView) p6.findViewById(com.mycompany.app.soulbrowser.R$id.text_view));
+            v7_2.d = ((com.mycompany.app.view.MySwitchView) p6.findViewById(com.mycompany.app.soulbrowser.R$id.switch_view));
+            v7_2.e = ((android.widget.ImageView) p6.findViewById(com.mycompany.app.soulbrowser.R$id.image_view));
+            p6.setTag(v7_2);
+        }
+        if (v7_2 != 0) {
+            boolean v1_12 = this.a(p5);
+            if (v1_12) {
+                v7_2.a = p5;
+                android.widget.TextView v2_0 = v1_12.b;
+                if (v2_0 <= null) {
+                    v7_2.b.setVisibility(8);
+                } else {
+                    v7_2.b.setBackgroundResource(v2_0);
+                    v7_2.b.setAlpha(1065353216);
+                    v7_2.b.setVisibility(0);
+                }
+                android.widget.TextView v2_4 = v1_12.c;
+                if (v2_4 <= null) {
+                    v7_2.c.setVisibility(8);
+                } else {
+                    v7_2.c.setText(v2_4);
+                    v7_2.c.setVisibility(0);
+                }
+                v7_2.d.setTag(v7_2);
+                v7_2.d.b(v1_12.d, 0);
+                v7_2.d.setOnClickListener(new com.mycompany.app.main.MainDragAdapter$1(this));
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    p6.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_list_back);
+                    v7_2.c.setTextColor(-16777216);
+                    v7_2.e.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_swap_vert_black_24);
+                } else {
+                    p6.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_list_back_dark);
+                    v7_2.c.setTextColor(-328966);
+                    v7_2.e.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_swap_vert_dark_24);
+                }
+                return p6;
+            } else {
+                return p6;
+            }
+        } else {
+            return p6;
+        }
+    }
+}

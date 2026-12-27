@@ -1,0 +1,336 @@
+package com.mycompany.app.main.list;
+public class MainListAlbum extends com.mycompany.app.setting.CastActivity {
+    public static final synthetic int A1;
+    public boolean j1;
+    public boolean k1;
+    public boolean l1;
+    public boolean m1;
+    public int n1;
+    public com.mycompany.app.view.MyStatusRelative o1;
+    public com.mycompany.app.main.MainListView p1;
+    public com.mycompany.app.view.MyButtonText q1;
+    public int r1;
+    public int s1;
+    public boolean t1;
+    public boolean u1;
+    public boolean v1;
+    public boolean w1;
+    public com.mycompany.app.dialog.DialogExtract x1;
+    public java.util.List y1;
+    public boolean z1;
+
+    public MainListAlbum()
+    {
+        return;
+    }
+
+    public final void a0(int p7, int p8, android.content.Intent p9)
+    {
+        if (p7 == 7) {
+            if ((p8 == -1) && ((p9 != null) && (this.p1 != null))) {
+                if ((this.r1 == com.mycompany.app.pref.PrefUtil.d(this.n1)) && ((this.s1 == com.mycompany.app.pref.PrefUtil.e(this.n1)) && ((this.t1 == com.mycompany.app.pref.PrefUtil.f(this.n1)) && ((this.u1 == com.mycompany.app.pref.PrefUtil.a(this.n1)) && ((this.v1 == com.mycompany.app.pref.PrefUtil.c(this.n1)) && (this.w1 == com.mycompany.app.pref.PrefUtil.b(this.n1))))))) {
+                    com.mycompany.app.dialog.DialogExtract v7_14 = 0;
+                } else {
+                    v7_14 = 1;
+                }
+                android.content.Context v8_19 = p9.getIntExtra("EXTRA_INDEX", -1);
+                if (v7_14 == null) {
+                    this.m1 = this.p1.Y(v8_19, 0);
+                } else {
+                    com.mycompany.app.dialog.DialogExtract v7_17 = this.p1;
+                    com.mycompany.app.main.list.MainListAlbum$4 v9_5 = v7_17.i0;
+                    if (v9_5 != null) {
+                        com.mycompany.app.main.list.MainListAlbum$4 v9_6 = v9_5.m(v8_19);
+                        if (v9_6 != null) {
+                            v7_17.l0 = v9_6.F;
+                            v7_17.m0 = v8_19;
+                            v7_17.i0.y(v8_19, 0);
+                        } else {
+                            v7_17.l0 = -1;
+                            v7_17.m0 = -1;
+                            v7_17.i0.y(-1, 0);
+                        }
+                    }
+                    this.m1 = 0;
+                }
+                if (!this.m1) {
+                    this.p1.k0 = 1;
+                }
+            }
+        } else {
+            if ((p7 == 20) && ((p8 == -1) && (p9 != null))) {
+                com.mycompany.app.dialog.DialogExtract v7_23 = p9.getData();
+                if (v7_23 != null) {
+                    String v4 = com.mycompany.app.main.MainUri.a(v7_23);
+                    if (!android.text.TextUtils.isEmpty(v4)) {
+                        java.util.List v3 = this.y1;
+                        if (v3 == null) {
+                            android.content.Context v8_21 = this.n1;
+                            if (v8_21 != 2) {
+                                if (v8_21 != 3) {
+                                    if (!v4.equals(com.mycompany.app.pref.PrefPath.p)) {
+                                        com.mycompany.app.pref.PrefPath.p = v4;
+                                        com.mycompany.app.pref.PrefSet.c(6, this.N0, "mScanAlbum", v4);
+                                    }
+                                } else {
+                                    if (!v4.equals(com.mycompany.app.pref.PrefPath.r)) {
+                                        com.mycompany.app.pref.PrefPath.r = v4;
+                                        com.mycompany.app.pref.PrefSet.c(6, this.N0, "mScanZip", v4);
+                                    }
+                                }
+                            } else {
+                                if (!v4.equals(com.mycompany.app.pref.PrefPath.q)) {
+                                    com.mycompany.app.pref.PrefPath.q = v4;
+                                    com.mycompany.app.pref.PrefSet.c(6, this.N0, "mScanPdf", v4);
+                                }
+                            }
+                            com.mycompany.app.main.MainUtil.R6(this.N0, v7_23);
+                            this.m1 = 1;
+                            this.z1 = 1;
+                            com.mycompany.app.dialog.DialogExtract v7_1 = this.p1;
+                            if (v7_1 != null) {
+                                v7_1.I();
+                            }
+                            com.mycompany.app.main.MainUtil.x7(this, com.mycompany.app.soulbrowser.R$string.dir_scanning);
+                        } else {
+                            com.mycompany.app.dialog.DialogExtract v7_3 = this.x1;
+                            if (v7_3 == null) {
+                                if (v7_3 != null) {
+                                    v7_3.dismiss();
+                                    this.x1 = 0;
+                                }
+                                if ((!android.text.TextUtils.isEmpty(v4)) && (!v3.isEmpty())) {
+                                    com.mycompany.app.dialog.DialogExtract v7_6 = new com.mycompany.app.dialog.DialogExtract;
+                                    v7_6(this, this.n1, v3, v4, new com.mycompany.app.main.list.MainListAlbum$3(this));
+                                    this.x1 = v7_6;
+                                    v7_6.setOnDismissListener(new com.mycompany.app.main.list.MainListAlbum$4(this));
+                                }
+                            }
+                            this.y1 = 0;
+                        }
+                    } else {
+                        com.mycompany.app.main.MainUtil.x7(this, com.mycompany.app.soulbrowser.R$string.invalid_path);
+                    }
+                } else {
+                    com.mycompany.app.main.MainUtil.x7(this, com.mycompany.app.soulbrowser.R$string.invalid_path);
+                }
+            }
+        }
+        return;
+    }
+
+    public final boolean dispatchTouchEvent(android.view.MotionEvent p2)
+    {
+        com.mycompany.app.main.MainListView v0 = this.p1;
+        if (v0 != null) {
+            v0.m(p2);
+            return super.dispatchTouchEvent(p2);
+        } else {
+            return 0;
+        }
+    }
+
+    public final void onBackPressed()
+    {
+        boolean v0_0 = this.p1;
+        if ((!v0_0) || (!v0_0.G())) {
+            super.onBackPressed();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onConfigurationChanged(android.content.res.Configuration p5)
+    {
+        super.onConfigurationChanged(p5);
+        int v0_0 = this.p1;
+        if (v0_0 != 0) {
+            if (v0_0.T(p5)) {
+                com.mycompany.app.view.MyButtonText v5_5 = this.o1;
+                if (v5_5 != null) {
+                    int v3_1;
+                    boolean v2_0 = this.getWindow();
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        v3_1 = -460552;
+                    } else {
+                        v3_1 = -16777216;
+                    }
+                    v5_5.b(v2_0, v3_1);
+                }
+                com.mycompany.app.view.MyButtonText v5_1 = this.q1;
+                if (v5_1 != null) {
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        v5_1.setTextColor(-16777216);
+                        this.q1.t(-460552, 553648128);
+                    } else {
+                        v5_1.setTextColor(-328966);
+                        this.q1.t(-15198184, -12632257);
+                    }
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onCreate(android.os.Bundle p5)
+    {
+        super.onCreate(p5);
+        this.j1 = 1;
+        com.mycompany.app.main.MainUtil.N6(this);
+        this.s0(this.getIntent());
+        if (this.k1) {
+            com.mycompany.app.main.MainApp.y(this.getResources());
+        }
+        com.mycompany.app.main.MainListView v0_2;
+        com.mycompany.app.main.MainListView v0_1 = this.n1;
+        if (v0_1 != 2) {
+            if (v0_1 != 3) {
+                v0_2 = com.mycompany.app.soulbrowser.R$string.album;
+            } else {
+                v0_2 = com.mycompany.app.soulbrowser.R$string.zip;
+            }
+        } else {
+            v0_2 = com.mycompany.app.soulbrowser.R$string.pdf;
+        }
+        this.d0(20, 0);
+        this.d0(7, 0);
+        this.setContentView(com.mycompany.app.soulbrowser.R$layout.main_list_album);
+        com.mycompany.app.main.list.MainListAlbum$2 v1_7 = ((com.mycompany.app.view.MyStatusRelative) this.findViewById(com.mycompany.app.soulbrowser.R$id.main_layout));
+        this.o1 = v1_7;
+        v1_7.setWindow(this.getWindow());
+        this.initMainScreenOn(this.o1);
+        com.mycompany.app.main.list.MainListAlbum$2 v1_10 = new com.mycompany.app.main.MainListView$ListViewConfig();
+        v1_10.a = this.n1;
+        v1_10.e = this.o1;
+        v1_10.f = v0_2;
+        v1_10.g = com.mycompany.app.main.MainApp.V0;
+        v1_10.h = 1;
+        v1_10.j = 1;
+        v1_10.k = 1;
+        this.p1 = new com.mycompany.app.main.MainListView(this, this.N0, v1_10, new com.mycompany.app.main.list.MainListAlbum$1(this));
+        com.mycompany.app.main.MainListView v0_9 = ((com.mycompany.app.view.MyButtonText) this.findViewById(com.mycompany.app.soulbrowser.R$id.scan_view));
+        this.q1 = v0_9;
+        if (!com.mycompany.app.main.MainApp.B1) {
+            v0_9.setTextColor(-16777216);
+            this.q1.t(-460552, 553648128);
+        } else {
+            v0_9.setTextColor(-328966);
+            this.q1.t(-15198184, -12632257);
+        }
+        this.q1.setOnClickListener(new com.mycompany.app.main.list.MainListAlbum$2(this));
+        this.p1.N(1, 1);
+        return;
+    }
+
+    public final void onDestroy()
+    {
+        super.onDestroy();
+        android.content.Context v0_0 = this.p1;
+        if (v0_0 != null) {
+            v0_0.H();
+            this.p1 = 0;
+        }
+        android.content.Context v0_2 = this.q1;
+        if (v0_2 != null) {
+            v0_2.s();
+            this.q1 = 0;
+        }
+        this.o1 = 0;
+        this.y1 = 0;
+        com.mycompany.app.compress.CompressUtil.a(this.getApplicationContext());
+        return;
+    }
+
+    public final void onNewIntent(android.content.Intent p1)
+    {
+        super.onNewIntent(p1);
+        this.s0(p1);
+        return;
+    }
+
+    public final void onPause()
+    {
+        int v0_0 = this.isFinishing();
+        super.onPause();
+        if ((this.k1) && (!this.l1)) {
+            androidx.core.app.ActivityCompat.n(this);
+        }
+        this.l1 = 0;
+        com.mycompany.app.main.MainListView v1_0 = this.p1;
+        if (v1_0 != null) {
+            v1_0.J(v0_0);
+        }
+        if (v0_0 == 0) {
+            this.r1 = com.mycompany.app.pref.PrefUtil.d(this.n1);
+            this.s1 = com.mycompany.app.pref.PrefUtil.e(this.n1);
+            this.t1 = com.mycompany.app.pref.PrefUtil.f(this.n1);
+            this.u1 = com.mycompany.app.pref.PrefUtil.a(this.n1);
+            this.v1 = com.mycompany.app.pref.PrefUtil.c(this.n1);
+            this.w1 = com.mycompany.app.pref.PrefUtil.b(this.n1);
+        } else {
+            int v0_13 = this.x1;
+            if (v0_13 != 0) {
+                v0_13.dismiss();
+                this.x1 = 0;
+            }
+        }
+        return;
+    }
+
+    public final void onResume()
+    {
+        super.onResume();
+        int v1 = 1;
+        int v0_1 = (this.j1 ^ 1);
+        if ((v0_1 == 0) || (this.m1)) {
+            v1 = 0;
+        }
+        com.mycompany.app.main.MainListView v3_1 = this.p1;
+        if (v3_1 != null) {
+            v3_1.K(v0_1, v1);
+        }
+        this.j1 = 0;
+        this.m1 = 0;
+        return;
+    }
+
+    public final void s0(android.content.Intent p4)
+    {
+        if (p4 != null) {
+            int v0_3 = p4.getBooleanExtra("EXTRA_SHORT", 0);
+            this.k1 = v0_3;
+            if (v0_3 == 0) {
+                this.n1 = p4.getIntExtra("EXTRA_TYPE", 1);
+            } else {
+                if (com.mycompany.app.pref.PrefList.g == 0) {
+                    com.mycompany.app.pref.PrefAlbum.r(this.N0, 1);
+                    com.mycompany.app.pref.PrefImage.r(this.N0, 1);
+                    com.mycompany.app.pref.PrefList.r(this.N0, 1);
+                    com.mycompany.app.pref.PrefPath.r(this.N0, 1);
+                }
+                if (com.mycompany.app.main.MainUtil.X5()) {
+                    android.content.Context v4_9 = com.mycompany.app.main.MainApp.q(this.getApplicationContext());
+                    if (v4_9 != null) {
+                        v4_9.u = 1;
+                    }
+                }
+                android.content.Context v4_10 = com.mycompany.app.pref.PrefList.g;
+                this.n1 = v4_10;
+                if ((v4_10 != 1) && ((v4_10 != 2) && (v4_10 != 3))) {
+                    this.n1 = 1;
+                }
+            }
+            int v0_4 = this.n1;
+            if (com.mycompany.app.pref.PrefList.g != v0_4) {
+                com.mycompany.app.pref.PrefList.g = v0_4;
+                com.mycompany.app.pref.PrefSet.f(this.N0, 4, v0_4, "mViewType");
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+}

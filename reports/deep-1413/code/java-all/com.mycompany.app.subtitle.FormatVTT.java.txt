@@ -1,0 +1,127 @@
+package com.mycompany.app.subtitle;
+public class FormatVTT {
+
+    public static void a(com.mycompany.app.subtitle.Caption p6, java.util.ArrayList p7)
+    {
+        if (p7.size() != 0) {
+            java.util.List v7_2 = ((java.util.List) p7.get(0));
+            if (v7_2 != null) {
+                if (p6.a.a < p6.b.a) {
+                    com.mycompany.app.subtitle.SubtitleItem v0_1 = v7_2.size();
+                    if (v0_1 > null) {
+                        com.mycompany.app.subtitle.SubtitleItem v0_4 = ((com.mycompany.app.subtitle.SubtitleItem) v7_2.get((v0_1 - 1)));
+                        if ((v0_4 != null) && (v0_4.a == ((long) p6.a.a))) {
+                            v0_4.b = p6.c;
+                            v7_2.add(new com.mycompany.app.subtitle.SubtitleItem(((long) p6.b.a), 0));
+                            return;
+                        }
+                    }
+                    v7_2.add(new com.mycompany.app.subtitle.SubtitleItem(((long) p6.a.a), p6.c));
+                }
+                v7_2.add(new com.mycompany.app.subtitle.SubtitleItem(((long) p6.b.a), 0));
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public static java.util.ArrayList b(java.io.InputStream p11, String p12, com.mycompany.app.subtitle.Subtitle$SubtitleListener p13)
+    {
+        if (p11 != null) {
+            int v2 = 1;
+            try {
+                int v4_0 = new java.io.BufferedReader(new java.io.InputStreamReader(p11, p12));
+                Exception v11_2 = 0;
+            } catch (Exception v11_1) {
+                v11_1.printStackTrace();
+                v4_0 = 0;
+                v11_2 = 1;
+            }
+            if (v11_2 == null) {
+                Exception v11_5 = new java.util.ArrayList();
+                v11_5.add(new java.util.ArrayList());
+                Exception v12_6 = new java.util.ArrayList();
+                String v5_3 = v4_0.readLine().replace("\ufeff", "");
+                while (v5_3 != null) {
+                    if (!p13.a()) {
+                        String v5_1 = v5_3.trim();
+                        if (!v5_1.isEmpty()) {
+                            if (v2 == 0) {
+                                if (com.mycompany.app.main.MainUtil.d6(v5_1) != -1) {
+                                    v5_1 = v4_0.readLine().trim();
+                                }
+                                try {
+                                    com.mycompany.app.subtitle.Time v7_6 = v5_1.substring(0, 12);
+                                    Integer v6_9 = v5_1.substring((v5_1.length() - 12), v5_1.length());
+                                    int v8_3 = new com.mycompany.app.subtitle.Caption();
+                                    v8_3.a = new com.mycompany.app.subtitle.Time(4, v7_6);
+                                    v8_3.b = new com.mycompany.app.subtitle.Time(4, v6_9);
+                                } catch (Exception) {
+                                    v8_3 = 0;
+                                }
+                                if (v8_3 != 0) {
+                                    v5_1 = v4_0.readLine().trim();
+                                    Integer v6_1 = "";
+                                    while (!v5_1.isEmpty()) {
+                                        if (!android.text.TextUtils.isEmpty(v6_1)) {
+                                            com.mycompany.app.subtitle.Time v7_2 = new StringBuilder();
+                                            v7_2.append(v6_1);
+                                            v7_2.append("<br />");
+                                            v6_1 = v7_2.toString();
+                                        }
+                                        com.mycompany.app.subtitle.Time v7_4 = new StringBuilder();
+                                        v7_4.append(v6_1);
+                                        v7_4.append(v5_1);
+                                        v6_1 = v7_4.toString();
+                                        v5_1 = v4_0.readLine().trim();
+                                    }
+                                    v8_3.c = v6_1;
+                                    Integer v6_11 = v8_3.a.a;
+                                    while (v12_6.contains(Integer.valueOf(v6_11))) {
+                                        v6_11++;
+                                    }
+                                    v8_3.a.a = v6_11;
+                                    v12_6.add(Integer.valueOf(v6_11));
+                                    com.mycompany.app.subtitle.FormatVTT.a(v8_3, v11_5);
+                                }
+                                while (!v5_1.isEmpty()) {
+                                    v5_1 = v4_0.readLine().trim();
+                                }
+                            } else {
+                                if (v5_1.contains("WEBVTT")) {
+                                    v2 = 0;
+                                }
+                                v5_3 = v4_0.readLine();
+                            }
+                        }
+                        v5_3 = v4_0.readLine();
+                    } else {
+                        break;
+                    }
+                }
+                if (v4_0 != 0) {
+                    try {
+                        v4_0.close();
+                    } catch (Exception v12_2) {
+                        v12_2.printStackTrace();
+                    }
+                }
+                return v11_5;
+            } else {
+                if (v4_0 != 0) {
+                    try {
+                        v4_0.close();
+                    } catch (Exception v11_3) {
+                        v11_3.printStackTrace();
+                    }
+                }
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+}

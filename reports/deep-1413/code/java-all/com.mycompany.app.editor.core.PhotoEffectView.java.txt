@@ -1,0 +1,339 @@
+package com.mycompany.app.editor.core;
+public class PhotoEffectView extends android.opengl.GLSurfaceView implements android.opengl.GLSurfaceView$Renderer {
+    public static final String[] s;
+    public static final int[] t;
+    public com.mycompany.app.editor.core.TextureRenderer c;
+    public int[] j;
+    public boolean k;
+    public android.graphics.Bitmap l;
+    public int m;
+    public int n;
+    public android.media.effect.EffectContext o;
+    public android.media.effect.Effect p;
+    public int q;
+    public com.mycompany.app.editor.core.PhotoEffectView$PhotoSaveListener r;
+
+    static PhotoEffectView()
+    {
+        int v2 = "BRIGHTNESS";
+        int v4 = "CROSS PROCESS";
+        int v6 = "DUO TONE";
+        int v8 = "FISH EYE";
+        int v10 = "GRAY SCALE";
+        int v12 = "NEGATIVE";
+        int v14 = "SATURATE";
+        int v16 = "SHARPEN";
+        int v18 = "TINT";
+        int v20 = "FLIP HORIZONTAL";
+        com.mycompany.app.editor.core.PhotoEffectView.s = new String[] {"ORIGINAL", "ROTATE"});
+        int v3 = com.mycompany.app.soulbrowser.R$drawable.effect_brightness;
+        int v5 = com.mycompany.app.soulbrowser.R$drawable.effect_cross_process;
+        int v7 = com.mycompany.app.soulbrowser.R$drawable.effect_duo_tone;
+        int v9 = com.mycompany.app.soulbrowser.R$drawable.effect_fish_eye;
+        int v11 = com.mycompany.app.soulbrowser.R$drawable.effect_gray_scale;
+        int v13 = com.mycompany.app.soulbrowser.R$drawable.effect_negative;
+        int v15 = com.mycompany.app.soulbrowser.R$drawable.effect_saturate;
+        int v17 = com.mycompany.app.soulbrowser.R$drawable.effect_sharpen;
+        int v19 = com.mycompany.app.soulbrowser.R$drawable.effect_tint;
+        int v21 = com.mycompany.app.soulbrowser.R$drawable.effect_flip_horizontal;
+        com.mycompany.app.editor.core.PhotoEffectView.t = new int[] {com.mycompany.app.soulbrowser.R$drawable.effect_original, com.mycompany.app.soulbrowser.R$drawable.effect_rotate});
+        return;
+    }
+
+    public final void a()
+    {
+        int v0_0 = this.p;
+        int v1_0 = 0;
+        if (v0_0 != 0) {
+            v0_0.release();
+            this.p = 0;
+        }
+        int v0_36 = this.q;
+        if (v0_36 != 0) {
+            if ((this.m != 0) && (this.n != 0)) {
+                if (v0_36 != 0) {
+                    if (this.o == null) {
+                        this.o = android.media.effect.EffectContext.createWithCurrentGlContext();
+                    }
+                    v1_0 = this.o.getFactory();
+                }
+                switch (this.q) {
+                    case 1:
+                        int v0_22 = v1_0.createEffect("android.media.effect.effects.AutoFixEffect");
+                        this.p = v0_22;
+                        v0_22.setParameter("scale", Float.valueOf(1056964608));
+                        break;
+                    case 2:
+                        int v0_20 = v1_0.createEffect("android.media.effect.effects.BrightnessEffect");
+                        this.p = v0_20;
+                        v0_20.setParameter("brightness", Float.valueOf(1073741824));
+                        break;
+                    case 3:
+                        int v0_18 = v1_0.createEffect("android.media.effect.effects.ContrastEffect");
+                        this.p = v0_18;
+                        v0_18.setParameter("contrast", Float.valueOf(1068708659));
+                        break;
+                    case 4:
+                        this.p = v1_0.createEffect("android.media.effect.effects.CrossProcessEffect");
+                        break;
+                    case 5:
+                        this.p = v1_0.createEffect("android.media.effect.effects.DocumentaryEffect");
+                        break;
+                    case 6:
+                        int v0_10 = v1_0.createEffect("android.media.effect.effects.DuotoneEffect");
+                        this.p = v0_10;
+                        v0_10.setParameter("first_color", Integer.valueOf(-256));
+                        this.p.setParameter("second_color", Integer.valueOf(-12303292));
+                        break;
+                    case 7:
+                        int v0_7 = v1_0.createEffect("android.media.effect.effects.FillLightEffect");
+                        this.p = v0_7;
+                        v0_7.setParameter("strength", Float.valueOf(1061997773));
+                        break;
+                    case 8:
+                        int v0_5 = v1_0.createEffect("android.media.effect.effects.FisheyeEffect");
+                        this.p = v0_5;
+                        v0_5.setParameter("scale", Float.valueOf(1056964608));
+                        break;
+                    case 9:
+                        int v0_3 = v1_0.createEffect("android.media.effect.effects.GrainEffect");
+                        this.p = v0_3;
+                        v0_3.setParameter("strength", Float.valueOf(1065353216));
+                        break;
+                    case 10:
+                        this.p = v1_0.createEffect("android.media.effect.effects.GrayscaleEffect");
+                        break;
+                    case 11:
+                        this.p = v1_0.createEffect("android.media.effect.effects.LomoishEffect");
+                        break;
+                    case 12:
+                        this.p = v1_0.createEffect("android.media.effect.effects.NegativeEffect");
+                        break;
+                    case 13:
+                        this.p = v1_0.createEffect("android.media.effect.effects.PosterizeEffect");
+                        break;
+                    case 14:
+                        int v0_47 = v1_0.createEffect("android.media.effect.effects.SaturateEffect");
+                        this.p = v0_47;
+                        v0_47.setParameter("scale", Float.valueOf(1056964608));
+                        break;
+                    case 15:
+                        this.p = v1_0.createEffect("android.media.effect.effects.SepiaEffect");
+                        break;
+                    case 16:
+                        this.p = v1_0.createEffect("android.media.effect.effects.SharpenEffect");
+                        break;
+                    case 17:
+                        int v0_41 = v1_0.createEffect("android.media.effect.effects.ColorTemperatureEffect");
+                        this.p = v0_41;
+                        v0_41.setParameter("scale", Float.valueOf(1063675494));
+                        break;
+                    case 18:
+                        int v0_39 = v1_0.createEffect("android.media.effect.effects.TintEffect");
+                        this.p = v0_39;
+                        v0_39.setParameter("tint", Integer.valueOf(-65281));
+                        break;
+                    case 19:
+                        int v0_37 = v1_0.createEffect("android.media.effect.effects.VignetteEffect");
+                        this.p = v0_37;
+                        v0_37.setParameter("scale", Float.valueOf(1056964608));
+                        break;
+                    case 20:
+                        int v0_34 = v1_0.createEffect("android.media.effect.effects.FlipEffect");
+                        this.p = v0_34;
+                        v0_34.setParameter("horizontal", Boolean.TRUE);
+                        break;
+                    case 21:
+                        int v0_33 = v1_0.createEffect("android.media.effect.effects.FlipEffect");
+                        this.p = v0_33;
+                        v0_33.setParameter("vertical", Boolean.TRUE);
+                        break;
+                    case 22:
+                        int v0_32 = v1_0.createEffect("android.media.effect.effects.RotateEffect");
+                        this.p = v0_32;
+                        v0_32.setParameter("angle", Integer.valueOf(180));
+                        break;
+                    default:
+                }
+                int v0_24 = this.p;
+                if (v0_24 != 0) {
+                    int v4_0 = this.j;
+                    v0_24.apply(v4_0[0], this.m, this.n, v4_0[1]);
+                }
+                int v0_25 = this.c;
+                int v1_15 = this.j[1];
+                v0_25.getClass();
+                android.opengl.GLES20.glBindFramebuffer(36160, 0);
+                android.opengl.GLES20.glUseProgram(v0_25.a);
+                com.mycompany.app.editor.core.GLToolbox.a("glUseProgram");
+                android.opengl.GLES20.glViewport(0, 0, v0_25.g, v0_25.h);
+                com.mycompany.app.editor.core.GLToolbox.a("glViewport");
+                android.opengl.GLES20.glDisable(3042);
+                android.opengl.GLES20.glVertexAttribPointer(v0_25.c, 2, 5126, 0, 0, v0_25.e);
+                android.opengl.GLES20.glEnableVertexAttribArray(v0_25.c);
+                android.opengl.GLES20.glVertexAttribPointer(v0_25.d, 2, 5126, 0, 0, v0_25.f);
+                android.opengl.GLES20.glEnableVertexAttribArray(v0_25.d);
+                com.mycompany.app.editor.core.GLToolbox.a("vertex attribute setup");
+                android.opengl.GLES20.glActiveTexture(33984);
+                com.mycompany.app.editor.core.GLToolbox.a("glActiveTexture");
+                android.opengl.GLES20.glBindTexture(3553, v1_15);
+                com.mycompany.app.editor.core.GLToolbox.a("glBindTexture");
+                android.opengl.GLES20.glUniform1i(v0_25.b, 0);
+                android.opengl.GLES20.glClearColor(0, 0, 0, 1065353216);
+                android.opengl.GLES20.glClear(16384);
+                android.opengl.GLES20.glDrawArrays(5, 0, 4);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void b()
+    {
+        if ((this.c != null) && (this.j != null)) {
+            if (com.mycompany.app.main.MainUtil.I5(this.l)) {
+                if (this.q != 0) {
+                    if ((this.m != 0) && (this.n != 0)) {
+                        int v4_1;
+                        String v0_11 = this.c;
+                        v0_11.getClass();
+                        RuntimeException v1_3 = com.mycompany.app.editor.core.GLToolbox.b(35633, "attribute vec4 a_position;\nattribute vec2 a_texcoord;\nvarying vec2 v_texcoord;\nvoid main() {\n  gl_Position = a_position;\n  v_texcoord = a_texcoord;\n}\n");
+                        if (v1_3 != null) {
+                            int v3_1 = com.mycompany.app.editor.core.GLToolbox.b(35632, "precision mediump float;\nuniform sampler2D tex_sampler;\nvarying vec2 v_texcoord;\nvoid main() {\n  gl_FragColor = texture2D(tex_sampler, v_texcoord);\n}\n");
+                            if (v3_1 != 0) {
+                                v4_1 = android.opengl.GLES20.glCreateProgram();
+                                if (v4_1 != 0) {
+                                    android.opengl.GLES20.glAttachShader(v4_1, v1_3);
+                                    com.mycompany.app.editor.core.GLToolbox.a("glAttachShader");
+                                    android.opengl.GLES20.glAttachShader(v4_1, v3_1);
+                                    com.mycompany.app.editor.core.GLToolbox.a("glAttachShader");
+                                    android.opengl.GLES20.glLinkProgram(v4_1);
+                                    int v3_2 = new int[1];
+                                    android.opengl.GLES20.glGetProgramiv(v4_1, 35714, v3_2, 0);
+                                    if (v3_2[0] != 1) {
+                                        String v0_14 = android.opengl.GLES20.glGetProgramInfoLog(v4_1);
+                                        android.opengl.GLES20.glDeleteProgram(v4_1);
+                                        throw new RuntimeException(android.support.v4.media.a.C("Could not link program: ", v0_14));
+                                    }
+                                }
+                            } else {
+                                v4_1 = 0;
+                            }
+                        }
+                        v0_11.a = v4_1;
+                        v0_11.b = android.opengl.GLES20.glGetUniformLocation(v4_1, "tex_sampler");
+                        v0_11.c = android.opengl.GLES20.glGetAttribLocation(v0_11.a, "a_texcoord");
+                        v0_11.d = android.opengl.GLES20.glGetAttribLocation(v0_11.a, "a_position");
+                        int v3_8 = java.nio.ByteBuffer.allocateDirect(32).order(java.nio.ByteOrder.nativeOrder()).asFloatBuffer();
+                        v0_11.e = v3_8;
+                        v3_8.put(com.mycompany.app.editor.core.TextureRenderer.k).position(0);
+                        RuntimeException v1_17 = java.nio.ByteBuffer.allocateDirect(32).order(java.nio.ByteOrder.nativeOrder()).asFloatBuffer();
+                        v0_11.f = v1_17;
+                        v1_17.put(com.mycompany.app.editor.core.TextureRenderer.l).position(0);
+                        String v0_20 = this.c;
+                        int v3_11 = this.n;
+                        v0_20.i = this.m;
+                        v0_20.j = v3_11;
+                        v0_20.a();
+                        android.opengl.GLES20.glGenTextures(2, this.j, 0);
+                        android.opengl.GLES20.glBindTexture(3553, this.j[0]);
+                        android.opengl.GLUtils.texImage2D(3553, 0, this.l, 0);
+                        android.opengl.GLES20.glTexParameteri(3553, 10240, 9729);
+                        android.opengl.GLES20.glTexParameteri(3553, 10241, 9729);
+                        android.opengl.GLES20.glTexParameteri(3553, 10242, 33071);
+                        android.opengl.GLES20.glTexParameteri(3553, 10243, 33071);
+                        return;
+                    }
+                } else {
+                    return;
+                }
+            } else {
+                return;
+            }
+        }
+        return;
+    }
+
+    public final void onDrawFrame(javax.microedition.khronos.opengles.GL10 p17)
+    {
+        if ((this.c != null) && (this.j != null)) {
+            if (!this.k) {
+                this.a();
+            } else {
+                this.k = 0;
+                this.b();
+            }
+            com.mycompany.app.editor.core.PhotoEffectView$PhotoSaveListener v0_2 = this.r;
+            if (v0_2 != null) {
+                try {
+                    int v12 = this.getWidth();
+                    int v13 = this.getHeight();
+                    int v4_0 = (v12 * v13);
+                    int[] v14 = new int[v4_0];
+                    int[] v15 = new int[v4_0];
+                    int v11_0 = java.nio.IntBuffer.wrap(v14);
+                    v11_0.position(0);
+                    p17.glReadPixels(0, 0, v12, v13, 6408, 5121, v11_0);
+                    int v4_2 = 0;
+                } catch (Exception) {
+                    android.graphics.Bitmap v2_1 = 0;
+                    v0_2.a(v2_1);
+                    this.r = 0;
+                }
+                while (v4_2 < v13) {
+                    int v7_1 = 0;
+                    while (v7_1 < v12) {
+                        int v8_2 = v14[((v4_2 * v12) + v7_1)];
+                        v15[((((v13 - v4_2) - 1) * v12) + v7_1)] = (((v8_2 >> 16) & 255) | (((v8_2 << 16) & 16711680) | (-16711936 & v8_2)));
+                        v7_1++;
+                    }
+                    v4_2++;
+                }
+                v2_1 = android.graphics.Bitmap.createBitmap(v15, v12, v13, android.graphics.Bitmap$Config.ARGB_8888);
+            }
+        }
+        return;
+    }
+
+    public final void onSurfaceChanged(javax.microedition.khronos.opengles.GL10 p1, int p2, int p3)
+    {
+        p1 = this.c;
+        if (p1 != null) {
+            p1.g = p2;
+            p1.h = p3;
+            p1.a();
+        }
+        return;
+    }
+
+    public final void onSurfaceCreated(javax.microedition.khronos.opengles.GL10 p1, javax.microedition.khronos.egl.EGLConfig p2)
+    {
+        return;
+    }
+
+    public void setEffectType(int p2)
+    {
+        if (this.q != p2) {
+            this.q = p2;
+            this.requestRender();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public void setImageBitmap(android.graphics.Bitmap p2)
+    {
+        if (com.mycompany.app.main.MainUtil.I5(p2)) {
+            this.l = p2;
+            this.m = p2.getWidth();
+            this.n = this.l.getHeight();
+            this.k = 1;
+            this.requestRender();
+            return;
+        } else {
+            return;
+        }
+    }
+}

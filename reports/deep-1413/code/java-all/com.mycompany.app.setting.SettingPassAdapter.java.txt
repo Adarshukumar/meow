@@ -1,0 +1,160 @@
+package com.mycompany.app.setting;
+public class SettingPassAdapter extends androidx.recyclerview.widget.RecyclerView$Adapter {
+    public java.util.List c;
+    public com.mycompany.app.setting.SettingPassAdapter$PassListListener d;
+    public com.mycompany.app.main.MainListLoader e;
+    public int f;
+
+    public static int s(com.mycompany.app.setting.SettingPassAdapter p1, android.view.View p2)
+    {
+        p1.getClass();
+        int v1_1 = 0;
+        if (p2 != null) {
+            android.view.View v2_2 = p2.getTag();
+            if ((v2_2 != null) && ((v2_2 instanceof com.mycompany.app.setting.SettingPassAdapter$PassListHolder))) {
+                v1_1 = ((com.mycompany.app.setting.SettingPassAdapter$PassListHolder) v2_2);
+            }
+        }
+        if ((v1_1 != 0) && (v1_1.a != null)) {
+            int v1_2 = v1_1.c();
+        } else {
+            v1_2 = -1;
+        }
+        return v1_2;
+    }
+
+    public final int b()
+    {
+        int v0_0 = this.f;
+        if (v0_0 == 0) {
+            int v0_1 = this.c;
+            if (v0_1 != 0) {
+                return v0_1.size();
+            } else {
+                return 0;
+            }
+        } else {
+            return v0_0;
+        }
+    }
+
+    public final long c(int p3)
+    {
+        return 0;
+    }
+
+    public final int d(int p4)
+    {
+        int v0_0 = this.c;
+        if ((v0_0 == 0) || ((p4 < 0) || ((p4 >= v0_0.size()) || (p4 != (this.c.size() - 1))))) {
+            return 0;
+        } else {
+            return 1;
+        }
+    }
+
+    public final void l(androidx.recyclerview.widget.RecyclerView$ViewHolder p8, int p9)
+    {
+        if (((com.mycompany.app.setting.SettingPassAdapter$PassListHolder) p8).a != null) {
+            String v0_3 = this.c;
+            if ((v0_3 != null) && ((p9 >= null) && (p9 < v0_3.size()))) {
+                String v0_2 = ((com.mycompany.app.main.MainItem$ChildItem) this.c.get(p9));
+                if (v0_2 != null) {
+                    com.mycompany.app.view.MyRoundImage v1_0 = ((com.mycompany.app.setting.SettingPassAdapter$PassListHolder) p8).y;
+                    if (v1_0 == null) {
+                        com.mycompany.app.view.MyRoundImage v1_1 = ((com.mycompany.app.setting.SettingPassAdapter$PassListHolder) p8).t;
+                        if (v1_1 != null) {
+                            v1_1.setTag(((com.mycompany.app.setting.SettingPassAdapter$PassListHolder) p8));
+                            v1_1.setOnClickListener(new com.mycompany.app.setting.SettingPassAdapter$3(this));
+                            boolean v4_0 = ((com.mycompany.app.setting.SettingPassAdapter$PassListHolder) p8).v;
+                            v4_0.setText(v0_2.g);
+                            android.widget.TextView v5 = ((com.mycompany.app.setting.SettingPassAdapter$PassListHolder) p8).w;
+                            v5.setText(v0_2.o);
+                            int v3_4 = ((com.mycompany.app.setting.SettingPassAdapter$PassListHolder) p8).x;
+                            v3_4.setTag(((com.mycompany.app.setting.SettingPassAdapter$PassListHolder) p8));
+                            v3_4.setOnClickListener(new com.mycompany.app.setting.SettingPassAdapter$4(this));
+                            if (!com.mycompany.app.main.MainApp.B1) {
+                                v1_1.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal);
+                                v4_0.setTextColor(-16777216);
+                                v5.setTextColor(-10395295);
+                                v3_4.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_close_black_18);
+                            } else {
+                                v1_1.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal_dark);
+                                v4_0.setTextColor(-328966);
+                                v5.setTextColor(-6184543);
+                                v3_4.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_close_dark_18);
+                            }
+                            com.mycompany.app.view.MyRoundImage v1_8 = ((com.mycompany.app.setting.SettingPassAdapter$PassListHolder) p8).u;
+                            v1_8.setTag(((com.mycompany.app.setting.SettingPassAdapter$PassListHolder) p8));
+                            if (this.e != null) {
+                                if (!android.text.TextUtils.isEmpty(v0_2.g)) {
+                                    String v8_12 = new com.mycompany.app.main.MainItem$ChildItem();
+                                    v8_12.a = v0_2.a;
+                                    v8_12.c = 11;
+                                    v8_12.g = v0_2.g;
+                                    v8_12.x = v0_2.g;
+                                    v8_12.w = v0_2.w;
+                                    v8_12.H = p9;
+                                    com.mycompany.app.main.MainListLoader v9_1 = com.mycompany.app.main.MainListLoader.b(v8_12);
+                                    if (!com.mycompany.app.main.MainUtil.I5(v9_1)) {
+                                        v1_8.p(-460552, com.mycompany.app.soulbrowser.R$drawable.outline_public_black_24, v0_2.g);
+                                        this.e.d(v1_8, v8_12);
+                                    } else {
+                                        v1_8.r(v0_2.g, 0);
+                                        v1_8.setImageBitmap(v9_1);
+                                    }
+                                } else {
+                                    v1_8.p(-460552, com.mycompany.app.soulbrowser.R$drawable.outline_public_black_24, v0_2.g);
+                                }
+                            }
+                        }
+                    } else {
+                        if (this.c.size() > 10) {
+                            v1_0.setVisibility(0);
+                            if (!com.mycompany.app.main.MainApp.B1) {
+                                v1_0.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_list_footer_black_24);
+                                v1_0.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal);
+                            } else {
+                                v1_0.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_list_footer_dark_24);
+                                v1_0.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal_dark);
+                            }
+                            v1_0.setOnClickListener(new com.mycompany.app.setting.SettingPassAdapter$2(this));
+                        } else {
+                            v1_0.setVisibility(4);
+                        }
+                    }
+                }
+            }
+        }
+        return;
+    }
+
+    public final androidx.recyclerview.widget.RecyclerView$ViewHolder m(androidx.recyclerview.widget.RecyclerView p4, int p5)
+    {
+        com.mycompany.app.setting.SettingPassAdapter$PassListHolder v4_1;
+        if (p5 != 1) {
+            v4_1 = new com.mycompany.app.setting.SettingPassAdapter$PassListHolder(com.mycompany.app.main.MainApp.o(p4.getContext()).inflate(com.mycompany.app.soulbrowser.R$layout.pass_list_item, p4, 0), p5);
+        } else {
+            com.mycompany.app.setting.SettingPassAdapter$PassListHolder v0_4 = new android.widget.ImageView(p4.getContext());
+            v0_4.setScaleType(android.widget.ImageView$ScaleType.CENTER_INSIDE);
+            v0_4.setLayoutParams(new android.widget.AbsListView$LayoutParams(-1, com.mycompany.app.main.MainApp.b1));
+            v4_1 = new com.mycompany.app.setting.SettingPassAdapter$PassListHolder(v0_4, p5);
+        }
+        return v4_1;
+    }
+
+    public final int t()
+    {
+        int v0_0 = this.c;
+        if (v0_0 != 0) {
+            int v0_2 = (v0_0.size() - 1);
+            if (v0_2 >= 0) {
+                return v0_2;
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+}

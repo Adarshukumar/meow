@@ -1,0 +1,530 @@
+package com.mycompany.app.compress;
+public class CompressUtilZip extends com.mycompany.app.compress.Compress {
+    public org.apache.commons.compress.archivers.zip.ZipFile l;
+    public com.mycompany.app.compress.CompressUtilZip2 m;
+
+    public static boolean U(android.content.Context p3, String p4)
+    {
+        int v0 = 0;
+        if (p3 != null) {
+            try {
+                Exception v3_2 = com.mycompany.app.main.MainUtil.Q1(p3, p4);
+                try {
+                    byte v1_1 = new byte[2];
+                } catch (int v4_2) {
+                    v4_2.printStackTrace();
+                    if (v3_2 != null) {
+                        try {
+                            v3_2.close();
+                        } catch (Exception v3_1) {
+                            v3_1.printStackTrace();
+                        }
+                    }
+                    return v0;
+                }
+                if ((v3_2.read(v1_1, 0, 2) != 2) || ((v1_1[0] != 80) || (v1_1[1] != 75))) {
+                } else {
+                    v0 = 1;
+                }
+            } catch (int v4_2) {
+                v3_2 = 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final void M()
+    {
+        this.j = 0;
+        if (this.N()) {
+            String v1_0;
+            if (this.s() != 3) {
+                v1_0 = 0;
+            } else {
+                v1_0 = 1;
+            }
+            this.i = new java.util.ArrayList();
+            this.j = 0;
+            java.util.Iterator v4_2 = this.m;
+            if (v4_2 == null) {
+                java.util.Iterator v4_3 = this.l;
+                if (v4_3 != null) {
+                    java.util.Iterator v4_5 = java.util.Collections.enumeration(v4_3.c);
+                    if (v4_5 != null) {
+                        int v7_2 = v1_0;
+                        while (v4_5.hasMoreElements()) {
+                            com.mycompany.app.compress.Compress$SortItem v8_6 = ((org.apache.commons.compress.archivers.zip.ZipArchiveEntry) v4_5.nextElement());
+                            if ((v8_6 != null) && (!v8_6.isDirectory())) {
+                                com.mycompany.app.compress.Compress$SortItem v8_7 = v8_6.getName();
+                                if (v1_0 == null) {
+                                    if (!com.mycompany.app.compress.Compress.C(v8_7, 1, 1)) {
+                                    }
+                                } else {
+                                    if (v7_2 != 0) {
+                                        if (!"icon_album".equals(v8_7)) {
+                                            v7_2 = 0;
+                                        } else {
+                                            v7_2 = 0;
+                                        }
+                                    }
+                                }
+                                com.mycompany.app.compress.Compress$SortItem v8_8 = com.mycompany.app.compress.CompressUtil.b(v8_7);
+                                if (v8_8 != null) {
+                                    java.util.ArrayList v9_5 = this.i;
+                                    if (v9_5 != null) {
+                                        v9_5.add(v8_8);
+                                    } else {
+                                        this.i = 0;
+                                        return;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            } else {
+                java.util.Iterator v4_6 = v4_2.a();
+                if ((v4_6 != null) && (!v4_6.isEmpty())) {
+                    java.util.Iterator v4_7 = v4_6.iterator();
+                    int v7_1 = v1_0;
+                    while (v4_7.hasNext()) {
+                        com.mycompany.app.compress.Compress$SortItem v8_1 = ((net.lingala.zip4j.model.FileHeader) v4_7.next());
+                        if ((v8_1 != null) && (!v8_1.q)) {
+                            com.mycompany.app.compress.Compress$SortItem v8_2 = v8_1.p;
+                            if (v1_0 == null) {
+                                if (!com.mycompany.app.compress.Compress.C(v8_2, 1, 1)) {
+                                }
+                            } else {
+                                if (v7_1 != 0) {
+                                    if (!"icon_album".equals(v8_2)) {
+                                        v7_1 = 0;
+                                    } else {
+                                        v7_1 = 0;
+                                    }
+                                }
+                            }
+                            com.mycompany.app.compress.Compress$SortItem v8_3 = com.mycompany.app.compress.CompressUtil.b(v8_2);
+                            if (v8_3 != null) {
+                                java.util.ArrayList v9_2 = this.i;
+                                if (v9_2 != null) {
+                                    v9_2.add(v8_3);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            java.util.Iterator v0_1 = this.i;
+            if ((v0_1 != null) && (!v0_1.isEmpty())) {
+                java.util.Iterator v0_4 = this.i.size();
+                this.j = v0_4;
+                if ((v0_4 > null) && ((this.i != null) && (this.h != null))) {
+                    if (this.s() != 3) {
+                        com.mycompany.app.main.MainUtil.m(this.i, new com.mycompany.app.compress.CompressUtil$CompressSort());
+                    }
+                    java.util.Iterator v0_10 = this.i.iterator();
+                    while (v0_10.hasNext()) {
+                        String v1_7 = v0_10.next();
+                        if (this.i != null) {
+                            java.util.ArrayList v2_0 = this.h;
+                            if (v2_0 != null) {
+                                v2_0.add(((com.mycompany.app.compress.Compress$SortItem) v1_7).a);
+                            }
+                        }
+                        return;
+                    }
+                    this.i = 0;
+                }
+            }
+        }
+        return;
+    }
+
+    public final boolean N()
+    {
+        int v0 = 0;
+        this.j = 0;
+        if (!android.text.TextUtils.isEmpty(this.b)) {
+            if (android.text.TextUtils.isEmpty(this.f)) {
+                this.f = com.mycompany.app.main.MainConst.E;
+            }
+            this.m = 0;
+            if ((android.text.TextUtils.isEmpty(this.g)) && (com.mycompany.app.main.MainUtil.d1(this.a, this.b) < 2146435072)) {
+                if (android.text.TextUtils.isEmpty(this.d)) {
+                    this.d = com.mycompany.app.compress.CompressUtil.c(this.a, this.b);
+                }
+                try {
+                    int v1_23;
+                    int v1_20 = new org.apache.commons.compress.archivers.zip.ZipFile(this.d, this.f);
+                    this.l = v1_20;
+                    int v1_22 = v1_20.c;
+                } catch (int v1_24) {
+                    v1_24.printStackTrace();
+                    if (("UTF-8".equals(this.f) ^ 1) == 0) {
+                        if (this.j > 0) {
+                            v0 = 1;
+                        }
+                        return v0;
+                    } else {
+                        try {
+                            this.f = "UTF-8";
+                            int v1_29 = new org.apache.commons.compress.archivers.zip.ZipFile(this.d, this.f);
+                            this.l = v1_29;
+                            int v1_30 = v1_29.c;
+                        } catch (int v1_33) {
+                            v1_33.printStackTrace();
+                        }
+                        if (v1_30 != 0) {
+                            int v1_32 = v1_30.size();
+                        } else {
+                            v1_32 = 0;
+                        }
+                        this.j = v1_32;
+                    }
+                    this.j = v1_23;
+                }
+                if (v1_22 != 0) {
+                    v1_23 = v1_22.size();
+                } else {
+                    v1_23 = 0;
+                }
+            } else {
+                this.m = new com.mycompany.app.compress.CompressUtilZip2();
+                if (android.text.TextUtils.isEmpty(this.d)) {
+                    this.d = com.mycompany.app.compress.CompressUtil.c(this.a, this.b);
+                }
+                if (!this.m.c(this.d, this.f, this.g)) {
+                    if (!"UTF-8".equals(this.f)) {
+                        this.f = "UTF-8";
+                        if (this.m.c(this.d, "UTF-8", this.g)) {
+                            int v1_4;
+                            int v1_3 = this.m.a();
+                            if (v1_3 != 0) {
+                                v1_4 = v1_3.size();
+                            } else {
+                                v1_4 = 0;
+                            }
+                            this.j = v1_4;
+                        }
+                    }
+                } else {
+                    int v1_7;
+                    int v1_6 = this.m.a();
+                    if (v1_6 != 0) {
+                        v1_7 = v1_6.size();
+                    } else {
+                        v1_7 = 0;
+                    }
+                    this.j = v1_7;
+                }
+                if (this.j > 0) {
+                    v0 = 1;
+                }
+                return v0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final void a()
+    {
+        super.a();
+        Exception v0_0 = this.m;
+        if (v0_0 != null) {
+            v0_0.a = 0;
+            this.m = 0;
+        }
+        Exception v0_1 = this.l;
+        if (v0_1 != null) {
+            try {
+                v0_1.close();
+            } catch (Exception v0_2) {
+                v0_2.printStackTrace();
+            }
+            this.l = 0;
+        }
+        return;
+    }
+
+    public final boolean c(String p19, com.mycompany.app.compress.CompressUtil$CompressListener p20)
+    {
+        int v10 = 0;
+        if (!android.text.TextUtils.isEmpty(this.b)) {
+            com.mycompany.app.compress.CompressUtilZip2 v11 = this.m;
+            if (v11 != null) {
+                android.content.Context v12 = this.a;
+                Exception v0_0 = v11.a;
+                if (v0_0 != null) {
+                    try {
+                        Exception v0_1 = v0_0.d();
+                    } catch (Exception v0_2) {
+                        v0_2.printStackTrace();
+                        v0_1 = 0;
+                    }
+                    if ((v0_1 != null) && (!v0_1.isEmpty())) {
+                        String v14 = com.mycompany.app.main.MainUtil.w0(com.mycompany.app.main.MainUtil.x0(v0_1.size()));
+                        java.util.Iterator v15 = v0_1.iterator();
+                        int v2_0 = 0;
+                        while (v15.hasNext()) {
+                            Exception v0_6 = ((net.lingala.zip4j.model.FileHeader) v15.next());
+                            if ((p20 == null) || (!p20.isCancelled())) {
+                                if (v0_6 != null) {
+                                    if (v2_0 != 0) {
+                                        Exception v0_8;
+                                        String v16;
+                                        if (v0_6.q) {
+                                            v16 = 0;
+                                            v0_8 = 0;
+                                            net.lingala.zip4j.io.ZipInputStream v3_5 = v16;
+                                        } else {
+                                            String v4_3 = new StringBuilder();
+                                            if (android.text.TextUtils.isEmpty(v14)) {
+                                                v4_3.append(v2_0);
+                                            } else {
+                                                net.lingala.zip4j.io.ZipInputStream v3_1 = new Object[1];
+                                                v3_1[0] = Integer.valueOf(v2_0);
+                                                v4_3.append(String.format(java.util.Locale.US, v14, v3_1));
+                                            }
+                                            v4_3.append(".jpg");
+                                            v16 = v4_3.toString();
+                                            int v17 = (v2_0 + 1);
+                                            try {
+                                                v0_8 = com.mycompany.app.compress.CompressUtil.e(v12, v11.a.e(v0_6), p19, v16, v0_6.j, p20);
+                                                v2_0 = v17;
+                                            } catch (Exception v0_9) {
+                                                v2_0 = v17;
+                                                v0_9.printStackTrace();
+                                                v3_5 = v16;
+                                                v0_8 = 0;
+                                            }
+                                        }
+                                        if (p20 != null) {
+                                            String v4_6 = new StringBuilder();
+                                            v4_6.append(p19);
+                                            v4_6.append("/");
+                                            v4_6.append(v3_5);
+                                            p20.a(v4_6.toString(), v0_8);
+                                        }
+                                    } else {
+                                        v2_0++;
+                                    }
+                                }
+                            }
+                        }
+                        v10 = 1;
+                    }
+                }
+            }
+            return v10;
+        } else {
+            return 0;
+        }
+    }
+
+    public final android.graphics.Bitmap d()
+    {
+        if (!android.text.TextUtils.isEmpty(this.b)) {
+            String v0_17 = this.h;
+            if ((v0_17 == null) || (v0_17.isEmpty())) {
+                this.m = new com.mycompany.app.compress.CompressUtilZip2();
+                if (android.text.TextUtils.isEmpty(this.d)) {
+                    this.d = com.mycompany.app.compress.CompressUtil.c(this.a, this.b);
+                }
+                if (this.m.c(this.d, 0, "debug_logger_tag")) {
+                    String v0_11 = this.m.a();
+                    if ((v0_11 != null) && (!v0_11.isEmpty())) {
+                        java.util.ArrayList v3_4 = new java.util.ArrayList();
+                        this.h = v3_4;
+                        v3_4.add(((net.lingala.zip4j.model.FileHeader) v0_11.get(0)).p);
+                    } else {
+                        return 0;
+                    }
+                }
+            }
+            String v0_15 = this.h;
+            if ((v0_15 != null) && (!v0_15.isEmpty())) {
+                return this.p(0);
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final java.io.InputStream e()
+    {
+        if (!android.text.TextUtils.isEmpty(this.b)) {
+            String v0_18 = this.h;
+            if ((v0_18 == null) || (v0_18.isEmpty())) {
+                this.m = new com.mycompany.app.compress.CompressUtilZip2();
+                if (android.text.TextUtils.isEmpty(this.d)) {
+                    this.d = com.mycompany.app.compress.CompressUtil.c(this.a, this.b);
+                }
+                if (this.m.c(this.d, 0, "debug_logger_tag")) {
+                    String v0_11 = this.m.a();
+                    if ((v0_11 != null) && (!v0_11.isEmpty())) {
+                        java.util.ArrayList v3_4 = new java.util.ArrayList();
+                        this.h = v3_4;
+                        v3_4.add(((net.lingala.zip4j.model.FileHeader) v0_11.get(0)).p);
+                    } else {
+                        return 0;
+                    }
+                }
+            }
+            String v0_15 = this.h;
+            if ((v0_15 != null) && (!v0_15.isEmpty())) {
+                return this.o(((String) this.h.get(0)));
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final java.io.InputStream o(String p5)
+    {
+        net.lingala.zip4j.io.ZipInputStream v1 = 0;
+        if (!android.text.TextUtils.isEmpty(p5)) {
+            Exception v5_1;
+            org.apache.commons.compress.archivers.zip.ZipFile v0_10 = android.support.v4.media.a.p(new StringBuilder(), this.b, "/");
+            if (!p5.startsWith(v0_10)) {
+                v5_1 = 0;
+            } else {
+                v5_1 = p5.substring(v0_10.length());
+            }
+            if (!android.text.TextUtils.isEmpty(v5_1)) {
+                org.apache.commons.compress.archivers.zip.ZipFile v0_3 = this.m;
+                if (v0_3 == null) {
+                    org.apache.commons.compress.archivers.zip.ZipFile v0_4 = this.l;
+                    if (v0_4 != null) {
+                        Exception v5_4;
+                        Exception v5_3 = ((java.util.LinkedList) v0_4.j.get(v5_1));
+                        if (v5_3 == null) {
+                            v5_4 = 0;
+                        } else {
+                            v5_4 = ((org.apache.commons.compress.archivers.zip.ZipArchiveEntry) v5_3.getFirst());
+                        }
+                        if (v5_4 != null) {
+                            try {
+                                return this.l.a(v5_4);
+                            } catch (Exception v5_7) {
+                                v5_7.printStackTrace();
+                                return 0;
+                            }
+                        } else {
+                            return 0;
+                        }
+                    } else {
+                        return 0;
+                    }
+                } else {
+                    org.apache.commons.compress.archivers.zip.ZipFile v0_8 = v0_3.a;
+                    if (v0_8 != null) {
+                        try {
+                            v1 = v0_8.e(v0_8.c(v5_1));
+                        } catch (Exception v5_9) {
+                            v5_9.printStackTrace();
+                        }
+                    }
+                    return v1;
+                }
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final android.graphics.Bitmap p(int p9)
+    {
+        if (!android.text.TextUtils.isEmpty(this.b)) {
+            int v0_13 = this.h;
+            if ((v0_13 != 0) && ((p9 >= null) && (p9 <= (v0_13.size() - 1)))) {
+                int v0_3 = com.mycompany.app.main.MainUtil.H2(this.n(p9));
+                if (!com.mycompany.app.main.MainUtil.I5(v0_3)) {
+                    int v0_12;
+                    Exception v9_3 = ((String) this.h.get(p9));
+                    if (!android.text.TextUtils.isEmpty(v9_3)) {
+                        int v0_7 = this.m;
+                        if (v0_7 == 0) {
+                            int v0_8 = this.l;
+                            if (v0_8 != 0) {
+                                Exception v9_6;
+                                Exception v9_5 = ((java.util.LinkedList) v0_8.j.get(v9_3));
+                                if (v9_5 == null) {
+                                    v9_6 = 0;
+                                } else {
+                                    v9_6 = ((org.apache.commons.compress.archivers.zip.ZipArchiveEntry) v9_5.getFirst());
+                                }
+                                if (v9_6 != null) {
+                                    try {
+                                        v0_12 = com.mycompany.app.compress.CompressUtil.d(this.l.a(v9_6), ((int) v9_6.j));
+                                    } catch (Exception v9_9) {
+                                        v9_9.printStackTrace();
+                                        v0_12 = 0;
+                                    }
+                                }
+                            }
+                        } else {
+                            int v0_14 = v0_7.a;
+                            if (v0_14 != 0) {
+                                try {
+                                    Exception v9_11 = v0_14.e(v0_14.c(v9_3));
+                                } catch (Exception v9_13) {
+                                    v9_13.printStackTrace();
+                                }
+                                int v0_16 = new java.io.ByteArrayOutputStream();
+                                byte[] v5 = new byte[8192];
+                                while(true) {
+                                    int v6 = v9_11.read(v5, 0, 8192);
+                                    if (v6 == -1) {
+                                        break;
+                                    }
+                                    v0_16.write(v5, 0, v6);
+                                }
+                                v0_16.flush();
+                                v0_16.close();
+                                v0_12 = v0_16.toByteArray();
+                                try {
+                                    v9_11.close();
+                                } catch (Exception v9_12) {
+                                    v9_12.printStackTrace();
+                                }
+                            }
+                        }
+                    }
+                    if (v0_12 != 0) {
+                        Exception v9_15 = new android.graphics.BitmapFactory$Options();
+                        v9_15.inJustDecodeBounds = 1;
+                        com.mycompany.app.main.BitmapUtil.b(v0_12, v0_12.length, v9_15);
+                        int v1_2 = v9_15.outWidth;
+                        int v2_1 = com.mycompany.app.main.MainApp.Z0;
+                        if ((v1_2 > v2_1) || (v9_15.outHeight > v2_1)) {
+                            v9_15.inSampleSize = com.mycompany.app.main.MainUtil.d0(v1_2, v9_15.outHeight, v2_1, v2_1);
+                        }
+                        v9_15.inJustDecodeBounds = 0;
+                        return com.mycompany.app.main.BitmapUtil.b(v0_12, v0_12.length, v9_15);
+                    } else {
+                        return 0;
+                    }
+                } else {
+                    return v0_3;
+                }
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public int s()
+    {
+        return 2;
+    }
+}

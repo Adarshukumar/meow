@@ -1,0 +1,141 @@
+package com.mycompany.app.dialog;
+public class DialogSetVideo extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int j0;
+    public com.mycompany.app.main.MainActivity S;
+    public android.content.Context T;
+    public com.mycompany.app.view.MyRoundLinear U;
+    public com.mycompany.app.view.MyButtonImage V;
+    public com.mycompany.app.view.MyButtonImage W;
+    public com.mycompany.app.view.MyButtonImage X;
+    public com.mycompany.app.view.MyRecyclerView Y;
+    public com.mycompany.app.view.MyLineText Z;
+    public com.mycompany.app.setting.SettingListAdapter a0;
+    public android.widget.PopupMenu b0;
+    public com.mycompany.app.dialog.DialogSetDown c0;
+    public boolean d0;
+    public boolean e0;
+    public boolean f0;
+    public String g0;
+    public String h0;
+    public String i0;
+
+    public DialogSetVideo(com.mycompany.app.setting.SettingMedia p2)
+    {
+        super(p2);
+        super.S = p2;
+        super.T = super.getContext();
+        super.d0 = com.mycompany.app.pref.PrefZone.l;
+        super.e0 = com.mycompany.app.pref.PrefZone.m;
+        super.f0 = com.mycompany.app.pref.PrefZone.n;
+        super.g0 = com.mycompany.app.pref.PrefAlbum.E;
+        super.h0 = com.mycompany.app.pref.PrefAlbum.F;
+        super.i0 = com.mycompany.app.pref.PrefAlbum.G;
+        super.d(com.mycompany.app.soulbrowser.R$layout.dialog_set_video, new com.mycompany.app.dialog.DialogSetVideo$1(super));
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.T != null) {
+            com.mycompany.app.setting.SettingListAdapter v0_9 = this.c0;
+            if (v0_9 != null) {
+                v0_9.dismiss();
+                this.c0 = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_10 = this.b0;
+            if (v0_10 != null) {
+                v0_10.dismiss();
+                this.b0 = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_1 = this.U;
+            if (v0_1 != null) {
+                v0_1.a();
+                this.U = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_2 = this.V;
+            if (v0_2 != null) {
+                v0_2.h();
+                this.V = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_4 = this.W;
+            if (v0_4 != null) {
+                v0_4.h();
+                this.W = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_5 = this.X;
+            if (v0_5 != null) {
+                v0_5.h();
+                this.X = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_6 = this.Y;
+            if (v0_6 != null) {
+                v0_6.m0();
+                this.Y = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_7 = this.Z;
+            if (v0_7 != null) {
+                v0_7.q();
+                this.Z = 0;
+            }
+            com.mycompany.app.setting.SettingListAdapter v0_8 = this.a0;
+            if (v0_8 != null) {
+                v0_8.w();
+                this.a0 = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void t()
+    {
+        if (this.Z != null) {
+            int v1_9;
+            int v2 = 8;
+            if (!this.d0) {
+                v1_9 = 8;
+            } else {
+                v1_9 = 0;
+            }
+            int v1_1;
+            this.V.setVisibility(v1_9);
+            if (!this.e0) {
+                v1_1 = 8;
+            } else {
+                v1_1 = 0;
+            }
+            this.W.setVisibility(v1_1);
+            if (this.f0) {
+                v2 = 0;
+            }
+            this.X.setVisibility(v2);
+            if ((!this.d0) && ((!this.e0) && (!this.f0))) {
+                int v1_5;
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    v1_5 = -2434342;
+                } else {
+                    v1_5 = -8355712;
+                }
+                this.Z.setTextColor(v1_5);
+                this.Z.setEnabled(0);
+            } else {
+                int v1_7;
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    v1_7 = -14784824;
+                } else {
+                    v1_7 = -328966;
+                }
+                this.Z.setTextColor(v1_7);
+                this.Z.setEnabled(1);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+}

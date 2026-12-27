@@ -1,0 +1,1236 @@
+package com.mycompany.app.drag;
+public class DragListView extends android.widget.ListView {
+    public static final synthetic int p0;
+    public boolean A;
+    public int B;
+    public final int C;
+    public int D;
+    public int E;
+    public int F;
+    public android.view.View[] G;
+    public final com.mycompany.app.drag.DragListView$DragScroller H;
+    public float I;
+    public float J;
+    public int K;
+    public int L;
+    public float M;
+    public float N;
+    public float O;
+    public float P;
+    public float Q;
+    public com.mycompany.app.drag.DragListView$DragScrollProfile R;
+    public int S;
+    public int T;
+    public int U;
+    public int V;
+    public boolean W;
+    public boolean a0;
+    public com.mycompany.app.drag.DragListView$FloatViewManager b0;
+    public android.view.View c;
+    public android.view.MotionEvent c0;
+    public int d0;
+    public final float e0;
+    public float f0;
+    public com.mycompany.app.drag.DragListView$AdapterWrapper g0;
+    public boolean h0;
+    public boolean i0;
+    public final android.graphics.Point j;
+    public final com.mycompany.app.drag.DragListView$HeightCache j0;
+    public final android.graphics.Point k;
+    public final com.mycompany.app.drag.DragListView$RemoveAnimator k0;
+    public int l;
+    public final com.mycompany.app.drag.DragListView$DropAnimator l0;
+    public boolean m;
+    public boolean m0;
+    public final android.database.DataSetObserver n;
+    public float n0;
+    public final float o;
+    public boolean o0;
+    public float p;
+    public int q;
+    public int r;
+    public int s;
+    public final boolean t;
+    public int u;
+    public int v;
+    public int w;
+    public com.mycompany.app.drag.DragListView$DragListener x;
+    public com.mycompany.app.drag.DragListView$DropListener y;
+    public com.mycompany.app.drag.DragListView$RemoveListener z;
+
+    public DragListView(android.content.Context p20, android.util.AttributeSet p21)
+    {
+        com.mycompany.app.drag.DragListView v19_1 = super(p20, p21);
+        super.j = new android.graphics.Point();
+        super.k = new android.graphics.Point();
+        super.m = 0;
+        super.o = 1065353216;
+        super.p = 1065353216;
+        super.t = 0;
+        super.A = 1;
+        super.B = 0;
+        super.C = 1;
+        super.F = 0;
+        com.mycompany.app.drag.DragController v3_0 = new android.view.View[1];
+        super.G = v3_0;
+        super.I = 1051372203;
+        super.J = 1051372203;
+        super.Q = 1056964608;
+        super.R = new com.mycompany.app.drag.DragListView$1(((com.mycompany.app.fragment.FragmentDragView) super));
+        super.V = 0;
+        super.W = 0;
+        super.a0 = 0;
+        super.b0 = 0;
+        super.d0 = 0;
+        super.e0 = 1060320051;
+        super.f0 = 0;
+        super.h0 = 0;
+        super.i0 = 0;
+        long v5_2 = new com.mycompany.app.drag.DragListView$HeightCache();
+        v5_2.a = new android.util.SparseIntArray(3);
+        v5_2.b = new java.util.ArrayList(3);
+        v5_2.c = 3;
+        super.j0 = v5_2;
+        super.n0 = 0;
+        super.o0 = 0;
+        super.t = 1;
+        super.setDragScrollStart(1051260355);
+        com.mycompany.app.drag.DragController v3_10 = new com.mycompany.app.drag.DragController();
+        v3_10.k = super;
+        v3_10.l = 0;
+        v3_10.m = 1;
+        v3_10.o = 0;
+        v3_10.p = 0;
+        v3_10.t = -1;
+        v3_10.u = -1;
+        v3_10.v = -1;
+        int v6_6 = new int[2];
+        v3_10.w = v6_6;
+        v3_10.B = 0;
+        int v6_8 = new com.mycompany.app.drag.DragController$1(v3_10);
+        v3_10.G = super;
+        v3_10.q = new android.view.GestureDetector(v19_1.getContext(), v3_10);
+        long v7_5 = new android.view.GestureDetector(v19_1.getContext(), v6_8);
+        v3_10.r = v7_5;
+        v7_5.setIsLongpressEnabled(0);
+        v3_10.s = android.view.ViewConfiguration.get(v19_1.getContext()).getScaledTouchSlop();
+        v3_10.C = com.mycompany.app.soulbrowser.R$id.item_drag;
+        v3_10.D = 0;
+        v3_10.E = 0;
+        v3_10.n = 1;
+        v3_10.l = 0;
+        v3_10.o = 0;
+        v3_10.m = 1;
+        super.b0 = v3_10;
+        super.setOnTouchListener(v3_10);
+        super.H = new com.mycompany.app.drag.DragListView$DragScroller(((com.mycompany.app.fragment.FragmentDragView) super));
+        super.k0 = new com.mycompany.app.drag.DragListView$RemoveAnimator(((com.mycompany.app.fragment.FragmentDragView) super));
+        super.l0 = new com.mycompany.app.drag.DragListView$DropAnimator(((com.mycompany.app.fragment.FragmentDragView) super));
+        super.c0 = android.view.MotionEvent.obtain(0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+        super.n = new com.mycompany.app.drag.DragListView$2(((com.mycompany.app.fragment.FragmentDragView) super));
+        return;
+    }
+
+    public final void a()
+    {
+        int v0 = this.getFirstVisiblePosition();
+        int v1_2 = this.getLastVisiblePosition();
+        int v2_0 = Math.max(0, (this.getHeaderViewsCount() - v0));
+        int v1_1 = Math.min((v1_2 - v0), (((this.getCount() - 1) - this.getFooterViewsCount()) - v0));
+        while (v2_0 <= v1_1) {
+            android.view.View v4_4 = this.getChildAt(v2_0);
+            if (v4_4 != null) {
+                this.b((v0 + v2_0), v4_4, 0);
+            }
+            v2_0++;
+        }
+        return;
+    }
+
+    public final void b(int p3, android.view.View p4, boolean p5)
+    {
+        com.mycompany.app.drag.DragListItem v5_1;
+        int v0_0 = p4.getLayoutParams();
+        if ((p3 == this.u) || ((p3 == this.r) || (p3 == this.s))) {
+            v5_1 = this.d(p3, this.m(p3, p4, p5));
+        } else {
+            v5_1 = -2;
+        }
+        if (v5_1 != v0_0.height) {
+            v0_0.height = v5_1;
+            p4.setLayoutParams(v0_0);
+        }
+        if ((p3 == this.r) || (p3 == this.s)) {
+            com.mycompany.app.drag.DragListItem v5_4 = this.u;
+            if (p3 >= v5_4) {
+                if (p3 > v5_4) {
+                    ((com.mycompany.app.drag.DragListItem) p4).setGravity(48);
+                }
+            } else {
+                ((com.mycompany.app.drag.DragListItem) p4).setGravity(80);
+            }
+        }
+        int v3_2;
+        com.mycompany.app.drag.DragListItem v5_9 = p4.getVisibility();
+        if ((p3 != this.u) || (this.c == null)) {
+            v3_2 = 0;
+        } else {
+            v3_2 = 4;
+        }
+        if (v3_2 != v5_9) {
+            p4.setVisibility(v3_2);
+        }
+        return;
+    }
+
+    public final void c()
+    {
+        int v0_0 = this.getFirstVisiblePosition();
+        if (this.u < v0_0) {
+            int v1_2 = 0;
+            int v2_1 = this.getChildAt(0);
+            if (v2_1 != 0) {
+                v1_2 = v2_1.getTop();
+            }
+            this.setSelectionFromTop((v0_0 - 1), (v1_2 - this.getPaddingTop()));
+        }
+        return;
+    }
+
+    public final int d(int p7, int p8)
+    {
+        if ((!this.t) || (this.r == this.s)) {
+            int v0_3 = 0;
+        } else {
+            v0_3 = 1;
+        }
+        int v1_2 = this.D;
+        int v2 = this.C;
+        int v3 = (v1_2 - v2);
+        int v4_2 = ((int) (this.f0 * ((float) v3)));
+        int v5_1 = this.u;
+        if (p7 != v5_1) {
+            if (p7 != this.r) {
+                if (p7 == this.s) {
+                    p8 = ((p8 + v3) - v4_2);
+                }
+            } else {
+                if (v0_3 == 0) {
+                    p8 += v3;
+                } else {
+                    p8 += v4_2;
+                }
+            }
+        } else {
+            if (v5_1 != this.r) {
+                if (v5_1 != this.s) {
+                    p8 = v2;
+                } else {
+                    p8 = (v1_2 - v4_2);
+                }
+            } else {
+                if (v0_3 == 0) {
+                    p8 = v1_2;
+                } else {
+                    p8 = (v4_2 + v2);
+                }
+            }
+        }
+        return p8;
+    }
+
+    public void dispatchDraw(android.graphics.Canvas p13)
+    {
+        super.dispatchDraw(p13);
+        if (this.B != 0) {
+            android.view.View v0_3 = this.r;
+            if (v0_3 != this.u) {
+                this.k(v0_3, p13);
+            }
+            android.view.View v0_5 = this.s;
+            if ((v0_5 != this.r) && (v0_5 != this.u)) {
+                this.k(v0_5, p13);
+            }
+        }
+        android.view.View v0_1 = this.c;
+        if (v0_1 != null) {
+            android.view.View v0_2 = v0_1.getWidth();
+            int v1_2 = this.c.getHeight();
+            int v2_0 = this.j;
+            float v3_0 = v2_0.x;
+            int v4_0 = this.getWidth();
+            if (v3_0 < 0) {
+                v3_0 = (- v3_0);
+            }
+            float v3_1;
+            if (v3_0 >= v4_0) {
+                v3_1 = 0;
+            } else {
+                v3_1 = ((((float) (v4_0 - v3_0)) / ((float) v4_0)) * (((float) (v4_0 - v3_0)) / ((float) v4_0)));
+            }
+            int v11 = ((int) ((this.p * 1132396544) * v3_1));
+            p13.save();
+            p13.translate(((float) v2_0.x), ((float) v2_0.y));
+            p13.clipRect(0, 0, v0_2, v1_2);
+            p13.saveLayerAlpha(0, 0, ((float) v0_2), ((float) v1_2), v11);
+            this.c.draw(p13);
+            p13.restore();
+            p13.restore();
+        }
+        return;
+    }
+
+    public final void e()
+    {
+        if (this.B == 4) {
+            this.H.a();
+            this.f();
+            this.u = -1;
+            this.r = -1;
+            this.s = -1;
+            this.q = -1;
+            this.a();
+            if (!this.a0) {
+                this.B = 0;
+            } else {
+                this.B = 3;
+            }
+        }
+        return;
+    }
+
+    public final void f()
+    {
+        int v0_0 = this.c;
+        if (v0_0 != 0) {
+            v0_0.setVisibility(8);
+            int v0_1 = this.b0;
+            if (v0_1 != 0) {
+                v0_1.b(this.c);
+            }
+            this.c = 0;
+            this.invalidate();
+        }
+        return;
+    }
+
+    public final void g()
+    {
+        this.d0 = 0;
+        this.a0 = 0;
+        if (this.B == 3) {
+            this.B = 0;
+        }
+        this.p = this.o;
+        this.o0 = 0;
+        java.util.ArrayList v0_1 = this.j0;
+        v0_1.a.clear();
+        v0_1.b.clear();
+        return;
+    }
+
+    public float getFloatAlpha()
+    {
+        return this.p;
+    }
+
+    public android.widget.ListAdapter getInputAdapter()
+    {
+        android.widget.ListAdapter v0_0 = this.g0;
+        if (v0_0 != null) {
+            return v0_0.c;
+        } else {
+            return 0;
+        }
+    }
+
+    public final void h()
+    {
+        int v1_2 = ((this.getChildCount() / 2) + this.getFirstVisiblePosition());
+        android.view.View v0_1 = this.getChildAt((this.getChildCount() / 2));
+        if (v0_1 != null) {
+            this.i(v1_2, v0_1, 1);
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void i(int p19, android.view.View p20, boolean p21)
+    {
+        com.mycompany.app.drag.DragListView$DragListener v2 = 1;
+        this.h0 = 1;
+        int v4_1 = this.j;
+        if (this.b0 != null) {
+            this.k.set(this.S, this.T);
+            this.b0.a(v4_1);
+        }
+        int v3_1 = v4_1.x;
+        int v5_3 = v4_1.y;
+        int v6_3 = this.getPaddingLeft();
+        int v7_9 = this.V;
+        if (((v7_9 & 1) != 0) || (v3_1 <= v6_3)) {
+            if (((v7_9 & 2) == 0) && (v3_1 < v6_3)) {
+                v4_1.x = v6_3;
+            }
+        } else {
+            v4_1.x = v6_3;
+        }
+        int v3_2 = this.getHeaderViewsCount();
+        int v6_5 = this.getFooterViewsCount();
+        int v7_14 = this.getFirstVisiblePosition();
+        int v8_8 = this.getLastVisiblePosition();
+        int v9_4 = this.getPaddingTop();
+        if (v7_14 < v3_2) {
+            v9_4 = this.getChildAt(((v3_2 - v7_14) - 1)).getBottom();
+        }
+        if ((this.V & 8) == 0) {
+            int v3_14 = this.u;
+            if (v7_14 <= v3_14) {
+                v9_4 = Math.max(this.getChildAt((v3_14 - v7_14)).getTop(), v9_4);
+            }
+        }
+        int v3_19 = (this.getHeight() - this.getPaddingBottom());
+        if (v8_8 >= ((this.getCount() - v6_5) - 1)) {
+            v3_19 = this.getChildAt((((this.getCount() - v6_5) - 1) - v7_14)).getBottom();
+        }
+        if ((this.V & 4) == 0) {
+            int v6_8 = this.u;
+            if (v8_8 >= v6_8) {
+                v3_19 = Math.min(this.getChildAt((v6_8 - v7_14)).getBottom(), v3_19);
+            }
+        }
+        if (v5_3 >= v9_4) {
+            int v6_12 = this.D;
+            if ((v5_3 + v6_12) > v3_19) {
+                v4_1.y = (v3_19 - v6_12);
+            }
+        } else {
+            v4_1.y = v9_4;
+        }
+        this.l = (v4_1.y + this.E);
+        int v3_29 = this.r;
+        int v4_3 = this.s;
+        int v5_0 = this.getFirstVisiblePosition();
+        int v6_0 = this.r;
+        int v7_1 = this.getChildAt((v6_0 - v5_0));
+        if (v7_1 == 0) {
+            v6_0 = ((this.getChildCount() / 2) + v5_0);
+            v7_1 = this.getChildAt((v6_0 - v5_0));
+        }
+        int v5_6;
+        int v5_4;
+        int v5_2 = v7_1.getTop();
+        int v7_2 = v7_1.getHeight();
+        int v8_0 = this.o(v6_0, v5_2);
+        int v9_0 = this.getDividerHeight();
+        if (this.l >= v8_0) {
+            int v10_1 = this.getCount();
+            while (v6_0 < v10_1) {
+                if (v6_0 != (v10_1 - 1)) {
+                    v5_2 += (v7_2 + v9_0);
+                    int v7_4 = (v6_0 + 1);
+                    int v11_1 = this.n(v7_4);
+                    int v12_0 = this.o(v7_4, v5_2);
+                    if (this.l >= v12_0) {
+                        v6_0 = v7_4;
+                        v7_2 = v11_1;
+                        v8_0 = v12_0;
+                    } else {
+                        v5_4 = v8_0;
+                        v8_0 = v12_0;
+                    }
+                } else {
+                    v5_6 = ((v5_2 + v9_0) + v7_2);
+                    int v17_0 = v8_0;
+                    v8_0 = v5_6;
+                    v5_4 = v17_0;
+                }
+            }
+            v5_4 = v8_0;
+        } else {
+            while (v6_0 >= 0) {
+                v6_0--;
+                int v7_5 = this.n(v6_0);
+                if (v6_0 != 0) {
+                    v5_2 -= (v7_5 + v9_0);
+                    int v7_7 = this.o(v6_0, v5_2);
+                    if (this.l < v7_7) {
+                        v8_0 = v7_7;
+                    } else {
+                        v5_4 = v8_0;
+                        v8_0 = v7_7;
+                    }
+                } else {
+                    v5_6 = ((v5_2 - v9_0) - v7_5);
+                }
+            }
+        }
+        int v7_8 = this.getHeaderViewsCount();
+        int v9_1 = this.getFooterViewsCount();
+        int v10_3 = this.r;
+        int v11_2 = this.s;
+        int v12_1 = this.f0;
+        if (!this.t) {
+            this.r = v6_0;
+            this.s = v6_0;
+        } else {
+            int v13_3 = Math.abs((v8_0 - v5_4));
+            int v14 = this.l;
+            if (v14 < v8_0) {
+                int v17_1 = v8_0;
+                v8_0 = v5_4;
+                v5_4 = v17_1;
+            }
+            int v13_5 = ((int) ((this.e0 * 1056964608) * ((float) v13_3)));
+            float v15_3 = ((float) v13_5);
+            int v8_2 = (v8_0 + v13_5);
+            if (v14 >= v8_2) {
+                if (v14 >= (v5_4 - v13_5)) {
+                    this.r = v6_0;
+                    this.s = (v6_0 + 1);
+                    this.f0 = (((((float) (v5_4 - v14)) / v15_3) + 1065353216) * 1056964608);
+                } else {
+                    this.r = v6_0;
+                    this.s = v6_0;
+                }
+            } else {
+                this.r = (v6_0 - 1);
+                this.s = v6_0;
+                this.f0 = ((((float) (v8_2 - v14)) * 1056964608) / v15_3);
+            }
+        }
+        if (this.r >= v7_8) {
+            if (this.s >= (this.getCount() - v9_1)) {
+                v6_0 = ((this.getCount() - v9_1) - 1);
+                this.r = v6_0;
+                this.s = v6_0;
+            }
+        } else {
+            this.r = v7_8;
+            this.s = v7_8;
+            v6_0 = v7_8;
+        }
+        if ((this.r == v10_3) && ((this.s == v11_2) && (this.f0 == v12_1))) {
+            int v5_25 = 0;
+        } else {
+            v5_25 = 1;
+        }
+        if (v6_0 == this.q) {
+            v2 = v5_25;
+        } else {
+            int v5_26 = this.x;
+            if (v5_26 != 0) {
+                v5_26.b();
+            }
+            this.q = v6_0;
+        }
+        if (v2 != null) {
+            int v5_28;
+            int v10_4;
+            this.a();
+            int v5_27 = this.l(p19);
+            int v6_4 = p20.getHeight();
+            int v8_7 = this.d(p19, v5_27);
+            int v9_2 = this.u;
+            if (p19 == v9_2) {
+                v10_4 = v6_4;
+                v5_28 = v8_7;
+            } else {
+                v10_4 = (v6_4 - v5_27);
+                v5_28 = (v8_7 - v5_27);
+            }
+            int v11_3 = this.D;
+            int v12_2 = this.r;
+            if ((v9_2 != v12_2) && (v9_2 != this.s)) {
+                v11_3 -= this.C;
+            }
+            if (p19 > v3_29) {
+                if (p19 != v4_3) {
+                    if (p19 > v12_2) {
+                        if (p19 != this.s) {
+                            v10_4 = 0;
+                        } else {
+                            v10_4 = (0 - v5_28);
+                        }
+                    } else {
+                        v10_4 = (0 - v11_3);
+                    }
+                } else {
+                    if (p19 > v12_2) {
+                        if (p19 == this.s) {
+                            v10_4 = (v6_4 - v8_7);
+                        }
+                    } else {
+                        v10_4 -= v11_3;
+                    }
+                }
+            } else {
+                if (p19 <= v12_2) {
+                } else {
+                    v10_4 = (v11_3 - v5_28);
+                }
+            }
+            this.setSelectionFromTop(p19, ((p20.getTop() + v10_4) - this.getPaddingTop()));
+            this.layoutChildren();
+        }
+        if ((v2 != null) || (p21)) {
+            this.invalidate();
+        }
+        this.h0 = 0;
+        return;
+    }
+
+    public final void j(int p1)
+    {
+        this.B = 1;
+        int v1_4 = this.z;
+        if (v1_4 != 0) {
+            v1_4.remove();
+        }
+        this.f();
+        this.c();
+        this.u = -1;
+        this.r = -1;
+        this.s = -1;
+        this.q = -1;
+        if (!this.a0) {
+            this.B = 0;
+        } else {
+            this.B = 3;
+        }
+        return;
+    }
+
+    public final void k(int p9, android.graphics.Canvas p10)
+    {
+        android.graphics.drawable.Drawable v0 = this.getDivider();
+        int v1_0 = this.getDividerHeight();
+        if ((v0 != null) && (v1_0 != 0)) {
+            android.view.ViewGroup v2_1 = ((android.view.ViewGroup) this.getChildAt((p9 - this.getFirstVisiblePosition())));
+            if (v2_1 != null) {
+                int v9_3;
+                int v1_2;
+                int v3 = this.getPaddingLeft();
+                int v4_1 = (this.getWidth() - this.getPaddingRight());
+                int v5_3 = v2_1.getChildAt(0).getHeight();
+                if (p9 <= this.u) {
+                    int v9_2 = (v2_1.getBottom() - v5_3);
+                    v1_2 = v9_2;
+                    v9_3 = (v9_2 - v1_0);
+                } else {
+                    v9_3 = (v2_1.getTop() + v5_3);
+                    v1_2 = (v1_0 + v9_3);
+                }
+                p10.save();
+                p10.clipRect(v3, v9_3, v4_1, v1_2);
+                v0.setBounds(v3, v9_3, v4_1, v1_2);
+                v0.draw(p10);
+                p10.restore();
+            }
+        }
+        return;
+    }
+
+    public final int l(int p8)
+    {
+        if (p8 != this.u) {
+            int v0_8 = this.getChildAt((p8 - this.getFirstVisiblePosition()));
+            if (v0_8 == 0) {
+                int v0_9 = this.j0;
+                int v2_1 = v0_9.a.get(p8, -1);
+                if (v2_1 == -1) {
+                    int v2_2 = this.getAdapter();
+                    android.util.SparseIntArray v4_0 = v2_2.getItemViewType(p8);
+                    int v5_0 = v2_2.getViewTypeCount();
+                    if (v5_0 != this.G.length) {
+                        int v5_1 = new android.view.View[v5_0];
+                        this.G = v5_1;
+                    }
+                    int v2_3;
+                    if (v4_0 < null) {
+                        v2_3 = v2_2.getView(p8, 0, this);
+                    } else {
+                        java.util.ArrayList v6_3 = this.G[v4_0];
+                        if (v6_3 != null) {
+                            v2_3 = v2_2.getView(p8, v6_3, this);
+                        } else {
+                            v2_3 = v2_2.getView(p8, 0, this);
+                            this.G[v4_0] = v2_3;
+                        }
+                    }
+                    int v2_4 = this.m(p8, v2_3, 1);
+                    android.util.SparseIntArray v4_2 = v0_9.a;
+                    int v5_4 = v4_2.get(p8, -1);
+                    if (v5_4 != v2_4) {
+                        java.util.ArrayList v6_4 = v0_9.b;
+                        if (v5_4 != -1) {
+                            v6_4.remove(Integer.valueOf(p8));
+                        } else {
+                            if (v4_2.size() == v0_9.c) {
+                                v4_2.delete(((Integer) v6_4.remove(0)).intValue());
+                            }
+                        }
+                        v4_2.put(p8, v2_4);
+                        v6_4.add(Integer.valueOf(p8));
+                    }
+                    return v2_4;
+                } else {
+                    return v2_1;
+                }
+            } else {
+                return this.m(p8, v0_8, 0);
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final void layoutChildren()
+    {
+        super.layoutChildren();
+        android.view.View v0_0 = this.c;
+        if (v0_0 != null) {
+            if ((v0_0.isLayoutRequested()) && (!this.m)) {
+                this.p();
+            }
+            android.view.View v0_3 = this.c;
+            v0_3.layout(0, 0, v0_3.getMeasuredWidth(), this.c.getMeasuredHeight());
+            this.m = 0;
+        }
+        return;
+    }
+
+    public final int m(int p4, android.view.View p5, boolean p6)
+    {
+        if (p4 != this.u) {
+            if ((p4 >= this.getHeaderViewsCount()) && (p4 < (this.getCount() - this.getFooterViewsCount()))) {
+                p5 = ((android.view.ViewGroup) p5).getChildAt(0);
+            }
+            int v4_1 = p5.getLayoutParams();
+            if (v4_1 != 0) {
+                int v4_2 = v4_1.height;
+                if (v4_2 > 0) {
+                    return v4_2;
+                }
+            }
+            int v4_3 = p5.getHeight();
+            if ((v4_3 == 0) || (p6)) {
+                this.q(p5);
+                v4_3 = p5.getMeasuredHeight();
+            }
+            return v4_3;
+        } else {
+            return 0;
+        }
+    }
+
+    public final int n(int p2)
+    {
+        int v0_2 = this.getChildAt((p2 - this.getFirstVisiblePosition()));
+        if (v0_2 == 0) {
+            return this.d(p2, this.l(p2));
+        } else {
+            return v0_2.getHeight();
+        }
+    }
+
+    public final int o(int p8, int p9)
+    {
+        int v0_0 = this.getHeaderViewsCount();
+        int v1_3 = this.getFooterViewsCount();
+        if ((p8 > v0_0) && (p8 < (this.getCount() - v1_3))) {
+            int v0_1 = this.getDividerHeight();
+            int v1_1 = (this.D - this.C);
+            int v2_1 = this.l(p8);
+            int v3_0 = this.n(p8);
+            int v4 = this.s;
+            int v5 = this.u;
+            if (v4 > v5) {
+                if ((p8 <= v5) || (p8 > this.r)) {
+                    if ((p8 == v4) && (this.r != v4)) {
+                        p9 += (v3_0 - v2_1);
+                    }
+                } else {
+                    p9 += v1_1;
+                }
+            } else {
+                if ((p8 != v4) || (this.r == v4)) {
+                    if ((p8 <= v4) || (p8 > v5)) {
+                        int v1_4;
+                        if (p8 > v5) {
+                            v1_4 = ((((v2_1 - v0_1) - this.D) / 2) + p9);
+                        } else {
+                            v1_4 = ((((this.D - v0_1) - this.l((p8 - 1))) / 2) + p9);
+                        }
+                        return v1_4;
+                    }
+                } else {
+                    if (p8 != v5) {
+                        p9 = (((v3_0 - v2_1) + p9) - v1_1);
+                    } else {
+                        p9 += v3_0;
+                        v1_1 = this.D;
+                    }
+                }
+                p9 -= v1_1;
+            }
+        } else {
+            return p9;
+        }
+    }
+
+    public final boolean onInterceptTouchEvent(android.view.MotionEvent p6)
+    {
+        if (this.A) {
+            this.s(p6);
+            this.W = 1;
+            int v1_1 = (p6.getAction() & 255);
+            if (v1_1 == 0) {
+                if (this.B == 0) {
+                    this.a0 = 1;
+                } else {
+                    this.i0 = 1;
+                    return 1;
+                }
+            }
+            int v6_2;
+            if (this.c == null) {
+                if (!super.onInterceptTouchEvent(p6)) {
+                    v6_2 = 0;
+                } else {
+                    this.o0 = 1;
+                    v6_2 = 1;
+                }
+                if ((v1_1 == 1) || (v1_1 == 3)) {
+                    this.g();
+                } else {
+                    if (v6_2 == 0) {
+                        this.d0 = 2;
+                    } else {
+                        this.d0 = 1;
+                    }
+                }
+            } else {
+                v6_2 = 1;
+            }
+            if ((v1_1 == 1) || (v1_1 == 3)) {
+                this.a0 = 0;
+            }
+            return v6_2;
+        } else {
+            return super.onInterceptTouchEvent(p6);
+        }
+    }
+
+    public final void onMeasure(int p1, int p2)
+    {
+        super.onMeasure(p1, p2);
+        int v2_1 = this.c;
+        if (v2_1 != 0) {
+            if (v2_1.isLayoutRequested()) {
+                this.p();
+            }
+            this.m = 1;
+        }
+        this.F = p1;
+        return;
+    }
+
+    public void onSizeChanged(int p1, int p2, int p3, int p4)
+    {
+        super.onSizeChanged(p1, p2, p3, p4);
+        this.v();
+        return;
+    }
+
+    public final boolean onTouchEvent(android.view.MotionEvent p10)
+    {
+        int v1_0 = 0;
+        if (!this.i0) {
+            if (this.A) {
+                com.mycompany.app.drag.DragListView v0_11 = this.W;
+                this.W = 0;
+                if (v0_11 == null) {
+                    this.s(p10);
+                }
+                com.mycompany.app.drag.DragListView v0_18 = this.B;
+                int v2 = 1;
+                if (v0_18 != 4) {
+                    if ((v0_18 == null) && (super.onTouchEvent(p10))) {
+                        v1_0 = 1;
+                    }
+                    com.mycompany.app.drag.DragListView$DragScroller v10_5 = (p10.getAction() & 255);
+                    if ((v10_5 == 1) || (v10_5 == 3)) {
+                        this.g();
+                    } else {
+                        if (v1_0 != 0) {
+                            this.d0 = 1;
+                        }
+                    }
+                    v2 = v1_0;
+                } else {
+                    com.mycompany.app.drag.DragListView v0_7 = (p10.getAction() & 255);
+                    if (v0_7 == 1) {
+                        if (this.B == 4) {
+                            this.m0 = 0;
+                            this.u(0, 0);
+                        }
+                        this.g();
+                    } else {
+                        if (v0_7 == 2) {
+                            int v6;
+                            com.mycompany.app.drag.DragListView$DragScroller v10_9 = ((int) p10.getY());
+                            long v3_1 = this.j;
+                            v3_1.x = (((int) p10.getX()) - this.v);
+                            v3_1.y = (v10_9 - this.w);
+                            this.h();
+                            com.mycompany.app.drag.DragListView v0_16 = Math.min(v10_9, (this.l + this.E));
+                            com.mycompany.app.drag.DragListView$DragScroller v10_10 = Math.max(v10_9, (this.l - this.E));
+                            long v3_5 = this.H;
+                            boolean v4_3 = v3_5.o;
+                            if (!v4_3) {
+                                v6 = -1;
+                            } else {
+                                v6 = v3_5.m;
+                            }
+                            int v7_0 = this.U;
+                            if ((v0_16 <= v7_0) || ((v0_16 <= this.L) || (v6 == 1))) {
+                                if ((v10_10 >= v7_0) || ((v10_10 >= this.K) || (v6 == 0))) {
+                                    if ((v10_10 >= this.K) && ((v0_16 <= this.L) && (v4_3))) {
+                                        v3_5.a();
+                                    }
+                                } else {
+                                    if (v6 != -1) {
+                                        v3_5.a();
+                                    }
+                                    com.mycompany.app.drag.DragListView$DragScroller v10_12 = this.H;
+                                    if (!v10_12.o) {
+                                        v10_12.c = 0;
+                                        v10_12.o = 1;
+                                        v10_12.j = android.os.SystemClock.uptimeMillis();
+                                        v10_12.m = 0;
+                                        v10_12.p.post(v10_12);
+                                    }
+                                }
+                            } else {
+                                if (v6 != -1) {
+                                    v3_5.a();
+                                }
+                                com.mycompany.app.drag.DragListView$DragScroller v10_1 = this.H;
+                                if (!v10_1.o) {
+                                    v10_1.c = 0;
+                                    v10_1.o = 1;
+                                    v10_1.j = android.os.SystemClock.uptimeMillis();
+                                    v10_1.m = 1;
+                                    v10_1.p.post(v10_1);
+                                }
+                            }
+                        } else {
+                            if (v0_7 == 3) {
+                                if (this.B == 4) {
+                                    this.e();
+                                }
+                                this.g();
+                            }
+                        }
+                    }
+                }
+                return v2;
+            } else {
+                return super.onTouchEvent(p10);
+            }
+        } else {
+            this.i0 = 0;
+            return 0;
+        }
+    }
+
+    public final void p()
+    {
+        int v0_0 = this.c;
+        if (v0_0 != 0) {
+            this.q(v0_0);
+            int v0_2 = this.c.getMeasuredHeight();
+            this.D = v0_2;
+            this.E = (v0_2 / 2);
+        }
+        return;
+    }
+
+    public final void q(android.view.View p5)
+    {
+        int v0_0 = p5.getLayoutParams();
+        if (v0_0 == 0) {
+            v0_0 = new android.widget.AbsListView$LayoutParams(-1, -2);
+            p5.setLayoutParams(v0_0);
+        }
+        int v0_3;
+        int v1_0 = android.view.ViewGroup.getChildMeasureSpec(this.F, (this.getListPaddingRight() + this.getListPaddingLeft()), v0_0.width);
+        int v0_1 = v0_0.height;
+        if (v0_1 <= 0) {
+            v0_3 = android.view.View$MeasureSpec.makeMeasureSpec(0, 0);
+        } else {
+            v0_3 = android.view.View$MeasureSpec.makeMeasureSpec(v0_1, 1073741824);
+        }
+        p5.measure(v1_0, v0_3);
+        return;
+    }
+
+    public final void r(float p4, int p5)
+    {
+        long v0_0 = this.B;
+        if ((v0_0 == 0) || (v0_0 == 4)) {
+            if (v0_0 == 0) {
+                long v0_7 = (this.getHeaderViewsCount() + p5);
+                this.u = v0_7;
+                this.r = v0_7;
+                this.s = v0_7;
+                this.q = v0_7;
+                long v0_2 = this.getChildAt((v0_7 - this.getFirstVisiblePosition()));
+                if (v0_2 != 0) {
+                    v0_2.setVisibility(4);
+                }
+            }
+            this.B = 1;
+            this.n0 = p4;
+            if (this.a0) {
+                android.view.MotionEvent v4_2 = this.d0;
+                if (v4_2 == 1) {
+                    super.onTouchEvent(this.c0);
+                } else {
+                    if (v4_2 == 2) {
+                        super.onInterceptTouchEvent(this.c0);
+                    }
+                }
+            }
+            android.view.MotionEvent v4_5 = this.k0;
+            if (v4_5 == null) {
+                this.j(p5);
+            } else {
+                v4_5.c = android.os.SystemClock.uptimeMillis();
+                v4_5.p = 0;
+                v4_5.c();
+                v4_5.q.post(v4_5);
+            }
+        }
+        return;
+    }
+
+    public final void requestLayout()
+    {
+        if (!this.h0) {
+            super.requestLayout();
+        }
+        return;
+    }
+
+    public final void s(android.view.MotionEvent p3)
+    {
+        int v0_1 = (p3.getAction() & 255);
+        if (v0_1 != 0) {
+            this.U = this.T;
+        }
+        this.S = ((int) p3.getX());
+        int v3_2 = ((int) p3.getY());
+        this.T = v3_2;
+        if (v0_1 == 0) {
+            this.U = v3_2;
+        }
+        return;
+    }
+
+    public bridge synthetic void setAdapter(android.widget.Adapter p1)
+    {
+        this.setAdapter(((android.widget.ListAdapter) p1));
+        return;
+    }
+
+    public void setAdapter(android.widget.ListAdapter p2)
+    {
+        if (p2 == null) {
+            this.g0 = 0;
+        } else {
+            this.g0 = new com.mycompany.app.drag.DragListView$AdapterWrapper(this, p2);
+            p2.registerDataSetObserver(this.n);
+            if ((p2 instanceof com.mycompany.app.drag.DragListView$DropListener)) {
+                this.setDropListener(((com.mycompany.app.drag.DragListView$DropListener) p2));
+            }
+            if ((p2 instanceof com.mycompany.app.drag.DragListView$DragListener)) {
+                this.setDragListener(((com.mycompany.app.drag.DragListView$DragListener) p2));
+            }
+            if ((p2 instanceof com.mycompany.app.drag.DragListView$RemoveListener)) {
+                this.setRemoveListener(((com.mycompany.app.drag.DragListView$RemoveListener) p2));
+            }
+        }
+        super.setAdapter(this.g0);
+        return;
+    }
+
+    public void setDragEnabled(boolean p1)
+    {
+        this.A = p1;
+        return;
+    }
+
+    public void setDragListener(com.mycompany.app.drag.DragListView$DragListener p1)
+    {
+        this.x = p1;
+        return;
+    }
+
+    public void setDragScrollProfile(com.mycompany.app.drag.DragListView$DragScrollProfile p1)
+    {
+        if (p1 != null) {
+            this.R = p1;
+        }
+        return;
+    }
+
+    public void setDragScrollStart(float p3)
+    {
+        float v1 = p3 cmp 1056964608;
+        if (v1 <= 0) {
+            this.J = p3;
+        } else {
+            this.J = 1056964608;
+        }
+        if (v1 <= 0) {
+            this.I = p3;
+        } else {
+            this.I = 1056964608;
+        }
+        if (this.getHeight() != 0) {
+            this.v();
+        }
+        return;
+    }
+
+    public void setDragSortListener(com.mycompany.app.drag.DragListView$DragSortListener p1)
+    {
+        this.setDropListener(p1);
+        this.setDragListener(p1);
+        this.setRemoveListener(p1);
+        return;
+    }
+
+    public void setDropListener(com.mycompany.app.drag.DragListView$DropListener p1)
+    {
+        this.y = p1;
+        return;
+    }
+
+    public void setFloatAlpha(float p1)
+    {
+        this.p = p1;
+        return;
+    }
+
+    public void setFloatViewManager(com.mycompany.app.drag.DragListView$FloatViewManager p1)
+    {
+        this.b0 = p1;
+        return;
+    }
+
+    public void setMaxScrollSpeed(float p1)
+    {
+        this.Q = p1;
+        return;
+    }
+
+    public void setRemoveListener(com.mycompany.app.drag.DragListView$RemoveListener p1)
+    {
+        this.z = p1;
+        return;
+    }
+
+    public final boolean t(int p4, int p5, int p6, int p7)
+    {
+        int v1_0 = 0;
+        if (this.a0) {
+            int v0_1 = this.b0;
+            if (v0_1 != 0) {
+                int v0_4 = v0_1.c(p4);
+                if (v0_4 != 0) {
+                    if ((this.B == 0) && ((this.a0) && ((this.c == null) && (this.A)))) {
+                        int v1_1 = this.getParent();
+                        if (v1_1 != 0) {
+                            v1_1.requestDisallowInterceptTouchEvent(1);
+                        }
+                        int v1_3 = (this.getHeaderViewsCount() + p4);
+                        this.r = v1_3;
+                        this.s = v1_3;
+                        this.u = v1_3;
+                        this.q = v1_3;
+                        this.B = 4;
+                        this.V = p5;
+                        this.c = v0_4;
+                        this.p();
+                        this.v = p6;
+                        this.w = p7;
+                        int v5_1 = this.j;
+                        v5_1.x = (this.S - p6);
+                        v5_1.y = (this.T - p7);
+                        int v5_4 = this.getChildAt((this.u - this.getFirstVisiblePosition()));
+                        if (v5_4 != 0) {
+                            v5_4.setVisibility(4);
+                        }
+                        android.view.MotionEvent v4_2 = this.d0;
+                        if (v4_2 == 1) {
+                            super.onTouchEvent(this.c0);
+                        } else {
+                            if (v4_2 == 2) {
+                                super.onInterceptTouchEvent(this.c0);
+                            }
+                        }
+                        this.requestLayout();
+                        v1_0 = 1;
+                    }
+                } else {
+                    return 0;
+                }
+            }
+        }
+        return v1_0;
+    }
+
+    public final boolean u(float p5, boolean p6)
+    {
+        if (this.c == null) {
+            return 0;
+        } else {
+            this.H.a();
+            if (p6 == null) {
+                com.mycompany.app.drag.DragListView$3 v5_3 = this.l0;
+                if (v5_3 == null) {
+                    this.post(new com.mycompany.app.drag.DragListView$3(this));
+                } else {
+                    v5_3.c = android.os.SystemClock.uptimeMillis();
+                    v5_3.p = 0;
+                    v5_3.d();
+                    v5_3.q.post(v5_3);
+                }
+            } else {
+                this.r(p5, (this.u - this.getHeaderViewsCount()));
+            }
+            return 1;
+        }
+    }
+
+    public final void v()
+    {
+        float v0_0 = this.getPaddingTop();
+        int v1_2 = ((this.getHeight() - v0_0) - this.getPaddingBottom());
+        float v2_2 = ((float) v1_2);
+        float v3 = ((float) v0_0);
+        float v4_2 = ((this.I * v2_2) + v3);
+        this.N = v4_2;
+        float v2_0 = android.support.v4.media.a.a(1065353216, this.J, v2_2, v3);
+        this.M = v2_0;
+        this.K = ((int) v4_2);
+        this.L = ((int) v2_0);
+        this.O = (v4_2 - v3);
+        this.P = (((float) (v0_0 + v1_2)) - v2_0);
+        return;
+    }
+}

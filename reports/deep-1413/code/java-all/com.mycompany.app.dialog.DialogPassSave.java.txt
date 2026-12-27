@@ -1,0 +1,209 @@
+package com.mycompany.app.dialog;
+public class DialogPassSave extends com.mycompany.app.view.MyDialogBottom {
+    public static final synthetic int o0;
+    public com.mycompany.app.main.MainActivity S;
+    public android.content.Context T;
+    public com.mycompany.app.view.MyDialogLinear U;
+    public com.mycompany.app.view.MyRoundImage V;
+    public android.widget.TextView W;
+    public com.mycompany.app.view.MyLineLinear X;
+    public android.widget.TextView Y;
+    public com.mycompany.app.view.MyEditText Z;
+    public com.mycompany.app.view.MyLineRelative a0;
+    public android.widget.TextView b0;
+    public android.widget.TextView c0;
+    public String d0;
+    public String e0;
+    public String f0;
+    public boolean g0;
+    public com.mycompany.app.dialog.DialogPassSave$DialogTask h0;
+    public java.util.List i0;
+    public boolean j0;
+    public boolean k0;
+    public java.util.List l0;
+    public String m0;
+    public android.widget.PopupMenu n0;
+
+    public DialogPassSave(com.mycompany.app.setting.SettingPassList p1)
+    {
+        super(p1);
+        super.S = p1;
+        super.T = super.getContext();
+        super.k(new com.mycompany.app.dialog.DialogPassSave$1(super));
+        return;
+    }
+
+    public static void t(com.mycompany.app.dialog.DialogPassSave p4)
+    {
+        if ((p4.T != null) && (p4.Z != null)) {
+            if (!android.text.TextUtils.isEmpty(com.mycompany.app.pref.PrefPath.o)) {
+                int v0_1 = com.mycompany.app.main.MainUtil.N0(p4.Z, 1);
+                if (!android.text.TextUtils.isEmpty(v0_1)) {
+                    com.mycompany.app.dialog.DialogPassSave$DialogTask v2_1 = v0_1.getBytes();
+                    if ((v2_1 == null) || (v2_1.length <= 200)) {
+                        int v0_4 = com.mycompany.app.main.MainUtil.d3(v0_1.concat(".csv"));
+                        com.mycompany.app.main.MainUtil.C4(p4.T, p4.Z);
+                        com.mycompany.app.dialog.DialogPassSave$DialogTask v2_5 = p4.h0;
+                        if (v2_5 != null) {
+                            v2_5.c = 1;
+                        }
+                        p4.h0 = 0;
+                        com.mycompany.app.dialog.DialogPassSave$DialogTask v1_2 = new com.mycompany.app.dialog.DialogPassSave$DialogTask(p4, v0_4);
+                        p4.h0 = v1_2;
+                        v1_2.b(p4.T);
+                    } else {
+                        com.mycompany.app.main.MainUtil.x7(p4.T, com.mycompany.app.soulbrowser.R$string.long_name);
+                    }
+                } else {
+                    com.mycompany.app.main.MainUtil.x7(p4.T, com.mycompany.app.soulbrowser.R$string.input_name);
+                }
+            } else {
+                com.mycompany.app.main.MainUtil.x7(p4.T, com.mycompany.app.soulbrowser.R$string.select_dir);
+            }
+        }
+        return;
+    }
+
+    public final void cancel()
+    {
+        this.u();
+        return;
+    }
+
+    public final void dismiss()
+    {
+        this.c = 0;
+        if (this.T != null) {
+            int v0_2 = this.h0;
+            if (v0_2 != 0) {
+                v0_2.c = 1;
+            }
+            this.h0 = 0;
+            com.mycompany.app.view.MyLineRelative v1_0 = this.n0;
+            if (v1_0 != null) {
+                v1_0.dismiss();
+                this.n0 = 0;
+            }
+            com.mycompany.app.view.MyLineRelative v1_1 = this.U;
+            if (v1_1 != null) {
+                v1_1.b();
+                this.U = 0;
+            }
+            com.mycompany.app.view.MyLineRelative v1_2 = this.V;
+            if (v1_2 != null) {
+                v1_2.l();
+                this.V = 0;
+            }
+            com.mycompany.app.view.MyLineRelative v1_3 = this.X;
+            if (v1_3 != null) {
+                v1_3.a();
+                this.X = 0;
+            }
+            com.mycompany.app.view.MyLineRelative v1_4 = this.Z;
+            if (v1_4 != null) {
+                v1_4.c();
+                this.Z = 0;
+            }
+            com.mycompany.app.view.MyLineRelative v1_5 = this.a0;
+            if (v1_5 != null) {
+                v1_5.a();
+                this.a0 = 0;
+            }
+            this.S = 0;
+            this.T = 0;
+            this.W = 0;
+            this.Y = 0;
+            this.b0 = 0;
+            this.c0 = 0;
+            this.d0 = 0;
+            this.e0 = 0;
+            this.f0 = 0;
+            this.i0 = 0;
+            this.l0 = 0;
+            this.m0 = 0;
+            super.dismiss();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void u()
+    {
+        if ((this.c0 != null) && (this.h0 != null)) {
+            com.mycompany.app.dialog.DialogPassSave$DialogTask v1_2;
+            this.Z.setEnabled(0);
+            this.a0.setEnabled(0);
+            this.c0.setEnabled(0);
+            this.c0.setText(com.mycompany.app.soulbrowser.R$string.canceling);
+            if (!com.mycompany.app.main.MainApp.B1) {
+                v1_2 = -2434342;
+            } else {
+                v1_2 = -8355712;
+            }
+            this.c0.setTextColor(v1_2);
+            this.k0 = 1;
+            com.mycompany.app.dialog.DialogPassSave$DialogTask v1_3 = this.h0;
+            if (v1_3 != null) {
+                v1_3.c = 1;
+            }
+            this.h0 = 0;
+            return;
+        } else {
+            this.dismiss();
+            return;
+        }
+    }
+
+    public final void v(String p2)
+    {
+        if (!android.text.TextUtils.isEmpty(p2)) {
+            if (!p2.equals(com.mycompany.app.pref.PrefPath.o)) {
+                com.mycompany.app.pref.PrefPath.o = p2;
+                this.k(new com.mycompany.app.dialog.DialogPassSave$6(this));
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final boolean w(java.io.BufferedWriter p6, java.util.List p7)
+    {
+        int v1 = 0;
+        if ((p7 != null) && (!p7.isEmpty())) {
+            try {
+                p6.write("name,url,username,password\n");
+                java.util.Iterator v7_1 = p7.iterator();
+            } catch (Exception v6_2) {
+                v6_2.printStackTrace();
+            } catch (Exception v6_1) {
+                v6_1.printStackTrace();
+            }
+            while (v7_1.hasNext()) {
+                String v2_2 = ((com.mycompany.app.main.MainItem$ChildItem) v7_1.next());
+                if (!this.k0) {
+                    StringBuilder v3_1 = this.h0;
+                    if ((v3_1 == null) || (!v3_1.c)) {
+                        StringBuilder v3_4 = new StringBuilder();
+                        v3_4.append(v2_2.g);
+                        v3_4.append(",");
+                        v3_4.append(v2_2.e);
+                        v3_4.append(",");
+                        v3_4.append(v2_2.o);
+                        v3_4.append(",");
+                        v3_4.append(v2_2.E);
+                        v3_4.append("\n");
+                        p6.write(v3_4.toString());
+                    }
+                } else {
+                }
+                return 0;
+            }
+            v1 = 1;
+        }
+        return v1;
+    }
+}

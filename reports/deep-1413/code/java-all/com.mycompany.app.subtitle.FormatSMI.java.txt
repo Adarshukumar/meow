@@ -1,0 +1,161 @@
+package com.mycompany.app.subtitle;
+public class FormatSMI {
+
+    public static com.mycompany.app.subtitle.FormatSMI$LangItem a(String p5, String p6, java.util.ArrayList p7)
+    {
+        com.mycompany.app.subtitle.FormatSMI$LangItem v6_2 = p6.indexOf("<p class=");
+        int v0_1 = 0;
+        if (v6_2 != -1) {
+            boolean v2_4 = (v6_2 + 9);
+            String v3_0 = p5.substring(v2_4, p5.length());
+            int v4_1 = v3_0.indexOf(">");
+            if (v4_1 != -1) {
+                com.mycompany.app.subtitle.FormatSMI$LangItem v6_1;
+                int v1_0 = v3_0.substring(0, v4_1);
+                String v3_1 = "";
+                if (v6_2 <= null) {
+                    v6_1 = "";
+                } else {
+                    v6_1 = p5.substring(0, v6_2);
+                }
+                boolean v2_1 = ((v2_4 + v4_1) + 1);
+                if (v2_1 < p5.length()) {
+                    v3_1 = p5.substring(v2_1, p5.length());
+                }
+                String v5_1 = android.support.v4.media.a.k(v6_1, v3_1);
+                if (!android.text.TextUtils.isEmpty(v1_0)) {
+                    com.mycompany.app.subtitle.FormatSMI$LangItem v6_5 = v1_0.toLowerCase(java.util.Locale.US);
+                    int v1_2 = p7.size();
+                    if (v1_2 == 0) {
+                        p7.add(v6_5);
+                        return new com.mycompany.app.subtitle.FormatSMI$LangItem(0, v5_1);
+                    }
+                    while (v0_1 < v1_2) {
+                        if (!v6_5.equals(p7.get(v0_1))) {
+                            v0_1++;
+                        } else {
+                            return new com.mycompany.app.subtitle.FormatSMI$LangItem(v0_1, v5_1);
+                        }
+                    }
+                    p7.add(v6_5);
+                    return new com.mycompany.app.subtitle.FormatSMI$LangItem(v1_2, v5_1);
+                } else {
+                    return new com.mycompany.app.subtitle.FormatSMI$LangItem(0, v5_1);
+                }
+            } else {
+                return new com.mycompany.app.subtitle.FormatSMI$LangItem(0, p5);
+            }
+        } else {
+            return new com.mycompany.app.subtitle.FormatSMI$LangItem(0, p5);
+        }
+    }
+
+    public static com.mycompany.app.subtitle.FormatSMI$TimeItem b(String p8, String p9)
+    {
+        com.mycompany.app.subtitle.FormatSMI$TimeItem v0_1 = p9.indexOf("<sync start=");
+        if (v0_1 != -1) {
+            int v3_2 = (v0_1 + 12);
+            String v4_0 = p8.substring(v3_2, p8.length());
+            int v5_1 = v4_0.indexOf(">");
+            if (v5_1 != -1) {
+                com.mycompany.app.subtitle.FormatSMI$TimeItem v0_2;
+                String v4_1;
+                long v6 = com.mycompany.app.main.MainUtil.e6(v4_0.substring(0, v5_1));
+                String v2_1 = "";
+                if (v0_1 <= null) {
+                    v0_2 = "";
+                    v4_1 = "";
+                } else {
+                    v4_1 = p8.substring(0, v0_1);
+                    v0_2 = p9.substring(0, v0_1);
+                }
+                String v8_1;
+                int v3_1 = ((v3_2 + v5_1) + 1);
+                if (v3_1 >= p8.length()) {
+                    v8_1 = "";
+                } else {
+                    v2_1 = p8.substring(v3_1, p8.length());
+                    v8_1 = p9.substring(v3_1, p9.length());
+                }
+                String v9_1 = android.support.v4.media.a.k(v4_1, v2_1);
+                String v8_3 = android.support.v4.media.a.k(v0_2, v8_1);
+                com.mycompany.app.subtitle.FormatSMI$TimeItem v0_4 = new com.mycompany.app.subtitle.FormatSMI$TimeItem();
+                v0_4.a = v6;
+                v0_4.b = v9_1;
+                v0_4.c = v8_3;
+                return v0_4;
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public static String c(String p13)
+    {
+        if (!android.text.TextUtils.isEmpty(p13)) {
+            if (p13.contains("<font color")) {
+                String[] v1_1 = p13.split("<font color");
+                if ((v1_1 != null) && (v1_1.length != 0)) {
+                    String v13_2 = new StringBuilder();
+                    int v2_1 = v1_1.length;
+                    int v4 = 0;
+                    while (v4 < v2_1) {
+                        String v5_3 = v1_1[v4].indexOf("=");
+                        String v6_2 = v1_1[v4].indexOf(">");
+                        if ((v5_3 != -1) && ((v6_2 != -1) && (v5_3 <= v6_2))) {
+                            String v5_5 = v1_1[v4].substring((v5_3 + 1), v6_2);
+                            if ((!v5_5.startsWith("\"")) || (!v5_5.endsWith("\""))) {
+                                String v6_8;
+                                String v5_6 = v5_5.replaceAll("[^a-zA-Z]", "");
+                                String v6_7 = v5_6.toLowerCase(java.util.Locale.US);
+                                if (v6_7.length() <= 0) {
+                                    v6_8 = 0;
+                                } else {
+                                    String v7_7 = (v6_7.charAt(0) - 97);
+                                    if ((v7_7 < null) || (v7_7 >= 26)) {
+                                    } else {
+                                        String[][][] v9_1 = com.mycompany.app.subtitle.SubtitleColor.a;
+                                        int v11 = 0;
+                                        while (v11 < v9_1[v7_7].length) {
+                                            if (!v6_7.equals(v9_1[v7_7][v11][0])) {
+                                                v11++;
+                                            } else {
+                                                v6_8 = v9_1[v7_7][v11][1];
+                                            }
+                                        }
+                                    }
+                                }
+                                v13_2.append("<font color");
+                                if (v6_8 == null) {
+                                    v13_2.append(v1_1[v4]);
+                                } else {
+                                    v13_2.append(v1_1[v4].replace(v5_6, v6_8));
+                                }
+                            } else {
+                                v13_2.append("<font color");
+                                if (!v5_5.startsWith("\"#")) {
+                                    String v7_11 = new StringBuilder("\"#");
+                                    v7_11.append(v5_5.substring(1));
+                                    v13_2.append(v1_1[v4].replace(v5_5, v7_11.toString()));
+                                } else {
+                                    v13_2.append(v1_1[v4]);
+                                }
+                            }
+                        } else {
+                            v13_2.append(v1_1[v4]);
+                        }
+                        v4++;
+                    }
+                    p13 = v13_2.toString();
+                }
+                return p13;
+            } else {
+                return p13;
+            }
+        } else {
+            return p13;
+        }
+    }
+}

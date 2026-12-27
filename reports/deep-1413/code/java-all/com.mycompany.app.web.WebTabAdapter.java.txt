@@ -1,0 +1,1666 @@
+package com.mycompany.app.web;
+public class WebTabAdapter extends androidx.recyclerview.widget.RecyclerView$Adapter {
+    public com.mycompany.app.web.WebNestFrame A;
+    public com.mycompany.app.web.WebTabAdapter$WebTabItem B;
+    public int C;
+    public java.util.ArrayList D;
+    public java.util.List E;
+    public boolean F;
+    public long G;
+    public int H;
+    public int I;
+    public final boolean J;
+    public int K;
+    public java.util.List L;
+    public final int c;
+    public android.content.Context d;
+    public final boolean e;
+    public int f;
+    public com.mycompany.app.view.MyRecyclerView g;
+    public androidx.recyclerview.widget.LinearLayoutManager h;
+    public java.util.List i;
+    public java.util.List j;
+    public long k;
+    public int l;
+    public int m;
+    public int n;
+    public int o;
+    public int p;
+    public int q;
+    public int r;
+    public final boolean s;
+    public boolean t;
+    public int u;
+    public int v;
+    public com.mycompany.app.web.WebTabAdapter$WebTabListener w;
+    public com.mycompany.app.web.WebTabAdapter$WebTabSubListener x;
+    public com.mycompany.app.main.MainListLoader y;
+    public com.mycompany.app.view.MyRecyclerView z;
+
+    public WebTabAdapter(android.content.Context p7, com.mycompany.app.view.MyRecyclerView p8, boolean p9, java.util.List p10, java.util.List p11, long p12, int p14, int p15, int p16, int p17, boolean p18, androidx.recyclerview.widget.LinearLayoutManager p19)
+    {
+        android.content.Context v2_0;
+        this.c = 1;
+        if ((!com.mycompany.app.pref.PrefZone.x) || (com.mycompany.app.pref.PrefZone.w != 0)) {
+            v2_0 = 0;
+        } else {
+            v2_0 = 1;
+        }
+        this.e = v2_0;
+        if ((v2_0 == null) && (!p9)) {
+            this.c = 1;
+        } else {
+            this.c = 0;
+        }
+        this.d = p7;
+        this.g = p8;
+        this.i = p10;
+        this.j = p11;
+        this.k = p12;
+        this.l = p14;
+        this.m = p15;
+        this.n = com.mycompany.app.pref.PrefZone.w;
+        this.o = p16;
+        this.p = p17;
+        this.s = p18;
+        this.h = p19;
+        this.J = com.mycompany.app.main.MainUtil.t5(p7);
+        this.S();
+        this.y = new com.mycompany.app.main.MainListLoader(this.d, 0, new com.mycompany.app.web.WebTabAdapter$1(this));
+        return;
+    }
+
+    public static com.mycompany.app.web.WebTabAdapter$WebTabHolder H(android.view.View p2)
+    {
+        if (p2 != null) {
+            com.mycompany.app.web.WebTabAdapter$WebTabHolder v2_1 = p2.getTag();
+            if (v2_1 != null) {
+                if ((v2_1 instanceof com.mycompany.app.web.WebTabAdapter$WebTabHolder)) {
+                    return ((com.mycompany.app.web.WebTabAdapter$WebTabHolder) v2_1);
+                } else {
+                    return 0;
+                }
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final void A(boolean p2)
+    {
+        int v0_0 = this.j;
+        if ((v0_0 != 0) && (!v0_0.isEmpty())) {
+            this.z(this.m);
+            if (p2 != 0) {
+                int v2_5 = this.m;
+                if ((v2_5 != (this.c + 1)) && (v2_5 != (this.j.size() - 1))) {
+                    this.z((this.m + 1));
+                } else {
+                    this.z((this.m - 1));
+                }
+            }
+        }
+        return;
+    }
+
+    public final int B()
+    {
+        java.util.Iterator v0_0 = this.j;
+        int v1 = 0;
+        if ((v0_0 != null) && (!v0_0.isEmpty())) {
+            java.util.Iterator v0_3 = this.j.iterator();
+            while (v0_3.hasNext()) {
+                boolean v2_2 = ((com.mycompany.app.web.WebTabAdapter$WebTabItem) v0_3.next());
+                if ((v2_2) && ((v2_2.a == 0) && (v2_2.m))) {
+                    v1++;
+                }
+            }
+        }
+        return v1;
+    }
+
+    public final com.mycompany.app.web.WebTabAdapter$WebTabItem C()
+    {
+        java.util.Iterator v0_0 = this.j;
+        if ((v0_0 != null) && (!v0_0.isEmpty())) {
+            if (this.t) {
+                java.util.Iterator v0_1 = this.j.iterator();
+                while (v0_1.hasNext()) {
+                    com.mycompany.app.web.WebTabAdapter$WebTabItem v2_2 = ((com.mycompany.app.web.WebTabAdapter$WebTabItem) v0_1.next());
+                    if ((v2_2 != null) && ((v2_2.a == 0) && (v2_2.m))) {
+                        return v2_2;
+                    }
+                }
+            } else {
+                return this.E(this.c);
+            }
+        }
+        return 0;
+    }
+
+    public final int D(int p2)
+    {
+        if (p2 != 1) {
+            if (p2 != 2) {
+                return this.p;
+            } else {
+                if (this.r == 0) {
+                    this.r = Math.round(com.mycompany.app.main.MainUtil.E(this.d, 1113587712));
+                }
+                return this.r;
+            }
+        } else {
+            if (this.q == 0) {
+                this.q = Math.round(com.mycompany.app.main.MainUtil.E(this.d, 1117782016));
+            }
+            return this.q;
+        }
+    }
+
+    public final com.mycompany.app.web.WebTabAdapter$WebTabItem E(int p3)
+    {
+        try {
+            java.util.List v1_0 = this.j;
+        } catch (com.mycompany.app.web.WebTabAdapter$WebTabItem v3_2) {
+            v3_2.printStackTrace();
+            return 0;
+        }
+        if ((v1_0 != null) && (p3 >= null)) {
+            if (p3 < v1_0.size()) {
+                return ((com.mycompany.app.web.WebTabAdapter$WebTabItem) this.j.get(p3));
+            } else {
+            }
+        }
+        return 0;
+    }
+
+    public final java.util.ArrayList F(java.util.List p26, boolean p27)
+    {
+        int v1_0 = 0;
+        if ((p26 != null) && (!p26.isEmpty())) {
+            boolean v2_0 = new java.util.ArrayList();
+            long v3_2 = p26.iterator();
+            int v4 = this.c;
+            int v5_0 = 0;
+            long v7_0 = -1;
+            long v11_0 = 0;
+            int v9 = -1;
+            int v10_0 = -1;
+            int v12 = 0;
+            while (v3_2.hasNext()) {
+                long v16_3;
+                com.mycompany.app.web.WebTabAdapter$WebTabItem v13_2 = ((com.mycompany.app.web.WebTabAdapter$WebTabItem) v3_2.next());
+                if ((v13_2 != null) && (v13_2.a == 0)) {
+                    int v15_2 = v13_2.q;
+                    v16_3 = v7_0;
+                    long v6_2 = 0;
+                    if (v15_2 != 0) {
+                        com.mycompany.app.web.WebTabAdapter$WebTabItem v8_9 = v15_2.size();
+                        if (v8_9 != null) {
+                            if (v8_9 == 1) {
+                                com.mycompany.app.web.WebTabAdapter$WebTabItem v8_12 = ((com.mycompany.app.web.WebTabAdapter$WebTabItem) v13_2.q.get(v5_0));
+                                if (v8_12 != null) {
+                                    long v14_6 = v8_12.c;
+                                    if (v14_6 > 0) {
+                                        v13_2.c = v14_6;
+                                        v13_2.j = v8_12.j;
+                                        v13_2.k = v8_12.k;
+                                        v13_2.l = v8_12.l;
+                                        v13_2.p = v8_12.p;
+                                        v13_2.q = v1_0;
+                                        v13_2.n = 1;
+                                    } else {
+                                        v7_0 = v16_3;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    com.mycompany.app.web.WebTabAdapter$WebTabItem v8_15 = v13_2.q;
+                    if (v8_15 != null) {
+                        long v14_10 = v2_0;
+                        int v1_16 = v16_3;
+                        com.mycompany.app.web.WebTabAdapter$WebTabItem v8_5 = v8_15.iterator();
+                        int v15_0 = v12;
+                        int v1_2 = v11_0;
+                        long v11_1 = v1_16;
+                        boolean v2_12 = 0;
+                        while (v8_5.hasNext()) {
+                            int v5_2 = ((com.mycompany.app.web.WebTabAdapter$WebTabItem) v8_5.next());
+                            com.mycompany.app.web.WebTabAdapter$WebTabItem v18_0 = v8_5;
+                            long v16_1 = v9;
+                            com.mycompany.app.web.WebTabAdapter$WebTabItem v8_0 = v5_2.c;
+                            if (v8_0 > v6_2) {
+                                long v6_1 = new com.mycompany.app.web.WebTabAdapter$WebTabItem();
+                                v6_1.c = v8_0;
+                                boolean v21_0 = v2_12;
+                                long v7_1 = v3_2;
+                                v6_1.e = v5_2.e;
+                                v6_1.f = v5_2.f;
+                                v6_1.g = v5_2.g;
+                                v6_1.j = v5_2.j;
+                                v6_1.k = v5_2.k;
+                                v6_1.l = v5_2.l;
+                                v6_1.p = v5_2.p;
+                                if (this.k == v8_0) {
+                                    this.l = v15_0;
+                                    this.m = v4;
+                                }
+                                v6_1.d = v11_1;
+                                v6_1.h = v15_0;
+                                v5_2.h = v15_0;
+                                if ((v5_2.n) || (v5_2.d != v11_1)) {
+                                    v5_2.d = v11_1;
+                                    v5_2.n = 0;
+                                    if (v1_2 == 0) {
+                                        v1_2 = new java.util.ArrayList();
+                                    }
+                                    long v3_4 = new com.mycompany.app.web.WebTabAdapter$WebTabItem();
+                                    v3_4.c = v6_1.c;
+                                    v3_4.d = v6_1.d;
+                                    v3_4.e = v6_1.e;
+                                    v3_4.f = v6_1.f;
+                                    v3_4.g = v6_1.g;
+                                    v3_4.h = v15_0;
+                                    v1_2.add(v3_4);
+                                    v21_0 = p27;
+                                }
+                                v14_10.add(v6_1);
+                                v11_1 = v6_1.c;
+                                v15_0++;
+                                v3_2 = v7_1;
+                                v9 = v16_1;
+                                v8_5 = v18_0;
+                                v2_12 = v21_0;
+                                v6_2 = 0;
+                            } else {
+                                v9 = v16_1;
+                                v8_5 = v18_0;
+                            }
+                        }
+                        long v7_2 = v3_2;
+                        long v16_5 = v9;
+                        if ((!v2_12) && (v13_2.i == v4)) {
+                            v9 = v16_5;
+                        } else {
+                            v13_2.i = v4;
+                            if (!p27) {
+                            } else {
+                                v9 = v16_5;
+                                if ((v9 == -1) || (v4 < v9)) {
+                                    v9 = v4;
+                                }
+                                if ((v10_0 == -1) || (v4 > v10_0)) {
+                                    v10_0 = v4;
+                                }
+                            }
+                        }
+                        v4++;
+                        v3_2 = v7_2;
+                        v7_0 = v11_1;
+                        v2_0 = v14_10;
+                        v12 = v15_0;
+                        v5_0 = 0;
+                        v11_0 = v1_2;
+                        v1_0 = 0;
+                    } else {
+                        long v14_1 = v13_2.c;
+                        if (v14_1 > 0) {
+                            com.mycompany.app.web.WebTabAdapter$WebTabItem v8_8 = new com.mycompany.app.web.WebTabAdapter$WebTabItem();
+                            v8_8.c = v14_1;
+                            v8_8.j = v13_2.j;
+                            v8_8.k = v13_2.k;
+                            v8_8.l = v13_2.l;
+                            v8_8.p = v13_2.p;
+                            long v20_1 = v2_0;
+                            if (this.k == v14_1) {
+                                this.l = v12;
+                                this.m = v4;
+                            }
+                            boolean v2_13;
+                            int v1_4 = v16_3;
+                            v8_8.d = v1_4;
+                            v8_8.h = v12;
+                            v13_2.h = v12;
+                            if ((!v13_2.n) && (v13_2.d == v1_4)) {
+                                v2_13 = 0;
+                            } else {
+                                v13_2.d = v1_4;
+                                v13_2.e = 0;
+                                v13_2.f = 0;
+                                v13_2.g = 0;
+                                v13_2.q = 0;
+                                v13_2.n = 0;
+                                if (v11_0 == 0) {
+                                    v11_0 = new java.util.ArrayList();
+                                }
+                                int v1_7 = new com.mycompany.app.web.WebTabAdapter$WebTabItem();
+                                v1_7.c = v8_8.c;
+                                v1_7.d = v8_8.d;
+                                v1_7.e = v8_8.e;
+                                v1_7.f = v8_8.f;
+                                v1_7.g = v8_8.g;
+                                v1_7.h = v12;
+                                v11_0.add(v1_7);
+                                v2_13 = p27;
+                            }
+                            if ((v2_13) || (v13_2.i != v4)) {
+                                v13_2.i = v4;
+                                if (p27) {
+                                    if ((v9 == -1) || (v4 < v9)) {
+                                        v9 = v4;
+                                    }
+                                    if ((v10_0 == -1) || (v4 > v10_0)) {
+                                        v10_0 = v4;
+                                    }
+                                }
+                            }
+                            long v14_5 = v20_1;
+                            v14_5.add(v8_8);
+                            v7_0 = v8_8.c;
+                            v12++;
+                            v4++;
+                            v2_0 = v14_5;
+                            v1_0 = 0;
+                            v5_0 = 0;
+                        }
+                    }
+                } else {
+                    v16_3 = v7_0;
+                }
+            }
+            long v14_2 = v2_0;
+            if ((v9 != -1) && ((v10_0 != -1) && ((v9 >= 0) && (v10_0 >= v9)))) {
+                int v1_10 = this.j;
+                if ((v1_10 != 0) && (v10_0 < v1_10.size())) {
+                    int v1_13 = this.g;
+                    if (v1_13 != 0) {
+                        v1_13.post(new com.mycompany.app.web.WebTabAdapter$2(this, v9, ((v10_0 - v9) + 1)));
+                    }
+                }
+            }
+            if ((v11_0 != 0) && (!v11_0.isEmpty())) {
+                com.mycompany.app.db.book.DbBookTab.B(this.d, v11_0);
+            }
+            return v14_2;
+        } else {
+            return 0;
+        }
+    }
+
+    public final int G()
+    {
+        int v0_0 = this.j;
+        if ((v0_0 != 0) && (v0_0.size() != 0)) {
+            int v0_1 = (this.j.size() - this.c);
+            if (v0_1 >= 0) {
+                return v0_1;
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final void I(android.view.View p9, int p10, int p11)
+    {
+        java.util.List v0_0 = this.j;
+        if (v0_0 != null) {
+            com.mycompany.app.web.WebTabAdapter$WebTabItem v1_1 = this.c;
+            if ((p10 >= v1_1) && (p11 >= v1_1)) {
+                java.util.List v0_6 = v0_0.size();
+                if ((p10 < v0_6) && (p11 < v0_6)) {
+                    java.util.List v0_1 = this.E(p10);
+                    if (v0_1 != null) {
+                        com.mycompany.app.web.WebTabAdapter$WebTabItem v1_0 = this.E(p11);
+                        if (v1_0 != null) {
+                            java.util.List v2_4 = System.currentTimeMillis();
+                            if (v1_0.q == null) {
+                                this.j.remove(v1_0);
+                                this.j.remove(v0_1);
+                                v1_0.e = v2_4;
+                                v1_0.n = 1;
+                                int v4_3 = v0_1.q;
+                                if (v4_3 != 0) {
+                                    int v4_5 = ((com.mycompany.app.web.WebTabAdapter$WebTabItem) v4_3.get(0));
+                                    if (v4_5 != 0) {
+                                        v1_0.f = v4_5.f;
+                                        v1_0.g = v4_5.g;
+                                    }
+                                }
+                                int v4_8 = new java.util.ArrayList();
+                                v4_8.add(v1_0);
+                                com.mycompany.app.web.WebTabAdapter$WebTabItem v1_2 = v0_1.q;
+                                if (v1_2 == null) {
+                                    v0_1.e = v2_4;
+                                    v0_1.n = 1;
+                                    v4_8.add(v0_1);
+                                } else {
+                                    java.util.List v0_4 = v1_2.iterator();
+                                    while (v0_4.hasNext()) {
+                                        com.mycompany.app.web.WebTabAdapter$WebTabItem v1_5 = ((com.mycompany.app.web.WebTabAdapter$WebTabItem) v0_4.next());
+                                        v1_5.e = v2_4;
+                                        v1_5.n = 1;
+                                        v4_8.add(v1_5);
+                                    }
+                                }
+                                if (p10 < p11) {
+                                    p11--;
+                                }
+                                com.mycompany.app.web.WebTabAdapter$12 v10_4 = new com.mycompany.app.web.WebTabAdapter$WebTabItem();
+                                v10_4.q = v4_8;
+                                this.j.add(p11, v10_4);
+                                this.i = this.F(this.j, 0);
+                                if (p9 != null) {
+                                    p9.post(new com.mycompany.app.web.WebTabAdapter$12(this));
+                                } else {
+                                    return;
+                                }
+                            } else {
+                                this.j.remove(v0_1);
+                                com.mycompany.app.web.WebTabAdapter$12 v10_12 = ((com.mycompany.app.web.WebTabAdapter$WebTabItem) v1_0.q.get(0));
+                                if (v10_12 != null) {
+                                    int v11_1 = v0_1.q;
+                                    if (v11_1 == 0) {
+                                        v0_1.e = v10_12.e;
+                                        v0_1.f = v10_12.f;
+                                        v0_1.g = v10_12.g;
+                                        v0_1.n = 1;
+                                        v1_0.q.add(v0_1);
+                                    } else {
+                                        int v11_3 = v11_1.iterator();
+                                        while (v11_3.hasNext()) {
+                                            java.util.List v0_3 = ((com.mycompany.app.web.WebTabAdapter$WebTabItem) v11_3.next());
+                                            v0_3.e = v10_12.e;
+                                            v0_3.f = v10_12.f;
+                                            v0_3.g = v10_12.g;
+                                            v0_3.n = 1;
+                                            v1_0.q.add(v0_3);
+                                        }
+                                    }
+                                }
+                                this.i = this.F(this.j, 0);
+                                if (p9 != null) {
+                                    p9.post(new com.mycompany.app.web.WebTabAdapter$11(this));
+                                    return;
+                                } else {
+                                    return;
+                                }
+                            }
+                        } else {
+                            return;
+                        }
+                    } else {
+                        return;
+                    }
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final boolean J()
+    {
+        int v0_0 = this.j;
+        int v1 = 0;
+        if ((v0_0 != 0) && (!v0_0.isEmpty())) {
+            int v0_6 = this.j.iterator();
+            int v2 = 0;
+            while (v0_6.hasNext()) {
+                boolean v3_3 = ((com.mycompany.app.web.WebTabAdapter$WebTabItem) v0_6.next());
+                if ((v3_3) && ((v3_3.a == 0) && (v3_3.m))) {
+                    v2++;
+                }
+            }
+            int v0_3 = (this.j.size() - this.c);
+            if (v0_3 > 0) {
+                if (v2 >= v0_3) {
+                    v1 = 1;
+                }
+            } else {
+                return 0;
+            }
+        }
+        return v1;
+    }
+
+    public final void K(int p9, int p10)
+    {
+        java.util.List v0_0 = this.j;
+        if (v0_0 != null) {
+            if (p9 >= this.c) {
+                if (p9 < v0_0.size()) {
+                    java.util.List v0_3 = this.E(p9);
+                    if (v0_3 != null) {
+                        com.mycompany.app.web.WebTabAdapter$WebTabItem v1_0 = v0_3.q;
+                        if ((v1_0 != null) && (!v1_0.isEmpty())) {
+                            com.mycompany.app.web.WebTabAdapter$WebTabItem v1_4 = ((com.mycompany.app.web.WebTabAdapter$WebTabItem) v0_3.q.get(p10));
+                            if (v1_4 != null) {
+                                v0_3.q.remove(p10);
+                                v1_4.e = 0;
+                                v1_4.f = 0;
+                                v1_4.g = 0;
+                                v1_4.n = 1;
+                                int v7 = (p9 + 1);
+                                this.j.add(v7, v1_4);
+                                if (v0_3.q.size() != 0) {
+                                    if (v0_3.q.size() == 1) {
+                                        this.j.remove(v0_3);
+                                        com.mycompany.app.web.WebTabAdapter$WebTabItem v1_13 = ((com.mycompany.app.web.WebTabAdapter$WebTabItem) v0_3.q.get(0));
+                                        if (v1_13 != null) {
+                                            v0_3.q.remove(0);
+                                            v1_13.e = 0;
+                                            v1_13.f = 0;
+                                            v1_13.g = 0;
+                                            v1_13.n = 1;
+                                            this.j.add(p9, v1_13);
+                                        }
+                                    }
+                                } else {
+                                    this.j.remove(v0_3);
+                                }
+                                this.f(p9);
+                                this.g(v7);
+                                this.i = this.F(this.j, 1);
+                            } else {
+                                return;
+                            }
+                        }
+                    }
+                    return;
+                } else {
+                    return;
+                }
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void L()
+    {
+        this.K = this.b();
+        com.mycompany.app.main.MainListLoader v0_1 = this.y;
+        if (v0_1 != null) {
+            v0_1.e();
+            this.y = 0;
+        }
+        this.d = 0;
+        this.g = 0;
+        this.h = 0;
+        this.i = 0;
+        this.j = 0;
+        this.w = 0;
+        this.x = 0;
+        this.z = 0;
+        this.A = 0;
+        return;
+    }
+
+    public final void M()
+    {
+        this.F = 0;
+        this.D = 0;
+        this.E = 0;
+        this.B = 0;
+        this.C = 0;
+        this.G = 0;
+        this.H = 0;
+        this.I = 0;
+        return;
+    }
+
+    public final boolean N(int p3, boolean p4)
+    {
+        if (!this.t) {
+            if (p3 >= this.c) {
+                long v0_4 = this.j;
+                if ((v0_4 != 0) && (p3 < v0_4.size())) {
+                    this.M();
+                    if (p4 != 0) {
+                        this.C = p3;
+                        int v4_1 = this.E(p3);
+                        this.B = v4_1;
+                        if (v4_1 != 0) {
+                            this.G = this.k;
+                            this.H = this.l;
+                            this.I = this.m;
+                        } else {
+                            return 0;
+                        }
+                    }
+                    this.j.remove(p3);
+                    int v4_5 = this.m;
+                    if (p3 <= v4_5) {
+                        this.m = (v4_5 - 1);
+                        this.Z();
+                    }
+                    this.j(p3);
+                    return 1;
+                }
+            }
+            return 0;
+        } else {
+            return 0;
+        }
+    }
+
+    public final boolean O(int p4, int p5)
+    {
+        com.mycompany.app.web.WebTabAdapter$WebTabItem v0_0 = this.j;
+        if (v0_0 != null) {
+            int v2 = this.c;
+            if ((p4 >= v2) && (p5 >= v2)) {
+                com.mycompany.app.web.WebTabAdapter$WebTabItem v0_4 = v0_0.size();
+                if ((p4 < v0_4) && (p5 < v0_4)) {
+                    com.mycompany.app.web.WebTabAdapter$WebTabItem v0_3 = ((com.mycompany.app.web.WebTabAdapter$WebTabItem) this.j.remove(p4));
+                    if (v0_3 != null) {
+                        this.j.add(p5, v0_3);
+                        this.h(p4, p5);
+                        return 1;
+                    } else {
+                        return 0;
+                    }
+                }
+            }
+            return 0;
+        } else {
+            return 0;
+        }
+    }
+
+    public final void P(boolean p2)
+    {
+        this.i = this.F(this.j, p2);
+        return;
+    }
+
+    public final int Q()
+    {
+        if (!this.t) {
+            int v0_1 = this.B;
+            int v2 = this.C;
+            java.util.List v3_8 = this.G;
+            int v5 = this.H;
+            int v6 = this.I;
+            this.M();
+            if ((v2 >= this.c) && (v0_1 != 0)) {
+                int v1_1 = this.m;
+                this.k = v3_8;
+                this.l = v5;
+                this.m = v6;
+                java.util.List v3_0 = this.j;
+                if ((v3_0 == null) || (v3_0.isEmpty())) {
+                    this.j = new java.util.ArrayList();
+                }
+                if (v2 >= this.j.size()) {
+                    this.j.add(v0_1);
+                } else {
+                    this.j.add(v2, v0_1);
+                }
+                if (v1_1 != this.m) {
+                    this.f(v1_1);
+                }
+                this.g(v2);
+                return v2;
+            } else {
+                return -1;
+            }
+        } else {
+            return -1;
+        }
+    }
+
+    public final void R(com.mycompany.app.web.WebTabGridItem p3, int p4)
+    {
+        if (p3 != null) {
+            if (p4 != this.m) {
+                int v4_3;
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    v4_3 = -2434342;
+                } else {
+                    v4_3 = -12632257;
+                }
+                p3.a(v4_3, this.u, 0);
+            } else {
+                p3.a(com.mycompany.app.pref.PrefEditor.I, this.v, 1);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void S()
+    {
+        if (this.n != 0) {
+            this.u = 1;
+            this.v = Math.round(com.mycompany.app.main.MainUtil.E(this.d, 1077936128));
+        } else {
+            this.u = com.mycompany.app.main.MainApp.g1;
+            this.v = Math.round(com.mycompany.app.main.MainUtil.E(this.d, 1084227584));
+        }
+        return;
+    }
+
+    public final void T(boolean p4, boolean p5)
+    {
+        int v0_0 = this.j;
+        if ((v0_0 != 0) && (!v0_0.isEmpty())) {
+            int v0_4 = this.j.iterator();
+            while (v0_4.hasNext()) {
+                com.mycompany.app.web.WebTabAdapter$WebTabItem v1_1 = ((com.mycompany.app.web.WebTabAdapter$WebTabItem) v0_4.next());
+                if ((v1_1 != null) && (v1_1.a == 0)) {
+                    v1_1.m = p4;
+                }
+            }
+            int v4_1 = this.h;
+            if (v4_1 != 0) {
+                int v0_1 = v4_1.U0();
+                int v4_3 = (v4_1.V0() + 1);
+                while (v0_1 < v4_3) {
+                    this.x(v0_1, p5);
+                    v0_1++;
+                }
+            }
+        }
+        return;
+    }
+
+    public final void U(int p3, boolean p4)
+    {
+        if (this.t != p4) {
+            this.t = p4;
+            if (p4 == 0) {
+                this.T(0, 0);
+            } else {
+                int v3_4 = this.E(p3);
+                if ((v3_4 != 0) && (v3_4.a == 0)) {
+                    v3_4.m = 1;
+                }
+                int v3_1 = this.h;
+                if (v3_1 != 0) {
+                    int v1_1 = v3_1.U0();
+                    int v3_3 = (v3_1.V0() + 1);
+                    while (v1_1 < v3_3) {
+                        this.x(v1_1, 0);
+                        v1_1++;
+                    }
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void V(int p5, int p6, int p7, boolean p8)
+    {
+        int v0_1;
+        int v1 = com.mycompany.app.pref.PrefZone.w;
+        if ((this.n == v1) && ((this.o == p6) && (this.p == p7))) {
+            v0_1 = 0;
+        } else {
+            v0_1 = 1;
+        }
+        this.n = v1;
+        this.o = p6;
+        this.p = p7;
+        this.S();
+        int v6_1 = this.f;
+        if (!this.e) {
+            if (!p8) {
+                this.f = 1;
+            } else {
+                if (com.mycompany.app.pref.PrefZone.w == 0) {
+                    this.f = (p5 - this.D(this.n));
+                } else {
+                    this.f = ((p5 - this.D(this.n)) - com.mycompany.app.main.MainApp.w1);
+                }
+                if (this.f < 1) {
+                    this.f = 1;
+                }
+            }
+        } else {
+            this.f = 0;
+        }
+        if ((v0_1 != 0) || (this.f != v6_1)) {
+            this.e();
+        }
+        return;
+    }
+
+    public final void W(com.mycompany.app.web.WebTabAdapter$WebTabItem p5, com.mycompany.app.view.MyThumbView p6, int p7, int p8)
+    {
+        if ((p6 != null) && (this.y != null)) {
+            boolean v1 = this.s;
+            int v2 = -1;
+            if (p5.q == null) {
+                p6.l(0, p7, 0, 0);
+                if (!android.text.TextUtils.isEmpty(p5.j)) {
+                    String v7_4 = new StringBuilder();
+                    v7_4.append(p5.j);
+                    v7_4.append(p5.l);
+                    v7_4.append(v1);
+                    String v7_5 = v7_4.toString();
+                    com.mycompany.app.main.MainItem$ChildItem v8_5 = com.nostra13.universalimageloader.core.ImageLoader.g().h().a(com.nostra13.universalimageloader.utils.MemoryCacheUtils.a(2, v7_5));
+                    if (!com.mycompany.app.main.MainUtil.I5(v8_5)) {
+                        com.mycompany.app.main.MainItem$ChildItem v8_7 = new com.mycompany.app.main.MainItem$ChildItem();
+                        v8_7.a = 40;
+                        v8_7.c = 11;
+                        v8_7.w = p5.c;
+                        v8_7.g = v7_5;
+                        if ((!p5.j.startsWith("file:///")) && (!p5.j.startsWith("/data/"))) {
+                            if (!com.mycompany.app.main.MainApp.B1) {
+                                p6.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_public_dark_web_24);
+                            } else {
+                                p6.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_public_black_web_24);
+                            }
+                        } else {
+                            if (!"file:///android_asset/shortcut.html".equals(p5.j)) {
+                                if (!com.mycompany.app.main.MainApp.B1) {
+                                    p6.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_offline_pin_dark_web_24);
+                                } else {
+                                    p6.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_offline_pin_black_web_24);
+                                }
+                            } else {
+                                if (!com.mycompany.app.main.MainApp.B1) {
+                                    p6.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_home_dark_web_24);
+                                } else {
+                                    p6.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_home_black_web_24);
+                                }
+                            }
+                        }
+                        if (com.mycompany.app.main.MainApp.B1) {
+                            v2 = -16777216;
+                        }
+                        p6.setBackgroundColor(v2);
+                        this.y.d(p6, v8_7);
+                    } else {
+                        p6.i(v8_5);
+                        return;
+                    }
+                } else {
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        p6.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_public_dark_web_24);
+                    } else {
+                        p6.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_public_black_web_24);
+                    }
+                    if (com.mycompany.app.main.MainApp.B1) {
+                        v2 = -16777216;
+                    }
+                    p6.setBackgroundColor(v2);
+                    return;
+                }
+            } else {
+                if (com.mycompany.app.main.MainApp.B1) {
+                    v2 = -16777216;
+                }
+                p6.setBackgroundColor(v2);
+                p6.l(p8, p7, p5.q, v1);
+                return;
+            }
+        }
+        return;
+    }
+
+    public final void X(java.util.List p3, java.util.List p4, long p5, int p7, int p8)
+    {
+        com.mycompany.app.main.MainListLoader v0 = this.y;
+        if (v0 != null) {
+            v0.c = 0;
+        }
+        this.i = p3;
+        this.j = p4;
+        this.k = p5;
+        this.l = p7;
+        this.m = p8;
+        this.e();
+        return;
+    }
+
+    public final void Y(int p3)
+    {
+        androidx.recyclerview.widget.LinearLayoutManager v0 = this.h;
+        if (v0 != null) {
+            if (p3 >= v0.U0()) {
+                if (p3 > v0.V0()) {
+                    v0.x0(p3);
+                }
+            } else {
+                v0.x0(p3);
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void Z()
+    {
+        int v0_2 = this.E(this.m);
+        if (v0_2 != 0) {
+            long v1_5 = v0_2.q;
+            if ((v1_5 == 0) || (v1_5.isEmpty())) {
+                this.k = v0_2.c;
+                this.l = v0_2.h;
+            } else {
+                long v1_0 = v0_2.q;
+                long v1_2 = ((com.mycompany.app.web.WebTabAdapter$WebTabItem) v1_0.get((v1_0.size() - 1)));
+                if (v1_2 == 0) {
+                    this.k = v0_2.c;
+                    this.l = v0_2.h;
+                } else {
+                    this.k = v1_2.c;
+                    this.l = v1_2.h;
+                }
+            }
+        } else {
+            this.k = 0;
+            this.l = 0;
+            this.m = this.c;
+        }
+        int v0_8 = this.x;
+        if (v0_8 != 0) {
+            v0_8.c(this.k);
+        }
+        return;
+    }
+
+    public final void a0(com.mycompany.app.web.WebTabAdapter$WebTabItem p6, com.mycompany.app.view.MyTextImage p7, String p8, int p9, boolean p10)
+    {
+        if ((p7 != null) && (this.y != null)) {
+            if (p6.q == null) {
+                if (!android.text.TextUtils.isEmpty(p6.j)) {
+                    if ((!p6.j.startsWith("file:///")) && (!p6.j.startsWith("/data/"))) {
+                        com.mycompany.app.main.MainItem$ChildItem v9_6 = new com.mycompany.app.main.MainItem$ChildItem();
+                        v9_6.a = 39;
+                        v9_6.c = 11;
+                        v9_6.w = p6.c;
+                        v9_6.g = p6.j;
+                        int v6_2 = com.mycompany.app.main.MainListLoader.b(v9_6);
+                        if (!com.mycompany.app.main.MainUtil.I5(v6_2)) {
+                            if (!p10) {
+                                if (!com.mycompany.app.main.MainApp.B1) {
+                                    p7.a(com.mycompany.app.soulbrowser.R$drawable.outline_public_black_web_24, -8882056, p8);
+                                } else {
+                                    p7.a(com.mycompany.app.soulbrowser.R$drawable.outline_public_dark_web_24, -5197648, p8);
+                                }
+                            } else {
+                                p7.a(com.mycompany.app.soulbrowser.R$drawable.outline_public_dark_24, -328966, p8);
+                            }
+                            this.y.d(p7, v9_6);
+                            return;
+                        } else {
+                            p7.setImageBitmap(v6_2);
+                            return;
+                        }
+                    } else {
+                        if (!"file:///android_asset/shortcut.html".equals(p6.j)) {
+                            if (!p10) {
+                                if (!com.mycompany.app.main.MainApp.B1) {
+                                    p7.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_offline_pin_black_web_24);
+                                } else {
+                                    p7.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_offline_pin_dark_web_24);
+                                }
+                            } else {
+                                p7.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_offline_pin_dark_24);
+                            }
+                        } else {
+                            if (!p10) {
+                                if (!com.mycompany.app.main.MainApp.B1) {
+                                    p7.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_home_black_web_24);
+                                } else {
+                                    p7.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_home_dark_web_24);
+                                }
+                            } else {
+                                p7.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_home_dark_24);
+                            }
+                        }
+                    }
+                } else {
+                    if (!p10) {
+                        if (!com.mycompany.app.main.MainApp.B1) {
+                            p7.a(com.mycompany.app.soulbrowser.R$drawable.outline_public_black_web_24, -8882056, p8);
+                        } else {
+                            p7.a(com.mycompany.app.soulbrowser.R$drawable.outline_public_dark_web_24, -5197648, p8);
+                        }
+                    } else {
+                        p7.a(com.mycompany.app.soulbrowser.R$drawable.outline_public_dark_24, -328966, p8);
+                    }
+                    return;
+                }
+            } else {
+                if (!p10) {
+                    p7.setImageResource(com.mycompany.app.web.WebTabBarAdapter.v(p9, com.mycompany.app.main.MainApp.B1));
+                } else {
+                    p7.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_folder_dark_24);
+                }
+                return;
+            }
+        }
+        return;
+    }
+
+    public final int b()
+    {
+        int v0_0 = this.K;
+        if (v0_0 == 0) {
+            int v0_1 = this.j;
+            if (v0_1 != 0) {
+                return v0_1.size();
+            } else {
+                return 0;
+            }
+        } else {
+            return v0_0;
+        }
+    }
+
+    public final void b0(int p4)
+    {
+        com.mycompany.app.web.WebTabAdapter$WebTabItem v0 = this.E(p4);
+        if ((v0 != null) && (v0.a == 0)) {
+            v0.m = (v0.m ^ 1);
+            this.x(p4, 1);
+        }
+        return;
+    }
+
+    public final int d(int p2)
+    {
+        if (p2 >= this.c) {
+            return this.n;
+        } else {
+            return (this.f + 3);
+        }
+    }
+
+    public final void l(androidx.recyclerview.widget.RecyclerView$ViewHolder p19, int p20)
+    {
+        com.mycompany.app.web.WebTabAdapter$WebTabItem v1_13 = ((com.mycompany.app.web.WebTabAdapter$WebTabHolder) p19).a;
+        if (v1_13 != null) {
+            com.mycompany.app.web.WebTabAdapter$WebTabItem v8 = this.E(p20);
+            if (v8 != null) {
+                ((com.mycompany.app.web.WebTabAdapter$WebTabHolder) p19).t = v8.c;
+                com.mycompany.app.main.MainListLoader v2_0 = v8.a;
+                ((com.mycompany.app.web.WebTabAdapter$WebTabHolder) p19).v = v2_0;
+                if (v2_0 != 1) {
+                    int v12;
+                    v1_13.setTag(((com.mycompany.app.web.WebTabAdapter$WebTabHolder) p19));
+                    com.mycompany.app.main.MainListLoader v2_2 = ((com.mycompany.app.web.WebTabAdapter$WebTabHolder) p19).w;
+                    int v10 = ((com.mycompany.app.web.WebTabAdapter$WebTabHolder) p19).u;
+                    this.R(v2_2, p20);
+                    v2_2.setListener(new com.mycompany.app.web.WebTabAdapter$3(this));
+                    com.mycompany.app.main.MainListLoader v2_10 = v8.q;
+                    if (v2_10 == null) {
+                        v12 = 0;
+                    } else {
+                        com.mycompany.app.main.MainListLoader v2_20;
+                        if (v2_10.size() <= 0) {
+                            v2_20 = 0;
+                        } else {
+                            com.mycompany.app.main.MainListLoader v2_19 = ((com.mycompany.app.web.WebTabAdapter$WebTabItem) v8.q.get(0));
+                            if (v2_19 == null) {
+                            } else {
+                                v2_20 = v2_19.g;
+                            }
+                        }
+                        if (v2_20 != null) {
+                            v12 = v2_20;
+                        } else {
+                            v12 = -65536;
+                        }
+                    }
+                    com.mycompany.app.view.MyTextFast v4_7 = com.mycompany.app.web.WebViewActivity.y2(this.d, v8);
+                    int v13_2 = ((com.mycompany.app.web.WebTabAdapter$WebTabHolder) p19).B;
+                    v13_2.setText(v4_7);
+                    long v14_3 = ((com.mycompany.app.web.WebTabAdapter$WebTabHolder) p19).C;
+                    if (v14_3 != 0) {
+                        if (v8.q == null) {
+                            if (!android.text.TextUtils.isEmpty(v8.j)) {
+                                if ((!v8.j.startsWith("file:///")) && (!v8.j.startsWith("/data/"))) {
+                                    v14_3.setText(com.mycompany.app.main.MainUtil.B1(v8.j, 1));
+                                } else {
+                                    if (!"file:///android_asset/shortcut.html".equals(v8.j)) {
+                                        if (!v8.j.startsWith("file:///expired")) {
+                                            v14_3.setText("offline");
+                                        } else {
+                                            v14_3.setText("expired");
+                                        }
+                                    } else {
+                                        v14_3.setText("home");
+                                    }
+                                }
+                            } else {
+                                v14_3.setText(0);
+                            }
+                        } else {
+                            int v3_39 = new StringBuilder("");
+                            v3_39.append(v8.q.size());
+                            v14_3.setText(v3_39.toString());
+                        }
+                    }
+                    String v11_8 = ((com.mycompany.app.web.WebTabAdapter$WebTabHolder) p19).D;
+                    v11_8.n((this.t ^ 1), 0);
+                    com.mycompany.app.view.MyTextFast v16 = v14_3;
+                    long v14_0 = ((com.mycompany.app.web.WebTabAdapter$WebTabHolder) p19).E;
+                    v14_0.o(this.t, 0);
+                    v14_0.l(v8.m, 0);
+                    int v3_2 = ((com.mycompany.app.web.WebTabAdapter$WebTabHolder) p19).A;
+                    if (v3_2 != 0) {
+                        if (!v8.m) {
+                            v3_2.b(0);
+                        } else {
+                            v3_2.e(0);
+                        }
+                    }
+                    com.mycompany.app.view.MyTextFast v17;
+                    int v9_3 = ((com.mycompany.app.web.WebTabAdapter$WebTabHolder) p19).x;
+                    if (v9_3 == 0) {
+                        v17 = v13_2;
+                    } else {
+                        v9_3.setTag(((com.mycompany.app.web.WebTabAdapter$WebTabHolder) p19));
+                        if (v10 != 1) {
+                            v17 = v13_2;
+                            v9_3.setRoundClip(0);
+                            v9_3.h(0, 0);
+                        } else {
+                            int v3_6;
+                            v9_3.setRoundClip(1);
+                            if (!com.mycompany.app.main.MainApp.B1) {
+                                v3_6 = -2434342;
+                                v17 = v13_2;
+                            } else {
+                                v17 = v13_2;
+                                v3_6 = -12632257;
+                            }
+                            v9_3.h(v3_6, this.u);
+                        }
+                    }
+                    if (v10 != 0) {
+                        int v3_9;
+                        if (!com.mycompany.app.main.MainApp.B1) {
+                            v3_9 = com.mycompany.app.soulbrowser.R$drawable.selector_list_back;
+                        } else {
+                            v3_9 = com.mycompany.app.soulbrowser.R$drawable.selector_list_back_dark;
+                        }
+                        v1_13.setBackgroundResource(v3_9);
+                        v1_13.setActivated(v8.m);
+                        v1_13.setOnClickListener(new com.mycompany.app.web.WebTabAdapter$7(this));
+                        v1_13.setOnLongClickListener(new com.mycompany.app.web.WebTabAdapter$8(this));
+                    } else {
+                        v9_3.setOnClickListener(new com.mycompany.app.web.WebTabAdapter$4(this));
+                        v9_3.setOnLongClickListener(new com.mycompany.app.web.WebTabAdapter$5(this));
+                        v14_0.setTag(((com.mycompany.app.web.WebTabAdapter$WebTabHolder) p19));
+                        v14_0.setOnClickListener(new com.mycompany.app.web.WebTabAdapter$6(this));
+                    }
+                    long v14_1;
+                    v11_8.setTag(((com.mycompany.app.web.WebTabAdapter$WebTabHolder) p19));
+                    v11_8.setOnClickListener(new com.mycompany.app.web.WebTabAdapter$9(this));
+                    if (v10 != 2) {
+                        com.mycompany.app.web.WebTabAdapter$WebTabItem v1_8 = ((com.mycompany.app.web.WebTabAdapter$WebTabHolder) p19).z;
+                        if (v10 != 0) {
+                            v14_1 = -12632257;
+                            if (v1_8 != null) {
+                                v1_8.setTag(((com.mycompany.app.web.WebTabAdapter$WebTabHolder) p19));
+                                this.a0(v8, ((com.mycompany.app.web.WebTabAdapter$WebTabHolder) p19).z, v4_7, v12, 0);
+                            }
+                            this.W(v8, v9_3, v10, p20);
+                        } else {
+                            if (v1_8 == null) {
+                                v14_1 = -12632257;
+                            } else {
+                                v1_8.setTag(((com.mycompany.app.web.WebTabAdapter$WebTabHolder) p19));
+                                v14_1 = -12632257;
+                                this.a0(v8, ((com.mycompany.app.web.WebTabAdapter$WebTabHolder) p19).z, v4_7, v12, 1);
+                            }
+                            this.W(v8, v9_3, v10, p20);
+                        }
+                    } else {
+                        com.mycompany.app.web.WebTabAdapter$WebTabItem v1_11 = ((com.mycompany.app.web.WebTabAdapter$WebTabHolder) p19).y;
+                        if (v1_11 != null) {
+                            v1_11.setTag(((com.mycompany.app.web.WebTabAdapter$WebTabHolder) p19));
+                            if (this.y != null) {
+                                if (v8.q == null) {
+                                    if (!android.text.TextUtils.isEmpty(v8.j)) {
+                                        if ((!v8.j.startsWith("file:///")) && (!v8.j.startsWith("/data/"))) {
+                                            int v0_12 = new com.mycompany.app.main.MainItem$ChildItem();
+                                            v0_12.a = 39;
+                                            v0_12.c = 11;
+                                            v0_12.w = v8.c;
+                                            v0_12.g = v8.j;
+                                            com.mycompany.app.main.MainListLoader v2_7 = com.mycompany.app.main.MainListLoader.b(v0_12);
+                                            if (!com.mycompany.app.main.MainUtil.I5(v2_7)) {
+                                                v1_11.p(-460552, com.mycompany.app.soulbrowser.R$drawable.outline_public_black_24, v4_7);
+                                                this.y.d(v1_11, v0_12);
+                                            } else {
+                                                v1_11.setImageBitmap(v2_7);
+                                            }
+                                        } else {
+                                            if (!"file:///android_asset/shortcut.html".equals(v8.j)) {
+                                                v1_11.o(0, com.mycompany.app.soulbrowser.R$drawable.outline_offline_pin_black_24);
+                                            } else {
+                                                v1_11.o(0, com.mycompany.app.soulbrowser.R$drawable.outline_home_black_24);
+                                            }
+                                        }
+                                    } else {
+                                        v1_11.p(-460552, com.mycompany.app.soulbrowser.R$drawable.outline_public_black_24, v4_7);
+                                    }
+                                } else {
+                                    v1_11.setImageResource(com.mycompany.app.web.WebTabBarAdapter.v(v12, com.mycompany.app.main.MainApp.B1));
+                                }
+                            }
+                        }
+                        v14_1 = -12632257;
+                    }
+                    int v0_20 = this.J;
+                    if (v10 != 1) {
+                        com.mycompany.app.view.MyTextFast v4_4 = v17;
+                        if (v10 != 2) {
+                            if (v12 == 0) {
+                                v4_4.q(v14_1, v0_20);
+                            } else {
+                                v4_4.q(v12, v0_20);
+                            }
+                            v4_4.setTextColor(-328966);
+                            if (v8.q == null) {
+                                v11_8.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_close_dark_18);
+                            } else {
+                                v11_8.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_more_vert_dark_20);
+                            }
+                        } else {
+                            if (!com.mycompany.app.main.MainApp.B1) {
+                                v4_4.q(0, v0_20);
+                                v4_4.setTextColor(-16777216);
+                                if (v8.q == null) {
+                                    v11_8.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_close_black_18);
+                                } else {
+                                    v11_8.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_more_vert_black_20);
+                                }
+                            } else {
+                                v4_4.q(0, v0_20);
+                                v4_4.setTextColor(-328966);
+                                if (v8.q == null) {
+                                    v11_8.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_close_dark_18);
+                                } else {
+                                    v11_8.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_more_vert_dark_20);
+                                }
+                            }
+                        }
+                    } else {
+                        if (!com.mycompany.app.main.MainApp.B1) {
+                            com.mycompany.app.main.MainListLoader v2_15 = v16;
+                            com.mycompany.app.view.MyTextFast v4_5 = v17;
+                            v4_5.q(0, v0_20);
+                            v4_5.setTextColor(-16777216);
+                            v2_15.setTextColor(-10395295);
+                            if (v8.q == null) {
+                                v11_8.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_close_black_18);
+                            } else {
+                                v11_8.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_more_vert_black_20);
+                            }
+                        } else {
+                            com.mycompany.app.view.MyTextFast v4_6 = v17;
+                            v4_6.q(0, v0_20);
+                            v4_6.setTextColor(-328966);
+                            v16.setTextColor(-6184543);
+                            if (v8.q == null) {
+                                v11_8.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_close_dark_18);
+                            } else {
+                                v11_8.setImageResource(com.mycompany.app.soulbrowser.R$drawable.outline_more_vert_dark_20);
+                            }
+                        }
+                    }
+                } else {
+                    v1_13.setTag(0);
+                }
+            }
+        }
+        return;
+    }
+
+    public final androidx.recyclerview.widget.RecyclerView$ViewHolder m(androidx.recyclerview.widget.RecyclerView p6, int p7)
+    {
+        com.mycompany.app.web.WebTabAdapter$WebTabHolder v6_2;
+        int v1 = -1;
+        if (p7 < 3) {
+            com.mycompany.app.web.WebTabAdapter$WebTabHolder v0_8;
+            if (p7 != 1) {
+                if (p7 != 2) {
+                    v0_8 = com.mycompany.app.soulbrowser.R$layout.web_grid_tab_normal;
+                } else {
+                    v0_8 = com.mycompany.app.soulbrowser.R$layout.web_grid_tab_simple;
+                }
+            } else {
+                v0_8 = com.mycompany.app.soulbrowser.R$layout.web_grid_tab_list;
+            }
+            int v2_0;
+            if (!this.e) {
+                v2_0 = this.D(p7);
+            } else {
+                v1 = (com.mycompany.app.main.MainApp.b1 * 2);
+                v2_0 = -1;
+            }
+            com.mycompany.app.web.WebTabAdapter$WebTabHolder v6_1 = com.mycompany.app.main.MainApp.o(p6.getContext()).inflate(v0_8, p6, 0);
+            v6_1.setLayoutParams(new android.view.ViewGroup$LayoutParams(v1, v2_0));
+            v6_2 = new com.mycompany.app.web.WebTabAdapter$WebTabHolder(v6_1, p7);
+        } else {
+            com.mycompany.app.web.WebTabAdapter$WebTabHolder v0_7 = new android.view.View(p6.getContext());
+            v0_7.setLayoutParams(new android.view.ViewGroup$LayoutParams(-1, this.f));
+            v6_2 = new com.mycompany.app.web.WebTabAdapter$WebTabHolder(v0_7, p7);
+        }
+        return v6_2;
+    }
+
+    public final void s()
+    {
+        java.util.Iterator v0_0 = this.D;
+        java.util.ArrayList v1_0 = this.E;
+        String[] v2_1 = this.F;
+        this.M();
+        if (v2_1 == null) {
+            if ((v0_0 != null) && (!v0_0.isEmpty())) {
+                this.w(v0_0);
+                java.util.ArrayList v1_3 = com.mycompany.app.db.book.DbBookTab.b(this.d).getWritableDatabase();
+                java.util.Iterator v0_1 = v0_0.iterator();
+                while (v0_1.hasNext()) {
+                    String[] v2_3 = ((com.mycompany.app.web.WebTabAdapter$WebTabItem) v0_1.next());
+                    if (v2_3 != null) {
+                        com.mycompany.app.db.DbUtil.a(v1_3, "DbBookTab3_table", "_uid=?", new String[] {Long.toString(v2_3.c)}));
+                    }
+                }
+            }
+            return;
+        } else {
+            if ((v0_0 != null) && (!v0_0.isEmpty())) {
+                if (v1_0 == null) {
+                    v1_0 = new java.util.ArrayList();
+                }
+                v1_0.addAll(v0_0);
+            }
+            this.w(v1_0);
+            com.mycompany.app.db.book.DbBookTab.p(this.d, this.s);
+            return;
+        }
+    }
+
+    public final boolean t(boolean p7)
+    {
+        int v0_0 = this.j;
+        if (v0_0 != 0) {
+            java.util.Iterator v2_2 = this.c;
+            if (v0_0.size() > v2_2) {
+                if (p7 == null) {
+                    java.util.ArrayList v7_1 = new java.util.ArrayList();
+                    java.util.Iterator v2_1 = this.j.iterator();
+                    int v3_0 = 0;
+                    while (v2_1.hasNext()) {
+                        int v4_2 = ((com.mycompany.app.web.WebTabAdapter$WebTabItem) v2_1.next());
+                        if (v4_2 != 0) {
+                            if (!v4_2.m) {
+                                v7_1.add(v4_2);
+                            } else {
+                                int v5_1 = this.m;
+                                if (v4_2.i <= v5_1) {
+                                    this.m = (v5_1 - 1);
+                                    v3_0 = 1;
+                                }
+                            }
+                        }
+                    }
+                    this.j = v7_1;
+                    if (v3_0 != 0) {
+                        this.Z();
+                    }
+                    this.u(0, 0);
+                    return 1;
+                } else {
+                    this.j = 0;
+                    this.k = 0;
+                    this.l = 0;
+                    this.m = v2_2;
+                    this.u(0, 0);
+                    return 1;
+                }
+            }
+        }
+        return 0;
+    }
+
+    public final void u(boolean p13, boolean p14)
+    {
+        if (!p13) {
+            this.s();
+        }
+        String v0_3 = this.j;
+        android.database.sqlite.SQLiteDatabase v1_3 = this.s;
+        java.util.ArrayList v3 = 0;
+        if ((v0_3 != null) && (v0_3.size() > this.c)) {
+            java.util.ArrayList v14_1 = this.F(this.j, p14);
+            if ((v14_1 != null) && (!v14_1.isEmpty())) {
+                android.database.sqlite.SQLiteDatabase v1_2 = com.mycompany.app.db.book.DbBookTab.b(this.d).getWritableDatabase();
+                java.util.Iterator v4_1 = this.i.iterator();
+                while (v4_1.hasNext()) {
+                    String v5_2 = ((com.mycompany.app.web.WebTabAdapter$WebTabItem) v4_1.next());
+                    if (v5_2 != null) {
+                        String[] v6_0 = v14_1.iterator();
+                        while (v6_0.hasNext()) {
+                            int v7_4 = ((com.mycompany.app.web.WebTabAdapter$WebTabItem) v6_0.next());
+                            if (v7_4 != 0) {
+                                if (v5_2.c == v7_4.c) {
+                                }
+                            } else {
+                            }
+                        }
+                        if (!p13) {
+                            if (v3 == null) {
+                                v3 = new java.util.ArrayList();
+                            }
+                            v3.add(v5_2);
+                            String[] v6_3 = new String[1];
+                            v6_3[0] = Long.toString(v5_2.c);
+                            com.mycompany.app.db.DbUtil.a(v1_2, "DbBookTab3_table", "_uid=?", v6_3);
+                        } else {
+                            if (this.D == null) {
+                                this.D = new java.util.ArrayList();
+                            }
+                            this.D.add(v5_2);
+                        }
+                    } else {
+                    }
+                }
+                if ((v3 != null) && (!v3.isEmpty())) {
+                    this.w(v3);
+                }
+                this.i = v14_1;
+                return;
+            } else {
+                if (!p13) {
+                    this.w(this.i);
+                    this.i = 0;
+                    com.mycompany.app.db.book.DbBookTab.p(this.d, v1_3);
+                } else {
+                    this.E = this.i;
+                    this.i = 0;
+                    this.F = 1;
+                }
+                return;
+            }
+        } else {
+            if (!p13) {
+                this.w(this.i);
+                this.i = 0;
+                com.mycompany.app.db.book.DbBookTab.p(this.d, v1_3);
+            } else {
+                this.E = this.i;
+                this.i = 0;
+                this.F = 1;
+            }
+            return;
+        }
+    }
+
+    public final boolean v(int p7)
+    {
+        int v0_0 = this.j;
+        if (v0_0 != 0) {
+            java.util.ArrayList v2_4 = this.c;
+            if ((v0_0.size() > v2_4) && ((p7 >= v2_4) && (p7 < this.j.size()))) {
+                int v0_4 = ((com.mycompany.app.web.WebTabAdapter$WebTabItem) this.j.get(p7));
+                if (v0_4 != 0) {
+                    java.util.ArrayList v2_0 = v0_4.q;
+                    if ((v2_0 != null) && (!v2_0.isEmpty())) {
+                        java.util.ArrayList v2_3 = new java.util.ArrayList();
+                        boolean v3_1 = v0_4.q.iterator();
+                        while (v3_1.hasNext()) {
+                            int v4_3 = ((com.mycompany.app.web.WebTabAdapter$WebTabItem) v3_1.next());
+                            if ((v4_3 != 0) && (!v4_3.m)) {
+                                v2_3.add(v4_3);
+                            }
+                        }
+                        if (!v2_3.isEmpty()) {
+                            v0_4.q = v2_3;
+                        } else {
+                            this.j.remove(p7);
+                            int v0_6 = this.m;
+                            if (p7 <= v0_6) {
+                                this.m = (v0_6 - 1);
+                                this.Z();
+                            }
+                        }
+                        this.u(0, 0);
+                        return 1;
+                    }
+                }
+            }
+        }
+        return 0;
+    }
+
+    public final void w(java.util.List p3)
+    {
+        com.mycompany.app.view.MyRecyclerView v0 = this.z;
+        if (v0 != null) {
+            if ((p3 != null) && (!p3.isEmpty())) {
+                this.L = p3;
+                v0.post(new com.mycompany.app.web.WebTabAdapter$10(this));
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void x(int p5, boolean p6)
+    {
+        com.mycompany.app.web.WebTabAdapter$WebTabHolder v0_0 = this.h;
+        if (v0_0 != null) {
+            com.mycompany.app.web.WebTabAdapter$WebTabHolder v0_1 = v0_0.x(p5);
+            if (v0_1 != null) {
+                com.mycompany.app.web.WebTabAdapter$WebTabHolder v0_2 = com.mycompany.app.web.WebTabAdapter.H(v0_1);
+                if (v0_2 != null) {
+                    com.mycompany.app.web.WebTabAdapter$WebTabItem v1_0 = this.E(v0_2.c());
+                    if ((v1_0 != null) && (v1_0.a == 0)) {
+                        int v3 = v0_2.u;
+                        this.R(v0_2.w, p5);
+                        v0_2.D.n((this.t ^ 1), p6);
+                        boolean v2_3 = v0_2.E;
+                        v2_3.o(this.t, p6);
+                        v2_3.l(v1_0.m, p6);
+                        boolean v5_5 = v0_2.A;
+                        if (v5_5) {
+                            if (!v1_0.m) {
+                                v5_5.b(p6);
+                            } else {
+                                v5_5.e(p6);
+                            }
+                        }
+                        if (v3 != 0) {
+                            boolean v5_7;
+                            if (!com.mycompany.app.main.MainApp.B1) {
+                                v5_7 = com.mycompany.app.soulbrowser.R$drawable.selector_list_back;
+                            } else {
+                                v5_7 = com.mycompany.app.soulbrowser.R$drawable.selector_list_back_dark;
+                            }
+                            android.view.View v6_1 = v0_2.a;
+                            v6_1.setBackgroundResource(v5_7);
+                            v6_1.setActivated(v1_0.m);
+                        }
+                    }
+                    return;
+                } else {
+                    return;
+                }
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void y()
+    {
+        int v0 = this.m;
+        com.mycompany.app.view.MyThumbView v1_0 = this.j;
+        if ((v1_0 != null) && ((v0 >= 0) && (v0 < v1_0.size()))) {
+            com.mycompany.app.view.MyThumbView v1_5 = this.h;
+            if (v1_5 != null) {
+                com.mycompany.app.view.MyThumbView v1_1 = v1_5.x(v0);
+                if (v1_1 != null) {
+                    com.mycompany.app.view.MyThumbView v1_2 = com.mycompany.app.web.WebTabAdapter.H(v1_1);
+                    if (v1_2 != null) {
+                        com.mycompany.app.web.WebTabAdapter$WebTabItem v2_1 = this.E(v1_2.c());
+                        if ((v2_1 != null) && (v2_1.a == 0)) {
+                            int v3_1 = v1_2.u;
+                            if (v3_1 != 2) {
+                                this.W(v2_1, v1_2.x, v3_1, v0);
+                            } else {
+                                return;
+                            }
+                        }
+                    } else {
+                        return;
+                    }
+                } else {
+                    return;
+                }
+            } else {
+                return;
+            }
+        }
+        return;
+    }
+
+    public final void z(int p3)
+    {
+        com.mycompany.app.web.WebTabGridItem v0_0 = this.h;
+        if (v0_0 != null) {
+            com.mycompany.app.web.WebTabGridItem v0_2 = v0_0.x(p3);
+            if (v0_2 != null) {
+                com.mycompany.app.web.WebTabGridItem v0_3 = com.mycompany.app.web.WebTabAdapter.H(v0_2);
+                if (v0_3 != null) {
+                    int v1_0 = this.E(v0_3.c());
+                    if ((v1_0 != 0) && (v1_0.a == 0)) {
+                        this.R(v0_3.w, p3);
+                    }
+                    return;
+                } else {
+                    return;
+                }
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+}

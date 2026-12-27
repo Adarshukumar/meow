@@ -1,0 +1,208 @@
+package com.mycompany.app.setting;
+public class SettingGeneral extends com.mycompany.app.setting.SettingActivity {
+    public static final synthetic int H1;
+    public android.widget.PopupMenu D1;
+    public com.mycompany.app.dialog.DialogEditShort E1;
+    public int F1;
+    public boolean G1;
+
+    public SettingGeneral()
+    {
+        return;
+    }
+
+    public static void D0(com.mycompany.app.setting.SettingGeneral p4)
+    {
+        if (p4.t1 != null) {
+            int v1_1;
+            String vtmp1 = p4.F0(p4.F1);
+            if (p4.F1 != 0) {
+                v1_1 = 0;
+            } else {
+                v1_1 = com.mycompany.app.soulbrowser.R$string.screen_info_system;
+            }
+            p4.t1.D(4, vtmp1);
+            p4.t1.z(4, v1_1);
+        }
+        return;
+    }
+
+    public static boolean E0(android.content.Context p4)
+    {
+        if (p4 != null) {
+            String v1_0;
+            String v2 = 1;
+            if (!com.mycompany.app.pref.PrefTts.t) {
+                v1_0 = 0;
+            } else {
+                com.mycompany.app.pref.PrefTts.t = 0;
+                com.mycompany.app.pref.PrefSet.j(p4, 12, "mAppKeypad");
+                v1_0 = 1;
+            }
+            if (!com.mycompany.app.pref.PrefMain.j) {
+                v2 = v1_0;
+            } else {
+                com.mycompany.app.pref.PrefMain.j = 0;
+                com.mycompany.app.pref.PrefSet.j(p4, 5, "mDoubleBack");
+            }
+            return v2;
+        } else {
+            return 0;
+        }
+    }
+
+    public final String F0(int p3)
+    {
+        if (p3 > null) {
+            int v0_0 = com.mycompany.app.main.MainConst.V;
+            if (p3 < v0_0.length) {
+                return v0_0[p3][2];
+            }
+        }
+        return this.getString(com.mycompany.app.soulbrowser.R$string.system_name);
+    }
+
+    public final void G0(int p9)
+    {
+        int v0_0 = this.E1;
+        if (v0_0 == 0) {
+            if (v0_0 != 0) {
+                v0_0.dismiss();
+                this.E1 = 0;
+            }
+            int v0_3;
+            if (p9 != 1) {
+                v0_3 = com.mycompany.app.soulbrowser.R$string.tv_cast;
+            } else {
+                v0_3 = com.mycompany.app.soulbrowser.R$string.pdf;
+            }
+            com.mycompany.app.dialog.DialogEditShort v7 = new com.mycompany.app.dialog.DialogEditShort;
+            v7(this, 0, this.getString(v0_3), p9, 0);
+            this.E1 = v7;
+            v7.setOnDismissListener(new com.mycompany.app.setting.SettingGeneral$7(this));
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void a0(int p2, int p3, android.content.Intent p4)
+    {
+        com.mycompany.app.dialog.DialogEditShort v0 = this.E1;
+        if (v0 != null) {
+            v0.u(p2, p3, p4);
+        }
+        return;
+    }
+
+    public final void onCreate(android.os.Bundle p5)
+    {
+        super.onCreate(p5);
+        this.F1 = -1;
+        this.d0(9, 0);
+        this.d0(12, 0);
+        this.A0(com.mycompany.app.soulbrowser.R$layout.setting_list, com.mycompany.app.soulbrowser.R$string.general);
+        this.u1 = com.mycompany.app.main.MainApp.x1;
+        this.z0(2, new com.mycompany.app.setting.SettingGeneral$1(this));
+        com.mycompany.app.setting.SettingGeneral$6 v5_6 = new com.mycompany.app.setting.SettingListAdapter(((java.util.ArrayList) this.s0()), 0, this.s1, new com.mycompany.app.setting.SettingGeneral$2(this));
+        this.t1 = v5_6;
+        this.r1.setAdapter(v5_6);
+        this.B0();
+        this.b0(new com.mycompany.app.setting.SettingGeneral$6(this));
+        return;
+    }
+
+    public final void onPause()
+    {
+        super.onPause();
+        if (this.isFinishing()) {
+            android.widget.PopupMenu v0_1 = this.E1;
+            if (v0_1 != null) {
+                v0_1.dismiss();
+                this.E1 = 0;
+            }
+            android.widget.PopupMenu v0_2 = this.D1;
+            if (v0_2 != null) {
+                v0_2.dismiss();
+                this.D1 = 0;
+            }
+        }
+        return;
+    }
+
+    public final void onRequestPermissionsResult(int p2, String[] p3, int[] p4)
+    {
+        super.onRequestPermissionsResult(p2, p3, p4);
+        com.mycompany.app.dialog.DialogEditShort v3_1 = this.E1;
+        if ((v3_1 != null) && ((p2 == 31) && ((p4 != null) && ((p4.length > 0) && (p4[0] == null))))) {
+            v3_1.h0 = com.mycompany.app.main.MainUtil.i4(v3_1.S, 0, 9);
+        }
+        return;
+    }
+
+    public final java.util.List s0()
+    {
+        int v7_1;
+        int v8_0;
+        java.util.ArrayList v1_0 = this.F1;
+        if (v1_0 == -1) {
+            v7_1 = 0;
+            v8_0 = 0;
+        } else {
+            com.mycompany.app.setting.SettingListAdapter$SettingItem v2_5;
+            java.util.ArrayList v1_6 = this.F0(v1_0);
+            if (this.F1 != 0) {
+                v2_5 = 0;
+            } else {
+                v2_5 = com.mycompany.app.soulbrowser.R$string.screen_info_system;
+            }
+            v7_1 = v1_6;
+            v8_0 = v2_5;
+        }
+        java.util.ArrayList v1_2 = new StringBuilder();
+        v1_2.append(this.getString(com.mycompany.app.soulbrowser.R$string.lang_res));
+        v1_2.append(" (GitHub)");
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v11_1 = v1_2.toString();
+        java.util.ArrayList v1_4 = new java.util.ArrayList();
+        v1_4.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(0, 1));
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v2_13 = android.os.Build$VERSION.SDK_INT;
+        if (v2_13 < 26) {
+            if (v2_13 >= 24) {
+                com.mycompany.app.setting.SettingListAdapter$SettingItem v2_14 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+                v2_14(1, com.mycompany.app.soulbrowser.R$string.default_browser, 0, 0, 3);
+                com.mycompany.app.dialog.a.w(v1_4, v2_14, 3, 0);
+            }
+        } else {
+            com.mycompany.app.setting.SettingListAdapter$SettingItem v2_15 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+            v2_15(1, com.mycompany.app.soulbrowser.R$string.default_browser, 0, 0, 1);
+            v1_4.add(v2_15);
+            com.mycompany.app.setting.SettingListAdapter$SettingItem v2_16 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+            v2_16(2, com.mycompany.app.soulbrowser.R$string.notification, 0, 0, 2);
+            com.mycompany.app.dialog.a.w(v1_4, v2_16, 3, 0);
+        }
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v2_17 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v2_17(4, com.mycompany.app.soulbrowser.R$string.locale, v7_1, v8_0, 1);
+        v1_4.add(v2_17);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v2_18 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v2_18(5, v11_1, 0, 0, 0);
+        v1_4.add(v2_18);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v2_19 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v2_19(6, com.mycompany.app.soulbrowser.R$string.trans_report, 0, com.mycompany.app.soulbrowser.R$string.trans_report_info, 2);
+        v1_4.add(v2_19);
+        v1_4.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(7, 0));
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v2_22 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v2_22(8, com.mycompany.app.soulbrowser.R$string.app_keyboard, 0, 1, com.mycompany.app.pref.PrefTts.t, 1);
+        v1_4.add(v2_22);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v2_1 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v2_1(9, com.mycompany.app.soulbrowser.R$string.double_back, 0, 2, com.mycompany.app.pref.PrefMain.j, 1);
+        v1_4.add(v2_1);
+        v1_4.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(10, 0));
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v2_4 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v2_4(11, com.mycompany.app.soulbrowser.R$string.album_shortcut, 0, com.mycompany.app.soulbrowser.R$string.album_short_info, 1);
+        v1_4.add(v2_4);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v2_6 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v2_6(12, com.mycompany.app.soulbrowser.R$string.cast_shortcut, 0, com.mycompany.app.soulbrowser.R$string.cast_short_info, 2);
+        com.mycompany.app.dialog.a.w(v1_4, v2_6, 13, 0);
+        return v1_4;
+    }
+}

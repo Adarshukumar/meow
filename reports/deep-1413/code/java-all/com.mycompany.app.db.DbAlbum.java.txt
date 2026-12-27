@@ -1,0 +1,94 @@
+package com.mycompany.app.db;
+public class DbAlbum extends android.database.sqlite.SQLiteOpenHelper {
+    public static com.mycompany.app.db.DbAlbum c;
+
+    public static com.mycompany.app.db.DbAlbum a(android.content.Context p5)
+    {
+        if (com.mycompany.app.db.DbAlbum.c == null) {
+            if (com.mycompany.app.db.DbAlbum.c == null) {
+                com.mycompany.app.db.DbAlbum.c = new com.mycompany.app.db.DbAlbum(com.mycompany.app.main.MainUtil.Q(p5), "DbAlbum.db", 0, 2);
+            }
+        }
+        return com.mycompany.app.db.DbAlbum.c;
+    }
+
+    public static void b(android.content.Context p8, com.mycompany.app.main.MainUri$UriItem p9)
+    {
+        if ((p8 != null) && ((p9 != null) && (!android.text.TextUtils.isEmpty(p9.e)))) {
+            long v5_2 = new String[] {p9.e});
+            android.database.sqlite.SQLiteDatabase v7 = com.mycompany.app.db.DbAlbum.a(p8).getWritableDatabase();
+            android.database.Cursor v0_1 = com.mycompany.app.db.DbUtil.g(v7, "DbAlbum_table", 0, "_path=?", v5_2, 0);
+            if (v0_1 != null) {
+                if (v0_1.moveToFirst()) {
+                    if (v0_1 != null) {
+                        v0_1.close();
+                    }
+                    return;
+                } else {
+                }
+            }
+            if (p9.g == 0) {
+                p9.g = System.currentTimeMillis();
+            }
+            if (p9.h == 0) {
+                p9.h = com.mycompany.app.main.MainUtil.d1(p8, p9.e);
+            }
+            android.content.ContentValues v1_9 = new android.content.ContentValues();
+            v1_9.put("_dir", p9.c);
+            v1_9.put("_dname", p9.d);
+            v1_9.put("_path", p9.e);
+            v1_9.put("_name", p9.f);
+            v1_9.put("_time", Long.valueOf(p9.g));
+            v1_9.put("_size", Long.valueOf(p9.h));
+            v1_9.put("_icon", com.mycompany.app.main.MainUtil.g2(p8, p9.e));
+            v1_9.put("_count", Integer.valueOf(0));
+            v1_9.put("_index", Integer.valueOf(0));
+            v1_9.put("_page", Integer.valueOf(0));
+            com.mycompany.app.db.DbUtil.e(v7, "DbAlbum_table", v1_9);
+        }
+        return;
+    }
+
+    public static void d(android.content.Context p2, String p3)
+    {
+        if ((p2 != null) && (!android.text.TextUtils.isEmpty(p3))) {
+            com.nostra13.universalimageloader.core.ImageLoader.g().m(p3);
+            String v0_3 = com.mycompany.app.main.MainUtil.g2(p2, p3);
+            if (!android.text.TextUtils.isEmpty(v0_3)) {
+                new java.io.File(v0_3).delete();
+            }
+            com.mycompany.app.db.DbUtil.a(com.mycompany.app.db.DbAlbum.a(p2).getWritableDatabase(), "DbAlbum_table", "_path=?", new String[] {p3}));
+        }
+        return;
+    }
+
+    public static void e(android.content.Context p9, String p10, long p11, long p13, int p15)
+    {
+        if (!android.text.TextUtils.isEmpty(p10)) {
+            android.content.Context v9_1 = com.mycompany.app.main.MainUtil.Q(p9);
+            if (v9_1 != null) {
+                com.mycompany.app.db.DbAlbum$1 v0_1 = new com.mycompany.app.db.DbAlbum$1;
+                v0_1(v9_1, p10, p11, p13, p15);
+                com.mycompany.app.main.MainApp.H(v9_1, v0_1);
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void onCreate(android.database.sqlite.SQLiteDatabase p2)
+    {
+        p2.execSQL("CREATE TABLE DbAlbum_table (_id INTEGER PRIMARY KEY, _dir TEXT, _dname TEXT, _path TEXT, _name TEXT, _time INTEGER, _size INTEGER, _icon TEXT, _count INTEGER, _index INTEGER, _page INTEGER, _rsv1 TEXT, _rsv2 TEXT, _rsv3 TEXT, _rsv4 INTEGER, _rsv5 INTEGER, _rsv6 INTEGER);");
+        return;
+    }
+
+    public final void onUpgrade(android.database.sqlite.SQLiteDatabase p1, int p2, int p3)
+    {
+        p1.execSQL("DROP TABLE IF EXISTS DbAlbum_table");
+        p1.execSQL("CREATE TABLE DbAlbum_table (_id INTEGER PRIMARY KEY, _dir TEXT, _dname TEXT, _path TEXT, _name TEXT, _time INTEGER, _size INTEGER, _icon TEXT, _count INTEGER, _index INTEGER, _page INTEGER, _rsv1 TEXT, _rsv2 TEXT, _rsv3 TEXT, _rsv4 INTEGER, _rsv5 INTEGER, _rsv6 INTEGER);");
+        return;
+    }
+}

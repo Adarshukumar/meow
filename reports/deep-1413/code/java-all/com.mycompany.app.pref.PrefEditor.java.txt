@@ -1,0 +1,102 @@
+package com.mycompany.app.pref;
+public class PrefEditor extends com.mycompany.app.pref.PrefCore {
+    public static int A;
+    public static int B;
+    public static int C;
+    public static float D;
+    public static int E;
+    public static int F;
+    public static int G;
+    public static float H;
+    public static int I;
+    public static int J;
+    public static int K;
+    public static int L;
+    public static int M;
+    public static float N;
+    public static int O;
+    public static int P;
+    public static int Q;
+    public static float R;
+    public static int S;
+    public static int T;
+    public static int U;
+    public static float V;
+    public static int W;
+    public static int X;
+    public static int Y;
+    public static float Z;
+    public static int a0;
+    public static String f;
+    public static int g;
+    public static int h;
+    public static float i;
+    public static int j;
+    public static int k;
+    public static int l;
+    public static float m;
+    public static int n;
+    public static int o;
+    public static int p;
+    public static float q;
+    public static int r;
+    public static int s;
+    public static int t;
+    public static float u;
+    public static int v;
+    public static int w;
+    public static int x;
+    public static int y;
+    public static float z;
+
+    public PrefEditor(android.content.Context p2)
+    {
+        super(p2, "PrefEditor");
+        return;
+    }
+
+    public static int q(int p1, int p2)
+    {
+        if (p2 >= 0) {
+            if (p2 > 90) {
+                p2 = 90;
+            }
+        } else {
+            p2 = 0;
+        }
+        return ((p1 & 16777215) | (Math.round((((float) ((100 - p2) * 255)) / 1120403456)) << 24));
+    }
+
+    public static com.mycompany.app.pref.PrefEditor r(android.content.Context p4)
+    {
+        int v0_0 = com.mycompany.app.main.MainApp.q(p4);
+        if (v0_0 != 0) {
+            com.mycompany.app.pref.PrefEditor v1_3 = android.text.TextUtils.isEmpty(com.mycompany.app.pref.PrefEditor.f);
+            Class v2_2 = v0_0.O;
+            if (v2_2 != null) {
+                if (!android.text.TextUtils.isEmpty(v2_2.c)) {
+                    if (v1_3 != null) {
+                        v0_0.O.j();
+                    } else {
+                        if (v0_0.O.i()) {
+                        }
+                    }
+                } else {
+                    try {
+                        v0_0.O.h(p4, "PrefEditor");
+                    } catch (com.mycompany.app.pref.PrefEditor v4_1) {
+                        throw v4_1;
+                    }
+                }
+            } else {
+                if (v0_0.O == null) {
+                    v0_0.O = new com.mycompany.app.pref.PrefEditor(p4);
+                    v1_3 = 0;
+                }
+            }
+            return v0_0.O;
+        } else {
+            return new com.mycompany.app.pref.PrefEditor(0);
+        }
+    }
+}

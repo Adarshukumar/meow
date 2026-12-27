@@ -1,0 +1,332 @@
+package com.mycompany.app.setting;
+public class SettingVpn extends com.mycompany.app.setting.SettingActivity {
+    public static final synthetic int O1;
+    public boolean D1;
+    public com.mycompany.app.view.MyCoverView E1;
+    public int F1;
+    public android.widget.PopupMenu G1;
+    public android.widget.PopupMenu H1;
+    public String[] I1;
+    public String[] J1;
+    public com.mycompany.app.dialog.DialogEditVpn K1;
+    public boolean L1;
+    public boolean M1;
+    public boolean N1;
+
+    public SettingVpn()
+    {
+        return;
+    }
+
+    public static void D0(com.mycompany.app.setting.SettingVpn p7, com.mycompany.app.setting.SettingListAdapter$ViewHolder p8, boolean p9)
+    {
+        int v0_0 = p7.H1;
+        if (v0_0 == 0) {
+            if (v0_0 != 0) {
+                v0_0.dismiss();
+                p7.H1 = 0;
+            }
+            if (p8 != null) {
+                com.mycompany.app.view.MyStatusRelative v8_6 = p8.C;
+                if (v8_6 != null) {
+                    int v0_12 = p7.I1;
+                    if ((v0_12 == 0) || (v0_12.length != 18)) {
+                        int v0_3 = p7.getResources().getStringArray(com.mycompany.app.soulbrowser.R$array.names);
+                        p7.I1 = v0_3;
+                        if ((v0_3 == 0) || (v0_3.length != 18)) {
+                            return;
+                        }
+                    }
+                    if (!com.mycompany.app.main.MainApp.B1) {
+                        p7.H1 = new android.widget.PopupMenu(p7, v8_6);
+                    } else {
+                        p7.H1 = new android.widget.PopupMenu(new android.view.ContextThemeWrapper(p7, com.mycompany.app.soulbrowser.R$style.MenuThemeDark), v8_6);
+                    }
+                    int v2_4;
+                    int v3;
+                    com.mycompany.app.view.MyStatusRelative v8_2 = p7.H1.getMenu();
+                    int v0_10 = 16;
+                    if (p9 == null) {
+                        v3 = (com.mycompany.app.pref.PrefTts.w - 16);
+                        v0_10 = 2;
+                        v2_4 = 16;
+                    } else {
+                        v3 = com.mycompany.app.pref.PrefTts.w;
+                        v2_4 = 0;
+                    }
+                    int v4 = 0;
+                    while (v4 < v0_10) {
+                        int v6_1 = 1;
+                        android.view.MenuItem vtmp5 = v8_2.add(0, v4, 0, p7.I1[(v4 + v2_4)]).setCheckable(1);
+                        if (v3 != v4) {
+                            v6_1 = 0;
+                        }
+                        vtmp5.setChecked(v6_1);
+                        v4++;
+                    }
+                    p7.H1.setOnMenuItemClickListener(new com.mycompany.app.setting.SettingVpn$7(p7, v0_10, p9));
+                    p7.H1.setOnDismissListener(new com.mycompany.app.setting.SettingVpn$8(p7));
+                    com.mycompany.app.view.MyStatusRelative v8_5 = p7.l1;
+                    if (v8_5 != null) {
+                        v8_5.post(new com.mycompany.app.setting.SettingVpn$9(p7));
+                    }
+                }
+            }
+        }
+        return;
+    }
+
+    public static java.util.ArrayList E0(android.content.Context p17)
+    {
+        java.util.ArrayList v0_1 = new java.util.ArrayList();
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v8 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v8(p17, 28, 1, com.mycompany.app.soulbrowser.R$string.vpn, com.mycompany.app.soulbrowser.R$string.not_support_locale, 0);
+        v0_1.add(v8);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_0 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v1_0(p17, 28, 3, com.mycompany.app.soulbrowser.R$string.vpn_server, 0, 0);
+        v0_1.add(v1_0);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v1_1 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v1_1(p17, 28, 4, com.mycompany.app.soulbrowser.R$string.visit_site, 0, 0);
+        v0_1.add(v1_1);
+        return v0_1;
+    }
+
+    public final String F0()
+    {
+        if ((com.mycompany.app.pref.PrefTts.w != -1) || (android.text.TextUtils.isEmpty(com.mycompany.app.pref.PrefTts.x))) {
+            int v0_15 = com.mycompany.app.pref.PrefTts.w;
+            if ((v0_15 >= 0) && (v0_15 < 18)) {
+                int v0_1 = this.I1;
+                if ((v0_1 == 0) || (v0_1.length != 18)) {
+                    int v0_4 = this.getResources().getStringArray(com.mycompany.app.soulbrowser.R$array.names);
+                    this.I1 = v0_4;
+                    if ((v0_4 == 0) || (v0_4.length != 18)) {
+                        return 0;
+                    }
+                }
+                return this.I1[com.mycompany.app.pref.PrefTts.w];
+            } else {
+                com.mycompany.app.pref.PrefTts.w = 0;
+                return this.getString(com.mycompany.app.soulbrowser.R$string.name0);
+            }
+        } else {
+            return com.mycompany.app.pref.PrefTts.x;
+        }
+    }
+
+    public final String G0()
+    {
+        if ((com.mycompany.app.pref.PrefTts.w != -1) || (android.text.TextUtils.isEmpty(com.mycompany.app.pref.PrefTts.x))) {
+            int v0_13 = com.mycompany.app.pref.PrefTts.w;
+            if ((v0_13 >= 0) && (v0_13 < 18)) {
+                int v0_1 = this.J1;
+                if ((v0_1 == 0) || (v0_1.length != 18)) {
+                    int v0_4 = this.getResources().getStringArray(com.mycompany.app.soulbrowser.R$array.server_websites);
+                    this.J1 = v0_4;
+                    if ((v0_4 == 0) || (v0_4.length != 18)) {
+                        return 0;
+                    }
+                }
+                return this.J1[com.mycompany.app.pref.PrefTts.w];
+            } else {
+                com.mycompany.app.pref.PrefTts.w = 0;
+                return this.getString(com.mycompany.app.soulbrowser.R$string.website0);
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public final void H0(int p7, boolean p8)
+    {
+        if (this.t1 != null) {
+            if (this.F1 != p7) {
+                com.mycompany.app.main.MainApp v7_1;
+                this.F1 = p7;
+                if ((p7 != 1) && (p7 != 2)) {
+                    v7_1 = 0;
+                } else {
+                    v7_1 = 1;
+                }
+                if (com.mycompany.app.pref.PrefTts.v != v7_1) {
+                    com.mycompany.app.pref.PrefTts.v = v7_1;
+                    com.mycompany.app.pref.PrefSet.d(12, this.N0, "mVpnMode", v7_1);
+                    this.t1.x(1, com.mycompany.app.pref.PrefTts.v);
+                }
+                com.mycompany.app.main.MainApp v7_3 = this.F1;
+                if (v7_3 != 1) {
+                    if (v7_3 != 2) {
+                        if (v7_3 != 3) {
+                            if (v7_3 == null) {
+                                this.J0(0);
+                                com.mycompany.app.main.MainApp v7_5 = com.mycompany.app.main.MainApp.q(this.N0);
+                                if (v7_5 != null) {
+                                    v7_5.O();
+                                }
+                            }
+                        } else {
+                            this.J0(1);
+                        }
+                    } else {
+                        this.J0(0);
+                        if (p8 != 0) {
+                            com.mycompany.app.main.MainUtil.x7(this, com.mycompany.app.soulbrowser.R$string.vpn_active);
+                        }
+                    }
+                } else {
+                    this.J0(1);
+                }
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void I0(boolean p3)
+    {
+        com.mycompany.app.main.MainApp v0_1 = com.mycompany.app.main.MainApp.q(this.N0);
+        if (v0_1 != null) {
+            if (p3 == 0) {
+                v0_1.L = new com.mycompany.app.setting.SettingVpn$3(this);
+                if (!this.N1) {
+                    int v3_2;
+                    int v3_1 = v0_1.J;
+                    if (v3_1 == 0) {
+                        v3_2 = 0;
+                    } else {
+                        v3_2 = v3_1.l;
+                    }
+                    this.H0(v3_2, 0);
+                }
+                this.N1 = 0;
+                return;
+            } else {
+                v0_1.L = 0;
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void J0(boolean p4)
+    {
+        int v0_0 = this.t1;
+        if ((v0_0 != 0) && (this.l1 != null)) {
+            this.L1 = p4;
+            v0_0.y(p4);
+            if ((this.L1) && (!this.M1)) {
+                this.l1.postDelayed(new com.mycompany.app.setting.SettingVpn$2(this), 1000);
+                return;
+            } else {
+                com.mycompany.app.view.MyStatusRelative v4_2 = this.E1;
+                if (v4_2 != null) {
+                    v4_2.setVisibility(8);
+                }
+            }
+        }
+        return;
+    }
+
+    public final void a0(int p2, int p3, android.content.Intent p4)
+    {
+        if (p2 == 35) {
+            this.M1 = 0;
+            if (p3 != -1) {
+                this.H0(0, 1);
+            } else {
+                this.N1 = 1;
+                com.mycompany.app.main.MainApp v2_1 = com.mycompany.app.main.MainApp.q(this.N0);
+                if (v2_1 != null) {
+                    v2_1.N();
+                }
+            }
+        }
+        return;
+    }
+
+    public final void onCreate(android.os.Bundle p5)
+    {
+        super.onCreate(p5);
+        this.D1 = 1;
+        this.d0(35, 0);
+        this.A0(com.mycompany.app.soulbrowser.R$layout.setting_list, com.mycompany.app.soulbrowser.R$string.vpn);
+        this.u1 = com.mycompany.app.main.MainApp.x1;
+        com.mycompany.app.setting.SettingListAdapter v5_3 = new com.mycompany.app.setting.SettingListAdapter(((java.util.ArrayList) this.s0()), 0, this.s1, new com.mycompany.app.setting.SettingVpn$1(this));
+        this.t1 = v5_3;
+        this.r1.setAdapter(v5_3);
+        this.I0(0);
+        this.B0();
+        return;
+    }
+
+    public final void onDestroy()
+    {
+        super.onDestroy();
+        this.I0(1);
+        com.mycompany.app.view.MyCoverView v0_1 = this.E1;
+        if (v0_1 != null) {
+            v0_1.g();
+            this.E1 = 0;
+        }
+        this.I1 = 0;
+        this.J1 = 0;
+        return;
+    }
+
+    public final void onPause()
+    {
+        super.onPause();
+        if (this.isFinishing()) {
+            this.I0(1);
+            com.mycompany.app.dialog.DialogEditVpn v0_4 = this.G1;
+            if (v0_4 != null) {
+                v0_4.dismiss();
+                this.G1 = 0;
+            }
+            com.mycompany.app.dialog.DialogEditVpn v0_0 = this.H1;
+            if (v0_0 != null) {
+                v0_0.dismiss();
+                this.H1 = 0;
+            }
+            com.mycompany.app.dialog.DialogEditVpn v0_1 = this.K1;
+            if (v0_1 != null) {
+                v0_1.dismiss();
+                this.K1 = 0;
+            }
+        }
+        return;
+    }
+
+    public final void onResume()
+    {
+        super.onResume();
+        if (!this.D1) {
+            this.I0(0);
+        }
+        this.D1 = 0;
+        return;
+    }
+
+    public final java.util.List s0()
+    {
+        String v3 = this.G0();
+        boolean v6 = android.text.TextUtils.isEmpty(v3);
+        java.util.ArrayList v8_1 = new java.util.ArrayList();
+        v8_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(0, 1));
+        int v0_0 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v0_0(1, com.mycompany.app.soulbrowser.R$string.vpn, com.mycompany.app.soulbrowser.R$string.not_support_locale, 3, com.mycompany.app.pref.PrefTts.v, 1);
+        v8_1.add(v0_0);
+        v8_1.add(new com.mycompany.app.setting.SettingListAdapter$SettingItem(2, 0));
+        int v0_3 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v0_3(3, com.mycompany.app.soulbrowser.R$string.vpn_server, this.F0(), 0, 1);
+        v8_1.add(v0_3);
+        com.mycompany.app.setting.SettingListAdapter$SettingItem v10_2 = new com.mycompany.app.setting.SettingListAdapter$SettingItem;
+        v10_2(4, com.mycompany.app.soulbrowser.R$string.visit_site, v3, 0, v6, v6, 2);
+        com.mycompany.app.dialog.a.w(v8_1, v10_2, 5, 0);
+        return v8_1;
+    }
+}

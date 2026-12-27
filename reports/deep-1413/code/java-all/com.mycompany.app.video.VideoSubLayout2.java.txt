@@ -1,0 +1,93 @@
+package com.mycompany.app.video;
+public class VideoSubLayout2 extends com.mycompany.app.view.MyFadeFrame {
+    public android.content.Context u;
+    public android.widget.TextView v;
+    public com.mycompany.app.view.MyTextSub w;
+    public android.widget.TextView x;
+
+    public VideoSubLayout2(android.content.Context p1, android.util.AttributeSet p2)
+    {
+        super(p1, p2);
+        super.u = p1;
+        return;
+    }
+
+    public final void d()
+    {
+        super.d();
+        this.u = 0;
+        this.v = 0;
+        this.w = 0;
+        this.x = 0;
+        return;
+    }
+
+    public final void g(int p4, int p5, String p6)
+    {
+        if (this.v != null) {
+            if (!android.text.TextUtils.isEmpty(p6)) {
+                android.text.SpannableString v0_3 = new android.text.SpannableString(p6);
+                v0_3.setSpan(new android.text.style.BackgroundColorSpan(p4), 0, p6.length(), 33);
+                this.v.setText(v0_3);
+                this.v.setAlpha((((float) (100 - p5)) / 1120403456));
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void onFinishInflate()
+    {
+        super.onFinishInflate();
+        this.addView(com.mycompany.app.main.MainApp.o(this.u).inflate(com.mycompany.app.soulbrowser.R$layout.video_subtitle_layout, this, 0));
+        this.v = ((android.widget.TextView) this.findViewById(com.mycompany.app.soulbrowser.R$id.subtitle_back));
+        this.w = ((com.mycompany.app.view.MyTextSub) this.findViewById(com.mycompany.app.soulbrowser.R$id.subtitle_line));
+        this.x = ((android.widget.TextView) this.findViewById(com.mycompany.app.soulbrowser.R$id.subtitle_text));
+        this.w.setOutlineType(2);
+        return;
+    }
+
+    public void setTextLineColor(int p2)
+    {
+        com.mycompany.app.view.MyTextSub v0 = this.w;
+        if (v0 != null) {
+            v0.setOutlineColor(p2);
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public void setTextLineSize(int p2)
+    {
+        com.mycompany.app.view.MyTextSub v0_0 = this.w;
+        if (v0_0 != null) {
+            int v2_1;
+            v0_0.setOutlineWidth(p2);
+            if (p2 <= 0) {
+                v2_1 = 8;
+            } else {
+                v2_1 = 0;
+            }
+            this.w.setVisibility(v2_1);
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public void setTextSize(float p2)
+    {
+        if (this.x != null) {
+            this.v.setTextSize(p2);
+            this.w.setTextSize(p2);
+            this.x.setTextSize(p2);
+            return;
+        } else {
+            return;
+        }
+    }
+}

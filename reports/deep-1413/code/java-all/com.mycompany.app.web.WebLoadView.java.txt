@@ -1,0 +1,53 @@
+package com.mycompany.app.web;
+public class WebLoadView {
+    public android.content.Context a;
+    public android.view.ViewGroup b;
+    public android.webkit.WebView c;
+    public String d;
+    public boolean e;
+
+    public WebLoadView(com.mycompany.app.main.MainActivity p2, android.view.ViewGroup p3, String p4)
+    {
+        if ((p2 != null) && (p3 != null)) {
+            this.a = p2.getApplicationContext();
+            this.b = p3;
+            this.d = p4;
+            com.mycompany.app.web.WebLoadView$1 v3_8 = new android.webkit.WebView(p2);
+            this.c = v3_8;
+            com.mycompany.app.main.MainApp.G(p2, v3_8);
+            this.c.setVisibility(4);
+            this.b.addView(this.c, 0, new android.view.ViewGroup$LayoutParams(-1, -1));
+            android.view.ViewGroup v2_3 = com.mycompany.app.web.WebLoadTask.h();
+            v2_3.a = this.c;
+            v2_3.b = 0;
+            v2_3.d = 0;
+            v2_3.e = 0;
+            this.b.post(new com.mycompany.app.web.WebLoadView$1(this));
+        }
+        return;
+    }
+
+    public static void a(com.mycompany.app.web.WebLoadView p1, String p2)
+    {
+        if (p1.c != null) {
+            if (!com.mycompany.app.main.MainUtil.h5(p2)) {
+                if (!p1.e) {
+                    p1.e = 1;
+                    android.webkit.WebView v2_7 = p1.c;
+                    if (v2_7 != null) {
+                        v2_7.post(new com.mycompany.app.web.WebLoadView$3(p1));
+                    }
+                }
+            } else {
+                if (p1.e) {
+                    p1.e = 0;
+                    android.webkit.WebView v2_3 = p1.c;
+                    if (v2_3 != null) {
+                        v2_3.post(new com.mycompany.app.web.WebLoadView$2(p1));
+                    }
+                }
+            }
+        }
+        return;
+    }
+}

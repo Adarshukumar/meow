@@ -1,0 +1,187 @@
+package com.mycompany.app.view;
+public class MyGesNoti extends android.view.View {
+    public boolean c;
+    public android.graphics.RectF j;
+    public android.graphics.Paint k;
+    public android.animation.ValueAnimator l;
+    public android.animation.ValueAnimator m;
+    public boolean n;
+    public int o;
+    public android.graphics.drawable.Drawable p;
+    public boolean q;
+
+    public static synthetic void a(com.mycompany.app.view.MyGesNoti p0, int p1)
+    {
+        p0.setOnlyVisibility(p1);
+        return;
+    }
+
+    private void setOnlyVisibility(int p1)
+    {
+        super.setVisibility(p1);
+        return;
+    }
+
+    public final void b()
+    {
+        this.n = 0;
+        if (this.m == null) {
+            if (this.getVisibility() == 0) {
+                com.mycompany.app.view.MyGesNoti$5 v1_8 = this.getAlpha();
+                int v2_0 = new float[2];
+                v2_0[0] = v1_8;
+                v2_0[1] = 0;
+                android.animation.ValueAnimator v0_2 = android.animation.ValueAnimator.ofFloat(v2_0);
+                this.m = v0_2;
+                v0_2.setDuration(((long) (v1_8 * 1137180672)));
+                this.m.addUpdateListener(new com.mycompany.app.view.MyGesNoti$4(this));
+                this.m.addListener(new com.mycompany.app.view.MyGesNoti$5(this));
+                android.animation.ValueAnimator v0_5 = this.l;
+                if (v0_5 != null) {
+                    v0_5.cancel();
+                    this.l = 0;
+                }
+                this.m.start();
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void c()
+    {
+        long v1_1;
+        this.n = 1;
+        com.mycompany.app.view.MyGesNoti$1 v0_2 = new com.mycompany.app.view.MyGesNoti$1(this);
+        if (this.l != null) {
+            v1_1 = 800;
+        } else {
+            v1_1 = 400;
+        }
+        this.postDelayed(v0_2, v1_1);
+        return;
+    }
+
+    public final void d(int p4)
+    {
+        this.n = 0;
+        if (this.o != p4) {
+            this.o = p4;
+            this.invalidate();
+        }
+        if (this.l == null) {
+            if ((this.getVisibility() != 0) || (this.m != null)) {
+                android.animation.ValueAnimator v4_3;
+                if (this.getVisibility() != 0) {
+                    v4_3 = 0;
+                } else {
+                    v4_3 = this.getAlpha();
+                }
+                this.setOnlyVisibility(0);
+                float[] v2_1 = new float[2];
+                v2_1[0] = v4_3;
+                v2_1[1] = 1065353216;
+                com.mycompany.app.view.MyGesNoti$3 v0_2 = android.animation.ValueAnimator.ofFloat(v2_1);
+                this.l = v0_2;
+                v0_2.setDuration(((long) ((1065353216 - v4_3) * 1137180672)));
+                this.l.addUpdateListener(new com.mycompany.app.view.MyGesNoti$2(this));
+                this.l.addListener(new com.mycompany.app.view.MyGesNoti$3(this));
+                android.animation.ValueAnimator v4_7 = this.m;
+                if (v4_7 != null) {
+                    v4_7.cancel();
+                    this.m = 0;
+                }
+                this.l.start();
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void invalidate()
+    {
+        if (this.c) {
+            super.invalidate();
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public final void onDetachedFromWindow()
+    {
+        android.animation.ValueAnimator v0_0 = this.l;
+        if (v0_0 != null) {
+            v0_0.cancel();
+            this.l = 0;
+        }
+        android.animation.ValueAnimator v0_1 = this.m;
+        if (v0_1 != null) {
+            v0_1.cancel();
+            this.m = 0;
+        }
+        super.onDetachedFromWindow();
+        return;
+    }
+
+    public final void onDraw(android.graphics.Canvas p7)
+    {
+        if (this.c) {
+            float v0_2 = this.j;
+            if (v0_2 != 0) {
+                int v1_6 = this.k;
+                if (v1_6 != 0) {
+                    float v2_3 = com.mycompany.app.main.MainApp.w1;
+                    p7.drawRoundRect(v0_2, ((float) v2_3), ((float) v2_3), v1_6);
+                }
+            }
+            float v0_1 = this.p;
+            if (v0_1 != 0) {
+                if (this.q) {
+                    this.q = 0;
+                    if (v0_1 != 0) {
+                        int v1_2 = com.mycompany.app.main.MainApp.Z0;
+                        int v3_2 = ((this.getWidth() - v1_2) / 2);
+                        int v4_2 = ((this.getHeight() - v1_2) / 2);
+                        v0_1.setBounds(v3_2, v4_2, (v3_2 + v1_2), (v1_2 + v4_2));
+                    }
+                }
+                float v0_3 = this.o;
+                if (v0_3 != 1) {
+                    if (v0_3 != 2) {
+                        if (v0_3 == 3) {
+                            p7.scale(-1082130432, 1065353216, ((float) (this.getWidth() / 2)), ((float) (this.getHeight() / 2)));
+                        }
+                    } else {
+                        p7.scale(1065353216, -1082130432, ((float) (this.getWidth() / 2)), ((float) (this.getHeight() / 2)));
+                    }
+                } else {
+                    p7.scale(-1082130432, -1082130432, ((float) (this.getWidth() / 2)), ((float) (this.getHeight() / 2)));
+                }
+                this.p.draw(p7);
+                return;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    }
+
+    public final void onSizeChanged(int p1, int p2, int p3, int p4)
+    {
+        super.onSizeChanged(p1, p2, p3, p4);
+        android.graphics.RectF v3_1 = this.j;
+        if (v3_1 != null) {
+            v3_1.set(0, 0, ((float) p1), ((float) p2));
+        }
+        this.q = 1;
+        return;
+    }
+}

@@ -1,0 +1,94 @@
+package com.mycompany.app.main;
+public class MainLinkAdapter extends androidx.recyclerview.widget.RecyclerView$Adapter {
+    public java.util.List c;
+    public androidx.recyclerview.widget.LinearLayoutManager d;
+    public com.mycompany.app.main.MainLinkAdapter$MainLinkListener e;
+    public int f;
+
+    public MainLinkAdapter(java.util.ArrayList p1, com.mycompany.app.view.MyManagerLinear p2, com.mycompany.app.main.MainLinkAdapter$MainLinkListener p3)
+    {
+        this.c = p1;
+        this.d = p2;
+        this.e = p3;
+        return;
+    }
+
+    public final int b()
+    {
+        int v0_0 = this.f;
+        if (v0_0 == 0) {
+            int v0_1 = this.c;
+            if (v0_1 != 0) {
+                return v0_1.size();
+            } else {
+                return 0;
+            }
+        } else {
+            return v0_0;
+        }
+    }
+
+    public final long c(int p3)
+    {
+        long v0_0 = this.c;
+        if ((v0_0 != 0) && ((p3 >= 0) && (p3 < v0_0.size()))) {
+            return ((long) ((com.mycompany.app.main.MainLinkAdapter$MainLinkItem) this.c.get(p3)).a);
+        } else {
+            return -1;
+        }
+    }
+
+    public final void l(androidx.recyclerview.widget.RecyclerView$ViewHolder p4, int p5)
+    {
+        android.view.View v0 = ((com.mycompany.app.main.MainLinkAdapter$ViewHolder) p4).a;
+        if (v0 != null) {
+            int v5_7 = this.s(p5);
+            if (v5_7 != 0) {
+                v0.setTag(((com.mycompany.app.main.MainLinkAdapter$ViewHolder) p4));
+                v0.setOnClickListener(new com.mycompany.app.main.MainLinkAdapter$1(this));
+                int v1_0 = ((com.mycompany.app.main.MainLinkAdapter$ViewHolder) p4).t;
+                int v2_0 = v5_7.b;
+                if (v2_0 <= 0) {
+                    v1_0.setBackground(0);
+                } else {
+                    v1_0.setBackgroundResource(v2_0);
+                    v1_0.setAlpha(1065353216);
+                }
+                int v1_1 = v5_7.c;
+                android.widget.TextView v4_2 = ((com.mycompany.app.main.MainLinkAdapter$ViewHolder) p4).u;
+                if (v1_1 <= 0) {
+                    v4_2.setText(v5_7.d);
+                } else {
+                    v4_2.setText(v1_1);
+                }
+                if (!com.mycompany.app.main.MainApp.B1) {
+                    v0.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal);
+                    v4_2.setTextColor(-16777216);
+                } else {
+                    v0.setBackgroundResource(com.mycompany.app.soulbrowser.R$drawable.selector_normal_dark);
+                    v4_2.setTextColor(-328966);
+                }
+            }
+        }
+        return;
+    }
+
+    public final androidx.recyclerview.widget.RecyclerView$ViewHolder m(androidx.recyclerview.widget.RecyclerView p4, int p5)
+    {
+        android.widget.TextView v4_3 = com.mycompany.app.main.MainApp.o(p4.getContext()).inflate(com.mycompany.app.soulbrowser.R$layout.main_list_item_link, p4, 0);
+        com.mycompany.app.main.MainLinkAdapter$ViewHolder v5_1 = new com.mycompany.app.main.MainLinkAdapter$ViewHolder(v4_3);
+        v5_1.t = ((android.widget.ImageView) v4_3.findViewById(com.mycompany.app.soulbrowser.R$id.item_icon));
+        v5_1.u = ((android.widget.TextView) v4_3.findViewById(com.mycompany.app.soulbrowser.R$id.item_name));
+        return v5_1;
+    }
+
+    public final com.mycompany.app.main.MainLinkAdapter$MainLinkItem s(int p2)
+    {
+        java.util.List v0_0 = this.c;
+        if ((v0_0 != null) && ((p2 >= null) && (p2 < v0_0.size()))) {
+            return ((com.mycompany.app.main.MainLinkAdapter$MainLinkItem) this.c.get(p2));
+        } else {
+            return 0;
+        }
+    }
+}

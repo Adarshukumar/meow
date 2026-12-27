@@ -1,0 +1,42 @@
+package com.mycompany.app.down;
+public class DownParseReddit {
+
+    public static com.mycompany.app.main.MainDownSvc$M3u8Item a(String p3)
+    {
+        com.mycompany.app.main.MainDownSvc$M3u8Item v3_1 = com.mycompany.app.main.MainUtil.J0(p3);
+        String v1 = 0;
+        if (!android.text.TextUtils.isEmpty(v3_1)) {
+            com.mycompany.app.main.MainDownSvc$M3u8Item v3_5 = v3_1.split("<,>");
+            if ((v3_5 != null) && (v3_5.length == 2)) {
+                String v0_2 = v3_5[0];
+                if (v0_2 != null) {
+                    com.mycompany.app.main.MainDownSvc$M3u8Item v3_2 = v3_5[1];
+                    if (!"isNull".equals(v3_2)) {
+                        v1 = v3_2;
+                    }
+                    com.mycompany.app.main.MainDownSvc$M3u8Item v3_4 = new com.mycompany.app.main.MainDownSvc$M3u8Item();
+                    v3_4.b = v0_2;
+                    v3_4.c = v1;
+                    return v3_4;
+                } else {
+                    return 0;
+                }
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    public static java.util.ArrayList b(String p1)
+    {
+        if (!android.text.TextUtils.isEmpty(p1)) {
+            java.util.ArrayList v0_2 = new java.util.ArrayList();
+            v0_2.add(p1);
+            return v0_2;
+        } else {
+            return 0;
+        }
+    }
+}
