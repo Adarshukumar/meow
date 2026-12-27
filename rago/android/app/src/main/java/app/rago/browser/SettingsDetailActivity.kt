@@ -169,6 +169,12 @@ class SettingsDetailActivity : AppCompatActivity() {
             "pickVoice" -> RagoPrefs.str("ttsVoice").ifBlank { "System default" }
             "torrentFolder" -> RagoPrefs.str("torrentFolder").ifBlank { "App torrent folder" }
             "adblockStats" -> "${AdBlock.hostCount()} hosts loaded"
+            "appIcon" -> RagoPrefs.str("appIcon", "Light")
+            "bottomBarCatalogue" -> RagoPrefs.str("bottomBarButtons", BottomBarCatalogue.DEFAULT)
+                .split(",").joinToString(" · ") { BottomBarCatalogue.byId(it.trim()).short }
+            "appIcon" -> RagoPrefs.str("appIcon", "Light")
+            "bottomBarCatalogue" -> RagoPrefs.str("bottomBarButtons", BottomBarCatalogue.DEFAULT)
+                .split(",").joinToString(" · ") { BottomBarCatalogue.byId(it.trim()).short }
             else -> ""
         }
     }
@@ -311,6 +317,13 @@ class SettingsDetailActivity : AppCompatActivity() {
             }
             "storageInfo" -> showStorageInfo()
             "appInfo" -> showAppInfo()
+            "bottomBarCatalogue" -> showBottomBarCatalogue()
+            "appIcon" -> showAppIconPicker()
+            "replayWelcome" -> {
+                RagoPrefs.setBool("welcomeDone", false)
+                startActivity(Intent(this, WelcomeActivity::class.java))
+                refreshList()
+            }
         }
     }
 
@@ -478,6 +491,81 @@ class SettingsDetailActivity : AppCompatActivity() {
             "RAGO Browser $version (Android)\n\n" +
                 "Per-tab WebViews with adblock, userscripts (GM_*), media sniffer, reader mode, translation, TTS, torrent streaming (libtorrent), DoH resolver tests, QR/OCR scanning and one-file backup.\n\n" +
                 "Independent implementation inspired by Soul Browser's feature set — no Soul code or assets. Passwords are stored locally only; the vault is not encrypted (see Settings → Security).")
+    }
+
+    /** Adaptive bottom-bar assignment with live preview (Bare toolbar-settings parity). */
+    private fun showBottomBarCatalogue() {
+        val slots = (RagoPrefs.str("bottomBarButtons", BottomBarCatalogue.DEFAULT)
+            .split(",").map { it.trim().lowercase() } + BottomBarCatalogue.DEFAULT.split(","))
+            .distinct().take(5).toMutableList()
+        while (slots.size < 5) slots.add("home")
+        val preview = TextView(this).apply {
+            textSize = 14f; setTextColor(0xFFAEBFE2.toInt()); setPadding(0, 0, 0, 16)
+        }
+        fun labels(): String = slots.joinToString(" · ") { BottomBarCatalogue.byId(it).short }
+        fun save() { RagoPrefs.setStr("bottomBarButtons", slots.joinToString(",")) }
+        val rowsBox = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        fun rebuildRows() {
+            preview.text = "Preview:  " + labels()
+            rowsBox.removeAllViews()
+            slots.forEachIndexed { index, id ->
+                val a = BottomBarCatalogue.byId(id)
+                val row = TextView(this@SettingsDetailActivity).apply {
+                    text = "Slot ${index + 1}:  ${a.icon} ${a.label}   ›"
+                    textSize = 15f; setTextColor(0xFFEEF2FF.toInt())
+                    setPadding(0, 28, 0, 28)
+                    isClickable = true
+                    setOnClickListener {
+                        val labelsArr = BottomBarCatalogue.ACTIONS.map { "${it.icon} ${it.label}" }.toTypedArray()
+                        val checked = BottomBarCatalogue.ACTIONS.indexOfFirst { it.id == slots[index] }.coerceAtLeast(0)
+                        AlertDialog.Builder(this@SettingsDetailActivity)
+                            .setTitle("Slot ${index + 1} action")
+                            .setSingleChoiceItems(labelsArr, checked) { dialog, which ->
+                                slots[index] = BottomBarCatalogue.ACTIONS[which].id
+                                save(); rebuildRows(); dialog.dismiss()
+                            }
+                            .setNegativeButton("Cancel", null).show()
+                    }
+                }
+                rowsBox.addView(row)
+            }
+        }
+        rebuildRows()
+        AlertDialog.Builder(this)
+            .setTitle("Bottom bar buttons")
+            .setMessage("Tap a slot to assign an action. Long-press a bar button for its secondary action; swipe along the bar to switch tabs.")
+            .setView(paddedBox(preview, rowsBox))
+            .setPositiveButton("Done") { _, _ -> refreshList() }
+            .show()
+    }
+
+    /** Launcher icon variants via activity-alias toggling (Light / Dark / Retro). */
+    private fun showAppIconPicker() {
+        val options = listOf("Light" to "", "Dark" to "Dark", "Retro" to "Retro")
+        val current = RagoPrefs.str("appIcon", "Light")
+        AlertDialog.Builder(this)
+            .setTitle("App icon")
+            .setSingleChoiceItems(options.map { it.first }.toTypedArray(),
+                options.indexOfFirst { it.first == current }.coerceAtLeast(0)) { dialog, which ->
+                val (label, suffix) = options[which]
+                applyAppIcon(suffix)
+                RagoPrefs.setStr("appIcon", label)
+                dialog.dismiss(); refreshList()
+                toast("Icon: $label (launcher may take a moment to refresh)")
+            }
+            .setNegativeButton("Cancel", null).show()
+    }
+
+    private fun applyAppIcon(suffix: String) {
+        try {
+            val pm = packageManager
+            listOf("", "Dark", "Retro").forEach { s ->
+                val cn = android.content.ComponentName(this, "app.rago.browser.SplashActivity$s")
+                val state = if (s == suffix) android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_ENABLED
+                    else android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_DISABLED
+                pm.setComponentEnabledSetting(cn, state, android.content.pm.PackageManager.DONT_KILL_APP)
+            }
+        } catch (_: Exception) { }
     }
 
     /* ── Helpers ────────────────────────────────────────────────── */

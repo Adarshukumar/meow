@@ -8,10 +8,17 @@ Soul APKs in `../../reports/rago-android/rea/`.
 
 ## Get the APK
 
-- **GitHub Release:** https://github.com/Adarshukumar/meow/releases/tag/v1.0.0-android
-  (`rago-v1.0.0-android.apk`, debug-signed so it installs directly;
+- **GitHub Release:** https://github.com/Adarshukumar/meow/releases/tag/v1.1.0-android
+  (`rago-v1.1.0-android.apk`, debug-signed so it installs directly;
   overwritten by CI with the latest build on every push)
-- **CI artifact:** Actions run → `rago-v1.0.0-android-debug-apk`
+- **CI artifact:** Actions run → `rago-v1.1.0-android-debug-apk`
+
+**v1.1.0 — Bare-aligned front-end:** animated opening splash, left slide-in
+tabs drawer (thumbnails/list), adaptive bottom bar (assign any action to any
+slot, long-press for secondary, swipe along the bar to switch tabs), settings
+regrouped as *Your Browser / Preferences & tools / Rago*, first-run
+Quick/Advanced welcome setup, app-icon variants (Light/Dark/Retro), and a
+fit-pages-to-width display mode.
 
 ## Build it yourself
 

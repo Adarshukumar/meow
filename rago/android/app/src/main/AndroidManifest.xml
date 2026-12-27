@@ -23,6 +23,45 @@
         android:theme="@style/Theme.Rago"
         android:usesCleartextTraffic="true">
 
+        <!-- Animated opener: launcher entry, forwards intents to MainActivity -->
+        <activity
+            android:name=".SplashActivity"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:label="RAGO Browser"
+            android:theme="@style/Theme.Rago.Splash">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Launcher icon variants (Settings → Rago → App icon) -->
+        <activity-alias
+            android:name=".SplashActivityDark"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_dark"
+            android:label="RAGO Browser"
+            android:targetActivity=".SplashActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".SplashActivityRetro"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_retro"
+            android:label="RAGO Browser"
+            android:targetActivity=".SplashActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
         <!-- Main browser: launcher + default-browser intents (Soul's WebLauncher) -->
         <activity
             android:name=".MainActivity"
@@ -30,10 +69,6 @@
             android:exported="true"
             android:launchMode="singleTask"
             android:windowSoftInputMode="adjustResize">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -52,6 +87,7 @@
             </intent-filter>
         </activity>
 
+        <activity android:name=".WelcomeActivity" android:exported="false" android:label="Welcome" />
         <activity android:name=".TabSwitcherActivity" android:exported="false" android:label="Tabs" />
         <activity android:name=".BookmarksActivity" android:exported="false" android:label="Bookmarks" />
         <activity android:name=".HistoryActivity" android:exported="false" android:label="History" />

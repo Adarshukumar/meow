@@ -65,7 +65,7 @@ class WebEngine(
             setSupportMultipleWindows(true)
             javaScriptCanOpenWindowsAutomatically = !RagoPrefs.blockPopups()
             loadWithOverviewMode = true
-            useWideViewPort = RagoPrefs.userAgent() == "desktop"
+            useWideViewPort = RagoPrefs.userAgent() == "desktop" || RagoPrefs.bool("fitToWidth")
             if (RagoPrefs.userAgent() == "desktop") userAgentString = DESKTOP_UA
             builtInZoomControls = true
             displayZoomControls = false
@@ -186,7 +186,7 @@ class WebEngine(
         }
         val ua = site.optString("ua", RagoPrefs.userAgent())
         wv.settings.userAgentString = if (ua == "desktop") DESKTOP_UA else null
-        wv.settings.useWideViewPort = ua == "desktop"
+        wv.settings.useWideViewPort = ua == "desktop" || RagoPrefs.bool("fitToWidth")
     }
 
     fun forgetTab(tabId: String) { tabSecret.remove(tabId) }

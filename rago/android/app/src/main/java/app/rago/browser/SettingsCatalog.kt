@@ -75,7 +75,7 @@ object SettingsCatalog {
             listOf(
                 sw("toolbarBottom", "Toolbar at bottom", false),
                 sw("showBottomBar", "Bottom bar", true),
-                txt("bottomBarButtons", "Bottom bar buttons (comma list)", "home,tabs,search,downloads,settings"),
+                act("bottomBarCatalogue", "Bottom bar buttons — assign actions"),
                 sw("handMode", "One-hand mode (side padding)", false),
                 sw("keepAwake", "Keep screen on while browsing", false),
                 sel("tabLayout", "Tab switcher layout", listOf("grid" to "Grid", "list" to "List"), "grid"),
@@ -115,6 +115,7 @@ object SettingsCatalog {
                 sw("dataSaver", "Data saver (cache-first loads)", false),
                 sw("adblockCosmetic", "Hide ad placeholders (cosmetic filtering)", true),
                 sw("autofill", "Autofill saved logins", true),
+                sw("fitToWidth", "Fit pages to phone width (keep my user-agent)", false),
                 act("siteHelp", "Per-site settings (🔒)")
             )
         ),
@@ -242,10 +243,50 @@ object SettingsCatalog {
                 act("backupImport", "Import backup"),
                 act("resetSettings", "Reset all settings"),
                 act("storageInfo", "Storage usage"),
-                act("appInfo", "About RAGO")
+                act("appInfo", "About RAGO"),
+                act("appIcon", "App icon (Light / Dark / Retro)"),
+                act("replayWelcome", "Replay welcome setup")
             )
         )
     )
 
     fun byId(id: String): Category = CATEGORIES.firstOrNull { it.id == id } ?: CATEGORIES.first()
+}
+
+/**
+ * Adaptive bottom-bar action catalogue (Bare parity): each of the 5 slots
+ * holds an action id (pref "bottomBarButtons", comma list); long-press runs
+ * the secondary action. Settings → Interface offers the assignment UI.
+ */
+object BottomBarCatalogue {
+
+    data class Action(val id: String, val label: String, val short: String, val icon: String, val secondary: String)
+
+    val DEFAULT = "home,tabs,search,downloads,settings"
+
+    val ACTIONS: List<Action> = listOf(
+        Action("home", "Home", "Home", "⌂", "newtab"),
+        Action("tabs", "Tabs drawer", "Tabs", "▦", "secrettab"),
+        Action("search", "Search", "Search", "⌕", "find"),
+        Action("downloads", "Files", "Files", "↓", "torrent"),
+        Action("settings", "Settings", "Set.", "⚙", "lock"),
+        Action("back", "Back", "Back", "‹", "forward"),
+        Action("forward", "Forward", "Fwd", "›", "back"),
+        Action("newtab", "New tab", "New", "＋", "secrettab"),
+        Action("secrettab", "Secret tab", "Secret", "🕶", "newtab"),
+        Action("find", "Find in page", "Find", "🔎", "search"),
+        Action("reload", "Reload", "Reload", "↻", "reader"),
+        Action("bookmarks", "Bookmarks", "Marks", "🔖", "history"),
+        Action("history", "History", "Hist.", "🕘", "downloads"),
+        Action("scripts", "Userscripts", "Scripts", "📜", "scan"),
+        Action("scan", "Scan QR/OCR", "Scan", "▣", "scripts"),
+        Action("reader", "Reader", "Reader", "📖", "listen"),
+        Action("translate", "Translate", "Transl.", "🌐", "reader"),
+        Action("listen", "Listen", "Listen", "🔊", "reader"),
+        Action("videos", "Videos", "Videos", "🎬", "downloads"),
+        Action("torrent", "Torrent", "Torrent", "🧲", "downloads"),
+        Action("lock", "Lock now", "Lock", "🔐", "settings")
+    )
+
+    fun byId(id: String): Action = ACTIONS.firstOrNull { it.id == id } ?: ACTIONS.first()
 }

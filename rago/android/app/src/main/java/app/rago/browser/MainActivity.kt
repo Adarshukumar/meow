@@ -38,6 +38,11 @@ import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.core.view.GravityCompat
+import androidx.drawerlayout.widget.DrawerLayout
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import android.widget.ImageView
 import app.rago.browser.databinding.ActivityMainBinding
 import org.json.JSONArray
 import org.json.JSONObject
@@ -69,6 +74,7 @@ class MainActivity : AppCompatActivity(), WebEngine.Host, TabSession.Host {
     private var lastTouchX = 0f
     private var lastTouchY = 0f
     private var fullscreenView: View? = null
+    private var drawerListMode = false
 
     private val closedTabs = mutableListOf<Pair<String, Boolean>>() // url → secret
     private val io = Executors.newCachedThreadPool { r -> Thread(r, "rago-main-io").apply { isDaemon = true } }
@@ -85,6 +91,7 @@ class MainActivity : AppCompatActivity(), WebEngine.Host, TabSession.Host {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
         TabSession.host = this
+        drawerListMode = RagoPrefs.bool("drawerList", false)
 
         applyToolbarPosition()
         applyBottomBarPrefs()
@@ -416,19 +423,14 @@ class MainActivity : AppCompatActivity(), WebEngine.Host, TabSession.Host {
         }
         binding.starButton.setOnClickListener { toggleBookmark() }
         binding.castButton.setOnClickListener { showCastDialog() }
-        binding.tabsButton.setOnClickListener {
-            startActivity(Intent(this, TabSwitcherActivity::class.java))
+        binding.tabsButton.setOnClickListener { openTabsDrawer() }
+        binding.tabsButton.setOnLongClickListener {
+            startActivity(Intent(this, TabSwitcherActivity::class.java)); true
         }
         binding.menuButton.setOnClickListener { showBrowserMenu(it) }
-        binding.bottomHome.setOnClickListener { showHome() }
-        binding.bottomTabs.setOnClickListener { startActivity(Intent(this, TabSwitcherActivity::class.java)) }
-        binding.bottomSearch.setOnClickListener {
-            showBrowser()
-            binding.omni.requestFocus()
-            binding.omni.selectAll()
-        }
-        binding.bottomFiles.setOnClickListener { startActivity(Intent(this, DownloadsActivity::class.java)) }
-        binding.bottomSettings.setOnClickListener { startActivity(Intent(this, SettingsActivity::class.java)) }
+        // Bottom bar slots are bound by the action catalogue (applyBottomBarPrefs).
+        wireBottomBarSwipe()
+        wireDrawer()
 
         binding.readerChip.setOnClickListener { openReader() }
         binding.translateChip.setOnClickListener { showTranslateDialog() }
@@ -844,30 +846,197 @@ class MainActivity : AppCompatActivity(), WebEngine.Host, TabSession.Host {
 
     private fun applyToolbarPosition() {
         if (!RagoPrefs.bool("toolbarBottom")) return
-        val root = binding.root as ViewGroup
         val toolbar = binding.toolbarRoot
-        root.removeView(toolbar)
-        // Insert above the bottom bar (last child).
-        root.addView(toolbar, (root.childCount - 1).coerceAtLeast(0))
+        val parent = toolbar.parent as? ViewGroup ?: return
+        val bottomIndex = parent.indexOfChild(binding.bottomBar)
+        if (bottomIndex > 0 && parent.indexOfChild(toolbar) < bottomIndex) {
+            parent.removeView(toolbar)
+            parent.addView(toolbar, bottomIndex - 1)
+        }
     }
 
     private fun applyBottomBarPrefs() {
         val show = RagoPrefs.bool("showBottomBar", true)
         binding.bottomBar.visibility = if (show) View.VISIBLE else View.GONE
         if (!show) return
-        val labels = RagoPrefs.str("bottomBarButtons", "home,tabs,search,downloads,settings")
-            .split(",").map { it.trim().lowercase() }
-        fun labelFor(key: String, def: String): String = if (key in labels) def else def.substringAfter(' ')
-        binding.bottomHome.text = labelFor("home", "⌂ Home")
-        binding.bottomTabs.text = labelFor("tabs", "▦ Tabs")
-        binding.bottomSearch.text = if ("search" in labels) "⌕ Search" else "⌕"
-        binding.bottomFiles.text = labelFor("downloads", "↓ Files")
-        binding.bottomSettings.text = labelFor("settings", "⚙ Settings")
+        val ids = bottomBarIds()
+        val slots = listOf(binding.bottomHome, binding.bottomTabs, binding.bottomSearch, binding.bottomFiles, binding.bottomSettings)
+        slots.forEachIndexed { index, btn ->
+            val action = BottomBarCatalogue.byId(ids.getOrElse(index) { "home" })
+            btn.text = "${action.icon} ${action.short}"
+            btn.textSize = 10f
+            btn.setOnClickListener { performBottomAction(action.id) }
+            btn.setOnLongClickListener { performBottomAction(action.secondary); true }
+        }
+    }
+
+    private fun bottomBarIds(): List<String> =
+        (RagoPrefs.str("bottomBarButtons", BottomBarCatalogue.DEFAULT)
+            .split(",").map { it.trim().lowercase() } + BottomBarCatalogue.DEFAULT.split(","))
+            .distinct().take(5)
+
+    /** Adaptive bottom-bar catalogue actions (Bare parity): tap = primary, long-press = secondary. */
+    private fun performBottomAction(id: String) {
+        when (id) {
+            "home" -> showHome()
+            "tabs" -> openTabsDrawer()
+            "search" -> { showBrowser(); binding.omni.requestFocus(); binding.omni.selectAll() }
+            "downloads" -> startActivity(Intent(this, DownloadsActivity::class.java))
+            "settings" -> startActivity(Intent(this, SettingsActivity::class.java))
+            "back" -> TabSession.active()?.webView?.goBack()
+            "forward" -> TabSession.active()?.webView?.goForward()
+            "reload" -> TabSession.active()?.webView?.reload()
+            "newtab" -> createTab(secret = false)
+            "secrettab" -> if (RagoPrefs.bool("secretTabs", true)) createTab(secret = true)
+                else onToast("Secret tabs are off (Settings → Tabs)")
+            "find" -> showFindDialog()
+            "bookmarks" -> startActivity(Intent(this, BookmarksActivity::class.java))
+            "history" -> startActivity(Intent(this, HistoryActivity::class.java))
+            "scripts" -> startActivity(Intent(this, ScriptsActivity::class.java))
+            "scan" -> startActivity(Intent(this, ScanActivity::class.java))
+            "reader" -> openReader()
+            "translate" -> showTranslateDialog()
+            "listen" -> toggleListen()
+            "videos" -> showMediaSheet()
+            "torrent" -> openTorrent("")
+            "lock" -> lockNow()
+        }
+    }
+
+    /** Swipe along the bottom bar to switch tabs (Bare gesture parity). */
+    private fun wireBottomBarSwipe() {
+        var startX = 0f
+        binding.bottomBar.setOnTouchListener { _, ev ->
+            when (ev.action) {
+                MotionEvent.ACTION_DOWN -> startX = ev.x
+                MotionEvent.ACTION_UP -> {
+                    if (!RagoPrefs.bool("gestures", true) || !RagoPrefs.bool("swipeTabs", true)) return@setOnTouchListener false
+                    val dx = ev.x - startX
+                    if (kotlin.math.abs(dx) > 180 && TabSession.tabs.size >= 2) {
+                        val tabs = TabSession.tabs
+                        val i = tabs.indexOfFirst { it.id == TabSession.activeId }
+                        val next = tabs.getOrNull((i + if (dx < 0) 1 else -1 + tabs.size) % tabs.size)
+                        if (next != null) activateTab(next.id)
+                    }
+                }
+            }
+            false
+        }
+    }
+
+    /* ── Tabs drawer (Bare vertical drawer parity) ──────────────── */
+
+    private fun wireDrawer() {
+        binding.drawerNewBtn.setOnClickListener { createTab(secret = false); closeTabsDrawer() }
+        binding.drawerSecretBtn.setOnClickListener {
+            if (RagoPrefs.bool("secretTabs", true)) { createTab(secret = true); closeTabsDrawer() }
+            else onToast("Secret tabs are off (Settings → Tabs)")
+        }
+        binding.drawerCloseAllBtn.setOnClickListener { closeAllTabs(); closeTabsDrawer() }
+        binding.drawerModeBtn.setOnClickListener {
+            drawerListMode = !drawerListMode
+            RagoPrefs.setBool("drawerList", drawerListMode)
+            updateDrawerModeLabel()
+            refreshDrawer()
+        }
+        binding.drawerRoot.addDrawerListener(object : DrawerLayout.DrawerListener {
+            override fun onDrawerOpened(drawerView: View) { refreshDrawer() }
+            override fun onDrawerClosed(drawerView: View) { }
+            override fun onDrawerSlide(drawerView: View, slideOffset: Float) { }
+            override fun onDrawerStateChanged(newState: Int) { }
+        })
+        updateDrawerModeLabel()
+    }
+
+    private fun updateDrawerModeLabel() {
+        binding.drawerModeBtn.text = if (drawerListMode) "☰ List" else "▦ Grid"
+    }
+
+    private fun openTabsDrawer() {
+        refreshDrawer()
+        binding.drawerRoot.openDrawer(GravityCompat.START)
+    }
+
+    private fun closeTabsDrawer() {
+        binding.drawerRoot.closeDrawer(GravityCompat.START)
+    }
+
+    private fun refreshDrawer() {
+        val items = TabSession.snapshot().sortedByDescending { it.pinned }
+        val secretCount = items.count { it.secret }
+        binding.drawerMeta.text = "${items.size} tab(s)" + if (secretCount > 0) " · $secretCount secret (🕶)" else ""
+        binding.drawerList.layoutManager = LinearLayoutManager(this)
+        binding.drawerList.adapter = DrawerAdapter(items)
+    }
+
+    private inner class DrawerHolder(
+        val root: LinearLayout, val thumb: ImageView, val title: TextView, val host: TextView, val close: TextView
+    ) : RecyclerView.ViewHolder(root)
+
+    private inner class DrawerAdapter(private val items: List<TabInfo>) : RecyclerView.Adapter<DrawerHolder>() {
+        override fun getItemCount() = items.size
+        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): DrawerHolder {
+            val root = LinearLayout(this@MainActivity).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+                setBackgroundColor(0xFF121A2C.toInt())
+                setPadding(dp(12), dp(10), dp(12), dp(10))
+                layoutParams = RecyclerView.LayoutParams(-1, -2).apply { setMargins(8, 4, 8, 4) }
+            }
+            val thumb = ImageView(this@MainActivity).apply {
+                layoutParams = LinearLayout.LayoutParams(dp(84), dp(56))
+                scaleType = ImageView.ScaleType.CENTER_CROP
+                background = getDrawable(R.drawable.chip_bg)
+            }
+            val texts = LinearLayout(this@MainActivity).apply {
+                orientation = LinearLayout.VERTICAL
+                layoutParams = LinearLayout.LayoutParams(0, -2, 1f).apply { marginStart = dp(10) }
+            }
+            val title = TextView(this@MainActivity).apply {
+                textSize = 14f; setTextColor(0xFFEEF2FF.toInt()); maxLines = 1
+                ellipsize = android.text.TextUtils.TruncateAt.END
+            }
+            val host = TextView(this@MainActivity).apply {
+                textSize = 11f; setTextColor(0xFF9AA7C2.toInt()); maxLines = 1
+            }
+            texts.addView(title); texts.addView(host)
+            val close = TextView(this@MainActivity).apply {
+                text = "✕"; textSize = 14f; setTextColor(0xFF9AA7C2.toInt())
+                setPadding(dp(10), dp(10), dp(10), dp(10)); gravity = Gravity.CENTER
+            }
+            root.addView(thumb); root.addView(texts); root.addView(close)
+            return DrawerHolder(root, thumb, title, host, close)
+        }
+        override fun onBindViewHolder(holder: DrawerHolder, position: Int) {
+            val tab = items[position]
+            val active = tab.id == TabSession.activeId
+            holder.title.text = (if (tab.pinned) "📌 " else "") + (if (tab.secret) "🕶 " else "") +
+                tab.title.ifBlank { "New tab" }
+            holder.title.setTypeface(
+                holder.title.typeface,
+                if (active) android.graphics.Typeface.BOLD else android.graphics.Typeface.NORMAL
+            )
+            holder.host.text = tab.host.ifBlank { "Home" }
+            holder.thumb.visibility = if (drawerListMode) View.GONE else View.VISIBLE
+            if (tab.thumb != null) holder.thumb.setImageBitmap(tab.thumb) else holder.thumb.setImageDrawable(null)
+            holder.root.setOnClickListener { activateTab(tab.id); closeTabsDrawer() }
+            holder.root.setOnLongClickListener { anchor ->
+                val live = TabSession.find(tab.id) ?: return@setOnLongClickListener true
+                val popup = PopupMenu(this@MainActivity, anchor)
+                popup.menu.add(if (live.pinned) "Unpin tab" else "Pin tab")
+                    .setOnMenuItemClickListener { live.pinned = !live.pinned; refreshDrawer(); true }
+                popup.menu.add("Close tab")
+                    .setOnMenuItemClickListener { closeTabById(tab.id); refreshDrawer(); true }
+                popup.show()
+                true
+            }
+            holder.close.setOnClickListener { closeTabById(tab.id); refreshDrawer() }
+        }
     }
 
     private fun applyHandMode() {
         val pad = if (RagoPrefs.bool("handMode")) dp(56) else 0
-        binding.root.setPadding(pad, 0, pad, 0)
+        binding.shellRoot.setPadding(pad, 0, pad, 0)
     }
 
     private fun applyNightFilter() {
@@ -942,6 +1111,7 @@ class MainActivity : AppCompatActivity(), WebEngine.Host, TabSession.Host {
         }
         if (keyCode == KeyEvent.KEYCODE_MENU) { showBrowserMenu(binding.menuButton); return true }
         if (keyCode == KeyEvent.KEYCODE_BACK) {
+            if (binding.drawerRoot.isDrawerOpen(GravityCompat.START)) { closeTabsDrawer(); return true }
             if (fullscreenView != null) { onFullscreenHide(); return true }
             val tab = TabSession.active()
             if (!isHomeVisible && tab != null && tab.webView.canGoBack()) { tab.webView.goBack(); return true }

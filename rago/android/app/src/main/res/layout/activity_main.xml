@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<DrawerLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/drawerRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+<LinearLayout
+    android:id="@+id/shellRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#0B0F19"
@@ -118,3 +124,93 @@
         <Button android:id="@+id/bottomSettings" style="@style/Widget.Material3.Button.TextButton" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="⚙ Settings" android:textColor="#9AA7C2" />
     </LinearLayout>
 </LinearLayout>
+    <!-- Bare-style vertical tabs drawer (slides from the left) -->
+    <LinearLayout
+        android:id="@+id/tabsDrawer"
+        android:layout_width="300dp"
+        android:layout_height="match_parent"
+        android:layout_gravity="start"
+        android:background="#0B0F19"
+        android:elevation="8dp"
+        android:orientation="vertical">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:padding="14dp">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Tabs"
+                android:textColor="#EEF2FF"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+            <TextView
+                android:id="@+id/drawerModeBtn"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/chip_bg"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="8dp"
+                android:text="▦ Grid"
+                android:textColor="#AEBFE2"
+                android:textSize="12sp" />
+        </LinearLayout>
+        <TextView
+            android:id="@+id/drawerMeta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="14dp"
+            android:paddingBottom="8dp"
+            android:textColor="#66738D"
+            android:textSize="12sp" />
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/drawerList"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:padding="10dp">
+            <TextView
+                android:id="@+id/drawerNewBtn"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/chip_bg"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="10dp"
+                android:text="＋ New"
+                android:textColor="#EEF2FF"
+                android:textSize="13sp" />
+            <TextView
+                android:id="@+id/drawerSecretBtn"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/chip_bg"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="10dp"
+                android:text="🕶 Secret"
+                android:textColor="#EEF2FF"
+                android:textSize="13sp" />
+            <TextView
+                android:id="@+id/drawerCloseAllBtn"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/chip_bg"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="10dp"
+                android:text="Close all"
+                android:textColor="#FB7185"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </LinearLayout>
+</DrawerLayout>
