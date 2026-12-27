@@ -33,7 +33,7 @@ class RagoDb(context: Context) : SQLiteOpenHelper(context, "ragoDB", null, DB_VE
         val v = ContentValues().apply {
             put("name", name); put("url", url); put("folderId", folderId); put("ts", System.currentTimeMillis())
         }
-        return writableDatabase.insertWithOnConflict("bookmarks", null, v, android.content.ContentValues.CONFLICT_REPLACE)
+        return writableDatabase.insertWithOnConflict("bookmarks", null, v, SQLiteDatabase.CONFLICT_REPLACE)
     }
 
     /** Returns true if a bookmark was removed. */
@@ -129,7 +129,7 @@ class RagoDb(context: Context) : SQLiteOpenHelper(context, "ragoDB", null, DB_VE
         val v = ContentValues().apply {
             put("id", managerId); put("name", name); put("url", url); put("mime", mime); put("ts", System.currentTimeMillis())
         }
-        writableDatabase.insertWithOnConflict("downloads", null, v, android.content.ContentValues.CONFLICT_REPLACE)
+        writableDatabase.insertWithOnConflict("downloads", null, v, SQLiteDatabase.CONFLICT_REPLACE)
     }
 
     fun downloads(): List<DownloadEntry> {

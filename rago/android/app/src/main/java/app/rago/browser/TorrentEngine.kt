@@ -1,19 +1,21 @@
 package app.rago.browser
 
 import android.content.Context
-import org.frostwire.jlibtorrent.SessionManager
+import com.frostwire.jlibtorrent.SessionManager
+import com.frostwire.jlibtorrent.TorrentInfo
 import java.io.File
+import java.util.concurrent.Executors
 
 /**
- * Torrent streaming/downloads via FrostWire's jlibtorrent (the same native
- * engine family Soul ships: libjlibtorrent-1.2.x.so). This file is the one
- * place that touches the libtorrent API — SessionManager's high-level
- * download() with a DownloadListener — so the rest of the app (UI in
- * TorrentActivity, playback in PlayerActivity) stays engine-agnostic.
+ * Torrent streaming/downloads via FrostWire's jlibtorrent 2.1.x
+ * (com.frostwire:jlibtorrent from dl.frostwire.com/maven — the same
+ * native engine family Soul ships, newer libtorrent 2.x core).
  *
- * Flow mirrors the web build: magnet → metadata + pieces stream into the
- * app's torrent directory → finished files play in PlayerActivity or save
- * from the Downloads list.
+ * The 1.2.x high-level DownloadListener API was removed upstream in 2.x,
+ * so this engine drives SessionManager directly:
+ *   fetchMagnet(metadata) → TorrentInfo → download(dir) → poll TorrentStatus.
+ * Pieces stream into the app's torrent directory while downloading;
+ * finished files play in PlayerActivity or save from the Downloads list.
  */
 object TorrentEngine {
 
@@ -22,6 +24,7 @@ object TorrentEngine {
         private set
 
     private var manager: SessionManager? = null
+    private val io = Executors.newSingleThreadExecutor { r -> Thread(r, "rago-torrent").apply { isDaemon = true } }
 
     fun downloadDir(context: Context): File {
         val base = context.getExternalFilesDir("torrent") ?: File(context.filesDir, "torrent")
@@ -37,7 +40,7 @@ object TorrentEngine {
         return m
     }
 
-    /** Start (or resume) a magnet download. [onUpdate] fires on the UI thread. */
+    /** Start (or resume) a magnet download. [onUpdate] fires with status text. */
     fun startMagnet(context: Context, magnet: String, onUpdate: (String) -> Unit) {
         val uri = magnet.trim()
         if (!uri.startsWith("magnet:?")) {
@@ -45,33 +48,48 @@ object TorrentEngine {
             return
         }
         val dir = downloadDir(context)
-        val listener = object : SessionManager.DownloadListener {
-            override fun onTorrentChange(data: SessionManager.TorrentChangeData) {
-                val msg = "Torrent: $data"
+        io.execute {
+            try {
+                val sm = session()
+                lastStatus = "Fetching metadata…"
+                onUpdate(lastStatus)
+                val bytes = sm.fetchMagnet(uri, 120, dir)
+                val ti = TorrentInfo(bytes)
+                lastStatus = "Metadata received — connecting to peers…"
+                onUpdate(lastStatus)
+                sm.download(ti, dir)
+                var ticks = 0
+                while (true) {
+                    val msg = try {
+                        val handle = sm.find(ti)
+                        if (handle == null) {
+                            "Waiting for torrent session…"
+                        } else {
+                            val st = handle.status()
+                            val pct = (st.progress() * 100).toInt()
+                            when {
+                                st.progress() >= 1f -> "Complete ✓ ${st.name()}"
+                                st.progress() <= 0f -> "Connecting to peers · ${formatRate(st.downloadRate())}"
+                                else -> "Downloading $pct% · ${formatRate(st.downloadRate())} · ${formatSize(st.totalDownload())} received"
+                            }
+                        }
+                    } catch (_: Exception) {
+                        "Waiting for torrent session…"
+                    }
+                    lastStatus = msg
+                    onUpdate(msg)
+                    if (msg.startsWith("Complete")) break
+                    if (++ticks > 1800) {
+                        onUpdate("Still running — files stream into the torrent folder")
+                        break
+                    }
+                    Thread.sleep(2000)
+                }
+            } catch (e: Exception) {
+                val msg = "Torrent error: ${e.message ?: "unknown"}"
                 lastStatus = msg
                 onUpdate(msg)
             }
-
-            override fun onDataDownloaded(data: SessionManager.DataDownloadData) {
-                val msg = "Downloading… $data"
-                lastStatus = msg
-                onUpdate(msg)
-            }
-
-            override fun onDownloadComplete(data: SessionManager.DownloadData) {
-                val msg = "Complete: $data"
-                lastStatus = msg
-                onUpdate(msg)
-            }
-        }
-        try {
-            session().download(uri, dir, listener)
-            lastStatus = "Fetching metadata & peers…"
-            onUpdate(lastStatus)
-        } catch (e: Exception) {
-            val msg = "Couldn't start torrent: ${e.message}"
-            lastStatus = msg
-            onUpdate(msg)
         }
     }
 
@@ -86,4 +104,14 @@ object TorrentEngine {
         manager = null
         lastStatus = "Stopped"
     }
+
+    private fun formatSize(bytes: Long): String {
+        if (bytes <= 0) return "0 B"
+        val units = arrayOf("B", "KB", "MB", "GB")
+        var v = bytes.toDouble(); var i = 0
+        while (v >= 1024 && i < 3) { v /= 1024; i++ }
+        return "${if (v >= 10 || i == 0) v.toInt().toString() else String.format("%.1f", v)} ${units[i]}"
+    }
+
+    private fun formatRate(bytesPerSec: Int): String = "${formatSize(bytesPerSec.toLong())}/s"
 }

@@ -131,7 +131,7 @@ class SettingsDetailActivity : AppCompatActivity() {
             holder.titleView.text = row.title
             holder.subView.text = subtitle(row)
             val root = holder.itemView as LinearLayout
-            root.removeViews(1) // drop previous trailing control (switch / chevron)
+            if (root.childCount > 1) root.removeViews(1, root.childCount - 1) // drop previous trailing control
             root.setOnClickListener(null)
             when (row.kind) {
                 SettingsCatalog.Kind.SWITCH -> {

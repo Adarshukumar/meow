@@ -117,7 +117,7 @@ class ScanActivity : AppCompatActivity() {
                         proxy.close()
                         return@setAnalyzer
                     }
-                    val input = InputImage.fromMediaImage(mediaImage, proxy.imageInfo.rotation)
+                    val input = InputImage.fromMediaImage(mediaImage, proxy.imageInfo.rotationDegrees)
                     scanner.process(input)
                         .addOnSuccessListener { codes ->
                             codes.firstOrNull()?.rawValue?.let { showResult(it) }
