@@ -10,6 +10,8 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        // FrostWire's own Maven repo (jlibtorrent is not on Maven Central)
+        maven { url = uri("https://dl.frostwire.com/maven") }
     }
 }
 rootProject.name = "RAGO"

@@ -60,5 +60,10 @@ dependencies {
 
     // Torrent streaming engine (same native lib family Soul ships).
     // TorrentEngine wraps its high-level SessionManager API in one file.
-    implementation("org.frostwire:jlibtorrent:1.2.19.0")
+    // libtorrent via FrostWire's Maven repo (dl.frostwire.com/maven, see settings.gradle.kts).
+    // Core + per-ABI native jars (x86 32-bit omitted: modern devices/emulators are 64-bit).
+    implementation("com.frostwire:jlibtorrent:2.1.3.5")
+    implementation("com.frostwire:jlibtorrent-android-arm64:2.1.3.5")
+    implementation("com.frostwire:jlibtorrent-android-arm:2.1.3.5")
+    implementation("com.frostwire:jlibtorrent-android-x86_64:2.1.3.5")
 }
