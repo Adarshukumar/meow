@@ -1,9 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Mirrors Soul Browser's permission posture (audited in ../../reports):
-         network, storage for downloads, camera/mic for scan & media,
-         notifications for the download service. No QUERY_ALL_PACKAGES. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
@@ -15,6 +12,7 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
 
     <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
 
     <application
         android:name=".RagoApp"
@@ -25,10 +23,10 @@
         android:theme="@style/Theme.Rago"
         android:usesCleartextTraffic="true">
 
-        <!-- Main browser activity: launcher + default-browser VIEW handling -->
+        <!-- Main browser: launcher + default-browser intents (Soul's WebLauncher) -->
         <activity
             android:name=".MainActivity"
-            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout|uiMode"
             android:exported="true"
             android:launchMode="singleTask"
             android:windowSoftInputMode="adjustResize">
@@ -54,11 +52,36 @@
             </intent-filter>
         </activity>
 
-        <!-- QR / barcode + OCR scanner -->
-        <activity
-            android:name=".ScanActivity"
+        <activity android:name=".TabSwitcherActivity" android:exported="false" android:label="Tabs" />
+        <activity android:name=".BookmarksActivity" android:exported="false" android:label="Bookmarks" />
+        <activity android:name=".HistoryActivity" android:exported="false" android:label="History" />
+        <activity android:name=".DownloadsActivity" android:exported="false" android:label="Downloads" />
+        <activity android:name=".ScriptsActivity" android:exported="false" android:label="Userscripts" />
+        <activity android:name=".ScriptEditorActivity" android:exported="false" android:label="Script editor" />
+        <activity android:name=".SettingsActivity" android:exported="false" android:label="Settings" />
+        <activity android:name=".SettingsDetailActivity" android:exported="false" android:label="Settings" />
+        <activity android:name=".PasswordsActivity" android:exported="false" android:label="Passwords" />
+        <activity android:name=".AdHostsActivity" android:exported="false" android:label="Adblock hosts" />
+        <activity android:name=".LockActivity" android:exported="false" android:label="Unlock RAGO"
+            android:excludeFromRecents="true" />
+        <activity android:name=".ScanActivity" android:exported="false" android:label="Scan" />
+        <activity android:name=".ImageViewerActivity" android:exported="false" android:label="Image" />
+        <activity android:name=".PlayerActivity" android:exported="false" android:label="Player"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout"
+            android:supportsPictureInPicture="true" />
+        <activity android:name=".TorrentActivity" android:exported="false" android:label="Torrent" />
+        <activity android:name=".ReaderActivity" android:exported="false" android:label="Reader" />
+
+        <!-- Scoped file sharing (app-private dirs only — no broad storage roots) -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.files"
             android:exported="false"
-            android:label="Scan" />
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
 
         <!-- Foreground download service (Soul's MainDownSvc pattern) -->
         <service

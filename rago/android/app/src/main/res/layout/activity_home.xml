@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/homeScroll"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0B0F19"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:id="@+id/homeRoot"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="22dp">
+
+        <TextView android:id="@+id/homeGreeting" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:text="Good evening" android:textColor="#7C5CFF" android:textSize="30sp" android:textStyle="bold" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:text="What shall we explore?" android:textColor="#9AA7C2" android:textSize="14sp" />
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="46dp" android:layout_marginTop="18dp" android:background="@drawable/omni_bg" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="16dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="⌕" android:textColor="#9AA7C2" android:textSize="18sp" />
+            <EditText android:id="@+id/homeSearch" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@null" android:hint="Search the web…" android:imeOptions="actionSearch" android:paddingStart="10dp" android:singleLine="true" android:textColor="#EEF2FF" android:textColorHint="#66738D" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/heroChips" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:gravity="center" android:orientation="horizontal" />
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="26dp" android:gravity="center_vertical" android:orientation="horizontal">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Quick access" android:textColor="#EEF2FF" android:textSize="16sp" android:textStyle="bold" />
+            <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+            <TextView android:id="@+id/editQuickBtn" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Edit" android:textColor="#22D3EE" android:textSize="13sp" android:textStyle="bold" />
+        </LinearLayout>
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/quickGrid" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:nestedScrollingEnabled="false" />
+
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="26dp" android:text="Widgets" android:textColor="#EEF2FF" android:textSize="16sp" android:textStyle="bold" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:orientation="horizontal">
+            <LinearLayout android:id="@+id/widgetLight" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:background="@drawable/widget_light_bg" android:orientation="vertical" android:padding="14dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="R  Bookmarks" android:textColor="#14202E" android:textStyle="bold" />
+                <LinearLayout android:id="@+id/widgetListLight" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="vertical" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/widgetDark" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:layout_weight="1" android:background="@drawable/widget_dark_bg" android:orientation="vertical" android:padding="14dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="R  Bookmarks" android:textColor="#E8EEFF" android:textStyle="bold" />
+                <LinearLayout android:id="@+id/widgetListDark" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="vertical" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="46dp" android:layout_marginTop="10dp" android:background="@drawable/omni_bg" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="16dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="⌕" android:textColor="#9AA7C2" />
+            <EditText android:id="@+id/widgetSearch" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@null" android:hint="Search with RAGO…" android:imeOptions="actionSearch" android:paddingStart="10dp" android:singleLine="true" android:textColor="#EEF2FF" android:textColorHint="#66738D" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="26dp" android:gravity="center_vertical" android:orientation="horizontal">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Top stories" android:textColor="#EEF2FF" android:textSize="16sp" android:textStyle="bold" />
+            <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+            <TextView android:id="@+id/newsRefreshBtn" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Refresh" android:textColor="#22D3EE" android:textSize="13sp" android:textStyle="bold" />
+        </LinearLayout>
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/newsGrid" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:nestedScrollingEnabled="false" />
+
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="26dp" android:text="Continue" android:textColor="#EEF2FF" android:textSize="16sp" android:textStyle="bold" />
+        <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp">
+            <LinearLayout android:id="@+id/continueRow" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" />
+        </HorizontalScrollView>
+
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="34dp" android:gravity="center" android:text="RAGO Browser v1.0.0 · Tabs · Adblock · Userscripts · Torrent · DoH · OCR · QR · TTS · Cast" android:textColor="#66738D" android:textSize="12sp" />
+    </LinearLayout>
+</ScrollView>

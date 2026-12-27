@@ -2,81 +2,119 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="#0B0F19">
+    android:background="#0B0F19"
+    android:orientation="vertical">
 
-    <!-- Toolbar -->
     <LinearLayout
+        android:id="@+id/toolbarRoot"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:padding="8dp">
-        <ImageButton android:id="@+id/backButton" android:layout_width="40dp" android:layout_height="40dp" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Back" android:src="@android:drawable/ic_media_previous" />
-        <ImageButton android:id="@+id/forwardButton" android:layout_width="40dp" android:layout_height="40dp" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Forward" android:src="@android:drawable/ic_media_next" />
-        <ImageButton android:id="@+id/reloadButton" android:layout_width="40dp" android:layout_height="40dp" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Reload" android:src="@android:drawable/ic_menu_revert" />
-        <EditText
-            android:id="@+id/omni"
-            android:layout_width="0dp"
-            android:layout_height="44dp"
-            android:layout_weight="1"
-            android:background="@drawable/omni_bg"
-            android:hint="@string/hint_omni"
-            android:imeOptions="actionGo"
-            android:paddingHorizontal="14dp"
-            android:singleLine="true"
-            android:textColor="#EEF2FF"
-            android:textColorHint="#9AA7C2" />
-        <ImageButton android:id="@+id/starButton" android:layout_width="40dp" android:layout_height="40dp" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Bookmark" android:src="@android:drawable/btn_star_big_on" />
-        <ImageButton android:id="@+id/tabsButton" android:layout_width="40dp" android:layout_height="40dp" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Tabs" android:src="@android:drawable/ic_menu_agenda" />
-        <ImageButton android:id="@+id/menuButton" android:layout_width="40dp" android:layout_height="40dp" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Menu" android:src="@android:drawable/ic_menu_more" />
-    </LinearLayout>
+        android:background="#101726"
+        android:orientation="vertical"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        android:paddingTop="8dp">
 
-    <ProgressBar android:id="@+id/loadBar"
-        style="?android:attr/progressBarStyleHorizontal"
-        android:layout_width="match_parent"
-        android:layout_height="3dp"
-        android:max="100" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageButton android:id="@+id/backButton" android:layout_width="38dp" android:layout_height="38dp" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Back" android:src="@android:drawable/ic_media_previous" />
+            <ImageButton android:id="@+id/forwardButton" android:layout_width="38dp" android:layout_height="38dp" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Forward" android:src="@android:drawable/ic_media_next" />
+            <ImageButton android:id="@+id/reloadButton" android:layout_width="38dp" android:layout_height="38dp" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Reload" android:src="@android:drawable/ic_menu_revert" />
+
+            <LinearLayout
+                android:id="@+id/omniWrap"
+                android:layout_width="0dp"
+                android:layout_height="42dp"
+                android:layout_weight="1"
+                android:background="@drawable/omni_bg"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="10dp"
+                android:paddingEnd="6dp">
+                <TextView android:id="@+id/lockIcon" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🔒" android:textSize="11sp" android:paddingEnd="6dp" />
+                <AutoCompleteTextView
+                    android:id="@+id/omni"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@null"
+                    android:hint="Search or type a URL"
+                    android:imeOptions="actionGo"
+                    android:inputType="textUri"
+                    android:paddingEnd="6dp"
+                    android:singleLine="true"
+                    android:textColor="#EEF2FF"
+                    android:textColorHint="#66738D"
+                    android:textSize="15sp" />
+                <TextView android:id="@+id/omniGo" android:layout_width="wrap_content" android:layout_height="30dp" android:background="@drawable/chip_bg" android:gravity="center" android:paddingHorizontal="12dp" android:text="Go" android:textColor="#FFFFFF" android:textSize="13sp" android:textStyle="bold" />
+            </LinearLayout>
+
+            <ImageButton android:id="@+id/starButton" android:layout_width="38dp" android:layout_height="38dp" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Bookmark" android:src="@android:drawable/btn_star_big_on" />
+            <TextView android:id="@+id/castButton" android:layout_width="38dp" android:layout_height="38dp" android:gravity="center" android:text="▣" android:textColor="#9AA7C2" android:textSize="18sp" />
+            <Button android:id="@+id/tabsButton" android:layout_width="38dp" android:layout_height="38dp" android:text="1" android:textColor="#EEF2FF" android:textSize="14sp" style="?attr/materialButtonOutlinedStyle" />
+            <ImageButton android:id="@+id/menuButton" android:layout_width="38dp" android:layout_height="38dp" android:background="?attr/selectableItemBackgroundBorderless" android:contentDescription="Menu" android:src="@android:drawable/ic_menu_more" />
+        </LinearLayout>
+
+        <ProgressBar android:id="@+id/loadBar"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="3dp"
+            android:layout_marginTop="6dp"
+            android:max="100"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/siteBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingVertical="8dp"
+            android:visibility="gone">
+            <TextView android:id="@+id/adblockBadge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/chip_bg" android:paddingHorizontal="9dp" android:paddingVertical="4dp" android:text="ADBLOCK ON" android:textColor="#FFFFFF" android:textSize="10sp" android:textStyle="bold" />
+            <TextView android:id="@+id/siteHost" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:layout_weight="1" android:ellipsize="end" android:maxLines="1" android:textColor="#9AA7C2" android:textSize="13sp" />
+            <TextView android:id="@+id/readerChip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/chip_bg" android:paddingHorizontal="11dp" android:paddingVertical="6dp" android:text="Reader" android:textColor="#EEF2FF" android:textSize="12sp" />
+            <TextView android:id="@+id/translateChip" android:layout_marginStart="6dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/chip_bg" android:paddingHorizontal="11dp" android:paddingVertical="6dp" android:text="Translate" android:textColor="#EEF2FF" android:textSize="12sp" />
+            <TextView android:id="@+id/ttsChip" android:layout_marginStart="6dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/chip_bg" android:paddingHorizontal="11dp" android:paddingVertical="6dp" android:text="Listen" android:textColor="#EEF2FF" android:textSize="12sp" />
+            <TextView android:id="@+id/sniffChip" android:layout_marginStart="6dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/chip_bg" android:paddingHorizontal="11dp" android:paddingVertical="6dp" android:text="Videos 0" android:textColor="#EEF2FF" android:textSize="12sp" />
+        </LinearLayout>
+    </LinearLayout>
 
     <TextView android:id="@+id/secretBanner"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="#3A2A08"
+        android:background="#2A1D05"
         android:padding="8dp"
         android:text="🕶 Secret tab — nothing is saved from this tab"
         android:textColor="#FBBF24"
+        android:textSize="13sp"
         android:visibility="gone" />
 
     <FrameLayout
-        android:id="@+id/frameContainer"
+        android:id="@+id/contentRoot"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1">
-        <LinearLayout android:id="@+id/homeContainer"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:padding="24dp"
-            android:visibility="gone">
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="R" android:textColor="#FFFFFF" android:textSize="44sp" android:textStyle="bold" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:text="RAGO Browser" android:textColor="#9AA7C2" android:textSize="16sp" />
-        </LinearLayout>
+        <FrameLayout android:id="@+id/frameContainer" android:layout_width="match_parent" android:layout_height="match_parent" />
+        <FrameLayout android:id="@+id/homeContainer" android:layout_width="match_parent" android:layout_height="match_parent" android:visibility="gone" />
     </FrameLayout>
 
-    <!-- Bottom bar (Soul-style thumb zone) -->
     <LinearLayout
+        android:id="@+id/bottomBar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:background="#101726"
         android:gravity="center"
         android:orientation="horizontal"
         android:padding="6dp">
-        <Button android:id="@+id/bottomHome" style="?attr/materialButtonTextButtonStyle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Home" />
-        <Button android:id="@+id/bottomTabs" style="?attr/materialButtonTextButtonStyle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Tabs" />
-        <Button android:id="@+id/bottomSearch" style="?attr/materialButtonTextButtonStyle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Search" />
-        <Button android:id="@+id/bottomFiles" style="?attr/materialButtonTextButtonStyle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Files" />
-        <Button android:id="@+id/bottomSettings" style="?attr/materialButtonTextButtonStyle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Settings" />
+        <Button android:id="@+id/bottomHome" style="?attr/materialButtonTextButtonStyle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="⌂ Home" android:textColor="#9AA7C2" />
+        <Button android:id="@+id/bottomTabs" style="?attr/materialButtonTextButtonStyle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="▦ Tabs" android:textColor="#9AA7C2" />
+        <Button android:id="@+id/bottomSearch" style="?attr/materialButtonTextButtonStyle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="⌕" android:textColor="#FFFFFF" />
+        <Button android:id="@+id/bottomFiles" style="?attr/materialButtonTextButtonStyle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="↓ Files" android:textColor="#9AA7C2" />
+        <Button android:id="@+id/bottomSettings" style="?attr/materialButtonTextButtonStyle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="⚙ Settings" android:textColor="#9AA7C2" />
     </LinearLayout>
 </LinearLayout>
