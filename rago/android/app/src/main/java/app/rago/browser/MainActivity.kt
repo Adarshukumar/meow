@@ -2,7 +2,7 @@ package app.rago.browser
 
 import android.Manifest
 import android.app.AlertDialog
-import android.app.PrintManager
+import android.print.PrintManager
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -96,16 +96,17 @@ class MainActivity : AppCompatActivity(), WebEngine.Host, TabSession.Host {
         val startup = RagoPrefs.str("startup", "home")
         val restored = if (RagoPrefs.bool("restoreTabs", true) && startup != "home") restoreTabs() else false
         if (!restored) {
-            val first = createTab(secret = false)
+            createTab(secret = false)
+            val first = TabSession.active()
             val homepage = RagoPrefs.str("homepage")
             when {
-                intentUrl != null -> loadUrl(first, intentUrl)
-                startup == "homepage" && homepage.isNotBlank() -> loadUrl(first, homepage)
+                intentUrl != null && first != null -> loadUrl(first, intentUrl)
+                startup == "homepage" && homepage.isNotBlank() && first != null -> loadUrl(first, homepage)
                 else -> showHome()
             }
         } else if (intentUrl != null) {
-            val tab = TabSession.active() ?: createTab(secret = false)
-            loadUrl(tab, intentUrl)
+            val tab = TabSession.active() ?: run { createTab(secret = false); TabSession.active() }
+            if (tab != null) loadUrl(tab, intentUrl)
         }
         if (TabSession.tabs.isEmpty()) { createTab(secret = false); showHome() }
         syncToolbar()
@@ -115,8 +116,8 @@ class MainActivity : AppCompatActivity(), WebEngine.Host, TabSession.Host {
         super.onNewIntent(intent)
         setIntent(intent)
         val url = extractIntentUrl(intent) ?: return
-        val tab = TabSession.active() ?: createTab(secret = false)
-        loadUrl(tab, url)
+        val tab = TabSession.active() ?: run { createTab(secret = false); TabSession.active() }
+        if (tab != null) loadUrl(tab, url)
     }
 
     override fun onResume() {
@@ -159,7 +160,9 @@ class MainActivity : AppCompatActivity(), WebEngine.Host, TabSession.Host {
     }
 
     override fun createTab(secret: Boolean, url: String) {
-        val wv = engine.createWebView(tabId = newTabId(), secret = secret)
+        val tabId = java.util.UUID.randomUUID().toString().take(8)
+        lastCreatedTabId = tabId
+        val wv = engine.createWebView(tabId = tabId, secret = secret)
         // Text zoom from prefs (same key as web textScale)
         wv.settings.textZoom = RagoPrefs.int("textScale", 100).coerceIn(50, 200)
         // Record passive touch coords for context-menu placement.
@@ -1037,7 +1040,7 @@ class MainActivity : AppCompatActivity(), WebEngine.Host, TabSession.Host {
     private fun dp(v: Int): Int = (v * resources.displayMetrics.density).toInt()
 
     // TabState extension used by the sniff callback (survives reloads per host).
-    private val TabState.lastSniffUrl: String
+    private var TabState.lastSniffUrl: String
         get() = sniffUrlCache[id] ?: ""
         set(value) { sniffUrlCache[id] = value }
 

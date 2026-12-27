@@ -40,6 +40,9 @@ class WebEngine(
         fun onCapturePassword(host: String, user: String, pass: String)
         fun onToast(message: String)
         fun onLongPress(tabId: String, webView: WebView, hitType: Int, extra: String?): Boolean
+        /** HTML5 fullscreen video entered/exited (honors the fullscreenUI pref). */
+        fun onFullscreenShow(customView: View)
+        fun onFullscreenHide()
     }
 
     private val tabSecret = mutableMapOf<String, Boolean>()
