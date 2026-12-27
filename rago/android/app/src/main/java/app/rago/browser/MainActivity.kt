@@ -38,8 +38,6 @@ import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
-import androidx.core.view.GravityCompat
-import androidx.drawerlayout.widget.DrawerLayout
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import android.widget.ImageView
@@ -75,6 +73,7 @@ class MainActivity : AppCompatActivity(), WebEngine.Host, TabSession.Host {
     private var lastTouchY = 0f
     private var fullscreenView: View? = null
     private var drawerListMode = false
+    private var drawerOpen = false
 
     private val closedTabs = mutableListOf<Pair<String, Boolean>>() // url → secret
     private val io = Executors.newCachedThreadPool { r -> Thread(r, "rago-main-io").apply { isDaemon = true } }
@@ -939,12 +938,7 @@ class MainActivity : AppCompatActivity(), WebEngine.Host, TabSession.Host {
             updateDrawerModeLabel()
             refreshDrawer()
         }
-        binding.drawerRoot.addDrawerListener(object : DrawerLayout.DrawerListener {
-            override fun onDrawerOpened(drawerView: View) { refreshDrawer() }
-            override fun onDrawerClosed(drawerView: View) { }
-            override fun onDrawerSlide(drawerView: View, slideOffset: Float) { }
-            override fun onDrawerStateChanged(newState: Int) { }
-        })
+        binding.drawerScrim.setOnClickListener { closeTabsDrawer() }
         updateDrawerModeLabel()
     }
 
@@ -954,11 +948,34 @@ class MainActivity : AppCompatActivity(), WebEngine.Host, TabSession.Host {
 
     private fun openTabsDrawer() {
         refreshDrawer()
-        binding.drawerRoot.openDrawer(GravityCompat.START)
+        if (drawerOpen) return
+        drawerOpen = true
+        val panel = binding.tabsDrawer
+        val scrim = binding.drawerScrim
+        panel.animate().cancel()
+        scrim.animate().cancel()
+        scrim.visibility = View.VISIBLE
+        scrim.alpha = 0f
+        scrim.animate().alpha(1f).setDuration(220).start()
+        val w = (300 * resources.displayMetrics.density).toInt().toFloat()
+        panel.visibility = View.VISIBLE
+        panel.translationX = -w
+        panel.animate().translationX(0f).setDuration(260)
+            .setInterpolator(android.view.animation.DecelerateInterpolator()).start()
     }
 
     private fun closeTabsDrawer() {
-        binding.drawerRoot.closeDrawer(GravityCompat.START)
+        if (!drawerOpen) return
+        drawerOpen = false
+        val panel = binding.tabsDrawer
+        val w = (300 * resources.displayMetrics.density).toInt().toFloat()
+        panel.animate().translationX(-w).setDuration(220)
+            .setInterpolator(android.view.animation.DecelerateInterpolator())
+            .withEndAction { panel.visibility = View.GONE }
+            .start()
+        binding.drawerScrim.animate().alpha(0f).setDuration(200)
+            .withEndAction { binding.drawerScrim.visibility = View.GONE }
+            .start()
     }
 
     private fun refreshDrawer() {
@@ -1111,7 +1128,7 @@ class MainActivity : AppCompatActivity(), WebEngine.Host, TabSession.Host {
         }
         if (keyCode == KeyEvent.KEYCODE_MENU) { showBrowserMenu(binding.menuButton); return true }
         if (keyCode == KeyEvent.KEYCODE_BACK) {
-            if (binding.drawerRoot.isDrawerOpen(GravityCompat.START)) { closeTabsDrawer(); return true }
+            if (drawerOpen) { closeTabsDrawer(); return true }
             if (fullscreenView != null) { onFullscreenHide(); return true }
             val tab = TabSession.active()
             if (!isHomeVisible && tab != null && tab.webView.canGoBack()) { tab.webView.goBack(); return true }
