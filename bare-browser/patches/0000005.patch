@@ -1,0 +1,24 @@
+diff --git a/components/external_intents/android/java/src/org/chromium/components/external_intents/ExternalNavigationHandler.java b/components/external_intents/android/java/src/org/chromium/components/external_intents/ExternalNavigationHandler.java
+index c1e98f1b7a8..a165317bc21 100644
+--- a/components/external_intents/android/java/src/org/chromium/components/external_intents/ExternalNavigationHandler.java
++++ b/components/external_intents/android/java/src/org/chromium/components/external_intents/ExternalNavigationHandler.java
+@@ -751,6 +751,19 @@ public class ExternalNavigationHandler implements ExternalNavigationHelper {
+      */
+     public OverrideUrlLoadingResult shouldOverrideUrlLoading(ExternalNavigationParams params) {
+         if (debug()) Log.i(TAG, "shouldOverrideUrlLoading called on " + params.getUrl().getSpec());
++
++        // De-Googled build: keep web navigations in the browser. Android app-link
++        // handling otherwise sends http(s) URLs to whichever app has claimed the
++        // domain, with no prompt and no in-browser setting to prevent it.
++        //
++        // Only http(s) is diverted back to the browser. Explicit external schemes
++        // (intent://, tel:, mailto:, sms:, WTAI, and app-specific schemes) fall
++        // through unchanged, so those links still open their apps as expected.
++        if (UrlUtilities.isHttpOrHttps(params.getUrl())) {
++            if (debug()) Log.i(TAG, "Keeping http(s) navigation in the browser.");
++            return OverrideUrlLoadingResult.forNoOverride();
++        }
++
+         Intent targetIntent;
+         boolean isIntentUrl = UrlUtilities.hasIntentScheme(params.getUrl());
+         // Perform generic parsing of the URI to turn it into an Intent.

@@ -1,0 +1,30 @@
+diff --git a/chrome/browser/ui/android/logo/java/src/org/chromium/chrome/browser/logo/LogoMediator.java b/chrome/browser/ui/android/logo/java/src/org/chromium/chrome/browser/logo/LogoMediator.java
+index b3af57d6d98..006bb3328d0 100644
+--- a/chrome/browser/ui/android/logo/java/src/org/chromium/chrome/browser/logo/LogoMediator.java
++++ b/chrome/browser/ui/android/logo/java/src/org/chromium/chrome/browser/logo/LogoMediator.java
+@@ -358,12 +358,6 @@ public class LogoMediator implements TemplateUrlServiceObserver {
+         }
+     }
+ 
+-    /**
+-     * Get the default Google logo drawable if available.
+-     *
+-     * @return The default Google logo drawable.
+-     */
+-    @VisibleForTesting
+     /**
+      * Bare: the no-AI DuckDuckGo entry carries its wordmark in the APK rather than fetching one,
+      * so it is served from resources here instead of through the logo bridge. The keyword has to
+@@ -373,6 +367,12 @@ public class LogoMediator implements TemplateUrlServiceObserver {
+         return "noai.duckduckgo.com".equals(mSearchEngineKeyword);
+     }
+ 
++    /**
++     * Get the default Google logo drawable if available.
++     *
++     * @return The default Google logo drawable.
++     */
++    @VisibleForTesting
+     @Nullable Drawable getDefaultGoogleLogoDrawable() {
+         if (isBareNoAiEngine()) {
+             return LogoUtils.getNoAiLogoDrawable(mContext);

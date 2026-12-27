@@ -1,0 +1,192 @@
+diff --git a/chrome/android/java/res/values/ids.xml b/chrome/android/java/res/values/ids.xml
+index 7714c85f7e9..5859548fa61 100644
+--- a/chrome/android/java/res/values/ids.xml
++++ b/chrome/android/java/res/values/ids.xml
+@@ -167,6 +167,7 @@ found in the LICENSE file.
+     <item type="id" name="contextmenu_copy_video_frame" />
+     <item type="id" name="contextmenu_download_video_frame" />
+     <item type="id" name="contextmenu_picture_in_picture" />
++    <item type="id" name="contextmenu_save_audio" />
+     <item type="id" name="contextmenu_save_video" />
+     <!-- go/keep-sorted end -->
+ 
+diff --git a/chrome/android/java/src/org/chromium/chrome/browser/contextmenu/ChromeContextMenuItem.java b/chrome/android/java/src/org/chromium/chrome/browser/contextmenu/ChromeContextMenuItem.java
+index 4ddda709f53..2bfb86a1831 100644
+--- a/chrome/android/java/src/org/chromium/chrome/browser/contextmenu/ChromeContextMenuItem.java
++++ b/chrome/android/java/src/org/chromium/chrome/browser/contextmenu/ChromeContextMenuItem.java
+@@ -90,7 +90,8 @@ class ChromeContextMenuItem {
+         Item.ASK_GEMINI,
+         Item.ASK_GEMINI_IMAGE,
+         Item.ASK_GOOGLE_ABOUT_PAGE,
+-        Item.ASK_GOOGLE_ABOUT_IMAGE
++        Item.ASK_GOOGLE_ABOUT_IMAGE,
++        Item.SAVE_AUDIO
+     })
+     @Retention(RetentionPolicy.SOURCE)
+     public @interface Item {
+@@ -162,8 +163,11 @@ class ChromeContextMenuItem {
+         int ASK_GEMINI_IMAGE = 54;
+         int ASK_GOOGLE_ABOUT_PAGE = 55;
+         int ASK_GOOGLE_ABOUT_IMAGE = 56;
++        // Appended rather than grouped with SAVE_VIDEO: MENU_IDS and STRING_IDS are
++        // indexed by these values, so inserting in the middle renumbers the rest.
++        int SAVE_AUDIO = 57;
+         // ALWAYS UPDATE!
+-        int NUM_ENTRIES = 57;
++        int NUM_ENTRIES = 58;
+     }
+ 
+     /** Mapping from {@link Item} to the ID found in the ids.xml. */
+@@ -225,6 +229,7 @@ class ChromeContextMenuItem {
+         R.id.contextmenu_ask_gemini_image, // Item.ASK_GEMINI_IMAGE
+         R.id.contextmenu_ask_google_about_page, // Item.ASK_GOOGLE_ABOUT_PAGE
+         R.id.contextmenu_ask_google_about_image, // Item.ASK_GOOGLE_ABOUT_IMAGE
++        R.id.contextmenu_save_audio, // Item.SAVE_AUDIO
+     };
+ 
+     /** Mapping from {@link Item} to the ID of the string that describes the action of the item. */
+@@ -286,6 +291,7 @@ class ChromeContextMenuItem {
+         R.string.glic_button_entrypoint_ask_gemini_label, // Item.ASK_GEMINI_IMAGE
+         R.string.contextual_search_open_lens_action_label, // Item.ASK_GOOGLE_ABOUT_PAGE
+         R.string.contextmenu_ask_google_about_image, // Item.ASK_GOOGLE_ABOUT_IMAGE
++        R.string.contextmenu_save_audio, // Item.SAVE_AUDIO
+     };
+ 
+     /**
+@@ -348,6 +354,11 @@ class ChromeContextMenuItem {
+                     return context.getString(R.string.contextmenu_save_video_as);
+                 }
+                 break;
++            case Item.SAVE_AUDIO:
++                if (isSaveAsEnabled()) {
++                    return context.getString(R.string.contextmenu_save_audio_as);
++                }
++                break;
+             case Item.OPEN_IN_BROWSER_ID:
+                 return DefaultBrowserMenuUtils.getTitleOpenInDefaultBrowser(false);
+             case Item.SEARCH_BY_IMAGE:
+diff --git a/chrome/android/java/src/org/chromium/chrome/browser/contextmenu/ChromeContextMenuPopulator.java b/chrome/android/java/src/org/chromium/chrome/browser/contextmenu/ChromeContextMenuPopulator.java
+index e71d4a3e8f2..3d6f517cf59 100644
+--- a/chrome/android/java/src/org/chromium/chrome/browser/contextmenu/ChromeContextMenuPopulator.java
++++ b/chrome/android/java/src/org/chromium/chrome/browser/contextmenu/ChromeContextMenuPopulator.java
+@@ -956,6 +956,25 @@ public class ChromeContextMenuPopulator implements ContextMenuPopulator {
+             }
+         }
+ 
++        // Audio elements reach here with the same media flags as video, but upstream never
++        // built a group for them, so a long press on an <audio> element produced an empty
++        // menu. The download itself goes through exactly the same path as video.
++        if (mParams.isAudio() && areMandatoryFlowsCompleted(getProfile())) {
++            ModelList audioGroup = new ModelList();
++            if (mParams.canSaveMedia()
++                    && UrlUtilities.isDownloadableScheme(mParams.getSrcUrl())
++                    && mMode != ContextMenuMode.THIN_WEB_VIEW) {
++                audioGroup.add(
++                        createListItem(
++                                Item.SAVE_AUDIO,
++                                /* showInProductHelp= */ false,
++                                !mIsDownloadRestrictedByPolicy));
++            }
++            if (!audioGroup.isEmpty()) {
++                groupedItems.add(audioGroup);
++            }
++        }
++
+         if (mParams.getOpenedFromHighlight()) {
+             ModelList sharedHighlightingGroup = new ModelList();
+             if (mMode == ContextMenuMode.NORMAL) {
+@@ -1200,6 +1219,14 @@ public class ChromeContextMenuPopulator implements ContextMenuPopulator {
+             } else if (mItemDelegate.startDownload(url, /* isLink= */ false)) {
+                 mNativeDelegate.startDownload(url, /* isMedia= */ true);
+             }
++        } else if (itemId == R.id.contextmenu_save_audio) {
++            // No UMA action recorded: the histogram enum is an upstream one and adding a value
++            // to it would mean touching enums.xml for a downstream-only menu item.
++            if (mIsDownloadRestrictedByPolicy) {
++                showDownloadRestrictedToast();
++            } else if (mItemDelegate.startDownload(mParams.getSrcUrl(), /* isLink= */ false)) {
++                mNativeDelegate.startDownload(mParams.getSrcUrl(), /* isMedia= */ true);
++            }
+         } else if (itemId == R.id.contextmenu_save_video) {
+             recordContextMenuSelection(ContextMenuUma.Action.SAVE_VIDEO);
+             if (mIsDownloadRestrictedByPolicy) {
+diff --git a/chrome/browser/ui/android/strings/android_chrome_strings.grd b/chrome/browser/ui/android/strings/android_chrome_strings.grd
+index 570a265e44e..99904a9e247 100644
+--- a/chrome/browser/ui/android/strings/android_chrome_strings.grd
++++ b/chrome/browser/ui/android/strings/android_chrome_strings.grd
+@@ -3077,6 +3077,12 @@ To change this setting, <ph name="BEGIN_LINK">BEGIN_LINK</ph>delete the Chrome d
+       <message name="IDS_CONTEXTMENU_COPY_LINK_TO_HIGHLIGHT" desc="This string is shown in the context menu for copying the link-to-text.">
+         Copy link to highlight
+       </message>
++      <message name="IDS_CONTEXTMENU_SAVE_AUDIO" desc="Context sensitive menu item for saving the selected audio. [CHAR_LIMIT=30]">
++        Download audio
++      </message>
++      <message name="IDS_CONTEXTMENU_SAVE_AUDIO_AS" desc="Context sensitive menu item for saving the selected audio. [CHAR_LIMIT=30]">
++        Save audio as…
++      </message>
+       <message name="IDS_CONTEXTMENU_SAVE_VIDEO" desc="Context sensitive menu item for saving the selected video. [CHAR_LIMIT=30]">
+         Download video
+       </message>
+diff --git a/components/embedder_support/android/java/src/org/chromium/components/embedder_support/contextmenu/ContextMenuParams.java b/components/embedder_support/android/java/src/org/chromium/components/embedder_support/contextmenu/ContextMenuParams.java
+index f0c9fb167e3..ba7611e31ab 100644
+--- a/components/embedder_support/android/java/src/org/chromium/components/embedder_support/contextmenu/ContextMenuParams.java
++++ b/components/embedder_support/android/java/src/org/chromium/components/embedder_support/contextmenu/ContextMenuParams.java
+@@ -39,6 +39,7 @@ public class ContextMenuParams {
+     private final boolean mIsAnchor;
+     private final boolean mIsImage;
+     private final boolean mIsVideo;
++    private final boolean mIsAudio;
+     private final boolean mCanSaveMedia;
+ 
+     private final @ContextMenuDataMediaFlags int mMediaFlags;
+@@ -119,6 +120,16 @@ public class ContextMenuParams {
+         return mIsVideo;
+     }
+ 
++    /**
++     * Whether the context menu was opened on an audio element.
++     *
++     * <p>The media type has always been handed to this class, but only image and video were ever
++     * read out of it, so audio elements produced a menu with nothing on it.
++     */
++    public boolean isAudio() {
++        return mIsAudio;
++    }
++
+     public boolean canSaveMedia() {
+         return mCanSaveMedia;
+     }
+@@ -273,6 +284,7 @@ public class ContextMenuParams {
+         mIsAnchor = !linkUrl.isEmpty();
+         mIsImage = mediaType == ContextMenuDataMediaType.IMAGE;
+         mIsVideo = mediaType == ContextMenuDataMediaType.VIDEO;
++        mIsAudio = mediaType == ContextMenuDataMediaType.AUDIO;
+         mCanSaveMedia = canSaveMedia;
+         mMediaFlags = mediaFlags;
+         mTriggeringTouchXDp = triggeringTouchXDp;
+diff --git a/components/embedder_support/android/java/src/org/chromium/components/embedder_support/contextmenu/ContextMenuUtils.java b/components/embedder_support/android/java/src/org/chromium/components/embedder_support/contextmenu/ContextMenuUtils.java
+index a04cf1877ba..837d188d9cf 100644
+--- a/components/embedder_support/android/java/src/org/chromium/components/embedder_support/contextmenu/ContextMenuUtils.java
++++ b/components/embedder_support/android/java/src/org/chromium/components/embedder_support/contextmenu/ContextMenuUtils.java
+@@ -197,7 +197,7 @@ public final class ContextMenuUtils {
+         if (!TextUtils.isEmpty(params.getLinkText())) {
+             return params.getLinkText();
+         }
+-        if (params.isImage() || params.isVideo() || params.isFile()) {
++        if (params.isImage() || params.isVideo() || params.isAudio() || params.isFile()) {
+             return URLUtil.guessFileName(params.getSrcUrl().getSpec(), null, null);
+         }
+         return "";
+@@ -214,6 +214,12 @@ public final class ContextMenuUtils {
+     public static String getContextMenuTypeForHistogram(ContextMenuParams params) {
+         if (params.isVideo()) {
+             return "Video";
++        } else if (params.isAudio()) {
++            // Upstream never opens a menu on an <audio> element, so this fell through to the
++            // anchor assertion below and took the browser down with it. The suffix is not in
++            // histogram_suffixes_list.xml, which is an upstream file and not worth touching for
++            // a downstream-only menu; the samples simply land unmapped.
++            return "Audio";
+         } else if (params.isImage()) {
+             return params.isAnchor() ? "ImageLink" : "Image";
+         } else if (params.getOpenedFromHighlight()) {

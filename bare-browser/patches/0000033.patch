@@ -1,0 +1,26 @@
+diff --git a/chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/adaptive/AdaptiveToolbarPrefs.java b/chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/adaptive/AdaptiveToolbarPrefs.java
+index f87f803111d..3f8c65a7e98 100644
+--- a/chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/adaptive/AdaptiveToolbarPrefs.java
++++ b/chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/adaptive/AdaptiveToolbarPrefs.java
+@@ -41,9 +41,20 @@ public class AdaptiveToolbarPrefs {
+      * @return The current customization setting. See {@link AdaptiveToolbarButtonVariant}.
+      */
+     public static @AdaptiveToolbarButtonVariant int getCustomizationSetting() {
++        // De-Googled build: default to Share rather than AUTO.
++        //
++        // AUTO is the "based on your usage" option, which asks the segmentation platform to pick
++        // the button and change it as browsing habits change. A shortcut that moves is a shortcut
++        // you cannot build muscle memory for, and the segmentation it depends on is exactly the
++        // kind of behavioural profiling this build removes elsewhere.
++        //
++        // Share is the most broadly useful of the fixed options. This only changes the default:
++        // every choice, AUTO included, is still offered under Settings > Appearance > Toolbar
++        // shortcut, and an explicit choice is stored and wins over this.
+         return ChromeSharedPreferences.getInstance()
+                 .readInt(
+-                        ADAPTIVE_TOOLBAR_CUSTOMIZATION_SETTINGS, AdaptiveToolbarButtonVariant.AUTO);
++                        ADAPTIVE_TOOLBAR_CUSTOMIZATION_SETTINGS,
++                        AdaptiveToolbarButtonVariant.SHARE);
+     }
+ 
+     /**

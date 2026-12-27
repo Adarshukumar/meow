@@ -1,0 +1,25 @@
+diff --git a/components/translate/core/browser/translate_ranker_impl.cc b/components/translate/core/browser/translate_ranker_impl.cc
+index e159d0d5916..472a7581fba 100644
+--- a/components/translate/core/browser/translate_ranker_impl.cc
++++ b/components/translate/core/browser/translate_ranker_impl.cc
+@@ -27,6 +27,7 @@
+ #include "components/translate/core/browser/translate_metrics_logger.h"
+ #include "components/translate/core/browser/translate_ranker_model.pb.h"
+ #include "components/translate/core/common/translate_switches.h"
++#include "google_apis/google_api_keys.h"
+ #include "services/metrics/public/cpp/ukm_builders.h"
+ #include "services/metrics/public/cpp/ukm_recorder.h"
+ #include "services/metrics/public/cpp/ukm_source_id.h"
+@@ -178,6 +179,12 @@ GURL TranslateRankerImpl::GetModelURL() {
+       !base::FeatureList::IsEnabled(kTranslateRankerEnforcement)) {
+     return GURL();
+   }
++  // Bare: the ranker only decides whether to offer translation, and nothing
++  // asks it without an API key. Without a URL the loader stops after the cache
++  // instead of downloading the model from www.gstatic.com.
++  if (!google_apis::HasAPIKeyConfigured()) {
++    return GURL();
++  }
+   // Allow override of the ranker model URL from the command line.
+   std::string raw_url;
+   base::CommandLine* command_line = base::CommandLine::ForCurrentProcess();

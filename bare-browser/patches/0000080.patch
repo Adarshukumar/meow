@@ -1,0 +1,100 @@
+diff --git a/chrome/android/java/src/org/chromium/chrome/browser/ChromeTabbedActivity.java b/chrome/android/java/src/org/chromium/chrome/browser/ChromeTabbedActivity.java
+index f23f8187ea0..5754d93836e 100644
+--- a/chrome/android/java/src/org/chromium/chrome/browser/ChromeTabbedActivity.java
++++ b/chrome/android/java/src/org/chromium/chrome/browser/ChromeTabbedActivity.java
+@@ -4617,15 +4617,6 @@ public class ChromeTabbedActivity extends ChromeActivity implements PreAttachInt
+                             /* notifyOnSuccess= */ true);
+             RecordUserAction.record("MobileMenuCopyLink");
+             return true;
+-        } else if (id == R.id.send_to_devices_menu_id) {
+-            assert currentTab != null;
+-            ShareDelegate shareDelegate = getShareDelegateSupplier().get();
+-            if (shareDelegate != null) {
+-                shareDelegate.sendTabToSelf(currentTab);
+-                RecordUserAction.record("MobileMenuSendToDevices");
+-                return true;
+-            }
+-            return false;
+         } else if (id == R.id.qr_code_menu_id) {
+             assert currentTab != null;
+             var windowAndroid = assertNonNull(getWindowAndroid());
+diff --git a/chrome/android/java/src/org/chromium/chrome/browser/tabbed_mode/SaveAndShareItemBuilder.java b/chrome/android/java/src/org/chromium/chrome/browser/tabbed_mode/SaveAndShareItemBuilder.java
+index 9b573a51f25..81b51da4b01 100644
+--- a/chrome/android/java/src/org/chromium/chrome/browser/tabbed_mode/SaveAndShareItemBuilder.java
++++ b/chrome/android/java/src/org/chromium/chrome/browser/tabbed_mode/SaveAndShareItemBuilder.java
+@@ -63,20 +63,6 @@ public class SaveAndShareItemBuilder {
+                 /* showIcon= */ false);
+     }
+ 
+-    /** Builds the "Send to devices" menu item. */
+-    public ListItem buildSendToDevicesItem() {
+-        assert !isIncognitoShowing();
+-        return AppMenuItemUtils.createStandardListItem(
+-                AppMenuItemUtils.buildModelForStandardMenuItem(
+-                        mContext,
+-                        mAppMenuItemTheme,
+-                        R.id.send_to_devices_menu_id,
+-                        R.string.send_tab_to_self,
+-                        Resources.ID_NULL,
+-                        mIsMenuIconAtStart),
+-                /* showIcon= */ false);
+-    }
+-
+     /** Builds the "QR Code" menu item. */
+     public ListItem buildShareQrCodeItem() {
+         return AppMenuItemUtils.createStandardListItem(
+diff --git a/chrome/android/java/src/org/chromium/chrome/browser/tabbed_mode/TabbedAppMenuPropertiesDelegate.java b/chrome/android/java/src/org/chromium/chrome/browser/tabbed_mode/TabbedAppMenuPropertiesDelegate.java
+index fd29ee52e74..a3214b5b26f 100644
+--- a/chrome/android/java/src/org/chromium/chrome/browser/tabbed_mode/TabbedAppMenuPropertiesDelegate.java
++++ b/chrome/android/java/src/org/chromium/chrome/browser/tabbed_mode/TabbedAppMenuPropertiesDelegate.java
+@@ -1118,9 +1118,9 @@ public class TabbedAppMenuPropertiesDelegate extends AppMenuPropertiesDelegateIm
+         if (ShareUtils.shouldEnableShare(currentTab)) {
+             submenuItems.add(buildShareListItem(/* showIcon= */ false));
+             submenuItems.add(mSaveAndShareItemBuilder.buildCopyLinkItem());
+-            if (currentTab != null && !currentTab.isIncognito()) {
+-                submenuItems.add(mSaveAndShareItemBuilder.buildSendToDevicesItem());
+-            }
++            // De-Googled build: no "Send to your devices". Unlike the tab context
++            // menus, this row never consulted GetEntryPointDisplayReason, so it
++            // showed for everyone and led to a Google sign-in page.
+             submenuItems.add(mSaveAndShareItemBuilder.buildShareQrCodeItem());
+         }
+ 
+diff --git a/components/send_tab_to_self/entry_point_display_reason.cc b/components/send_tab_to_self/entry_point_display_reason.cc
+index e77dc5e7ce4..373597cc80d 100644
+--- a/components/send_tab_to_self/entry_point_display_reason.cc
++++ b/components/send_tab_to_self/entry_point_display_reason.cc
+@@ -19,8 +19,9 @@ namespace send_tab_to_self {
+ 
+ namespace {
+ 
+-bool IsSigninPossible(syncer::SyncService* sync_service,
+-                      PrefService* pref_service) {
++// Bare: the signed-out and reauth entry points return nothing, so this can be unused.
++[[maybe_unused]] bool IsSigninPossible(syncer::SyncService* sync_service,
++                                       PrefService* pref_service) {
+ #if BUILDFLAG(IS_CHROMEOS)
+   // In-browser sign-in is not supported on ChromeOS because accounts are
+   // managed at the OS level. Sessions without a Gaia account (such as Managed
+@@ -106,14 +107,13 @@ std::optional<EntryPointDisplayReason> GetEntryPointDisplayReason(
+     return std::nullopt;
+   }
+ 
+-  if (sync_service->GetAccountInfo().IsEmpty()) {
+-    return IsSigninPossible(sync_service, pref_service)
+-               ? std::make_optional(EntryPointDisplayReason::kOfferSignIn)
+-               : std::nullopt;
+-  }
+-
+-  if (ShouldOfferReauth(sync_service, pref_service)) {
+-    return EntryPointDisplayReason::kOfferReauth;
++  // De-Googled build: never show the entry point in order to ask for a Google
++  // account. Upstream offers send-tab-to-self to signed-out users precisely to
++  // recruit a sign-in, which in this build lands on a page that cannot complete.
++  // Returning nullopt removes the entry point from every surface that asks here.
++  if (sync_service->GetAccountInfo().IsEmpty() ||
++      ShouldOfferReauth(sync_service, pref_service)) {
++    return std::nullopt;
+   }
+ 
+   if (HasUserActionableErrorBlockingSendTabToSelf(*sync_service)) {

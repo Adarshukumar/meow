@@ -1,0 +1,16 @@
+diff --git a/components/signin/public/base/signin_switches.cc b/components/signin/public/base/signin_switches.cc
+index b045f41aee3..b5caaf8612b 100644
+--- a/components/signin/public/base/signin_switches.cc
++++ b/components/signin/public/base/signin_switches.cc
+@@ -327,7 +327,10 @@ BASE_FEATURE(kDontIncludeSIDUnsecureCookiesInGaiaAuthFetcher,
+ 
+ // Enables fetching sync preview data from the server for accounts with refresh
+ // tokens.
+-BASE_FEATURE(kEnableAccountPreviewData, base::FEATURE_ENABLED_BY_DEFAULT);
++// Bare: off. Its service is built for every profile and would ask
++// chromesyncpreview.pa.googleapis.com about any account with a refresh token;
++// this build has no browser sign-in to give it one.
++BASE_FEATURE(kEnableAccountPreviewData, base::FEATURE_DISABLED_BY_DEFAULT);
+ const base::FeatureParam<base::TimeDelta>
+     kAccountPreviewDataPeriodicRefreshTiming{
+         &kEnableAccountPreviewData, "AccountPreviewDataPeriodicRefreshTiming",

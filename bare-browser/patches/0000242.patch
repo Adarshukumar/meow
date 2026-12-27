@@ -1,0 +1,432 @@
+diff --git a/chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/extensions/BUILD.gn b/chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/extensions/BUILD.gn
+index aafb6279a72..1cf6620fbd7 100644
+--- a/chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/extensions/BUILD.gn
++++ b/chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/extensions/BUILD.gn
+@@ -37,6 +37,7 @@ android_library("java") {
+     "ExtensionsMenuItemViewBinder.java",
+     "ExtensionsMenuMediator.java",
+     "ExtensionsMenuProperties.java",
++    "ExtensionsMenuSheetContent.java",
+     "ExtensionsMenuViewBinder.java",
+     "ExtensionsToolbarCoordinatorImpl.java",
+     "ExtensionsToolbarDragTouchHandler.java",
+@@ -65,6 +66,7 @@ android_library("java") {
+     "//chrome/browser/ui/android/toolbar:optional_button_java",
+     "//chrome/browser/ui/browser_window/public/android:java",
+     "//chrome/browser/user_education:java",
++    "//components/browser_ui/bottomsheet/android:java",
+     "//components/browser_ui/styles/android:java",
+     "//components/browser_ui/widget/android:java",
+     "//components/embedder_support/android:content_view_java",
+diff --git a/chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/extensions/ExtensionsMenuCoordinator.java b/chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/extensions/ExtensionsMenuCoordinator.java
+index 3452712141f..ec1b07d0bff 100644
+--- a/chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/extensions/ExtensionsMenuCoordinator.java
++++ b/chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/extensions/ExtensionsMenuCoordinator.java
+@@ -37,6 +37,10 @@ import org.chromium.chrome.browser.ui.extensions.ExtensionsToolbarBridge;
+ import org.chromium.chrome.browser.ui.theme.BrandedColorScheme;
+ import org.chromium.chrome.browser.user_education.IphCommandBuilder;
+ import org.chromium.chrome.browser.user_education.UserEducationHelper;
++import org.chromium.components.browser_ui.bottomsheet.BottomSheetContent;
++import org.chromium.components.browser_ui.bottomsheet.BottomSheetController;
++import org.chromium.components.browser_ui.bottomsheet.BottomSheetControllerProvider;
++import org.chromium.components.browser_ui.bottomsheet.BottomSheetObserver;
+ import org.chromium.components.browser_ui.styles.SemanticColorUtils;
+ import org.chromium.components.feature_engagement.EventConstants;
+ import org.chromium.components.feature_engagement.FeatureConstants;
+@@ -98,7 +102,7 @@ public class ExtensionsMenuCoordinator
+             new ModalDialogManagerObserver() {
+                 @Override
+                 public void onDialogAdded(PropertyModel model) {
+-                    mExtensionsMenuButton.dismiss();
++                    dismissMenu();
+                 }
+             };
+     private final ModalDialogManager mModalDialogManager;
+@@ -107,6 +111,17 @@ public class ExtensionsMenuCoordinator
+ 
+     @Nullable @VisibleForTesting ExtensionsMenuMediator mMediator;
+     private long mLastDismissalTimeMs;
++
++    // The menu opens as a bottom card where the window has a bottom sheet, else as the pop-up.
++    private @Nullable ExtensionsMenuSheetContent mSheetContent;
++    private @Nullable BottomSheetController mSheetController;
++    private final BottomSheetObserver mSheetObserver =
++            new BottomSheetObserver() {
++                @Override
++                public void onSheetContentChanged(@Nullable BottomSheetContent newContent) {
++                    if (mSheetContent != null && newContent != mSheetContent) onSheetGone();
++                }
++            };
+     private boolean mIsMenuOpen;
+     private final boolean mIsWebApp;
+     private final Runnable mClearOmniboxFocus;
+@@ -203,6 +218,10 @@ public class ExtensionsMenuCoordinator
+                                     < CLICK_TO_DISMISS_THRESHOLD_MS) {
+                         return;
+                     }
++                    // Bare: a tab that is not loaded yet, such as a restored or discarded one,
++                    // has no page for the menu to describe.
++                    Tab tab = mCurrentTabSupplier.get();
++                    if (tab == null || tab.getWebContents() == null) return;
+                     mClearOmniboxFocus.run();
+                     TrackerFactory.getTrackerForProfile(mProfile)
+                             .notifyEvent(EventConstants.EXTENSIONS_MENU_BUTTON_CLICKED);
+@@ -284,10 +303,46 @@ public class ExtensionsMenuCoordinator
+                         mExtensionModels,
+                         mMainPageModel,
+                         mSitePermissionsPageModel,
+-                        /* onDismissMenu= */ mExtensionsMenuButton::dismiss,
+-                        /* onReady= */ () -> {
+-                            mExtensionsMenuButton.showMenu();
+-                        });
++                        /* onDismissMenu= */ this::dismissMenu,
++                        /* onReady= */ this::showMenu);
++    }
++
++    private void showMenu() {
++        BottomSheetController controller = BottomSheetControllerProvider.from(mWindowAndroid);
++        if (controller == null) {
++            mExtensionsMenuButton.showMenu();
++            return;
++        }
++        mSheetController = controller;
++        mSheetContent = new ExtensionsMenuSheetContent(mContext, mContentView);
++        controller.addObserver(mSheetObserver);
++        mIsMenuOpen = true;
++        controller.requestShowContent(mSheetContent, /* animate= */ true);
++    }
++
++    private void dismissMenu() {
++        if (mSheetContent != null && mSheetController != null) {
++            mSheetController.hideContent(mSheetContent, /* animate= */ true);
++            return;
++        }
++        mExtensionsMenuButton.dismiss();
++    }
++
++    /** The same clean-up as when the pop-up is dismissed. */
++    private void onSheetGone() {
++        ExtensionsMenuSheetContent content = mSheetContent;
++        if (content == null) return;
++        mSheetContent = null;
++        if (mSheetController != null) {
++            mSheetController.removeObserver(mSheetObserver);
++            mSheetController = null;
++        }
++        content.release();
++        mIsMenuOpen = false;
++        mLastDismissalTimeMs = TimeUtils.elapsedRealtimeMillis();
++        mMenuButtonPinningDelegate.requestLayoutWithViewUtils();
++        destroyMediator();
++        mExtensionModels.clear();
+     }
+ 
+     /**
+@@ -324,9 +379,7 @@ public class ExtensionsMenuCoordinator
+     }
+ 
+     private void setupMainPageModel() {
+-        mMainPageModel.set(
+-                ExtensionsMenuProperties.CLOSE_CLICK_LISTENER,
+-                (view) -> mExtensionsMenuButton.dismiss());
++        mMainPageModel.set(ExtensionsMenuProperties.CLOSE_CLICK_LISTENER, (view) -> dismissMenu());
+         mMainPageModel.set(
+                 ExtensionsMenuProperties.DISCOVER_EXTENSIONS_CLICK_LISTENER,
+                 (view) -> {
+@@ -443,8 +496,7 @@ public class ExtensionsMenuCoordinator
+                     }
+                 });
+         mSitePermissionsPageModel.set(
+-                SitePermissionsPageProperties.CLOSE_CLICK_LISTENER,
+-                (view) -> mExtensionsMenuButton.dismiss());
++                SitePermissionsPageProperties.CLOSE_CLICK_LISTENER, (view) -> dismissMenu());
+         mSitePermissionsPageModel.set(
+                 SitePermissionsPageProperties.MANAGE_EXTENSION_CLICK_LISTENER,
+                 (view) -> {
+@@ -535,11 +587,15 @@ public class ExtensionsMenuCoordinator
+ 
+     @Override
+     public void closeExtensionsMenuIfOpen() {
+-        mExtensionsMenuButton.dismiss();
++        dismissMenu();
+     }
+ 
+     @Override
+     public void destroy() {
++        if (mSheetContent != null && mSheetController != null) {
++            mSheetController.hideContent(mSheetContent, /* animate= */ false);
++        }
++        onSheetGone();
+         mIsMenuOpen = false;
+         mCurrentTabSupplier.removeObserver(mTabSupplierObserver);
+         destroyMediator();
+diff --git a/chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/extensions/ExtensionsMenuSheetContent.java b/chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/extensions/ExtensionsMenuSheetContent.java
+new file mode 100644
+index 00000000000..ab1665cc679
+--- /dev/null
++++ b/chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/extensions/ExtensionsMenuSheetContent.java
+@@ -0,0 +1,125 @@
++// Copyright 2026 The Chromium Authors
++// Use of this source code is governed by a BSD-style license that can be
++// found in the LICENSE file.
++
++package org.chromium.chrome.browser.toolbar.extensions;
++
++import android.content.Context;
++import android.view.View;
++import android.view.ViewGroup;
++import android.widget.FrameLayout;
++
++import org.chromium.build.annotations.NullMarked;
++import org.chromium.build.annotations.Nullable;
++import org.chromium.components.browser_ui.bottomsheet.BottomSheetContent;
++import org.chromium.components.browser_ui.bottomsheet.BottomSheetType;
++
++/** The extensions menu shown as a card from the bottom of the screen, like the share card. */
++@NullMarked
++class ExtensionsMenuSheetContent implements BottomSheetContent {
++    private static final BottomSheetType SHEET_TYPE =
++            new BottomSheetType.Builder().setUserInitiated(true).build();
++    private static final int BOTTOM_PADDING_DP = 16;
++
++    private final FrameLayout mContainer;
++
++    /**
++     * @param menuView the menu's own view, moved into the card for as long as it is shown.
++     */
++    ExtensionsMenuSheetContent(Context context, View menuView) {
++        mContainer = new FrameLayout(context);
++        if (menuView.getParent() instanceof ViewGroup parent) parent.removeView(menuView);
++        mContainer.addView(
++                menuView,
++                new FrameLayout.LayoutParams(
++                        ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
++        // The card has its own background, corners and handle; the pop-up's panel would draw a
++        // second card inside it.
++        if (menuView instanceof ViewGroup group && group.getChildCount() > 0) {
++            View panel = group.getChildAt(0);
++            panel.setBackground(null);
++            panel.setElevation(0);
++            panel.setMinimumWidth(0);
++        }
++        float density = context.getResources().getDisplayMetrics().density;
++        mContainer.setPadding(0, 0, 0, Math.round(BOTTOM_PADDING_DP * density));
++    }
++
++    /** Hands the menu's view back once the card has gone. */
++    void release() {
++        mContainer.removeAllViews();
++    }
++
++    @Override
++    public View getContentView() {
++        return mContainer;
++    }
++
++    @Override
++    public @Nullable View getToolbarView() {
++        return null;
++    }
++
++    @Override
++    public int getVerticalScrollOffset() {
++        return 0;
++    }
++
++    @Override
++    public void destroy() {}
++
++    @Override
++    public BottomSheetType getSheetType() {
++        return SHEET_TYPE;
++    }
++
++    @Override
++    public int getPriority() {
++        return ContentPriority.HIGH;
++    }
++
++    @Override
++    public boolean swipeToDismissEnabled() {
++        return true;
++    }
++
++    @Override
++    public boolean showHandlebar() {
++        return true;
++    }
++
++    @Override
++    public int getPeekHeight() {
++        return HeightMode.DISABLED;
++    }
++
++    @Override
++    public float getHalfHeightRatio() {
++        return HeightMode.DISABLED;
++    }
++
++    @Override
++    public float getFullHeightRatio() {
++        return HeightMode.WRAP_CONTENT;
++    }
++
++    @Override
++    public @Nullable String getSheetContentDescription(Context context) {
++        return context.getString(R.string.extensions_menu_title);
++    }
++
++    @Override
++    public int getSheetHalfHeightAccessibilityStringId() {
++        return R.string.extensions_menu_title;
++    }
++
++    @Override
++    public int getSheetFullHeightAccessibilityStringId() {
++        return R.string.extensions_menu_title;
++    }
++
++    @Override
++    public int getSheetClosedAccessibilityStringId() {
++        return R.string.extensions_menu_title;
++    }
++}
+diff --git a/chrome/browser/ui/extensions/extensions_menu_view_model.cc b/chrome/browser/ui/extensions/extensions_menu_view_model.cc
+index b1fa79dc018..cae5f5d0b5a 100644
+--- a/chrome/browser/ui/extensions/extensions_menu_view_model.cc
++++ b/chrome/browser/ui/extensions/extensions_menu_view_model.cc
+@@ -508,6 +508,9 @@ void ExtensionsMenuViewModel::UpdateSiteAccess(
+   base::ScopedClosureRunner notify_action_updated(
+       base::BindOnce(&ExtensionsMenuViewModel::MaybeNotifyActionUpdated,
+                      weak_factory_.GetWeakPtr(), extension_id));
++  if (!web_contents) {
++    return;
++  }
+ 
+   LogSiteAccessUpdate(site_access);
+ 
+@@ -529,6 +532,9 @@ void ExtensionsMenuViewModel::AllowHostAccessRequest(
+   if (!web_contents || !extension) {
+     return;
+   }
++  if (!web_contents) {
++    return;
++  }
+   extensions::ExtensionActionRunner* action_runner =
+       extensions::ExtensionActionRunner::GetForWebContents(web_contents);
+   if (!action_runner) {
+@@ -550,6 +556,9 @@ void ExtensionsMenuViewModel::AllowHostAccessRequest(
+ void ExtensionsMenuViewModel::DismissHostAccessRequest(
+     const extensions::ExtensionId& extension_id) {
+   content::WebContents* web_contents = GetActiveWebContents();
++  if (!web_contents) {
++    return;
++  }
+   auto* permissions_manager = PermissionsManager::Get(browser_->GetProfile());
+   CHECK(permissions_manager);
+   int tab_id = extensions::ExtensionTabUtil::GetTabId(web_contents);
+@@ -573,6 +582,9 @@ void ExtensionsMenuViewModel::GrantSiteAccess(
+     const extensions::ExtensionId& extension_id,
+     const url::Origin& target_origin) {
+   content::WebContents* web_contents = GetActiveWebContents();
++  if (!web_contents) {
++    return;
++  }
+   auto* profile = browser_->GetProfile();
+   const extensions::Extension* extension = GetExtension(*profile, extension_id);
+   if (!web_contents || !extension) {
+@@ -649,6 +661,9 @@ void ExtensionsMenuViewModel::RevokeSiteAccess(
+     const extensions::ExtensionId& extension_id,
+     const url::Origin& target_origin) {
+   content::WebContents* web_contents = GetActiveWebContents();
++  if (!web_contents) {
++    return;
++  }
+   auto* profile = browser_->GetProfile();
+   const extensions::Extension* extension = GetExtension(*profile, extension_id);
+   if (!web_contents || !extension) {
+@@ -733,6 +748,9 @@ void ExtensionsMenuViewModel::ExecuteAction(
+ void ExtensionsMenuViewModel::UpdateSiteSetting(
+     extensions::PermissionsManager::UserSiteSetting site_setting) {
+   content::WebContents* web_contents = GetActiveWebContents();
++  if (!web_contents) {
++    return;
++  }
+   const url::Origin& origin =
+       web_contents->GetPrimaryMainFrame()->GetLastCommittedOrigin();
+ 
+@@ -750,12 +768,18 @@ void ExtensionsMenuViewModel::UpdateSiteSetting(
+ 
+ void ExtensionsMenuViewModel::ReloadWebContents() {
+   content::WebContents* web_contents = GetActiveWebContents();
++  if (!web_contents) {
++    return;
++  }
+   web_contents->GetController().Reload(content::ReloadType::NORMAL, false);
+ }
+ 
+ bool ExtensionsMenuViewModel::CanShowSitePermissionsPage(
+     const extensions::ExtensionId& extension_id) {
+   content::WebContents* web_contents = GetActiveWebContents();
++  if (!web_contents) {
++    return false;
++  }
+   Profile* profile = browser_->GetProfile();
+   ExtensionActionViewModel* action_model = GetActionViewModel(extension_id);
+   CHECK(action_model);
+@@ -853,6 +877,9 @@ ExtensionsMenuViewModel::GetExtensionSitePermissionsState(
+   const extensions::Extension* extension = action_model->GetExtension();
+   CHECK(extension);
+   content::WebContents* web_contents = GetActiveWebContents();
++  if (!web_contents) {
++    return ExtensionSitePermissionsState();
++  }
+   const GURL& url = web_contents->GetLastCommittedURL();
+ 
+   // Extension's site permissions can only be computed when site access can be
+@@ -934,13 +961,18 @@ ExtensionsMenuViewModel::GetMenuEntryState(
+   entry_state.action_button =
+       GetActionButtonState(extension_id, action_icon_size);
+   entry_state.context_menu_button = GetContextMenuButtonState(action_model);
++  entry_state.is_enterprise = extensions::ExtensionSystem::Get(profile)
++                                  ->management_policy()
++                                  ->HasEnterpriseForcedAccess(*extension);
++  // A tab that is not loaded has no site, so the site access controls stay
++  // hidden.
++  if (!web_contents) {
++    return entry_state;
++  }
+   entry_state.site_access_toggle = GetSiteAccessToggleState(
+       *extension, *profile, *toolbar_model_, *web_contents);
+   entry_state.site_permissions_button = GetSitePermissionsButtonState(
+       *extension, *profile, *toolbar_model_, *web_contents);
+-  entry_state.is_enterprise = extensions::ExtensionSystem::Get(profile)
+-                                  ->management_policy()
+-                                  ->HasEnterpriseForcedAccess(*extension);
+   entry_state.origin =
+       web_contents->GetPrimaryMainFrame()->GetLastCommittedOrigin();
+ 
+@@ -963,6 +995,11 @@ ExtensionsMenuViewModel::GetMenuEntryState(
+ ExtensionsMenuViewModel::OptionalSection
+ ExtensionsMenuViewModel::GetOptionalSection() {
+   content::WebContents* web_contents = GetActiveWebContents();
++  // On Android the active tab can be one that is not loaded yet, with no
++  // WebContents.
++  if (!web_contents) {
++    return ExtensionsMenuViewModel::OptionalSection::kNone;
++  }
+   auto reload_required = [web_contents]() {
+     return extensions::TabHelper::FromWebContents(web_contents)
+         ->IsReloadRequired();
+@@ -1154,8 +1191,9 @@ void ExtensionsMenuViewModel::OnHostAccessRequestDismissedByUser(
+   // Ignore request dismissal if web contents have navigated to a different
+   // origin from where the request originated, as navigation listeners will
+   // handle menu updates.
+-  if (GetActiveWebContents()->GetPrimaryMainFrame()->GetLastCommittedOrigin() !=
+-      origin) {
++  content::WebContents* web_contents = GetActiveWebContents();
++  if (!web_contents ||
++      web_contents->GetPrimaryMainFrame()->GetLastCommittedOrigin() != origin) {
+     return;
+   }
+ 

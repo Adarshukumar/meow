@@ -1,0 +1,36 @@
+diff --git a/chrome/browser/educational_tip/java/src/org/chromium/chrome/browser/educational_tip/HomeTipsModulesProvider.java b/chrome/browser/educational_tip/java/src/org/chromium/chrome/browser/educational_tip/HomeTipsModulesProvider.java
+index 725b03442b3..319ef563b86 100644
+--- a/chrome/browser/educational_tip/java/src/org/chromium/chrome/browser/educational_tip/HomeTipsModulesProvider.java
++++ b/chrome/browser/educational_tip/java/src/org/chromium/chrome/browser/educational_tip/HomeTipsModulesProvider.java
+@@ -36,21 +36,16 @@ public class HomeTipsModulesProvider {
+      */
+     public static void registerTipModules(
+             EducationTipModuleActionDelegate actionDelegate, ModuleRegistry moduleRegistry) {
+-        boolean isSetupListActive = SetupListModuleUtils.isSetupListActive();
+-        boolean showTwoCell = SetupListModuleUtils.shouldShowTwoCellLayout();
+-
+-        Collection<Integer> modulesToRegister =
+-                getModuleTypesToRegister(isSetupListActive, showTwoCell);
+-        for (@ModuleType int moduleType : modulesToRegister) {
+-            if (moduleType == ModuleType.SETUP_LIST_TWO_CELL_CONTAINER) {
+-                moduleRegistry.registerModule(
+-                        moduleType,
+-                        new EducationalTipModuleTwoCellBuilder(moduleType, actionDelegate));
+-            } else {
+-                moduleRegistry.registerModule(
+-                        moduleType, new EducationalTipModuleBuilder(moduleType, actionDelegate));
+-            }
+-        }
++        // De-Googled build: register no tip modules, so the "Chrome tips" card never
++        // appears on the new tab page.
++        //
++        // The rotation is mostly Google promotion - history sync, sign-in, saved
++        // passwords, password checkup, and a pitch for Safe Browsing enhanced
++        // protection, which this build does not want in the first place. The
++        // account-backed ones cannot function without a Google account at all.
++        //
++        // Registering nothing removes the whole carousel rather than a single card,
++        // so the remaining tips cannot surface later and look like a regression.
+     }
+ 
+     /**

@@ -1,0 +1,221 @@
+diff --git a/chrome/android/java/res/xml/privacy_preferences.xml b/chrome/android/java/res/xml/privacy_preferences.xml
+index ac72dc510f8..33a64a19e31 100644
+--- a/chrome/android/java/res/xml/privacy_preferences.xml
++++ b/chrome/android/java/res/xml/privacy_preferences.xml
+@@ -49,11 +49,6 @@ found in the LICENSE file.
+      <org.chromium.chrome.browser.safety_hub.SafetyHubExpandablePreference
+             android:key="advanced_protection_info"
+             android:title="@string/settings_privacy_and_security_advanced_protection_section_title"/>
+-    <org.chromium.components.browser_ui.settings.ChromeBasePreference
+-        android:key="safe_browsing"
+-        android:title="@string/prefs_safe_browsing_title"
+-        android:summary="@string/prefs_safe_browsing_summary"
+-        android:fragment="org.chromium.chrome.browser.safe_browsing.settings.SafeBrowsingSettingsFragment" />
+     <org.chromium.components.browser_ui.settings.ChromeSwitchPreference
+         android:key="password_leak_detection"
+         android:title="@string/passwords_leak_detection_switch_title"
+diff --git a/chrome/android/java/src/org/chromium/chrome/browser/settings/SettingsFragmentRegistry.java b/chrome/android/java/src/org/chromium/chrome/browser/settings/SettingsFragmentRegistry.java
+index 2475ef127d2..000d2401ce6 100644
+--- a/chrome/android/java/src/org/chromium/chrome/browser/settings/SettingsFragmentRegistry.java
++++ b/chrome/android/java/src/org/chromium/chrome/browser/settings/SettingsFragmentRegistry.java
+@@ -63,10 +63,10 @@ import org.chromium.chrome.browser.privacy_guide.PrivacyGuideFragment;
+ import org.chromium.chrome.browser.profiles.Profile;
+ import org.chromium.chrome.browser.safe_browsing.metrics.SettingsAccessPoint;
+ import org.chromium.chrome.browser.safe_browsing.settings.EnhancedProtectionSettingsFragment;
+-import org.chromium.chrome.browser.safe_browsing.settings.SafeBrowsingSettingsFragment;
+ import org.chromium.chrome.browser.safe_browsing.settings.StandardProtectionSettingsFragment;
+ import org.chromium.chrome.browser.safety_hub.SafetyHubFragment;
+ import org.chromium.chrome.browser.safety_hub.SafetyHubPermissionsFragment;
++import org.chromium.chrome.browser.safe_browsing.settings.SafeBrowsingSettingsFragment;
+ import org.chromium.chrome.browser.search_engines.settings.SearchEngineSettings;
+ import org.chromium.chrome.browser.search_engines.settings.SiteSearchSettings;
+ import org.chromium.chrome.browser.settings.startup.OnStartupSettingsFragment;
+@@ -299,7 +299,7 @@ public class SettingsFragmentRegistry {
+         registerMapping("/preloadPages/extended", ExtendedPreloadingSettingsFragment.class);
+ 
+         // Security
+-        registerMapping("/safeBrowsing", SafeBrowsingSettingsFragment.class);
++        // De-Googled build: Safe Browsing has no handler in this build, so the page is gone.
+         registerMapping("/safeBrowsing/enhanced", EnhancedProtectionSettingsFragment.class);
+         registerMapping("/safeBrowsing/standard", StandardProtectionSettingsFragment.class);
+         registerMapping("/httpsFirstMode", HttpsFirstModeSettingsFragment.class);
+diff --git a/chrome/android/java/src/org/chromium/chrome/browser/settings/SettingsNavigationImpl.java b/chrome/android/java/src/org/chromium/chrome/browser/settings/SettingsNavigationImpl.java
+index e23c56aca39..61682a0521c 100644
+--- a/chrome/android/java/src/org/chromium/chrome/browser/settings/SettingsNavigationImpl.java
++++ b/chrome/android/java/src/org/chromium/chrome/browser/settings/SettingsNavigationImpl.java
+@@ -50,9 +50,6 @@ import org.chromium.chrome.browser.prefetch.settings.StandardPreloadingSettingsF
+ import org.chromium.chrome.browser.privacy.secure_dns.SecureDnsSettings;
+ import org.chromium.chrome.browser.privacy.settings.DoNotTrackSettings;
+ import org.chromium.chrome.browser.privacy.settings.PrivacySettings;
+-import org.chromium.chrome.browser.safe_browsing.settings.EnhancedProtectionSettingsFragment;
+-import org.chromium.chrome.browser.safe_browsing.settings.SafeBrowsingSettingsFragment;
+-import org.chromium.chrome.browser.safe_browsing.settings.StandardProtectionSettingsFragment;
+ import org.chromium.chrome.browser.safety_check.SafetyCheckSettingsFragment;
+ import org.chromium.chrome.browser.safety_hub.SafetyHubFragment;
+ import org.chromium.chrome.browser.search_engines.settings.SearchEngineSettings;
+@@ -398,11 +395,10 @@ public class SettingsNavigationImpl implements SettingsNavigation {
+             case SettingsFragment.PRIVACY:
+                 return PrivacySettings.class;
+             case SettingsFragment.SAFE_BROWSING:
+-                return SafeBrowsingSettingsFragment.class;
+             case SettingsFragment.SAFE_BROWSING_ENHANCED:
+-                return EnhancedProtectionSettingsFragment.class;
+             case SettingsFragment.SAFE_BROWSING_STANDARD:
+-                return StandardProtectionSettingsFragment.class;
++                // Not offered in this build; fall through to main settings.
++                return null;
+             case SettingsFragment.SAFETY_CHECK:
+                 return SafetyHubFragment.class;
+             case SettingsFragment.SAFETY_CHECK_SETTINGS:
+diff --git a/chrome/android/java/src/org/chromium/chrome/browser/settings/search/SearchIndexProviderRegistry.java b/chrome/android/java/src/org/chromium/chrome/browser/settings/search/SearchIndexProviderRegistry.java
+index d6985cdd2ec..4c1f4f8249c 100644
+--- a/chrome/android/java/src/org/chromium/chrome/browser/settings/search/SearchIndexProviderRegistry.java
++++ b/chrome/android/java/src/org/chromium/chrome/browser/settings/search/SearchIndexProviderRegistry.java
+@@ -37,9 +37,6 @@ import org.chromium.chrome.browser.privacy.secure_dns.SecureDnsSettings;
+ import org.chromium.chrome.browser.privacy.settings.DoNotTrackSettings;
+ import org.chromium.chrome.browser.privacy.settings.PrivacySettings;
+ import org.chromium.chrome.browser.privacy.settings.UniversalOptOutSettings;
+-import org.chromium.chrome.browser.safe_browsing.settings.SafeBrowsingSettingsFragment;
+-import org.chromium.chrome.browser.safe_browsing.settings.StandardProtectionSettingsFragment;
+-import org.chromium.chrome.browser.safety_check.SafetyCheckSettingsFragment;
+ import org.chromium.chrome.browser.safety_hub.SafetyHubFragment;
+ import org.chromium.chrome.browser.search_engines.settings.SearchEngineSettings;
+ import org.chromium.chrome.browser.search_engines.settings.SiteSearchSettings;
+@@ -107,8 +104,6 @@ public final class SearchIndexProviderRegistry {
+                     AccessibilitySettings.SEARCH_INDEX_DATA_PROVIDER,
+                     ImageDescriptionsSettings.SEARCH_INDEX_DATA_PROVIDER,
+                     PreloadPagesSettingsFragment.SEARCH_INDEX_DATA_PROVIDER,
+-                    SafeBrowsingSettingsFragment.SEARCH_INDEX_DATA_PROVIDER,
+-                    StandardProtectionSettingsFragment.SEARCH_INDEX_DATA_PROVIDER,
+                     SafetyHubFragment.SEARCH_INDEX_DATA_PROVIDER,
+                     AccountManagementFragment.SEARCH_INDEX_DATA_PROVIDER,
+                     AndroidPaymentAppsFragment.SEARCH_INDEX_DATA_PROVIDER,
+@@ -131,7 +126,6 @@ public final class SearchIndexProviderRegistry {
+                     NonCardPaymentMethodsManagementFragment.SEARCH_INDEX_DATA_PROVIDER,
+                     PriceNotificationSettingsFragment.SEARCH_INDEX_DATA_PROVIDER,
+                     PrivacySettings.SEARCH_INDEX_DATA_PROVIDER,
+-                    SafetyCheckSettingsFragment.SEARCH_INDEX_DATA_PROVIDER,
+                     TabsSettings.SEARCH_INDEX_DATA_PROVIDER,
+                     ThemeSettingsFragment.SEARCH_INDEX_DATA_PROVIDER,
+                     DownloadSettings.SEARCH_INDEX_DATA_PROVIDER,
+diff --git a/chrome/browser/educational_tip/java/src/org/chromium/chrome/browser/educational_tip/EducationalTipCardProviderFactory.java b/chrome/browser/educational_tip/java/src/org/chromium/chrome/browser/educational_tip/EducationalTipCardProviderFactory.java
+index b9eba46bda7..ab3fdc1a836 100644
+--- a/chrome/browser/educational_tip/java/src/org/chromium/chrome/browser/educational_tip/EducationalTipCardProviderFactory.java
++++ b/chrome/browser/educational_tip/java/src/org/chromium/chrome/browser/educational_tip/EducationalTipCardProviderFactory.java
+@@ -9,7 +9,6 @@ import org.chromium.build.annotations.NullMarked;
+ import org.chromium.build.annotations.Nullable;
+ import org.chromium.chrome.browser.educational_tip.cards.AddressBarPlacementPromoCoordinator;
+ import org.chromium.chrome.browser.educational_tip.cards.DefaultBrowserPromoCoordinator;
+-import org.chromium.chrome.browser.educational_tip.cards.EnhancedSafeBrowsingPromoCoordinator;
+ import org.chromium.chrome.browser.educational_tip.cards.HistorySyncPromoCoordinator;
+ import org.chromium.chrome.browser.educational_tip.cards.NtpThemePromoCoordinator;
+ import org.chromium.chrome.browser.educational_tip.cards.QuickDeletePromoCoordinator;
+@@ -47,8 +46,8 @@ public class EducationalTipCardProviderFactory {
+                         actionDelegate,
+                         removeModuleCallback);
+             case ModuleType.ENHANCED_SAFE_BROWSING_PROMO:
+-                return new EnhancedSafeBrowsingPromoCoordinator(
+-                        onModuleClickedCallback, actionDelegate);
++                // De-Googled build: nothing to promote, Safe Browsing has no handler here.
++                return null;
+             case ModuleType.ADDRESS_BAR_PLACEMENT_PROMO:
+                 return new AddressBarPlacementPromoCoordinator(
+                         onModuleClickedCallback, actionDelegate);
+diff --git a/chrome/browser/safety_check/android/java/res/xml/safety_check_preferences.xml b/chrome/browser/safety_check/android/java/res/xml/safety_check_preferences.xml
+index a961195ebe9..e84d48fce23 100644
+--- a/chrome/browser/safety_check/android/java/res/xml/safety_check_preferences.xml
++++ b/chrome/browser/safety_check/android/java/res/xml/safety_check_preferences.xml
+@@ -33,12 +33,5 @@ found in the LICENSE file.
+         android:icon="@drawable/ic_password_manager_key"
+         app:iconTint="@macro/default_icon_color"
+         app:allowDividerBelow="false" />
+-    <!-- Safe Browsing -->
+-    <org.chromium.chrome.browser.safety_check.SafetyCheckElementPreference
+-        android:key="safe_browsing"
+-        android:title="@string/safety_check_safe_browsing_title"
+-        android:icon="@drawable/ic_security_grey"
+-        app:iconTint="@macro/default_icon_color"
+-        app:allowDividerBelow="false" />
+ 
+ </PreferenceScreen>
+diff --git a/chrome/browser/safety_check/android/java/src/org/chromium/chrome/browser/safety_check/SafetyCheckViewBinder.java b/chrome/browser/safety_check/android/java/src/org/chromium/chrome/browser/safety_check/SafetyCheckViewBinder.java
+index 424527dd758..22492629fe0 100644
+--- a/chrome/browser/safety_check/android/java/src/org/chromium/chrome/browser/safety_check/SafetyCheckViewBinder.java
++++ b/chrome/browser/safety_check/android/java/src/org/chromium/chrome/browser/safety_check/SafetyCheckViewBinder.java
+@@ -213,6 +213,8 @@ class SafetyCheckViewBinder {
+             @SafeBrowsingState int state = model.get(SafetyCheckProperties.SAFE_BROWSING_STATE);
+             fragment.updateElementStatus(SAFE_BROWSING_KEY, getStringForSafeBrowsing(state));
+             SafetyCheckElementPreference preference = fragment.findPreference(SAFE_BROWSING_KEY);
++            // De-Googled build: the row is gone, so there is nothing to bind.
++            if (preference == null) return;
+             preference.setEnabled(true);
+             if (state == SafeBrowsingState.UNCHECKED) {
+                 preference.clearStatusIndicator();
+@@ -244,10 +246,11 @@ class SafetyCheckViewBinder {
+                 preference.setEnabled(true);
+             }
+         } else if (SafetyCheckProperties.SAFE_BROWSING_CLICK_LISTENER == propertyKey) {
+-            fragment.findPreference(SAFE_BROWSING_KEY)
+-                    .setOnPreferenceClickListener(
+-                            (Preference.OnPreferenceClickListener)
+-                                    model.get(SafetyCheckProperties.SAFE_BROWSING_CLICK_LISTENER));
++            Preference safeBrowsingRow = fragment.findPreference(SAFE_BROWSING_KEY);
++            if (safeBrowsingRow == null) return;
++            safeBrowsingRow.setOnPreferenceClickListener(
++                    (Preference.OnPreferenceClickListener)
++                            model.get(SafetyCheckProperties.SAFE_BROWSING_CLICK_LISTENER));
+         } else if (SafetyCheckProperties.UPDATES_CLICK_LISTENER == propertyKey) {
+             fragment.findPreference(UPDATES_KEY)
+                     .setOnPreferenceClickListener(
+diff --git a/chrome/browser/safety_hub/android/java/res/xml/safety_hub_preferences.xml b/chrome/browser/safety_hub/android/java/res/xml/safety_hub_preferences.xml
+index 0f5b7384bf0..c8d8c2880d0 100644
+--- a/chrome/browser/safety_hub/android/java/res/xml/safety_hub_preferences.xml
++++ b/chrome/browser/safety_hub/android/java/res/xml/safety_hub_preferences.xml
+@@ -44,10 +44,6 @@ found in the LICENSE file.
+         android:key="passwords_unified"
+         android:title="@string/safety_hub_local_passwords_checking_title"
+         app:isPreferenceVisible="false" />
+-    <!-- Safe Browsing -->
+-    <org.chromium.chrome.browser.safety_hub.SafetyHubExpandablePreference
+-        android:key="safe_browsing"
+-        android:title="@string/safety_hub_safe_browsing_on_title" />
+     <!-- Unused permissions -->
+     <org.chromium.chrome.browser.safety_hub.SafetyHubExpandablePreference
+         android:key="permissions"
+@@ -73,12 +69,6 @@ found in the LICENSE file.
+             android:icon="@drawable/safety_hub_safety_tips_icon"
+             app:allowDividerBelow="false"/>
+ 
+-        <Preference
+-            android:key="safety_tips_safe_browsing"
+-            android:title="@string/safety_hub_safety_tips_safe_browsing_title"
+-            android:summary="@string/safety_hub_safety_tips_safe_browsing_summary"
+-            android:icon="@drawable/safety_hub_safety_tips_icon"
+-            app:allowDividerBelow="false"/>
+     </org.chromium.chrome.browser.safety_hub.SafetyHubExpandablePreferenceCategory>
+ 
+ </PreferenceScreen>
+diff --git a/chrome/browser/safety_hub/android/java/src/org/chromium/chrome/browser/safety_hub/SafetyHubFragment.java b/chrome/browser/safety_hub/android/java/src/org/chromium/chrome/browser/safety_hub/SafetyHubFragment.java
+index 480934e93d6..c17e0155ad8 100644
+--- a/chrome/browser/safety_hub/android/java/src/org/chromium/chrome/browser/safety_hub/SafetyHubFragment.java
++++ b/chrome/browser/safety_hub/android/java/src/org/chromium/chrome/browser/safety_hub/SafetyHubFragment.java
+@@ -107,16 +107,13 @@ public class SafetyHubFragment extends SafetyHubBaseFragment
+                         findPreference(PREF_UNUSED_PERMISSIONS),
+                         this,
+                         UnusedSitePermissionsBridge.getForProfile(getProfile()));
+-        SafetyHubModuleMediator safeBrowsingModuleMediator =
+-                new SafetyHubSafeBrowsingModuleMediator(
+-                        findPreference(PREF_SAFE_BROWSING), this, getProfile());
+-
++        // De-Googled build: no Safe Browsing module. Nothing in this build performs the
++        // lookups it would report on, so a module claiming protection would be false.
+         mModuleMediators =
+                 new ArrayList<>(
+                         Arrays.asList(
+                                 updateCheckModuleMediator,
+-                                permissionsRevocationModuleMediator,
+-                                safeBrowsingModuleMediator));
++                                permissionsRevocationModuleMediator));
+ 
+         SafetyHubAccountPasswordsDataSource accountPasswordsDataSource =
+                 new SafetyHubAccountPasswordsDataSource(

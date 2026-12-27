@@ -1,0 +1,39 @@
+diff --git a/chrome/android/java/src/org/chromium/chrome/browser/toolbar/ToolbarManager.java b/chrome/android/java/src/org/chromium/chrome/browser/toolbar/ToolbarManager.java
+index 59944eea6c6..71a4b1a9a5d 100644
+--- a/chrome/android/java/src/org/chromium/chrome/browser/toolbar/ToolbarManager.java
++++ b/chrome/android/java/src/org/chromium/chrome/browser/toolbar/ToolbarManager.java
+@@ -3493,6 +3493,14 @@ public class ToolbarManager
+ 
+         mToolbar.onUrlFocusChange(hasFocus);
+ 
++        // Bare: the page shows behind the address bar while it has focus, so the line along the
++        // top of the toolbar would show as a white stripe across it.
++        if (hasFocus) {
++            setToolbarShadowVisibility(View.INVISIBLE);
++        } else {
++            updateHairlineVisibility();
++        }
++
+         if (mFindToolbarManager != null && hasFocus) mFindToolbarManager.hideToolbar();
+ 
+         if (mControlsVisibilityDelegate == null) return;
+diff --git a/chrome/browser/ui/android/omnibox/java/src/org/chromium/chrome/browser/omnibox/suggestions/DropdownItemViewInfoListBuilder.java b/chrome/browser/ui/android/omnibox/java/src/org/chromium/chrome/browser/omnibox/suggestions/DropdownItemViewInfoListBuilder.java
+index a6f88a5916b..53fb0c776fd 100644
+--- a/chrome/browser/ui/android/omnibox/java/src/org/chromium/chrome/browser/omnibox/suggestions/DropdownItemViewInfoListBuilder.java
++++ b/chrome/browser/ui/android/omnibox/java/src/org/chromium/chrome/browser/omnibox/suggestions/DropdownItemViewInfoListBuilder.java
+@@ -367,6 +367,15 @@ class DropdownItemViewInfoListBuilder {
+                     continue;
+                 }
+ 
++                // Bare: the address in the field is not offered again as a row until it is edited.
++                if (match.isWhatYouTyped()
++                        && !input.getInitialUserText().isEmpty()
++                        && input.getUserText().equals(input.getInitialUserText())
++                        && match.getUrl().equals(input.getPageUrl())) {
++                    index++;
++                    continue;
++                }
++
+                 var matchGroupConfig =
+                         groupsInfo.getGroupConfigsOrDefault(
+                                 match.getGroupId(), GroupConfig.getDefaultInstance());

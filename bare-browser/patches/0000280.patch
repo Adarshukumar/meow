@@ -1,0 +1,52 @@
+diff --git a/chrome/browser/ui/android/appmenu/internal/java/src/org/chromium/chrome/browser/ui/appmenu/BareMenuSheet.java b/chrome/browser/ui/android/appmenu/internal/java/src/org/chromium/chrome/browser/ui/appmenu/BareMenuSheet.java
+index 3ab365a0826..09233ff21f1 100644
+--- a/chrome/browser/ui/android/appmenu/internal/java/src/org/chromium/chrome/browser/ui/appmenu/BareMenuSheet.java
++++ b/chrome/browser/ui/android/appmenu/internal/java/src/org/chromium/chrome/browser/ui/appmenu/BareMenuSheet.java
+@@ -25,6 +25,7 @@ import androidx.annotation.ColorInt;
+ 
+ import org.chromium.build.annotations.NullMarked;
+ import org.chromium.build.annotations.Nullable;
++import org.chromium.chrome.browser.ui.actions.ActionHaptics;
+ import org.chromium.chrome.browser.ui.appmenu.internal.R;
+ import org.chromium.components.browser_ui.styles.SemanticColorUtils;
+ import org.chromium.ui.interpolators.Interpolators;
+@@ -266,6 +267,7 @@ final class BareMenuSheet {
+     private void close() {
+         if (mClosing) return;
+         mClosing = true;
++        ActionHaptics.tick(mFrame);
+         animateTo(mHeight, CLOSE_MS, Interpolators.EMPHASIZED_ACCELERATE, mDismiss);
+     }
+ 
+diff --git a/chrome/browser/ui/android/omnibox/BUILD.gn b/chrome/browser/ui/android/omnibox/BUILD.gn
+index d0660fd2704..53c95fd7724 100644
+--- a/chrome/browser/ui/android/omnibox/BUILD.gn
++++ b/chrome/browser/ui/android/omnibox/BUILD.gn
+@@ -280,6 +280,7 @@ android_library("java") {
+     "//chrome/browser/tab:java",
+     "//chrome/browser/tabmodel:java",
+     "//chrome/browser/tabwindow:java",
++    "//chrome/browser/ui/android/actions:java",
+     "//chrome/browser/ui/android/appmenu:java",
+     "//chrome/browser/ui/android/default_browser_promo:java",
+     "//chrome/browser/ui/android/edge_to_edge:java",
+diff --git a/chrome/browser/ui/android/omnibox/java/src/org/chromium/chrome/browser/omnibox/status/StatusMediator.java b/chrome/browser/ui/android/omnibox/java/src/org/chromium/chrome/browser/omnibox/status/StatusMediator.java
+index 2105163b592..edeb5f3fcf4 100644
+--- a/chrome/browser/ui/android/omnibox/java/src/org/chromium/chrome/browser/omnibox/status/StatusMediator.java
++++ b/chrome/browser/ui/android/omnibox/java/src/org/chromium/chrome/browser/omnibox/status/StatusMediator.java
+@@ -33,6 +33,7 @@ import org.chromium.base.supplier.OneshotSupplier;
+ import org.chromium.base.supplier.SettableNonNullObservableSupplier;
+ import org.chromium.build.annotations.NullMarked;
+ import org.chromium.build.annotations.Nullable;
++import org.chromium.chrome.browser.ui.actions.ActionHaptics;
+ import org.chromium.chrome.browser.omnibox.BareEngineLetterDrawable;
+ import org.chromium.chrome.browser.omnibox.BareEngineCard;
+ import org.chromium.chrome.browser.omnibox.BareEnginePicker;
+@@ -1038,6 +1039,7 @@ public class StatusMediator
+     private void onClickEngineIcon(View view) {
+         TemplateUrlService service = mTemplateUrlServiceSupplier.get();
+         if (service == null) return;
++        ActionHaptics.tick(view);
+         if (!BareEngineCard.show(mContext, mWindowAndroid, service, this)) {
+             BareEnginePicker.show(mContext, service, this);
+         }

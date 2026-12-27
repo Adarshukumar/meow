@@ -1,0 +1,54 @@
+diff --git a/chrome/browser/autofill/android/java/src/org/chromium/chrome/browser/autofill/settings/options/AutofillOptionsFragment.java b/chrome/browser/autofill/android/java/src/org/chromium/chrome/browser/autofill/settings/options/AutofillOptionsFragment.java
+index afc76568149..7eea5c9e310 100644
+--- a/chrome/browser/autofill/android/java/src/org/chromium/chrome/browser/autofill/settings/options/AutofillOptionsFragment.java
++++ b/chrome/browser/autofill/android/java/src/org/chromium/chrome/browser/autofill/settings/options/AutofillOptionsFragment.java
+@@ -164,8 +164,15 @@ public class AutofillOptionsFragment extends ChromeBaseSettingsFragment {
+     }
+ 
+     static boolean isAutofillAiEnabled() {
+-        // LINT.IfChange(AutofillEnabledCheckFragment)
+-        return ChromeFeatureList.isEnabled(ChromeFeatureList.AUTOFILL_AI_WITH_DATA_SCHEMA);
++        // Bare Browser: Autofill AI is never available.
++        //
++        // Shown as "Smarter form understanding", it sends the page URL and content to Google to
++        // offer suggestions and to improve the feature, which its own description says. That does
++        // not belong in a build whose point is that Google gets nothing.
++        //
++        // Gated here rather than by hiding the preferences, because the mediator drives their
++        // visibility through the property model and would put them straight back.
++        return false;
+         // LINT.ThenChange(:AddAddAddressButtonMediator)
+     }
+ 
+diff --git a/chrome/browser/autofill/android/java/src/org/chromium/chrome/browser/autofill/settings/options/AutofillOptionsMediator.java b/chrome/browser/autofill/android/java/src/org/chromium/chrome/browser/autofill/settings/options/AutofillOptionsMediator.java
+index d8480028aac..fc76b8c8160 100644
+--- a/chrome/browser/autofill/android/java/src/org/chromium/chrome/browser/autofill/settings/options/AutofillOptionsMediator.java
++++ b/chrome/browser/autofill/android/java/src/org/chromium/chrome/browser/autofill/settings/options/AutofillOptionsMediator.java
+@@ -179,8 +179,9 @@ public class AutofillOptionsMediator implements ModalDialogProperties.Controller
+     }
+ 
+     private static boolean isAutofillAiEnabled() {
+-        // LINT.IfChange(AutofillEnabledCheckMediator)
+-        return ChromeFeatureList.isEnabled(ChromeFeatureList.AUTOFILL_AI_WITH_DATA_SCHEMA);
++        // Bare Browser: kept in step with AutofillOptionsFragment.isAutofillAiEnabled(), which
++        // the LINT pairing below requires. See the reasoning there.
++        return false;
+         // LINT.ThenChange(AutofillEnabledCheckFragment)
+     }
+ 
+diff --git a/chrome/browser/autofill/android/java/src/org/chromium/chrome/browser/autofill/settings/personal_context/AutofillPersonalContextFragment.java b/chrome/browser/autofill/android/java/src/org/chromium/chrome/browser/autofill/settings/personal_context/AutofillPersonalContextFragment.java
+index 43fd3d58623..29afaa3d1a4 100644
+--- a/chrome/browser/autofill/android/java/src/org/chromium/chrome/browser/autofill/settings/personal_context/AutofillPersonalContextFragment.java
++++ b/chrome/browser/autofill/android/java/src/org/chromium/chrome/browser/autofill/settings/personal_context/AutofillPersonalContextFragment.java
+@@ -86,6 +86,11 @@ public class AutofillPersonalContextFragment extends ChromeBaseSettingsFragment
+     }
+ 
+     public static boolean shouldShowPersonalContext(Profile profile) {
++        // Bare Browser: the personal context section feeds Google context service, so it is
++        // never shown.
++        if (true) {
++            return false;
++        }
+         if (!ChromeFeatureList.isEnabled(ChromeFeatureList.AUTOFILL_AI_WITH_DATA_SCHEMA)) {
+             return false;
+         }

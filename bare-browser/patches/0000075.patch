@@ -1,0 +1,40 @@
+diff --git a/components/omnibox/browser/autocomplete_result.cc b/components/omnibox/browser/autocomplete_result.cc
+index 3d652e5ab68..eacc83a5522 100644
+--- a/components/omnibox/browser/autocomplete_result.cc
++++ b/components/omnibox/browser/autocomplete_result.cc
+@@ -80,8 +80,13 @@ using AutocompleteMatchType = omnibox::AutocompleteMatchType;
+ namespace {
+ 
+ constexpr bool is_android_any = !!BUILDFLAG(IS_ANDROID);
+-constexpr bool is_android_desktop = !!BUILDFLAG(IS_DESKTOP_ANDROID);
+-constexpr bool is_android_mobile = is_android_any && !is_android_desktop;
++// De-Googled build: count every Android build as mobile for shaping the list.
++//
++// These have to stay constexpr, so this cannot ask the device. Bare is built from the desktop
++// Android target and ships to phones, and with this false is_desktop below becomes true, which
++// applies desktop grouping and limits and drops the verbatim match that the current page row is
++// built from.
++constexpr bool is_android_mobile = is_android_any;
+ constexpr bool is_ios = !!BUILDFLAG(IS_IOS);
+ constexpr bool is_desktop = !(is_android_mobile || is_ios);
+ 
+diff --git a/components/omnibox/browser/zero_suggest_verbatim_match_provider.cc b/components/omnibox/browser/zero_suggest_verbatim_match_provider.cc
+index 70c99f4128d..e95d1ccf7c8 100644
+--- a/components/omnibox/browser/zero_suggest_verbatim_match_provider.cc
++++ b/components/omnibox/browser/zero_suggest_verbatim_match_provider.cc
+@@ -44,7 +44,14 @@ bool IsVerbatimMatchEligible(
+     return true;
+   }
+ 
+-  if (is_desktop_android) {
++  // De-Googled build: ask the device, not the build target.
++  //
++  // Bare is built from the desktop Android target and runs mostly on phones. The verbatim match
++  // is what places the current page at the head of the list, and the row offering share, copy and
++  // edit is built from it, so declining it for the whole target removed those actions everywhere.
++  // A real tablet or desktop still declines, which was the point of the original check.
++  if (is_desktop_android &&
++      ui::GetDeviceFormFactor() != ui::DEVICE_FORM_FACTOR_PHONE) {
+     return false;
+   }
+ 

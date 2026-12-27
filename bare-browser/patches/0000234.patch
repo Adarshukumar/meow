@@ -1,0 +1,35 @@
+diff --git a/chrome/browser/ui/android/omnibox/java/src/org/chromium/chrome/browser/omnibox/LocationBarMediator.java b/chrome/browser/ui/android/omnibox/java/src/org/chromium/chrome/browser/omnibox/LocationBarMediator.java
+index 0102f91aafe..a2a17e31ac7 100644
+--- a/chrome/browser/ui/android/omnibox/java/src/org/chromium/chrome/browser/omnibox/LocationBarMediator.java
++++ b/chrome/browser/ui/android/omnibox/java/src/org/chromium/chrome/browser/omnibox/LocationBarMediator.java
+@@ -758,6 +758,8 @@ public class LocationBarMediator
+             }
+         } else {
+             mUrlFocusedWithoutAnimations = false;
++            // Bare: hide the keyboard as focus leaves, not when the focus animation ends.
++            if (mUrlCoordinator != null) mUrlCoordinator.hideKeyboardNow();
+         }
+ 
+         if (!mUrlFocusedWithoutAnimations) handleUrlFocusAnimation(hasFocus);
+diff --git a/chrome/browser/ui/android/omnibox/java/src/org/chromium/chrome/browser/omnibox/UrlBarCoordinator.java b/chrome/browser/ui/android/omnibox/java/src/org/chromium/chrome/browser/omnibox/UrlBarCoordinator.java
+index 2f736eec91d..38b15ed04a3 100644
+--- a/chrome/browser/ui/android/omnibox/java/src/org/chromium/chrome/browser/omnibox/UrlBarCoordinator.java
++++ b/chrome/browser/ui/android/omnibox/java/src/org/chromium/chrome/browser/omnibox/UrlBarCoordinator.java
+@@ -378,6 +378,17 @@ public class UrlBarCoordinator
+         }
+     }
+ 
++    /**
++     * Bare: hides the keyboard at once, skipping the debounce. Used when focus leaves the address
++     * bar: until the keyboard hid it showed an empty field's layout, and the bottom bar follows the
++     * keyboard down anyway.
++     */
++    public void hideKeyboardNow() {
++        mUrlBar.removeCallbacks(mKeyboardTransitionRunnable);
++        mKeyboardState = KeyboardState.HIDDEN;
++        mKeyboardVisibilityDelegate.hideKeyboard(mUrlBar);
++    }
++
+     private void setKeyboardVisibilityDebounced(boolean showKeyboard) {
+         boolean isCurrentlyShowing =
+                 mKeyboardState == KeyboardState.SHOWN || mKeyboardState == KeyboardState.SHOWING;

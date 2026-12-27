@@ -1,0 +1,349 @@
+diff --git a/chrome/android/java/src/org/chromium/chrome/browser/ChromeBaseAppCompatActivity.java b/chrome/android/java/src/org/chromium/chrome/browser/ChromeBaseAppCompatActivity.java
+index 4204ea152bc..0e4ecf26a80 100644
+--- a/chrome/android/java/src/org/chromium/chrome/browser/ChromeBaseAppCompatActivity.java
++++ b/chrome/android/java/src/org/chromium/chrome/browser/ChromeBaseAppCompatActivity.java
+@@ -59,7 +59,6 @@ import org.chromium.chrome.browser.night_mode.GlobalNightModeStateProviderHolder
+ import org.chromium.chrome.browser.night_mode.NightModeStateProvider;
+ import org.chromium.chrome.browser.night_mode.NightModeUtils;
+ import org.chromium.chrome.browser.night_mode.ThemeSwitchOverlay;
+-import org.chromium.chrome.browser.night_mode.ThemeType;
+ import org.chromium.chrome.browser.ntp_customization.NtpCustomizationUtils;
+ import org.chromium.chrome.browser.ntp_customization.theme.NtpThemeStateProvider;
+ import org.chromium.chrome.browser.ui.edge_to_edge.EdgeToEdgeController;
+@@ -604,9 +603,10 @@ public class ChromeBaseAppCompatActivity extends AppCompatActivity
+         }
+ 
+         // Bare: "Dark AMOLED" is the dark theme with its flat surfaces taken to
+-        // true black. Night mode is already on for this setting (see
++        // true black, as is System default when the user has asked for black there
++        // and the system is dark. Night mode is already on in both cases (see
+         // GlobalNightModeStateController), so this only restates the colours.
+-        if (NightModeUtils.getThemeSetting() == ThemeType.DARK_AMOLED) {
++        if (NightModeUtils.isAmoledActive(mNightModeStateProvider.isInNightMode())) {
+             applySingleThemeOverlay(R.style.ThemeOverlay_BrowserUI_Amoled);
+         }
+ 
+diff --git a/chrome/android/junit/src/org/chromium/chrome/browser/night_mode/GlobalNightModeStateControllerTest.java b/chrome/android/junit/src/org/chromium/chrome/browser/night_mode/GlobalNightModeStateControllerTest.java
+index 3abdfb1b070..cfda647f039 100644
+--- a/chrome/android/junit/src/org/chromium/chrome/browser/night_mode/GlobalNightModeStateControllerTest.java
++++ b/chrome/android/junit/src/org/chromium/chrome/browser/night_mode/GlobalNightModeStateControllerTest.java
+@@ -15,6 +15,7 @@ import static org.mockito.Mockito.when;
+ 
+ import static org.chromium.base.ApplicationState.HAS_RUNNING_ACTIVITIES;
+ import static org.chromium.base.ApplicationState.HAS_STOPPED_ACTIVITIES;
++import static org.chromium.chrome.browser.preferences.ChromePreferenceKeys.BARE_AMOLED_WHEN_SYSTEM_DARK;
+ import static org.chromium.chrome.browser.preferences.ChromePreferenceKeys.UI_THEME_SETTING;
+ 
+ import androidx.appcompat.app.AppCompatDelegate;
+@@ -94,6 +95,7 @@ public class GlobalNightModeStateControllerTest {
+     @After
+     public void tearDown() {
+         ChromeSharedPreferences.getInstance().removeKey(UI_THEME_SETTING);
++        ChromeSharedPreferences.getInstance().removeKey(BARE_AMOLED_WHEN_SYSTEM_DARK);
+     }
+ 
+     @Test
+@@ -195,6 +197,27 @@ public class GlobalNightModeStateControllerTest {
+         verify(mNativeMock, times(3)).onThemeSettingChanged();
+     }
+ 
++    @Test
++    public void testObserver_AmoledWhenSystemDark() {
++        ChromeSharedPreferences.getInstance().writeInt(UI_THEME_SETTING, ThemeType.SYSTEM_DEFAULT);
++        setSystemNightMode(true);
++        mGlobalNightModeStateController.addObserver(mObserver);
++
++        // Night mode stays on, but the surfaces change, so observers still have to re-theme.
++        ChromeSharedPreferences.getInstance().writeBoolean(BARE_AMOLED_WHEN_SYSTEM_DARK, true);
++        assertTrue(mGlobalNightModeStateController.isInNightMode());
++        verify(mObserver, times(1)).onNightModeStateChanged();
++
++        // With the system light the setting has nothing to apply to, and night mode goes off.
++        setSystemNightMode(false);
++        assertFalse(mGlobalNightModeStateController.isInNightMode());
++        verify(mObserver, times(2)).onNightModeStateChanged();
++
++        // Flipping it while the system is light changes nothing anyone can see.
++        ChromeSharedPreferences.getInstance().writeBoolean(BARE_AMOLED_WHEN_SYSTEM_DARK, false);
++        verify(mObserver, times(2)).onNightModeStateChanged();
++    }
++
+     /**
+      * Simulates setting system night mode, and notifies the change.
+      *
+diff --git a/chrome/android/junit/src/org/chromium/chrome/browser/night_mode/NightModeUtilsTest.java b/chrome/android/junit/src/org/chromium/chrome/browser/night_mode/NightModeUtilsTest.java
+index 9511a720bae..147062a310e 100644
+--- a/chrome/android/junit/src/org/chromium/chrome/browser/night_mode/NightModeUtilsTest.java
++++ b/chrome/android/junit/src/org/chromium/chrome/browser/night_mode/NightModeUtilsTest.java
+@@ -4,20 +4,56 @@
+ 
+ package org.chromium.chrome.browser.night_mode;
+ 
++import static org.junit.Assert.assertFalse;
+ import static org.junit.Assert.assertTrue;
+ 
++import static org.chromium.chrome.browser.preferences.ChromePreferenceKeys.BARE_AMOLED_WHEN_SYSTEM_DARK;
++import static org.chromium.chrome.browser.preferences.ChromePreferenceKeys.UI_THEME_SETTING;
++
+ import androidx.test.core.app.ApplicationProvider;
+ 
++import org.junit.After;
+ import org.junit.Test;
+ import org.junit.runner.RunWith;
+ 
+ import org.chromium.base.test.BaseRobolectricTestRunner;
++import org.chromium.chrome.browser.preferences.ChromeSharedPreferences;
+ 
+ import java.util.HashSet;
+ 
+ /** Unit tests for {@link NightModeUtils}. */
+ @RunWith(BaseRobolectricTestRunner.class)
+ public class NightModeUtilsTest {
++    @After
++    public void tearDown() {
++        ChromeSharedPreferences.getInstance().removeKey(UI_THEME_SETTING);
++        ChromeSharedPreferences.getInstance().removeKey(BARE_AMOLED_WHEN_SYSTEM_DARK);
++    }
++
++    @Test
++    public void testAmoledActive_DarkAmoledThemeAlways() {
++        ChromeSharedPreferences.getInstance().writeInt(UI_THEME_SETTING, ThemeType.DARK_AMOLED);
++        assertTrue(NightModeUtils.isAmoledActive(true));
++    }
++
++    @Test
++    public void testAmoledActive_SystemDefaultNeedsSwitchAndDarkSystem() {
++        ChromeSharedPreferences.getInstance().writeInt(UI_THEME_SETTING, ThemeType.SYSTEM_DEFAULT);
++        assertFalse(NightModeUtils.isAmoledActive(true));
++
++        ChromeSharedPreferences.getInstance().writeBoolean(BARE_AMOLED_WHEN_SYSTEM_DARK, true);
++        assertTrue(NightModeUtils.isAmoledActive(true));
++        assertFalse(NightModeUtils.isAmoledActive(false));
++    }
++
++    @Test
++    public void testAmoledActive_SwitchDoesNotAffectOtherThemes() {
++        ChromeSharedPreferences.getInstance().writeBoolean(BARE_AMOLED_WHEN_SYSTEM_DARK, true);
++        ChromeSharedPreferences.getInstance().writeInt(UI_THEME_SETTING, ThemeType.DARK);
++        assertFalse(NightModeUtils.isAmoledActive(true));
++        ChromeSharedPreferences.getInstance().writeInt(UI_THEME_SETTING, ThemeType.LIGHT);
++        assertFalse(NightModeUtils.isAmoledActive(false));
++    }
+ 
+     @Test
+     public void testThemeSettingTitles() {
+diff --git a/chrome/browser/preferences/android/java/src/org/chromium/chrome/browser/preferences/ChromePreferenceKeys.java b/chrome/browser/preferences/android/java/src/org/chromium/chrome/browser/preferences/ChromePreferenceKeys.java
+index 51cf576dce5..c30ba63b621 100644
+--- a/chrome/browser/preferences/android/java/src/org/chromium/chrome/browser/preferences/ChromePreferenceKeys.java
++++ b/chrome/browser/preferences/android/java/src/org/chromium/chrome/browser/preferences/ChromePreferenceKeys.java
+@@ -416,6 +416,12 @@ public final class ChromePreferenceKeys {
+     public static final String WEBSTORE_DESKTOP_SITE_CLEARED =
+             "Chrome.Extensions.WebstoreDesktopSiteCleared";
+ 
++    /**
++     * De-Googled build: use true black surfaces while the System theme is following a dark system.
++     * Dark AMOLED does this on its own; this lets System default do it too.
++     */
++    public static final String BARE_AMOLED_WHEN_SYSTEM_DARK = "Bare.Theme.AmoledWhenSystemDark";
++
+     /**
+      * De-Googled build: the user agent picked in Developer options, as a preset id, or empty for
+      * the default. "custom" takes its string from {@link #BARE_USER_AGENT_CUSTOM}.
+@@ -1320,6 +1326,7 @@ public final class ChromePreferenceKeys {
+                 DOWNLOAD_USE_EXTERNAL_DOWNLOAD_MANAGER,
+                 BARE_USER_AGENT_CUSTOM,
+                 BARE_USER_AGENT_PRESET,
++                BARE_AMOLED_WHEN_SYSTEM_DARK,
+                 WEBSTORE_DESKTOP_SITE_CLEARED,
+                 WEBSTORE_DESKTOP_SITE_SEEDED,
+                 AUTOFILL_ASSISTANT_PROACTIVE_HELP_ENABLED,
+diff --git a/chrome/browser/ui/android/night_mode/java/res/xml/theme_preferences.xml b/chrome/browser/ui/android/night_mode/java/res/xml/theme_preferences.xml
+index 425778770bc..8b7c89ae77c 100644
+--- a/chrome/browser/ui/android/night_mode/java/res/xml/theme_preferences.xml
++++ b/chrome/browser/ui/android/night_mode/java/res/xml/theme_preferences.xml
+@@ -8,6 +8,11 @@ found in the LICENSE file.
+ <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+     <org.chromium.chrome.browser.night_mode.settings.RadioButtonGroupThemePreference
+         android:key="ui_theme_pref" />
++    <org.chromium.components.browser_ui.settings.ChromeSwitchPreference
++        android:key="bare_amoled_when_system_dark"
++        android:persistent="false"
++        android:title="@string/bare_amoled_when_system_dark_title"
++        android:summary="@string/bare_amoled_when_system_dark_summary" />
+     <org.chromium.components.browser_ui.settings.ChromeSwitchPreference
+         android:key="bare_amoled_dark_backgrounds"
+         android:persistent="false"
+diff --git a/chrome/browser/ui/android/night_mode/java/src/org/chromium/chrome/browser/night_mode/GlobalNightModeStateController.java b/chrome/browser/ui/android/night_mode/java/src/org/chromium/chrome/browser/night_mode/GlobalNightModeStateController.java
+index 84cf084a71d..fa94d3d54b4 100644
+--- a/chrome/browser/ui/android/night_mode/java/src/org/chromium/chrome/browser/night_mode/GlobalNightModeStateController.java
++++ b/chrome/browser/ui/android/night_mode/java/src/org/chromium/chrome/browser/night_mode/GlobalNightModeStateController.java
+@@ -4,6 +4,7 @@
+ 
+ package org.chromium.chrome.browser.night_mode;
+ 
++import static org.chromium.chrome.browser.preferences.ChromePreferenceKeys.BARE_AMOLED_WHEN_SYSTEM_DARK;
+ import static org.chromium.chrome.browser.preferences.ChromePreferenceKeys.UI_THEME_SETTING;
+ 
+ import android.content.SharedPreferences;
+@@ -55,7 +56,10 @@ class GlobalNightModeStateController
+     GlobalNightModeStateController() {
+         mPreferenceListener =
+                 (prefs, key) -> {
+-                    if (TextUtils.equals(key, UI_THEME_SETTING)) updateNightMode();
++                    if (TextUtils.equals(key, UI_THEME_SETTING)
++                            || TextUtils.equals(key, BARE_AMOLED_WHEN_SYSTEM_DARK)) {
++                        updateNightMode();
++                    }
+                 };
+ 
+         updateNightMode();
+@@ -147,7 +151,7 @@ class GlobalNightModeStateController
+                                 && SystemNightModeMonitor.getInstance().isSystemNightModeOn())
+                         || theme == ThemeType.DARK
+                         || theme == ThemeType.DARK_AMOLED;
+-        final boolean newAmoledOn = theme == ThemeType.DARK_AMOLED;
++        final boolean newAmoledOn = NightModeUtils.isAmoledActive(newNightModeOn);
+         final boolean nightModeChanged = mNightModeOn == null || newNightModeOn != mNightModeOn;
+         final boolean amoledChanged = mAmoledOn == null || newAmoledOn != mAmoledOn;
+         if (nightModeChanged || amoledChanged) {
+diff --git a/chrome/browser/ui/android/night_mode/java/src/org/chromium/chrome/browser/night_mode/NightModeUtils.java b/chrome/browser/ui/android/night_mode/java/src/org/chromium/chrome/browser/night_mode/NightModeUtils.java
+index 84f2dbb082a..0c91b2497e4 100644
+--- a/chrome/browser/ui/android/night_mode/java/src/org/chromium/chrome/browser/night_mode/NightModeUtils.java
++++ b/chrome/browser/ui/android/night_mode/java/src/org/chromium/chrome/browser/night_mode/NightModeUtils.java
+@@ -4,6 +4,7 @@
+ 
+ package org.chromium.chrome.browser.night_mode;
+ 
++import static org.chromium.chrome.browser.preferences.ChromePreferenceKeys.BARE_AMOLED_WHEN_SYSTEM_DARK;
+ import static org.chromium.chrome.browser.preferences.ChromePreferenceKeys.UI_THEME_SETTING;
+ 
+ import android.app.Activity;
+@@ -102,12 +103,27 @@ public class NightModeUtils {
+         wrapper.applyOverrideConfiguration(config);
+         // After applyOverrideConfiguration: touching getTheme() earlier creates the
+         // resources, and applyOverrideConfiguration throws once they exist.
+-        if (getThemeSetting() == ThemeType.DARK_AMOLED) {
++        if (isAmoledActive(nightMode)) {
+             wrapper.getTheme().applyStyle(R.style.ThemeOverlay_BrowserUI_Amoled, true);
+         }
+         return wrapper;
+     }
+ 
++    /**
++     * Whether the flat dark surfaces should be true black. That is the Dark AMOLED theme, or the
++     * System default theme while the system is dark and the user has asked for black there.
++     *
++     * @param nightMode Whether the app is in night mode.
++     */
++    public static boolean isAmoledActive(boolean nightMode) {
++        int theme = getThemeSetting();
++        if (theme == ThemeType.DARK_AMOLED) return true;
++        return theme == ThemeType.SYSTEM_DEFAULT
++                && nightMode
++                && ChromeSharedPreferences.getInstance()
++                        .readBoolean(BARE_AMOLED_WHEN_SYSTEM_DARK, false);
++    }
++
+     /**
+      * The current theme setting, reflecting either the user setting or the default if the user has
+      * not explicitly set a preference.
+diff --git a/chrome/browser/ui/android/night_mode/java/src/org/chromium/chrome/browser/night_mode/settings/ThemeSettingsFragment.java b/chrome/browser/ui/android/night_mode/java/src/org/chromium/chrome/browser/night_mode/settings/ThemeSettingsFragment.java
+index cb2b681c7cd..44bd1dac1b9 100644
+--- a/chrome/browser/ui/android/night_mode/java/src/org/chromium/chrome/browser/night_mode/settings/ThemeSettingsFragment.java
++++ b/chrome/browser/ui/android/night_mode/java/src/org/chromium/chrome/browser/night_mode/settings/ThemeSettingsFragment.java
+@@ -4,6 +4,8 @@
+ 
+ package org.chromium.chrome.browser.night_mode.settings;
+ 
++import static org.chromium.chrome.browser.preferences.ChromePreferenceKeys.BARE_AMOLED_WHEN_SYSTEM_DARK;
++
+ import android.content.Context;
+ import android.os.Bundle;
+ 
+@@ -20,6 +22,7 @@ import org.chromium.chrome.browser.night_mode.WebContentsDarkModeController;
+ import org.chromium.chrome.browser.night_mode.WebContentsDarkModeMessageController;
+ import org.chromium.chrome.browser.settings.ChromeBaseSettingsFragment;
+ import org.chromium.chrome.browser.settings.search.ChromeBaseSearchIndexProvider;
++import org.chromium.chrome.browser.preferences.ChromeSharedPreferences;
+ import org.chromium.chrome.browser.preferences.Pref;
+ import org.chromium.components.browser_ui.settings.ChromeSwitchPreference;
+ import org.chromium.components.browser_ui.settings.CustomDividerFragment;
+@@ -33,6 +36,7 @@ public class ThemeSettingsFragment extends ChromeBaseSettingsFragment
+         implements CustomDividerFragment {
+     static final String PREF_UI_THEME_PREF = "ui_theme_pref";
+     static final String PREF_AMOLED_DARK_BACKGROUNDS = "bare_amoled_dark_backgrounds";
++    static final String PREF_AMOLED_WHEN_SYSTEM_DARK = "bare_amoled_when_system_dark";
+     private static final String PREF_UI_THEME_PREF_LIGHT = "ui_theme_pref_light";
+     private static final String PREF_UI_THEME_PREF_DARK = "ui_theme_pref_dark";
+     private static final String PREF_UI_THEME_PREF_DARK_AMOLED = "ui_theme_pref_dark_amoled";
+@@ -55,14 +59,13 @@ public class ThemeSettingsFragment extends ChromeBaseSettingsFragment
+                 NightModeUtils.getThemeSetting(), mWebContentsDarkModeEnabled);
+ 
+         // Bare Browser: the deeper background treatment for sites the browser darkens
+-        // itself. It only means anything while the darken setting above is on, so it follows
+-        // that checkbox rather than standing on its own.
++        // itself, whether by the darken setting above or one site at a time from the menu.
+         ChromeSwitchPreference amoledBackgrounds = findPreference(PREF_AMOLED_DARK_BACKGROUNDS);
+         assert amoledBackgrounds != null;
+         amoledBackgrounds.setChecked(
+                 UserPrefs.get(getProfile())
+                         .getBoolean(Pref.WEB_KIT_AMOLED_DARK_BACKGROUNDS_ENABLED));
+-        amoledBackgrounds.setEnabled(mWebContentsDarkModeEnabled);
++        amoledBackgrounds.setEnabled(true);
+         amoledBackgrounds.setOnPreferenceChangeListener(
+                 (preference, newValue) -> {
+                     UserPrefs.get(getProfile())
+@@ -72,6 +75,21 @@ public class ThemeSettingsFragment extends ChromeBaseSettingsFragment
+                     return true;
+                 });
+ 
++        // Bare Browser: black instead of dark grey while System default is following a dark
++        // system. The other dark themes make their own choice, so the switch only shows
++        // for System default.
++        ChromeSwitchPreference amoledWhenSystemDark = findPreference(PREF_AMOLED_WHEN_SYSTEM_DARK);
++        assert amoledWhenSystemDark != null;
++        amoledWhenSystemDark.setChecked(
++                ChromeSharedPreferences.getInstance().readBoolean(BARE_AMOLED_WHEN_SYSTEM_DARK, false));
++        amoledWhenSystemDark.setVisible(NightModeUtils.getThemeSetting() == ThemeType.SYSTEM_DEFAULT);
++        amoledWhenSystemDark.setOnPreferenceChangeListener(
++                (preference, newValue) -> {
++                    ChromeSharedPreferences.getInstance()
++                            .writeBoolean(BARE_AMOLED_WHEN_SYSTEM_DARK, (boolean) newValue);
++                    return true;
++                });
++
+         radioButtonGroupThemePreference.setOnPreferenceChangeListener(
+                 (preference, newValue) -> {
+                     if (ChromeFeatureList.isEnabled(
+@@ -82,10 +100,12 @@ public class ThemeSettingsFragment extends ChromeBaseSettingsFragment
+                                     radioButtonGroupThemePreference.isDarkenWebsitesEnabled();
+                             WebContentsDarkModeController.setGlobalUserSettings(
+                                     getProfile(), mWebContentsDarkModeEnabled);
+-                            amoledBackgrounds.setEnabled(mWebContentsDarkModeEnabled);
++                            amoledBackgrounds.setEnabled(true);
+                         }
+                     }
+-                    NightModeUtils.setThemeSetting((int) newValue);
++                    int theme = (int) newValue;
++                    amoledWhenSystemDark.setVisible(theme == ThemeType.SYSTEM_DEFAULT);
++                    NightModeUtils.setThemeSetting(theme);
+                     return true;
+                 });
+ 
+diff --git a/chrome/browser/ui/android/strings/android_chrome_strings.grd b/chrome/browser/ui/android/strings/android_chrome_strings.grd
+index 5bccf5e4503..e1592c67ff7 100644
+--- a/chrome/browser/ui/android/strings/android_chrome_strings.grd
++++ b/chrome/browser/ui/android/strings/android_chrome_strings.grd
+@@ -1103,6 +1103,12 @@ For more settings that use data to improve your Chrome experience, go to <ph nam
+       <message name="IDS_DARKEN_WEBSITES" desc="Title for the option to apply auto-darken to websites. If a website has opt-out from auto-darken, the content will stay the same.">
+         Apply dark theme to sites, when possible
+       </message>
++      <message name="IDS_BARE_AMOLED_WHEN_SYSTEM_DARK_TITLE" desc="Title for the option that uses true black surfaces when the System default theme is following a dark system theme. [CHAR_LIMIT=48]">
++        Use black when the system is dark
++      </message>
++      <message name="IDS_BARE_AMOLED_WHEN_SYSTEM_DARK_SUMMARY" desc="Summary for the option that uses true black surfaces when the System default theme is following a dark system theme.">
++        Black instead of dark grey while your device is in dark theme. Saves battery on AMOLED screens.
++      </message>
+       <message name="IDS_BARE_AMOLED_DARK_BACKGROUNDS_TITLE" desc="Title for the option that makes the browser-generated dark background black rather than dark grey. Only applies to sites the browser darkens itself. [CHAR_LIMIT=48]">
+         Use black backgrounds on darkened sites
+       </message>

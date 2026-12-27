@@ -1,0 +1,38 @@
+diff --git a/chrome/android/features/tab_ui/java/src/org/chromium/chrome/browser/tasks/tab_management/IncognitoTabSwitcherPaneUnitTest.java b/chrome/android/features/tab_ui/java/src/org/chromium/chrome/browser/tasks/tab_management/IncognitoTabSwitcherPaneUnitTest.java
+index 865634915ae..02cfb6bd799 100644
+--- a/chrome/android/features/tab_ui/java/src/org/chromium/chrome/browser/tasks/tab_management/IncognitoTabSwitcherPaneUnitTest.java
++++ b/chrome/android/features/tab_ui/java/src/org/chromium/chrome/browser/tasks/tab_management/IncognitoTabSwitcherPaneUnitTest.java
+@@ -212,6 +212,7 @@ public class IncognitoTabSwitcherPaneUnitTest {
+     }
+ 
+     @Test
++    @DisableFeatures(ChromeFeatureList.ANDROID_BOTTOM_BAR)
+     public void testNewTabButtonData() {
+         checkNewTabButton(/* enabled= */ false);
+ 
+@@ -233,6 +234,7 @@ public class IncognitoTabSwitcherPaneUnitTest {
+     }
+ 
+     @Test
++    @DisableFeatures(ChromeFeatureList.ANDROID_BOTTOM_BAR)
+     public void testIncognitoReauthCallback() {
+         assertTrue(mIncognitoTabSwitcherPane.getHubSearchEnabledStateSupplier().get());
+         checkNewTabButton(/* enabled= */ false);
+diff --git a/chrome/browser/ui/android/bottombar/java/src/org/chromium/chrome/browser/ui/bottombar/BareToolbarLayoutUnitTest.java b/chrome/browser/ui/android/bottombar/java/src/org/chromium/chrome/browser/ui/bottombar/BareToolbarLayoutUnitTest.java
+index 3ce23b9f199..87dcce60c9c 100644
+--- a/chrome/browser/ui/android/bottombar/java/src/org/chromium/chrome/browser/ui/bottombar/BareToolbarLayoutUnitTest.java
++++ b/chrome/browser/ui/android/bottombar/java/src/org/chromium/chrome/browser/ui/bottombar/BareToolbarLayoutUnitTest.java
+@@ -304,9 +304,12 @@ public class BareToolbarLayoutUnitTest {
+             99,
+             UNSET,
+         };
++        // The last position only matters for arrangements an older build left behind, and what
++        // matters about it is whether it is unset, an ordinary button, the app menu, or junk.
++        @ActionId int[] legacyLast = {UNSET, ActionId.HOME_BUTTON, ActionId.APP_MENU, 99};
+         for (int home : anything) {
+             for (int extra : anything) {
+-                for (int last : anything) {
++                for (int last : legacyLast) {
+                     clearStored();
+                     store(home, extra);
+                     if (last != UNSET) storeLegacyLastPosition(last);

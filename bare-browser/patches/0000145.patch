@@ -1,0 +1,17 @@
+diff --git a/chrome/android/java/src/org/chromium/chrome/browser/tabbed_mode/TabbedAppMenuPropertiesDelegate.java b/chrome/android/java/src/org/chromium/chrome/browser/tabbed_mode/TabbedAppMenuPropertiesDelegate.java
+index f24ab5f6e29..e402ce3481b 100644
+--- a/chrome/android/java/src/org/chromium/chrome/browser/tabbed_mode/TabbedAppMenuPropertiesDelegate.java
++++ b/chrome/android/java/src/org/chromium/chrome/browser/tabbed_mode/TabbedAppMenuPropertiesDelegate.java
+@@ -1387,7 +1387,11 @@ public class TabbedAppMenuPropertiesDelegate extends AppMenuPropertiesDelegateIm
+                         getAppMenuItemTheme(),
+                         R.id.bare_exit_id,
+                         R.string.bare_menu_exit,
+-                        Resources.ID_NULL,
++                        // Bare: the same leave-the-app arrow web apps use, so Exit is not the one
++                        // top-level row without an icon. Tinted like its neighbours.
++                        shouldShowIconBeforeItem()
++                                ? R.drawable.ic_exit_to_app_white_24dp
++                                : Resources.ID_NULL,
+                         isMenuIconAtStart()));
+     }
+ 

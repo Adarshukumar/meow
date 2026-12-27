@@ -1,0 +1,42 @@
+diff --git a/content/public/android/java/src/org/chromium/content/browser/input/ImeAdapterImpl.java b/content/public/android/java/src/org/chromium/content/browser/input/ImeAdapterImpl.java
+index 79dcdc9ad97..e05bef13c77 100644
+--- a/content/public/android/java/src/org/chromium/content/browser/input/ImeAdapterImpl.java
++++ b/content/public/android/java/src/org/chromium/content/browser/input/ImeAdapterImpl.java
+@@ -55,6 +55,8 @@ import org.jni_zero.JNINamespace;
+ import org.jni_zero.JniType;
+ import org.jni_zero.NativeMethods;
+ 
++import org.chromium.base.ApplicationState;
++import org.chromium.base.ApplicationStatus;
+ import org.chromium.base.ContextUtils;
+ import org.chromium.base.Log;
+ import org.chromium.base.TraceEvent;
+@@ -1125,10 +1127,13 @@ public class ImeAdapterImpl
+                 if (isValid()) {
+                     requestTextInputStateUpdate();
+                 }
+-            } else {
++            } else if (!isFocusLostToPopup()) {
+                 // Due to crbug.com/560321831, we should not hide keyboard when the window loses
+                 // focus. This is to prevent issues that the keyboard dialog disappears when users
+                 // switch languages.
++                // The autofill list is a popup window that takes focus from this one. Resetting
++                // here makes the list flash, so keep the input state while the app is still in
++                // front.
+                 reset();
+             }
+         }
+@@ -1138,6 +1143,13 @@ public class ImeAdapterImpl
+         }
+     }
+ 
++    private boolean isFocusLostToPopup() {
++        return isTextInputType(mTextInputType)
++                && getContainerView().hasFocus()
++                && ApplicationStatus.getStateForApplication()
++                        == ApplicationState.HAS_RUNNING_ACTIVITIES;
++    }
++
+     @Override
+     public void onWindowAndroidChanged(@Nullable WindowAndroid windowAndroid) {
+         if (mInputMethodManagerWrapper != null) {

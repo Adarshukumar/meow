@@ -1,0 +1,20 @@
+diff --git a/components/autofill/core/common/autofill_debug_features.cc b/components/autofill/core/common/autofill_debug_features.cc
+index 6acf5c60ef7..7d10bf60bcc 100644
+--- a/components/autofill/core/common/autofill_debug_features.cc
++++ b/components/autofill/core/common/autofill_debug_features.cc
+@@ -140,7 +140,14 @@ BASE_FEATURE_PARAM(std::string,
+ // autofill server API url up to the parent "directory" of the "query" and
+ // "upload" resources.
+ // i.e., https://other.autofill.server:port/tbproxy/af/
+-BASE_FEATURE(kAutofillServerCommunication, base::FEATURE_ENABLED_BY_DEFAULT);
++//
++// De-Googled build: disabled by default. When enabled, Autofill uploads the
++// structure of forms it encounters (field signatures, types, and page
++// signatures) to content-autofill.googleapis.com to improve Google's field
++// classification heuristics. Local autofill does not depend on it -
++// AutofillCrowdsourcingManager::IsEnabled() returns false and every query and
++// upload request returns early, with no error path.
++BASE_FEATURE(kAutofillServerCommunication, base::FEATURE_DISABLED_BY_DEFAULT);
+ 
+ // When set to a non-zero value, the value is attached as an experiment ID to
+ // all predictions requests to the Autofill server, as if it were an active GWS

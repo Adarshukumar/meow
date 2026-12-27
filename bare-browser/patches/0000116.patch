@@ -1,0 +1,51 @@
+diff --git a/chrome/android/java/src/org/chromium/chrome/browser/autofill/settings/AutofillAiDelegate.java b/chrome/android/java/src/org/chromium/chrome/browser/autofill/settings/AutofillAiDelegate.java
+index de856cf83fb..3352fb83457 100644
+--- a/chrome/android/java/src/org/chromium/chrome/browser/autofill/settings/AutofillAiDelegate.java
++++ b/chrome/android/java/src/org/chromium/chrome/browser/autofill/settings/AutofillAiDelegate.java
+@@ -433,7 +433,7 @@ public class AutofillAiDelegate {
+         // LINT.ThenChange(:DynamicDisabledSettingsInfoCard)
+         disabledSettingsInfoPref.setButtonText(
+                 fragment.getResources().getString(R.string.autofill_disable_settings_button_label));
+-        disabledSettingsInfoPref.setIconResource(R.drawable.ic_google_services_24dp);
++        disabledSettingsInfoPref.setIconResource(R.drawable.ic_info_24dp);
+         disabledSettingsInfoPref.setOnButtonClick(
+                 () -> {
+                     SettingsNavigation settingsNavigation =
+diff --git a/chrome/android/java/src/org/chromium/chrome/browser/autofill/settings/AutofillPaymentMethodsFragment.java b/chrome/android/java/src/org/chromium/chrome/browser/autofill/settings/AutofillPaymentMethodsFragment.java
+index c024fbe8c57..9402bb99cdf 100644
+--- a/chrome/android/java/src/org/chromium/chrome/browser/autofill/settings/AutofillPaymentMethodsFragment.java
++++ b/chrome/android/java/src/org/chromium/chrome/browser/autofill/settings/AutofillPaymentMethodsFragment.java
+@@ -173,7 +173,7 @@ public class AutofillPaymentMethodsFragment extends ChromeBaseSettingsFragment
+             disabledSettingsInfoPref.setSummary(R.string.autofill_disable_settings_explanation);
+             disabledSettingsInfoPref.setButtonText(
+                     getResources().getString(R.string.autofill_disable_settings_button_label));
+-            disabledSettingsInfoPref.setIconResource(R.drawable.ic_google_services_24dp);
++            disabledSettingsInfoPref.setIconResource(R.drawable.ic_info_24dp);
+             disabledSettingsInfoPref.setOnButtonClick(
+                     () -> {
+                         SettingsNavigation settingsNavigation =
+diff --git a/components/autofill_strings.grdp b/components/autofill_strings.grdp
+index 54cc315fa51..b499aa212dd 100644
+--- a/components/autofill_strings.grdp
++++ b/components/autofill_strings.grdp
+@@ -501,14 +501,14 @@
+   <message name="IDS_AUTOFILL_A11Y_ANNOUNCE_FILLED_ONE_TIME_PASSWORD" desc="Accessibility announcement for when a one time password is autofilled.">
+     Autofilled code
+   </message>
+-  <message name="IDS_AUTOFILL_DISABLE_SETTINGS_EXPLANATION_TITLE" desc="Title of the card explaining why the settings page was disabled. Sentence-Cased." formatter_data="android_java">
+-    Google isn’t your autofill provider
++  <message name="IDS_AUTOFILL_DISABLE_SETTINGS_EXPLANATION_TITLE" desc="Title of the card explaining why the settings page was disabled, because another Android autofill service is filling instead of the browser. Sentence-Cased." formatter_data="android_java">
++    Another autofill service is active
+   </message>
+-  <message name="IDS_AUTOFILL_DISABLE_SETTINGS_EXPLANATION" desc="Explanation why the settings page was disabled. Sentence-Cased." formatter_data="android_java">
+-    To enable these settings and use payment info from your Google Account, visit autofill services settings.
++  <message name="IDS_AUTOFILL_DISABLE_SETTINGS_EXPLANATION" desc="Explanation why the payment settings page was disabled, and where the user changes which service fills. Sentence-Cased." formatter_data="android_java">
++    These settings are off while another autofill service fills your payment info. Change it in autofill services settings.
+   </message>
+-  <message name="IDS_AUTOFILL_DISABLE_SETTINGS_EXPLANATION_V2" desc="The body text of the info banner. It explains why the rest of the page is greyed out (disabled) and instructs the user on how to fix it by changing their provider back to Google." formatter_data="android_java">
+-    To enable these settings and use info from your Google Account, visit autofill services settings
++  <message name="IDS_AUTOFILL_DISABLE_SETTINGS_EXPLANATION_V2" desc="The body text of the info banner. It explains why the rest of the page is greyed out (disabled) and where the user changes which service fills." formatter_data="android_java">
++    These settings are off while another autofill service fills your info. Change it in autofill services settings
+   </message>
+   <message name="IDS_AUTOFILL_DISABLE_SETTINGS_BUTTON_LABEL" desc="Button that opens the autofill services settings page. Sentence-Cased." formatter_data="android_java">
+     Autofill services settings

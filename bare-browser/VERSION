@@ -1,0 +1,18 @@
+# Bare's own version, independent of the Chromium it is built on.
+#
+# BUILD increments on every published artifact, including two builds of the
+# same version. It is what makes versionCode move, and versionCode is the only
+# thing Android looks at when deciding whether one APK may replace another.
+#
+# BUILD has a single digit: the ones place of the versionCode now carries the
+# ABI (arm 0, arm64 5, Chromium's own digits), so the two APKs of a release
+# order correctly and a 32-bit build can never replace a 64-bit install.
+MAJOR=2
+MINOR=3
+PATCH=0
+BUILD=0
+
+# alpha, beta or stable. Appears in the version name and nowhere else; there is
+# one application id and one channel of releases for now.
+CHANNEL=stable
+CHANNEL_NUM=6

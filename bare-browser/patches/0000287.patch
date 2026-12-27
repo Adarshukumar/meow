@@ -1,0 +1,26 @@
+diff --git a/chrome/android/java/src/org/chromium/chrome/browser/tabbed_mode/TabbedRootUiCoordinator.java b/chrome/android/java/src/org/chromium/chrome/browser/tabbed_mode/TabbedRootUiCoordinator.java
+index 7e98abf4413..d6b8f76d7fc 100644
+--- a/chrome/android/java/src/org/chromium/chrome/browser/tabbed_mode/TabbedRootUiCoordinator.java
++++ b/chrome/android/java/src/org/chromium/chrome/browser/tabbed_mode/TabbedRootUiCoordinator.java
+@@ -70,6 +70,7 @@ import org.chromium.chrome.browser.accessibility.PageZoomIphController;
+ import org.chromium.chrome.browser.actor.ActorMetrics;
+ import org.chromium.chrome.browser.actor.ui.ActorOverlayCoordinator;
+ import org.chromium.chrome.browser.ai_overlay_dialog.AiOverlayDialogBridge;
++import org.chromium.chrome.browser.app.ChromeActivity;
+ import org.chromium.chrome.browser.app.tabwindow.TabWindowManagerSingleton;
+ import org.chromium.chrome.browser.back_press.BackPressManager;
+ import org.chromium.chrome.browser.bare.BareToolbarActionCatalogue;
+@@ -1236,7 +1237,12 @@ public class TabbedRootUiCoordinator extends RootUiCoordinator {
+                                 }
+                                 mBareVerticalTabsDrawer.toggle();
+                             },
+-                            () -> handleMenuOrKeyboardAction(R.id.task_manager, false));
++                            () ->
++                                    // The card is opened by the activity, which the root
++                                    // coordinator's own handler does not reach.
++                                    ((ChromeActivity) mActivity)
++                                            .onMenuOrKeyboardAction(
++                                                    R.id.task_manager, false, null, null));
+         }
+     }
+ 

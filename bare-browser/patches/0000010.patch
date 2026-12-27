@@ -1,0 +1,24 @@
+diff --git a/chrome/android/java/src/org/chromium/chrome/browser/settings/MainSettings.java b/chrome/android/java/src/org/chromium/chrome/browser/settings/MainSettings.java
+index 9f7e202b436..0bd841eacfa 100644
+--- a/chrome/android/java/src/org/chromium/chrome/browser/settings/MainSettings.java
++++ b/chrome/android/java/src/org/chromium/chrome/browser/settings/MainSettings.java
+@@ -685,11 +685,14 @@ public class MainSettings extends ChromeBaseSettingsFragment
+             promoCardPreference.updatePreferences();
+         }
+ 
+-        if (shouldShowSignInPref(getProfile())) {
+-            addPreferenceIfAbsent(PREF_SIGN_IN);
+-        } else {
+-            removePreferenceIfPresent(PREF_SIGN_IN);
+-        }
++        // De-Googled build: remove the whole "You and Google" section. Sign-in
++        // does not work here (no Google API keys) and Sync is not part of this
++        // build, so the row and the Google services page only lead to features
++        // that cannot function. The section header is removed too, otherwise an
++        // empty heading is left behind.
++        removePreferenceIfPresent(PREF_SIGN_IN);
++        removePreferenceIfPresent(PREF_GOOGLE_SERVICES);
++        removePreferenceIfPresent(PREF_ACCOUNT_AND_GOOGLE_SERVICES_SECTION);
+ 
+         updateSearchEnginePreference();
+         updateAutofillPreferences();

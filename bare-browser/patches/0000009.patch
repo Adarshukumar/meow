@@ -1,0 +1,37 @@
+diff --git a/chrome/android/java/src/org/chromium/chrome/browser/autofill/settings/AutofillAndPasswordsFragment.java b/chrome/android/java/src/org/chromium/chrome/browser/autofill/settings/AutofillAndPasswordsFragment.java
+index 5c685377539..cce96d8e8b2 100644
+--- a/chrome/android/java/src/org/chromium/chrome/browser/autofill/settings/AutofillAndPasswordsFragment.java
++++ b/chrome/android/java/src/org/chromium/chrome/browser/autofill/settings/AutofillAndPasswordsFragment.java
+@@ -169,7 +169,8 @@ public class AutofillAndPasswordsFragment extends ChromeBaseSettingsFragment {
+ 
+         SettingsUtils.addPreferencesFromResource(this, R.xml.autofill_and_passwords_preferences);
+ 
+-        setupSignInPromo();
++        // De-Googled build: the sign-in promo card is not shown. Sign-in does not
++        // function here, so the card only advertises an unavailable feature.
+ 
+         Preference personalContextPref = findPreference(PREF_AUTOFILL_PERSONAL_CONTEXT);
+         personalContextPref.setVisible(
+@@ -183,7 +184,12 @@ public class AutofillAndPasswordsFragment extends ChromeBaseSettingsFragment {
+                     return true;
+                 });
+ 
++        // De-Googled build: hide the Google Password Manager row. Its backend is
++        // the internal Google one, which PasswordManagerBackendSupportHelper
++        // reports as absent in a public build, so the row would otherwise render
++        // permanently as "Stopped working on this device" with an error icon.
+         PasswordsPreference passwordsPreference = findPreference(PREF_PASSWORDS);
++        passwordsPreference.setVisible(false);
+         passwordsPreference.setProfile(getProfile());
+         passwordsPreference.setManagedPreferenceDelegate(createManagedPreferenceDelegate());
+         passwordsPreference.setOnPreferenceClickListener(
+@@ -397,6 +403,9 @@ public class AutofillAndPasswordsFragment extends ChromeBaseSettingsFragment {
+                     // - we don't want it to be indexed.
+                     indexData.removeEntry(getUniqueId(PREF_SIGNIN_PROMO));
+ 
++                    // Bare hides the Google Password Manager row, so keep it out of search too.
++                    indexData.removeEntry(getUniqueId(PREF_PASSWORDS));
++
+                     String autofillSettingsEntryId = getUniqueId(PREF_AUTOFILL_SETTINGS);
+                     SettingsIndexData.Entry autofillSettingsEntry =
+                             indexData.getEntry(autofillSettingsEntryId);

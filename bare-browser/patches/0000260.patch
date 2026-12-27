@@ -1,0 +1,35 @@
+diff --git a/chrome/android/java/src/org/chromium/chrome/browser/compositor/layouts/LayoutManagerChrome.java b/chrome/android/java/src/org/chromium/chrome/browser/compositor/layouts/LayoutManagerChrome.java
+index 86e36be440b..31d1cf7f917 100644
+--- a/chrome/android/java/src/org/chromium/chrome/browser/compositor/layouts/LayoutManagerChrome.java
++++ b/chrome/android/java/src/org/chromium/chrome/browser/compositor/layouts/LayoutManagerChrome.java
+@@ -587,8 +587,9 @@ public class LayoutManagerChrome extends LayoutManagerImpl implements Accessibil
+                 return isVerticalSwipeEnabledWithExtraHideGestures(direction);
+             }
+ 
+-            Tab tab = getTabModelSelector() != null ? getTabModelSelector().getCurrentTab() : null;
+-            boolean toolbarShownOnTop = ToolbarPositionController.shouldShowToolbarOnTop(tab);
++            // Bare: the bar stays where it was set on the New Tab Page, so the swipe that opens the
++            // tab grid does not turn around there.
++            boolean toolbarShownOnTop = ToolbarPositionController.isToolbarSetToTop();
+             return canSwipeToShowTabSwitcher(direction, toolbarShownOnTop);
+         }
+ 
+diff --git a/chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/ToolbarPositionController.java b/chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/ToolbarPositionController.java
+index 73e732f10e5..69b96473208 100644
+--- a/chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/ToolbarPositionController.java
++++ b/chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/ToolbarPositionController.java
+@@ -578,6 +578,14 @@ public class ToolbarPositionController implements OnSharedPreferenceChangeListen
+     }
+ 
+     /** Returns true if toolbar is user-configured to show on top. */
++    /**
++     * Bare: whether the toolbar is set to the top. Unlike {@link #shouldShowToolbarOnTop}, it does
++     * not move the toolbar to the top on the New Tab Page, where Bare keeps it where it was set.
++     */
++    public static boolean isToolbarSetToTop() {
++        return isToolbarConfiguredToShowOnTop();
++    }
++
+     private static boolean isToolbarConfiguredToShowOnTop() {
+         if (sToolbarShouldShowOnTop == null) {
+             sToolbarShouldShowOnTop = AddressBarPreference.isToolbarConfiguredToShowOnTop();

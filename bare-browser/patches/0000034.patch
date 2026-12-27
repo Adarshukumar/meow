@@ -1,0 +1,35 @@
+diff --git a/components/omnibox/common/android/java/src/org/chromium/components/omnibox/OmniboxFeatures.java b/components/omnibox/common/android/java/src/org/chromium/components/omnibox/OmniboxFeatures.java
+index 1e6add3bd2f..8f2379aa366 100644
+--- a/components/omnibox/common/android/java/src/org/chromium/components/omnibox/OmniboxFeatures.java
++++ b/components/omnibox/common/android/java/src/org/chromium/components/omnibox/OmniboxFeatures.java
+@@ -145,8 +145,10 @@ public class OmniboxFeatures {
+     public static final CachedFlag sPostDelayedTaskFocusTab =
+             newFlag(OmniboxFeatureList.POST_DELAYED_TASK_FOCUS_TAB, FeatureState.ENABLED_IN_PROD);
+ 
++    // De-Googled build: ENABLED_IN_PROD rather than ENABLED_IN_TEST, matching the native
++    // default, so the search engine management screen is reachable in a shipped build.
+     public static final CachedFlag sOmniboxSiteSearch =
+-            newFlag(OmniboxFeatureList.OMNIBOX_SITE_SEARCH, FeatureState.ENABLED_IN_TEST);
++            newFlag(OmniboxFeatureList.OMNIBOX_SITE_SEARCH, FeatureState.ENABLED_IN_PROD);
+ 
+     public static final CachedFlag sStarterPackExpansion =
+             newFlag(OmniboxFeatureList.STARTER_PACK_EXPANSION, FeatureState.ENABLED_IN_PROD);
+diff --git a/components/omnibox/common/omnibox_features.cc b/components/omnibox/common/omnibox_features.cc
+index 809e80c2245..4ecc8a2655f 100644
+--- a/components/omnibox/common/omnibox_features.cc
++++ b/components/omnibox/common/omnibox_features.cc
+@@ -459,7 +459,13 @@ BASE_FEATURE(kAndroidTabSearchRecentTabs, DISABLED);
+ BASE_FEATURE(kAndroidTabSearchCloseTabButton, DISABLED);
+ 
+ // Enables keyword-based site search functionality on Android devices.
+-BASE_FEATURE(kOmniboxSiteSearch, DISABLED);
++//
++// De-Googled build: enabled. This unlocks "Manage search engines and site search", which is
++// the only way to add a search engine by hand on Android. It matters here because the
++// prepopulated engine list lives in third_party/search_engines_data, which is not tracked by
++// the chromium/src git history, so a custom built-in engine cannot ship in a patch series.
++// Letting the user add their own covers that, and the added engine can be made the default.
++BASE_FEATURE(kOmniboxSiteSearch, ENABLED);
+ 
+ // Enables additional site search providers for the Site search Starter Pack.
+ BASE_FEATURE(kStarterPackExpansion, enable_if(!IS_IOS));

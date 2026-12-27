@@ -1,0 +1,45 @@
+diff --git a/chrome/android/java/src/org/chromium/chrome/browser/bare/BareUpdateCheck.java b/chrome/android/java/src/org/chromium/chrome/browser/bare/BareUpdateCheck.java
+index a47025fcf91..6e201bf72a9 100644
+--- a/chrome/android/java/src/org/chromium/chrome/browser/bare/BareUpdateCheck.java
++++ b/chrome/android/java/src/org/chromium/chrome/browser/bare/BareUpdateCheck.java
+@@ -55,6 +55,16 @@ public class BareUpdateCheck {
+     public static final String RELEASES_PAGE =
+             "https://github.com/Shshtwy/bare-browser/releases/latest";
+ 
++    /**
++     * The page for one specific release.
++     *
++     * <p>The tag that was found is used rather than /latest, so the page describes the version
++     * the row just offered even if a newer one appears between the check and the tap.
++     */
++    public static String releasePageFor(String tag) {
++        return "https://github.com/Shshtwy/bare-browser/releases/tag/" + tag;
++    }
++
+     private static final long CHECK_INTERVAL_MS = TimeUnit.DAYS.toMillis(1);
+     private static final long REMINDER_INTERVAL_MS = TimeUnit.DAYS.toMillis(7);
+     private static final int TIMEOUT_MS = 15000;
+diff --git a/chrome/android/java/src/org/chromium/chrome/browser/settings/MainSettings.java b/chrome/android/java/src/org/chromium/chrome/browser/settings/MainSettings.java
+index d1894639fb3..2ce2c118f6a 100644
+--- a/chrome/android/java/src/org/chromium/chrome/browser/settings/MainSettings.java
++++ b/chrome/android/java/src/org/chromium/chrome/browser/settings/MainSettings.java
+@@ -783,6 +783,19 @@ public class MainSettings extends ChromeBaseSettingsFragment
+                 pref -> {
+                     // Opening the row is acknowledgement, whether or not they go on to update.
+                     BareUpdateCheck.clearBadge();
++
++                    // If a release is already known to be newer, the useful thing is to show it
++                    // rather than ask the server again. Nothing is downloaded or installed here:
++                    // the page opens in a tab and what happens next is the user's decision.
++                    String latest = BareUpdateCheck.getLatestTag();
++                    if (latest != null && BareUpdateCheck.isNewerThanCurrent(latest)) {
++                        if (mSettingsCustomTabLauncher != null) {
++                            mSettingsCustomTabLauncher.openUrlInCct(
++                                    getContext(), BareUpdateCheck.releasePageFor(latest));
++                        }
++                        return true;
++                    }
++
+                     pref.setSummary(R.string.bare_update_checking);
+                     BareUpdateCheck.checkNow(
+                             found -> {

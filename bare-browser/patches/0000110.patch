@@ -1,0 +1,55 @@
+diff --git a/components/omnibox/common/android/java/src/org/chromium/components/omnibox/OmniboxFeatures.java b/components/omnibox/common/android/java/src/org/chromium/components/omnibox/OmniboxFeatures.java
+index 8f2379aa366..de37673cc5b 100644
+--- a/components/omnibox/common/android/java/src/org/chromium/components/omnibox/OmniboxFeatures.java
++++ b/components/omnibox/common/android/java/src/org/chromium/components/omnibox/OmniboxFeatures.java
+@@ -170,8 +170,11 @@ public class OmniboxFeatures {
+                     OmniboxFeatureList.SUPPRESS_STATUS_ICON_DURING_HTTP_NAVIGATION,
+                     FeatureState.ENABLED_IN_PROD);
+ 
++    // Held off in Java as well as in omnibox_features.cc: this cached flag answers
++    // from its Java default until the native value has been cached, so a native
++    // change on its own would leave the first run after an install uncovered.
+     private static final CachedFlag sOmniboxMultimodalInput =
+-            newFlag(OmniboxFeatureList.OMNIBOX_MULTIMODAL_INPUT, FeatureState.ENABLED_IN_PROD);
++            newFlag(OmniboxFeatureList.OMNIBOX_MULTIMODAL_INPUT, FeatureState.DISABLED_IN_PROD);
+ 
+     public static final CachedFlag sOmniboxFuseboxPopupVariations =
+             newFlag(
+@@ -277,7 +280,7 @@ public class OmniboxFeatures {
+      * AiModeButtonUiConfig}.
+      */
+     public static final CachedFlag sAim3pEntrypoint =
+-            newFlag(OmniboxFeatureList.AIM3P_ENTRYPOINT, FeatureState.ENABLED_IN_PROD);
++            newFlag(OmniboxFeatureList.AIM3P_ENTRYPOINT, FeatureState.DISABLED_IN_PROD);
+ 
+     // Shows the preview match's favicon in the status view. Originally and incorrectly called exact
+     // match. The feature string remains exact, but java code should be updated to the right name.
+diff --git a/components/omnibox/common/omnibox_features.cc b/components/omnibox/common/omnibox_features.cc
+index 4ecc8a2655f..fad823ac66c 100644
+--- a/components/omnibox/common/omnibox_features.cc
++++ b/components/omnibox/common/omnibox_features.cc
+@@ -191,7 +191,11 @@ const base::FeatureParam<bool> kShowRhsAimHint{&kDynamicAimSubmit,
+                                                "Omnibox_ShowRhsAimHint", false};
+ 
+ // When enabled, the multimodal input button is shown in the Omnibox.
+-BASE_FEATURE(kOmniboxMultimodalInput, ENABLED);
++// Bare turns this off. Upstream enables it and leaves it to the entry points to
++// ask whether the default search engine is Google, which means the feature is
++// only ever one settings change away from appearing. This is the same answer
++// patches 0019 and 0025 gave for the AI Mode bottom bar button.
++BASE_FEATURE(kOmniboxMultimodalInput, DISABLED);
+ 
+ // Enables popup variations (e.g. accordion menu) for mobile Fusebox.
+ BASE_FEATURE(kOmniboxFuseboxPopupVariations, DISABLED);
+@@ -220,7 +224,10 @@ BASE_FEATURE(kOmniboxDisableTabsForCanvas, ENABLED);
+ BASE_FEATURE(kOmniboxAimOpenInNewTab, DISABLED);
+ 
+ // Enables the AIM entrypoint for third party search engines.
+-BASE_FEATURE(kAim3pEntrypoint, ENABLED);
++// Bare turns this off too. With it enabled, omnibox_field_trial.cc offers the
++// entrypoint to a non-Google engine on the strength of the flag and the policy
++// checks alone, so DuckDuckGo is not the protection it looks like.
++BASE_FEATURE(kAim3pEntrypoint, DISABLED);
+ const base::FeatureParam<bool> kAim3pEntrypointDebug{
+     &kAim3pEntrypoint, "Aim3pEntrypointDebug", false};
+ 

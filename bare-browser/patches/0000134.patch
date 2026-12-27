@@ -1,0 +1,29 @@
+diff --git a/chrome/browser/chrome_browser_field_trials.cc b/chrome/browser/chrome_browser_field_trials.cc
+index da7453df52d..1b3922fe253 100644
+--- a/chrome/browser/chrome_browser_field_trials.cc
++++ b/chrome/browser/chrome_browser_field_trials.cc
+@@ -265,8 +265,9 @@ void ChromeBrowserFieldTrials::RegisterFeatureOverrides(
+   // reloaded. This requires kLoadAllTabsAtStartup above to be enabled as well.
+   // This is not enabled elsewhere because the desktop behavior is not desirable
+   // on mobile Android.
+-  feature_overrides.EnableFeature(
+-      chrome::android::kDesktopAndroidBackgroundTabLoading);
++  // Bare: not enabled. This build runs on phones, where loading every
++  // restored tab in the background costs memory, data and battery, and the
++  // memory pressure it adds is what gets extension background pages killed.
+ 
+   // Enable the ability for extensions to override chrome pages.
+   // TODO(crbug.com/404069963): Remove flag when the feature is verified to be
+@@ -349,9 +350,9 @@ void ChromeBrowserFieldTrials::RegisterFeatureOverrides(
+   feature_overrides.EnableFeature(chrome::android::kPdfReuseFragment);
+   feature_overrides.EnableFeature(chrome::android::kPdfLauncherActivity);
+ 
+-  // Enables reporting the user agent platform as Android on desktop Android.
+-  // TODO(crbug.com/555541268): Remove when rollout is complete.
+-  feature_overrides.EnableFeature(blink::features::kAndroidDesktopUAPlatform);
++  // Bare: kAndroidDesktopUAPlatform is not turned on here. On a phone in
++  // desktop-site mode it would report the platform as Android in client hints
++  // while the user agent string still names ChromeOS.
+ 
+   // Enables spoofing the user agent platform as ChromeOS on desktop Android.
+   // TODO(crbug.com/556358275): Enablement on tablets is tracked by this bug.

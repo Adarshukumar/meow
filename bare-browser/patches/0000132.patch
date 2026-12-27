@@ -1,0 +1,59 @@
+diff --git a/chrome/browser/chrome_browser_field_trials.cc b/chrome/browser/chrome_browser_field_trials.cc
+index ff549911988..da7453df52d 100644
+--- a/chrome/browser/chrome_browser_field_trials.cc
++++ b/chrome/browser/chrome_browser_field_trials.cc
+@@ -301,15 +301,11 @@ void ChromeBrowserFieldTrials::RegisterFeatureOverrides(
+   // Suppress fallback to the legacy Android edge glow shade on Desktop Android.
+   feature_overrides.EnableFeature(features::kSuppressOverscrollGlow);
+ 
+-  // Enable Glic and side panel features on Desktop Android.
++  // Enable side panel features on Desktop Android.
+   // TODO(crbug.com/545760718): Remove when rollout is complete to all form
+   // factors.
+   feature_overrides.EnableFeature(chrome::android::kEnableAndroidSidePanel);
+-  feature_overrides.EnableFeature(features::kGlic);
+-  feature_overrides.EnableFeature(features::kGlicActor);
+-  feature_overrides.EnableFeature(features::kGlicAndroidSidePanel);
+-  feature_overrides.EnableFeature(features::kGlicRollout);
+-  feature_overrides.EnableFeature(glic::kContextualCueing);
++  // Bare: Glic is not turned on here. See the kGlic default.
+ 
+   // As of writing, the only devices that can make use of browsing history
+   // donation are desktop devices.
+diff --git a/chrome/browser/glic/public/android/java/src/org/chromium/chrome/browser/glic/GlicEnabling.java b/chrome/browser/glic/public/android/java/src/org/chromium/chrome/browser/glic/GlicEnabling.java
+index f7cd66b6dcb..e5f5b4bcfc5 100644
+--- a/chrome/browser/glic/public/android/java/src/org/chromium/chrome/browser/glic/GlicEnabling.java
++++ b/chrome/browser/glic/public/android/java/src/org/chromium/chrome/browser/glic/GlicEnabling.java
+@@ -99,6 +99,7 @@ public class GlicEnabling {
+      * should be shown for the profile.
+      */
+     public static boolean shouldShowExperimentalTriggeringToggle(@Nullable Profile profile) {
++        if (!GLIC_ENABLED) return false;
+         if (profile == null) return false;
+         if (sIsEnabledForTesting != null) return sIsEnabledForTesting;
+         return GlicEnablingJni.get().shouldShowExperimentalTriggeringToggle(profile);
+@@ -183,6 +184,7 @@ public class GlicEnabling {
+      * this method.
+      */
+     public static boolean experimentalOptInIsNeeded(Profile profile) {
++        if (!GLIC_ENABLED) return false;
+         return GlicEnablingJni.get().experimentalOptInIsNeeded(profile);
+     }
+ 
+diff --git a/chrome/common/chrome_features.cc b/chrome/common/chrome_features.cc
+index cae451ce504..069e7af4333 100644
+--- a/chrome/common/chrome_features.cc
++++ b/chrome/common/chrome_features.cc
+@@ -538,9 +538,10 @@ BASE_FEATURE(kGlicMessageFirstFre, base::FEATURE_DISABLED_BY_DEFAULT);
+ // IMPORTANT: this feature should never be expired! It is used as the main
+ // kill-switch for Glic and can be used in the future to handle unsupported
+ // Chrome versions.
++// Bare: not on Android. Patch 0070 closes the Java side; this keeps the native
++// service and its enablement checks from coming up with every profile.
+ BASE_FEATURE(kGlic,
+-#if BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN) || BUILDFLAG(IS_CHROMEOS) || \
+-    BUILDFLAG(IS_ANDROID)
++#if BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN) || BUILDFLAG(IS_CHROMEOS)
+              base::FEATURE_ENABLED_BY_DEFAULT
+ #else
+              base::FEATURE_DISABLED_BY_DEFAULT

@@ -1,0 +1,16 @@
+diff --git a/chrome/browser/ui/android/signin/java/src/org/chromium/chrome/browser/ui/signin/signin_promo/NtpSigninPromoDelegate.java b/chrome/browser/ui/android/signin/java/src/org/chromium/chrome/browser/ui/signin/signin_promo/NtpSigninPromoDelegate.java
+index a7772e316ba..92a05fbcf55 100644
+--- a/chrome/browser/ui/android/signin/java/src/org/chromium/chrome/browser/ui/signin/signin_promo/NtpSigninPromoDelegate.java
++++ b/chrome/browser/ui/android/signin/java/src/org/chromium/chrome/browser/ui/signin/signin_promo/NtpSigninPromoDelegate.java
+@@ -128,7 +128,10 @@ public class NtpSigninPromoDelegate extends SigninPromoDelegate {
+ 
+     @Override
+     boolean canShowPromo() {
+-        return mPromoState != PromoState.NONE;
++        // De-Googled build: the new tab page sign-in card is never shown. It offers to
++        // sign into a Google account to personalise the feed, which this build
++        // deliberately cannot do, so the card is a dead end.
++        return false;
+     }
+ 
+     @Override

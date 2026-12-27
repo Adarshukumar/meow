@@ -1,0 +1,29 @@
+diff --git a/chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/top/ToolbarPhone.java b/chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/top/ToolbarPhone.java
+index 5c44a566850..ee0abb7bb3c 100644
+--- a/chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/top/ToolbarPhone.java
++++ b/chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/top/ToolbarPhone.java
+@@ -1713,6 +1713,24 @@ public class ToolbarPhone extends ToolbarLayout
+             }
+         }
+ 
++        // Draw the extensions toolbar. This method paints an explicit list of children
++        // into the bitmap the compositor shows while the browser controls animate, and
++        // upstream's list has no entry for the extensions container because upstream only
++        // has one on tablets. Patch 0003 put that container in toolbar_phone.xml, so
++        // without this the captured toolbar carries every other button and an empty gap
++        // where the extension icons belong. Visibility and width are checked for the same
++        // reason as the optional button above.
++        View extensionsContainer =
++                mToolbarButtonsContainer.findViewById(R.id.extensions_toolbar_container);
++        if (extensionsContainer != null
++                && extensionsContainer.getVisibility() == View.VISIBLE
++                && extensionsContainer.getWidth() != 0) {
++            canvas.save();
++            ViewUtils.translateCanvasToView(mToolbarButtonsContainer, extensionsContainer, canvas);
++            extensionsContainer.draw(canvas);
++            canvas.restore();
++        }
++
+         // Draw the tab stack button and associated text if necessary.
+         ToggleTabStackButtonCoordinator tabSwitcherButtonCoordinator =
+                 getTabSwitcherButtonCoordinator();

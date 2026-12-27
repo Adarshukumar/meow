@@ -1,0 +1,26 @@
+diff --git a/chrome/android/java/src/org/chromium/chrome/browser/ui/system/StatusBarColorController.java b/chrome/android/java/src/org/chromium/chrome/browser/ui/system/StatusBarColorController.java
+index 84f43b5e238..d98b692b048 100644
+--- a/chrome/android/java/src/org/chromium/chrome/browser/ui/system/StatusBarColorController.java
++++ b/chrome/android/java/src/org/chromium/chrome/browser/ui/system/StatusBarColorController.java
+@@ -105,6 +105,9 @@ public class StatusBarColorController
+     private static final Map<Activity, TaskDescriptionColors> sTaskDescriptionColors =
+             new WeakHashMap<>();
+ 
++    /** Bare: draw the page's own background behind the status icons when it has no theme color. */
++    private static final boolean USE_PAGE_BACKGROUND = false;
++
+     /** Provides the base status bar color. */
+     public interface StatusBarColorProvider {
+         /**
+@@ -625,7 +628,10 @@ public class StatusBarColorController
+         @ColorInt int fallback = calculateDefaultStatusBarColor();
+         @ColorInt int themeColor = mTopUiThemeColor.getThemeColorOrFallback(mCurrentTab, fallback);
+         // Bare: a page without a theme color shows its own background behind the status icons.
+-        if (themeColor == fallback && mCurrentTab != null && !mCurrentTab.isNativePage()) {
++        if (USE_PAGE_BACKGROUND
++                && themeColor == fallback
++                && mCurrentTab != null
++                && !mCurrentTab.isNativePage()) {
+             @ColorInt int pageColor = mCurrentTab.getBackgroundColor();
+             if (Color.alpha(pageColor) == 255) return pageColor;
+         }

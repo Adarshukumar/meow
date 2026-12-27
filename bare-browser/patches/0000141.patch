@@ -1,0 +1,18 @@
+diff --git a/chrome/browser/net/profile_network_context_service.cc b/chrome/browser/net/profile_network_context_service.cc
+index 31b1f2b2b06..3f600f6d6f7 100644
+--- a/chrome/browser/net/profile_network_context_service.cc
++++ b/chrome/browser/net/profile_network_context_service.cc
+@@ -645,8 +645,12 @@ void ProfileNetworkContextService::ConfigureNetworkContextParams(
+ // static
+ void ProfileNetworkContextService::RegisterProfilePrefs(
+     user_prefs::PrefRegistrySyncable* registry) {
++  // Bare: off by default. On a DNS error it starts a probe that resolves
++  // google.com against Google Public DNS (8.8.8.8) over plain UDP, outside the
++  // user's Secure DNS setting. The error page still says the address could not
++  // be found; it only skips the extra diagnosis.
+   registry->RegisterBooleanPref(embedder_support::kAlternateErrorPagesEnabled,
+-                                true);
++                                false);
+   registry->RegisterBooleanPref(prefs::kQuicAllowed, true);
+   registry->RegisterBooleanPref(prefs::kGloballyScopeHTTPAuthCacheEnabled,
+                                 false);

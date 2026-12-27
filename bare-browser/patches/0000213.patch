@@ -1,0 +1,17 @@
+diff --git a/chrome/browser/ui/android/omnibox/java/src/org/chromium/chrome/browser/omnibox/OmniboxSuggestionsDropdownEmbedderImpl.java b/chrome/browser/ui/android/omnibox/java/src/org/chromium/chrome/browser/omnibox/OmniboxSuggestionsDropdownEmbedderImpl.java
+index 6280d66d4b9..8618d603be6 100644
+--- a/chrome/browser/ui/android/omnibox/java/src/org/chromium/chrome/browser/omnibox/OmniboxSuggestionsDropdownEmbedderImpl.java
++++ b/chrome/browser/ui/android/omnibox/java/src/org/chromium/chrome/browser/omnibox/OmniboxSuggestionsDropdownEmbedderImpl.java
+@@ -455,10 +455,9 @@ class OmniboxSuggestionsDropdownEmbedderImpl
+             // (from getDisplayHeight()) and contentView height include the navigation bar
+             // area. Subtract the navigation bar height to avoid the suggestion list being
+             // too tall and overlapping the address bar.
++            // Bare: also with the keyboard down, or the list slides under the bar.
+             int navBarHeight = 0;
+-            if (keyboardHeight > 0
+-                    && contentView != null
+-                    && contentView.getRootWindowInsets() != null) {
++            if (contentView != null && contentView.getRootWindowInsets() != null) {
+                 navBarHeight =
+                         WindowInsetsCompat.toWindowInsetsCompat(contentView.getRootWindowInsets())
+                                 .getInsets(WindowInsetsCompat.Type.navigationBars())

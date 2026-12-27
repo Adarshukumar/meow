@@ -1,0 +1,24 @@
+diff --git a/chrome/browser/autocomplete/chrome_autocomplete_provider_client.cc b/chrome/browser/autocomplete/chrome_autocomplete_provider_client.cc
+index deae01cae31..581ed747601 100644
+--- a/chrome/browser/autocomplete/chrome_autocomplete_provider_client.cc
++++ b/chrome/browser/autocomplete/chrome_autocomplete_provider_client.cc
+@@ -564,11 +564,14 @@ bool ChromeAutocompleteProviderClient::IsPersonalizedUrlDataCollectionActive()
+ }
+ 
+ bool ChromeAutocompleteProviderClient::IsAuthenticated() const {
+-  const auto* identity_manager =
+-      IdentityManagerFactory::GetForProfile(profile_);
+-  return identity_manager && !identity_manager->GetAccountsInCookieJar()
+-                                  .GetPotentiallyInvalidSignedInAccounts()
+-                                  .empty();
++  // De-Googled build: nobody is ever signed in, so answer without asking.
++  //
++  // GetAccountsInCookieJar() reaches GaiaCookieManagerService::ListAccounts(),
++  // which fetches accounts.google.com when the cached answer is stale. The
++  // omnibox calls this while building suggestions, so a browser with no accounts
++  // at all was contacting Google on the typing path. The only thing the answer
++  // fed was whether to personalise suggestions, which this build does not do.
++  return false;
+ }
+ 
+ std::string ChromeAutocompleteProviderClient::ProfileUserName() const {

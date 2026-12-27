@@ -1,0 +1,23 @@
+diff --git a/chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/adaptive/settings/AdaptiveToolbarSettingsFragment.java b/chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/adaptive/settings/AdaptiveToolbarSettingsFragment.java
+index fb36c4eed87..5eb47d1ac33 100644
+--- a/chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/adaptive/settings/AdaptiveToolbarSettingsFragment.java
++++ b/chrome/browser/ui/android/toolbar/java/src/org/chromium/chrome/browser/toolbar/adaptive/settings/AdaptiveToolbarSettingsFragment.java
+@@ -92,8 +92,16 @@ public class AdaptiveToolbarSettingsFragment extends ChromeBaseSettingsFragment
+                     AdaptiveToolbarFeatures.isAdaptiveToolbarReadAloudEnabled(profile));
+             mRadioButtonGroup.setCanUseTranslate(
+                     AdaptiveToolbarFeatures.isTranslateEnabled(profile));
+-            mRadioButtonGroup.setCanUseGlic(
+-                    AdaptiveToolbarFeatures.isGlicEnabledForAdaptiveToolbar(context, profile));
++            // De-Googled build: never offer Gemini as a toolbar shortcut.
++            //
++            // Patch 0019 removed the Ask Gemini button from the bottom bar, but the
++            // adaptive toolbar is a separate feature with its own settings screen, and
++            // it listed Gemini as a choice for the optional button in the top toolbar.
++            // Without this the button could simply be put back from settings.
++            //
++            // Only the Gemini option is withheld. The rest of the shortcut choices are
++            // ordinary browser features and keep working.
++            mRadioButtonGroup.setCanUseGlic(false);
+             maybeSetUiStateFromBundleArgs();
+             mRadioButtonGroup.setStatePredictor(
+                     new AdaptiveToolbarStatePredictor(

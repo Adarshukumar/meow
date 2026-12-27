@@ -1,0 +1,16 @@
+diff --git a/components/browser_ui/modaldialog/android/java/src/org/chromium/components/browser_ui/modaldialog/ModalDialogView.java b/components/browser_ui/modaldialog/android/java/src/org/chromium/components/browser_ui/modaldialog/ModalDialogView.java
+index 25d897c1d38..e0cb3331138 100644
+--- a/components/browser_ui/modaldialog/android/java/src/org/chromium/components/browser_ui/modaldialog/ModalDialogView.java
++++ b/components/browser_ui/modaldialog/android/java/src/org/chromium/components/browser_ui/modaldialog/ModalDialogView.java
+@@ -480,6 +480,11 @@ public class ModalDialogView extends BoundedLinearLayout implements View.OnClick
+             mCustomViewContainer.addView(view);
+         }
+         mCustomViewContainer.setVisibility(wasVisible);
++        // Bare: whether the scroll view shows depends on this setting, and nothing
++        // else recalculates it if this is the last property the binder applies.
++        // The binder's order is not fixed, so without this a dialog could show
++        // its title and buttons with its content hidden.
++        updateContentVisibility();
+     }
+ 
+     /**

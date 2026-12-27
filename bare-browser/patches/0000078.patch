@@ -1,0 +1,38 @@
+diff --git a/chrome/browser/chrome_browser_main_android.cc b/chrome/browser/chrome_browser_main_android.cc
+index 9562d936cb6..8ee6f1f3b9c 100644
+--- a/chrome/browser/chrome_browser_main_android.cc
++++ b/chrome/browser/chrome_browser_main_android.cc
+@@ -24,7 +24,6 @@
+ #include "chrome/browser/data_saver/data_saver.h"
+ #include "chrome/browser/profiles/profile.h"
+ #include "chrome/browser/profiles/profiles_state.h"
+-#include "chrome/browser/webauthn/android/cable_module_android.h"
+ #include "components/crash/content/browser/child_exit_observer_android.h"
+ #include "components/crash/content/browser/child_process_crash_observer_android.h"
+ #include "components/metrics/stability_metrics_helper.h"
+@@ -95,14 +94,17 @@ void ChromeBrowserMainPartsAndroid::PostProfileInit(Profile* profile,
+       base::BindOnce(&android::Java_ChromeBackupWatcher_destroy,
+                      base::android::AttachCurrentThread(), watcher));
+ 
+-  // The GCM driver can be used at this point because the primary profile has
+-  // been created. Register non-profile-specific things that use GCM so that no
+-  // messages can be processed (and dropped) because the handler wasn't
+-  // installed in time.
+-  if (base::FeatureList::IsEnabled(
+-          webauthn::features::kWebAuthnRegisterForCloudMessages)) {
+-    webauthn::authenticator::RegisterForCloudMessages();
+-  }
++  // De-Googled build: no caBLE cloud-message registration.
++  //
++  // RegisterForCloudMessages asks for an InstanceID token at every cold start,
++  // which is a request to Google before the user has done anything. What it buys
++  // is caBLEv2: this phone acting as a security key for a desktop signed in to
++  // the same account. The pairing is published through DeviceInfo sync, and this
++  // build has no sign-in and no sync, so the feature cannot work whether or not
++  // the token exists.
++  //
++  // Passkeys on this device are unaffected. They go through Android's credential
++  // manager and the platform authenticator, neither of which touches GCM.
+ }
+ 
+ int ChromeBrowserMainPartsAndroid::PreEarlyInitialization() {

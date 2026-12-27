@@ -1,0 +1,31 @@
+diff --git a/chrome/browser/ui/android/bottombar/java/src/org/chromium/chrome/browser/ui/bottombar/BottomBarActionEligibility.java b/chrome/browser/ui/android/bottombar/java/src/org/chromium/chrome/browser/ui/bottombar/BottomBarActionEligibility.java
+index 7b2e54dc6e8..7f94784286b 100644
+--- a/chrome/browser/ui/android/bottombar/java/src/org/chromium/chrome/browser/ui/bottombar/BottomBarActionEligibility.java
++++ b/chrome/browser/ui/android/bottombar/java/src/org/chromium/chrome/browser/ui/bottombar/BottomBarActionEligibility.java
+@@ -19,6 +19,14 @@ public class BottomBarActionEligibility {
+     /** Represents a sentinel value indicating that no action is eligible. */
+     public static final @ActionId int ACTION_NONE = ActionId.NONE;
+ 
++    /**
++     * De-Googled build: the bottom bar extra slot stays empty.
++     *
++     * <p>The only action it can resolve to is GLIC, the Ask Gemini button, which opens a sheet
++     * demanding Google account verification and can do nothing here.
++     */
++    private static final boolean SHOW_BOTTOM_BAR_EXTRA_ACTION = false;
++
+     private static @Nullable @ActionId Integer sCachedCandidateExtraAction;
+ 
+     /** Returns the currently cached candidate extra action, or null if uninitialized. */
+@@ -72,6 +80,11 @@ public class BottomBarActionEligibility {
+      */
+     @ActionId
+     public static int getCandidateExtraAction(@Nullable Profile profile) {
++        if (!SHOW_BOTTOM_BAR_EXTRA_ACTION) {
++            sCachedCandidateExtraAction = ACTION_NONE;
++            return ACTION_NONE;
++        }
++
+         if (profile == null) {
+             return ACTION_NONE;
+         }

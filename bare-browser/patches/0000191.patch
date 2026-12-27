@@ -1,0 +1,232 @@
+diff --git a/chrome/android/junit/src/org/chromium/chrome/browser/tabbed_mode/TabbedAppMenuPropertiesDelegateUnitTest.java b/chrome/android/junit/src/org/chromium/chrome/browser/tabbed_mode/TabbedAppMenuPropertiesDelegateUnitTest.java
+index ecd12f018b1..68cd1d39f4c 100644
+--- a/chrome/android/junit/src/org/chromium/chrome/browser/tabbed_mode/TabbedAppMenuPropertiesDelegateUnitTest.java
++++ b/chrome/android/junit/src/org/chromium/chrome/browser/tabbed_mode/TabbedAppMenuPropertiesDelegateUnitTest.java
+@@ -675,7 +675,8 @@ public class TabbedAppMenuPropertiesDelegateUnitTest {
+                                 R.id.help_parent_menu_id,
+                                 item(R.id.about_chrome_menu_id),
+                                 item(R.id.help_id),
+-                                item(R.id.report_issue_menu_id))));
++                                item(R.id.report_issue_menu_id)),
++                        item(R.id.bare_exit_id)));
+ 
+         assertMenuItemsAreEqual(modelList, expectedItems);
+     }
+@@ -721,7 +722,8 @@ public class TabbedAppMenuPropertiesDelegateUnitTest {
+                         item(R.id.divider_line_id),
+                         item(R.id.preferences_id),
+                         item(R.id.ntp_customization_id),
+-                        item(R.id.help_id)));
++                        item(R.id.help_id),
++                        item(R.id.bare_exit_id)));
+ 
+         assertMenuItemsAreEqual(modelList, expectedItems);
+     }
+@@ -784,7 +786,6 @@ public class TabbedAppMenuPropertiesDelegateUnitTest {
+                                 R.id.save_and_share_parent_menu_id,
+                                 item(R.id.share_menu_id),
+                                 item(R.id.copy_link_menu_id),
+-                                item(R.id.send_to_devices_menu_id),
+                                 item(R.id.qr_code_menu_id)),
+                         item(R.id.find_in_page_id),
+                         item(R.id.more_tools_menu_id, item(R.id.info_menu_id)),
+@@ -795,7 +796,8 @@ public class TabbedAppMenuPropertiesDelegateUnitTest {
+                                 R.id.help_parent_menu_id,
+                                 item(R.id.about_chrome_menu_id),
+                                 item(R.id.help_id),
+-                                item(R.id.report_issue_menu_id))));
++                                item(R.id.report_issue_menu_id)),
++                        item(R.id.bare_exit_id)));
+ 
+         assertMenuItemsAreEqual(modelList, expectedItems);
+     }
+@@ -847,7 +849,8 @@ public class TabbedAppMenuPropertiesDelegateUnitTest {
+                         item(R.id.open_with_id),
+                         item(R.id.divider_line_id),
+                         item(R.id.preferences_id),
+-                        item(R.id.help_id)));
++                        item(R.id.help_id),
++                        item(R.id.bare_exit_id)));
+ 
+         assertMenuItemsAreEqual(modelList, expectedItems);
+     }
+@@ -945,7 +948,6 @@ public class TabbedAppMenuPropertiesDelegateUnitTest {
+                         R.id.save_and_share_parent_menu_id,
+                         item(R.id.share_menu_id),
+                         item(R.id.copy_link_menu_id),
+-                        item(R.id.send_to_devices_menu_id),
+                         item(R.id.qr_code_menu_id),
+                         item(R.id.divider_line_id),
+                         item(R.id.universal_install)));
+@@ -954,7 +956,6 @@ public class TabbedAppMenuPropertiesDelegateUnitTest {
+                         R.string.menu_save_and_share,
+                         item(R.string.menu_share_page),
+                         item(R.string.menu_copy_link),
+-                        item(R.string.menu_send_to_devices),
+                         item(R.string.menu_qr_code),
+                         item(0),
+                         item(R.string.menu_install_create_shortcut)));
+@@ -1019,6 +1020,8 @@ public class TabbedAppMenuPropertiesDelegateUnitTest {
+                         item(R.string.menu_about_chrome),
+                         item(R.string.menu_help_center),
+                         item(R.string.menu_report_issue)));
++        expectedItems.add(item(R.id.bare_exit_id));
++        expectedTitles.add(item(R.string.bare_menu_exit));
+ 
+         Integer[] expectedActionBarItems =
+                 ChromeFeatureList.sThreeDotMenuBackButton.isEnabled()
+@@ -1175,6 +1178,8 @@ public class TabbedAppMenuPropertiesDelegateUnitTest {
+ 
+         expectedItems.add(item(R.id.help_id));
+         expectedTitles.add(item(R.string.menu_help));
++        expectedItems.add(item(R.id.bare_exit_id));
++        expectedTitles.add(item(R.string.bare_menu_exit));
+ 
+         Integer[] expectedActionBarItems =
+                 ChromeFeatureList.sThreeDotMenuBackButton.isEnabled()
+@@ -1340,6 +1345,8 @@ public class TabbedAppMenuPropertiesDelegateUnitTest {
+                         item(R.string.menu_about_chrome),
+                         item(R.string.menu_help_center),
+                         item(R.string.menu_report_issue)));
++        expectedItems.add(item(R.id.bare_exit_id));
++        expectedTitles.add(item(R.string.bare_menu_exit));
+ 
+         assertMenuItemsAreEqual(modelList, expectedItems);
+         assertMenuTitlesAreEqual(modelList, expectedTitles);
+@@ -1474,6 +1481,8 @@ public class TabbedAppMenuPropertiesDelegateUnitTest {
+ 
+         expectedItems.add(item(R.id.help_id));
+         expectedTitles.add(item(R.string.menu_help));
++        expectedItems.add(item(R.id.bare_exit_id));
++        expectedTitles.add(item(R.string.bare_menu_exit));
+ 
+         assertMenuItemsAreEqual(modelList, expectedItems);
+         assertMenuTitlesAreEqual(modelList, expectedTitles);
+@@ -1649,7 +1658,6 @@ public class TabbedAppMenuPropertiesDelegateUnitTest {
+                         R.id.save_and_share_parent_menu_id,
+                         item(R.id.share_menu_id),
+                         item(R.id.copy_link_menu_id),
+-                        item(R.id.send_to_devices_menu_id),
+                         item(R.id.qr_code_menu_id),
+                         item(R.id.divider_line_id),
+                         item(R.id.universal_install)));
+@@ -1658,7 +1666,6 @@ public class TabbedAppMenuPropertiesDelegateUnitTest {
+                         R.string.menu_save_and_share,
+                         item(R.string.menu_share_page),
+                         item(R.string.menu_copy_link),
+-                        item(R.string.menu_send_to_devices),
+                         item(R.string.menu_qr_code),
+                         item(0),
+                         item(R.string.menu_install_create_shortcut)));
+@@ -1708,6 +1715,8 @@ public class TabbedAppMenuPropertiesDelegateUnitTest {
+                         item(R.string.menu_about_chrome),
+                         item(R.string.menu_help_center),
+                         item(R.string.menu_report_issue)));
++        expectedItems.add(item(R.id.bare_exit_id));
++        expectedTitles.add(item(R.string.bare_menu_exit));
+ 
+         Integer[] expectedActionBarItems =
+                 ChromeFeatureList.sThreeDotMenuBackButton.isEnabled()
+@@ -1788,7 +1797,6 @@ public class TabbedAppMenuPropertiesDelegateUnitTest {
+                                 R.id.save_and_share_parent_menu_id,
+                                 item(R.id.share_menu_id),
+                                 item(R.id.copy_link_menu_id),
+-                                item(R.id.send_to_devices_menu_id),
+                                 item(R.id.qr_code_menu_id),
+                                 item(R.id.divider_line_id),
+                                 item(R.id.universal_install)),
+@@ -1808,7 +1816,8 @@ public class TabbedAppMenuPropertiesDelegateUnitTest {
+                                 R.id.help_parent_menu_id,
+                                 item(R.id.about_chrome_menu_id),
+                                 item(R.id.help_id),
+-                                item(R.id.report_issue_menu_id))));
++                                item(R.id.report_issue_menu_id)),
++                        item(R.id.bare_exit_id)));
+ 
+         assertMenuItemsAreEqual(modelList, expectedItems);
+     }
+@@ -1872,7 +1881,6 @@ public class TabbedAppMenuPropertiesDelegateUnitTest {
+                                 R.id.save_and_share_parent_menu_id,
+                                 item(R.id.share_menu_id),
+                                 item(R.id.copy_link_menu_id),
+-                                item(R.id.send_to_devices_menu_id),
+                                 item(R.id.qr_code_menu_id),
+                                 item(R.id.divider_line_id),
+                                 item(R.id.universal_install)),
+@@ -2198,7 +2206,8 @@ public class TabbedAppMenuPropertiesDelegateUnitTest {
+                         item(R.id.get_image_descriptions_id),
+                         item(R.id.divider_line_id),
+                         item(R.id.preferences_id),
+-                        item(R.id.help_id)));
++                        item(R.id.help_id),
++                        item(R.id.bare_exit_id)));
+ 
+         assertMenuItemsAreEqual(modelList, expectedItems);
+ 
+@@ -2300,7 +2309,6 @@ public class TabbedAppMenuPropertiesDelegateUnitTest {
+                                 R.id.save_and_share_parent_menu_id,
+                                 item(R.id.share_menu_id),
+                                 item(R.id.copy_link_menu_id),
+-                                item(R.id.send_to_devices_menu_id),
+                                 item(R.id.qr_code_menu_id),
+                                 item(R.id.divider_line_id),
+                                 item(R.id.universal_install)),
+@@ -2325,7 +2333,8 @@ public class TabbedAppMenuPropertiesDelegateUnitTest {
+                                 R.id.help_parent_menu_id,
+                                 item(R.id.about_chrome_menu_id),
+                                 item(R.id.help_id),
+-                                item(R.id.report_issue_menu_id))));
++                                item(R.id.report_issue_menu_id)),
++                        item(R.id.bare_exit_id)));
+ 
+         assertMenuItemsAreEqual(modelList, expectedItems);
+ 
+@@ -2416,11 +2425,12 @@ public class TabbedAppMenuPropertiesDelegateUnitTest {
+                                 R.id.save_and_share_parent_menu_id,
+                                 item(R.id.share_menu_id),
+                                 item(R.id.copy_link_menu_id),
+-                                item(R.id.send_to_devices_menu_id),
+                                 item(R.id.qr_code_menu_id),
+                                 item(R.id.divider_line_id),
+                                 item(R.id.universal_install)),
+                         item(R.id.find_in_page_id),
++                        // Bare always offers Translate, whatever the page.
++                        item(R.id.translate_id),
+                         item(
+                                 R.id.more_tools_menu_id,
+                                 item(R.id.reader_mode_menu_id),
+@@ -2441,6 +2451,7 @@ public class TabbedAppMenuPropertiesDelegateUnitTest {
+                                 item(R.id.about_chrome_menu_id),
+                                 item(R.id.help_id),
+                                 item(R.id.report_issue_menu_id)),
++                        item(R.id.bare_exit_id),
+                         item(R.id.managed_by_divider_line_id),
+                         item(R.id.managed_by_menu_id)));
+ 
+@@ -4224,7 +4235,8 @@ public class TabbedAppMenuPropertiesDelegateUnitTest {
+ 
+     @Test
+     @EnableFeatures(ChromeFeatureList.GLIC)
+-    public void glicItemEnabled() {
++    public void glicItemIsNeverShown() {
++        // Bare has no Ask Gemini entry, so the item stays out even when Glic reports itself enabled.
+         setUpMocksForPageMenu();
+         when(mTab.getUrl()).thenReturn(JUnitTestGURLs.EXAMPLE_URL);
+         when(mTab.isIncognito()).thenReturn(false);
+@@ -4232,7 +4244,7 @@ public class TabbedAppMenuPropertiesDelegateUnitTest {
+ 
+         ModelList modelList = mTabbedAppMenuPropertiesDelegate.getMenuItems();
+ 
+-        assertTrue(isMenuVisible(modelList, R.id.glic_menu_id));
++        assertFalse(isMenuVisible(modelList, R.id.glic_menu_id));
+     }
+ 
+     @Test
+@@ -4460,7 +4472,6 @@ public class TabbedAppMenuPropertiesDelegateUnitTest {
+                         R.id.save_and_share_parent_menu_id,
+                         item(R.id.share_menu_id),
+                         item(R.id.copy_link_menu_id),
+-                        item(R.id.send_to_devices_menu_id),
+                         item(R.id.qr_code_menu_id));
+ 
+         assertMenuItemsAreEqual(Arrays.asList(saveAndShareItem), Arrays.asList(expected));
