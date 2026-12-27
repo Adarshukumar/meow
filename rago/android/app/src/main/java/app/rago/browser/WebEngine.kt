@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.app.Activity
 import android.net.Uri
 import android.os.Message
+import android.view.View
 import android.webkit.CookieManager
 import android.webkit.DownloadListener
 import android.webkit.WebChromeClient
@@ -42,6 +43,7 @@ class WebEngine(
     }
 
     private val tabSecret = mutableMapOf<String, Boolean>()
+    private var fullscreenCallback: WebChromeClient.CustomViewCallback? = null
 
     @SuppressLint("SetJavaScriptEnabled")
     fun createWebView(tabId: String, secret: Boolean): WebView {

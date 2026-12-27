@@ -51,8 +51,20 @@ jobs:
       - name: Generate wrapper (repo ships without one; CI creates it)
         run: gradle wrapper --gradle-version 8.9 --distribution-type bin
 
+      # Errors are echoed as workflow annotations so they stay readable
+      # even where raw step logs cannot be fetched.
       - name: Assemble debug APK
-        run: ./gradlew :app:assembleDebug --stacktrace --no-daemon
+        run: |
+          set +e
+          ./gradlew :app:assembleDebug --stacktrace --no-daemon 2>&1 | tee build.log
+          status=${PIPESTATUS[0]}
+          if [ "$status" -ne 0 ]; then
+            echo "===== FIRST ERRORS ====="
+            grep -E "^e: |error:|FAILED|Caused by:" build.log | head -30 | while IFS= read -r line; do echo "::error::$line"; done
+            echo "===== BUILD LOG TAIL ====="
+            tail -20 build.log | while IFS= read -r line; do echo "::error::$line"; done
+            exit "$status"
+          fi
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
