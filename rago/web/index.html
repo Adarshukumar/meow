@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f19">
+<title>RAGO Browser</title>
+<meta name="description" content="RAGO — a deep, fast browser: tabs, adblock, userscripts, downloads, torrent streaming, DoH VPN, OCR, QR, translate & TTS.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="bootSplash" aria-hidden="true"><div class="bootLogo">R</div><div class="bootBar"><i></i></div><small>RAGO Browser</small></div>
+
+<!-- ══════════ APP SHELL ══════════ -->
+<div id="app" class="app" hidden>
+  <!-- Side rail (desktop / tablet) -->
+  <nav id="rail" aria-label="Primary">
+    <div class="railLogo" title="RAGO home"><span class="logoMark">R</span></div>
+    <button class="railBtn" data-nav="home" title="Home"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><small>Home</small></button>
+    <button class="railBtn" data-nav="tabs" title="Tabs"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M8 5v4"/></svg><small>Tabs</small><em id="tabBadge" class="badge">1</em></button>
+    <button class="railBtn" data-nav="bookmarks" title="Bookmarks"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg><small>Saved</small></button>
+    <button class="railBtn" data-nav="history" title="History"><svg viewBox="0 0 24 24"><path d="M12 5a7 7 0 1 1-6.3 4M4 4v5h5M12 8v4l3 2"/></svg><small>History</small></button>
+    <button class="railBtn" data-nav="downloads" title="Downloads"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></svg><small>Files</small><em id="dlBadge" class="badge" hidden>0</em></button>
+    <button class="railBtn" data-nav="torrent" title="Torrent"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8 3 3M19 5l-3 3M8 16l-3 3"/></svg><small>Torrent</small></button>
+    <button class="railBtn" data-nav="scripts" title="Userscripts"><svg viewBox="0 0 24 24"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg><small>Scripts</small></button>
+    <button class="railBtn" data-nav="qr" title="Scan QR / barcode"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3"/></svg><small>Scan</small></button>
+    <div class="railSpacer"></div>
+    <button class="railBtn" data-nav="lock" title="Lock RAGO"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><small>Lock</small></button>
+    <button class="railBtn" data-nav="settings" title="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 2h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 22h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg><small>Settings</small></button>
+  </nav>
+
+  <!-- Main column -->
+  <div id="mainCol">
+    <!-- Toolbar -->
+    <header id="toolbar">
+      <div class="tbRow">
+        <button id="backBtn" class="iconBtn" title="Back" aria-label="Back">‹</button>
+        <button id="fwdBtn" class="iconBtn" title="Forward" aria-label="Forward">›</button>
+        <button id="reloadBtn" class="iconBtn" title="Reload" aria-label="Reload">↻</button>
+        <div id="omniWrap">
+          <span id="lockIcon" class="lockIcon" title="Connection / site settings">🔒</span>
+          <input id="omni" type="text" enterkeyhint="go" autocomplete="off" spellcheck="false" placeholder="Search or type a URL — try “example.com”">
+          <button id="omniGo" class="omniGo" title="Go">Go</button>
+          <div id="suggest" class="suggest" hidden></div>
+        </div>
+        <button id="starBtn" class="iconBtn" title="Bookmark this page" aria-label="Bookmark">☆</button>
+        <button id="castBtn" class="iconBtn" title="Cast to TV" aria-label="Cast">▣</button>
+        <button id="menuBtn" class="iconBtn menuBtn" title="Menu" aria-label="Menu">⋯</button>
+        <button id="tabsBtn" class="tabsCountBtn" title="Tabs"><span id="tabsCount">1</span></button>
+      </div>
+      <div id="loadBar"><i></i></div>
+      <div id="siteBar" class="siteBar" hidden>
+        <span id="siteBadge" class="chip chipAccent">ADBLOCK ON</span>
+        <span id="siteHost" class="siteHost"></span>
+        <span class="siteSpacer"></span>
+        <button class="chipBtn" id="readerBtn">Reader</button>
+        <button class="chipBtn" id="transBtn">Translate</button>
+        <button class="chipBtn" id="ttsBtn">Listen</button>
+        <button class="chipBtn" id="sniffBtn">Videos <b id="sniffCount">0</b></button>
+      </div>
+    </header>
+    <div id="secretBanner" class="secretBanner" hidden>🕶 Secret tab — nothing is saved from this tab <button id="closeSecretBtn">Close secret tabs</button></div>
+
+    <!-- Screens -->
+    <main id="screens">
+      <!-- HOME -->
+      <section id="screen-home" class="screen active">
+        <div class="homeScroll" id="homeScroll">
+          <div class="homeHero">
+            <div class="heroText">
+              <div class="hello" id="helloText">Good day</div>
+              <div class="subHello">What shall we explore?</div>
+            </div>
+            <div class="heroSearch">
+              <span aria-hidden="true">⌕</span>
+              <input id="homeSearch" type="text" enterkeyhint="search" placeholder="Search the web…">
+              <div id="homeSuggest" class="suggest" hidden></div>
+            </div>
+            <div class="heroChips" id="heroChips"></div>
+          </div>
+
+          <div class="homeSection">
+            <div class="secHead"><h3>Quick access</h3><button class="linkBtn" id="editQuickBtn">Edit</button></div>
+            <div id="quickGrid" class="quickGrid"></div>
+          </div>
+
+          <div class="homeSection">
+            <div class="secHead"><h3>Widgets</h3><span class="secHint">Bookmarks &amp; search, light + dark</span></div>
+            <div class="widgetRow">
+              <div class="widget widgetLight" id="widgetBookLight"><div class="wHead"><span class="wLogo">R</span> Bookmarks</div><ul class="wList" data-wbook></ul></div>
+              <div class="widget widgetDark" id="widgetBookDark"><div class="wHead"><span class="wLogo">R</span> Bookmarks</div><ul class="wList" data-wbook></ul></div>
+              <div class="widget widgetSearch">
+                <div class="wSearchBox"><span>⌕</span><input type="text" placeholder="Search with RAGO…" data-wsearch></div>
+                <div class="wMini">Installable on your home screen as a PWA — tap <b>Install RAGO</b> in Settings → About.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="homeSection">
+            <div class="secHead"><h3>Top stories</h3><button class="linkBtn" id="newsRefreshBtn">Refresh</button></div>
+            <div id="newsGrid" class="newsGrid"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+          </div>
+
+          <div class="homeSection">
+            <div class="secHead"><h3>Continue</h3><span class="secHint" id="continueHint">Recent pages</span></div>
+            <div id="continueRow" class="continueRow"><div class="emptyNote">Pages you visit will appear here.</div></div>
+          </div>
+          <footer class="homeFoot">RAGO Browser v1.0.0 · Tabs · Adblock · Userscripts · Torrent · DoH VPN · OCR · QR · TTS · Cast</footer>
+        </div>
+      </section>
+
+      <!-- BROWSER -->
+      <section id="screen-browser" class="screen">
+        <div id="frameHost"></div>
+        <div id="frameFallback" class="frameFallback" hidden>
+          <div class="fbCard">
+            <div class="fbIcon">🌐</div>
+            <h3 id="fbTitle">This site needs a direct visit</h3>
+            <p id="fbText">RAGO could not load the page through its reading proxy.</p>
+            <div class="fbRow">
+              <button class="btn primary" id="fbRetry">Retry via proxy</button>
+              <button class="btn" id="fbDirect">Open direct in new tab</button>
+              <button class="btn ghost" id="fbHome">Go home</button>
+            </div>
+          </div>
+        </div>
+        <button id="sniffFab" class="sniffFab" hidden>▶ <span id="sniffFabCount">0</span> media found</button>
+        <button id="floatBtn" class="floatBtn" title="Quick actions">＋</button>
+      </section>
+    </main>
+
+    <!-- Bottom nav (mobile) -->
+    <nav id="bottomNav" aria-label="Mobile">
+      <button data-nav="home">⌂<small>Home</small></button>
+      <button data-nav="tabs">▦<small>Tabs</small></button>
+      <button id="bnSearch" class="bnCenter">⌕</button>
+      <button data-nav="downloads">↓<small>Files</small></button>
+      <button data-nav="settings">⚙<small>Settings</small></button>
+    </nav>
+  </div>
+</div>
+
+<!-- ══════════ PANELS (slide-over sheets) ══════════ -->
+<div id="sheetScrim" hidden></div>
+
+<aside id="panelTabs" class="panel" hidden>
+  <div class="panelHead"><h2>Tabs</h2><span id="panelTabsMeta" class="panelMeta"></span>
+    <span class="panelSpacer"></span>
+    <button class="headBtn" id="newSecretTabBtn" title="New secret tab">🕶 Secret</button>
+    <button class="headBtn primary" id="newTabBtn">＋ New tab</button>
+    <button class="iconBtn closePanel" aria-label="Close">✕</button></div>
+  <div class="tabTools">
+    <select id="tabGroupFilter" aria-label="Filter tabs"><option value="">All tabs</option><option value="normal">Normal</option><option value="secret">Secret</option><option value="pinned">Pinned</option></select>
+    <button class="chipBtn" id="closeAllTabsBtn">Close all</button>
+  </div>
+  <div id="tabGrid" class="tabGrid"></div>
+</aside>
+
+<aside id="panelBookmarks" class="panel" hidden>
+  <div class="panelHead"><h2>Bookmarks</h2><span class="panelSpacer"></span>
+    <button class="headBtn" id="addFolderBtn">＋ Folder</button>
+    <button class="headBtn primary" id="addBookmarkBtn">＋ Add</button>
+    <button class="iconBtn closePanel" aria-label="Close">✕</button></div>
+  <input id="bookmarkSearch" class="panelSearch" type="search" placeholder="Search bookmarks…">
+  <div id="bookmarkTree" class="treeList"></div>
+</aside>
+
+<aside id="panelHistory" class="panel" hidden>
+  <div class="panelHead"><h2>History</h2><span class="panelMeta" id="historyMeta"></span><span class="panelSpacer"></span>
+    <button class="headBtn danger" id="clearHistoryBtn">Clear all</button>
+    <button class="iconBtn closePanel" aria-label="Close">✕</button></div>
+  <input id="historySearch" class="panelSearch" type="search" placeholder="Search history…">
+  <div id="historyList" class="plainList"></div>
+</aside>
+
+<aside id="panelDownloads" class="panel" hidden>
+  <div class="panelHead"><h2>Downloads</h2><span class="panelSpacer"></span>
+    <button class="headBtn" id="addDownloadBtn">＋ From URL</button>
+    <button class="iconBtn closePanel" aria-label="Close">✕</button></div>
+  <div class="dlAddRow" id="dlAddRow" hidden><input id="dlUrlInput" type="url" placeholder="https://…/file.zip"><button class="btn primary" id="dlUrlGo">Download</button></div>
+  <div id="downloadList" class="plainList"></div>
+</aside>
+
+<aside id="panelTorrent" class="panel" hidden>
+  <div class="panelHead"><h2>Torrent streaming</h2><span class="panelSpacer"></span>
+    <button class="iconBtn closePanel" aria-label="Close">✕</button></div>
+  <div class="torrentBox">
+    <div class="torrentLabel">MAGNET LINK OR .TORRENT FILE</div>
+    <div class="torrentRow"><input id="magnetInput" type="text" placeholder="magnet:?xt=urn:btih:…"><button class="btn primary" id="magnetGo">Add</button></div>
+    <label class="btn fileBtn">Choose .torrent file<input id="torrentFile" type="file" accept=".torrent,application/x-bittorrent" hidden></label>
+    <p class="finePrint" id="torrentStatus">Streams while downloading (WebTorrent / WebRTC). Public trackers only — no peers, no stream.</p>
+  </div>
+  <div id="torrentList" class="plainList"></div>
+</aside>
+
+<aside id="panelScripts" class="panel" hidden>
+  <div class="panelHead"><h2>Userscripts</h2><span class="panelMeta">Tampermonkey-style</span><span class="panelSpacer"></span>
+    <button class="headBtn primary" id="newScriptBtn">＋ New script</button>
+    <button class="iconBtn closePanel" aria-label="Close">✕</button></div>
+  <div class="scriptWarn">⚠ Scripts run inside pages you visit. Only enable scripts you trust and wrote/understand.</div>
+  <div id="scriptList" class="plainList"></div>
+</aside>
+
+<aside id="panelSniff" class="panel" hidden>
+  <div class="panelHead"><h2>Media on this page</h2><span class="panelMeta" id="sniffMeta">video sniffer</span><span class="panelSpacer"></span>
+    <button class="iconBtn closePanel" aria-label="Close">✕</button></div>
+  <div id="sniffList" class="plainList"></div>
+</aside>
+
+<aside id="panelMenu" class="panel narrow" hidden>
+  <div class="menuProfile"><span class="logoMark sm">R</span><div><b>RAGO Browser</b><small id="menuProfileSub">Free forever · v1.0.0</small></div></div>
+  <div class="menuList" id="menuList"></div>
+</aside>
+
+<aside id="panelCast" class="panel narrow" hidden>
+  <div class="panelHead"><h2>Cast</h2><span class="panelSpacer"></span><button class="iconBtn closePanel" aria-label="Close">✕</button></div>
+  <div class="castBody">
+    <div class="castArt">▣</div>
+    <p id="castStatus">Cast the current video/page media to a TV or speaker.</p>
+    <button class="btn primary wide" id="castGoBtn">Connect to a device…</button>
+    <p class="finePrint">Uses the Google Cast sender SDK (Chrome). In browsers without Cast support, RAGO will tell you instead of pretending.</p>
+  </div>
+</aside>
+
+<aside id="panelTranslate" class="panel narrow" hidden>
+  <div class="panelHead"><h2>Translate</h2><span class="panelSpacer"></span><button class="iconBtn closePanel" aria-label="Close">✕</button></div>
+  <div class="trBody">
+    <label class="fld"><span>Text</span><textarea id="trInput" rows="4" placeholder="Type or select text on the page, then translate…"></textarea></label>
+    <div class="trRow">
+      <select id="trFrom"><option value="auto">Auto-detect</option><option value="en">English</option><option value="ko">Korean</option><option value="ja">Japanese</option><option value="zh-CN">Chinese</option><option value="hi">Hindi</option><option value="es">Spanish</option><option value="fr">French</option><option value="de">German</option><option value="ar">Arabic</option></select>
+      <span>→</span>
+      <select id="trTo"><option value="en">English</option><option value="ko">Korean</option><option value="ja">Japanese</option><option value="zh-CN">Chinese</option><option value="hi">Hindi</option><option value="es">Spanish</option><option value="fr">French</option><option value="de">German</option><option value="ar">Arabic</option></select>
+      <button class="btn primary" id="trGo">Translate</button>
+    </div>
+    <label class="fld"><span>Translation</span><textarea id="trOutput" rows="4" readonly placeholder="Translation appears here"></textarea></label>
+    <button class="btn wide" id="trPageBtn">Translate whole page (proxied pages)</button>
+    <p class="finePrint">Powered by MyMemory. OCR-translate for images lives in Scan → Image.</p>
+  </div>
+</aside>
+
+<!-- ══════════ SETTINGS (full-screen) ══════════ -->
+<div id="settingsView" class="fullView" hidden>
+  <div class="fullHead"><button class="iconBtn" id="settingsBack">‹</button><h2>Settings</h2><span class="panelMeta">37 groups · every switch works</span><span class="panelSpacer"></span><button class="iconBtn closeFull" aria-label="Close settings">✕</button></div>
+  <div class="settingsGrid">
+    <nav id="settingsCats" class="settingsCats"></nav>
+    <div id="settingsPage" class="settingsPage"></div>
+  </div>
+</div>
+
+<!-- ══════════ MODALS ══════════ -->
+<div id="modalScrim" hidden></div>
+
+<div id="scriptEditor" class="modalSheet" hidden role="dialog" aria-modal="true">
+  <div class="modalHead"><h3 id="scriptEditorTitle">New userscript</h3><span class="panelSpacer"></span><button class="iconBtn" data-close-modal>✕</button></div>
+  <textarea id="scriptCode" class="codeArea" spellcheck="false">// ==UserScript==
+// @name        My RAGO script
+// @namespace   rago.local
+// @version     1.0
+// @match       https://example.com/*
+// @grant       GM_getValue
+// @grant       GM_setValue
+// ==/UserScript==
+
+(function () {
+  'use strict';
+  console.log('Hello from RAGO userscript');
+})();
+</textarea>
+  <input id="scriptUrlInput" type="url" placeholder="…or paste a direct .user.js URL to install" class="modalUrl">
+  <div class="modalRow"><button class="btn" data-close-modal>Cancel</button><button class="btn" id="scriptFetchBtn">Install from URL</button><button class="btn primary" id="scriptSaveBtn">Save script</button></div>
+</div>
+
+<div id="lockScreen" class="lockScreen" hidden>
+  <div class="lockCard" id="lockCard">
+    <div class="lockLogo">R</div>
+    <h2>RAGO is locked</h2>
+    <p id="lockMsg">Enter your PIN to continue</p>
+    <div class="pinDots" id="pinDots"><i></i><i></i><i></i><i></i></div>
+    <div class="pinPad" id="pinPad"></div>
+    <div class="lockRow"><button class="btn ghost" id="lockBioBtn">Use biometrics</button><button class="btn ghost" id="lockForgotBtn">Forgot PIN?</button></div>
+  </div>
+</div>
+
+<div id="scanModal" class="modalSheet wide" hidden role="dialog" aria-modal="true">
+  <div class="modalHead"><h3>Scan QR / barcode · OCR</h3><span class="panelSpacer"></span><button class="iconBtn" data-close-modal>✕</button></div>
+  <div class="scanGrid">
+    <div class="scanPane">
+      <div class="scanStage"><video id="scanVideo" playsinline muted></video><div class="scanFrame"></div><div id="scanEmpty" class="scanEmpty">Camera preview<br><small>Allow camera access</small></div></div>
+      <div class="modalRow"><button class="btn primary" id="scanStartBtn">Start camera</button><button class="btn" id="scanStopBtn">Stop</button>
+      <label class="btn fileBtn">Image file<input id="scanFile" type="file" accept="image/*" hidden></label></div>
+    </div>
+    <div class="scanPane">
+      <div class="scanLabel">RESULT</div>
+      <textarea id="scanResult" rows="5" readonly placeholder="Decoded text / OCR text appears here"></textarea>
+      <div class="modalRow"><button class="btn" id="scanOpenBtn">Open as link</button><button class="btn" id="scanCopyBtn">Copy</button><button class="btn" id="scanTtsBtn">Read aloud</button></div>
+      <div class="scanLabel">OCR — IMAGE TO TEXT</div>
+      <label class="btn fileBtn wide">Pick image for OCR<input id="ocrFile" type="file" accept="image/*" hidden></label>
+      <div id="ocrProgress" class="ocrProgress" hidden><i></i></div>
+      <p class="finePrint">OCR runs with Tesseract.js (downloads once, then cached). QR decode works offline.</p>
+    </div>
+  </div>
+</div>
+
+<div id="permModal" class="modalSheet small" hidden role="dialog" aria-modal="true">
+  <div class="permIcon" id="permIcon">🔐</div>
+  <h3 id="permTitle">Permission</h3>
+  <p id="permText">This site asks for…</p>
+  <div class="permSite" id="permSite"></div>
+  <label class="checkRow"><input type="checkbox" id="permRemember"> Remember for this site</label>
+  <div class="modalRow two"><button class="btn danger" id="permDeny">Block</button><button class="btn primary" id="permAllow">Allow once</button></div>
+</div>
+
+<div id="readerView" class="fullView reader" hidden>
+  <div class="fullHead"><button class="iconBtn" id="readerBack">‹</button><h2>Reader</h2><span class="panelSpacer"></span><button class="btn" id="readerTtsBtn">Listen</button><button class="iconBtn closeFull" id="readerClose" aria-label="Close reader">✕</button></div>
+  <article id="readerBody" class="readerBody"></article>
+</div>
+
+<div id="imgViewer" class="fullView imgViewer" hidden>
+  <div class="fullHead imgHead"><button class="iconBtn" id="imgBack">‹</button><span id="imgTitle"></span><span class="panelSpacer"></span>
+    <button class="chipBtn" id="imgRotateBtn">Rotate</button><button class="chipBtn" id="imgWallBtn">Wallpaper</button><button class="chipBtn" id="imgSaveBtn">Save</button><button class="iconBtn closeFull" id="imgClose" aria-label="Close viewer">✕</button></div>
+  <div class="imgStage" id="imgStage"><img id="imgEl" alt="Opened image"></div>
+  <div class="imgTools">
+    <label>Brightness <input type="range" id="imgBright" min="40" max="180" value="100"></label>
+    <label>Contrast <input type="range" id="imgContrast" min="40" max="180" value="100"></label>
+    <button class="chipBtn" id="imgSepiaBtn">Warm filter</button><button class="chipBtn" id="imgResetBtn">Reset</button>
+  </div>
+</div>
+
+<div id="ctxMenu" class="ctxMenu" hidden></div>
+<div id="toasts" aria-live="polite"></div>
+
+<video id="pipVideo" class="pipVideo" hidden playsinline></video>
+
+<script src="vendor/webtorrent.min.js"></script>
+<script src="vendor/jszip.min.js"></script>
+<script src="vendor/jsQR.min.js"></script>
+<script src="app.js"></script>
+<script src="features.js"></script>
+</body>
+</html>
