@@ -39,7 +39,6 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.view.GravityCompat
-import androidx.drawerlayout.widget.DrawerLayout
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import android.widget.ImageView
@@ -939,7 +938,7 @@ class MainActivity : AppCompatActivity(), WebEngine.Host, TabSession.Host {
             updateDrawerModeLabel()
             refreshDrawer()
         }
-        binding.drawerRoot.addDrawerListener(object : DrawerLayout.DrawerListener {
+        binding.drawerRoot.addDrawerListener(object : androidx.drawerlayout.widget.DrawerLayout.DrawerListener {
             override fun onDrawerOpened(drawerView: View) { refreshDrawer() }
             override fun onDrawerClosed(drawerView: View) { }
             override fun onDrawerSlide(drawerView: View, slideOffset: Float) { }
