@@ -42,9 +42,9 @@ class RagoBridge(
     }
 
     @JavascriptInterface
-    fun capturePassword(host: String, user: String, pass: String) {
+    fun capturePassword(hostName: String, user: String, pass: String) {
         if (pass.isBlank()) return
-        host.onCapturePassword(host, user, pass)
+        host.onCapturePassword(hostName, user, pass)
     }
 
     @JavascriptInterface

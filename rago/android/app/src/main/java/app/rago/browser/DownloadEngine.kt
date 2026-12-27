@@ -63,7 +63,7 @@ object DownloadEngine {
         val uri = dm.getUriForDownloadedFile(entry.id) ?: run {
             // Record exists but the transfer is gone (cleared storage etc.)
             val path = File(
-                context.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS),
+                Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS),
                 entry.name
             )
             if (path.exists()) try {

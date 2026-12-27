@@ -152,7 +152,7 @@ class LockActivity : AppCompatActivity() {
     private fun promptBiometric() {
         val prompt = BiometricPrompt(
             this, ContextCompat.getMainExecutor(this),
-            object : BiometricPrompt.Callback() {
+            object : BiometricPrompt.AuthenticationCallback() {
                 override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
                     unlock()
                 }
